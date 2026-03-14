@@ -24,6 +24,12 @@ O hub central de marketing da Douravita. Criação, produção e distribuição 
 douravita-marketing/
 ├── CLAUDE.md                        ← Você está aqui (sempre carregado)
 ├── CONTEXT.md                       ← Roteador de tarefas
+├── brand/                           ← Assets de identidade visual (logos, fontes, cores)
+│   ├── CONTEXT.md
+│   ├── logos/                       ← VS1 (wordmark) e VS2 (ícone) em PNG/SVG
+│   ├── elementos/                   ← Asteriscos isolados em todas as cores
+│   ├── fontes/                      ← Sora (variável + pesos estáticos)
+│   └── paleta/                      ← PDF da paleta oficial
 │
 ├── copy-room/                       ← Escrever copys, artigos, emails, scripts
 │   ├── CONTEXT.md
@@ -81,12 +87,16 @@ douravita-marketing/
 | **Criar post para Instagram** | `canais/CONTEXT.md` |
 | **Escrever newsletter/email** | `canais/CONTEXT.md` |
 | **Entender specs de plataforma** | `canais/docs/plataformas.md` |
+| **Buscar logo, fonte ou cor** | `brand/CONTEXT.md` |
+| **Consultar paleta/design system** | `producao/docs/design-system.md` |
 
 ---
 
 ## Fluxo Entre Workspaces
 
 ```
+brand (logos, fontes, cores → referenciado por todos os workspaces)
+    ↓ assets visuais usados em producao e canais
 copy-room (voz + avatar + objeções → copys aprovadas)
     ↓ copys finais vão para producao/workflows/01-briefs/
 producao (brief → spec → build → entregável)
@@ -151,11 +161,28 @@ Os arquivos CONTEXT.md de cada workspace dizem o que carregar para cada tarefa. 
 
 ## Skills & Ferramentas Disponíveis
 
+### Skills de Agente
+
+| Skill | Usado Em |
+|-------|---------|
+| `/humanizer` | copy-room (revisão), canais (antes de publicar) |
+| `/frontend-design` | producao (Stage 03: builds de landing pages) |
+| `/pdf` | producao (Stage 04: geração de PDFs/relatórios) |
+| `/pptx` | canais (apresentações, eventos) |
+| `/webapp-testing` | producao (Stage 03: testar landing pages com Playwright) |
+
+### Ferramentas CLI (instaladas localmente)
+
 | Ferramenta | Tipo | Usado Em |
 |------------|------|---------|
-| `/humanizer` | Skill | copy-room (revisão), canais (antes de publicar) |
-| `/frontend-design` | Skill | producao (Stage 03: builds de landing pages) |
-| `/pdf` | Skill | producao (Stage 04: geração de PDFs/relatórios) |
-| `/pptx` | Skill | canais (apresentações, eventos) |
-| `/webapp-testing` | Skill | producao (Stage 03: testar landing pages) |
-| Web Search | MCP | copy-room (pesquisa), canais (checar tendências) |
+| Playwright | CLI | producao: testes de landing page em mobile |
+| Firecrawl | CLI | copy-room: pesquisa de concorrente, extração de referências |
+
+### MCPs (Model Context Protocol)
+
+| Ferramenta | MCP | Usado Em |
+|------------|-----|---------|
+| Resend | Oficial (`npx resend-mcp`) | canais: envio de email, sequências, broadcasts |
+| Rocket.Chat | Community | interno: notificações de pipeline, aprovações |
+| Postpone | API GraphQL (sem MCP oficial) | canais: agendamento Instagram, Facebook e outros |
+| Web Search | Firecrawl/nativo | copy-room: pesquisa, canais: tendências |

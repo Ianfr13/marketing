@@ -2,7 +2,7 @@
 
 ## O Que É Isso
 
-Hub central de marketing da Douravita. Três workspaces isolados cobrindo todo o ciclo de vida das peças de marketing.
+Hub central de marketing da Douravita. Quatro workspaces isolados cobrindo todo o ciclo de vida das peças de marketing.
 
 **CLAUDE.md** (sempre carregado) tem o mapa completo de pastas e regras de nomenclatura. Este arquivo roteia para o trabalho.
 
@@ -24,6 +24,8 @@ Hub central de marketing da Douravita. Três workspaces isolados cobrindo todo o
 | **Criar conteúdo YouTube** | `canais/CONTEXT.md` | `canais/docs/plataformas.md` + `copy-room/docs/voz.md` |
 | **Escrever newsletter/email** | `canais/CONTEXT.md` | `copy-room/docs/voz.md` para tom |
 | **Adaptar copy para plataforma** | `canais/CONTEXT.md` | `canais/docs/plataformas.md` + copy original |
+| **Buscar logo ou asset visual** | `brand/CONTEXT.md` | — |
+| **Consultar cores ou tipografia** | `producao/docs/design-system.md` | `brand/CONTEXT.md` para arquivos |
 
 ---
 
@@ -31,6 +33,7 @@ Hub central de marketing da Douravita. Três workspaces isolados cobrindo todo o
 
 | Workspace | Propósito | Skills & Ferramentas |
 |-----------|----------|---------------------|
+| `brand/` | Assets oficiais de identidade visual. Logos, fontes, cores. | — |
 | `copy-room/` | Ideias + pesquisa → copys aprovadas. DR copy, voz da marca, avatar. | `/humanizer`, Web Search MCP |
 | `producao/` | Copys → peças construídas. Pipeline 4 etapas. | `/frontend-design`, `/webapp-testing`, `/pdf` |
 | `canais/` | Copy aprovada → publicada nas plataformas certas. | `/humanizer`, `/pptx`, plataforma-específico |

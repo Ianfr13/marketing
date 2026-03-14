@@ -47,15 +47,21 @@ canais/
 | Skill / Ferramenta | Formato | Quando Usar |
 |-------------------|---------|-------------|
 | `/humanizer` | Todos os formatos | **Antes de publicar qualquer coisa.** Inegociável. O canal é o rosto público da Douravita. |
-| `/pptx` | Carrosséis LinkedIn/eventos | Quando a peça for deck de apresentação ou carrossel de slides |
-| Web Search MCP | Instagram, Facebook | Checar tendências de saúde, verificar se dado está atual, pesquisar concorrente |
+| `/pptx` | Carrosséis/eventos | Quando a peça for deck de apresentação ou carrossel de slides |
+| Firecrawl CLI | Instagram, Facebook | Checar tendências de saúde, verificar dado, pesquisar concorrente |
 
-### Skills que Podem Ser Plugadas Aqui
+### Integrações Ativas
 
-- **Social scheduling MCP** — agendar posts diretamente no Instagram/Facebook/YouTube
-- **E-mail sending MCP** — enviar newsletters via plataforma de e-mail (Mailchimp, ActiveCampaign)
-- **Image generation skill** — criar imagens de OG, cards de depoimento, covers de vídeo
-- **Analytics MCP** — puxar dados de engajamento para informar o calendário editorial
+| Ferramenta | Como Integra | Função |
+|-----------|-------------|--------|
+| **Postpone** | API GraphQL (`developers.postpone.app`) | Agendar posts: Instagram, Facebook + 11 outras plataformas |
+| **Resend** | MCP oficial (`npx resend-mcp`) | Enviar emails, sequências, broadcasts |
+| **Rocket.Chat** | MCP community | Notificar time sobre conteúdos prontos para publicar |
+
+### Skills Potenciais (não ativas ainda)
+
+- **Analytics MCP** — puxar dados de engajamento Meta/GA4 para informar calendário
+- **Image generation skill** — criar cards de depoimento, OG images, covers de vídeo
 
 ---
 
