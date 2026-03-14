@@ -1,74 +1,50 @@
-# Acme DevRel — Task Router
+# Douravita Marketing — Roteador de Tarefas
 
-<!--
-=======================================================================
-TEACHING NOTE: This is LAYER 2 — THE ROUTER.
+## O Que É Isso
 
-This file does ONE job: route agents to the right workspace.
-It should be SHORT. 30-50 lines of actual content.
+Hub central de marketing da Douravita. Três workspaces isolados cobrindo todo o ciclo de vida das peças de marketing.
 
-Rules for this file:
-  - No detailed instructions (workspace CONTEXT.md handles that)
-  - No file placement rules (CLAUDE.md handles that)
-  - Just: "What's your task? → Go here. You'll also need X."
-
-The "You'll Also Need" column is critical. It tells agents what
-CROSS-WORKSPACE resources to pull. Without it, an agent building
-a community post won't know to load the writing-room voice guide.
-=======================================================================
--->
-
-## What This Is
-
-Acme's developer relations workspace. Three siloed workspaces, each handling one part of the content lifecycle.
-
-**CLAUDE.md** (always loaded) has the full folder map and naming rules. This file routes you to work.
+**CLAUDE.md** (sempre carregado) tem o mapa completo de pastas e regras de nomenclatura. Este arquivo roteia para o trabalho.
 
 ---
 
-## Task Routing
+## Roteamento de Tarefas
 
-| Your Task | Go Here | You'll Also Need |
-|-----------|---------|-----------------|
-| **Write a blog post** | `writing-room/CONTEXT.md` | Load `docs/voice.md` + `docs/style-guide.md` |
-| **Write a tutorial** | `writing-room/CONTEXT.md` | Load `docs/voice.md` + `docs/audience.md` |
-| **Understand the voice** | `writing-room/docs/voice.md` | — |
-| **Build a demo app** | `production/CONTEXT.md` | `production/docs/` for standards |
-| **Create a video** | `production/CONTEXT.md` | `production/docs/` for design system |
-| **Generate a build spec** | `production/workflows/CONTEXT.md` | Brief from `01-briefs/` |
-| **Look up components** | `production/docs/component-library.md` | — |
-| **Write a newsletter** | `community/CONTEXT.md` | `writing-room/docs/voice.md` for tone |
-| **Create social posts** | `community/CONTEXT.md` | `community/docs/platforms.md` for specs |
-| **Plan an event** | `community/CONTEXT.md` | — |
-
----
-
-## Workspace Summary
-
-| Workspace | Purpose | Skills & Tools |
-|-----------|---------|---------------|
-| `writing-room/` | Ideas → polished drafts. Voice, research, editing. | `/humanizer`, `/doc-coauthoring`, Web Search MCP |
-| `production/` | Drafts → built deliverables. 4-stage pipeline. | `/frontend-design`, `/webapp-testing`, Context7 MCP |
-| `community/` | Content → distributed across platforms. | `/pptx`, `/humanizer`, platform-specific skills |
-
-Each workspace has its own CONTEXT.md with full details. Read that when working in a workspace, not this file.
+| Sua Tarefa | Ir Para | Você Também Vai Precisar |
+|-----------|---------|------------------------|
+| **Escrever copy de anúncio (Facebook/Instagram)** | `copy-room/CONTEXT.md` | `docs/voz.md` + `docs/avatar.md` + `docs/objecoes.md` |
+| **Escrever script de VSL** | `copy-room/CONTEXT.md` | `docs/voz.md` + `docs/avatar.md` + `docs/objecoes.md` |
+| **Escrever sequência de emails** | `copy-room/CONTEXT.md` | `docs/voz.md` + `docs/avatar.md` |
+| **Escrever artigo de blog** | `copy-room/CONTEXT.md` | `docs/voz.md` + `docs/estilo.md` |
+| **Entender a voz da marca** | `copy-room/docs/voz.md` | — |
+| **Entender o avatar/público** | `copy-room/docs/avatar.md` | — |
+| **Construir landing page** | `producao/CONTEXT.md` | `producao/docs/` para padrões e design |
+| **Gerar spec de build** | `producao/workflows/CONTEXT.md` | Brief em `01-briefs/` |
+| **Criar post Instagram/Facebook** | `canais/CONTEXT.md` | `canais/docs/plataformas.md` para specs |
+| **Criar conteúdo YouTube** | `canais/CONTEXT.md` | `canais/docs/plataformas.md` + `copy-room/docs/voz.md` |
+| **Escrever newsletter/email** | `canais/CONTEXT.md` | `copy-room/docs/voz.md` para tom |
+| **Adaptar copy para plataforma** | `canais/CONTEXT.md` | `canais/docs/plataformas.md` + copy original |
 
 ---
 
-## Cross-Workspace Flow
+## Resumo dos Workspaces
+
+| Workspace | Propósito | Skills & Ferramentas |
+|-----------|----------|---------------------|
+| `copy-room/` | Ideias + pesquisa → copys aprovadas. DR copy, voz da marca, avatar. | `/humanizer`, Web Search MCP |
+| `producao/` | Copys → peças construídas. Pipeline 4 etapas. | `/frontend-design`, `/webapp-testing`, `/pdf` |
+| `canais/` | Copy aprovada → publicada nas plataformas certas. | `/humanizer`, `/pptx`, plataforma-específico |
+
+Cada workspace tem seu próprio CONTEXT.md com instruções completas. Leia esse quando trabalhar no workspace, não este arquivo.
+
+---
+
+## Fluxo Entre Workspaces
 
 ```
-writing-room (voice + research → drafts)
-    ↓ final drafts copy to production/workflows/01-briefs/
-production (brief → spec → build → deliverable)
-    ↓ deliverables referenced by community/
-community (repurposes into newsletters, social, events)
+copy-room (pesquisa + voz + avatar → copys aprovadas)
+    ↓ copys finais copiadas para producao/workflows/01-briefs/
+producao (brief → spec → build → entregável)
+    ↓ entregáveis referenciados em canais/
+canais (repurposa para Instagram, Facebook, YouTube, Email, Blog)
 ```
-
-<!--
-TEACHING NOTE: This diagram appears in both CLAUDE.md and CONTEXT.md.
-That's intentional — CLAUDE.md shows it as part of the permanent map,
-CONTEXT.md shows it as part of routing context. The duplication is
-small (4 lines) and serves different readers (the always-loaded map
-vs. the task-specific router).
--->
