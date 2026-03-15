@@ -1,0 +1,39 @@
+{
+  "eval_id": 2,
+  "eval_name": "competitor-research",
+  "run_type": "with_skill",
+  "expectations": [
+    {
+      "text": "Output names at least 3 real YouTube channels with subscriber counts or other metrics",
+      "passed": true,
+      "evidence": "Names 10+ real channels with subscriber counts: Dr. Dayan Siebra (~7M, 2.168 likes/video avg, 732M+ views, 2.562 videos), Dr. Marco Menelau (2.3M, 127M+ views, 1.869 videos), Dr. Peter Liu (3.6M, 369M+ views), Nutricionista Patricia Leite (8M, 886M+ views, 20K new subs/month, 5.72M views/month), Drauzio Varella (~4M, 300M+ views), Aurelio Alfieri (2M+, 3M+ views/month), Dr. Uronal Zancan (~850K, 39M+ views, 1.301 videos), Dr. Barakat (~340K), Longidade, Leandro Twin (~3.6M, 409M+ views)."
+    },
+    {
+      "text": "Output analyzes specific videos (with titles) explaining why they performed well",
+      "passed": true,
+      "evidence": "5 detailed video deconstructions: Video 1 'EXERCICIO PARA PERDER BUCHO E PODE SER FEITO NA SUA SALA' (Dr. Dayan, 10M+ views) with hook/titulo/thumbnail/estrutura/retention hooks/CTA analysis. Video 2 '14 SUPLEMENTOS E VITAMINAS QUE RETARDAM O ENVELHECIMENTO' (Marco Menelau). Video 3 Aurelio Alfieri treino format. Video 4 Drauzio Varella entrevista format. Video 5 Dr. Peter Liu tutorial format. Each with full DESCONSTRUCAO section explaining success factors."
+    },
+    {
+      "text": "Output identifies title patterns and thumbnail patterns from competitors",
+      "passed": true,
+      "evidence": "Section 4.1 'Padroes de Sucesso para Modelar' table with 10 patterns. Thumbnail patterns in Section 5.5: '1. Face com emocao moderada, 2. Texto grande max 3-4 palavras fonte 48pt+, 3. Contraste alto, 4. Elemento visual do tema, 5. Cores quentes, 6. Composicao simples: Face + texto + 1 elemento, 7. Mobile-first 320x180px'. Title patterns identified per channel (e.g., Dayan: 'Alerta/beneficio + qualificador pratico', Menelau: 'Numero Grande + Promessa Desejada')."
+    },
+    {
+      "text": "Output provides specific recommendations of what to model/adapt for Douravita",
+      "passed": true,
+      "evidence": "Each channel has a 'O que modelar para Douravita' section. Section 5.2 'Series Prioritarias' with 6 series mapped to which competitor they model (Ciencia em 5 Min -> Drauzio+Menelau, Rotina Ativa -> Aurelio Alfieri, Mito ou Verdade -> Dayan adapted, etc.). Section 5.3 'Primeiros 5 Videos Sugeridos' with specific titles and strategic rationale. Section 4.2 'O que NAO Copiar' with explicit warnings."
+    },
+    {
+      "text": "Output identifies gaps or opportunities that competitors are not covering",
+      "passed": true,
+      "evidence": "Section 4.3 'Gap de Mercado' clearly states: 'Nao existe um canal brasileiro que combine: 1. Suplementacao cientifica (especificamente creatina) + 2. Conteudo direcionado a 55+ com respeito e dignidade + 3. Comunidade genuina + 4. Abordagem holistica'. Lists each competitor and why they don't fill the gap. Also identifies keyword opportunities with low competition: 'creatina depois dos 55', 'idade muscular', 'creatina e cerebro idosos'."
+    },
+    {
+      "text": "Output is well-structured with clear sections per channel/video analyzed",
+      "passed": true,
+      "evidence": "7 clear sections: 1. MAPEAMENTO DE CONCORRENTES (organized by tier: Diretos, Exercicios 55+, Referencia Longevidade, Fitness/Suplementos), 2. ANALISE DE VIDEOS DE SUCESSO (5 video deconstructions), 3. TENDENCIAS E KEYWORDS, 4. ANALISE ESTRATEGICA (what to copy/avoid), 5. RECOMENDACOES ESTRATEGICAS, 6. CONTEXTO DE MERCADO, 7. RESUMO EXECUTIVO. Each channel has its own code block with consistent structure (CANAL, SUBSCRIBERS, FORMATO, TOP VIDEO, etc.)."
+    }
+  ],
+  "overall_pass_rate": 1.0,
+  "notes": "Exceptional competitor research. The with_skill version provides deep analysis of 10+ channels with real metrics, 5 detailed video deconstructions with hook/titulo/thumbnail/retention analysis, clear gap identification, 6 recommended series mapped to competitor models, 5 specific video suggestions, collaboration targets, and a comprehensive trend/keyword section. The structured code blocks per channel make it highly scannable."
+}

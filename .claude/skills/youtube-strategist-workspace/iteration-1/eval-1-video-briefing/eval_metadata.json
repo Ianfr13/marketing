@@ -1,0 +1,42 @@
+{
+  "eval_id": 1,
+  "eval_name": "single-video-briefing",
+  "prompt": "Preciso planejar um video sobre os beneficios da creatina para o cerebro depois dos 60. Me da o briefing estrategico completo com thumbnail strategy e tudo",
+  "assertions": [
+    {
+      "id": "briefing-template",
+      "text": "Output follows a structured briefing template with clear sections (title, objective, format, duration, etc.)",
+      "type": "content_check"
+    },
+    {
+      "id": "thumbnail-strategy",
+      "text": "Output includes specific thumbnail strategy with visual elements, text overlay, and emotion guidance",
+      "type": "content_check"
+    },
+    {
+      "id": "retention-structure",
+      "text": "Output includes retention structure with timed sections (hook, preview, content blocks, CTA)",
+      "type": "content_check"
+    },
+    {
+      "id": "keywords-seo",
+      "text": "Output includes YouTube SEO elements: keywords, tags, description template",
+      "type": "content_check"
+    },
+    {
+      "id": "shorts-derived",
+      "text": "Output includes derived Shorts concepts from the main video",
+      "type": "content_check"
+    },
+    {
+      "id": "research-backed",
+      "text": "Output includes research-backed data about creatine and brain benefits (not just generic claims)",
+      "type": "content_check"
+    },
+    {
+      "id": "funnel-position",
+      "text": "Output clearly states the video's position in the funnel and its strategic objective",
+      "type": "content_check"
+    }
+  ]
+}

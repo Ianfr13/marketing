@@ -1,0 +1,23 @@
+{
+  "skill_name": "youtube-strategist",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "Quero comecar o canal YouTube da Douravita do zero. Pesquisa o que ta funcionando pra canais de saude 55+ e monta um plano de lancamento pro primeiro mes com calendario de videos",
+      "expected_output": "Research de concorrentes + arquitetura Hero-Hub-Help + calendario mensal com briefings + estrategia de Shorts",
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "Preciso planejar um video sobre os beneficios da creatina para o cerebro depois dos 60. Me da o briefing estrategico completo com thumbnail strategy e tudo",
+      "expected_output": "Briefing estrategico completo seguindo o template: titulo, camada, pilar, persona, objetivo, keywords, estrutura de retencao, thumbnail strategy, Shorts derivados, descricao YouTube",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Pesquisa os canais de saude e suplementos que estao bombando no YouTube Brasil e me mostra o que podemos modelar pra Douravita. Quero ver concorrentes, videos de sucesso, e o que a gente pode copiar de bom",
+      "expected_output": "Analise detalhada de 3-5 concorrentes com metricas, desconstrucao de videos de sucesso, e recomendacoes de modelagem adaptadas para Douravita",
+      "files": []
+    }
+  ]
+}

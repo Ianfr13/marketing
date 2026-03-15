@@ -1,0 +1,44 @@
+{
+  "eval_id": 1,
+  "eval_name": "single-video-briefing",
+  "run_type": "without_skill",
+  "expectations": [
+    {
+      "text": "Output follows a structured briefing template with clear sections (title, objective, format, duration, etc.)",
+      "passed": true,
+      "evidence": "Well-structured with clear sections: '1. Conceito Central do Video' (3 title options, Big Idea, Angulo Emocional), '2. Base Cientifica', '3. Estrutura do Roteiro (6-8 minutos)' with format/duration, '4. Thumbnail Strategy', '5. SEO e Distribuicao', '6. Metricas de Sucesso', '7. Reaproveitamento de Conteudo', '8. Riscos e Mitigacoes', '9. Checklist Pre-Producao', '10. Resumo Executivo'."
+    },
+    {
+      "text": "Output includes specific thumbnail strategy with visual elements, text overlay, and emotion guidance",
+      "passed": true,
+      "evidence": "Section 4 'Thumbnail Strategy' with 3 concepts: Conceito A 'Cerebro Iluminado' (rosto 60+ surpresa positiva, cerebro com brilho azul/dourado, texto 'CREATINA E O CEREBRO' bold branco, badge '60+' vermelho, fundo gradiente azul marinho -> preto, 1920x1080px), Conceito B 'Antes e Depois Mental' (split visual cerebro cinza vs colorido), Conceito C 'Numero Impactante' (11% gigante dourado). Includes ASCII layout diagrams and A/B/C test strategy."
+    },
+    {
+      "text": "Output includes retention structure with timed sections (hook, preview, content blocks, CTA)",
+      "passed": true,
+      "evidence": "Section 3 table with timed structure: 0:00-0:30 GANCHO ('Voce sabia que seu cerebro consome 20% de toda a energia do corpo?'), 0:30-1:30 PROBLEMA, 1:30-3:00 CIENCIA (analogia do gerador), 3:00-4:30 EVIDENCIAS, 4:30-5:30 APLICACAO, 5:30-6:30 DOURAVITA, 6:30-7:00 CTA. Each section has content description and objective."
+    },
+    {
+      "text": "Output includes YouTube SEO elements: keywords, tags, description template",
+      "passed": true,
+      "evidence": "Section 5 includes Tags Primarias (10 tags), Tags Long-Tail (5 tags), and a full 'Descricao Otimizada (Template)' with preview text, DESTAQUES DO VIDEO with timestamps, ESTUDOS CITADOS with link placeholders, FACA O QUIZ GRATUITO link, and hashtags. Also includes Cards and End Screens strategy."
+    },
+    {
+      "text": "Output includes derived Shorts concepts from the main video",
+      "passed": true,
+      "evidence": "Section 7 'Reaproveitamento de Conteudo' table includes 'Reels/Shorts (3x)' with content: 'Cortes: gancho, dado do 11%, analogia do gerador' at 30-60s each. Also includes Carrossel, Email, Post Blog, Story Series, and Podcast Clip derivations. While Shorts are mentioned, they lack individual titles and detailed structure compared to with_skill."
+    },
+    {
+      "text": "Output includes research-backed data about creatine and brain benefits (not just generic claims)",
+      "passed": true,
+      "evidence": "Section 2 'Base Cientifica' includes a table of 6 specific studies: Meta-analise 2024 Frontiers in Nutrition (PMC11275561), Revisao Sistematica Idosos Nutrition Reviews 2025 (Oxford Academic), Estudo Alzheimer Univ. Kansas (11% aumento creatina cerebral, 60-90 anos), Estudo Memoria Idosos 66-76 anos (PubMed 35984306), Modelo Animal Food Science 2025 (Wiley), and Eixo Musculo-Cerebro Frontiers 2025. Includes simplified mechanism analogy ('gerador reserva')."
+    },
+    {
+      "text": "Output clearly states the video's position in the funnel and its strategic objective",
+      "passed": true,
+      "evidence": "Header states: 'Pilar: Educacao Cientifica (30%)', 'Objetivo: Awareness + Autoridade Cientifica + Entrada no Funil'. Section 3 table shows funnel progression through video sections: 0:00-4:30 is education/authority building, 5:30-6:30 DOURAVITA is 'Conversao suave', 6:30-7:00 CTA is 'Captura de lead (quiz)'. Section 10 Resumo Executivo reinforces: 'alimentar o funil via quiz de idade muscular'."
+    }
+  ],
+  "overall_pass_rate": 1.0,
+  "notes": "Solid briefing that passes all assertions. Compared to with_skill: the without_skill version has stronger scientific references (6 specific studies with PubMed/DOI links in a table), better thumbnail ASCII diagrams, and a good risk mitigation table. However, it lacks the competitor research phase, algorithm strategy, community posts plan, detailed Shorts structure (individual titles/hooks), repurposing priority order, and playlist/end screen strategy that the with_skill version includes. The Shorts derivation is thinner — mentioned in a table row rather than with individual hooks and CTAs."
+}

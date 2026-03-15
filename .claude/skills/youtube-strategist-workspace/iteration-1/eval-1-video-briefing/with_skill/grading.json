@@ -1,0 +1,44 @@
+{
+  "eval_id": 1,
+  "eval_name": "single-video-briefing",
+  "run_type": "with_skill",
+  "expectations": [
+    {
+      "text": "Output follows a structured briefing template with clear sections (title, objective, format, duration, etc.)",
+      "passed": true,
+      "evidence": "Uses a highly structured briefing format with labeled sections: TITULO ('Creatina e Cerebro Depois dos 60: O que 680 Estudos Revelam'), ALTERNATIVAS (A/B), CAMADA (Hub), SERIE (Ciencia em 5 Min), PILAR (Educacao Cientifica 30%), PERSONA, OBJETIVO (Awareness + Engajamento), FUNIL (Topo -> Meio), KPI, KEYWORDS, TAGS (15), FORMATO, DURACAO (7-8 minutos). All in a clear block format."
+    },
+    {
+      "text": "Output includes specific thumbnail strategy with visual elements, text overlay, and emotion guidance",
+      "passed": true,
+      "evidence": "Dedicated 'THUMBNAIL STRATEGY' section with 3 variants: Variante A (rosto 60+ + cerebro estilizado com brilho, texto 'CEREBRO 60+' 48pt+, cores azul-escuro + dourado, emocao: Curiosidade + Esperanca), Variante B (cerebro dividido apagado/aceso + '680 ESTUDOS'), Variante C (pessoa 60+ sorrindo + 'SEGURO?'). Includes rules checklist (legivel 320x180px, contraste 4.5:1, max 4 palavras) and A/B testing plan."
+    },
+    {
+      "text": "Output includes retention structure with timed sections (hook, preview, content blocks, CTA)",
+      "passed": true,
+      "evidence": "Full timed retention structure: 0:00-0:05 HOOK ('Seu cerebro consome 20% de toda a energia...'), 0:05-0:30 PREVIEW + CREDIBILIDADE, 0:30-2:30 BLOCO 1 'O Cerebro Faminto', 2:30-4:30 BLOCO 2 'O que a Ciencia Descobriu', 4:30-5:30 BLOCO 3 'O Beneficio Que Ninguem Fala', 5:30-6:30 BLOCO 4 'Como Usar na Pratica', 6:30-7:30 BLOCO 5 'O que Voce Precisa Saber' (honestidade), 7:30-8:00 CTA FINAL."
+    },
+    {
+      "text": "Output includes YouTube SEO elements: keywords, tags, description template",
+      "passed": true,
+      "evidence": "Keywords section with Principal ('creatina cerebro idosos'), Secundarias (8 terms), plus opportunity and long-tail keywords. TAGS (15 listed). Full DESCRICAO YOUTUBE template with L1-2 preview lines, CORPO with bullet points, TIMESTAMPS (7 sections), LINKS (Quiz, Site, App, Comunidade), REFERENCIAS CIENTIFICAS (4 linked studies), and HASHTAGS."
+    },
+    {
+      "text": "Output includes derived Shorts concepts from the main video",
+      "passed": true,
+      "evidence": "Dedicated 'SHORTS DERIVADOS' section with 3 Shorts: Short 1 'Seu cerebro gasta 20% da sua energia' (45s) with hook visual, content outline, legendas SEMPRE, CTA. Short 2 '680 estudos sobre creatina e o cerebro' (30s). Short 3 'Creatina e Alzheimer: o que o estudo descobriu' (45s). Each with hook, content breakdown, and CTA."
+    },
+    {
+      "text": "Output includes research-backed data about creatine and brain benefits (not just generic claims)",
+      "passed": true,
+      "evidence": "Extensive research with specific studies: ISSN 2025 (680+ estudos, 12.800 participantes), Meta-analise 2024 Frontiers in Nutrition (melhora em memoria, atencao, velocidade), Estudo piloto Alzheimer 2025 (+11% creatina cerebral, melhora fluencia verbal), Revisao sistematica Nutrition Reviews 2025. Also cites market data ($484M 2024 -> $545M 2025, 118% search growth). All with URLs in Fontes section."
+    },
+    {
+      "text": "Output clearly states the video's position in the funnel and its strategic objective",
+      "passed": true,
+      "evidence": "Clearly stated: 'CAMADA: Hub | SERIE: Ciencia em 5 Min (expandido — episodio especial ~8 min)', 'PILAR: Educacao Cientifica (30%)', 'OBJETIVO: Awareness + Engajamento (posicionar Douravita como autoridade em creatina cognitiva 55+)', 'FUNIL: Topo -> Meio (educacao que gera confianca -> quiz de idade muscular)'. Also includes playlist positioning and end screen strategy."
+    }
+  ],
+  "overall_pass_rate": 1.0,
+  "notes": "Extremely thorough briefing. The with_skill version follows a clear multi-phase structure, includes competitor analysis as Phase 1, algorithm strategy as Phase 2, then the full briefing. Notable additions beyond assertions: COMMUNITY POSTS (3 posts timed around video), REPURPOSING plan (1 video -> 10+ pieces with priority order), PLAYLIST strategy, END SCREEN strategy, and OBSERVACOES ESTRATEGICAS with timing/seasonality analysis."
+}

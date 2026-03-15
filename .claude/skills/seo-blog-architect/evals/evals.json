@@ -1,0 +1,23 @@
+{
+  "skill_name": "seo-blog-architect",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Preciso de um artigo pro blog da Douravita sobre creatina e memoria. Nosso publico sao pessoas 55+ que estao comecando a esquecer coisas e ficam preocupadas. Quero algo que rankeia bem no Google mas que nao prometa cura — so educacao baseada em ciencia.",
+      "expected_output": "Artigo completo com: pesquisa de keywords, outline com word count, conteudo escrito com hook emocional, paragrafos curtos, citacoes de estudos, FAQ com schema markup, meta title/description, CTAs distribuidos, e links internos planejados. Tom acolhedor sem infantilizar.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Cria um outline SEO para um artigo comparativo: 'Creatina vs Whey Protein para Pessoas Acima de 55 Anos'. Preciso do content brief completo, outline com headings, e a estrategia de links internos.",
+      "expected_output": "Content brief com keyword principal, keywords secundarias, persona alvo, pilar de conteudo. Outline detalhado com H1/H2/H3 e word count por secao. Tabela comparativa. FAQ section. Estrategia de links internos com anchor text variado. Meta title e description.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Escreve um blog post estilo depoimento/caso de estudo. A historia e da Dona Marcia, 63 anos, que comecou a tomar creatina e fazer caminhada 3x por semana. Em 12 semanas ela recuperou forca nas pernas e voltou a subir escadas sem cansaco. Quero que rankeia para 'creatina resultados idosos'.",
+      "expected_output": "Artigo no formato estudo de caso com: hook emocional (nao generico), estrutura Antes/Mudanca/Resultado, citacoes da Marcia, conexao com ciencia, FAQ, schema markup Article, meta tags, CTAs contextuais apontando para quiz. Tom empoderador sem exagero.",
+      "files": []
+    }
+  ]
+}

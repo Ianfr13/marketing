@@ -1,0 +1,39 @@
+{
+  "eval_id": 2,
+  "eval_name": "competitor-research",
+  "run_type": "without_skill",
+  "expectations": [
+    {
+      "text": "Output names at least 3 real YouTube channels with subscriber counts or other metrics",
+      "passed": true,
+      "evidence": "Names 10+ real channels organized by tier: Tier 1 Giants — Dr. Dayan Siebra (~7M), Nutricionista Patricia Leite (~7M), Dr. Drauzio Varella (~4M), Carol Borba (~6M), Exercicio em Casa (~4M), Dr. Marco Menelau (~2.3M), Dr. Ajuda (~2M). Tier 2 — Dr. Vitor Azzini (~500K), Dr. Barakat (~340K), Leandro Twin (~3M+), Dr. Peter Liu (~1M+). Tier 3 — Canal 60+ (UFSCar), Ativen, Longidade, Tsunami 60+, NAMU, Francisquinha Alves. Tier 4 Brands — Growth Suplementos (636K engagements/month), Iridium Labs (Creatina Senior Pro)."
+    },
+    {
+      "text": "Output analyzes specific videos (with titles) explaining why they performed well",
+      "passed": false,
+      "evidence": "Section 2 'VIDEOS DE SUCESSO' describes 6 FORMAT TYPES (e.g., 'X Coisas que Voce NAO Sabia', 'Pare de Tomar [Suplemento] ERRADO', 'Q&A Medico') with examples and why they work, but does NOT analyze specific real videos with actual titles and view counts. The examples given are hypothetical/templated (e.g., '5 coisas que voce nao sabia sobre creatina apos os 50') rather than actual videos from the channels. The closest is mentioning Dr. Dayan's channel having 'videos sobre pontos de pressao e remedios naturais — varios com 5M+ views' but without specific video titles analyzed."
+    },
+    {
+      "text": "Output identifies title patterns and thumbnail patterns from competitors",
+      "passed": true,
+      "evidence": "Section 4.3 'Thumbnails & Titulos que Funcionam' identifies 5 thumbnail patterns (rosto expressivo, texto grande max 5 palavras, contraste alto, imagem do produto, setas/circulos) and 5 title patterns (Numero + Beneficio, Pergunta Provocativa, Alerta/Urgencia, Resultado Especifico, Desmistificacao) with specific examples for each. Also per-channel patterns in Section 1 (e.g., Dayan: 'VOCE PRECISA SABER', 'PARE DE COMER ISSO', numeros + urgencia')."
+    },
+    {
+      "text": "Output provides specific recommendations of what to model/adapt for Douravita",
+      "passed": true,
+      "evidence": "Sections 3.1-3.6 provide per-channel modeling recommendations: From Dayan (serie diaria, integrar educacao sobre creatina), From Drauzio (transparencia radical, formato 'Douravita Explica'), From Ativen (posicionamento identico, conteudo COM membros), From Growth (programa Embaixadores, selo qualidade), From Leandro Twin (serie '1 Dica por Dia'), From Iridium Labs (diferenciar pelo ecossistema). Section 4 provides content strategy, series recommendations, and weekly calendar."
+    },
+    {
+      "text": "Output identifies gaps or opportunities that competitors are not covering",
+      "passed": true,
+      "evidence": "Section 5.1 'Gaps no Mercado' identifies 5 gaps: 1. 'Nenhum canal grande fala ESPECIFICAMENTE de creatina para 55+', 2. 'Falta de marca de suplemento com COMUNIDADE no YouTube', 3. 'Conteudo feito COM vs feito PARA idosos', 4. 'Angulo cognicao + creatina quase inexplorado', 5. 'Prevencao de quedas via forca muscular'. Each with explanation of why it's an opportunity."
+    },
+    {
+      "text": "Output is well-structured with clear sections per channel/video analyzed",
+      "passed": true,
+      "evidence": "8 clear sections: 1. MAPA DE CONCORRENTES (4 tiers), 2. VIDEOS DE SUCESSO (6 format types), 3. O QUE DOURAVITA PODE COPIAR/MODELAR (6 subsections per channel), 4. ESTRATEGIA DE CONTEUDO RECOMENDADA, 5. OPORTUNIDADES DE MERCADO, 6. BENCHMARKS E METRICAS, 7. PLANO DE ACAO IMEDIATO (4 phases), 8. RESUMO EXECUTIVO. Channels are organized in tables by tier with consistent columns."
+    }
+  ],
+  "overall_pass_rate": 0.833,
+  "notes": "Strong research output with excellent channel coverage (4-tier organization) and practical recommendations. The main weakness is the video analysis assertion — while format types are well-described with hypothetical examples, the output does not deconstruct specific real videos with actual titles, view counts, and detailed hook/structure/retention analysis as the with_skill version does. The gap analysis and modeling recommendations are solid. Market data is included (US$4.62B market, 9.5% growth). The 4-phase action plan adds practical value."
+}

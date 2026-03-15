@@ -1,0 +1,37 @@
+{
+  "eval_id": 2,
+  "eval_name": "competitor-research",
+  "prompt": "Pesquisa os canais de saude e suplementos que estao bombando no YouTube Brasil e me mostra o que podemos modelar pra Douravita. Quero ver concorrentes, videos de sucesso, e o que a gente pode copiar de bom",
+  "assertions": [
+    {
+      "id": "real-channels",
+      "text": "Output names at least 3 real YouTube channels with subscriber counts or other metrics",
+      "type": "content_check"
+    },
+    {
+      "id": "video-analysis",
+      "text": "Output analyzes specific videos (with titles) explaining why they performed well",
+      "type": "content_check"
+    },
+    {
+      "id": "title-patterns",
+      "text": "Output identifies title patterns and thumbnail patterns from competitors",
+      "type": "content_check"
+    },
+    {
+      "id": "modeling-recommendations",
+      "text": "Output provides specific recommendations of what to model/adapt for Douravita",
+      "type": "content_check"
+    },
+    {
+      "id": "gaps-identified",
+      "text": "Output identifies gaps or opportunities that competitors are not covering",
+      "type": "content_check"
+    },
+    {
+      "id": "structured-output",
+      "text": "Output is well-structured with clear sections per channel/video analyzed",
+      "type": "quality_check"
+    }
+  ]
+}

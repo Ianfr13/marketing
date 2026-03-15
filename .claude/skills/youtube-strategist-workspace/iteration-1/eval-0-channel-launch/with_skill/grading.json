@@ -1,0 +1,39 @@
+{
+  "eval_id": 0,
+  "eval_name": "channel-launch-strategy",
+  "run_type": "with_skill",
+  "expectations": [
+    {
+      "text": "Output includes real competitor research with actual YouTube channel names and data",
+      "passed": true,
+      "evidence": "Includes detailed profiles of real channels: SeniorShape Fitness (624K subs), Senior Fitness With Meredith (121K subs), Eldergym Senior Fitness (52K subs), Exercicios para 50+ (1M+ subs), SOU MAIS 50 (435K+ subs), Longidade, Dr. Peter Attia (445K+), Dr. Gabrielle Lyon — all with subscriber counts, posting frequency, and content analysis."
+    },
+    {
+      "text": "Output uses Hero-Hub-Help framework (or equivalent 3-tier content architecture)",
+      "passed": true,
+      "evidence": "Explicitly uses Hero-Hub-Help framework in 'FASE 3: ARQUITETURA HERO-HUB-HELP (Mes 1)' with distribution: Hub 55% (6-8 videos), Help 35% (4-5 videos), Hero 10% (1 video), plus Shorts. Each video in the calendar is labeled with its layer (e.g., '[Hero] Voce Nao e Invisivel', '[Hub] Ciencia em 5 Min #1', '[Help] Creatina para Quem Tem Mais de 55')."
+    },
+    {
+      "text": "Output includes a concrete weekly/monthly calendar with specific video titles and dates",
+      "passed": true,
+      "evidence": "Full 4-week calendar with specific video titles per day: Week 1 (SEG: 'Voce Nao e Invisivel — Manifesto Douravita', QUA: 'O que Acontece com seus Musculos Depois dos 50', SEX: 'Creatina para Quem Tem Mais de 55: Seguro ou Perigoso?'), Week 2, Week 3, Week 4 all with specific titles, pilars, durations, and community posts per day."
+    },
+    {
+      "text": "Output includes YouTube Shorts strategy as part of the plan",
+      "passed": true,
+      "evidence": "Dedicated 'FASE 6: ESTRATEGIA DE SHORTS (Mes 1)' section showing how each long-form generates 2 Shorts, with rules (legendas SEMPRE, 30-60s sweet spot, primeiros 2s gancho visual), types (dado surpreendente, mito rapido, dica pratica), and 3-4 Shorts per week planned. Specific Short titles included in the weekly calendar."
+    },
+    {
+      "text": "Output respects Douravita brand guidelines: tone is respectful, no infantilizing, science-based, targets 55+",
+      "passed": true,
+      "evidence": "Throughout the document: 'Confianca > curiosidade para esse publico', 'Reconhecer limitacoes sem diminuir a pessoa', accessibility checklist ('Legendas em TODOS os videos', 'Fonte grande', 'Ritmo de fala pausado'), video model notes like 'Tom de empoderamento (NAO motivacional generico)', and SOU MAIS 50 insight: 'publico 55+ brasileiro quer se ver representado com dignidade, nao como coitadinhos'."
+    },
+    {
+      "text": "Output is actionable — someone could start executing this plan immediately without needing additional planning",
+      "passed": true,
+      "evidence": "Includes pre-launch checklist, complete 4-week calendar with specific video titles/dates/durations/pilars, thumbnail templates per series, retention structure template, community post calendar, production workflow, repurposing guide, KPIs with specific numbers (500-1000 inscritos, 10K-25K views), and 3 full strategic briefings for priority videos ready to produce."
+    }
+  ],
+  "overall_pass_rate": 1.0,
+  "notes": "Exceptionally comprehensive output. The with_skill version uses the structured 10-phase framework, includes the Hero-Hub-Help architecture explicitly, provides 3 full video briefings, and has a detailed accessibility checklist. The research covers both international and Brazilian channels with real data."
+}
