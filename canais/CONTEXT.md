@@ -49,6 +49,9 @@ canais/
 | `/humanizer` | Todos os formatos | **Antes de publicar qualquer coisa.** Inegociável. O canal é o rosto público da Douravita. |
 | `/pptx` | Carrosséis/eventos | Quando a peça for deck de apresentação ou carrossel de slides |
 | Firecrawl CLI | Instagram, Facebook | Checar tendências de saúde, verificar dado, pesquisar concorrente |
+| `youtube-strategist` | YouTube | Planejamento estratégico de canal e vídeos. Entrega briefings em `conteudo/youtube/yt-[slug].md`. Não escreve roteiros — passar para `vsl-copywriting` depois. |
+| `seo-blog-architect` | Blog | Criar artigos de blog com SEO + GEO (visibilidade em LLMs). Input: copy de `../copy-room/final/`. Output: `conteudo/blog/[slug]-final.md`. |
+| `analytics-tracking` | Todos | Medir performance do conteúdo publicado. Configurar eventos GA4 por canal. |
 
 ### Integrações Ativas
 

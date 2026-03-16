@@ -458,3 +458,41 @@ Para deep dives em areas especificas, consulte:
 | `references/thumbnail-retention.md` | Psicologia de thumbnails, design principles, retention engineering, hooks |
 | `references/analytics-benchmarks.md` | Metricas detalhadas, benchmarks por nicho, como ler retention graphs |
 | `references/growth-tactics.md` | Colaboracoes, repurposing workflows, A/B testing, playlists, community |
+
+---
+
+## Integracao com o Repositorio Douravita
+
+### Onde Salvar os Outputs
+
+| Tipo de Output | Destino | Padrao de Nome |
+|----------------|---------|----------------|
+| Briefing estrategico de video | `canais/conteudo/youtube/` | `yt-[slug].md` |
+| Calendario editorial | `canais/docs/calendario.md` | Adicionar secao YouTube |
+| Research de concorrentes | `canais/conteudo/youtube/` | `yt-research-[YYYY-MM-DD].md` |
+| Planejamento de serie/playlist | `canais/conteudo/youtube/` | `yt-serie-[nome].md` |
+
+### Proximo Passo: Script do Video
+
+Esta skill entrega o **briefing estrategico** — nao o roteiro. Fluxo completo:
+
+```
+youtube-strategist → briefing em canais/conteudo/youtube/yt-[slug].md
+    ↓
+vsl-copywriting → roteiro em copy-room/rascunhos/[produto]-vsl-rascunho.md
+    ↓ /humanizer
+copy-room/final/[produto]-vsl-final.md
+    ↓
+canais/conteudo/youtube/yt-[slug].md (versao final para publicar)
+```
+
+### Referencias no Repositorio
+
+| O Que Precisa | Onde Esta |
+|---------------|-----------|
+| Tom de voz da marca | `copy-room/docs/voz.md` |
+| Perfis dos avatares (Maria Helena, Marcos) | `copy-room/docs/avatar.md` |
+| Specs tecnicas do YouTube (formato, dimensoes, limites) | `canais/docs/plataformas.md` |
+| Calendario editorial e cadencia | `canais/docs/calendario.md` |
+| Identidade visual (cores, fontes para thumbnails) | `producao/docs/design-system.md` |
+| Logos e assets graficos | `brand/logos/` e `brand/elementos/` |

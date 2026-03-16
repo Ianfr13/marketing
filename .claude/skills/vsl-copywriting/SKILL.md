@@ -176,3 +176,48 @@ Quando o usuario usar vsl-research antes:
 3. **Ler o briefing** antes de comecar
 4. **Confirmar** elementos com usuario
 5. **Usar como base** para preencher templates
+
+---
+
+## Contexto Douravita
+
+Quando aplicado a Douravita, esta skill opera dentro do repositorio de marketing:
+
+### Referencias Obrigatorias Antes de Escrever
+
+| Documento | Onde Esta | Por Que Ler |
+|-----------|-----------|-------------|
+| Tom de voz | `copy-room/docs/voz.md` | Regras duras da marca. O que nunca dizer. |
+| Avatares | `copy-room/docs/avatar.md` | Maria Helena (62) e Marcos Oliveira (58) — quem voce esta escrevendo |
+| Objecoes | `copy-room/docs/objecoes.md` | O que vai impedir a conversao e como quebrar cada objecao |
+
+### Onde Salvar os Outputs
+
+| Status | Destino | Padrao de Nome |
+|--------|---------|----------------|
+| Rascunho | `copy-room/rascunhos/` | `[produto]-vsl-rascunho.md` |
+| Em revisao | `copy-room/rascunhos/` | `[produto]-vsl-revisao.md` |
+| Final | `copy-room/final/` | `[produto]-vsl-final.md` |
+| Pronto para producao | Copiar para `producao/workflows/01-briefs/` | `[produto]-vsl.md` |
+
+**Antes de mover para `final/`:** Rodar `/humanizer` na copy completa. Inegociavel.
+
+### Regras de Voz Douravita (resumo critico)
+
+- Tom = curiosidade, NUNCA medo. "Declinio silencioso" VIOLA a marca.
+- Numeros sem fonte = blocker critico. SEMPRE cite universidade + ano.
+- Garantia = 30 dias (nao 90).
+- 90% educacao, 10% oferta sutil.
+- Nunca: "idoso", "terceira idade", "velhice". Use "voce", "pessoa experiente", "adulto ativo".
+
+### Integracao com YouTube Strategist
+
+Se a VSL for para YouTube (roteiro de video de vendas):
+
+```
+youtube-strategist → briefing em canais/conteudo/youtube/yt-[slug].md
+    ↓
+vsl-copywriting (esta skill) → roteiro em copy-room/rascunhos/[produto]-vsl-rascunho.md
+    ↓ /humanizer
+copy-room/final/[produto]-vsl-final.md
+```

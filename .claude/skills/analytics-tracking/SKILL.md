@@ -288,20 +288,47 @@ dataLayer.push({
 
 ## Tool Integrations
 
-For implementation, see the [tools registry](../../tools/REGISTRY.md). Key analytics tools:
+Ferramentas principais para a Douravita:
 
-| Tool | Best For | MCP | Guide |
-|------|----------|:---:|-------|
-| **GA4** | Web analytics, Google ecosystem | ✓ | [ga4.md](../../tools/integrations/ga4.md) |
-| **Mixpanel** | Product analytics, event tracking | - | [mixpanel.md](../../tools/integrations/mixpanel.md) |
-| **Amplitude** | Product analytics, cohort analysis | - | [amplitude.md](../../tools/integrations/amplitude.md) |
-| **PostHog** | Open-source analytics, session replay | - | [posthog.md](../../tools/integrations/posthog.md) |
-| **Segment** | Customer data platform, routing | - | [segment.md](../../tools/integrations/segment.md) |
+| Tool | Best For | Status |
+|------|----------|--------|
+| **GA4** | Analytics principal — conversoes, funil, trafego organico | Ativo |
+| **GTM** | Gerenciar tags sem mexer no codigo. Use a skill `gtm` para configurar. | Ativo |
 
 ---
 
-## Related Skills
+## Contexto Douravita
 
-- **ab-test-setup**: For experiment tracking
-- **seo-audit**: For organic traffic analysis
-- **page-cro**: For conversion optimization (uses this data)
+### Onde Este Trabalho Se Encaixa no Repositorio
+
+| Tarefa | Input | Output | Destino |
+|--------|-------|--------|---------|
+| Planejar tracking de landing page | Brief em `producao/workflows/01-briefs/` | Tracking plan | `producao/docs/` ou dentro da spec em `producao/workflows/02-specs/` |
+| Rastrear conversoes de canal | Conteudo em `canais/conteudo/` | Tracking plan por canal | `canais/docs/` |
+| Medir performance de blog | Artigos em `canais/conteudo/blog/` | Eventos de leitura/CTA | Parte do spec do artigo |
+
+### Eventos Prioritarios para a Douravita
+
+| Evento | Trigger | Propriedades |
+|--------|---------|--------------|
+| `cta_clicked` | Click em qualquer CTA | `button_text`, `page_location`, `canal` |
+| `quiz_started` | Inicio do quiz de idade muscular | `source_page` |
+| `quiz_completed` | Conclusao do quiz | `result_tier` (S/A/B/C/D), `source_page` |
+| `product_page_viewed` | Visualizacao da pagina de creatina | `source`, `utm_campaign` |
+| `purchase_initiated` | Click em "comprar" | `product`, `price` |
+| `purchase_completed` | Confirmacao de compra | `product`, `value`, `source` |
+| `article_read` | 80%+ de scroll em artigo do blog | `article_slug`, `reading_time` |
+| `lead_captured` | Submissao de formulario/email | `form_type`, `source_page` |
+
+### Integracao com Pipeline de Producao
+
+Quando uma landing page nova eh construida em `producao/workflows/03-builds/`:
+1. Definir eventos de conversao no tracking plan
+2. Implementar dataLayer pushes no HTML
+3. Configurar tags no GTM (usar skill `gtm`)
+4. Validar em Preview Mode antes de ir para `producao/workflows/04-output/`
+
+### Related Skills
+
+- **gtm**: Para configurar tags, triggers e variaveis no GTM (execucao do tracking plan)
+- **seo-blog-architect**: Blog posts precisam de tracking de leitura e CTAs (ver Fase 8 da skill)

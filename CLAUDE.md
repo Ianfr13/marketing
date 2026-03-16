@@ -178,11 +178,9 @@ Os arquivos CONTEXT.md de cada workspace dizem o que carregar para cada tarefa. 
 | Playwright | CLI | producao: testes de landing page em mobile |
 | Firecrawl | CLI | copy-room: pesquisa de concorrente, extração de referências |
 
-### MCPs (Model Context Protocol)
+---
+# System CLIs Available
 
-| Ferramenta | MCP | Usado Em |
-|------------|-----|---------|
-| Resend | Oficial (`npx resend-mcp`) | canais: envio de email, sequências, broadcasts |
-| Rocket.Chat | Community | interno: notificações de pipeline, aprovações |
-| Postpone | API GraphQL (sem MCP oficial) | canais: agendamento Instagram, Facebook e outros |
-| Web Search | Firecrawl/nativo | copy-room: pesquisa, canais: tendências |
+The following CLI tools are pre-installed. Full docs are in `.claude/cli-docs/` and available as slash commands.
+
+Installed: ai-context cli-anything-infisical cli-anything-railway gh playwright supabase 

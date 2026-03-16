@@ -55,12 +55,8 @@ Um rascunho vira `revisao` quando está estruturalmente completo. Vira `final` q
 |-------------------|-------------|------|
 | `/humanizer` | **Antes de qualquer copy ir para `final/`**. Inegociável. | Roda na copy completa. Aplica sugestões. Re-checa `voz.md` depois. |
 | Web Search MCP | **Fase de pesquisa.** Quando o ângulo precisa de dados, estudos ou validação científica. | O agente pesquisa autonomamente. Forneça termos ou deixe derivar do produto. |
-
-### Skills que Podem Ser Plugadas Aqui
-
-- **SEO skill** — checar densidade de keyword, meta description, estrutura de headings para artigos de blog
-- **Fact-check skill** — validar claims científicas sobre suplementos antes de publicar
-- **Tradução** — se escalarmos para mercado hispânico ou inglês
+| `vsl-copywriting` | **Scripts de VSL** (Video Sales Letters e roteiros de vídeo de vendas). | Ler `voz.md` + `avatar.md` + `objecoes.md` antes. Salvar rascunho em `rascunhos/[produto]-vsl-rascunho.md`. |
+| `seo-blog-architect` | **Artigos de blog** que precisam rankear no Google e ser citados por LLMs. | Lê `voz.md` + `estilo.md`. Output final vai para `final/[slug]-final.md` e depois para `../canais/conteudo/blog/`. |
 
 ---
 

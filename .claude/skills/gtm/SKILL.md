@@ -362,10 +362,64 @@ The GTM MCP server provides **19 tools** via mcp-router:
 
 ## Related Skills
 
-- Use [[google-analytics]] for GA4 data analysis and reporting
-- Use [[posthog-analytics]] for product analytics alternative
-- Use [[frontend-developer-skill]] for implementing data layer
-- Use [[code-reviewer-skill]] for reviewing GTM configurations
+- `analytics-tracking`: Para planejar O QUE rastrear antes de configurar o GTM
+- `seo-blog-architect`: Blog posts precisam de tracking de scroll/leitura/CTA
+
+---
+
+## Contexto Douravita
+
+### Onde Este Trabalho Se Encaixa no Repositorio
+
+| Tarefa | Quando Acionar | Output |
+|--------|---------------|--------|
+| Setup inicial de GTM | Nova landing page em `producao/workflows/03-builds/` | Container configurado + snippet instalado |
+| Adicionar evento de conversao | Apos tracking plan definido pela skill `analytics-tracking` | Tags/triggers/variaveis publicados |
+| Instrumentar blog | Artigo publicado em `canais/conteudo/blog/` | Eventos de scroll, CTA click, leitura |
+
+### Eventos Prioritarios para Configurar
+
+| Evento | Tipo de Tag | Trigger |
+|--------|-------------|---------|
+| `cta_clicked` | GA4 Event | Click em elementos com classe `.cta` ou atributo `data-cta` |
+| `quiz_started` | GA4 Event + Meta Event | Custom Event do dataLayer |
+| `quiz_completed` | GA4 Event + Meta Conversion | Custom Event com propriedades de tier |
+| `purchase_completed` | GA4 + Meta + Ads Conversion | Custom Event na pagina de obrigado |
+| `article_read` | GA4 Event | Scroll Depth 80% em paginas `/blog/*` |
+| `lead_captured` | GA4 + Meta Event | Form Submit trigger |
+
+### Convencoes de Nomenclatura Douravita
+
+Usar o padrao `<plataforma> - <tipo> - <descricao>`:
+
+```
+Tags:
+  GA4 - Config - All Pages
+  GA4 - Event - CTA Clicked
+  Meta - Purchase Conversion
+  Ads - Lead Conversion
+
+Triggers:
+  CE - quiz_completed
+  CE - purchase_completed
+  Click - CTA Button
+  Scroll - 80% Blog Posts
+
+Variaveis:
+  Constant - GA4 Measurement ID
+  DLV - Quiz Result Tier
+  DLV - Product Name
+  JS - Page Type
+```
+
+### Pipeline de Producao
+
+Quando uma landing page passa de `03-builds/` para `04-output/`, o GTM deve estar:
+- [ ] Container instalado no HTML (`<head>` + `<body>`)
+- [ ] GA4 Configuration tag ativa em todas as paginas
+- [ ] Eventos de conversao configurados e testados em Preview Mode
+- [ ] Meta Pixel instalado (se aplicavel a campanha)
+- [ ] Versao publicada com descricao detalhada
 
 ## Tools & Technologies
 

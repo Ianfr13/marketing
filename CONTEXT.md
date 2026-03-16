@@ -34,9 +34,9 @@ Hub central de marketing da Douravita. Quatro workspaces isolados cobrindo todo 
 | Workspace | Propósito | Skills & Ferramentas |
 |-----------|----------|---------------------|
 | `brand/` | Assets oficiais de identidade visual. Logos, fontes, cores. | — |
-| `copy-room/` | Ideias + pesquisa → copys aprovadas. DR copy, voz da marca, avatar. | `/humanizer`, Web Search MCP |
-| `producao/` | Copys → peças construídas. Pipeline 4 etapas. | `/frontend-design`, `/webapp-testing`, `/pdf` |
-| `canais/` | Copy aprovada → publicada nas plataformas certas. | `/humanizer`, `/pptx`, plataforma-específico |
+| `copy-room/` | Ideias + pesquisa → copys aprovadas. DR copy, voz da marca, avatar. | `/humanizer`, `vsl-copywriting`, `seo-blog-architect`, Web Search MCP |
+| `producao/` | Copys → peças construídas. Pipeline 4 etapas. | `/frontend-design`, `/webapp-testing`, `/pdf`, `analytics-tracking`, `gtm` |
+| `canais/` | Copy aprovada → publicada nas plataformas certas. | `/humanizer`, `/pptx`, `youtube-strategist`, `seo-blog-architect`, `analytics-tracking` |
 
 Cada workspace tem seu próprio CONTEXT.md com instruções completas. Leia esse quando trabalhar no workspace, não este arquivo.
 
