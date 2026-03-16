@@ -479,9 +479,9 @@ Esta skill entrega o **briefing estrategico** — nao o roteiro. Fluxo completo:
 ```
 youtube-strategist → briefing em canais/conteudo/youtube/yt-[slug].md
     ↓
-vsl-copywriting → roteiro em copy-room/rascunhos/[produto]-vsl-rascunho.md
+vsl-copywriting → roteiro em briefing/rascunhos/[produto]-vsl-rascunho.md
     ↓ /humanizer
-copy-room/final/[produto]-vsl-final.md
+briefing/final/[produto]-vsl-final.md
     ↓
 canais/conteudo/youtube/yt-[slug].md (versao final para publicar)
 ```
@@ -490,8 +490,8 @@ canais/conteudo/youtube/yt-[slug].md (versao final para publicar)
 
 | O Que Precisa | Onde Esta |
 |---------------|-----------|
-| Tom de voz da marca | `copy-room/docs/voz.md` |
-| Perfis dos avatares (Maria Helena, Marcos) | `copy-room/docs/avatar.md` |
+| Tom de voz da marca | `briefing/docs/voz.md` |
+| Perfis dos avatares (Maria Helena, Marcos) | `briefing/docs/avatar.md` |
 | Specs tecnicas do YouTube (formato, dimensoes, limites) | `canais/docs/plataformas.md` |
 | Calendario editorial e cadencia | `canais/docs/calendario.md` |
 | Identidade visual (cores, fontes para thumbnails) | `producao/docs/design-system.md` |

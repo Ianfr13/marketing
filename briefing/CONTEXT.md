@@ -22,7 +22,7 @@ Onde ideias viram copys de alta conversão. Alguém traz um produto, ângulo ou 
 ## Estrutura de Pastas
 
 ```
-copy-room/
+briefing/
 ├── CONTEXT.md            ← Você está aqui
 ├── docs/                 ← Docs de referência (carregar por tarefa)
 │   ├── voz.md            ← Tom, personalidade e regras duras da Douravita

@@ -31,7 +31,7 @@ douravita-marketing/
 │   ├── fontes/                      ← Sora (variável + pesos estáticos)
 │   └── paleta/                      ← PDF da paleta oficial
 │
-├── copy-room/                       ← Escrever copys, artigos, emails, scripts
+├── briefing/                       ← Escrever copys, artigos, emails, scripts
 │   ├── CONTEXT.md
 │   ├── docs/
 │   │   ├── voz.md                   ← Voz da marca Douravita (regras duras)
@@ -75,13 +75,13 @@ douravita-marketing/
 
 | Quero... | Ir para |
 |----------|---------|
-| **Escrever copy de anúncio** | `copy-room/CONTEXT.md` |
-| **Escrever email de vendas** | `copy-room/CONTEXT.md` |
-| **Escrever artigo de blog** | `copy-room/CONTEXT.md` |
-| **Escrever script VSL** | `copy-room/CONTEXT.md` |
-| **Entender a voz da Douravita** | `copy-room/docs/voz.md` |
-| **Entender o avatar** | `copy-room/docs/avatar.md` |
-| **Saber as objeções do público** | `copy-room/docs/objecoes.md` |
+| **Escrever copy de anúncio** | `briefing/CONTEXT.md` |
+| **Escrever email de vendas** | `briefing/CONTEXT.md` |
+| **Escrever artigo de blog** | `briefing/CONTEXT.md` |
+| **Escrever script VSL** | `briefing/CONTEXT.md` |
+| **Entender a voz da Douravita** | `briefing/docs/voz.md` |
+| **Entender o avatar** | `briefing/docs/avatar.md` |
+| **Saber as objeções do público** | `briefing/docs/objecoes.md` |
 | **Construir landing page** | `producao/CONTEXT.md` |
 | **Gerar spec de build** | `producao/workflows/CONTEXT.md` |
 | **Criar post para Instagram** | `canais/CONTEXT.md` |
@@ -97,7 +97,7 @@ douravita-marketing/
 ```
 brand (logos, fontes, cores → referenciado por todos os workspaces)
     ↓ assets visuais usados em producao e canais
-copy-room (voz + avatar + objeções → copys aprovadas)
+briefing (voz + avatar + objeções → copys aprovadas)
     ↓ copys finais vão para producao/workflows/01-briefs/
 producao (brief → spec → build → entregável)
     ↓ entregáveis são referenciados por canais/
@@ -126,9 +126,9 @@ canais (repurposa copy e entregáveis para cada plataforma)
 
 ## Regras de Alocação de Arquivos
 
-### Copy-Room
-- **Rascunhos:** `copy-room/rascunhos/[slug]-[status].md`
-- **Aprovados:** `copy-room/final/[slug]-final.md`
+### Briefing
+- **Rascunhos:** `briefing/rascunhos/[slug]-[status].md`
+- **Aprovados:** `briefing/final/[slug]-final.md`
 - **Pronto para produção:** Copiar para `producao/workflows/01-briefs/`
 
 ### Pipeline de Produção
@@ -152,7 +152,7 @@ canais (repurposa copy e entregáveis para cada plataforma)
 **Cada workspace é isolado.** Não carregue tudo.
 
 - Escrevendo copy de anúncio? → Carregue `voz.md` + `avatar.md` + `objecoes.md`. Pule producao inteiro.
-- Construindo landing page? → Carregue `producao/docs/`. Pule copy-room docs.
+- Construindo landing page? → Carregue `producao/docs/`. Pule briefing docs.
 - Criando post de Instagram? → Carregue `canais/docs/plataformas.md`. Puxe `voz.md` se precisar de referência de tom.
 
 Os arquivos CONTEXT.md de cada workspace dizem o que carregar para cada tarefa. Confie neles.
@@ -165,7 +165,7 @@ Os arquivos CONTEXT.md de cada workspace dizem o que carregar para cada tarefa. 
 
 | Skill | Usado Em |
 |-------|---------|
-| `/humanizer` | copy-room (revisão), canais (antes de publicar) |
+| `/humanizer` | briefing (revisão), canais (antes de publicar) |
 | `/frontend-design` | producao (Stage 03: builds de landing pages) |
 | `/pdf` | producao (Stage 04: geração de PDFs/relatórios) |
 | `/pptx` | canais (apresentações, eventos) |
@@ -176,11 +176,11 @@ Os arquivos CONTEXT.md de cada workspace dizem o que carregar para cada tarefa. 
 | Ferramenta | Tipo | Usado Em |
 |------------|------|---------|
 | Playwright | CLI | producao: testes de landing page em mobile |
-| Firecrawl | CLI | copy-room: pesquisa de concorrente, extração de referências |
+| Firecrawl | CLI | briefing: pesquisa de concorrente, extração de referências |
 
 ---
 # System CLIs Available
 
 The following CLI tools are pre-installed. Full docs are in `.claude/cli-docs/` and available as slash commands.
 
-Installed: ai-context cli-anything-infisical cli-anything-railway gh playwright supabase 
+Installed: ai-context cli-anything-infisical cli-anything-railway cloudflared gh gws playwright supabase wrangler

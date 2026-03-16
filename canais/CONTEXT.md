@@ -2,7 +2,7 @@
 
 ## O Que É Esse Workspace
 
-O hub de distribuição. Copys aprovadas da copy-room e entregáveis da producao são adaptados e publicados nos canais certos, no formato certo, com o tom certo para cada plataforma.
+O hub de distribuição. Copys aprovadas da briefing e entregáveis da producao são adaptados e publicados nos canais certos, no formato certo, com o tom certo para cada plataforma.
 
 Canais atuais: **Instagram, Facebook**
 Canais em expansão: **YouTube, E-mail, Blog**
@@ -13,11 +13,11 @@ Canais em expansão: **YouTube, E-mail, Blog**
 
 | Tarefa | Carregar Esses | Puxar de |
 |--------|---------------|---------|
-| Criar post Instagram | `docs/plataformas.md` | Copy original em `../copy-room/final/` |
-| Criar post Facebook | `docs/plataformas.md` | Copy original em `../copy-room/final/` |
-| Criar conteúdo YouTube | `docs/plataformas.md` + `../copy-room/docs/voz.md` | Script em `../copy-room/final/` |
-| Escrever email/newsletter | `docs/plataformas.md` + `../copy-room/docs/voz.md` | Copy original ou brief |
-| Publicar artigo de blog | `docs/plataformas.md` | Artigo em `../copy-room/final/` |
+| Criar post Instagram | `docs/plataformas.md` | Copy original em `../briefing/final/` |
+| Criar post Facebook | `docs/plataformas.md` | Copy original em `../briefing/final/` |
+| Criar conteúdo YouTube | `docs/plataformas.md` + `../briefing/docs/voz.md` | Script em `../briefing/final/` |
+| Escrever email/newsletter | `docs/plataformas.md` + `../briefing/docs/voz.md` | Copy original ou brief |
+| Publicar artigo de blog | `docs/plataformas.md` | Artigo em `../briefing/final/` |
 | Criar template de conteúdo | `docs/plataformas.md` | Templates existentes em `conteudo/templates/` |
 | Planejar calendário | `docs/calendario.md` | — |
 
@@ -50,7 +50,7 @@ canais/
 | `/pptx` | Carrosséis/eventos | Quando a peça for deck de apresentação ou carrossel de slides |
 | Firecrawl CLI | Instagram, Facebook | Checar tendências de saúde, verificar dado, pesquisar concorrente |
 | `youtube-strategist` | YouTube | Planejamento estratégico de canal e vídeos. Entrega briefings em `conteudo/youtube/yt-[slug].md`. Não escreve roteiros — passar para `vsl-copywriting` depois. |
-| `seo-blog-architect` | Blog | Criar artigos de blog com SEO + GEO (visibilidade em LLMs). Input: copy de `../copy-room/final/`. Output: `conteudo/blog/[slug]-final.md`. |
+| `seo-blog-architect` | Blog | Criar artigos de blog com SEO + GEO (visibilidade em LLMs). Input: copy de `../briefing/final/`. Output: `conteudo/blog/[slug]-final.md`. |
 | `analytics-tracking` | Todos | Medir performance do conteúdo publicado. Configurar eventos GA4 por canal. |
 
 ### Integrações Ativas
@@ -73,7 +73,7 @@ canais/
 Canais repurposa e adapta:
 
 ```
-copy-room/final/[slug]-final.md        →  Adaptar para Instagram, Facebook, Email, Blog
+briefing/final/[slug]-final.md        →  Adaptar para Instagram, Facebook, Email, Blog
 producao/workflows/04-output/[slug]    →  Usar como link ou asset nas distribuições
 ```
 
@@ -96,7 +96,7 @@ producao/workflows/04-output/[slug]    →  Usar como link ou asset nas distribu
 
 ## O Que NÃO Fazer
 
-- **Não crie conteúdo original longo aqui** — isso é trabalho da copy-room. Canais adapta e distribui.
+- **Não crie conteúdo original longo aqui** — isso é trabalho da briefing. Canais adapta e distribui.
 - **Não pule as specs da plataforma** — um post de Instagram e um post de Facebook têm restrições completamente diferentes.
 - **Não publique sem `/humanizer`** — canais é o conteúdo mais público. Qualquer ruído de AI aqui danifica credibilidade.
 - **Não ignore o horário** — o avatar tem horários específicos de maior engajamento. Consulte `docs/calendario.md`.

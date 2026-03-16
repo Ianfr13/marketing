@@ -25,7 +25,7 @@ Quatro etapas, cada uma na sua pasta. O agente entra em uma etapa, faz o trabalh
 
 ### 01-briefs/ — O Input
 
-Copy aprovada da copy-room, copiada aqui como ponto de partida. Um brief diz o que construir e por quê, em linguagem simples. Não é uma spec técnica.
+Copy aprovada da briefing, copiada aqui como ponto de partida. Um brief diz o que construir e por quê, em linguagem simples. Não é uma spec técnica.
 
 **O brief deve conter:**
 - Objetivo da peça (vender produto X, capturar lead, upsell)

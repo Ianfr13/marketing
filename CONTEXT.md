@@ -12,17 +12,17 @@ Hub central de marketing da Douravita. Quatro workspaces isolados cobrindo todo 
 
 | Sua Tarefa | Ir Para | Você Também Vai Precisar |
 |-----------|---------|------------------------|
-| **Escrever copy de anúncio (Facebook/Instagram)** | `copy-room/CONTEXT.md` | `docs/voz.md` + `docs/avatar.md` + `docs/objecoes.md` |
-| **Escrever script de VSL** | `copy-room/CONTEXT.md` | `docs/voz.md` + `docs/avatar.md` + `docs/objecoes.md` |
-| **Escrever sequência de emails** | `copy-room/CONTEXT.md` | `docs/voz.md` + `docs/avatar.md` |
-| **Escrever artigo de blog** | `copy-room/CONTEXT.md` | `docs/voz.md` + `docs/estilo.md` |
-| **Entender a voz da marca** | `copy-room/docs/voz.md` | — |
-| **Entender o avatar/público** | `copy-room/docs/avatar.md` | — |
+| **Escrever copy de anúncio (Facebook/Instagram)** | `briefing/CONTEXT.md` | `docs/voz.md` + `docs/avatar.md` + `docs/objecoes.md` |
+| **Escrever script de VSL** | `briefing/CONTEXT.md` | `docs/voz.md` + `docs/avatar.md` + `docs/objecoes.md` |
+| **Escrever sequência de emails** | `briefing/CONTEXT.md` | `docs/voz.md` + `docs/avatar.md` |
+| **Escrever artigo de blog** | `briefing/CONTEXT.md` | `docs/voz.md` + `docs/estilo.md` |
+| **Entender a voz da marca** | `briefing/docs/voz.md` | — |
+| **Entender o avatar/público** | `briefing/docs/avatar.md` | — |
 | **Construir landing page** | `producao/CONTEXT.md` | `producao/docs/` para padrões e design |
 | **Gerar spec de build** | `producao/workflows/CONTEXT.md` | Brief em `01-briefs/` |
 | **Criar post Instagram/Facebook** | `canais/CONTEXT.md` | `canais/docs/plataformas.md` para specs |
-| **Criar conteúdo YouTube** | `canais/CONTEXT.md` | `canais/docs/plataformas.md` + `copy-room/docs/voz.md` |
-| **Escrever newsletter/email** | `canais/CONTEXT.md` | `copy-room/docs/voz.md` para tom |
+| **Criar conteúdo YouTube** | `canais/CONTEXT.md` | `canais/docs/plataformas.md` + `briefing/docs/voz.md` |
+| **Escrever newsletter/email** | `canais/CONTEXT.md` | `briefing/docs/voz.md` para tom |
 | **Adaptar copy para plataforma** | `canais/CONTEXT.md` | `canais/docs/plataformas.md` + copy original |
 | **Buscar logo ou asset visual** | `brand/CONTEXT.md` | — |
 | **Consultar cores ou tipografia** | `producao/docs/design-system.md` | `brand/CONTEXT.md` para arquivos |
@@ -34,7 +34,7 @@ Hub central de marketing da Douravita. Quatro workspaces isolados cobrindo todo 
 | Workspace | Propósito | Skills & Ferramentas |
 |-----------|----------|---------------------|
 | `brand/` | Assets oficiais de identidade visual. Logos, fontes, cores. | — |
-| `copy-room/` | Ideias + pesquisa → copys aprovadas. DR copy, voz da marca, avatar. | `/humanizer`, `vsl-copywriting`, `seo-blog-architect`, Web Search MCP |
+| `briefing/` | Ideias + pesquisa → copys aprovadas. DR copy, voz da marca, avatar. | `/humanizer`, `vsl-copywriting`, `seo-blog-architect`, Web Search MCP |
 | `producao/` | Copys → peças construídas. Pipeline 4 etapas. | `/frontend-design`, `/webapp-testing`, `/pdf`, `analytics-tracking`, `gtm` |
 | `canais/` | Copy aprovada → publicada nas plataformas certas. | `/humanizer`, `/pptx`, `youtube-strategist`, `seo-blog-architect`, `analytics-tracking` |
 
@@ -45,7 +45,7 @@ Cada workspace tem seu próprio CONTEXT.md com instruções completas. Leia esse
 ## Fluxo Entre Workspaces
 
 ```
-copy-room (pesquisa + voz + avatar → copys aprovadas)
+briefing (pesquisa + voz + avatar → copys aprovadas)
     ↓ copys finais copiadas para producao/workflows/01-briefs/
 producao (brief → spec → build → entregável)
     ↓ entregáveis referenciados em canais/

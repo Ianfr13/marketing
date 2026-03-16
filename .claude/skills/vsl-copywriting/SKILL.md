@@ -187,17 +187,17 @@ Quando aplicado a Douravita, esta skill opera dentro do repositorio de marketing
 
 | Documento | Onde Esta | Por Que Ler |
 |-----------|-----------|-------------|
-| Tom de voz | `copy-room/docs/voz.md` | Regras duras da marca. O que nunca dizer. |
-| Avatares | `copy-room/docs/avatar.md` | Maria Helena (62) e Marcos Oliveira (58) — quem voce esta escrevendo |
-| Objecoes | `copy-room/docs/objecoes.md` | O que vai impedir a conversao e como quebrar cada objecao |
+| Tom de voz | `briefing/docs/voz.md` | Regras duras da marca. O que nunca dizer. |
+| Avatares | `briefing/docs/avatar.md` | Maria Helena (62) e Marcos Oliveira (58) — quem voce esta escrevendo |
+| Objecoes | `briefing/docs/objecoes.md` | O que vai impedir a conversao e como quebrar cada objecao |
 
 ### Onde Salvar os Outputs
 
 | Status | Destino | Padrao de Nome |
 |--------|---------|----------------|
-| Rascunho | `copy-room/rascunhos/` | `[produto]-vsl-rascunho.md` |
-| Em revisao | `copy-room/rascunhos/` | `[produto]-vsl-revisao.md` |
-| Final | `copy-room/final/` | `[produto]-vsl-final.md` |
+| Rascunho | `briefing/rascunhos/` | `[produto]-vsl-rascunho.md` |
+| Em revisao | `briefing/rascunhos/` | `[produto]-vsl-revisao.md` |
+| Final | `briefing/final/` | `[produto]-vsl-final.md` |
 | Pronto para producao | Copiar para `producao/workflows/01-briefs/` | `[produto]-vsl.md` |
 
 **Antes de mover para `final/`:** Rodar `/humanizer` na copy completa. Inegociavel.
@@ -217,7 +217,7 @@ Se a VSL for para YouTube (roteiro de video de vendas):
 ```
 youtube-strategist → briefing em canais/conteudo/youtube/yt-[slug].md
     ↓
-vsl-copywriting (esta skill) → roteiro em copy-room/rascunhos/[produto]-vsl-rascunho.md
+vsl-copywriting (esta skill) → roteiro em briefing/rascunhos/[produto]-vsl-rascunho.md
     ↓ /humanizer
-copy-room/final/[produto]-vsl-final.md
+briefing/final/[produto]-vsl-final.md
 ```

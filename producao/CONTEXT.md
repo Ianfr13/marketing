@@ -2,10 +2,10 @@
 
 ## O Que É Esse Workspace
 
-A oficina de construção. Copys aprovadas da copy-room viram peças prontas aqui — landing pages, templates de e-mail HTML, páginas de venda, páginas de upsell. Pipeline de 4 etapas: brief → spec → build → entregável.
+A oficina de construção. Copys aprovadas da briefing viram peças prontas aqui — landing pages, templates de e-mail HTML, páginas de venda, páginas de upsell. Pipeline de 4 etapas: brief → spec → build → entregável.
 
 ```
-copy-room (copy aprovada) → producao (construção) → canais (distribuição)
+briefing (copy aprovada) → producao (construção) → canais (distribuição)
 ```
 
 ---
@@ -36,7 +36,7 @@ producao/
 │
 ├── workflows/                  ← Pipeline de 4 etapas
 │   ├── CONTEXT.md              ← Roteador do pipeline (LEIA ISSO para builds)
-│   ├── 01-briefs/              ← O que construir (input da copy-room)
+│   ├── 01-briefs/              ← O que construir (input da briefing)
 │   ├── 02-specs/               ← Plano técnico (contrato para o build)
 │   ├── 03-builds/              ← Build ativo
 │   └── 04-output/              ← Entregáveis finalizados
@@ -51,7 +51,7 @@ producao/
 | Tarefa | Carregar Esses | Pular Esses |
 |--------|---------------|------------|
 | Brief → Spec | Brief de `01-briefs/`, `docs/padroes-tecnicos.md` | design-system, componentes |
-| Spec → Build | Spec de `02-specs/`, `docs/design-system.md`, `docs/componentes.md`, `docs/padroes-tecnicos.md` | copy-room docs |
+| Spec → Build | Spec de `02-specs/`, `docs/design-system.md`, `docs/componentes.md`, `docs/padroes-tecnicos.md` | briefing docs |
 | Revisar build | A spec (como contrato) + o output do build | docs/ (a menos que checando padrão específico) |
 
 ---
