@@ -1,6 +1,6 @@
 ---
 name: vsl-copywriting
-description: Criar Video Sales Letters (VSL) e copy de vendas de alta conversao usando o Metodo Derick para Big Offers. Use quando o usuario pedir para escrever VSL, criar roteiro de video de vendas, fazer copy de VSL, criar script de vendas, escrever carta de vendas em video, montar estrutura de VSL, criar lead/hook de VSL, desenvolver oferta irresistivel, ou qualquer tarefa relacionada a copywriting de video de vendas. Integra com vsl-research para receber briefings de pesquisa.
+description: Criar Video Sales Letters (VSL) e copy de vendas de alta conversao usando o Metodo Derick para Big Offers.
 ---
 
 # VSL Copywriting
@@ -29,13 +29,13 @@ Criar VSLs de alta conversao usando o Metodo Derick e frameworks profissionais.
 
 ## Workflow Padrao
 
-### Se Receber Briefing do vsl-research
+### Início Padrão
 
 ```
-1. Ler BRIEFING_VSL.md gerado pela pesquisa
-2. Confirmar com usuario: mecanismo, lead, nome chiclete
+1. Ler docs de referência: briefing/docs/voz.md + avatar.md + objecoes.md
+2. Confirmar com usuario: produto, mecanismo, lead, nome chiclete
 3. Escolher template baseado na duracao
-4. Escrever VSL usando o briefing como base
+4. Escrever VSL
 5. Revisar com checklist
 ```
 
@@ -149,75 +149,24 @@ Cada etapa roda como Task separada, le arquivos anteriores, salva resultado:
 
 ---
 
-## Integracao com NotebookLM
-
-Para consultar Workshop Derick:
-
-```bash
-python3 ~/.claude/skills/notebooklm/scripts/run.py ask_question.py \
-  --question "SUA PERGUNTA" \
-  --notebook-id workshop-derick---marketing-e-vsl
-```
-
-**Quando consultar:**
-- Exemplos reais de VSLs que escalaram
-- Scripts exatos de cada bloco
-- Leads blockbusters do nicho
-- Mecanismos que funcionaram
-
----
-
-## Integracao com vsl-research
-
-Quando o usuario usar vsl-research antes:
-
-1. A skill gera `./research_output/BRIEFING_VSL.md`
-2. Contem: avatar, mecanismo, lead, nome chiclete, linguagem, objecoes
-3. **Ler o briefing** antes de comecar
-4. **Confirmar** elementos com usuario
-5. **Usar como base** para preencher templates
-
----
-
 ## Contexto Douravita
 
-Quando aplicado a Douravita, esta skill opera dentro do repositorio de marketing:
+Antes de escrever, leia:
+- `briefing/docs/voz.md` — tom, regras duras da marca
+- `briefing/docs/avatar.md` — quem você está escrevendo
+- `briefing/docs/objecoes.md` — o que impede a conversão
 
-### Referencias Obrigatorias Antes de Escrever
+### Onde Salvar
 
-| Documento | Onde Esta | Por Que Ler |
-|-----------|-----------|-------------|
-| Tom de voz | `briefing/docs/voz.md` | Regras duras da marca. O que nunca dizer. |
-| Avatares | `briefing/docs/avatar.md` | Maria Helena (62) e Marcos Oliveira (58) — quem voce esta escrevendo |
-| Objecoes | `briefing/docs/objecoes.md` | O que vai impedir a conversao e como quebrar cada objecao |
-
-### Onde Salvar os Outputs
-
-| Status | Destino | Padrao de Nome |
+| Status | Destino | Padrão de Nome |
 |--------|---------|----------------|
 | Rascunho | `briefing/rascunhos/` | `[produto]-vsl-rascunho.md` |
-| Em revisao | `briefing/rascunhos/` | `[produto]-vsl-revisao.md` |
+| Em revisão | `briefing/rascunhos/` | `[produto]-vsl-revisao.md` |
 | Final | `briefing/final/` | `[produto]-vsl-final.md` |
-| Pronto para producao | Copiar para `producao/workflows/01-briefs/` | `[produto]-vsl.md` |
 
-**Antes de mover para `final/`:** Rodar `/humanizer` na copy completa. Inegociavel.
+### Regras Críticas
 
-### Regras de Voz Douravita (resumo critico)
-
-- Tom = curiosidade, NUNCA medo. "Declinio silencioso" VIOLA a marca.
-- Numeros sem fonte = blocker critico. SEMPRE cite universidade + ano.
-- Garantia = 30 dias (nao 90).
-- 90% educacao, 10% oferta sutil.
-- Nunca: "idoso", "terceira idade", "velhice". Use "voce", "pessoa experiente", "adulto ativo".
-
-### Integracao com YouTube Strategist
-
-Se a VSL for para YouTube (roteiro de video de vendas):
-
-```
-youtube-strategist → briefing em canais/conteudo/youtube/yt-[slug].md
-    ↓
-vsl-copywriting (esta skill) → roteiro em briefing/rascunhos/[produto]-vsl-rascunho.md
-    ↓ /humanizer
-briefing/final/[produto]-vsl-final.md
-```
+- Tom = curiosidade, NUNCA medo
+- Números sem fonte = blocker. SEMPRE cite universidade + ano
+- Garantia = 30 dias (não 90)
+- Nunca: "idoso", "terceira idade", "velhice"

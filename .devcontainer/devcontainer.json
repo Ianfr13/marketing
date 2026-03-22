@@ -1,0 +1,34 @@
+{
+  "name": "Douravita Marketing",
+  "image": "ghcr.io/ianfr13/douravita-base:latest",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "anthropic.claude-code",
+        "eamodio.gitlens"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "zsh",
+        "terminal.integrated.profiles.linux": {
+          "zsh": { "path": "zsh" }
+        }
+      }
+    }
+  },
+  "remoteUser": "node",
+  "mounts": [
+    "source=marketing-history-${devcontainerId},target=/commandhistory,type=volume",
+    "source=${localEnv:HOME}/.claude,target=/home/node/.claude,type=bind,consistency=cached"
+  ],
+  "containerEnv": {
+    "NODE_OPTIONS": "--max-old-space-size=4096",
+    "CLAUDE_CONFIG_DIR": "/home/node/.claude",
+    "CLAUDE_CODE_OAUTH_TOKEN": "${localEnv:CLAUDE_CODE_OAUTH_TOKEN}",
+    "INFISICAL_CLIENT_ID": "${localEnv:INFISICAL_CLIENT_ID}",
+    "INFISICAL_CLIENT_SECRET": "${localEnv:INFISICAL_CLIENT_SECRET}",
+    "OBSIDIAN_TOKEN": "${localEnv:OBSIDIAN_TOKEN}"
+  },
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=delegated",
+  "workspaceFolder": "/workspace",
+  "postStartCommand": "infisical run --projectId=c523d6f9-25e0-414e-bd40-d6826b2dc87d --env=dev --domain=https://sec.douravita.com.br/api -- sh -c 'env | grep -v INFISICAL > /home/node/.infisical.env' && echo 'source /home/node/.infisical.env' >> /home/node/.zshrc && echo 'Secrets carregados do Infisical'"
+}

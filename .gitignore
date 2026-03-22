@@ -1,0 +1,18 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Dumps / binários grandes
+core
+
+# Resíduos de eval/teste de skills
+.claire/
+*-workspace/
+
+# Editor
+*.swp
+*.swo
+*~
+
+# Node (se usado em producao/src/)
+node_modules/

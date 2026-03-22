@@ -1,5 +1,7 @@
 # Brand — Douravita
 
+Last updated: 2026-03-22
+
 ## O Que É Esse Workspace
 
 Assets oficiais da identidade visual da Douravita. Fonte única de verdade para logos, cores, tipografia e elementos gráficos. Qualquer workspace que precisar de um asset visual puxa daqui.

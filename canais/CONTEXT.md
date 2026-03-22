@@ -1,25 +1,13 @@
 # Canais — Douravita
 
-## O Que É Esse Workspace
+Last updated: 2026-03-22
+
+## Para que serve este workspace
 
 O hub de distribuição. Copys aprovadas da briefing e entregáveis da producao são adaptados e publicados nos canais certos, no formato certo, com o tom certo para cada plataforma.
 
 Canais atuais: **Instagram, Facebook**
 Canais em expansão: **YouTube, E-mail, Blog**
-
----
-
-## O Que Carregar
-
-| Tarefa | Carregar Esses | Puxar de |
-|--------|---------------|---------|
-| Criar post Instagram | `docs/plataformas.md` | Copy original em `../briefing/final/` |
-| Criar post Facebook | `docs/plataformas.md` | Copy original em `../briefing/final/` |
-| Criar conteúdo YouTube | `docs/plataformas.md` + `../briefing/docs/voz.md` | Script em `../briefing/final/` |
-| Escrever email/newsletter | `docs/plataformas.md` + `../briefing/docs/voz.md` | Copy original ou brief |
-| Publicar artigo de blog | `docs/plataformas.md` | Artigo em `../briefing/final/` |
-| Criar template de conteúdo | `docs/plataformas.md` | Templates existentes em `conteudo/templates/` |
-| Planejar calendário | `docs/calendario.md` | — |
 
 ---
 
@@ -42,29 +30,17 @@ canais/
 
 ---
 
-## Skills & Ferramentas
+## Workflow
 
-| Skill / Ferramenta | Formato | Quando Usar |
-|-------------------|---------|-------------|
-| `/humanizer` | Todos os formatos | **Antes de publicar qualquer coisa.** Inegociável. O canal é o rosto público da Douravita. |
-| `/pptx` | Carrosséis/eventos | Quando a peça for deck de apresentação ou carrossel de slides |
-| Firecrawl CLI | Instagram, Facebook | Checar tendências de saúde, verificar dado, pesquisar concorrente |
-| `youtube-strategist` | YouTube | Planejamento estratégico de canal e vídeos. Entrega briefings em `conteudo/youtube/yt-[slug].md`. Não escreve roteiros — passar para `vsl-copywriting` depois. |
-| `seo-blog-architect` | Blog | Criar artigos de blog com SEO + GEO (visibilidade em LLMs). Input: copy de `../briefing/final/`. Output: `conteudo/blog/[slug]-final.md`. |
-| `analytics-tracking` | Todos | Medir performance do conteúdo publicado. Configurar eventos GA4 por canal. |
+| Quero... | Rodar | Input | Output |
+|----------|-------|-------|--------|
+| Post Instagram | Adaptação manual | `docs/plataformas.md` + copy de `../briefing/final/` | `conteudo/instagram/ig-[slug].md` |
+| Post Facebook | Adaptação manual | `docs/plataformas.md` + copy de `../briefing/final/` | `conteudo/facebook/fb-[slug].md` |
+| Conteúdo YouTube | `/youtube-strategist` | `docs/plataformas.md` + `../briefing/docs/voz.md` | `conteudo/youtube/yt-[slug].md` |
+| Publicar artigo no blog | Adaptação manual | `docs/plataformas.md` + artigo de `../briefing/final/` | `conteudo/blog/[slug]-final.md` |
+| Planejar calendário | Manual | `docs/calendario.md` | Atualização do calendário |
 
-### Integrações Ativas
-
-| Ferramenta | Como Integra | Função |
-|-----------|-------------|--------|
-| **Postpone** | API GraphQL (`developers.postpone.app`) | Agendar posts: Instagram, Facebook + 11 outras plataformas |
-| **Resend** | MCP oficial (`npx resend-mcp`) | Enviar emails, sequências, broadcasts |
-| **Rocket.Chat** | MCP community | Notificar time sobre conteúdos prontos para publicar |
-
-### Skills Potenciais (não ativas ainda)
-
-- **Analytics MCP** — puxar dados de engajamento Meta/GA4 para informar calendário
-- **Image generation skill** — criar cards de depoimento, OG images, covers de vídeo
+Entre skills diferentes, faça `/clear` para contexto limpo.
 
 ---
 
@@ -76,8 +52,6 @@ Canais repurposa e adapta:
 briefing/final/[slug]-final.md        →  Adaptar para Instagram, Facebook, Email, Blog
 producao/workflows/04-output/[slug]    →  Usar como link ou asset nas distribuições
 ```
-
-**Sempre referencie a fonte.** Quando um post promove um artigo de blog, link de volta. Quando um email apresenta um produto, referencia a landing page.
 
 ---
 
@@ -98,5 +72,4 @@ producao/workflows/04-output/[slug]    →  Usar como link ou asset nas distribu
 
 - **Não crie conteúdo original longo aqui** — isso é trabalho da briefing. Canais adapta e distribui.
 - **Não pule as specs da plataforma** — um post de Instagram e um post de Facebook têm restrições completamente diferentes.
-- **Não publique sem `/humanizer`** — canais é o conteúdo mais público. Qualquer ruído de AI aqui danifica credibilidade.
 - **Não ignore o horário** — o avatar tem horários específicos de maior engajamento. Consulte `docs/calendario.md`.

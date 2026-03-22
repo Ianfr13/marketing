@@ -478,9 +478,9 @@ Esta skill entrega o **briefing estrategico** — nao o roteiro. Fluxo completo:
 
 ```
 youtube-strategist → briefing em canais/conteudo/youtube/yt-[slug].md
-    ↓
+    ↓ /clear
 vsl-copywriting → roteiro em briefing/rascunhos/[produto]-vsl-rascunho.md
-    ↓ /humanizer
+    ↓
 briefing/final/[produto]-vsl-final.md
     ↓
 canais/conteudo/youtube/yt-[slug].md (versao final para publicar)

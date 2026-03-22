@@ -1,21 +1,10 @@
-# Copy-Room — Douravita
+# Briefing — Douravita
 
-## O Que É Esse Workspace
+Last updated: 2026-03-22
 
-Onde ideias viram copys de alta conversão. Alguém traz um produto, ângulo ou tarefa. O agente pesquisa, estrutura e escreve no tom certo para o avatar certo. Output vai para `final/` e pode alimentar o pipeline de produção.
+## Para que serve este workspace
 
----
-
-## O Que Carregar
-
-| Tarefa | Carregar Esses | Pular Esses |
-|--------|---------------|------------|
-| Copy de anúncio (Facebook/Instagram) | `docs/voz.md`, `docs/avatar.md`, `docs/objecoes.md` | `docs/estilo.md` (a menos que seja longo) |
-| Script VSL | `docs/voz.md`, `docs/avatar.md`, `docs/objecoes.md`, `docs/estilo.md` | — |
-| Sequência de emails | `docs/voz.md`, `docs/avatar.md`, `docs/objecoes.md` | — |
-| Artigo de blog | `docs/voz.md`, `docs/estilo.md` | `docs/objecoes.md` (a menos que seja artigo de objeção) |
-| Revisão/edição de copy | `docs/voz.md`, a copy em si | `docs/avatar.md`, `docs/estilo.md` |
-| Pesquisa de mercado | Nada de docs/ | Tudo — use Web Search MCP |
+Onde ideias viram copys de alta conversão. Alguém traz um produto, ângulo ou tarefa. O agente pesquisa, estrutura e escreve no tom certo para o avatar certo. Output vai para `final/` e alimenta produção ou canais.
 
 ---
 
@@ -35,28 +24,57 @@ briefing/
 
 ---
 
-## O Processo
+## Processo — 4 Etapas com Gate
 
-Sem etapas rígidas. O trabalho flui assim:
+**Regra:** cada etapa termina com output visível para o usuário. Só avance para a próxima após confirmação. Nunca pule direto para a escrita.
 
-1. **Entender o trabalho** — qual produto, qual ângulo, qual formato?
-2. **Mergulhar no avatar** — que dor específica essa peça está tocando?
-3. **Identificar a objeção** — o que vai impedir a conversão?
-4. **Escrever** — no tom da Douravita, com a estrutura DR correta
-5. **Checar problemas** — deriva de voz, clichês, abertura fraca, CTA confuso
+### Etapa 1 — Briefing (PARE e apresente)
 
-Um rascunho vira `revisao` quando está estruturalmente completo. Vira `final` quando voz e conversão passam.
+Antes de escrever qualquer coisa, apresente ao usuário:
+- **Produto:** o que está sendo vendido
+- **Formato:** anúncio, VSL, email, artigo, etc.
+- **Ângulo:** qual dor/desejo/momento está atacando
+- **Avatar:** qual perfil específico (puxar de `docs/avatar.md`)
+- **Objeção principal:** o que vai impedir a conversão (puxar de `docs/objecoes.md`)
+
+Aguarde confirmação ou ajuste antes de prosseguir.
+
+### Etapa 2 — Estrutura (PARE e apresente)
+
+Com o briefing confirmado, monte a estrutura da peça:
+- **Hook/abertura** — 1 frase do que vai abrir
+- **Blocos principais** — sequência lógica da copy (ex: dor → agitação → solução → prova → CTA)
+- **CTA** — o que o leitor deve fazer
+- **Tom** — qual registro da voz Douravita se aplica aqui
+
+Apresente a estrutura. Aguarde confirmação antes de escrever.
+
+### Etapa 3 — Escrita
+
+Agora sim, escreva. Salve em `rascunhos/[slug]-rascunho.md`.
+
+### Etapa 4 — Revisão
+
+Cheque contra `docs/voz.md`:
+- Deriva de voz? Clichês? Abertura fraca? CTA confuso?
+- Termos proibidos? ("idoso", "terceira idade", "velhice")
+- Promessas exageradas?
+
+Apresente os problemas encontrados e a versão corrigida. Status: `rascunho` → `revisao` → `final`.
 
 ---
 
-## Skills & Ferramentas
+## Workflow
 
-| Skill / Ferramenta | Quando Usar | Como |
-|-------------------|-------------|------|
-| `/humanizer` | **Antes de qualquer copy ir para `final/`**. Inegociável. | Roda na copy completa. Aplica sugestões. Re-checa `voz.md` depois. |
-| Web Search MCP | **Fase de pesquisa.** Quando o ângulo precisa de dados, estudos ou validação científica. | O agente pesquisa autonomamente. Forneça termos ou deixe derivar do produto. |
-| `vsl-copywriting` | **Scripts de VSL** (Video Sales Letters e roteiros de vídeo de vendas). | Ler `voz.md` + `avatar.md` + `objecoes.md` antes. Salvar rascunho em `rascunhos/[produto]-vsl-rascunho.md`. |
-| `seo-blog-architect` | **Artigos de blog** que precisam rankear no Google e ser citados por LLMs. | Lê `voz.md` + `estilo.md`. Output final vai para `final/[slug]-final.md` e depois para `../canais/conteudo/blog/`. |
+| Quero... | Rodar | Input | Output |
+|----------|-------|-------|--------|
+| Copy de anúncio (FB/IG) | Processo 4 etapas acima | `docs/voz.md` + `docs/avatar.md` + `docs/objecoes.md` | `rascunhos/[slug]-rascunho.md` |
+| Script de VSL | `/vsl-copywriting` | `docs/voz.md` + `docs/avatar.md` + `docs/objecoes.md` | `rascunhos/[produto]-vsl-rascunho.md` |
+| Artigo de blog (SEO) | `/seo-blog-architect` | `docs/voz.md` + `docs/estilo.md` | `rascunhos/[slug]-rascunho.md` |
+| Sequência de emails | Processo 4 etapas acima | `docs/voz.md` + `docs/avatar.md` + `docs/objecoes.md` | `rascunhos/seq-[tipo]-[produto]-rascunho.md` |
+| Revisão de copy | Etapa 4 apenas | `docs/voz.md` + a copy | correções inline |
+
+Entre skills diferentes, faça `/clear` para contexto limpo. O artefato salvo é o handoff.
 
 ---
 
@@ -76,3 +94,4 @@ Uma copy `final` está pronta para um de dois destinos:
 - **Não faça promessas milagrosas** — o avatar já foi enganado antes. Credibilidade supera hipérbole
 - **Não escreva para todo mundo** — cada copy tem uma dor, um avatar, um momento do dia
 - **Não carregue docs de producao** — você não precisa do design system para escrever copy
+- **Não pule direto para a escrita** — briefing e estrutura primeiro, sempre
