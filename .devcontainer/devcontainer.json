@@ -30,5 +30,5 @@
   },
   "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=delegated",
   "workspaceFolder": "/workspace",
-  "postStartCommand": "infisical run --projectId=c523d6f9-25e0-414e-bd40-d6826b2dc87d --env=dev --domain=https://sec.douravita.com.br/api -- sh -c 'env | grep -v INFISICAL > /home/node/.infisical.env' && echo 'source /home/node/.infisical.env' >> /home/node/.zshrc && echo 'Secrets carregados do Infisical'"
+  "postStartCommand": "ITOKEN=$(infisical login --method=universal-auth --client-id=$INFISICAL_CLIENT_ID --client-secret=$INFISICAL_CLIENT_SECRET --domain=https://sec.douravita.com.br --plain --silent 2>/dev/null | tail -1) && infisical export --token $ITOKEN --projectId=c523d6f9-25e0-414e-bd40-d6826b2dc87d --env=dev --domain=https://sec.douravita.com.br/api --format=dotenv --silent 2>/dev/null > /home/node/.infisical.env; infisical export --token $ITOKEN --projectId=c523d6f9-25e0-414e-bd40-d6826b2dc87d --env=prod --domain=https://sec.douravita.com.br/api --format=dotenv --silent 2>/dev/null >> /home/node/.infisical.env; grep -qF 'set -a' /home/node/.zshrc 2>/dev/null || printf 'set -a\\nsource /home/node/.infisical.env\\nset +a\\n' >> /home/node/.zshrc; echo 'Secrets carregados do Infisical'"
 }
