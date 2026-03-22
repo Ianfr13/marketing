@@ -35,4 +35,3 @@ O CONTEXT.md do workspace diz quais docs carregar e qual skill rodar. Não carre
 
 - Runtime: Node 22, Python 3
 - Secrets: Infisical (sec.douravita.com.br)
-- Obsidian: `/marketing/`

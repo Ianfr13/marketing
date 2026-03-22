@@ -26,9 +26,7 @@
     "CLAUDE_CODE_OAUTH_TOKEN": "${localEnv:CLAUDE_CODE_OAUTH_TOKEN}",
     "INFISICAL_CLIENT_ID": "${localEnv:INFISICAL_CLIENT_ID}",
     "INFISICAL_CLIENT_SECRET": "${localEnv:INFISICAL_CLIENT_SECRET}",
-    "OBSIDIAN_TOKEN": "${localEnv:OBSIDIAN_TOKEN}",
-    "OBSIDIAN_API_KEY": "${localEnv:OBSIDIAN_API_KEY}",
-    "OBSIDIAN_HOST": "https://host.docker.internal:27124"
+    "OBSIDIAN_TOKEN": "${localEnv:OBSIDIAN_TOKEN}"
   },
   "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=delegated",
   "workspaceFolder": "/workspace",
