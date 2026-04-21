@@ -18,6 +18,7 @@ briefing/
 │   ├── estilo.md         ← Formatos, estrutura, comprimento por tipo de peça
 │   ├── avatar.md         ← Quem lê, o que sente, o que teme, como fala
 │   └── objecoes.md       ← Objeções mapeadas e como quebrar cada uma
+├── meta-ads/             ← Briefing e convenção de nomes para campanhas Meta (FB+IG)
 ├── rascunhos/            ← Work in progress (slug-status.md)
 └── final/                ← Aprovado para publicação ou handoff para produção
 ```
@@ -68,7 +69,10 @@ Apresente os problemas encontrados e a versão corrigida. Status: `rascunho` →
 
 | Quero... | Rodar | Input | Output |
 |----------|-------|-------|--------|
-| Copy de anúncio (FB/IG) | Processo 4 etapas acima | `docs/voz.md` + `docs/avatar.md` + `docs/objecoes.md` | `rascunhos/[slug]-rascunho.md` |
+| Copy de anúncio (FB/IG) | Processo 4 etapas acima | `meta-ads/briefing.md` + `docs/voz.md` + `docs/avatar.md` + `docs/objecoes.md` | `rascunhos/[slug]-rascunho.md` |
+| Criativo meme para ad | `/meme-ad-generator` | `meta-ads/briefing.md` + `docs/voz.md` + `docs/avatar.md` | imagens + copy |
+| Criativo cartoon para ad | `/cartoon-ad-generator` | `meta-ads/briefing.md` + `docs/voz.md` + `docs/avatar.md` | imagens + copy |
+| Nomear campanha/adset/ad | — | `meta-ads/naming-convention.md` | nome formatado |
 | Script de VSL | `/vsl-copywriting` | `docs/voz.md` + `docs/avatar.md` + `docs/objecoes.md` | `rascunhos/[produto]-vsl-rascunho.md` |
 | Artigo de blog (SEO) | `/seo-blog-architect` | `docs/voz.md` + `docs/estilo.md` | `rascunhos/[slug]-rascunho.md` |
 | Sequência de emails | Processo 4 etapas acima | `docs/voz.md` + `docs/avatar.md` + `docs/objecoes.md` | `rascunhos/seq-[tipo]-[produto]-rascunho.md` |
