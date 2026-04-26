@@ -441,3 +441,55 @@ def test_reconcile_dry_run_does_not_mutate(tmp_path: Path):
     after = PipelineState.read(tmp_path)
     assert after.data["celulas"][cell]["status"] == "copy_emitted"  # unchanged
     assert summary[cell]["case"] == "A"
+
+
+def test_reconcile_case_b_quarantined_moves_orphan_when_trace_mismatch(tmp_path: Path):
+    """artifact exists with mismatched trace_id → quarantine to .orphans and remain drafted."""
+    import yaml
+    from lib.pipeline_state import PipelineState, reconcile
+
+    cell = "p1_h_f_fa_bofu_ig-feed"
+    cell_trace_id = "creatina-douravita-p1-h-f-fa-bofu-ig-feed-1"
+    artifact_trace_id = "creatina-douravita-p1-h-f-fa-bofu-ig-feed-DIFFERENT"
+
+    # Bootstrap cell with one trace_id
+    state = _bootstrap_minimal_state(tmp_path, cells={cell: {
+        "status": "drafted", "copy_id": None, "design_id": None, "criativo_id": None,
+        "trace_id": cell_trace_id,
+        "cost_so_far_usd": "0.0000", "retries": 0, "last_error": None, "lock": None,
+    }})
+
+    # Create copy_bank with DIFFERENT trace_id (mismatch)
+    cb = tmp_path / "copy_bank"
+    cb.mkdir()
+    artifact_path = cb / f"cell_{cell}.yaml"
+    artifact_path.write_text(yaml.safe_dump({"trace_id": artifact_trace_id, "copy": "mismatched content"}))
+
+    # Verify artifact exists before reconcile
+    assert artifact_path.exists()
+
+    # Reconcile with mutations enabled
+    summary = reconcile(tmp_path, dry_run=False)
+
+    # Assert: summary shows B-quarantined case
+    assert summary[cell]["case"] == "B-quarantined"
+    assert summary[cell]["from"] == "drafted"
+    assert summary[cell]["to"] == "drafted"
+    assert summary[cell]["artifact_path"] == f"copy_bank/cell_{cell}.yaml"
+
+    # Assert: cell status unchanged (still drafted)
+    after = PipelineState.read(tmp_path)
+    assert after.data["celulas"][cell]["status"] == "drafted"
+
+    # Assert: original artifact no longer exists
+    assert not artifact_path.exists()
+
+    # Assert: artifact was moved to .orphans with any timestamp structure
+    orphans_dir = tmp_path / ".orphans"
+    assert orphans_dir.exists()
+    # Look for the file recursively under .orphans
+    orphaned_files = list(orphans_dir.rglob(f"cell_{cell}.yaml"))
+    assert len(orphaned_files) == 1
+    # Verify content is preserved
+    orphaned_content = yaml.safe_load(orphaned_files[0].read_text())
+    assert orphaned_content["trace_id"] == artifact_trace_id
