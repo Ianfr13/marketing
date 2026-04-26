@@ -54,3 +54,52 @@ def test_build_prompts_fails_when_copy_id_missing(tmp_path: Path):
     )
     assert res.returncode != 0
     assert "COPY_NONEXISTENT" in (res.stderr + res.stdout)
+
+
+def test_build_prompts_rejects_criativo_id_with_path_traversal(tmp_path: Path):
+    """A criativo id containing .. must be rejected — never write outside workspace."""
+    import shutil, yaml
+    shutil.copy(FIX / "copy_bank.minimal.yaml", tmp_path / "copy_bank.yaml")
+    shutil.copy(FIX / "design_bank.minimal.yaml", tmp_path / "design_bank.yaml")
+    ctx = yaml.safe_load((FIX / "context.minimal.yaml").read_text())
+    ctx["copy_bank_ref"] = "copy_bank.yaml"
+    ctx["design_bank_ref"] = "design_bank.yaml"
+    ctx["criativos"][0]["id"] = "../../escape"
+    (tmp_path / "context.yaml").write_text(yaml.safe_dump(ctx))
+
+    res = subprocess.run(
+        [sys.executable, str(CLI),
+         "--context", str(tmp_path / "context.yaml"),
+         "--workspace", str(tmp_path)],
+        capture_output=True, text=True,
+    )
+    assert res.returncode == 2, res.stderr
+    output = res.stderr + res.stdout
+    assert "criativo" in output.lower()
+    assert not (tmp_path.parent / "escape.txt").exists()
+    assert not (tmp_path.parent.parent / "escape.txt").exists()
+
+
+def test_build_prompts_rejects_bank_ref_outside_context_dir(tmp_path: Path):
+    """A bank_ref with .. must not load files outside the context's parent dir."""
+    import shutil, yaml
+    outside = tmp_path.parent / "secret.yaml"
+    outside.write_text("entries: []\n# secret content\n")
+    try:
+        shutil.copy(FIX / "design_bank.minimal.yaml", tmp_path / "design_bank.yaml")
+        ctx = yaml.safe_load((FIX / "context.minimal.yaml").read_text())
+        ctx["copy_bank_ref"] = "../secret.yaml"
+        ctx["design_bank_ref"] = "design_bank.yaml"
+        (tmp_path / "context.yaml").write_text(yaml.safe_dump(ctx))
+
+        res = subprocess.run(
+            [sys.executable, str(CLI),
+             "--context", str(tmp_path / "context.yaml"),
+             "--workspace", str(tmp_path)],
+            capture_output=True, text=True,
+        )
+        assert res.returncode == 2
+        output = res.stderr + res.stdout
+        assert "outside" in output.lower() or "traversal" in output.lower() or "ref" in output.lower()
+    finally:
+        outside.unlink()

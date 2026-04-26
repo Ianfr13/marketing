@@ -37,6 +37,19 @@ def _validate(data: dict, schema_path: Path) -> None:
     Draft202012Validator(schema).validate(data)
 
 
+def _assert_contained(child: Path, parent: Path, label: str) -> None:
+    """Raise ValueError if `child` resolves outside `parent`."""
+    child_resolved = child.resolve()
+    parent_resolved = parent.resolve()
+    try:
+        child_resolved.relative_to(parent_resolved)
+    except ValueError as e:
+        raise ValueError(
+            f"{label} resolves outside expected directory "
+            f"(got {child_resolved}, must be under {parent_resolved})"
+        ) from e
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--context", type=Path, required=True)
@@ -50,6 +63,12 @@ def main() -> int:
     ctx_root = args.context.resolve().parent
     copy_bank_path = (ctx_root / ctx["copy_bank_ref"]).resolve()
     design_bank_path = (ctx_root / ctx["design_bank_ref"]).resolve()
+    try:
+        _assert_contained(copy_bank_path, ctx_root, "copy_bank_ref")
+        _assert_contained(design_bank_path, ctx_root, "design_bank_ref")
+    except ValueError as e:
+        print(f"[error] {e}", file=sys.stderr)
+        return 2
     copy_bank = _load_yaml(copy_bank_path)
     design_bank = _load_yaml(design_bank_path)
 
@@ -100,7 +119,13 @@ def main() -> int:
         except PromptBuildError as e:
             print(f"[error] {e}", file=sys.stderr)
             return 2
-        (out_dir / f"{cid}.txt").write_text(text, encoding="utf-8")
+        out_path = (out_dir / f"{cid}.txt").resolve()
+        try:
+            _assert_contained(out_path, out_dir.resolve(), f"criativo {cid!r} id")
+        except ValueError as e:
+            print(f"[error] {e}", file=sys.stderr)
+            return 2
+        out_path.write_text(text, encoding="utf-8")
         written += 1
 
     print(f"[build_prompts] wrote {written} prompt(s) to {out_dir}")
