@@ -26,7 +26,17 @@ from typing import Any, Iterator
 
 from jsonschema import Draft202012Validator
 
-from .errors import PipelineStateCorrupted, PipelineStateVersionMismatch
+try:
+    from .errors import PipelineStateCorrupted, PipelineStateVersionMismatch
+except ImportError:
+    # Running as __main__ (python lib/pipeline_state.py ...): fix sys.path first.
+    import sys as _sys
+    import os as _os
+    _lib_dir = _os.path.dirname(_os.path.abspath(__file__))
+    _skill_root = _os.path.dirname(_lib_dir)
+    if _skill_root not in _sys.path:
+        _sys.path.insert(0, _skill_root)
+    from lib.errors import PipelineStateCorrupted, PipelineStateVersionMismatch  # type: ignore[no-redef]
 
 
 _SCHEMA_REL = "../references/schemas/pipeline_state.schema.json"
@@ -425,7 +435,10 @@ def _expected_artifact_path(cell_id: str, cell: dict, status: str) -> str | None
         trace = cell.get("trace_id")
         fields["trace_hash8"] = hashlib.sha256(trace.encode("utf-8")).hexdigest()[:8]
     if cell.get("criativo_id") is None and "{criativo_id}" in template:
-        from .errors import PipelineStateInvariantViolated
+        try:
+            from .errors import PipelineStateInvariantViolated
+        except ImportError:
+            from lib.errors import PipelineStateInvariantViolated  # type: ignore[no-redef]
         raise PipelineStateInvariantViolated(
             f"cell {cell_id} has status {status} but criativo_id is null"
         )
@@ -512,3 +525,129 @@ def reconcile(workspace: "Path | str", dry_run: bool = True) -> dict:
             elif diag["case"] == "B-quarantined":
                 _quarantine_artifact(workspace, diag["artifact_path"])
     return summary
+
+
+# ---------------------------------------------------------------------------
+# CLI (Task 13) — Spec §4.4.3, §4.4.7, §4.6
+# ---------------------------------------------------------------------------
+
+import argparse as _argparse
+
+
+def _coerce_scalar(s: str):
+    """Best-effort scalar parse: null → None, true/false → bool, int, else str."""
+    if s == "null":
+        return None
+    if s == "true":
+        return True
+    if s == "false":
+        return False
+    try:
+        return int(s)
+    except ValueError:
+        return s
+
+
+def _cli_update(args: _argparse.Namespace) -> None:
+    with PipelineState.transaction(
+        args.workspace, holder_label=args.holder_label, timeout=args.lock_timeout
+    ) as txn:
+        txn.set(args.path, _coerce_scalar(args.value))
+
+
+def _cli_increment(args: _argparse.Namespace) -> None:
+    with PipelineState.transaction(
+        args.workspace, holder_label=args.holder_label, timeout=args.lock_timeout
+    ) as txn:
+        txn.increment(args.path, args.by)
+
+
+def _cli_batch(args: _argparse.Namespace) -> None:
+    import sys as _sys
+    ops = []
+    for line in _sys.stdin:
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = line.split(maxsplit=2)
+        if not parts:
+            continue
+        ops.append(parts)
+    with PipelineState.transaction(
+        args.workspace, holder_label=args.holder_label, timeout=args.lock_timeout
+    ) as txn:
+        for op in ops:
+            kind = op[0]
+            if kind == "set":
+                txn.set(op[1], _coerce_scalar(op[2]) if len(op) > 2 else None)
+            elif kind == "increment":
+                txn.increment(op[1], int(op[2]) if len(op) > 2 else 1)
+            elif kind == "add_decimal":
+                txn.add_decimal(op[1], Decimal(op[2]))
+            elif kind == "append":
+                txn.append(op[1], json.loads(op[2]))
+            else:
+                raise SystemExit(f"unknown batch op: {kind!r}")
+
+
+def _cli_reconcile(args: _argparse.Namespace) -> None:
+    summary = reconcile(args.workspace, dry_run=args.dry_run)
+    print(json.dumps(summary, indent=2))
+
+
+def _cli_restore(args: _argparse.Namespace) -> None:
+    PipelineState.restore_backup(args.workspace, slot=args.slot)
+    print(f"restored backup {args.slot} into {args.workspace}/pipeline_state.json")
+
+
+def _cli_migrate(args: _argparse.Namespace) -> None:
+    raise SystemExit(
+        "migration not implemented yet — see spec §4.6. v1.x → v2.x requires manual transformation."
+    )
+
+
+def _add_shared(p: "_argparse.ArgumentParser") -> "_argparse.ArgumentParser":
+    """Add --workspace / --holder-label / --lock-timeout to subparser p."""
+    p.add_argument("--workspace", type=Path, required=True)
+    p.add_argument("--holder-label", default="cli")
+    p.add_argument("--lock-timeout", type=float, default=DEFAULT_LOCK_TIMEOUT)
+    return p
+
+
+def main(argv: "list[str] | None" = None) -> int:
+    """Entrypoint: python lib/pipeline_state.py <subcommand> --workspace <dir> ..."""
+    parser = _argparse.ArgumentParser(prog="pipeline_state.py")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    p_up = _add_shared(sub.add_parser("update"))
+    p_up.add_argument("--path", required=True)
+    p_up.add_argument("--value", required=True)
+    p_up.set_defaults(func=_cli_update)
+
+    p_inc = _add_shared(sub.add_parser("increment"))
+    p_inc.add_argument("--path", required=True)
+    p_inc.add_argument("--by", type=int, required=True)
+    p_inc.set_defaults(func=_cli_increment)
+
+    _add_shared(sub.add_parser("batch")).set_defaults(func=_cli_batch)
+
+    p_rec = _add_shared(sub.add_parser("reconcile"))
+    p_rec.add_argument("--dry-run", action="store_true")
+    p_rec.set_defaults(func=_cli_reconcile)
+
+    p_res = _add_shared(sub.add_parser("restore"))
+    p_res.add_argument("--slot", default="latest")
+    p_res.set_defaults(func=_cli_restore)
+
+    p_mig = _add_shared(sub.add_parser("migrate"))
+    p_mig.add_argument("--from-version", required=True)
+    p_mig.add_argument("--to-version", required=True)
+    p_mig.set_defaults(func=_cli_migrate)
+
+    args = parser.parse_args(argv)
+    args.func(args)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
