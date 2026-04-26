@@ -191,12 +191,12 @@ async def test_async_charge_rejects_unknown_phase(tmp_path: Path):
     }
     g = AsyncExternalGuard(workspace=ws, config=config)
 
-    with pytest.raises(ConventionViolation):
+    with pytest.raises(ConventionViolation, match="pipeline_phase"):
         await g.charge(provider="wavespeed",
                        amount_usd=Decimal("0.05"),
                        phase="research",            # logger-style name; should be phase_1_research
                        trace_id=None)
-    with pytest.raises(ConventionViolation):
+    with pytest.raises(ConventionViolation, match="pipeline_phase"):
         await g.charge(provider="wavespeed",
                        amount_usd=Decimal("0.05"),
                        phase="phase_99_bogus",
