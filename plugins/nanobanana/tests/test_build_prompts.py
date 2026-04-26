@@ -103,3 +103,50 @@ def test_build_prompts_rejects_bank_ref_outside_context_dir(tmp_path: Path):
         assert "outside" in output.lower() or "traversal" in output.lower() or "ref" in output.lower()
     finally:
         outside.unlink()
+
+
+def test_build_prompts_missing_context_file_returns_exit_2(tmp_path: Path):
+    res = subprocess.run(
+        [sys.executable, str(CLI),
+         "--context", str(tmp_path / "nonexistent.yaml"),
+         "--workspace", str(tmp_path)],
+        capture_output=True, text=True,
+    )
+    assert res.returncode == 2
+    output = res.stderr + res.stdout
+    assert "not found" in output.lower() or "no such file" in output.lower()
+    assert "Traceback" not in output
+
+
+def test_build_prompts_malformed_context_yaml_returns_exit_2(tmp_path: Path):
+    (tmp_path / "context.yaml").write_text("this: is\n  : invalid yaml: [broken")
+    res = subprocess.run(
+        [sys.executable, str(CLI),
+         "--context", str(tmp_path / "context.yaml"),
+         "--workspace", str(tmp_path)],
+        capture_output=True, text=True,
+    )
+    assert res.returncode == 2
+    output = res.stderr + res.stdout
+    assert "yaml" in output.lower() or "parse" in output.lower()
+    assert "Traceback" not in output
+
+
+def test_build_prompts_missing_copy_bank_returns_exit_2(tmp_path: Path):
+    """copy_bank_ref points to a missing file."""
+    import shutil, yaml
+    shutil.copy(FIX / "design_bank.minimal.yaml", tmp_path / "design_bank.yaml")
+    ctx = yaml.safe_load((FIX / "context.minimal.yaml").read_text())
+    ctx["copy_bank_ref"] = "missing_bank.yaml"
+    ctx["design_bank_ref"] = "design_bank.yaml"
+    (tmp_path / "context.yaml").write_text(yaml.safe_dump(ctx))
+    res = subprocess.run(
+        [sys.executable, str(CLI),
+         "--context", str(tmp_path / "context.yaml"),
+         "--workspace", str(tmp_path)],
+        capture_output=True, text=True,
+    )
+    assert res.returncode == 2
+    output = res.stderr + res.stdout
+    assert "missing_bank.yaml" in output or "not found" in output.lower()
+    assert "Traceback" not in output

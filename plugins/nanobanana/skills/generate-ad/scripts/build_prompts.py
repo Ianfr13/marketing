@@ -59,7 +59,15 @@ def main() -> int:
     schemas_dir = SKILL_DIR / "references" / "schemas"
     formats_dir = SKILL_DIR / "references" / "formats"
 
-    ctx = _load_yaml(args.context)
+    try:
+        ctx = _load_yaml(args.context)
+    except FileNotFoundError:
+        print(f"[error] context file not found: {args.context}", file=sys.stderr)
+        return 2
+    except yaml.YAMLError as e:
+        print(f"[error] YAML parse error in {args.context}: {e}", file=sys.stderr)
+        return 2
+
     try:
         _validate(ctx, schemas_dir / "context.schema.json")
     except ValidationError as e:
@@ -75,8 +83,22 @@ def main() -> int:
     except ValueError as e:
         print(f"[error] {e}", file=sys.stderr)
         return 2
-    copy_bank = _load_yaml(copy_bank_path)
-    design_bank = _load_yaml(design_bank_path)
+    try:
+        copy_bank = _load_yaml(copy_bank_path)
+    except FileNotFoundError:
+        print(f"[error] copy_bank not found: {copy_bank_path}", file=sys.stderr)
+        return 2
+    except yaml.YAMLError as e:
+        print(f"[error] YAML parse error in {copy_bank_path}: {e}", file=sys.stderr)
+        return 2
+    try:
+        design_bank = _load_yaml(design_bank_path)
+    except FileNotFoundError:
+        print(f"[error] design_bank not found: {design_bank_path}", file=sys.stderr)
+        return 2
+    except yaml.YAMLError as e:
+        print(f"[error] YAML parse error in {design_bank_path}: {e}", file=sys.stderr)
+        return 2
 
     try:
         _validate(copy_bank, schemas_dir / "copy_bank.schema.json")
