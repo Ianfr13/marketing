@@ -42,6 +42,44 @@ def test_atomic_write_rejects_non_string_content(tmp_path: Path):
         atomic_write_text(target, b"bytes-not-str")
 
 
+def test_atomic_write_unlinks_tmp_on_write_failure(tmp_path: Path, monkeypatch):
+    """If os.write raises mid-flight, the tmp file must be cleaned up."""
+    import lib.atomic as atomic_mod
+    real_write = os.write
+    calls = {"n": 0}
+
+    def boom_write(fd, data):
+        calls["n"] += 1
+        if calls["n"] >= 2:
+            raise OSError(28, "No space left on device")
+        return real_write(fd, data[:1])  # write 1 byte then fail
+
+    monkeypatch.setattr(atomic_mod.os, "write", boom_write)
+    target = tmp_path / "out.txt"
+    with pytest.raises(OSError):
+        atomic_mod.atomic_write_text(target, "abcdefghij")
+    assert not target.exists(), "target must not exist when write failed"
+    leftovers = [p.name for p in tmp_path.iterdir()]
+    assert leftovers == [], f"tmp leftovers after failed write: {leftovers}"
+
+
+def test_atomic_write_unlinks_tmp_on_fsync_failure(tmp_path: Path, monkeypatch):
+    """If os.fsync raises, the tmp file must be cleaned up."""
+    import lib.atomic as atomic_mod
+    real_fsync = os.fsync
+
+    def boom_fsync(fd):
+        raise OSError(5, "I/O error")
+
+    monkeypatch.setattr(atomic_mod.os, "fsync", boom_fsync)
+    target = tmp_path / "out.txt"
+    with pytest.raises(OSError):
+        atomic_mod.atomic_write_text(target, "x")
+    assert not target.exists()
+    leftovers = [p.name for p in tmp_path.iterdir()]
+    assert leftovers == [], f"tmp leftovers after fsync failure: {leftovers}"
+
+
 def test_atomic_write_concurrent_does_not_collide(tmp_path: Path):
     """Two processes writing to the same target must not race on the same .tmp filename."""
     import threading

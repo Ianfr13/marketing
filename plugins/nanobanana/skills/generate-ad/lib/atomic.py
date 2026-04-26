@@ -9,6 +9,7 @@ new content or remains untouched.
 
 from __future__ import annotations
 
+import contextlib
 import os
 import secrets
 import socket
@@ -29,18 +30,25 @@ def atomic_write_text(path: Path, content: str, *, encoding: str = "utf-8") -> N
     host = socket.gethostname().replace("/", "_")
     tmp = path.parent / f".{path.name}.tmp.{host}.{os.getpid()}.{nonce}"
     fd = os.open(str(tmp), os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)
+    renamed = False
     try:
-        data = content.encode(encoding)
-        view = memoryview(data)
-        while view:
-            n = os.write(fd, view)
-            if n <= 0:
-                raise OSError(f"os.write returned {n} writing to {tmp}")
-            view = view[n:]
-        os.fsync(fd)
+        try:
+            data = content.encode(encoding)
+            view = memoryview(data)
+            while view:
+                n = os.write(fd, view)
+                if n <= 0:
+                    raise OSError(f"os.write returned {n} writing to {tmp}")
+                view = view[n:]
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+        os.rename(tmp, path)
+        renamed = True
     finally:
-        os.close(fd)
-    os.rename(tmp, path)
+        if not renamed:
+            with contextlib.suppress(OSError):
+                os.unlink(tmp)
     dir_fd = os.open(str(path.parent), os.O_RDONLY)
     try:
         os.fsync(dir_fd)
