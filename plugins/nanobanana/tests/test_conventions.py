@@ -140,3 +140,31 @@ def test_pipeline_state_schema_rejects_float_cost():
     }
     with _p.raises(ValidationError):
         Draft202012Validator(schema).validate(bad)
+
+
+def test_pipeline_state_schema_rejects_extra_fields_on_phase():
+    import json
+    from pathlib import Path
+    from jsonschema import Draft202012Validator, ValidationError
+    import pytest as _p
+
+    schema_path = Path(__file__).resolve().parent.parent / "skills" / "generate-ad" / "references" / "schemas" / "pipeline_state.schema.json"
+    schema = json.loads(schema_path.read_text())
+
+    bad = {
+        "_warning": "x", "_checksum_sha256": "0" * 64,
+        "campanha_slug": "creatina-douravita", "pipeline_version": "2.0",
+        "context_hash": None,
+        "trace_id_root": "x",
+        "created_at": "2026-04-25T14:00:00.000Z",
+        "updated_at": "2026-04-25T14:00:00.000Z",
+        "phases": {
+            "phase_1_research": {"status": "pending", "float_backdoor": 0.1},
+            "phase_2_briefing": {"status": "pending"}, "phase_3_matriz": {"status": "pending"},
+            "phase_3a_copy": {"status": "pending"}, "phase_3b_design": {"status": "pending"},
+            "phase_4_validate": {"status": "pending"}, "phase_5_generate": {"status": "pending"},
+        },
+        "celulas": {}, "alerts": [],
+    }
+    with _p.raises(ValidationError):
+        Draft202012Validator(schema).validate(bad)
