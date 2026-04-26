@@ -39,40 +39,38 @@ class AsyncExternalGuard:
         if not isinstance(amount_usd, Decimal):
             raise TypeError(f"amount_usd must be Decimal, got {type(amount_usd).__name__}")
 
-        # Update phase cost atomically; reject if past hard_cap for this provider after charge.
+        cap = self._provider_caps[provider]
+
+        # Check-and-commit atomically: read current cost, reject BEFORE committing if over hard_cap.
         def _do_transaction():
-            with PipelineState.transaction(self.workspace, holder_label="external_guard") as txn:
-                if "cost_usd" in txn.data["phases"][phase]:
+            with PipelineState.transaction(self.workspace, holder_label="external_guard.charge") as txn:
+                phase_data = txn.data["phases"][phase]
+                current = Decimal(phase_data["cost_usd"]) if "cost_usd" in phase_data else Decimal("0")
+                would_be = current + amount_usd
+                if would_be > cap["hard_cap"]:
+                    # Raise inside the transaction — triggers rollback (no commit).
+                    raise BudgetExceeded(
+                        provider=provider,
+                        used=f"{would_be:.4f}",
+                        cap=f"{cap['hard_cap']:.4f}",
+                    )
+                if "cost_usd" in phase_data:
                     txn.add_decimal(f"phases.{phase}.cost_usd", amount_usd)
                 else:
                     txn.set(f"phases.{phase}.cost_usd", f"{amount_usd:.4f}")
 
         await asyncio.to_thread(_do_transaction)
 
-        # Compute provider cumulative from foundation.jsonl (charges always log)
+        # Commit succeeded — emit log event.
         log_event(self.workspace, phase="foundation", event="external_budget.charged",
                   provider=provider, amount_usd=f"{amount_usd:.4f}",
                   call_phase=phase, trace_id=trace_id or "")
-        used = self._provider_used(provider)
-        cap = self._provider_caps[provider]
-        if used >= cap["hard_cap"]:
-            log_event(self.workspace, phase="foundation",
-                      event="external_budget.hard_cap_hit",
-                      provider=provider, used=f"{used:.4f}", cap=f"{cap['hard_cap']:.4f}")
-            raise BudgetExceeded(provider=provider, used=f"{used:.4f}",
-                                 cap=f"{cap['hard_cap']:.4f}")
+
+        # Warn if approaching target threshold.
+        state = PipelineState.read(self.workspace)
+        used = Decimal(state.data["phases"][phase].get("cost_usd", "0"))
         if used >= cap["target"] * Decimal(self.config.get("alerta_humano_em_pct", 80)) / Decimal(100):
             log_event(self.workspace, phase="foundation",
                       event="external_budget.warn_80pct",
                       provider=provider, used=f"{used:.4f}",
                       target=f"{cap['target']:.4f}")
-
-    def _provider_used(self, provider: str) -> Decimal:
-        # Sum all foundation.jsonl charge events for this provider.
-        from .logger import tail
-        rows = tail(self.workspace, phase="foundation")
-        total = Decimal("0.0000")
-        for r in rows:
-            if r.get("event") == "external_budget.charged" and r.get("provider") == provider:
-                total += Decimal(r.get("amount_usd", "0.0000"))
-        return total.quantize(Decimal("0.0001"))
