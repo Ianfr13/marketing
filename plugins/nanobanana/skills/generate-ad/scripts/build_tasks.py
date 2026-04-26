@@ -24,6 +24,7 @@ if str(SKILL_DIR) not in sys.path:
 from jsonschema import ValidationError
 
 from lib.atomic import atomic_write_text
+from lib.locks import WorkspaceBusyError, workspace_lock
 from lib.tasks_md import Task, TaskStatus, parse_tasks_md, write_tasks_md
 from lib.validation import validate_context_dict
 
@@ -90,39 +91,44 @@ def main() -> int:
         desired_ids.append(cid)
 
     tasks_path = args.workspace / "tasks.md"
-    existing: list[Task] = []
-    if tasks_path.exists():
-        try:
-            existing = parse_tasks_md(tasks_path.read_text(encoding="utf-8"))
-        except ValueError as e:
-            print(f"[error] malformed tasks.md: {e}", file=sys.stderr)
-            return 2
+    try:
+        with workspace_lock(args.workspace):
+            existing: list[Task] = []
+            if tasks_path.exists():
+                try:
+                    existing = parse_tasks_md(tasks_path.read_text(encoding="utf-8"))
+                except ValueError as e:
+                    print(f"[error] malformed tasks.md: {e}", file=sys.stderr)
+                    return 2
 
-    desired_set = set(desired_ids)
-    orphaned_completed = [
-        t for t in existing
-        if t.criativo_id not in desired_set and t.status != TaskStatus.PENDING
-    ]
-    for t in orphaned_completed:
-        print(
-            f"[build_tasks] WARNING: dropping {t.status.value} task "
-            f"{t.kind}:{t.criativo_id} (no longer in context.yaml)",
-            file=sys.stderr,
-        )
+            desired_set = set(desired_ids)
+            orphaned_completed = [
+                t for t in existing
+                if t.criativo_id not in desired_set and t.status != TaskStatus.PENDING
+            ]
+            for t in orphaned_completed:
+                print(
+                    f"[build_tasks] WARNING: dropping {t.status.value} task "
+                    f"{t.kind}:{t.criativo_id} (no longer in context.yaml)",
+                    file=sys.stderr,
+                )
 
-    by_key = {(t.kind, t.criativo_id): t for t in existing}
-    out: list[Task] = []
-    for cid in desired_ids:
-        for kind in TASK_KINDS:
-            key = (kind, cid)
-            if key in by_key:
-                out.append(by_key[key])
-            else:
-                out.append(Task(kind=kind, criativo_id=cid, status=TaskStatus.PENDING))
+            by_key = {(t.kind, t.criativo_id): t for t in existing}
+            out: list[Task] = []
+            for cid in desired_ids:
+                for kind in TASK_KINDS:
+                    key = (kind, cid)
+                    if key in by_key:
+                        out.append(by_key[key])
+                    else:
+                        out.append(Task(kind=kind, criativo_id=cid, status=TaskStatus.PENDING))
 
-    atomic_write_text(tasks_path, write_tasks_md(out))
-    print(f"[build_tasks] wrote {len(out)} task(s) to {tasks_path}")
-    return 0
+            atomic_write_text(tasks_path, write_tasks_md(out))
+            print(f"[build_tasks] wrote {len(out)} task(s) to {tasks_path}")
+            return 0
+    except WorkspaceBusyError as e:
+        print(f"[error] {e}", file=sys.stderr)
+        return 4
 
 
 if __name__ == "__main__":

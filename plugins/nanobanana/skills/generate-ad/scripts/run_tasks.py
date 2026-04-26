@@ -30,6 +30,7 @@ from jsonschema import ValidationError
 
 from lib.atomic import atomic_write_text
 from lib.image_provider import ImageProvider, NanoBananaProvider
+from lib.locks import WorkspaceBusyError, workspace_lock
 from lib.tasks_md import Task, TaskStatus, parse_tasks_md, write_tasks_md
 from lib.external_guard import SyncExternalGuard
 from lib.errors import CircuitBreakerOpen
@@ -132,11 +133,28 @@ def _criativo_validation_inputs(*, ctx: dict, copy_bank: dict, design_bank: dict
 def run_tasks(*, workspace: Path, provider: ImageProvider, config: dict[str, Any],
               provider_name: str, max_retries: int = 0,
               validate: bool = False) -> dict[str, int]:
-    """Execute pending generate (and optionally validate) tasks."""
+    """Execute pending generate (and optionally validate) tasks.
+
+    Acquires an exclusive workspace flock for the entire execution. Two concurrent
+    run_tasks calls on the same workspace would both pass `_is_complete_png` and
+    double-charge the provider; the lock makes that impossible. Raises
+    WorkspaceBusyError if another process holds the lock.
+    """
     workspace = Path(workspace)
     tasks_path = workspace / "tasks.md"
     if not tasks_path.exists():
         raise FileNotFoundError(f"tasks.md not found in workspace: {tasks_path}")
+    with workspace_lock(workspace):
+        return _run_tasks_locked(
+            workspace=workspace, provider=provider, config=config,
+            provider_name=provider_name, max_retries=max_retries, validate=validate,
+        )
+
+
+def _run_tasks_locked(*, workspace: Path, provider: ImageProvider,
+                      config: dict[str, Any], provider_name: str,
+                      max_retries: int, validate: bool) -> dict[str, int]:
+    tasks_path = workspace / "tasks.md"
     tasks = parse_tasks_md(tasks_path.read_text(encoding="utf-8"))
     ctx, copy_bank, design_bank = _load_validated_context(workspace)
     criativo_by_id = {c["id"]: c for c in ctx["criativos"]}
@@ -334,6 +352,9 @@ def main() -> int:
         summary = run_tasks(workspace=args.workspace, provider=provider,
                             config=config, provider_name=provider_name,
                             max_retries=args.max_retries, validate=args.validate)
+    except WorkspaceBusyError as e:
+        print(f"[error] {e}", file=sys.stderr)
+        return 4
     except FileNotFoundError as e:
         print(f"[error] {e}", file=sys.stderr)
         return 2

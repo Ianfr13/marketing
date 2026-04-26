@@ -3,6 +3,7 @@ from decimal import Decimal
 from pathlib import Path
 import shutil
 
+import pytest
 import yaml
 
 
@@ -382,3 +383,21 @@ def test_run_tasks_refuses_to_skip_zero_byte_png(tmp_path: Path):
     f121 = next(t for t in tasks if t.criativo_id == "F121-v1" and t.kind == "generate")
     assert f121.status == TaskStatus.FAILED
     assert summary["failed"] == 1
+
+
+def test_run_tasks_refuses_concurrent_invocation_on_same_workspace(tmp_path: Path):
+    """A second run_tasks on a busy workspace must fail fast — never double-charge."""
+    from scripts.run_tasks import run_tasks
+    from lib.locks import workspace_lock, WorkspaceBusyError
+    from lib.image_provider import MockImageProvider
+    ws = _seed_workspace(tmp_path)
+    config = {
+        "target_total_usd": 25, "hard_cap_total_usd": 50,
+        "per_provider": {"mock": {"target": 1, "hard_cap": 100}},
+        "concorrencia_externa": {"mock": 1}, "alerta_humano_em_pct": 80,
+    }
+    # Hold the lock externally to simulate a concurrent run.
+    with workspace_lock(ws):
+        with pytest.raises(WorkspaceBusyError):
+            run_tasks(workspace=ws, provider=MockImageProvider(), config=config,
+                      provider_name="mock")
