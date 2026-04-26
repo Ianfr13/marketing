@@ -10,6 +10,54 @@ from lib.pipeline_state import (
     atomic_write,
 )
 
+_REQUIRED_PHASES = {
+    "phase_1_research": {"status": "pending"},
+    "phase_2_briefing": {"status": "pending"},
+    "phase_3_matriz": {"status": "pending"},
+    "phase_3a_copy": {"status": "pending"},
+    "phase_3b_design": {"status": "pending"},
+    "phase_4_validate": {"status": "pending"},
+    "phase_5_generate": {"status": "pending"},
+}
+
+# Celula key must match ^[a-z0-9][a-z0-9-]*(_[a-z0-9][a-z0-9-]*){5}$ (6 segments).
+_CELULA_KEY = "creatina_dv_1_v1_st_cp"
+_CELULA_FULL = {
+    "status": "drafted",
+    "trace_id": "creatina-douravita-1",
+    "cost_so_far_usd": "0.0000",
+    "retries": 0,
+    "last_error": None,
+    "lock": None,
+}
+
+
+def _make_valid_base(**overrides) -> dict:
+    """Return a schema-valid pipeline_state dict (checksum NOT yet set)."""
+    base = {
+        "_warning": "do not edit by hand",
+        "_checksum_sha256": "",
+        "campanha_slug": "creatina-douravita",
+        "pipeline_version": "2.0",
+        "context_hash": None,
+        "trace_id_root": "creatina-douravita-2026-04-25",
+        "created_at": "2026-04-25T14:00:00.000Z",
+        "updated_at": "2026-04-25T14:00:00.000Z",
+        "phases": dict(_REQUIRED_PHASES),
+        "celulas": {},
+        "alerts": [],
+    }
+    base.update(overrides)
+    return base
+
+
+def _write_valid_base(path: Path, **overrides) -> dict:
+    """Write a valid base state to path / pipeline_state.json, return the dict."""
+    state = _make_valid_base(**overrides)
+    state["_checksum_sha256"] = compute_checksum(state)
+    atomic_write(path / "pipeline_state.json", state)
+    return state
+
 
 def test_canonical_json_is_deterministic():
     a = {"b": 2, "a": 1}
@@ -79,20 +127,15 @@ def test_read_raises_when_file_missing(tmp_path: Path):
 
 
 def test_transaction_writes_committed_state(tmp_path: Path):
-    from lib.pipeline_state import PipelineState, atomic_write, compute_checksum
+    from lib.pipeline_state import PipelineState
 
-    state = {
-        "_warning": "x", "campanha_slug": "creatina-douravita",
-        "pipeline_version": "2.0", "celulas": {}, "_checksum_sha256": "",
-    }
-    state["_checksum_sha256"] = compute_checksum(state)
-    atomic_write(tmp_path / "pipeline_state.json", state)
+    _write_valid_base(tmp_path)
 
     with PipelineState.transaction(tmp_path, holder_label="test") as txn:
-        txn.data["celulas"]["x"] = {"status": "drafted"}
+        txn.data["celulas"][_CELULA_KEY] = dict(_CELULA_FULL)
 
     after = PipelineState.read(tmp_path)
-    assert after.data["celulas"]["x"]["status"] == "drafted"
+    assert after.data["celulas"][_CELULA_KEY]["status"] == "drafted"
     # checksum must now reflect new content
     assert after.data["_checksum_sha256"] == compute_checksum(after.data)
 
@@ -119,48 +162,50 @@ def test_transaction_rolls_back_on_exception(tmp_path: Path):
 def test_transaction_serializes_concurrent_writers(tmp_path: Path):
     """Two threads in transactions on same workspace must serialize."""
     import threading
-    from lib.pipeline_state import PipelineState, atomic_write, compute_checksum
+    from lib.pipeline_state import PipelineState
 
-    state = {"_warning": "x", "campanha_slug": "creatina-douravita", "pipeline_version": "2.0", "celulas": {}, "counter": 0, "_checksum_sha256": ""}
+    state = _make_valid_base()
+    state["phases"]["phase_1_research"]["n_total"] = 0
     state["_checksum_sha256"] = compute_checksum(state)
     atomic_write(tmp_path / "pipeline_state.json", state)
 
     def bump():
         for _ in range(50):
             with PipelineState.transaction(tmp_path, holder_label="t") as txn:
-                txn.data["counter"] = txn.data.get("counter", 0) + 1
+                txn.increment("phases.phase_1_research.n_total", 1)
 
     threads = [threading.Thread(target=bump) for _ in range(4)]
     for t in threads: t.start()
     for t in threads: t.join()
 
     after = PipelineState.read(tmp_path)
-    assert after.data["counter"] == 200
+    assert after.data["phases"]["phase_1_research"]["n_total"] == 200
 
 
 def test_patch_set_writes_nested_path(tmp_path: Path):
-    from lib.pipeline_state import PipelineState, atomic_write, compute_checksum
-    base = {"_warning": "x", "campanha_slug": "creatina-douravita", "pipeline_version": "2.0",
-            "celulas": {"c1": {"status": "drafted"}}, "_checksum_sha256": ""}
-    base["_checksum_sha256"] = compute_checksum(base)
-    atomic_write(tmp_path / "pipeline_state.json", base)
+    from lib.pipeline_state import PipelineState
+
+    state = _make_valid_base(celulas={_CELULA_KEY: dict(_CELULA_FULL)})
+    state["_checksum_sha256"] = compute_checksum(state)
+    atomic_write(tmp_path / "pipeline_state.json", state)
 
     with PipelineState.transaction(tmp_path, holder_label="t") as txn:
-        txn.set("celulas.c1.status", "copy_emitted")
-        txn.set("celulas.c1.copy_id", "COPY_001")
+        txn.set(f"celulas.{_CELULA_KEY}.status", "copy_emitted")
+        txn.set(f"celulas.{_CELULA_KEY}.copy_id", "COPY_001")
 
     after = PipelineState.read(tmp_path)
-    assert after.data["celulas"]["c1"]["status"] == "copy_emitted"
-    assert after.data["celulas"]["c1"]["copy_id"] == "COPY_001"
+    assert after.data["celulas"][_CELULA_KEY]["status"] == "copy_emitted"
+    assert after.data["celulas"][_CELULA_KEY]["copy_id"] == "COPY_001"
 
 
 def test_patch_increment_int_field(tmp_path: Path):
-    from lib.pipeline_state import PipelineState, atomic_write, compute_checksum
-    base = {"_warning": "x", "campanha_slug": "creatina-douravita", "pipeline_version": "2.0",
-            "celulas": {}, "phases": {"phase_3a_copy": {"status": "in_progress", "n_done": 5}},
-            "_checksum_sha256": ""}
-    base["_checksum_sha256"] = compute_checksum(base)
-    atomic_write(tmp_path / "pipeline_state.json", base)
+    from lib.pipeline_state import PipelineState
+
+    phases = dict(_REQUIRED_PHASES)
+    phases["phase_3a_copy"] = {"status": "in_progress", "n_done": 5}
+    state = _make_valid_base(phases=phases)
+    state["_checksum_sha256"] = compute_checksum(state)
+    atomic_write(tmp_path / "pipeline_state.json", state)
 
     with PipelineState.transaction(tmp_path, holder_label="t") as txn:
         txn.increment("phases.phase_3a_copy.n_done", 3)
@@ -184,12 +229,13 @@ def test_patch_increment_rejects_non_int_field(tmp_path: Path):
 
 def test_patch_add_decimal_canonical_4_places(tmp_path: Path):
     from decimal import Decimal
-    from lib.pipeline_state import PipelineState, atomic_write, compute_checksum
-    base = {"_warning": "x", "campanha_slug": "creatina-douravita", "pipeline_version": "2.0",
-            "celulas": {}, "phases": {"phase_3a_copy": {"status": "in_progress", "cost_usd": "14.2700"}},
-            "_checksum_sha256": ""}
-    base["_checksum_sha256"] = compute_checksum(base)
-    atomic_write(tmp_path / "pipeline_state.json", base)
+    from lib.pipeline_state import PipelineState
+
+    phases = dict(_REQUIRED_PHASES)
+    phases["phase_3a_copy"] = {"status": "in_progress", "cost_usd": "14.2700"}
+    state = _make_valid_base(phases=phases)
+    state["_checksum_sha256"] = compute_checksum(state)
+    atomic_write(tmp_path / "pipeline_state.json", state)
 
     with PipelineState.transaction(tmp_path, holder_label="t") as txn:
         txn.add_decimal("phases.phase_3a_copy.cost_usd", Decimal("0.0723"))
@@ -199,11 +245,9 @@ def test_patch_add_decimal_canonical_4_places(tmp_path: Path):
 
 
 def test_patch_append_to_alerts(tmp_path: Path):
-    from lib.pipeline_state import PipelineState, atomic_write, compute_checksum
-    base = {"_warning": "x", "campanha_slug": "creatina-douravita", "pipeline_version": "2.0",
-            "celulas": {}, "alerts": [], "_checksum_sha256": ""}
-    base["_checksum_sha256"] = compute_checksum(base)
-    atomic_write(tmp_path / "pipeline_state.json", base)
+    from lib.pipeline_state import PipelineState
+
+    _write_valid_base(tmp_path)
 
     with PipelineState.transaction(tmp_path, holder_label="t") as txn:
         txn.append("alerts", {"ts": "2026-04-25T14:00:00.000Z", "level": "info", "msg": "hi"})
@@ -214,15 +258,16 @@ def test_patch_append_to_alerts(tmp_path: Path):
 
 
 def test_backup_rotates_through_5_copies(tmp_path: Path):
-    from lib.pipeline_state import PipelineState, atomic_write, compute_checksum
-    base = {"_warning": "x", "campanha_slug": "creatina-douravita", "pipeline_version": "2.0",
-            "celulas": {}, "counter": 0, "_checksum_sha256": ""}
-    base["_checksum_sha256"] = compute_checksum(base)
-    atomic_write(tmp_path / "pipeline_state.json", base)
+    from lib.pipeline_state import PipelineState
+
+    state = _make_valid_base()
+    state["phases"]["phase_1_research"]["n_total"] = 0
+    state["_checksum_sha256"] = compute_checksum(state)
+    atomic_write(tmp_path / "pipeline_state.json", state)
 
     for i in range(7):
         with PipelineState.transaction(tmp_path, holder_label="t") as txn:
-            txn.set("counter", i + 1)
+            txn.set("phases.phase_1_research.n_total", i + 1)
 
     backups = sorted([p.name for p in tmp_path.iterdir() if p.name.startswith("pipeline_state.backup.") and p.name.endswith(".json")])
     assert len(backups) == 5
@@ -232,18 +277,54 @@ def test_backup_rotates_through_5_copies(tmp_path: Path):
 
 
 def test_restore_from_backup(tmp_path: Path):
-    from lib.pipeline_state import PipelineState, atomic_write, compute_checksum
-    base = {"_warning": "x", "campanha_slug": "creatina-douravita", "pipeline_version": "2.0",
-            "celulas": {}, "counter": 0, "_checksum_sha256": ""}
-    base["_checksum_sha256"] = compute_checksum(base)
-    atomic_write(tmp_path / "pipeline_state.json", base)
+    from lib.pipeline_state import PipelineState
+
+    state = _make_valid_base()
+    state["phases"]["phase_1_research"]["n_total"] = 0
+    state["_checksum_sha256"] = compute_checksum(state)
+    atomic_write(tmp_path / "pipeline_state.json", state)
 
     with PipelineState.transaction(tmp_path, holder_label="t") as txn:
-        txn.set("counter", 1)
+        txn.set("phases.phase_1_research.n_total", 1)
     with PipelineState.transaction(tmp_path, holder_label="t") as txn:
-        txn.set("counter", 2)
+        txn.set("phases.phase_1_research.n_total", 2)
 
-    # Latest backup should hold counter=1 (the state before the second commit)
+    # Latest backup should hold n_total=1 (the state before the second commit)
     PipelineState.restore_backup(tmp_path, slot="latest")
     after = PipelineState.read(tmp_path)
-    assert after.data["counter"] == 1
+    assert after.data["phases"]["phase_1_research"]["n_total"] == 1
+
+
+def test_commit_rejects_invalid_state(tmp_path: Path):
+    from lib.pipeline_state import PipelineState, atomic_write, compute_checksum
+    from jsonschema import ValidationError
+
+    # bootstrap a minimally-valid state
+    state = {
+        "_warning": "x",
+        "_checksum_sha256": "",
+        "campanha_slug": "creatina-douravita",
+        "pipeline_version": "2.0",
+        "context_hash": None,
+        "trace_id_root": "creatina-douravita-2026-04-25",
+        "created_at": "2026-04-25T14:00:00.000Z",
+        "updated_at": "2026-04-25T14:00:00.000Z",
+        "phases": {f"phase_{n}": {"status": "pending"} for n in [
+            "1_research","2_briefing","3_matriz","3a_copy","3b_design","4_validate","5_generate"
+        ]},
+        "celulas": {}, "alerts": [],
+    }
+    state["_checksum_sha256"] = compute_checksum(state)
+    atomic_write(tmp_path / "pipeline_state.json", state)
+
+    with pytest.raises(ValidationError):
+        with PipelineState.transaction(tmp_path, holder_label="t") as txn:
+            # set a status outside the enum
+            txn.set("celulas.bad", {
+                "status": "not_a_real_status",
+                "trace_id": "creatina-douravita-1",
+                "cost_so_far_usd": "0.0000",
+                "retries": 0,
+                "last_error": None,
+                "lock": None,
+            })

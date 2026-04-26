@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import contextlib
 import fcntl
+import functools
 import hashlib
 import json
 import os
@@ -23,7 +24,25 @@ from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from typing import Any, Iterator
 
+from jsonschema import Draft202012Validator
+
 from .errors import PipelineStateCorrupted
+
+
+_SCHEMA_REL = "../references/schemas/pipeline_state.schema.json"
+
+
+@functools.lru_cache(maxsize=1)
+def _schema_validator() -> Draft202012Validator:
+    here = Path(__file__).resolve().parent
+    schema_path = (here / _SCHEMA_REL).resolve()
+    schema = json.loads(schema_path.read_text())
+    return Draft202012Validator(schema)
+
+
+def _validate_or_raise(state: dict) -> None:
+    """Validate state against the JSON Schema; raise ValidationError on failure."""
+    _schema_validator().validate(state)
 
 
 def canonical_json_bytes(state: dict) -> bytes:
@@ -302,11 +321,12 @@ def _transaction_cm(
         except BaseException:
             # Exception path — release lock, do NOT write.
             raise
-        # Backup pre-mutation state (already checksum-validated by .read above)
-        _write_backup(workspace, base)
-        # Clean exit — recompute checksum and persist atomically.
+        # Clean exit — recompute checksum, validate against schema, then persist.
         new_state = txn.data
         new_state["_checksum_sha256"] = compute_checksum(new_state)
+        _validate_or_raise(new_state)
+        # Backup pre-mutation state (already checksum-validated by .read above)
+        _write_backup(workspace, base)
         atomic_write(workspace / PIPELINE_STATE_FILENAME, new_state)
 
 
