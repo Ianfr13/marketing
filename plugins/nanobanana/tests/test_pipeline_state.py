@@ -376,7 +376,7 @@ def test_commit_rejects_invalid_state(tmp_path: Path):
 
 
 # ---------------------------------------------------------------------------
-# Task 12: reconcile helpers and tests
+# reconcile helpers and tests
 # ---------------------------------------------------------------------------
 
 def _bootstrap_minimal_state(tmp_path: Path, cells: dict) -> dict:
@@ -531,7 +531,7 @@ def test_reconcile_does_not_reopen_manual_fallback(workspace: Path):
 
 
 # ---------------------------------------------------------------------------
-# Task 7 (C3): restore_backup must go through transaction
+# restore_backup must go through transaction
 # ---------------------------------------------------------------------------
 
 def test_restore_backup_runs_under_flock_and_validates_schema(tmp_path):
@@ -646,7 +646,7 @@ def test_reconcile_rolls_back_done_cell_when_png_missing(tmp_path):
 
 
 # ---------------------------------------------------------------------------
-# Task 11 (I4): reconcile Case A demotes to previous status (not always drafted)
+# reconcile Case A demotes to previous status (not always drafted)
 # ---------------------------------------------------------------------------
 
 def test_reconcile_case_a_demotes_to_previous_status_not_drafted(tmp_path):
@@ -674,7 +674,7 @@ def test_reconcile_case_a_demotes_to_previous_status_not_drafted(tmp_path):
 
 
 # ---------------------------------------------------------------------------
-# Task 10 (I1): _transaction_cm refreshes updated_at on commit
+# _transaction_cm refreshes updated_at on commit
 # ---------------------------------------------------------------------------
 
 def test_transaction_updates_updated_at_on_commit(tmp_path):
@@ -694,7 +694,7 @@ def test_transaction_updates_updated_at_on_commit(tmp_path):
 
 
 # ---------------------------------------------------------------------------
-# Task 12 (I7): LockTimeout must NOT be a subclass of PipelineStateCorrupted
+# LockTimeout must NOT be a subclass of PipelineStateCorrupted
 # ---------------------------------------------------------------------------
 
 def test_lock_timeout_is_not_pipeline_state_corrupted():

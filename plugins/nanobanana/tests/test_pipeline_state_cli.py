@@ -1,5 +1,5 @@
 # tests/test_pipeline_state_cli.py
-"""CLI integration tests for pipeline_state.py (Task 13).
+"""CLI integration tests for pipeline_state.py.
 
 Tests exercise the CLI via subprocess so the full argparse + main() path is hit.
 """
