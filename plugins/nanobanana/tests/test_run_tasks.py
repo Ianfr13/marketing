@@ -130,3 +130,32 @@ def test_run_tasks_marks_failed_after_max_retries_exceeded(tmp_path: Path):
     failed = [t for t in tasks if t.kind == "generate" and t.status == TaskStatus.FAILED]
     assert len(failed) == 2
     assert all("permanent" in (t.error or "") for t in failed)
+
+
+def test_run_tasks_stops_on_circuit_breaker_open(tmp_path: Path):
+    from scripts.run_tasks import run_tasks
+    ws = _seed_workspace(tmp_path)
+    config = {
+        "target_total_usd": 25, "hard_cap_total_usd": 50,
+        "per_provider": {"mock": {"target": 1, "hard_cap": 100}},
+        "concorrencia_externa": {"mock": 1}, "alerta_humano_em_pct": 80,
+        "circuit_breaker": {"failures": 1, "window_sec": 60, "open_for_sec": 300},
+    }
+
+    class AlwaysFailsProvider:
+        def generate(self, *, prompt, aspect_ratio, output):
+            raise RuntimeError("boom")
+
+    # First invocation: 1 failure → breaker opens → second task aborted
+    summary = run_tasks(workspace=ws, provider=AlwaysFailsProvider(), config=config,
+                        provider_name="mock", max_retries=0)
+    # Expect: 1 failed (first task), 1 skipped-due-to-breaker (second task remains pending)
+    assert summary["generated"] == 0
+    assert summary["failed"] == 1
+    assert summary.get("breaker_aborted", 0) == 1
+    # Second task in tasks.md must still be [ ] pending (not [!]) so resumable
+    from lib.tasks_md import parse_tasks_md, TaskStatus
+    tasks = parse_tasks_md((ws / "tasks.md").read_text())
+    gen_tasks = [t for t in tasks if t.kind == "generate"]
+    pending_count = sum(1 for t in gen_tasks if t.status == TaskStatus.PENDING)
+    assert pending_count == 1

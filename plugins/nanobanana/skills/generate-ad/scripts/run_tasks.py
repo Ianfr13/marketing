@@ -29,6 +29,7 @@ if str(SKILL_DIR) not in sys.path:
 from lib.image_provider import ImageProvider, NanoBananaProvider
 from lib.tasks_md import Task, TaskStatus, parse_tasks_md, write_tasks_md
 from lib.external_guard import SyncExternalGuard
+from lib.errors import CircuitBreakerOpen
 
 
 def _load_prompt(workspace: Path, criativo_id: str) -> str:
@@ -62,6 +63,7 @@ def run_tasks(*, workspace: Path, provider: ImageProvider, config: dict[str, Any
     generated = 0
     failed = 0
     skipped = 0
+    breaker_aborted = 0
 
     for i, t in enumerate(tasks):
         if t.kind != "generate":
@@ -69,6 +71,18 @@ def run_tasks(*, workspace: Path, provider: ImageProvider, config: dict[str, Any
         if t.status != TaskStatus.PENDING:
             skipped += 1
             continue
+
+        # Pre-flight: check if the circuit breaker is already open before attempting.
+        # This ensures tasks that were never started remain PENDING (resumable) rather
+        # than being marked FAILED.
+        try:
+            with guard.rate_limit_sync(provider_name):
+                pass
+        except CircuitBreakerOpen:
+            breaker_aborted += 1
+            # Leave task PENDING so a future invocation can resume
+            continue
+
         attempts = 0
         last_err: str | None = None
         prompt = _load_prompt(workspace, t.criativo_id)
@@ -85,6 +99,10 @@ def run_tasks(*, workspace: Path, provider: ImageProvider, config: dict[str, Any
                 generated += 1
                 last_err = None
                 break
+            except CircuitBreakerOpen as e:
+                # Breaker opened during this task's attempt — mark as failed and stop dispatch.
+                last_err = f"circuit breaker open: {e}"
+                break
             except Exception as e:
                 last_err = str(e)[:200]
                 try:
@@ -99,7 +117,8 @@ def run_tasks(*, workspace: Path, provider: ImageProvider, config: dict[str, Any
         # Atomic write after each task — if the script is killed, prior progress survives
         tasks_path.write_text(write_tasks_md(tasks), encoding="utf-8")
 
-    return {"generated": generated, "failed": failed, "skipped": skipped}
+    return {"generated": generated, "failed": failed, "skipped": skipped,
+            "breaker_aborted": breaker_aborted}
 
 
 def main() -> int:
