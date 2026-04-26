@@ -1,0 +1,15 @@
+[project]
+name = "nanobanana-foundation"
+version = "0.1.0"
+description = "generate-ad pipeline Foundation libraries"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"
+asyncio_mode = "auto"
+filterwarnings = ["error"]
+
+markers = [
+    "slow: marks tests as slow (deselect with -m 'not slow')",
+]
