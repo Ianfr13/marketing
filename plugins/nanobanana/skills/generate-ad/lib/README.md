@@ -147,3 +147,50 @@ The mapping between the two is loose — multiple lifecycle phases may emit even
 - Some CLI/API paths leak `ValueError`/`KeyError`/`jsonschema.ValidationError` instead of typed Foundation errors.
 - `external_guard` log_event hardcodes `phase="foundation"`; could be the call_phase for richer filtering.
 - `merge`/`tail` load all events into memory; consider streaming merge-sort if event volume grows past ~100k.
+
+## Deterministic pipeline (scripts/)
+
+After `copy_bank.yaml` and `design_bank.yaml` are populated (currently provided
+as fixtures; eventually by `build_copy.py` / `build_design.py`), the deterministic
+pipeline runs in 4 sequential CLI invocations:
+
+```bash
+WS=workspace/2026-04-26/creatina-douravita
+CTX=$WS/context.yaml
+SKILL=plugins/nanobanana/skills/generate-ad
+
+# 1. Build prompts (zero LLM, byte-deterministic)
+python $SKILL/scripts/build_prompts.py --context $CTX --workspace $WS
+
+# 2. Generate tasks.md (idempotent; preserves [x] state on re-run)
+python $SKILL/scripts/build_tasks.py --context $CTX --workspace $WS
+
+# 3. Run executor (resumable; halts on CircuitBreakerOpen)
+python $SKILL/scripts/run_tasks.py \
+    --workspace $WS \
+    --config $WS/external_guard.config.json \
+    --provider nano-banana-pro \
+    --validate \
+    --max-retries 3
+
+# 4. (optional) per-image validation outside the executor
+python $SKILL/scripts/validate_image.py \
+    --image $WS/output/F121-v1.png \
+    --expected-pixels 1080x1350 \
+    --expected-text "creatina" --expected-text "Click"
+```
+
+### Modules added (lib/)
+
+- **format_loader** — parses `references/formats/<ID>.md` into `(frontmatter, body_md)` plus `recommended_aspect_ratio()` / `pixels_for(ar)` helpers.
+- **prompt_builder** — pure function `build_prompt(criativo, copy_entry, design_entry, fmt)` → final prompt text. Deterministic: same inputs → byte-identical output.
+- **tasks_md** — checkbox state machine: `parse_tasks_md(text) → list[Task]`, `write_tasks_md(tasks) → text`. Three statuses: PENDING (`[ ]`), DONE (`[x]`), FAILED (`[!] ... — error`).
+- **image_provider** — `ImageProvider` Protocol; `NanoBananaProvider` wraps `scripts/generate.py`; `MockImageProvider` for tests.
+
+### State files (per workspace)
+
+- `tasks.md` — durable executor state, atomic-write per task.
+- `prompts/<criativo_id>.txt` — generated prompt (byte-stable).
+- `output/<criativo_id>.png` — rendered image.
+- `.lock/breaker_state.json` — persisted circuit breaker (Foundation, T19).
+- `.log/generation.jsonl` — per-task event log (Foundation logger).
