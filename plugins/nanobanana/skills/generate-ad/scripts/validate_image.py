@@ -28,6 +28,23 @@ def _parse_pixels(s: str) -> tuple[int, int]:
     return int(w), int(h)
 
 
+def _ocr_text(image_path: Path) -> str:
+    """Run easyocr on the image. Returns the joined recognized text.
+
+    Lazy import — easyocr loads model weights on first call.
+    """
+    try:
+        import easyocr  # type: ignore
+    except ImportError:
+        raise RuntimeError(
+            "easyocr is required for text validation. "
+            "Install with: pip install easyocr"
+        )
+    reader = easyocr.Reader(["pt", "en"], gpu=False, verbose=False)
+    results = reader.readtext(str(image_path), detail=0)  # detail=0 → list of strings
+    return " ".join(results)
+
+
 def validate_image(*, image_path: Path, expected_pixels: str,
                    expected_text: list[str] | None = None,
                    expected_palette: list[str] | None = None) -> ValidationResult:
@@ -43,10 +60,18 @@ def validate_image(*, image_path: Path, expected_pixels: str,
             f"dimensions mismatch: got {actual_w}x{actual_h}, expected {expected_pixels}"
         )
 
-    # --- text + palette: stub for now; filled in by Tasks 14 + 15 ---
+    # --- text ---
     if expected_text:
-        # Implemented in Task 14
-        pass
+        ocr = _ocr_text(image_path)
+        ocr_low = ocr.lower()
+        for needle in expected_text:
+            if needle.lower() not in ocr_low:
+                failures.append(
+                    f"text not found in OCR output: {needle!r} "
+                    f"(extracted: {ocr[:120]!r}{'...' if len(ocr) > 120 else ''})"
+                )
+
+    # --- palette: stub for Task 15 ---
     if expected_palette:
         # Implemented in Task 15
         pass

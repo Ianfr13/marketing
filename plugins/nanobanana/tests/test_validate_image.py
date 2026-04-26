@@ -38,3 +38,26 @@ def test_validate_image_reports_clear_dimension_diff(tmp_path: Path):
     msg = " ".join(result.failures)
     assert "1024x1024" in msg
     assert "1080x1350" in msg
+
+
+def test_validate_image_text_check_passes_when_substrings_present(tmp_path: Path, monkeypatch):
+    from scripts.validate_image import validate_image
+    import scripts.validate_image as vi
+    monkeypatch.setattr(vi, "_ocr_text", lambda p: "Hello world this is a CTA Click here friend")
+    p = tmp_path / "ok.png"
+    _make_png(p, 1080, 1350)
+    res = validate_image(image_path=p, expected_pixels="1080x1350",
+                         expected_text=["Hello world", "Click here"])
+    assert res.ok is True
+
+
+def test_validate_image_text_check_fails_when_substring_missing(tmp_path: Path, monkeypatch):
+    from scripts.validate_image import validate_image
+    import scripts.validate_image as vi
+    monkeypatch.setattr(vi, "_ocr_text", lambda p: "Only headline rendered")
+    p = tmp_path / "ok.png"
+    _make_png(p, 1080, 1350)
+    res = validate_image(image_path=p, expected_pixels="1080x1350",
+                         expected_text=["Only headline rendered", "Click here"])
+    assert res.ok is False
+    assert any("Click here" in f for f in res.failures)
