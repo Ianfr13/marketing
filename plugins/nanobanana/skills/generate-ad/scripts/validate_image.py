@@ -23,6 +23,26 @@ class ValidationResult:
     failures: list[str] = field(default_factory=list)
 
 
+def _hex_to_rgb(hex_str: str) -> tuple[int, int, int]:
+    s = hex_str.lstrip("#")
+    return int(s[0:2], 16), int(s[2:4], 16), int(s[4:6], 16)
+
+
+def _euclidean_rgb(a: tuple[int, int, int], b: tuple[int, int, int]) -> float:
+    return ((a[0]-b[0])**2 + (a[1]-b[1])**2 + (a[2]-b[2])**2) ** 0.5
+
+
+def _dominant_colors(image_path: Path, n: int = 3) -> list[tuple[int, int, int]]:
+    """Quantize to n buckets and return the top-n dominant RGB tuples."""
+    from PIL import Image
+    img = Image.open(image_path).convert("RGB")
+    img.thumbnail((128, 128))  # fast bucket
+    quant = img.quantize(colors=n).convert("RGB")
+    cols = quant.getcolors(maxcolors=10_000) or []
+    cols.sort(key=lambda c: -c[0])
+    return [rgb for _count, rgb in cols[:n]]
+
+
 def _parse_pixels(s: str) -> tuple[int, int]:
     w, h = s.lower().split("x", 1)
     return int(w), int(h)
@@ -71,10 +91,19 @@ def validate_image(*, image_path: Path, expected_pixels: str,
                     f"(extracted: {ocr[:120]!r}{'...' if len(ocr) > 120 else ''})"
                 )
 
-    # --- palette: stub for Task 15 ---
+    # --- palette ---
     if expected_palette:
-        # Implemented in Task 15
-        pass
+        # Each top-3 dominant in the image must be within 50 RGB units of SOME palette color.
+        dominants = _dominant_colors(image_path, n=3)
+        palette_rgbs = [_hex_to_rgb(h) for h in expected_palette]
+        for dom in dominants:
+            best = min((_euclidean_rgb(dom, p) for p in palette_rgbs), default=999.0)
+            if best > 50.0:
+                failures.append(
+                    f"palette mismatch: dominant color RGB{dom} not near any "
+                    f"palette color (closest distance={best:.0f}, threshold=50)"
+                )
+                break  # one mismatch is enough; don't spam
 
     return ValidationResult(ok=not failures, failures=failures)
 
