@@ -196,26 +196,48 @@ class PipelineState:
         return cls(workspace=workspace, data=data)
 
     @classmethod
-    def restore_backup(cls, workspace: "Path | str", slot: str = "latest") -> "PipelineState":
-        """Restore a backup slot to pipeline_state.json.
+    def restore_backup(cls, workspace: "Path | str", *, slot: "str | int" = "latest") -> "PipelineState":
+        """Restore pipeline_state.json from a backup slot, under flock + schema validation.
 
-        slot='latest' follows the symlink; slot='N' (integer string) restores
-        pipeline_state.backup.N.json. Validates checksum before restoring.
+        Validates the backup's checksum AND pipeline_version before applying.
+        Mutation goes through PipelineState.transaction so the previous state is
+        backed up, schema is checked, and lock audit is written.
         """
         workspace = Path(workspace)
         if slot == "latest":
-            src_link = workspace / BACKUP_LATEST
-            if not src_link.is_symlink():
-                raise FileNotFoundError(f"no latest backup at {src_link}")
-            src = workspace / src_link.readlink().name
+            latest = workspace / BACKUP_LATEST
+            if not latest.exists():
+                raise PipelineStateCorrupted(f"no latest backup symlink at {latest}")
+            src = latest.resolve()
         else:
             src = workspace / BACKUP_PATTERN.format(n=int(slot))
+
         raw = src.read_bytes()
         data = json.loads(raw)
         if data.get("_checksum_sha256") != compute_checksum(data):
             raise PipelineStateCorrupted(f"backup {src} has invalid checksum")
-        atomic_write(workspace / PIPELINE_STATE_FILENAME, data)
-        return cls(workspace=workspace, data=data)
+        # Version compatibility check — major must match.
+        backup_version = str(data.get("pipeline_version", ""))
+        if not backup_version:
+            raise PipelineStateCorrupted(f"backup {src} missing pipeline_version")
+        backup_major = backup_version.split(".")[0]
+        current_major = PIPELINE_VERSION_CURRENT.split(".")[0]
+        if backup_major != current_major:
+            raise PipelineStateVersionMismatch(found=backup_version,
+                                               expected=PIPELINE_VERSION_CURRENT)
+
+        # Apply through the transaction so flock + schema validation + backup-of-old happen.
+        with PipelineState.transaction(workspace, holder_label="restore_backup") as txn:
+            # Replace top-level keys (preserving _checksum_sha256, which the transaction
+            # recomputes on commit). Strip the stored checksum so the recompute uses
+            # the canonical body.
+            restored = {k: v for k, v in data.items() if k != "_checksum_sha256"}
+            # Wipe txn.data and overlay restored
+            for k in list(txn.data.keys()):
+                if k != "_checksum_sha256":
+                    del txn.data[k]
+            txn.data.update(restored)
+        return cls.read(workspace)
 
 
 # ---------------------------------------------------------------------------

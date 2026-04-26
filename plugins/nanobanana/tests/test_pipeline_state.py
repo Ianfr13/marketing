@@ -526,3 +526,58 @@ def test_reconcile_does_not_reopen_manual_fallback(workspace: Path):
     assert after.data["celulas"][cell]["status"] == "manual_fallback"
     assert summary[cell]["case"] == "C"
     assert summary[cell]["to"] == "manual_fallback"
+
+
+# ---------------------------------------------------------------------------
+# Task 7 (C3): restore_backup must go through transaction
+# ---------------------------------------------------------------------------
+
+def test_restore_backup_runs_under_flock_and_validates_schema(tmp_path):
+    """Restoring a backup with structurally invalid state must fail validation."""
+    from lib.pipeline_state import PipelineState, atomic_write, compute_checksum, BACKUP_PATTERN
+    from jsonschema import ValidationError
+    # Bootstrap a valid state
+    from lib.workspace import bootstrap
+    ws = bootstrap(tmp_path, "creatina-douravita")
+
+    # Forge a "backup" file that has a valid checksum but is schema-invalid (missing required field)
+    bogus = {
+        "_warning": "x",
+        "campanha_slug": "creatina-douravita",
+        "pipeline_version": "2.0",
+        "context_hash": None,
+        "trace_id_root": "x",
+        "created_at": "2026-04-25T14:00:00.000Z",
+        "updated_at": "2026-04-25T14:00:00.000Z",
+        "phases": {  # missing required phases
+            "phase_1_research": {"status": "pending"},
+        },
+        "celulas": {},
+        "alerts": [],
+    }
+    bogus["_checksum_sha256"] = compute_checksum(bogus)
+    backup_path = ws / BACKUP_PATTERN.format(n=1)
+    backup_path.parent.mkdir(parents=True, exist_ok=True)
+    atomic_write(backup_path, bogus)
+
+    with pytest.raises(ValidationError):
+        PipelineState.restore_backup(ws, slot=1)
+
+
+def test_restore_backup_rejects_version_mismatch(tmp_path):
+    """A backup from pipeline_version 1.x must NOT restore over a 2.x workspace."""
+    from lib.pipeline_state import PipelineState, atomic_write, compute_checksum, BACKUP_PATTERN
+    from lib.errors import PipelineStateVersionMismatch
+    from lib.workspace import bootstrap
+    ws = bootstrap(tmp_path, "creatina-douravita")
+
+    # Forge a v1.0 backup (otherwise valid)
+    v1 = json.loads((ws / "pipeline_state.json").read_text())
+    v1["pipeline_version"] = "1.0"
+    v1["_checksum_sha256"] = compute_checksum(v1)
+    backup_path = ws / BACKUP_PATTERN.format(n=1)
+    backup_path.parent.mkdir(parents=True, exist_ok=True)
+    atomic_write(backup_path, v1)
+
+    with pytest.raises(PipelineStateVersionMismatch):
+        PipelineState.restore_backup(ws, slot=1)
