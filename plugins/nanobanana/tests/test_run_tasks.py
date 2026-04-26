@@ -75,3 +75,58 @@ def test_run_tasks_is_resumable(tmp_path: Path):
     summary = run_tasks(workspace=ws, provider=second, config=config, provider_name="mock")
     assert summary["generated"] == 0
     assert second.call_count == 0
+
+
+def test_run_tasks_retries_on_provider_failure(tmp_path: Path):
+    from scripts.run_tasks import run_tasks
+    ws = _seed_workspace(tmp_path)
+    config = {
+        "target_total_usd": 25, "hard_cap_total_usd": 50,
+        "per_provider": {"mock": {"target": 1, "hard_cap": 100}},
+        "concorrencia_externa": {"mock": 1}, "alerta_humano_em_pct": 80,
+        "circuit_breaker": {"failures": 100, "window_sec": 60, "open_for_sec": 300},
+    }
+
+    class FlakyProvider:
+        def __init__(self):
+            self.calls = 0
+        def generate(self, *, prompt, aspect_ratio, output):
+            self.calls += 1
+            from lib.image_provider import MockImageProvider, GenerationResult
+            if self.calls == 1:
+                raise RuntimeError("transient")
+            # Succeed on retry
+            mp = MockImageProvider()
+            return mp.generate(prompt=prompt, aspect_ratio=aspect_ratio, output=output)
+
+    provider = FlakyProvider()
+    summary = run_tasks(workspace=ws, provider=provider, config=config,
+                        provider_name="mock", max_retries=2)
+    assert summary["generated"] == 2
+    assert summary["failed"] == 0
+    assert provider.calls >= 3  # 1 fail + retry on F121, 1 success on F122 (or both retried)
+
+
+def test_run_tasks_marks_failed_after_max_retries_exceeded(tmp_path: Path):
+    from scripts.run_tasks import run_tasks
+    ws = _seed_workspace(tmp_path)
+    config = {
+        "target_total_usd": 25, "hard_cap_total_usd": 50,
+        "per_provider": {"mock": {"target": 1, "hard_cap": 100}},
+        "concorrencia_externa": {"mock": 1}, "alerta_humano_em_pct": 80,
+        "circuit_breaker": {"failures": 100, "window_sec": 60, "open_for_sec": 300},
+    }
+
+    class AlwaysFailsProvider:
+        def generate(self, *, prompt, aspect_ratio, output):
+            raise RuntimeError("permanent")
+
+    summary = run_tasks(workspace=ws, provider=AlwaysFailsProvider(), config=config,
+                        provider_name="mock", max_retries=2)
+    assert summary["generated"] == 0
+    assert summary["failed"] == 2
+    from lib.tasks_md import parse_tasks_md, TaskStatus
+    tasks = parse_tasks_md((ws / "tasks.md").read_text())
+    failed = [t for t in tasks if t.kind == "generate" and t.status == TaskStatus.FAILED]
+    assert len(failed) == 2
+    assert all("permanent" in (t.error or "") for t in failed)

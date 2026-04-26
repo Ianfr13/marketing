@@ -49,8 +49,11 @@ def _aspect_ratio_for(workspace: Path, criativo_id: str) -> str:
 
 
 def run_tasks(*, workspace: Path, provider: ImageProvider, config: dict[str, Any],
-              provider_name: str) -> dict[str, int]:
-    """Execute pending `generate` tasks. Returns summary {generated, failed, skipped}."""
+              provider_name: str, max_retries: int = 0) -> dict[str, int]:
+    """Execute pending `generate` tasks. Returns summary {generated, failed, skipped}.
+
+    max_retries: how many times to retry on transient failure (Exception from provider).
+    """
     workspace = Path(workspace)
     tasks_path = workspace / "tasks.md"
     tasks = parse_tasks_md(tasks_path.read_text(encoding="utf-8"))
@@ -66,23 +69,32 @@ def run_tasks(*, workspace: Path, provider: ImageProvider, config: dict[str, Any
         if t.status != TaskStatus.PENDING:
             skipped += 1
             continue
-        try:
-            prompt = _load_prompt(workspace, t.criativo_id)
-            ar = _aspect_ratio_for(workspace, t.criativo_id)
-            out_path = workspace / "output" / f"{t.criativo_id}.png"
-            with guard.rate_limit_sync(provider_name):
-                result = provider.generate(prompt=prompt, aspect_ratio=ar, output=out_path)
-            guard.charge(provider=provider_name, amount_usd=result.cost_usd,
-                         phase="phase_5_generate", trace_id=None)
-            tasks[i] = Task(kind=t.kind, criativo_id=t.criativo_id, status=TaskStatus.DONE)
-            generated += 1
-        except Exception as e:
+        attempts = 0
+        last_err: str | None = None
+        prompt = _load_prompt(workspace, t.criativo_id)
+        ar = _aspect_ratio_for(workspace, t.criativo_id)
+        out_path = workspace / "output" / f"{t.criativo_id}.png"
+        while attempts <= max_retries:
+            attempts += 1
             try:
-                guard.report_failure(provider_name)
-            except Exception:
-                pass
+                with guard.rate_limit_sync(provider_name):
+                    result = provider.generate(prompt=prompt, aspect_ratio=ar, output=out_path)
+                guard.charge(provider=provider_name, amount_usd=result.cost_usd,
+                             phase="phase_5_generate", trace_id=None)
+                tasks[i] = Task(kind=t.kind, criativo_id=t.criativo_id, status=TaskStatus.DONE)
+                generated += 1
+                last_err = None
+                break
+            except Exception as e:
+                last_err = str(e)[:200]
+                try:
+                    guard.report_failure(provider_name)
+                except Exception:
+                    pass
+                # Retry — keep prompt unchanged for now; future task will inject error context
+        if last_err is not None:
             tasks[i] = Task(kind=t.kind, criativo_id=t.criativo_id,
-                            status=TaskStatus.FAILED, error=str(e)[:200])
+                            status=TaskStatus.FAILED, error=last_err)
             failed += 1
         # Atomic write after each task — if the script is killed, prior progress survives
         tasks_path.write_text(write_tasks_md(tasks), encoding="utf-8")
@@ -98,6 +110,7 @@ def main() -> int:
     ap.add_argument("--provider", default="nano-banana-pro",
                     choices=["nano-banana-pro", "mock"])
     ap.add_argument("--env-file", default=None)
+    ap.add_argument("--max-retries", type=int, default=3)
     args = ap.parse_args()
 
     config = json.loads(args.config.read_text())
@@ -110,7 +123,8 @@ def main() -> int:
         provider_name = "nano-banana-pro"
 
     summary = run_tasks(workspace=args.workspace, provider=provider,
-                        config=config, provider_name=provider_name)
+                        config=config, provider_name=provider_name,
+                        max_retries=args.max_retries)
     print(f"[run_tasks] generated={summary['generated']} "
           f"failed={summary['failed']} skipped={summary['skipped']}")
     return 0 if summary["failed"] == 0 else 1
