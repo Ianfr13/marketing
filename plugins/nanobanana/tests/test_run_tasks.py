@@ -331,3 +331,54 @@ def test_run_tasks_rejects_criativo_id_with_path_traversal_in_tasks_md(tmp_path:
                 for t in bad)
     assert not (tmp_path.parent / "escape.png").exists()
     assert not (tmp_path.parent.parent / "escape.png").exists()
+
+
+def test_run_tasks_refuses_to_skip_truncated_png(tmp_path: Path):
+    """A truncated/empty PNG must not be treated as a successful prior generation."""
+    from scripts.run_tasks import run_tasks
+    from lib.image_provider import MockImageProvider
+    ws = _seed_workspace(tmp_path)
+    out_dir = ws / "output"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    # Truncated: only 10 bytes, even though magic bytes are present.
+    (out_dir / "F121-v1.png").write_bytes(b"\x89PNG\r\n\x1a\n\x00\x00")
+    config = {
+        "target_total_usd": 25, "hard_cap_total_usd": 50,
+        "per_provider": {"mock": {"target": 1, "hard_cap": 100}},
+        "concorrencia_externa": {"mock": 1}, "alerta_humano_em_pct": 80,
+    }
+    provider = MockImageProvider()
+    summary = run_tasks(workspace=ws, provider=provider, config=config,
+                        provider_name="mock")
+    # Provider must NOT have been called — but task must be FAILED, not skipped.
+    assert provider.call_count == 1, "provider called for non-truncated F122 only"
+    from lib.tasks_md import parse_tasks_md, TaskStatus
+    tasks = parse_tasks_md((ws / "tasks.md").read_text())
+    f121 = next(t for t in tasks if t.criativo_id == "F121-v1" and t.kind == "generate")
+    assert f121.status == TaskStatus.FAILED
+    assert "complete PNG" in (f121.error or "")
+    # No double-skip credit.
+    assert summary["generated_skipped_already_exists"] == 0
+    assert summary["failed"] == 1
+
+
+def test_run_tasks_refuses_to_skip_zero_byte_png(tmp_path: Path):
+    from scripts.run_tasks import run_tasks
+    from lib.image_provider import MockImageProvider
+    ws = _seed_workspace(tmp_path)
+    out_dir = ws / "output"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "F121-v1.png").write_bytes(b"")  # zero-byte
+    config = {
+        "target_total_usd": 25, "hard_cap_total_usd": 50,
+        "per_provider": {"mock": {"target": 1, "hard_cap": 100}},
+        "concorrencia_externa": {"mock": 1}, "alerta_humano_em_pct": 80,
+    }
+    provider = MockImageProvider()
+    summary = run_tasks(workspace=ws, provider=provider, config=config,
+                        provider_name="mock")
+    from lib.tasks_md import parse_tasks_md, TaskStatus
+    tasks = parse_tasks_md((ws / "tasks.md").read_text())
+    f121 = next(t for t in tasks if t.criativo_id == "F121-v1" and t.kind == "generate")
+    assert f121.status == TaskStatus.FAILED
+    assert summary["failed"] == 1

@@ -85,6 +85,36 @@ def _output_path(workspace: Path, criativo_id: str) -> Path:
     return out
 
 
+PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
+PNG_IEND = b"IEND\xAE\x42\x60\x82"
+PNG_MIN_BYTES = 67  # smallest valid PNG (1x1 IDAT-compressed) is 67 bytes
+
+
+def _is_complete_png(path: Path) -> bool:
+    """Return True if `path` is a regular file that looks like a complete PNG.
+
+    Used by the idempotency guard so a SIGKILLed half-written PNG does not get
+    treated as a successful prior generation.
+    """
+    try:
+        st = path.lstat()
+    except FileNotFoundError:
+        return False
+    import stat as _stat
+    if not _stat.S_ISREG(st.st_mode):
+        return False  # symlink, directory, fifo, etc. — refuse to trust
+    if st.st_size < PNG_MIN_BYTES:
+        return False
+    try:
+        with path.open("rb") as fh:
+            head = fh.read(8)
+            fh.seek(-8, 2)
+            tail = fh.read(8)
+    except OSError:
+        return False
+    return head == PNG_MAGIC and tail == PNG_IEND
+
+
 def _criativo_validation_inputs(*, ctx: dict, copy_bank: dict, design_bank: dict,
                                   criativo_id: str) -> dict:
     """Resolve expected pixels + text substrings + palette for a criativo."""
@@ -136,13 +166,22 @@ def run_tasks(*, workspace: Path, provider: ImageProvider, config: dict[str, Any
                 failed += 1
                 atomic_write_text(tasks_path, write_tasks_md(tasks))
                 continue
-            if out_path.exists():
-                # Idempotency: PNG already on disk from a prior run.
+            if _is_complete_png(out_path):
+                # Idempotency: a complete PNG is already on disk from a prior run.
                 # Mark DONE without calling the provider or charging again.
                 # Operator must delete the PNG to force regeneration.
                 tasks[i] = Task(kind=t.kind, criativo_id=t.criativo_id,
                                 status=TaskStatus.DONE)
                 generated_skipped_already_exists += 1
+                atomic_write_text(tasks_path, write_tasks_md(tasks))
+                continue
+            if out_path.exists():
+                # File exists but is not a complete PNG (truncated/corrupt/
+                # symlink/directory). Refuse to mark DONE; require operator action.
+                tasks[i] = Task(kind=t.kind, criativo_id=t.criativo_id,
+                                status=TaskStatus.FAILED,
+                                error=f"output exists but is not a complete PNG: {out_path}")
+                failed += 1
                 atomic_write_text(tasks_path, write_tasks_md(tasks))
                 continue
             if breaker_tripped:
