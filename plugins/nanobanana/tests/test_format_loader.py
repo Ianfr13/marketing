@@ -1,0 +1,33 @@
+from pathlib import Path
+import pytest
+from lib.format_loader import load_format, FormatNotFound, FormatParseError
+
+
+REPO = Path(__file__).resolve().parent.parent / "skills" / "generate-ad"
+FORMATS_DIR = REPO / "references" / "formats"
+
+
+def test_load_format_returns_frontmatter_dict_and_body():
+    fmt = load_format("C51", formats_dir=FORMATS_DIR)
+    assert fmt.id == "C51"
+    assert fmt.frontmatter["template_version"] == "2.0"
+    assert fmt.frontmatter["name"] == "How-To Tutorial Carousel"
+    assert "tofu" in fmt.frontmatter["funnel_stages"]
+    assert isinstance(fmt.body_md, str)
+    assert "Visual DNA" in fmt.body_md
+    assert fmt.body_md.startswith("# How-To Tutorial Carousel")
+
+
+def test_load_format_raises_when_id_unknown():
+    with pytest.raises(FormatNotFound, match="Z999"):
+        load_format("Z999", formats_dir=FORMATS_DIR)
+
+
+def test_load_format_raises_when_frontmatter_missing():
+    """A .md file without --- frontmatter is malformed."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        bad = Path(td) / "BAD-no-fm.md"
+        bad.write_text("# Just markdown, no frontmatter\n\nbody")
+        with pytest.raises(FormatParseError, match="frontmatter"):
+            load_format("BAD-no-fm", formats_dir=Path(td))

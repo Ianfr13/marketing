@@ -1,0 +1,62 @@
+"""Parse references/formats/<ID>.md into frontmatter dict + body markdown.
+
+Format files are markdown with YAML frontmatter delimited by `---`. The frontmatter
+declares format metadata (id, name, aspect_ratios, placements, palette hints) and
+the body describes the visual DNA in prose. Both are needed downstream:
+- prompt_builder consumes palette hints from frontmatter
+- validate_image consumes aspect_ratios for AR check
+- humans read the body to understand the format
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+
+class FormatNotFound(FileNotFoundError):
+    """Raised when no .md file matches the requested format id (prefix match)."""
+
+
+class FormatParseError(ValueError):
+    """Raised when the .md file exists but lacks valid YAML frontmatter."""
+
+
+@dataclass(frozen=True)
+class Format:
+    id: str
+    frontmatter: dict[str, Any]
+    body_md: str
+    source_path: Path
+
+
+def load_format(format_id: str, *, formats_dir: Path) -> Format:
+    """Load a format template by id.
+
+    The id may match either the full filename stem (e.g. "C51-how-to-tutorial-carousel")
+    or its leading code (e.g. "C51"). Prefix match is used.
+    """
+    matches = sorted(formats_dir.glob(f"{format_id}*.md"))
+    if not matches:
+        raise FormatNotFound(f"No format file matching id={format_id!r} in {formats_dir}")
+    src = matches[0]
+    text = src.read_text(encoding="utf-8")
+    if not text.startswith("---\n"):
+        raise FormatParseError(f"{src}: missing leading '---' frontmatter delimiter")
+    try:
+        _, fm_block, body_md = text.split("---\n", 2)
+    except ValueError as e:
+        raise FormatParseError(f"{src}: malformed frontmatter delimiters") from e
+    try:
+        fm = yaml.safe_load(fm_block) or {}
+    except yaml.YAMLError as e:
+        raise FormatParseError(f"{src}: invalid YAML in frontmatter ({e})") from e
+    if not isinstance(fm, dict):
+        raise FormatParseError(f"{src}: frontmatter is not a YAML mapping")
+    # Normalize version field: YAML parses bare "2.0" as float; callers expect str.
+    if "template_version" in fm:
+        fm["template_version"] = str(fm["template_version"])
+    return Format(id=format_id, frontmatter=fm, body_md=body_md.lstrip("\n"), source_path=src)
