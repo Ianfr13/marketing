@@ -101,3 +101,29 @@ def test_atomic_write_concurrent_does_not_collide(tmp_path: Path):
     assert target.read_text().startswith("content-")
     siblings = sorted(p.name for p in tmp_path.iterdir())
     assert siblings == ["out.txt"]
+
+
+def _mp_writer(target_str: str, content: str) -> None:
+    import sys as _sys
+    _sys.path.insert(0, str(SKILLS))
+    from lib.atomic import atomic_write_text  # noqa: WPS433
+    from pathlib import Path as _P
+    atomic_write_text(_P(target_str), content)
+
+
+def test_atomic_write_concurrent_processes_do_not_collide(tmp_path: Path):
+    """Multi-process race: O_EXCL across actual fork()/exec() processes."""
+    import multiprocessing as _mp
+    target = tmp_path / "out.txt"
+    procs = [
+        _mp.Process(target=_mp_writer, args=(str(target), f"content-{i}"))
+        for i in range(8)
+    ]
+    for p in procs:
+        p.start()
+    for p in procs:
+        p.join(timeout=10)
+        assert p.exitcode == 0, f"process {p.pid} exited {p.exitcode}"
+    assert target.read_text().startswith("content-")
+    siblings = sorted(p.name for p in tmp_path.iterdir())
+    assert siblings == ["out.txt"], f"orphan files: {siblings}"

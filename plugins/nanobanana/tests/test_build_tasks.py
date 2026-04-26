@@ -114,7 +114,10 @@ def test_build_tasks_warns_on_completed_task_removal(tmp_path: Path):
     (ws / "context.yaml").write_text(yaml.safe_dump(ctx))
     r = _run(ws)
     output = r.stderr + r.stdout
-    assert (r.returncode != 0) or ("WARNING" in output or "warning" in output.lower())
+    # Implementation choice: warn (exit 0) rather than refuse — operator
+    # makes the call. Either way the warning MUST surface F121-v1.
+    assert r.returncode == 0, r.stderr
+    assert "WARNING" in output or "warning" in output.lower()
     assert "F121-v1" in output
 
 

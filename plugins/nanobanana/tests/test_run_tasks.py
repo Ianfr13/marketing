@@ -401,3 +401,58 @@ def test_run_tasks_refuses_concurrent_invocation_on_same_workspace(tmp_path: Pat
         with pytest.raises(WorkspaceBusyError):
             run_tasks(workspace=ws, provider=MockImageProvider(), config=config,
                       provider_name="mock")
+
+
+def test_run_tasks_cli_returns_exit_3_on_breaker_aborted(tmp_path: Path):
+    """Subprocess test: exit code 3 when breaker_aborted > 0 (precedence over 1)."""
+    import subprocess as sp
+    import json as _json
+    SKILLS_LOCAL = Path(__file__).resolve().parent.parent / "skills" / "generate-ad"
+    cli = SKILLS_LOCAL / "scripts" / "run_tasks.py"
+    ws = _seed_workspace(tmp_path)
+    cfg_path = tmp_path / "config.json"
+    cfg_path.write_text(_json.dumps({
+        "target_total_usd": 25, "hard_cap_total_usd": 50,
+        "per_provider": {"mock": {"target": 1, "hard_cap": 100}},
+        "concorrencia_externa": {"mock": 1}, "alerta_humano_em_pct": 80,
+        "circuit_breaker": {"failures": 1, "window_sec": 60, "open_for_sec": 300},
+    }))
+    # Pre-trip the breaker by writing a persisted-open state on disk so the
+    # very first generate task hits CircuitBreakerOpen at rate_limit_sync.
+    import time
+    from datetime import datetime, timezone
+    (ws / ".lock").mkdir(parents=True, exist_ok=True)
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    (ws / ".lock" / "breaker_state.json").write_text(_json.dumps({
+        "mock": {"failures": [], "opened_at": time.time(), "opened_at_iso": now_iso},
+    }))
+    res = sp.run(
+        [sys.executable, str(cli),
+         "--workspace", str(ws), "--config", str(cfg_path),
+         "--provider", "mock"],
+        capture_output=True, text=True,
+    )
+    assert res.returncode == 3, f"expected 3, got {res.returncode}; out={res.stdout!r} err={res.stderr!r}"
+    assert "breaker_aborted=" in (res.stdout + res.stderr)
+
+
+def test_run_tasks_breaker_preserves_provider_error_message(tmp_path: Path, capsys):
+    """When breaker fires after a real provider error, the original error is logged."""
+    from scripts.run_tasks import run_tasks
+    ws = _seed_workspace(tmp_path)
+    config = {
+        "target_total_usd": 25, "hard_cap_total_usd": 50,
+        "per_provider": {"mock": {"target": 1, "hard_cap": 100}},
+        "concorrencia_externa": {"mock": 1}, "alerta_humano_em_pct": 80,
+        "circuit_breaker": {"failures": 1, "window_sec": 60, "open_for_sec": 300},
+    }
+
+    class FailsAlwaysProvider:
+        def generate(self, *, prompt, aspect_ratio, output):
+            raise RuntimeError("API down: borked widgets")
+
+    run_tasks(workspace=ws, provider=FailsAlwaysProvider(), config=config,
+              provider_name="mock", max_retries=3)
+    err = capsys.readouterr().err
+    # The original error message must surface in stderr even though task stays PENDING.
+    assert "borked widgets" in err

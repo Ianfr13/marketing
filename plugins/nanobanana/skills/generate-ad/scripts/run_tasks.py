@@ -215,6 +215,7 @@ def _run_tasks_locked(*, workspace: Path, provider: ImageProvider,
                 continue
             attempts = 0
             last_err: str | None = None
+            last_provider_err: str | None = None
             breaker_caused_exit = False
             prompt = _load_prompt(workspace, t.criativo_id)
             criativo = criativo_by_id.get(t.criativo_id)
@@ -244,6 +245,7 @@ def _run_tasks_locked(*, workspace: Path, provider: ImageProvider,
                     break
                 except Exception as e:
                     last_err = str(e)[:200]
+                    last_provider_err = last_err
                     try:
                         guard.report_failure(provider_name)
                     except CircuitBreakerOpen:
@@ -253,6 +255,15 @@ def _run_tasks_locked(*, workspace: Path, provider: ImageProvider,
             if last_err is not None:
                 if breaker_caused_exit:
                     breaker_aborted += 1
+                    if last_provider_err is not None:
+                        # Diagnostic: surface the original provider error so the
+                        # operator knows why the breaker tripped, even though the
+                        # task remains PENDING for retry after the breaker closes.
+                        print(
+                            f"[run_tasks] {t.criativo_id}: breaker aborted retry "
+                            f"after provider error: {last_provider_err}",
+                            file=sys.stderr,
+                        )
                 else:
                     tasks[i] = Task(kind=t.kind, criativo_id=t.criativo_id,
                                     status=TaskStatus.FAILED, error=last_err)
@@ -374,10 +385,13 @@ def main() -> int:
         f"validated={summary['validated']} "
         f"validated_failed={summary['validated_failed']}"
     )
-    if summary["failed"] > 0 or summary["validated_failed"] > 0:
-        return 1
+    # Breaker abort takes precedence over hard fail: it signals "transient,
+    # retry after breaker closes". A caller that does `|| echo fail` should
+    # distinguish that from a permanent task failure.
     if summary["breaker_aborted"] > 0:
         return 3
+    if summary["failed"] > 0 or summary["validated_failed"] > 0:
+        return 1
     return 0
 
 
