@@ -373,3 +373,71 @@ def test_commit_rejects_invalid_state(tmp_path: Path):
                 "last_error": None,
                 "lock": None,
             })
+
+
+# ---------------------------------------------------------------------------
+# Task 12: reconcile helpers and tests
+# ---------------------------------------------------------------------------
+
+def _bootstrap_minimal_state(tmp_path: Path, cells: dict) -> dict:
+    """Write a valid pipeline_state.json with the given celulas dict."""
+    from lib.pipeline_state import atomic_write, compute_checksum
+
+    state = _make_valid_base(celulas=cells)
+    state["_checksum_sha256"] = compute_checksum(state)
+    atomic_write(tmp_path / "pipeline_state.json", state)
+    return state
+
+
+def test_reconcile_case_a_rolls_back_when_artifact_missing(tmp_path: Path):
+    """state says copy_emitted but copy_bank/cell_x.yaml is missing → rollback to drafted."""
+    from lib.pipeline_state import PipelineState, atomic_write, compute_checksum, reconcile
+
+    cell = "p1_h_f_fa_bofu_ig-feed"
+    state = _bootstrap_minimal_state(tmp_path, cells={cell: {
+        "status": "copy_emitted", "copy_id": "COPY_001", "design_id": None, "criativo_id": None,
+        "trace_id": "creatina-douravita-p1-h-f-fa-bofu-ig-feed-1",
+        "cost_so_far_usd": "0.0000", "retries": 0, "last_error": None, "lock": None,
+    }})
+    # No copy_bank file exists.
+
+    summary = reconcile(tmp_path, dry_run=False)
+    after = PipelineState.read(tmp_path)
+    assert after.data["celulas"][cell]["status"] == "drafted"
+    assert summary[cell]["case"] == "A"
+
+
+def test_reconcile_case_b_adopts_valid_artifact(tmp_path: Path):
+    """artifact exists and is valid → state advances without re-running."""
+    import yaml
+    from lib.pipeline_state import PipelineState, reconcile
+
+    cell = "p1_h_f_fa_bofu_ig-feed"
+    state = _bootstrap_minimal_state(tmp_path, cells={cell: {
+        "status": "drafted", "copy_id": None, "design_id": None, "criativo_id": None,
+        "trace_id": "creatina-douravita-p1-h-f-fa-bofu-ig-feed-1",
+        "cost_so_far_usd": "0.0000", "retries": 0, "last_error": None, "lock": None,
+    }})
+    cb = tmp_path / "copy_bank"
+    cb.mkdir()
+    (cb / f"cell_{cell}.yaml").write_text(yaml.safe_dump({"trace_id": "creatina-douravita-p1-h-f-fa-bofu-ig-feed-1", "copy": "..."}))
+
+    summary = reconcile(tmp_path, dry_run=False)
+    after = PipelineState.read(tmp_path)
+    # Adopted to copy_emitted (the lowest status whose expected artifact matches)
+    assert after.data["celulas"][cell]["status"] == "copy_emitted"
+    assert summary[cell]["case"] == "B-adopted"
+
+
+def test_reconcile_dry_run_does_not_mutate(tmp_path: Path):
+    from lib.pipeline_state import PipelineState, reconcile
+    cell = "p1_h_f_fa_bofu_ig-feed"
+    _bootstrap_minimal_state(tmp_path, cells={cell: {
+        "status": "copy_emitted", "copy_id": "COPY_001", "design_id": None, "criativo_id": None,
+        "trace_id": "creatina-douravita-p1-h-f-fa-bofu-ig-feed-1",
+        "cost_so_far_usd": "0.0000", "retries": 0, "last_error": None, "lock": None,
+    }})
+    summary = reconcile(tmp_path, dry_run=True)
+    after = PipelineState.read(tmp_path)
+    assert after.data["celulas"][cell]["status"] == "copy_emitted"  # unchanged
+    assert summary[cell]["case"] == "A"

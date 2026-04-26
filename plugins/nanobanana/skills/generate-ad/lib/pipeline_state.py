@@ -380,3 +380,135 @@ def _attach_transaction_to_class() -> None:
 
 
 _attach_transaction_to_class()
+
+
+# ---------------------------------------------------------------------------
+# Reconcile (Task 12) — Spec §4.4.9
+# ---------------------------------------------------------------------------
+
+# TODO(spec §4.4.9 Case B): full orphan adoption requires scanning bank files for trace_id match.
+# Currently reconcile handles Case A (rollback when artifact missing), Case B (YAML adoption
+# when artifact exists and trace_id matches), and Case C (state matches disk).
+# Adoption of PNG/txt orphan artifacts is in a follow-up scope.
+
+EXPECTED_ARTIFACTS = {
+    "copy_emitted":     "copy_bank/cell_{cell_id}.yaml",
+    "copy_validated":   "copy_bank/cell_{cell_id}.yaml",
+    "copy_approved":    "copy_bank/cell_{cell_id}.yaml",
+    "design_emitted":   "design_bank/cell_{cell_id}.yaml",
+    "design_validated": "design_bank/cell_{cell_id}.yaml",
+    "design_approved":  "design_bank/cell_{cell_id}.yaml",
+    "built":            "prompts/{trace_hash8}-{criativo_id}.txt",
+    "generated":        "output/{trace_hash8}-{criativo_id}.png",
+    "image_validated":  "output/{trace_hash8}-{criativo_id}.png",
+    "DONE":             "output/{trace_hash8}-{criativo_id}.png",
+}
+
+# Order of statuses (advancing): used to find rollback target
+STATUS_PROGRESS = [
+    "drafted",
+    "copy_in_progress", "copy_emitted", "copy_validated", "copy_approved",
+    "design_in_progress", "design_emitted", "design_validated", "design_approved",
+    "built", "generated", "image_validated", "DONE",
+]
+
+
+def _expected_artifact_path(cell_id: str, cell: dict, status: str) -> str | None:
+    template = EXPECTED_ARTIFACTS.get(status)
+    if template is None:
+        return None
+    fields: dict = {
+        "cell_id": cell_id,
+        "criativo_id": cell.get("criativo_id"),
+    }
+    if "{trace_hash8}" in template:
+        trace = cell.get("trace_id")
+        fields["trace_hash8"] = hashlib.sha256(trace.encode("utf-8")).hexdigest()[:8]
+    if cell.get("criativo_id") is None and "{criativo_id}" in template:
+        from .errors import PipelineStateInvariantViolated
+        raise PipelineStateInvariantViolated(
+            f"cell {cell_id} has status {status} but criativo_id is null"
+        )
+    return template.format(**fields)
+
+
+def _validate_yaml_trace_match(path: Path, trace_id: str) -> bool:
+    try:
+        import yaml
+        data = yaml.safe_load(path.read_text())
+        return isinstance(data, dict) and data.get("trace_id") == trace_id
+    except Exception:
+        return False
+
+
+def _diagnose(workspace: Path, cid: str, cell: dict) -> dict:
+    status = cell["status"]
+    expected_rel = EXPECTED_ARTIFACTS.get(status)
+    if expected_rel is not None:
+        expected_path = workspace / _expected_artifact_path(cid, cell, status)
+        if expected_path.exists():
+            return {"case": "C", "from": status, "to": status}
+        return {"case": "A", "from": status, "to": "drafted"}
+    # Case B candidate: status without expected artifact (e.g. "drafted") but artifact may exist.
+    # Try probing copy_bank and design_bank for trace_id match.
+    trace_id = cell.get("trace_id")
+    if trace_id:
+        for candidate_rel, target_status in [
+            (f"copy_bank/cell_{cid}.yaml", "copy_emitted"),
+            (f"design_bank/cell_{cid}.yaml", "design_emitted"),
+        ]:
+            cand = workspace / candidate_rel
+            if cand.exists():
+                if _validate_yaml_trace_match(cand, trace_id):
+                    return {
+                        "case": "B-adopted",
+                        "from": status,
+                        "to": target_status,
+                        "artifact_path": candidate_rel,
+                    }
+                return {
+                    "case": "B-quarantined",
+                    "from": status,
+                    "to": status,
+                    "artifact_path": candidate_rel,
+                }
+    return {"case": "C", "from": status, "to": status}
+
+
+def _quarantine_artifact(workspace: Path, rel: str) -> None:
+    from datetime import datetime, timezone
+    src = workspace / rel
+    if not src.exists():
+        return
+    ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    dest = workspace / ".orphans" / ts / rel
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    src.rename(dest)
+
+
+def reconcile(workspace: "Path | str", dry_run: bool = True) -> dict:
+    """Reconcile pipeline_state.json with on-disk artifacts. Spec §4.4.9.
+
+    Returns: dict[cell_id, {"case": "A"|"B-adopted"|"B-quarantined"|"C", "from": str, "to": str|None}]
+    """
+    workspace = Path(workspace)
+    state = PipelineState.read(workspace)
+    summary: dict[str, dict] = {}
+
+    if dry_run:
+        # Compute summary without mutating
+        for cid, cell in state.data["celulas"].items():
+            summary[cid] = _diagnose(workspace, cid, cell)
+        return summary
+
+    with PipelineState.transaction(workspace, holder_label="reconcile") as txn:
+        for cid, cell in list(txn.data["celulas"].items()):
+            diag = _diagnose(workspace, cid, cell)
+            summary[cid] = diag
+            if diag["case"] == "A":
+                txn.set(f"celulas.{cid}.status", diag["to"])
+            elif diag["case"] == "B-adopted":
+                txn.set(f"celulas.{cid}.status", diag["to"])
+            elif diag["case"] == "B-quarantined":
+                _quarantine_artifact(workspace, diag["artifact_path"])
+    return summary
