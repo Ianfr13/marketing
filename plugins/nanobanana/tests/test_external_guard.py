@@ -312,3 +312,20 @@ def test_sync_guard_breaker_persists_across_calls(tmp_path: Path):
     with pytest.raises(CircuitBreakerOpen):
         with g.rate_limit_sync("wavespeed"):
             pass
+
+
+def test_persisted_breakers_atomic_save(tmp_path):
+    """_save_persisted_breakers must use atomic rename, not in-place write."""
+    from lib.external_guard import _save_persisted_breakers, _breaker_state_path, _load_persisted_breakers
+    ws = tmp_path
+    (ws / ".lock").mkdir(parents=True, exist_ok=True)
+    data = {"wavespeed": {"failures": [1.0, 2.0], "opened_at": None, "opened_at_iso": None}}
+    _save_persisted_breakers(ws, data)
+    # The .json.tmp file should NOT remain after a successful save (rename moves it)
+    p = _breaker_state_path(ws)
+    tmp = p.with_suffix(".json.tmp")
+    assert p.exists()
+    assert not tmp.exists()
+    # Round-trip
+    loaded = _load_persisted_breakers(ws)
+    assert loaded["wavespeed"]["failures"] == [1.0, 2.0]

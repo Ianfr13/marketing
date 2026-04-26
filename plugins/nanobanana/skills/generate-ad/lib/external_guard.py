@@ -198,10 +198,12 @@ def _load_persisted_breakers(workspace: Path) -> dict:
         return {}
 
 
-def _save_persisted_breakers(workspace: Path, breakers: dict) -> None:
+def _save_persisted_breakers(workspace: Path, breakers: dict[str, dict]) -> None:
     p = _breaker_state_path(workspace)
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(_json.dumps(breakers))
+    tmp = p.with_suffix(".json.tmp")
+    tmp.write_text(_json.dumps(breakers))
+    os.rename(tmp, p)
 
 
 class SyncExternalGuard:
@@ -270,27 +272,39 @@ class SyncExternalGuard:
         Raises CircuitBreakerOpen if the breaker is open and has not yet expired.
         Auto-clears the breaker (and persists the cleared state) if open_for_sec
         has elapsed since the breaker opened.
+
+        The flock is acquired for the load/check/conditional-save block and
+        released BEFORE yield so the lock is not held while the caller's body
+        runs. A raise inside the lock triggers the finally and releases properly.
         """
         from datetime import datetime, timezone as _tz
-        data = _load_persisted_breakers(self.workspace)
-        st = data.get(provider)
-        if st and st.get("opened_at") is not None:
-            wall_now = datetime.now(_tz.utc).timestamp()
-            elapsed = wall_now - st["opened_at"]
-            if elapsed >= self._cb_open_for:
-                # Auto-clear the breaker and persist.
-                st["opened_at"] = None
-                st["opened_at_iso"] = None
-                st["failures"] = []
-                data[provider] = st
-                _save_persisted_breakers(self.workspace, data)
-            else:
-                seconds_left = max(0, int(self._cb_open_for - elapsed))
-                raise CircuitBreakerOpen(
-                    provider=provider,
-                    opened_at=st.get("opened_at_iso") or "",
-                    retries_until=f"{seconds_left}s",
-                )
+        lock_path = _breaker_state_path(self.workspace).with_suffix(".lock")
+        lock_path.parent.mkdir(parents=True, exist_ok=True)
+        fd = os.open(str(lock_path), os.O_RDWR | os.O_CREAT, 0o644)
+        try:
+            _fcntl.flock(fd, _fcntl.LOCK_EX)
+            data = _load_persisted_breakers(self.workspace)
+            st = data.get(provider)
+            if st and st.get("opened_at") is not None:
+                wall_now = datetime.now(_tz.utc).timestamp()
+                elapsed = wall_now - st["opened_at"]
+                if elapsed >= self._cb_open_for:
+                    # Auto-clear under lock.
+                    st["opened_at"] = None
+                    st["opened_at_iso"] = None
+                    st["failures"] = []
+                    data[provider] = st
+                    _save_persisted_breakers(self.workspace, data)
+                else:
+                    seconds_left = max(0, int(self._cb_open_for - elapsed))
+                    raise CircuitBreakerOpen(
+                        provider=provider,
+                        opened_at=st.get("opened_at_iso") or "",
+                        retries_until=f"{seconds_left}s",
+                    )
+        finally:
+            _fcntl.flock(fd, _fcntl.LOCK_UN)
+            os.close(fd)
         yield
 
 
