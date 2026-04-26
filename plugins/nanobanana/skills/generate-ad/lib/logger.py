@@ -106,7 +106,7 @@ def tail(workspace: Path, *, phase: str) -> list[dict]:
         for line in frag.read_text().splitlines():
             if line.strip():
                 rows.append(json.loads(line))
-    rows.sort(key=lambda r: r.get("ts", ""))
+    rows.sort(key=lambda r: (r.get("ts", ""), r.get("seq", 0)))
     return rows
 
 
