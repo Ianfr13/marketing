@@ -566,30 +566,58 @@ def _cli_increment(args: _argparse.Namespace) -> None:
         txn.increment(args.path, args.by)
 
 
+def _parse_batch_line(line: str) -> "tuple[str, str, object] | None":
+    """Format: <op> <path> <json-value>
+
+    Examples:
+        set celulas.cell_x.status "copy_emitted"
+        set "alerts.0.msg" "hello world"
+        increment phases.phase_3a_copy.n_done 1
+        add_decimal phases.phase_3a_copy.cost_usd "0.0500"
+        append alerts {"ts":"2026-04-26T00:00:00Z","level":"info","msg":"x"}
+
+    Path may be bare or double-quoted (no embedded escapes). Value MUST be valid JSON.
+    """
+    import re
+    s = line.strip()
+    if not s or s.startswith("#"):
+        return None
+    # Capture op (alpha+underscore), path (bare-no-spaces or double-quoted), value (JSON)
+    m = re.match(r'^(?P<op>[a-z_]+)\s+(?P<path>"[^"]+"|\S+)\s+(?P<value>.+)$', s)
+    if not m:
+        raise ValueError(f"malformed batch line: {line!r}")
+    op = m.group("op")
+    path = m.group("path")
+    if path.startswith('"') and path.endswith('"'):
+        path = path[1:-1]
+    value_raw = m.group("value").strip()
+    try:
+        value = json.loads(value_raw)
+    except json.JSONDecodeError as e:
+        raise ValueError(f"batch value must be JSON: {value_raw!r} ({e})") from e
+    return op, path, value
+
+
 def _cli_batch(args: _argparse.Namespace) -> None:
     import sys as _sys
     ops = []
     for line in _sys.stdin:
-        line = line.strip()
-        if not line or line.startswith("#"):
+        parsed = _parse_batch_line(line)
+        if parsed is None:
             continue
-        parts = line.split(maxsplit=2)
-        if not parts:
-            continue
-        ops.append(parts)
+        ops.append(parsed)
     with PipelineState.transaction(
         args.workspace, holder_label=args.holder_label, timeout=args.lock_timeout
     ) as txn:
-        for op in ops:
-            kind = op[0]
+        for kind, path, value in ops:
             if kind == "set":
-                txn.set(op[1], _coerce_scalar(op[2]) if len(op) > 2 else None)
+                txn.set(path, value)
             elif kind == "increment":
-                txn.increment(op[1], int(op[2]) if len(op) > 2 else 1)
+                txn.increment(path, value)
             elif kind == "add_decimal":
-                txn.add_decimal(op[1], Decimal(op[2]))
+                txn.add_decimal(path, Decimal(str(value)))
             elif kind == "append":
-                txn.append(op[1], json.loads(op[2]))
+                txn.append(path, value)
             else:
                 raise SystemExit(f"unknown batch op: {kind!r}")
 

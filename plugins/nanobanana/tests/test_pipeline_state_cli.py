@@ -68,7 +68,7 @@ def test_cli_batch_atomic(tmp_path: Path):
             "trace_id": "creatina-douravita-p1-h-f-fa-bofu-ig-feed-1",
             "cost_so_far_usd": "0.0000", "retries": 0, "last_error": None, "lock": None,
         })
-    batch = f"set celulas.{cell}.status copy_emitted\nset celulas.{cell}.copy_id COPY_001\n"
+    batch = f'set celulas.{cell}.status "copy_emitted"\nset celulas.{cell}.copy_id "COPY_001"\n'
     res = subprocess.run([
         sys.executable, str(PS_CLI), "batch",
         "--workspace", str(tmp_path),
@@ -177,9 +177,9 @@ def test_cli_batch_comment_and_blank_lines(tmp_path: Path):
     batch = (
         "# this is a comment\n"
         "\n"
-        f"set celulas.{cell}.status copy_emitted\n"
+        f'set celulas.{cell}.status "copy_emitted"\n'
         "\n"
-        f"set celulas.{cell}.copy_id COPY_042\n"
+        f'set celulas.{cell}.copy_id "COPY_042"\n'
     )
     res = subprocess.run([
         sys.executable, str(PS_CLI), "batch",
@@ -213,3 +213,38 @@ def test_cli_batch_null_coercion(tmp_path: Path):
     assert res.returncode == 0, res.stderr
     after = PipelineState.read(tmp_path)
     assert after.data["celulas"][cell]["copy_id"] is None
+
+
+@pytest.fixture
+def _ws_with_state(tmp_path: Path):
+    """Workspace bootstrapped with default pipeline state (alerts=[])."""
+    _bootstrap(tmp_path)
+    return tmp_path
+
+
+def test_cli_batch_value_with_spaces(tmp_path: Path, _ws_with_state):
+    import subprocess, sys, json as _j
+    cli = Path(__file__).resolve().parent.parent / "skills" / "generate-ad" / "lib" / "pipeline_state.py"
+    ws = _ws_with_state
+    # Use a quoted path and a value containing spaces; trace_id_root is a free-form string field.
+    batch = 'set "trace_id_root" "hello world with spaces"\n'
+    res = subprocess.run([sys.executable, str(cli), "batch",
+                          "--workspace", str(ws), "--holder-label", "test"],
+                         input=batch, capture_output=True, text=True)
+    assert res.returncode == 0, res.stderr
+    state = _j.loads((ws / "pipeline_state.json").read_text())
+    assert state["trace_id_root"] == "hello world with spaces"
+
+
+def test_cli_batch_json_value(tmp_path: Path, _ws_with_state):
+    import subprocess, sys, json as _j
+    cli = Path(__file__).resolve().parent.parent / "skills" / "generate-ad" / "lib" / "pipeline_state.py"
+    ws = _ws_with_state
+    # set a list value via JSON literal
+    batch = 'append "alerts" {"ts":"2026-04-26T00:00:00Z","level":"info","msg":"x y z"}\n'
+    res = subprocess.run([sys.executable, str(cli), "batch",
+                          "--workspace", str(ws), "--holder-label", "test"],
+                         input=batch, capture_output=True, text=True)
+    assert res.returncode == 0, res.stderr
+    state = _j.loads((ws / "pipeline_state.json").read_text())
+    assert state["alerts"][-1]["msg"] == "x y z"
