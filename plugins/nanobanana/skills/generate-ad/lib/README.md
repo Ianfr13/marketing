@@ -52,3 +52,29 @@ python3.11 -m pytest tests/ -v
 ## Não cobre
 
 Ver §13 do spec ("Não-escopo"). Schemas polimórficos, validators de copy/design, agents, etc. são sub-projetos separados.
+
+## Limitações conhecidas
+
+- Per-provider hard cap is enforced against per-phase cost. Works correctly when each provider charges to a unique phase (`apify→phase_1_research`, `gemini→phase_1_research`, `wavespeed→phase_5_generate`). Future work: track cost per (phase, provider).
+- `warn_80pct` re-reads state outside the transaction. TOCTOU is benign (alert-only).
+
+## Two phase namespaces
+
+The Foundation has two parallel phase namespaces that must NOT be conflated:
+
+1. **pipeline_state phase keys** (`phase_1_research`, `phase_3a_copy`, `phase_5_generate`, ...): lifecycle states that live in `pipeline_state.json` and the schema. Validated by `conventions.assert_valid_pipeline_phase`. Used by `external_guard.charge`, `pipeline_state.transaction.set("phases.<key>...")`, etc.
+
+2. **logger phase topics** (`research`, `copy_build`, `design_build`, `prompt_build`, `generation`, `foundation`): event channels that route to `.log/<topic>.jsonl`. Validated by `conventions.assert_valid_log_phase`. Used by `logger.log_event`, `merge`, `tail`.
+
+The mapping between the two is loose — multiple lifecycle phases may emit events to the same logger topic. The split is intentional.
+
+## Debt list (deferred minor issues from 2026-04-26 review)
+
+- `_Transaction._patches` is a dead field; spec §4.4.5 mentions registered patch ops but implementation mutates the dict directly.
+- `reconcile()` does not emit the `reconciliation_rollback` / `orphan_artifact_*` events spec §4.4.9 lists.
+- `metrics.py` Decimal conversion has no try/except; a malformed log entry crashes metrics.
+- `assert_valid_relative_path` rejects trailing-slash paths (`"a/"`); spec §11 doesn't explicitly forbid this.
+- `except Exception` in YAML reconcile swallows the underlying cause.
+- Some CLI/API paths leak `ValueError`/`KeyError`/`jsonschema.ValidationError` instead of typed Foundation errors.
+- `external_guard` log_event hardcodes `phase="foundation"`; could be the call_phase for richer filtering.
+- `merge`/`tail` load all events into memory; consider streaming merge-sort if event volume grows past ~100k.
