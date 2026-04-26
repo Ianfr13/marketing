@@ -240,8 +240,16 @@ async def test_circuit_breaker_open_carries_real_opened_at(tmp_path: Path):
 
 @pytest.mark.asyncio
 async def test_rate_limit_rechecks_breaker_after_acquire(tmp_path: Path):
-    """A request waiting on the semaphore must see breaker open if it opens during wait."""
-    import asyncio
+    """A request that has already passed the fast-path check but is blocked on the
+    semaphore must see the breaker open after acquire.
+
+    Sequence:
+      1. first_holder acquires the only semaphore permit.
+      2. second_caller enters rate_limit — passes fast-path check (breaker closed) —
+         blocks on semaphore.
+      3. first_holder opens the breaker (report_failure) then releases the permit.
+      4. second_caller wakes up with the permit; post-acquire check must raise.
+    """
     from lib.external_guard import AsyncExternalGuard
     from lib.errors import CircuitBreakerOpen
 
@@ -249,32 +257,35 @@ async def test_rate_limit_rechecks_breaker_after_acquire(tmp_path: Path):
     config = {
         "target_total_usd": 25, "hard_cap_total_usd": 50,
         "per_provider": {"wavespeed": {"target": 1, "hard_cap": 100}},
-        "concorrencia_externa": {"wavespeed": 1},  # serialize
+        "concorrencia_externa": {"wavespeed": 1},
         "circuit_breaker": {"failures": 1, "window_sec": 60, "open_for_sec": 300},
         "alerta_humano_em_pct": 80,
     }
     g = AsyncExternalGuard(workspace=ws, config=config)
 
-    holder_done = asyncio.Event()
-    breaker_opened = asyncio.Event()
+    body_executed = False
 
     async def first_holder():
         async with g.rate_limit("wavespeed"):
-            # While holding the slot, open the breaker
+            # Hold the permit long enough for second_caller to block on the semaphore,
+            # then open the breaker before releasing.
+            await asyncio.sleep(0.05)
             await g.report_failure("wavespeed")
-            breaker_opened.set()
-            await holder_done.wait()
+            # Context-manager exit releases the semaphore permit.
 
     async def second_caller():
-        await breaker_opened.wait()
+        nonlocal body_executed
         try:
+            # Brief delay so first_holder acquires the permit first.
+            await asyncio.sleep(0.01)
+            # At this point the breaker is still CLOSED → fast-path passes.
+            # second_caller then blocks on the semaphore until first_holder releases.
             async with g.rate_limit("wavespeed"):
-                raise AssertionError("expected breaker check after acquire")
+                body_executed = True
         except CircuitBreakerOpen:
             pass
 
-    t1 = asyncio.create_task(first_holder())
-    t2 = asyncio.create_task(second_caller())
-    await asyncio.sleep(0.1)
-    holder_done.set()
-    await asyncio.gather(t1, t2)
+    await asyncio.gather(first_holder(), second_caller())
+    assert body_executed is False, (
+        "post-acquire breaker re-check failed: body executed despite open breaker"
+    )
