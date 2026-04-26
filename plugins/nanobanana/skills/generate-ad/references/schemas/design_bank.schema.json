@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://douravita.com.br/schemas/design_bank.schema.json",
+  "title": "Design Bank",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["entries"],
+  "properties": {
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "cell", "color_lock", "typography", "aprovado"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^DESIGN_[A-Z0-9_]+$" },
+          "cell": { "type": "string", "minLength": 1 },
+          "color_lock": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "items": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+          },
+          "typography": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["headline_font", "body_font"],
+            "properties": {
+              "headline_font": { "type": "string", "minLength": 1 },
+              "body_font":     { "type": "string", "minLength": 1 }
+            }
+          },
+          "aprovado": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

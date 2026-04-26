@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://douravita.com.br/schemas/copy_bank.schema.json",
+  "title": "Copy Bank",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["entries"],
+  "properties": {
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "cell", "text_lock", "placement", "aprovado"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^COPY_[A-Z0-9_]+$" },
+          "cell": { "type": "string", "minLength": 1 },
+          "text_lock": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["headline", "cta"],
+            "properties": {
+              "headline":   { "type": "string", "minLength": 1, "maxLength": 280 },
+              "subheadline":{ "type": "string", "minLength": 1, "maxLength": 280 },
+              "body":       { "type": "string", "minLength": 1, "maxLength": 1000 },
+              "cta":        { "type": "string", "minLength": 1, "maxLength": 80 }
+            }
+          },
+          "placement": { "type": "string", "minLength": 1 },
+          "aprovado":  { "type": "boolean" }
+        }
+      }
+    }
+  }
+}
