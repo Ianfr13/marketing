@@ -85,3 +85,48 @@ def test_build_tasks_atomic_write_leaves_no_tmp_files(tmp_path: Path):
     assert r.returncode == 0, r.stderr
     siblings = sorted(p.name for p in ws.iterdir() if p.name.startswith(".tasks.md"))
     assert siblings == [], f"orphan tmp files: {siblings}"
+
+
+def test_build_tasks_rejects_duplicate_criativo_ids(tmp_path: Path):
+    ws = _setup(tmp_path)
+    import yaml
+    ctx = yaml.safe_load((ws / "context.yaml").read_text())
+    ctx["criativos"].append(dict(ctx["criativos"][0]))
+    (ws / "context.yaml").write_text(yaml.safe_dump(ctx))
+    r = _run(ws)
+    assert r.returncode == 2, r.stderr
+    output = r.stderr + r.stdout
+    assert "duplicate" in output.lower()
+
+
+def test_build_tasks_warns_on_completed_task_removal(tmp_path: Path):
+    """Removing a criativo with [x]/[!] tasks must surface a warning."""
+    ws = _setup(tmp_path)
+    _run(ws)
+    body = (ws / "tasks.md").read_text().replace(
+        "- [ ] build-prompt:F121-v1", "- [x] build-prompt:F121-v1"
+    )
+    (ws / "tasks.md").write_text(body)
+    import yaml
+    ctx = yaml.safe_load((ws / "context.yaml").read_text())
+    ctx["criativos"] = [c for c in ctx["criativos"] if c["id"] != "F121-v1"]
+    (ws / "context.yaml").write_text(yaml.safe_dump(ctx))
+    r = _run(ws)
+    output = r.stderr + r.stdout
+    assert (r.returncode != 0) or ("WARNING" in output or "warning" in output.lower())
+    assert "F121-v1" in output
+
+
+def test_build_tasks_drops_pending_only_criativo_silently(tmp_path: Path):
+    """Removing a criativo that has ONLY [ ] PENDING tasks is fine — no warning needed."""
+    ws = _setup(tmp_path)
+    _run(ws)
+    import yaml
+    ctx = yaml.safe_load((ws / "context.yaml").read_text())
+    ctx["criativos"] = [c for c in ctx["criativos"] if c["id"] != "F121-v1"]
+    (ws / "context.yaml").write_text(yaml.safe_dump(ctx))
+    r = _run(ws)
+    assert r.returncode == 0, r.stderr
+    body = (ws / "tasks.md").read_text()
+    assert "F121-v1" not in body
+    assert "F122-v1" in body

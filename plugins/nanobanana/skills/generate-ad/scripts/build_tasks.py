@@ -35,12 +35,34 @@ def main() -> int:
     args = ap.parse_args()
 
     ctx = yaml.safe_load(args.context.read_text(encoding="utf-8"))
-    desired_ids = [c["id"] for c in ctx.get("criativos", [])]
+    criativos_raw = ctx.get("criativos") or []
+    desired_ids: list[str] = []
+    seen: set[str] = set()
+    for c in criativos_raw:
+        cid = c["id"]
+        if cid in seen:
+            print(f"[error] duplicate criativo id in context.yaml: {cid!r}",
+                  file=sys.stderr)
+            return 2
+        seen.add(cid)
+        desired_ids.append(cid)
 
     tasks_path = args.workspace / "tasks.md"
     existing: list[Task] = []
     if tasks_path.exists():
         existing = parse_tasks_md(tasks_path.read_text(encoding="utf-8"))
+
+    desired_set = set(desired_ids)
+    orphaned_completed = [
+        t for t in existing
+        if t.criativo_id not in desired_set and t.status != TaskStatus.PENDING
+    ]
+    for t in orphaned_completed:
+        print(
+            f"[build_tasks] WARNING: dropping {t.status.value} task "
+            f"{t.kind}:{t.criativo_id} (no longer in context.yaml)",
+            file=sys.stderr,
+        )
 
     by_key = {(t.kind, t.criativo_id): t for t in existing}
     out: list[Task] = []
