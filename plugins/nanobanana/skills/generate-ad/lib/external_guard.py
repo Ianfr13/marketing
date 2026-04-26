@@ -19,6 +19,7 @@ import os
 import sys
 import time as _t
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
@@ -154,8 +155,7 @@ class AsyncExternalGuard:
         st.failures.append(now)
         if len(st.failures) >= self._cb_failures and st.opened_at is None:
             st.opened_at = now
-            import datetime as _dt
-            st.opened_at_iso = _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
+            st.opened_at_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
             log_event(self.workspace, phase="foundation",
                       event="external_rate_limiter.circuit_breaker_open",
                       provider=provider, opened_at=st.opened_at_iso)
@@ -203,7 +203,28 @@ def _save_persisted_breakers(workspace: Path, breakers: dict[str, dict]) -> None
     p.parent.mkdir(parents=True, exist_ok=True)
     tmp = p.with_suffix(".json.tmp")
     tmp.write_text(_json.dumps(breakers))
+    fd = os.open(str(tmp), os.O_RDONLY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
     os.rename(tmp, p)
+
+
+@contextlib.contextmanager
+def _persisted_breaker_lock(workspace: Path):
+    """EX flock on <workspace>/.lock/breaker_state.lock — protects read-modify-write."""
+    lock_path = _breaker_state_path(workspace).with_suffix(".lock")
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    fd = os.open(str(lock_path), os.O_RDWR | os.O_CREAT, 0o644)
+    try:
+        _fcntl.flock(fd, _fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            _fcntl.flock(fd, _fcntl.LOCK_UN)
+    finally:
+        os.close(fd)
 
 
 class SyncExternalGuard:
@@ -243,15 +264,11 @@ class SyncExternalGuard:
         and subsequent rate_limit_sync calls will raise CircuitBreakerOpen.
         Uses flock for safe concurrent access by multiple CLI subagents.
         """
-        from datetime import datetime, timezone as _tz
-        lock_path = _breaker_state_path(self.workspace).with_suffix(".lock")
-        lock_path.parent.mkdir(parents=True, exist_ok=True)
-        fd = os.open(str(lock_path), os.O_RDWR | os.O_CREAT, 0o644)
-        try:
-            _fcntl.flock(fd, _fcntl.LOCK_EX)
+        with _persisted_breaker_lock(self.workspace):
             data = _load_persisted_breakers(self.workspace)
-            wall_now = datetime.now(_tz.utc).timestamp()
-            now_iso = datetime.now(_tz.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            now_dt = datetime.now(timezone.utc)
+            wall_now = now_dt.timestamp()
+            now_iso = now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
             st = data.get(provider, {"failures": [], "opened_at": None, "opened_at_iso": None})
             # Expire old failures outside the sliding window.
             st["failures"] = [t for t in st["failures"] if wall_now - t <= self._cb_window]
@@ -261,9 +278,6 @@ class SyncExternalGuard:
                 st["opened_at_iso"] = now_iso
             data[provider] = st
             _save_persisted_breakers(self.workspace, data)
-        finally:
-            _fcntl.flock(fd, _fcntl.LOCK_UN)
-            os.close(fd)
 
     @contextlib.contextmanager
     def rate_limit_sync(self, provider: str):
@@ -277,16 +291,11 @@ class SyncExternalGuard:
         released BEFORE yield so the lock is not held while the caller's body
         runs. A raise inside the lock triggers the finally and releases properly.
         """
-        from datetime import datetime, timezone as _tz
-        lock_path = _breaker_state_path(self.workspace).with_suffix(".lock")
-        lock_path.parent.mkdir(parents=True, exist_ok=True)
-        fd = os.open(str(lock_path), os.O_RDWR | os.O_CREAT, 0o644)
-        try:
-            _fcntl.flock(fd, _fcntl.LOCK_EX)
+        with _persisted_breaker_lock(self.workspace):
             data = _load_persisted_breakers(self.workspace)
             st = data.get(provider)
             if st and st.get("opened_at") is not None:
-                wall_now = datetime.now(_tz.utc).timestamp()
+                wall_now = datetime.now(timezone.utc).timestamp()
                 elapsed = wall_now - st["opened_at"]
                 if elapsed >= self._cb_open_for:
                     # Auto-clear under lock.
@@ -302,9 +311,6 @@ class SyncExternalGuard:
                         opened_at=st.get("opened_at_iso") or "",
                         retries_until=f"{seconds_left}s",
                     )
-        finally:
-            _fcntl.flock(fd, _fcntl.LOCK_UN)
-            os.close(fd)
         yield
 
 
