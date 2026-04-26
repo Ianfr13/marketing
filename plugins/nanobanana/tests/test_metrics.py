@@ -94,3 +94,34 @@ def test_empty_workspace(tmp_path: Path):
     for phase in ["research", "copy_build", "design_build", "prompt_build", "generation", "foundation"]:
         assert m["cost_per_phase"][phase] == "0.0000"
     assert m["latency"] == {}
+
+
+def test_metrics_includes_external_cost_per_provider(tmp_path):
+    from decimal import Decimal
+    from lib.workspace import bootstrap
+    from lib.external_guard import AsyncExternalGuard
+    from lib.logger import merge
+    from lib.metrics import compute
+    import asyncio
+
+    ws = bootstrap(tmp_path, "creatina-douravita")
+    config = {
+        "target_total_usd": 25, "hard_cap_total_usd": 50,
+        "per_provider": {
+            "wavespeed": {"target": 1, "hard_cap": 100},
+            "gemini":    {"target": 1, "hard_cap": 100},
+        },
+        "concorrencia_externa": {"wavespeed": 1, "gemini": 1},
+        "alerta_humano_em_pct": 80,
+    }
+    g = AsyncExternalGuard(workspace=ws, config=config)
+    asyncio.run(g.charge(provider="wavespeed", amount_usd=Decimal("0.05"),
+                          phase="phase_5_generate", trace_id=None))
+    asyncio.run(g.charge(provider="gemini", amount_usd=Decimal("0.02"),
+                          phase="phase_1_research", trace_id=None))
+    merge(ws, phase="foundation")
+
+    out = compute(ws)
+    assert "external_cost_per_provider" in out
+    assert out["external_cost_per_provider"]["wavespeed"] == "0.0500"
+    assert out["external_cost_per_provider"]["gemini"]    == "0.0200"

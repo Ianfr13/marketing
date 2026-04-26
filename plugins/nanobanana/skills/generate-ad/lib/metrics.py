@@ -45,10 +45,23 @@ def compute(workspace: Path) -> dict:
                 return _durs[idx]
             latency[phase] = {"p50": pct(50), "p95": pct(95), "p99": pct(99)}
 
+    external_cost_per_provider: dict[str, str] = {}
+    foundation_rows = rows_by_phase.get("foundation", [])
+    acc: dict[str, Decimal] = defaultdict(lambda: Decimal("0.0000"))
+    for r in foundation_rows:
+        if r.get("event") == "external_budget.charged":
+            try:
+                acc[r["provider"]] += Decimal(r.get("amount_usd", "0.0000"))
+            except (KeyError, ValueError):
+                continue
+    for provider, total in acc.items():
+        external_cost_per_provider[provider] = f"{total:.4f}"
+
     return {
         "discrepancy_rate": discrepancy_rate,
         "retry_rate": retry_rate,
         "fallback_rate": fallback_rate,
         "cost_per_phase": cost_per_phase,
         "latency": latency,
+        "external_cost_per_provider": external_cost_per_provider,
     }
