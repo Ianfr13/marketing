@@ -222,8 +222,7 @@ def _ws_with_state(tmp_path: Path):
     return tmp_path
 
 
-def test_cli_batch_value_with_spaces(tmp_path: Path, _ws_with_state):
-    import subprocess, sys, json as _j
+def test_cli_batch_value_with_spaces(_ws_with_state):
     cli = Path(__file__).resolve().parent.parent / "skills" / "generate-ad" / "lib" / "pipeline_state.py"
     ws = _ws_with_state
     # Use a quoted path and a value containing spaces; trace_id_root is a free-form string field.
@@ -232,12 +231,11 @@ def test_cli_batch_value_with_spaces(tmp_path: Path, _ws_with_state):
                           "--workspace", str(ws), "--holder-label", "test"],
                          input=batch, capture_output=True, text=True)
     assert res.returncode == 0, res.stderr
-    state = _j.loads((ws / "pipeline_state.json").read_text())
+    state = json.loads((ws / "pipeline_state.json").read_text())
     assert state["trace_id_root"] == "hello world with spaces"
 
 
-def test_cli_batch_json_value(tmp_path: Path, _ws_with_state):
-    import subprocess, sys, json as _j
+def test_cli_batch_json_value(_ws_with_state):
     cli = Path(__file__).resolve().parent.parent / "skills" / "generate-ad" / "lib" / "pipeline_state.py"
     ws = _ws_with_state
     # set a list value via JSON literal
@@ -246,5 +244,38 @@ def test_cli_batch_json_value(tmp_path: Path, _ws_with_state):
                           "--workspace", str(ws), "--holder-label", "test"],
                          input=batch, capture_output=True, text=True)
     assert res.returncode == 0, res.stderr
-    state = _j.loads((ws / "pipeline_state.json").read_text())
+    state = json.loads((ws / "pipeline_state.json").read_text())
     assert state["alerts"][-1]["msg"] == "x y z"
+
+
+def test_cli_batch_increment_rejects_float(_ws_with_state):
+    cli = Path(__file__).resolve().parent.parent / "skills" / "generate-ad" / "lib" / "pipeline_state.py"
+    ws = _ws_with_state
+    from lib.pipeline_state import PipelineState
+    cell = "p1_h_f_fa_bofu_ig-feed"
+    with PipelineState.transaction(ws, holder_label="seed") as txn:
+        txn.set(f"celulas.{cell}", {
+            "status": "drafted",
+            "copy_id": None, "design_id": None, "criativo_id": None,
+            "trace_id": "creatina-douravita-p1-h-f-fa-bofu-ig-feed-1",
+            "cost_so_far_usd": "0.0000", "retries": 0, "last_error": None, "lock": None,
+        })
+    batch = f'increment celulas.{cell}.retries 1.0\n'
+    res = subprocess.run([sys.executable, str(cli), "batch",
+                          "--workspace", str(ws), "--holder-label", "test"],
+                         input=batch, capture_output=True, text=True)
+    assert res.returncode != 0
+    assert "increment delta must be integer" in (res.stderr + res.stdout)
+
+
+def test_cli_batch_missing_value_clear_error(_ws_with_state):
+    cli = Path(__file__).resolve().parent.parent / "skills" / "generate-ad" / "lib" / "pipeline_state.py"
+    ws = _ws_with_state
+    batch = 'set foo \n'  # no value
+    res = subprocess.run([sys.executable, str(cli), "batch",
+                          "--workspace", str(ws), "--holder-label", "test"],
+                         input=batch, capture_output=True, text=True)
+    assert res.returncode != 0
+    output = res.stderr + res.stdout
+    # message should mention missing value or malformed line — NOT a bare JSONDecodeError
+    assert "missing value" in output or "malformed" in output

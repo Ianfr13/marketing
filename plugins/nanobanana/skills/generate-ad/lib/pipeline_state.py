@@ -16,6 +16,7 @@ import functools
 import hashlib
 import json
 import os
+import re
 import secrets
 import socket
 import time
@@ -578,7 +579,6 @@ def _parse_batch_line(line: str) -> "tuple[str, str, object] | None":
 
     Path may be bare or double-quoted (no embedded escapes). Value MUST be valid JSON.
     """
-    import re
     s = line.strip()
     if not s or s.startswith("#"):
         return None
@@ -591,6 +591,8 @@ def _parse_batch_line(line: str) -> "tuple[str, str, object] | None":
     if path.startswith('"') and path.endswith('"'):
         path = path[1:-1]
     value_raw = m.group("value").strip()
+    if not value_raw:
+        raise ValueError(f"batch line missing value: {line!r}")
     try:
         value = json.loads(value_raw)
     except json.JSONDecodeError as e:
@@ -613,6 +615,8 @@ def _cli_batch(args: _argparse.Namespace) -> None:
             if kind == "set":
                 txn.set(path, value)
             elif kind == "increment":
+                if not isinstance(value, int) or isinstance(value, bool):
+                    raise ValueError(f"increment delta must be integer JSON, got {value!r}")
                 txn.increment(path, value)
             elif kind == "add_decimal":
                 txn.add_decimal(path, Decimal(str(value)))
