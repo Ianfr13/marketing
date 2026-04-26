@@ -10,12 +10,27 @@ from pathlib import Path
 
 import yaml
 
-from .conventions import DAY_RE, assert_valid_slug
-from .errors import ConventionViolation
-from .pipeline_state import (
-    atomic_write, compute_checksum, PIPELINE_STATE_FILENAME,
-    cleanup_tmp_orphans, PIPELINE_VERSION_CURRENT,
-)
+try:
+    from .conventions import DAY_RE, assert_valid_slug
+    from .errors import ConventionViolation
+    from .pipeline_state import (
+        atomic_write, compute_checksum, PIPELINE_STATE_FILENAME,
+        cleanup_tmp_orphans, PIPELINE_VERSION_CURRENT,
+    )
+except ImportError:
+    # Running as __main__ (python lib/workspace.py ...): fix sys.path first.
+    import sys as _sys
+    import os as _os
+    _lib_dir = _os.path.dirname(_os.path.abspath(__file__))
+    _skill_root = _os.path.dirname(_lib_dir)
+    if _skill_root not in _sys.path:
+        _sys.path.insert(0, _skill_root)
+    from lib.conventions import DAY_RE, assert_valid_slug  # type: ignore[no-redef]
+    from lib.errors import ConventionViolation  # type: ignore[no-redef]
+    from lib.pipeline_state import (  # type: ignore[no-redef]
+        atomic_write, compute_checksum, PIPELINE_STATE_FILENAME,
+        cleanup_tmp_orphans, PIPELINE_VERSION_CURRENT,
+    )
 
 
 SUBDIRS = (".log", "research/raw", "research/classified",
@@ -140,3 +155,32 @@ def bootstrap(workspace_root: Path, slug: str, *, day: str | None = None,
                               "campanha_slug": slug}) + "\n").encode("utf-8"))
 
     return ws
+
+
+import argparse
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(prog="workspace.py")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    pb = sub.add_parser("bootstrap")
+    pb.add_argument("--workspace-root", type=Path, required=True)
+    pb.add_argument("--slug", required=True)
+    pb.add_argument("--day", default=None)
+    pb.add_argument("--allow-fuse", action="store_true")
+
+    ph = sub.add_parser("context-hash")
+    ph.add_argument("--context-md", type=Path, required=True)
+
+    args = parser.parse_args(argv)
+    if args.cmd == "bootstrap":
+        ws = bootstrap(args.workspace_root, args.slug, day=args.day, allow_fuse=args.allow_fuse)
+        print(ws)
+    elif args.cmd == "context-hash":
+        print(context_hash(args.context_md))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

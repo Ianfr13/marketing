@@ -51,3 +51,16 @@ def test_bootstrap_state_has_valid_checksum(tmp_path: Path):
     assert state.data["campanha_slug"] == "creatina-douravita"
     assert state.data["context_hash"] is None
     assert all(state.data["phases"][p]["status"] == "pending" for p in state.data["phases"])
+
+
+def test_cli_bootstrap(tmp_path: Path):
+    import subprocess, sys
+    cli = Path(__file__).resolve().parent.parent / "skills" / "generate-ad" / "lib" / "workspace.py"
+    res = subprocess.run([
+        sys.executable, str(cli), "bootstrap",
+        "--workspace-root", str(tmp_path),
+        "--slug", "creatina-douravita",
+        "--day", "2026-04-25",
+    ], capture_output=True, text=True)
+    assert res.returncode == 0, res.stderr
+    assert (tmp_path / "2026-04-25" / "creatina-douravita" / "pipeline_state.json").exists()
