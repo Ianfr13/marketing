@@ -21,6 +21,7 @@ SKILL_DIR = SCRIPT_DIR.parent
 if str(SKILL_DIR) not in sys.path:
     sys.path.insert(0, str(SKILL_DIR))
 
+from lib.atomic import atomic_write_text
 from lib.tasks_md import Task, TaskStatus, parse_tasks_md, write_tasks_md
 
 
@@ -51,8 +52,7 @@ def main() -> int:
             else:
                 out.append(Task(kind=kind, criativo_id=cid, status=TaskStatus.PENDING))
 
-    tasks_path.parent.mkdir(parents=True, exist_ok=True)
-    tasks_path.write_text(write_tasks_md(out), encoding="utf-8")
+    atomic_write_text(tasks_path, write_tasks_md(out))
     print(f"[build_tasks] wrote {len(out)} task(s) to {tasks_path}")
     return 0
 

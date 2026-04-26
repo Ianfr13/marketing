@@ -77,3 +77,11 @@ def test_build_tasks_appends_new_criativos_without_disturbing_existing(tmp_path:
     body2 = (ws / "tasks.md").read_text()
     assert "- [x] build-prompt:F121-v1" in body2
     assert "- [ ] build-prompt:F123-v1" in body2  # new tasks added
+
+
+def test_build_tasks_atomic_write_leaves_no_tmp_files(tmp_path: Path):
+    ws = _setup(tmp_path)
+    r = _run(ws)
+    assert r.returncode == 0, r.stderr
+    siblings = sorted(p.name for p in ws.iterdir() if p.name.startswith(".tasks.md"))
+    assert siblings == [], f"orphan tmp files: {siblings}"
