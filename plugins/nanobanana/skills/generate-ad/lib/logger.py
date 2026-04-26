@@ -14,6 +14,8 @@ import time as _t
 from datetime import datetime, timezone
 from pathlib import Path
 
+from .conventions import assert_valid_log_phase
+
 # One unique ID per process — all log_event calls from this process share a fragment file.
 _PROC_ID: str = f"{socket.gethostname()}.{os.getpid()}.{secrets.token_hex(4)}"
 # Monotonic sequence counter for stable intra-process ordering.
@@ -36,6 +38,7 @@ def _fragment_filename(phase: str) -> str:
 
 def log_event(workspace: Path, *, phase: str, event: str,
               trace_id: str | None = None, **payload) -> None:
+    assert_valid_log_phase(phase)
     global _seq
     workspace = Path(workspace)
     log_dir = workspace / ".log"
@@ -55,6 +58,7 @@ def log_event(workspace: Path, *, phase: str, event: str,
 
 
 def merge(workspace: Path, *, phase: str) -> Path:
+    assert_valid_log_phase(phase)
     workspace = Path(workspace)
     log_dir = workspace / ".log"
     consolidated = log_dir / _phase_filename(phase)
@@ -95,6 +99,7 @@ def merge(workspace: Path, *, phase: str) -> Path:
 
 def tail(workspace: Path, *, phase: str) -> list[dict]:
     """In-memory merge of fragments + consolidated (no mutation)."""
+    assert_valid_log_phase(phase)
     workspace = Path(workspace)
     log_dir = workspace / ".log"
     consolidated = log_dir / _phase_filename(phase)

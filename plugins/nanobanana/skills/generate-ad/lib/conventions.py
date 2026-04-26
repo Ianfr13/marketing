@@ -93,3 +93,25 @@ def assert_valid_pipeline_phase(phase: str) -> None:
     if not isinstance(phase, str) or phase not in PIPELINE_PHASE_KEYS:
         raise ConventionViolation("pipeline_phase", str(phase),
                                   f"must be one of {sorted(PIPELINE_PHASE_KEYS)}")
+
+
+LOG_PHASES: frozenset[str] = frozenset({
+    "research",
+    "copy_build",
+    "design_build",
+    "prompt_build",
+    "generation",
+    "foundation",
+})
+
+
+def assert_valid_log_phase(phase: str) -> None:
+    """Validate a logger phase topic. NOT a pipeline_state phase key.
+
+    Logger phases are .jsonl topic channels (.log/research.jsonl, .log/copy-build.jsonl, ...).
+    Pipeline_state phase keys are lifecycle states (phase_1_research, phase_3a_copy, ...).
+    See PIPELINE_PHASE_KEYS for the latter.
+    """
+    if not isinstance(phase, str) or phase not in LOG_PHASES:
+        raise ConventionViolation("log_phase", str(phase),
+                                  f"must be one of {sorted(LOG_PHASES)}")

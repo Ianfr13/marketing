@@ -41,3 +41,14 @@ def test_tail_returns_unmerged_plus_consolidated(tmp_path: Path):
 
     rows = tail(tmp_path, phase="copy_build")
     assert [r["event"] for r in rows] == ["a", "b"]
+
+
+def test_log_event_rejects_path_traversal_in_phase(tmp_path):
+    from lib.logger import log_event
+    from lib.errors import ConventionViolation
+    with pytest.raises(ConventionViolation, match="log_phase"):
+        log_event(tmp_path, phase="../../escape", event="x")
+    with pytest.raises(ConventionViolation, match="log_phase"):
+        log_event(tmp_path, phase="research/x", event="x")
+    with pytest.raises(ConventionViolation, match="log_phase"):
+        log_event(tmp_path, phase="", event="x")
