@@ -69,7 +69,9 @@ def merge(workspace: Path, *, phase: str) -> Path:
             for line in consolidated.read_text().splitlines():
                 if line.strip():
                     all_rows.append(json.loads(line))
-        fragments = sorted(log_dir.glob(fragment_glob))
+        fragments = sorted(
+            f for f in log_dir.glob(fragment_glob) if not f.name.endswith(".merge.tmp")
+        )
         for frag in fragments:
             for line in frag.read_text().splitlines():
                 if line.strip():
@@ -103,6 +105,8 @@ def tail(workspace: Path, *, phase: str) -> list[dict]:
                 rows.append(json.loads(line))
     fragment_glob = f"{_phase_filename(phase)}.*"
     for frag in log_dir.glob(fragment_glob):
+        if frag.name.endswith(".merge.tmp"):
+            continue  # in-progress merge; will be visible in consolidated after rename
         for line in frag.read_text().splitlines():
             if line.strip():
                 rows.append(json.loads(line))

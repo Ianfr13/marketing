@@ -493,3 +493,36 @@ def test_reconcile_case_b_quarantined_moves_orphan_when_trace_mismatch(tmp_path:
     # Verify content is preserved
     orphaned_content = yaml.safe_load(orphaned_files[0].read_text())
     assert orphaned_content["trace_id"] == artifact_trace_id
+
+
+def test_reconcile_does_not_reopen_manual_fallback(workspace: Path):
+    """reconcile must NOT advance a cell in manual_fallback even if a matching artifact exists."""
+    import yaml
+    from lib.pipeline_state import PipelineState, reconcile
+
+    cell = "p1_h_f_fa_bofu_ig-feed"
+    cell_trace_id = "creatina-douravita-p1-h-f-fa-bofu-ig-feed-1"
+
+    # Bootstrap state with cell already in terminal manual_fallback.
+    state = _bootstrap_minimal_state(workspace, cells={cell: {
+        "status": "manual_fallback",
+        "copy_id": None, "design_id": None, "criativo_id": None,
+        "trace_id": cell_trace_id,
+        "cost_so_far_usd": "0.0000", "retries": 3, "last_error": "too many retries",
+        "lock": None,
+    }})
+
+    # Create a copy_bank artifact that matches the trace_id — reconcile must ignore it.
+    cb = workspace / "copy_bank"
+    cb.mkdir()
+    (cb / f"cell_{cell}.yaml").write_text(
+        yaml.safe_dump({"trace_id": cell_trace_id, "copy": "some copy"})
+    )
+
+    summary = reconcile(workspace, dry_run=False)
+
+    # The cell must remain in manual_fallback — not reopened to copy_emitted.
+    after = PipelineState.read(workspace)
+    assert after.data["celulas"][cell]["status"] == "manual_fallback"
+    assert summary[cell]["case"] == "C"
+    assert summary[cell]["to"] == "manual_fallback"

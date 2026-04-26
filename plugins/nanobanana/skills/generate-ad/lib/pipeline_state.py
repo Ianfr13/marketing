@@ -401,6 +401,8 @@ _attach_transaction_to_class()
 # when artifact exists and trace_id matches), and Case C (state matches disk).
 # Adoption of PNG/txt orphan artifacts is in a follow-up scope.
 
+TERMINAL_STATES = frozenset({"DONE", "manual_fallback"})
+
 EXPECTED_ARTIFACTS = {
     "copy_emitted":     "copy_bank/cell_{cell_id}.yaml",
     "copy_validated":   "copy_bank/cell_{cell_id}.yaml",
@@ -456,6 +458,8 @@ def _validate_yaml_trace_match(path: Path, trace_id: str) -> bool:
 
 def _diagnose(workspace: Path, cid: str, cell: dict) -> dict:
     status = cell["status"]
+    if status in TERMINAL_STATES:
+        return {"case": "C", "from": status, "to": status}
     expected_rel = EXPECTED_ARTIFACTS.get(status)
     if expected_rel is not None:
         expected_path = workspace / _expected_artifact_path(cid, cell, status)

@@ -77,6 +77,14 @@ class AsyncExternalGuard:
         cap = self._provider_caps[provider]
 
         # Check-and-commit atomically: read current cost, reject BEFORE committing if over hard_cap.
+        #
+        # NOTE: Per-provider hard caps are enforced against per-phase cost.
+        # This works correctly when each provider charges to a unique phase
+        # (the intended use case: apify→research, gemini→research, wavespeed→generate).
+        # If two providers ever charge to the same phase, the cap check uses the
+        # combined phase cost and may falsely raise BudgetExceeded for the second
+        # provider even though it is under its individual cap. Future work: track
+        # cost per (phase, provider) in pipeline_state.
         def _do_transaction():
             with PipelineState.transaction(self.workspace, holder_label="external_guard.charge") as txn:
                 phase_data = txn.data["phases"][phase]
@@ -141,8 +149,10 @@ class AsyncExternalGuard:
                       event="external_rate_limiter.circuit_breaker_closed",
                       provider=provider)
             return
-        opened_iso = "open"
-        retries_until = "5min"
+        import datetime as _dt
+        opened_iso = _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        seconds_left = max(0, int(self._cb_open_for - (now - st.opened_at)))
+        retries_until = f"{seconds_left}s"
         raise CircuitBreakerOpen(provider=provider, opened_at=opened_iso, retries_until=retries_until)
 
 
@@ -151,6 +161,13 @@ class SyncExternalGuard:
 
     Each method creates a fresh AsyncExternalGuard to avoid stale event-loop state
     across asyncio.run() boundaries.
+
+    NOTE: Circuit breaker state is in-memory and per-process. SyncExternalGuard
+    creates a fresh AsyncExternalGuard per call (via _new_async()), so breaker
+    state DOES NOT persist across sync invocations. If you need cross-invocation
+    breaker enforcement, use AsyncExternalGuard directly within a long-lived
+    async process (e.g., the orchestrator). Subagents invoking the CLI on each
+    charge will not benefit from the circuit breaker.
     """
 
     def __init__(self, workspace: Path, config: dict) -> None:
