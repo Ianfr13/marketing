@@ -439,7 +439,7 @@ _attach_transaction_to_class()
 # when artifact exists and trace_id matches), and Case C (state matches disk).
 # Adoption of PNG/txt orphan artifacts is in a follow-up scope.
 
-TERMINAL_STATES = frozenset({"DONE", "manual_fallback"})
+TERMINAL_STATES = frozenset({"manual_fallback"})  # DONE is NOT terminal — its PNG can drift
 
 EXPECTED_ARTIFACTS = {
     "copy_emitted":     "copy_bank/cell_{cell_id}.yaml",

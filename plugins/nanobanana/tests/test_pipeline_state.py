@@ -616,3 +616,27 @@ def test_transaction_writes_lock_audit_on_touched_cells(tmp_path):
     state = PipelineState.read(ws)
     cell = state.data["celulas"]["p1_h_pas_f1_bofu_ig-feed"]
     assert cell["lock"]["holder_label"] == "copy-writer-agent"  # unchanged
+
+
+def test_reconcile_rolls_back_done_cell_when_png_missing(tmp_path):
+    """DONE cell whose output PNG is missing must trigger Case A rollback."""
+    from lib.pipeline_state import PipelineState, reconcile
+    from lib.workspace import bootstrap
+    ws = bootstrap(tmp_path, "creatina-douravita")
+    cid = "p1_h_pas_f1_bofu_ig-feed"
+
+    with PipelineState.transaction(ws, holder_label="seed") as txn:
+        txn.set(f"celulas.{cid}", {
+            "status": "DONE", "trace_id": "creatina-douravita-x-1",
+            "cost_so_far_usd": "0.1000", "retries": 0, "last_error": None, "lock": None,
+            "copy_id": "COPY_001", "design_id": "DESIGN_001", "criativo_id": "F1-v1",
+        })
+
+    # PNG is NOT on disk (we never created it). reconcile should roll back to drafted.
+    summary = reconcile(ws, dry_run=False)
+    assert summary[cid]["case"] == "A"
+    assert summary[cid]["from"] == "DONE"
+    assert summary[cid]["to"] == "drafted"
+
+    state = PipelineState.read(ws)
+    assert state.data["celulas"][cid]["status"] == "drafted"
