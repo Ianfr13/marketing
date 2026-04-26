@@ -154,11 +154,12 @@ def bootstrap(workspace_root: Path, slug: str, *, day: str | None = None,
     state["_checksum_sha256"] = compute_checksum(state)
     atomic_write(state_path, state)
 
-    # Initial foundation.jsonl event (Task 16 will use lib/logger.py; for now write a minimal event)
-    log_path = ws / ".log" / "foundation.jsonl"
-    with open(log_path, "ab") as f:
-        f.write((json.dumps({"ts": now, "phase": "foundation", "event": "workspace.bootstrap",
-                              "campanha_slug": slug}) + "\n").encode("utf-8"))
+    # Emit workspace.bootstrap event via the logger.
+    try:
+        from .logger import log_event
+    except ImportError:
+        from lib.logger import log_event  # type: ignore[no-redef]
+    log_event(ws, phase="foundation", event="workspace.bootstrap", campanha_slug=slug)
 
     return ws
 

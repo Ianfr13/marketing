@@ -67,6 +67,19 @@ def test_bootstrap_rejects_corrupted_existing_state(tmp_path):
         bootstrap(tmp_path, "creatina-douravita")
 
 
+def test_bootstrap_emits_event_via_logger(tmp_path):
+    from lib.workspace import bootstrap
+    from lib.logger import tail
+    ws = bootstrap(tmp_path, "creatina-douravita")
+    rows = tail(ws, phase="foundation")
+    bootstrap_events = [r for r in rows if r.get("event") == "workspace.bootstrap"]
+    assert len(bootstrap_events) == 1
+    e = bootstrap_events[0]
+    assert e["campanha_slug"] == "creatina-douravita"
+    assert "seq" in e          # logger always sets seq
+    assert "phase" in e and e["phase"] == "foundation"
+
+
 def test_cli_bootstrap(tmp_path: Path):
     import subprocess, sys
     cli = Path(__file__).resolve().parent.parent / "skills" / "generate-ad" / "lib" / "workspace.py"
