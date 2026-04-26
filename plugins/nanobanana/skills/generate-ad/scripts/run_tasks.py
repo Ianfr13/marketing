@@ -26,36 +26,68 @@ SKILL_DIR = SCRIPT_DIR.parent
 if str(SKILL_DIR) not in sys.path:
     sys.path.insert(0, str(SKILL_DIR))
 
+from jsonschema import ValidationError
+
 from lib.atomic import atomic_write_text
 from lib.image_provider import ImageProvider, NanoBananaProvider
 from lib.tasks_md import Task, TaskStatus, parse_tasks_md, write_tasks_md
 from lib.external_guard import SyncExternalGuard
 from lib.errors import CircuitBreakerOpen
+from lib.validation import (
+    assert_contained,
+    assert_valid_criativo_id,
+    validate_context_dict,
+)
+
+
+def _load_validated_context(workspace: Path) -> tuple[dict, dict, dict]:
+    """Load + schema-validate context.yaml, copy_bank, design_bank from workspace.
+
+    Raises FileNotFoundError, yaml.YAMLError, ValidationError, or ValueError
+    (path-traversal). Caller maps these to clean exit-2 messages.
+    """
+    import yaml
+    ctx_path = workspace / "context.yaml"
+    ctx = yaml.safe_load(ctx_path.read_text(encoding="utf-8"))
+    if ctx is None or not isinstance(ctx, dict):
+        raise ValueError(f"context.yaml top level must be a mapping in {ctx_path}")
+    if ctx.get("criativos") is None:
+        ctx["criativos"] = []
+    validate_context_dict(ctx)
+
+    ctx_root = ctx_path.resolve().parent
+    copy_bank_path = (ctx_root / ctx["copy_bank_ref"]).resolve()
+    design_bank_path = (ctx_root / ctx["design_bank_ref"]).resolve()
+    assert_contained(copy_bank_path, ctx_root, "copy_bank_ref")
+    assert_contained(design_bank_path, ctx_root, "design_bank_ref")
+
+    copy_bank = yaml.safe_load(copy_bank_path.read_text(encoding="utf-8"))
+    design_bank = yaml.safe_load(design_bank_path.read_text(encoding="utf-8"))
+    return ctx, copy_bank, design_bank
 
 
 def _load_prompt(workspace: Path, criativo_id: str) -> str:
-    p = workspace / "prompts" / f"{criativo_id}.txt"
+    assert_valid_criativo_id(criativo_id)
+    prompts_dir = (workspace / "prompts").resolve()
+    p = (prompts_dir / f"{criativo_id}.txt").resolve()
+    assert_contained(p, prompts_dir, f"prompt for criativo {criativo_id!r}")
     if not p.exists():
         raise FileNotFoundError(f"missing prompt for {criativo_id}: {p}")
     return p.read_text(encoding="utf-8")
 
 
-def _aspect_ratio_for(workspace: Path, criativo_id: str) -> str:
-    """Read context.yaml and return the aspect_ratio for the given criativo."""
-    import yaml
-    ctx = yaml.safe_load((workspace / "context.yaml").read_text(encoding="utf-8"))
-    for c in ctx.get("criativos", []):
-        if c["id"] == criativo_id:
-            return c["aspect_ratio"]
-    raise KeyError(f"criativo {criativo_id!r} not in context.yaml")
+def _output_path(workspace: Path, criativo_id: str) -> Path:
+    """Resolve output PNG path with traversal guard."""
+    assert_valid_criativo_id(criativo_id)
+    output_dir = (workspace / "output").resolve()
+    out = (output_dir / f"{criativo_id}.png").resolve()
+    assert_contained(out, output_dir, f"output for criativo {criativo_id!r}")
+    return out
 
 
-def _criativo_validation_inputs(workspace: Path, criativo_id: str) -> dict:
+def _criativo_validation_inputs(*, ctx: dict, copy_bank: dict, design_bank: dict,
+                                  criativo_id: str) -> dict:
     """Resolve expected pixels + text substrings + palette for a criativo."""
-    import yaml
-    ctx = yaml.safe_load((workspace / "context.yaml").read_text(encoding="utf-8"))
-    copy_bank = yaml.safe_load((workspace / ctx["copy_bank_ref"]).read_text(encoding="utf-8"))
-    design_bank = yaml.safe_load((workspace / ctx["design_bank_ref"]).read_text(encoding="utf-8"))
     criativo = next(c for c in ctx["criativos"] if c["id"] == criativo_id)
     copy_e = next(e for e in copy_bank["entries"] if e["id"] == criativo["copy_id"])
     design_e = next(e for e in design_bank["entries"] if e["id"] == criativo["design_id"])
@@ -73,7 +105,11 @@ def run_tasks(*, workspace: Path, provider: ImageProvider, config: dict[str, Any
     """Execute pending generate (and optionally validate) tasks."""
     workspace = Path(workspace)
     tasks_path = workspace / "tasks.md"
+    if not tasks_path.exists():
+        raise FileNotFoundError(f"tasks.md not found in workspace: {tasks_path}")
     tasks = parse_tasks_md(tasks_path.read_text(encoding="utf-8"))
+    ctx, copy_bank, design_bank = _load_validated_context(workspace)
+    criativo_by_id = {c["id"]: c for c in ctx["criativos"]}
     guard = SyncExternalGuard(workspace=workspace, config=config)
 
     generated = 0
@@ -92,7 +128,14 @@ def run_tasks(*, workspace: Path, provider: ImageProvider, config: dict[str, Any
             continue
 
         if t.kind == "generate":
-            out_path = workspace / "output" / f"{t.criativo_id}.png"
+            try:
+                out_path = _output_path(workspace, t.criativo_id)
+            except ValueError as e:
+                tasks[i] = Task(kind=t.kind, criativo_id=t.criativo_id,
+                                status=TaskStatus.FAILED, error=str(e)[:200])
+                failed += 1
+                atomic_write_text(tasks_path, write_tasks_md(tasks))
+                continue
             if out_path.exists():
                 # Idempotency: PNG already on disk from a prior run.
                 # Mark DONE without calling the provider or charging again.
@@ -117,8 +160,15 @@ def run_tasks(*, workspace: Path, provider: ImageProvider, config: dict[str, Any
             last_err: str | None = None
             breaker_caused_exit = False
             prompt = _load_prompt(workspace, t.criativo_id)
-            ar = _aspect_ratio_for(workspace, t.criativo_id)
-            out_path = workspace / "output" / f"{t.criativo_id}.png"
+            criativo = criativo_by_id.get(t.criativo_id)
+            if criativo is None:
+                tasks[i] = Task(kind=t.kind, criativo_id=t.criativo_id,
+                                status=TaskStatus.FAILED,
+                                error=f"criativo {t.criativo_id!r} not in context.yaml")
+                failed += 1
+                atomic_write_text(tasks_path, write_tasks_md(tasks))
+                continue
+            ar = criativo["aspect_ratio"]
             while attempts <= max_retries:
                 attempts += 1
                 try:
@@ -155,7 +205,14 @@ def run_tasks(*, workspace: Path, provider: ImageProvider, config: dict[str, Any
         elif t.kind == "validate":
             if not validate:
                 continue  # leave PENDING when --validate not requested
-            png = workspace / "output" / f"{t.criativo_id}.png"
+            try:
+                png = _output_path(workspace, t.criativo_id)
+            except ValueError as e:
+                tasks[i] = Task(kind=t.kind, criativo_id=t.criativo_id,
+                                status=TaskStatus.FAILED, error=str(e)[:200])
+                validated_failed += 1
+                atomic_write_text(tasks_path, write_tasks_md(tasks))
+                continue
             if not png.exists():
                 tasks[i] = Task(kind=t.kind, criativo_id=t.criativo_id,
                                 status=TaskStatus.FAILED,
@@ -164,7 +221,10 @@ def run_tasks(*, workspace: Path, provider: ImageProvider, config: dict[str, Any
                 atomic_write_text(tasks_path, write_tasks_md(tasks))
                 continue
             try:
-                expected = _criativo_validation_inputs(workspace, t.criativo_id)
+                expected = _criativo_validation_inputs(
+                    ctx=ctx, copy_bank=copy_bank, design_bank=design_bank,
+                    criativo_id=t.criativo_id,
+                )
             except Exception as e:
                 tasks[i] = Task(kind=t.kind, criativo_id=t.criativo_id,
                                 status=TaskStatus.FAILED,
@@ -231,9 +291,20 @@ def main() -> int:
         provider = NanoBananaProvider(env_file=args.env_file)
         provider_name = "nano-banana-pro"
 
-    summary = run_tasks(workspace=args.workspace, provider=provider,
-                        config=config, provider_name=provider_name,
-                        max_retries=args.max_retries, validate=args.validate)
+    try:
+        summary = run_tasks(workspace=args.workspace, provider=provider,
+                            config=config, provider_name=provider_name,
+                            max_retries=args.max_retries, validate=args.validate)
+    except FileNotFoundError as e:
+        print(f"[error] {e}", file=sys.stderr)
+        return 2
+    except ValidationError as e:
+        print(f"[error] context.yaml invalid: {e.message} (path={list(e.absolute_path)})",
+              file=sys.stderr)
+        return 2
+    except ValueError as e:
+        print(f"[error] {e}", file=sys.stderr)
+        return 2
     print(
         f"[run_tasks] generated={summary['generated']} "
         f"skipped_already_exists={summary['generated_skipped_already_exists']} "

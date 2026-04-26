@@ -21,8 +21,11 @@ SKILL_DIR = SCRIPT_DIR.parent
 if str(SKILL_DIR) not in sys.path:
     sys.path.insert(0, str(SKILL_DIR))
 
+from jsonschema import ValidationError
+
 from lib.atomic import atomic_write_text
 from lib.tasks_md import Task, TaskStatus, parse_tasks_md, write_tasks_md
+from lib.validation import validate_context_dict
 
 
 TASK_KINDS = ("build-prompt", "generate", "validate")
@@ -52,6 +55,17 @@ def main() -> int:
     if not isinstance(ctx, dict):
         print(f"[error] context.yaml top level must be a mapping, got "
               f"{type(ctx).__name__}", file=sys.stderr)
+        return 2
+
+    # YAML "criativos: ~" parses as None — treat as empty list before validating.
+    if ctx.get("criativos") is None:
+        ctx["criativos"] = []
+
+    try:
+        validate_context_dict(ctx)
+    except ValidationError as e:
+        print(f"[error] context.yaml invalid: {e.message} (path={list(e.absolute_path)})",
+              file=sys.stderr)
         return 2
 
     criativos_raw = ctx.get("criativos") or []

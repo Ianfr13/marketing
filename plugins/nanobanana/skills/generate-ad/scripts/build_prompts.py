@@ -27,6 +27,10 @@ if str(SKILL_DIR) not in sys.path:
 from lib.atomic import atomic_write_text
 from lib.format_loader import load_format
 from lib.prompt_builder import build_prompt, PromptBuildError
+from lib.validation import (
+    assert_contained as _assert_contained,
+    validate_context_dict,
+)
 
 
 def _load_yaml(path: Path) -> dict:
@@ -36,19 +40,6 @@ def _load_yaml(path: Path) -> dict:
 def _validate(data: dict, schema_path: Path) -> None:
     schema = json.loads(schema_path.read_text())
     Draft202012Validator(schema).validate(data)
-
-
-def _assert_contained(child: Path, parent: Path, label: str) -> None:
-    """Raise ValueError if `child` resolves outside `parent`."""
-    child_resolved = child.resolve()
-    parent_resolved = parent.resolve()
-    try:
-        child_resolved.relative_to(parent_resolved)
-    except ValueError as e:
-        raise ValueError(
-            f"{label} resolves outside expected directory "
-            f"(got {child_resolved}, must be under {parent_resolved})"
-        ) from e
 
 
 def main() -> int:
@@ -70,7 +61,7 @@ def main() -> int:
         return 2
 
     try:
-        _validate(ctx, schemas_dir / "context.schema.json")
+        validate_context_dict(ctx)
     except ValidationError as e:
         print(f"[error] context.yaml invalid: {e.message} (path={list(e.absolute_path)})",
               file=sys.stderr)

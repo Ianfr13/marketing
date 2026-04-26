@@ -97,4 +97,5 @@ def test_hardening_e2e_rejects_duplicate_criativo_ids(tmp_path: Path):
     r = subprocess.run([sys.executable, str(bt), "--context", str(ws / "context.yaml"),
                         "--workspace", str(ws)], capture_output=True, text=True)
     assert r.returncode == 2
-    assert "duplicate" in (r.stderr + r.stdout).lower()
+    output = (r.stderr + r.stdout).lower()
+    assert "duplicate" in output or "non-unique" in output

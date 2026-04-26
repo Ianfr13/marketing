@@ -96,7 +96,8 @@ def test_build_tasks_rejects_duplicate_criativo_ids(tmp_path: Path):
     r = _run(ws)
     assert r.returncode == 2, r.stderr
     output = r.stderr + r.stdout
-    assert "duplicate" in output.lower()
+    # Caught by schema (uniqueItems) or runtime (duplicate id) — both acceptable.
+    assert "duplicate" in output.lower() or "non-unique" in output.lower()
 
 
 def test_build_tasks_warns_on_completed_task_removal(tmp_path: Path):

@@ -301,3 +301,33 @@ def test_run_tasks_summary_includes_all_counters(tmp_path: Path):
     assert "validated" in summary
     assert "validated_failed" in summary
     assert "generated_skipped_already_exists" in summary
+
+
+def test_run_tasks_rejects_criativo_id_with_path_traversal_in_tasks_md(tmp_path: Path):
+    """Even if tasks.md is hand-edited to inject a bad id, runtime guards catch it."""
+    from scripts.run_tasks import run_tasks
+    from lib.image_provider import MockImageProvider
+    ws = _seed_workspace(tmp_path)
+    # Hand-craft tasks.md with a malicious id (bypasses schema since tasks.md
+    # is not schema-validated)
+    (ws / "tasks.md").write_text(
+        "- [ ] generate:../../escape\n"
+        "- [ ] validate:../../escape\n"
+    )
+    config = {
+        "target_total_usd": 25, "hard_cap_total_usd": 50,
+        "per_provider": {"mock": {"target": 1, "hard_cap": 100}},
+        "concorrencia_externa": {"mock": 1}, "alerta_humano_em_pct": 80,
+    }
+    summary = run_tasks(workspace=ws, provider=MockImageProvider(), config=config,
+                        provider_name="mock", validate=True)
+    # Generate task should be FAILED with traversal error; provider never called.
+    from lib.tasks_md import parse_tasks_md, TaskStatus
+    tasks = parse_tasks_md((ws / "tasks.md").read_text())
+    bad = [t for t in tasks if t.criativo_id == "../../escape"]
+    assert len(bad) == 2
+    assert all(t.status == TaskStatus.FAILED for t in bad)
+    assert all("invalid" in (t.error or "").lower() or "outside" in (t.error or "").lower()
+                for t in bad)
+    assert not (tmp_path.parent / "escape.png").exists()
+    assert not (tmp_path.parent.parent / "escape.png").exists()
