@@ -26,6 +26,7 @@ SKILL_DIR = SCRIPT_DIR.parent
 if str(SKILL_DIR) not in sys.path:
     sys.path.insert(0, str(SKILL_DIR))
 
+from lib.atomic import atomic_write_text
 from lib.image_provider import ImageProvider, NanoBananaProvider
 from lib.tasks_md import Task, TaskStatus, parse_tasks_md, write_tasks_md
 from lib.external_guard import SyncExternalGuard
@@ -131,7 +132,7 @@ def run_tasks(*, workspace: Path, provider: ImageProvider, config: dict[str, Any
                 tasks[i] = Task(kind=t.kind, criativo_id=t.criativo_id,
                                 status=TaskStatus.FAILED, error=last_err)
                 failed += 1
-            tasks_path.write_text(write_tasks_md(tasks), encoding="utf-8")
+            atomic_write_text(tasks_path, write_tasks_md(tasks))
 
         elif t.kind == "validate":
             if not validate:
@@ -142,7 +143,7 @@ def run_tasks(*, workspace: Path, provider: ImageProvider, config: dict[str, Any
                                 status=TaskStatus.FAILED,
                                 error=f"missing output PNG: {png}")
                 validated_failed += 1
-                tasks_path.write_text(write_tasks_md(tasks), encoding="utf-8")
+                atomic_write_text(tasks_path, write_tasks_md(tasks))
                 continue
             try:
                 expected = _criativo_validation_inputs(workspace, t.criativo_id)
@@ -151,7 +152,7 @@ def run_tasks(*, workspace: Path, provider: ImageProvider, config: dict[str, Any
                                 status=TaskStatus.FAILED,
                                 error=f"validation setup error: {e}")
                 validated_failed += 1
-                tasks_path.write_text(write_tasks_md(tasks), encoding="utf-8")
+                atomic_write_text(tasks_path, write_tasks_md(tasks))
                 continue
             from scripts.validate_image import validate_image
             res = validate_image(
@@ -165,7 +166,7 @@ def run_tasks(*, workspace: Path, provider: ImageProvider, config: dict[str, Any
                 tasks[i] = Task(kind=t.kind, criativo_id=t.criativo_id,
                                 status=TaskStatus.FAILED, error="; ".join(res.failures))
                 validated_failed += 1
-            tasks_path.write_text(write_tasks_md(tasks), encoding="utf-8")
+            atomic_write_text(tasks_path, write_tasks_md(tasks))
 
         else:
             # build-prompt is currently a no-op (build_prompts.py CLI handles it externally)

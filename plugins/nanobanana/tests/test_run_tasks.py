@@ -183,3 +183,18 @@ def test_run_tasks_executes_validate_after_generate(tmp_path: Path, monkeypatch)
     val_tasks = [t for t in tasks if t.kind == "validate"]
     assert all(t.status == TaskStatus.FAILED for t in val_tasks)
     assert all("dimensions" in (t.error or "") for t in val_tasks)
+
+
+def test_run_tasks_atomic_write_leaves_no_tmp_files(tmp_path: Path):
+    from scripts.run_tasks import run_tasks
+    from lib.image_provider import MockImageProvider
+    ws = _seed_workspace(tmp_path)
+    config = {
+        "target_total_usd": 25, "hard_cap_total_usd": 50,
+        "per_provider": {"mock": {"target": 1, "hard_cap": 100}},
+        "concorrencia_externa": {"mock": 1}, "alerta_humano_em_pct": 80,
+    }
+    run_tasks(workspace=ws, provider=MockImageProvider(), config=config,
+              provider_name="mock")
+    siblings = sorted(p.name for p in ws.iterdir() if p.name.startswith(".tasks.md"))
+    assert siblings == [], f"orphan tmp files: {siblings}"
