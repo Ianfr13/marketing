@@ -5,6 +5,7 @@ then merging on demand.
 """
 from __future__ import annotations
 
+import contextlib
 import fcntl
 import json
 import os
@@ -36,6 +37,26 @@ def _fragment_filename(phase: str) -> str:
     return f"{_phase_filename(phase)}.{_PROC_ID}"
 
 
+def _merge_lock_path(workspace: Path, phase: str) -> Path:
+    return workspace / ".log" / f".{_phase_filename(phase)}.merge.lock"
+
+
+@contextlib.contextmanager
+def _merge_lock(workspace: Path, phase: str, *, exclusive: bool):
+    """Hold a flock on the per-phase merge lock file. Used by writers (SH) and merge (EX)."""
+    lock_path = _merge_lock_path(workspace, phase)
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    fd = os.open(lock_path, os.O_RDWR | os.O_CREAT, 0o644)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX if exclusive else fcntl.LOCK_SH)
+        try:
+            yield
+        finally:
+            fcntl.flock(fd, fcntl.LOCK_UN)
+    finally:
+        os.close(fd)
+
+
 def log_event(workspace: Path, *, phase: str, event: str,
               trace_id: str | None = None, **payload) -> None:
     assert_valid_log_phase(phase)
@@ -50,16 +71,19 @@ def log_event(workspace: Path, *, phase: str, event: str,
     rec.update(payload)
     line = (json.dumps(rec, ensure_ascii=False) + "\n").encode("utf-8")
     frag = log_dir / _fragment_filename(phase)
-    fd = os.open(frag, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o644)
-    try:
-        view = memoryview(line)
-        while view:
-            n = os.write(fd, view)
-            if n <= 0:
-                raise OSError(f"os.write returned {n} writing to {frag}")
-            view = view[n:]
-    finally:
-        os.close(fd)
+
+    # Hold a SHARED lock while writing. merge() takes EX, blocking writers briefly.
+    with _merge_lock(workspace, phase, exclusive=False):
+        fd = os.open(frag, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o644)
+        try:
+            view = memoryview(line)
+            while view:
+                n = os.write(fd, view)
+                if n <= 0:
+                    raise OSError(f"os.write returned {n} writing to {frag}")
+                view = view[n:]
+        finally:
+            os.close(fd)
 
 
 def merge(workspace: Path, *, phase: str) -> Path:
@@ -68,11 +92,9 @@ def merge(workspace: Path, *, phase: str) -> Path:
     log_dir = workspace / ".log"
     consolidated = log_dir / _phase_filename(phase)
     fragment_glob = f"{_phase_filename(phase)}.*"
-    lock_path = log_dir / f".{_phase_filename(phase)}.merge.lock"
     log_dir.mkdir(parents=True, exist_ok=True)
-    fd = os.open(lock_path, os.O_RDWR | os.O_CREAT, 0o644)
-    try:
-        fcntl.flock(fd, fcntl.LOCK_EX)
+
+    with _merge_lock(workspace, phase, exclusive=True):
         all_rows: list[dict] = []
         if consolidated.exists():
             for line in consolidated.read_text().splitlines():
@@ -82,11 +104,14 @@ def merge(workspace: Path, *, phase: str) -> Path:
             f for f in log_dir.glob(fragment_glob) if not f.name.endswith(".merge.tmp")
         )
         for frag in fragments:
-            for line in frag.read_text().splitlines():
+            try:
+                content = frag.read_text()
+            except FileNotFoundError:
+                continue
+            for line in content.splitlines():
                 if line.strip():
                     all_rows.append(json.loads(line))
         all_rows.sort(key=lambda r: (r.get("ts", ""), r.get("seq", 0)))
-        # write back atomically
         tmp = consolidated.with_suffix(consolidated.suffix + ".merge.tmp")
         with open(tmp, "wb") as f:
             for r in all_rows:
@@ -95,10 +120,10 @@ def merge(workspace: Path, *, phase: str) -> Path:
             os.fsync(f.fileno())
         os.rename(tmp, consolidated)
         for frag in fragments:
-            frag.unlink()
-    finally:
-        fcntl.flock(fd, fcntl.LOCK_UN)
-        os.close(fd)
+            try:
+                frag.unlink()
+            except FileNotFoundError:
+                continue
     return consolidated
 
 
@@ -109,17 +134,26 @@ def tail(workspace: Path, *, phase: str) -> list[dict]:
     log_dir = workspace / ".log"
     consolidated = log_dir / _phase_filename(phase)
     rows: list[dict] = []
-    if consolidated.exists():
-        for line in consolidated.read_text().splitlines():
-            if line.strip():
-                rows.append(json.loads(line))
-    fragment_glob = f"{_phase_filename(phase)}.*"
-    for frag in log_dir.glob(fragment_glob):
-        if frag.name.endswith(".merge.tmp"):
-            continue  # in-progress merge; will be visible in consolidated after rename
-        for line in frag.read_text().splitlines():
-            if line.strip():
-                rows.append(json.loads(line))
+
+    with _merge_lock(workspace, phase, exclusive=False):
+        if consolidated.exists():
+            try:
+                for line in consolidated.read_text().splitlines():
+                    if line.strip():
+                        rows.append(json.loads(line))
+            except FileNotFoundError:
+                pass
+        fragment_glob = f"{_phase_filename(phase)}.*"
+        for frag in log_dir.glob(fragment_glob):
+            if frag.name.endswith(".merge.tmp"):
+                continue  # in-progress merge; will be visible in consolidated after rename
+            try:
+                content = frag.read_text()
+            except FileNotFoundError:
+                continue
+            for line in content.splitlines():
+                if line.strip():
+                    rows.append(json.loads(line))
     rows.sort(key=lambda r: (r.get("ts", ""), r.get("seq", 0)))
     return rows
 

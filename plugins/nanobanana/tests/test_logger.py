@@ -83,3 +83,63 @@ def test_log_event_rejects_path_traversal_in_phase(tmp_path):
         log_event(tmp_path, phase="research/x", event="x")
     with pytest.raises(ConventionViolation, match="log_phase"):
         log_event(tmp_path, phase="", event="x")
+
+
+def test_tail_does_not_crash_when_fragment_unlinks_concurrently(workspace, monkeypatch):
+    """tail() must skip fragments that disappear between glob and read."""
+    from lib.logger import log_event, tail
+    log_event(workspace, phase="foundation", event="a")
+    log_event(workspace, phase="foundation", event="b")
+    log_dir = workspace / ".log"
+    frags = list(log_dir.glob("foundation.jsonl.*"))
+    assert len(frags) == 1
+    frag = frags[0]
+
+    real_read_text = type(frag).read_text
+
+    def flaky_read(self, *a, **kw):
+        # On first read attempt, unlink to simulate concurrent merge.
+        if self == frag and frag.exists():
+            frag.unlink()
+        return real_read_text(self, *a, **kw)
+
+    monkeypatch.setattr("pathlib.Path.read_text", flaky_read)
+
+    # Should not raise FileNotFoundError; should return whatever is in the consolidated.
+    rows = tail(workspace, phase="foundation")
+    assert isinstance(rows, list)
+
+
+def test_merge_does_not_lose_concurrent_appends(workspace):
+    """Writer appending while merge runs: append must land in consolidated, not be lost."""
+    import threading
+    from lib.logger import log_event, merge
+    # Pre-populate one fragment
+    log_event(workspace, phase="foundation", event="pre")
+
+    started = threading.Event()
+    finished = threading.Event()
+
+    def appender():
+        started.wait()
+        for i in range(20):
+            log_event(workspace, phase="foundation", event=f"during_{i}")
+        finished.set()
+
+    t = threading.Thread(target=appender, daemon=True)
+    t.start()
+    started.set()
+    # Run merge concurrently
+    merge(workspace, phase="foundation")
+    finished.wait(timeout=5)
+    t.join(timeout=5)
+
+    # Run a second merge to flush remaining fragments
+    merge(workspace, phase="foundation")
+    consolidated = (workspace / ".log" / "foundation.jsonl").read_text()
+    events = [json.loads(line) for line in consolidated.splitlines() if line.strip()]
+    seen = {e["event"] for e in events}
+    assert "pre" in seen
+    # All 20 "during_*" must appear (zero loss)
+    for i in range(20):
+        assert f"during_{i}" in seen, f"merge lost during_{i}"
