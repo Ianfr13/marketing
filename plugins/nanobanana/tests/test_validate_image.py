@@ -1,0 +1,40 @@
+import sys
+from pathlib import Path
+import pytest
+
+
+SKILLS = Path(__file__).resolve().parent.parent / "skills" / "generate-ad"
+sys.path.insert(0, str(SKILLS))
+
+
+def _make_png(path: Path, width: int, height: int) -> None:
+    from PIL import Image
+    Image.new("RGB", (width, height), (255, 255, 255)).save(path, "PNG")
+
+
+def test_validate_image_accepts_correct_dimensions(tmp_path: Path):
+    from scripts.validate_image import validate_image
+    p = tmp_path / "ok.png"
+    _make_png(p, 1080, 1350)
+    result = validate_image(image_path=p, expected_pixels="1080x1350", expected_text=None)
+    assert result.ok is True
+    assert result.failures == []
+
+
+def test_validate_image_rejects_wrong_dimensions(tmp_path: Path):
+    from scripts.validate_image import validate_image
+    p = tmp_path / "bad.png"
+    _make_png(p, 1024, 1024)
+    result = validate_image(image_path=p, expected_pixels="1080x1350", expected_text=None)
+    assert result.ok is False
+    assert any("dimensions" in f.lower() for f in result.failures)
+
+
+def test_validate_image_reports_clear_dimension_diff(tmp_path: Path):
+    from scripts.validate_image import validate_image
+    p = tmp_path / "bad.png"
+    _make_png(p, 1024, 1024)
+    result = validate_image(image_path=p, expected_pixels="1080x1350", expected_text=None)
+    msg = " ".join(result.failures)
+    assert "1024x1024" in msg
+    assert "1080x1350" in msg

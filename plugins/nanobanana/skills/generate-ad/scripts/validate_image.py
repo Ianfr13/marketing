@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+# plugins/nanobanana/skills/generate-ad/scripts/validate_image.py
+"""Mechanical post-image validator.
+
+Checks (additive — each one is independent):
+  - dimensions: AR-derived pixel dimensions match the expected
+  - text: OCR-extracted text contains the expected headline/cta substrings  [Task 14]
+  - palette: dominant histogram colors are within ΔE of the design_lock     [Task 15]
+
+Returns a ValidationResult with `ok` bool + list of failure messages.
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+
+
+@dataclass
+class ValidationResult:
+    ok: bool
+    failures: list[str] = field(default_factory=list)
+
+
+def _parse_pixels(s: str) -> tuple[int, int]:
+    w, h = s.lower().split("x", 1)
+    return int(w), int(h)
+
+
+def validate_image(*, image_path: Path, expected_pixels: str,
+                   expected_text: list[str] | None = None,
+                   expected_palette: list[str] | None = None) -> ValidationResult:
+    from PIL import Image
+    failures: list[str] = []
+
+    # --- dimensions ---
+    with Image.open(image_path) as img:
+        actual_w, actual_h = img.size
+    exp_w, exp_h = _parse_pixels(expected_pixels)
+    if (actual_w, actual_h) != (exp_w, exp_h):
+        failures.append(
+            f"dimensions mismatch: got {actual_w}x{actual_h}, expected {expected_pixels}"
+        )
+
+    # --- text + palette: stub for now; filled in by Tasks 14 + 15 ---
+    if expected_text:
+        # Implemented in Task 14
+        pass
+    if expected_palette:
+        # Implemented in Task 15
+        pass
+
+    return ValidationResult(ok=not failures, failures=failures)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--image", type=Path, required=True)
+    ap.add_argument("--expected-pixels", required=True, help="e.g. 1080x1350")
+    ap.add_argument("--expected-text", action="append", default=None,
+                    help="Substring(s) the OCR text must contain (repeatable)")
+    ap.add_argument("--expected-palette", action="append", default=None,
+                    help="Hex color(s) the histogram must approximate (repeatable)")
+    args = ap.parse_args()
+    res = validate_image(
+        image_path=args.image, expected_pixels=args.expected_pixels,
+        expected_text=args.expected_text, expected_palette=args.expected_palette,
+    )
+    if res.ok:
+        print(f"[validate_image] OK {args.image}")
+        return 0
+    for f in res.failures:
+        print(f"[validate_image] FAIL {args.image}: {f}", file=sys.stderr)
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
