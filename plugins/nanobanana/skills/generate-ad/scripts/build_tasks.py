@@ -34,11 +34,39 @@ def main() -> int:
     ap.add_argument("--workspace", type=Path, required=True)
     args = ap.parse_args()
 
-    ctx = yaml.safe_load(args.context.read_text(encoding="utf-8"))
+    try:
+        ctx_text = args.context.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        print(f"[error] context file not found: {args.context}", file=sys.stderr)
+        return 2
+    except OSError as e:
+        print(f"[error] cannot read context: {e}", file=sys.stderr)
+        return 2
+
+    try:
+        ctx = yaml.safe_load(ctx_text)
+    except yaml.YAMLError as e:
+        print(f"[error] YAML parse error in {args.context}: {e}", file=sys.stderr)
+        return 2
+
+    if not isinstance(ctx, dict):
+        print(f"[error] context.yaml top level must be a mapping, got "
+              f"{type(ctx).__name__}", file=sys.stderr)
+        return 2
+
     criativos_raw = ctx.get("criativos") or []
+    if not isinstance(criativos_raw, list):
+        print(f"[error] context.yaml: 'criativos' must be a list, got "
+              f"{type(criativos_raw).__name__}", file=sys.stderr)
+        return 2
+
     desired_ids: list[str] = []
     seen: set[str] = set()
     for c in criativos_raw:
+        if not isinstance(c, dict) or "id" not in c:
+            print(f"[error] context.yaml: criativo entry missing 'id': {c}",
+                  file=sys.stderr)
+            return 2
         cid = c["id"]
         if cid in seen:
             print(f"[error] duplicate criativo id in context.yaml: {cid!r}",
@@ -50,7 +78,11 @@ def main() -> int:
     tasks_path = args.workspace / "tasks.md"
     existing: list[Task] = []
     if tasks_path.exists():
-        existing = parse_tasks_md(tasks_path.read_text(encoding="utf-8"))
+        try:
+            existing = parse_tasks_md(tasks_path.read_text(encoding="utf-8"))
+        except ValueError as e:
+            print(f"[error] malformed tasks.md: {e}", file=sys.stderr)
+            return 2
 
     desired_set = set(desired_ids)
     orphaned_completed = [

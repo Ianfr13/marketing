@@ -130,3 +130,58 @@ def test_build_tasks_drops_pending_only_criativo_silently(tmp_path: Path):
     body = (ws / "tasks.md").read_text()
     assert "F121-v1" not in body
     assert "F122-v1" in body
+
+
+def test_build_tasks_missing_context_returns_exit_2(tmp_path: Path):
+    r = subprocess.run(
+        [sys.executable, str(CLI),
+         "--context", str(tmp_path / "missing.yaml"),
+         "--workspace", str(tmp_path)],
+        capture_output=True, text=True,
+    )
+    assert r.returncode == 2
+    output = r.stderr + r.stdout
+    assert "not found" in output.lower() or "no such" in output.lower()
+    assert "Traceback" not in output
+
+
+def test_build_tasks_malformed_yaml_returns_exit_2(tmp_path: Path):
+    (tmp_path / "context.yaml").write_text("not: valid:\n  : yaml [broken")
+    r = subprocess.run(
+        [sys.executable, str(CLI),
+         "--context", str(tmp_path / "context.yaml"),
+         "--workspace", str(tmp_path)],
+        capture_output=True, text=True,
+    )
+    assert r.returncode == 2
+    assert "Traceback" not in (r.stderr + r.stdout)
+
+
+def test_build_tasks_malformed_tasks_md_returns_exit_2(tmp_path: Path):
+    ws = _setup(tmp_path)
+    (ws / "tasks.md").write_text("not a valid line\n")
+    r = _run(ws)
+    assert r.returncode == 2
+    output = r.stderr + r.stdout
+    assert "malformed" in output.lower()
+    assert (ws / "tasks.md").read_text() == "not a valid line\n"
+
+
+def test_build_tasks_null_criativos_treated_as_empty(tmp_path: Path):
+    """`criativos: ~` should be treated as empty list, not crash with TypeError."""
+    (tmp_path / "context.yaml").write_text(
+        "campanha_slug: x\n"
+        "pipeline_version: '2.0'\n"
+        "copy_bank_ref: a.yaml\n"
+        "design_bank_ref: b.yaml\n"
+        "criativos: ~\n"
+    )
+    r = subprocess.run(
+        [sys.executable, str(CLI),
+         "--context", str(tmp_path / "context.yaml"),
+         "--workspace", str(tmp_path)],
+        capture_output=True, text=True,
+    )
+    assert r.returncode == 0, r.stderr
+    body = (tmp_path / "tasks.md").read_text()
+    assert body.strip() == ""
