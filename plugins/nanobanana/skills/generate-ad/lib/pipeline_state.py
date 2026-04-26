@@ -26,10 +26,12 @@ from typing import Any, Iterator
 
 from jsonschema import Draft202012Validator
 
-from .errors import PipelineStateCorrupted
+from .errors import PipelineStateCorrupted, PipelineStateVersionMismatch
 
 
 _SCHEMA_REL = "../references/schemas/pipeline_state.schema.json"
+
+PIPELINE_VERSION_CURRENT = "2.0"
 
 
 @functools.lru_cache(maxsize=1)
@@ -98,6 +100,36 @@ def atomic_write(path: Path, state: dict) -> None:
 
 PIPELINE_STATE_FILENAME = "pipeline_state.json"
 
+
+def _check_version(state: dict) -> None:
+    """Raise PipelineStateVersionMismatch if major version differs. Spec §4.6."""
+    v = state.get("pipeline_version")
+    if not isinstance(v, str):
+        raise PipelineStateCorrupted("pipeline_version missing or not string")
+    major_found = v.split(".")[0]
+    major_expected = PIPELINE_VERSION_CURRENT.split(".")[0]
+    if major_found != major_expected:
+        raise PipelineStateVersionMismatch(found=v, expected=PIPELINE_VERSION_CURRENT)
+
+
+def cleanup_tmp_orphans(workspace: Path, max_age_hours: float = 24) -> list[str]:
+    """Remove stale .tmp.* orphan files older than max_age_hours. Spec §4.4.10."""
+    import time as _t
+    workspace = Path(workspace)
+    cutoff = _t.time() - max_age_hours * 3600
+    removed: list[str] = []
+    for p in workspace.iterdir():
+        if not p.name.startswith(f"{PIPELINE_STATE_FILENAME}.tmp."):
+            continue
+        try:
+            if p.stat().st_mtime < cutoff:
+                p.unlink()
+                removed.append(p.name)
+        except FileNotFoundError:
+            pass
+    return removed
+
+
 # ---------------------------------------------------------------------------
 # Backup rotation constants (Task 9)
 # ---------------------------------------------------------------------------
@@ -149,6 +181,7 @@ class PipelineState:
             raise PipelineStateCorrupted(
                 f"checksum mismatch in {path}: stored={stored}, recomputed={recomputed}"
             )
+        _check_version(data)
         return cls(workspace=workspace, data=data)
 
     @classmethod
@@ -312,6 +345,8 @@ class _Transaction:
 def _transaction_cm(
     workspace: Path, holder_label: str, timeout: float
 ) -> Iterator[_Transaction]:
+    # Cleanup stale tmp orphans before acquiring the lock (cheap, no-op on empty). Spec §4.4.10.
+    cleanup_tmp_orphans(workspace)
     with _flock(workspace, timeout):
         # Re-read base state under lock so we always start from latest on-disk.
         base = PipelineState.read(workspace).data

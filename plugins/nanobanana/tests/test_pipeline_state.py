@@ -295,6 +295,51 @@ def test_restore_from_backup(tmp_path: Path):
     assert after.data["phases"]["phase_1_research"]["n_total"] == 1
 
 
+def test_version_mismatch_major_raises(tmp_path: Path):
+    from lib.pipeline_state import PipelineState, atomic_write, compute_checksum
+    from lib.errors import PipelineStateVersionMismatch
+    state = {
+        "_warning": "x", "_checksum_sha256": "",
+        "campanha_slug": "creatina-douravita",
+        "pipeline_version": "1.0",
+        "context_hash": None,
+        "trace_id_root": "creatina-douravita-x",
+        "created_at": "2026-04-25T14:00:00.000Z",
+        "updated_at": "2026-04-25T14:00:00.000Z",
+        "phases": {f"phase_{n}": {"status": "pending"} for n in [
+            "1_research","2_briefing","3_matriz","3a_copy","3b_design","4_validate","5_generate"
+        ]},
+        "celulas": {}, "alerts": [],
+    }
+    state["_checksum_sha256"] = compute_checksum(state)
+    atomic_write(tmp_path / "pipeline_state.json", state)
+
+    with pytest.raises(PipelineStateVersionMismatch):
+        PipelineState.read(tmp_path)
+
+
+def test_cleanup_tmp_orphans_removes_old_files(tmp_path: Path):
+    import os, time
+    from lib.pipeline_state import PipelineState, atomic_write, compute_checksum, cleanup_tmp_orphans
+    state = {"_warning": "x", "campanha_slug": "creatina-douravita", "pipeline_version": "2.0", "celulas": {}, "_checksum_sha256": ""}
+    state["_checksum_sha256"] = compute_checksum(state)
+    atomic_write(tmp_path / "pipeline_state.json", state)
+
+    # Plant an "old" .tmp orphan
+    orphan = tmp_path / "pipeline_state.json.tmp.host.aaaaaaaa"
+    orphan.write_bytes(b"{}")
+    old = time.time() - 25 * 3600
+    os.utime(orphan, (old, old))
+
+    # And a fresh .tmp that should be kept
+    fresh = tmp_path / "pipeline_state.json.tmp.host.bbbbbbbb"
+    fresh.write_bytes(b"{}")
+
+    removed = cleanup_tmp_orphans(tmp_path)
+    assert orphan.name in removed
+    assert fresh.exists()
+
+
 def test_commit_rejects_invalid_state(tmp_path: Path):
     from lib.pipeline_state import PipelineState, atomic_write, compute_checksum
     from jsonschema import ValidationError
