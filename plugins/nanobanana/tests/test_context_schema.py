@@ -60,3 +60,52 @@ def test_context_schema_rejects_criativo_with_path_traversal_in_id():
     }
     with pytest.raises(ValidationError):
         Draft202012Validator(schema).validate(data)
+
+
+def test_context_schema_rejects_bank_ref_with_traversal():
+    schema = _load_schema()
+    data = {
+        "campanha_slug": "x", "pipeline_version": "2.0",
+        "copy_bank_ref": "../../etc/passwd",
+        "design_bank_ref": "design_bank.yaml",
+        "criativos": [],
+    }
+    with pytest.raises(ValidationError):
+        Draft202012Validator(schema).validate(data)
+
+
+def test_context_schema_rejects_bank_ref_absolute_path():
+    schema = _load_schema()
+    data = {
+        "campanha_slug": "x", "pipeline_version": "2.0",
+        "copy_bank_ref": "/etc/passwd",
+        "design_bank_ref": "design_bank.yaml",
+        "criativos": [],
+    }
+    with pytest.raises(ValidationError):
+        Draft202012Validator(schema).validate(data)
+
+
+def test_context_schema_rejects_aspect_ratio_zero():
+    schema = _load_schema()
+    data = {
+        "campanha_slug": "x", "pipeline_version": "2.0",
+        "copy_bank_ref": "x.yaml", "design_bank_ref": "y.yaml",
+        "criativos": [{"id": "F1", "formato": "C57", "aspect_ratio": "0:0",
+                        "copy_id": "COPY_X", "design_id": "DESIGN_X"}],
+    }
+    with pytest.raises(ValidationError):
+        Draft202012Validator(schema).validate(data)
+
+
+def test_context_schema_rejects_exact_duplicate_criativos():
+    schema = _load_schema()
+    c = {"id": "F1", "formato": "C57", "aspect_ratio": "4:5",
+         "copy_id": "COPY_X", "design_id": "DESIGN_X"}
+    data = {
+        "campanha_slug": "x", "pipeline_version": "2.0",
+        "copy_bank_ref": "x.yaml", "design_bank_ref": "y.yaml",
+        "criativos": [c, dict(c)],
+    }
+    with pytest.raises(ValidationError):
+        Draft202012Validator(schema).validate(data)

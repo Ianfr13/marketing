@@ -8,10 +8,11 @@
   "properties": {
     "campanha_slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
     "pipeline_version": { "type": "string", "pattern": "^\\d+\\.\\d+$" },
-    "copy_bank_ref": { "type": "string", "minLength": 1, "pattern": "^[^\\\\]+$" },
-    "design_bank_ref": { "type": "string", "minLength": 1, "pattern": "^[^\\\\]+$" },
+    "copy_bank_ref":   { "type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*\\.\\.)[A-Za-z0-9_./-]+$" },
+    "design_bank_ref": { "type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*\\.\\.)[A-Za-z0-9_./-]+$" },
     "criativos": {
       "type": "array",
+      "uniqueItems": true,
       "items": {
         "type": "object",
         "additionalProperties": true,
@@ -19,7 +20,7 @@
         "properties": {
           "id":            { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$" },
           "formato":       { "type": "string", "pattern": "^[A-Z][0-9]+(?:-[a-z0-9-]+)?$" },
-          "aspect_ratio":  { "type": "string", "pattern": "^\\d+:\\d+$" },
+          "aspect_ratio":  { "type": "string", "pattern": "^[1-9][0-9]*:[1-9][0-9]*$" },
           "copy_id":       { "type": "string", "pattern": "^COPY_[A-Z0-9_]+$" },
           "design_id":     { "type": "string", "pattern": "^DESIGN_[A-Z0-9_]+$" }
         }
