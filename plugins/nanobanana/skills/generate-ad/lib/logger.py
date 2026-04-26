@@ -52,7 +52,12 @@ def log_event(workspace: Path, *, phase: str, event: str,
     frag = log_dir / _fragment_filename(phase)
     fd = os.open(frag, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o644)
     try:
-        os.write(fd, line)
+        view = memoryview(line)
+        while view:
+            n = os.write(fd, view)
+            if n <= 0:
+                raise OSError(f"os.write returned {n} writing to {frag}")
+            view = view[n:]
     finally:
         os.close(fd)
 

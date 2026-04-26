@@ -43,6 +43,37 @@ def test_tail_returns_unmerged_plus_consolidated(tmp_path: Path):
     assert [r["event"] for r in rows] == ["a", "b"]
 
 
+def test_log_event_handles_short_writes(tmp_path: Path, monkeypatch):
+    """If os.write returns < len(buf), the rest is retried."""
+    import os as _os
+    from lib.logger import log_event
+
+    real_write = _os.write
+    write_calls: list[int] = []
+
+    def fake_write(fd, buf):
+        # Simulate short write: write half on first call, the rest on next.
+        n = max(1, len(buf) // 2)
+        write_calls.append(n)
+        return real_write(fd, buf[:n])
+
+    monkeypatch.setattr("lib.logger.os.write", fake_write)
+    log_event(tmp_path, phase="foundation", event="x", trace_id=None, payload="data")
+
+    # The fragment file should contain a single complete line, not a truncated one.
+    log_dir = tmp_path / ".log"
+    frags = list(log_dir.glob("foundation.jsonl.*"))
+    assert len(frags) == 1
+    content = frags[0].read_text()
+    # JSON line is well-formed
+    import json
+    rec = json.loads(content.strip())
+    assert rec["event"] == "x"
+    assert rec["payload"] == "data"
+    # And os.write was called more than once (proving the loop ran)
+    assert len(write_calls) >= 2
+
+
 def test_log_event_rejects_path_traversal_in_phase(tmp_path):
     from lib.logger import log_event
     from lib.errors import ConventionViolation
