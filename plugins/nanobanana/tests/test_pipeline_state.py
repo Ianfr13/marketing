@@ -211,3 +211,39 @@ def test_patch_append_to_alerts(tmp_path: Path):
     after = PipelineState.read(tmp_path)
     assert len(after.data["alerts"]) == 1
     assert after.data["alerts"][0]["msg"] == "hi"
+
+
+def test_backup_rotates_through_5_copies(tmp_path: Path):
+    from lib.pipeline_state import PipelineState, atomic_write, compute_checksum
+    base = {"_warning": "x", "campanha_slug": "creatina-douravita", "pipeline_version": "2.0",
+            "celulas": {}, "counter": 0, "_checksum_sha256": ""}
+    base["_checksum_sha256"] = compute_checksum(base)
+    atomic_write(tmp_path / "pipeline_state.json", base)
+
+    for i in range(7):
+        with PipelineState.transaction(tmp_path, holder_label="t") as txn:
+            txn.set("counter", i + 1)
+
+    backups = sorted([p.name for p in tmp_path.iterdir() if p.name.startswith("pipeline_state.backup.") and p.name.endswith(".json")])
+    assert len(backups) == 5
+    # latest symlink exists and points to one of them
+    latest = tmp_path / "pipeline_state.backup.latest"
+    assert latest.is_symlink()
+
+
+def test_restore_from_backup(tmp_path: Path):
+    from lib.pipeline_state import PipelineState, atomic_write, compute_checksum
+    base = {"_warning": "x", "campanha_slug": "creatina-douravita", "pipeline_version": "2.0",
+            "celulas": {}, "counter": 0, "_checksum_sha256": ""}
+    base["_checksum_sha256"] = compute_checksum(base)
+    atomic_write(tmp_path / "pipeline_state.json", base)
+
+    with PipelineState.transaction(tmp_path, holder_label="t") as txn:
+        txn.set("counter", 1)
+    with PipelineState.transaction(tmp_path, holder_label="t") as txn:
+        txn.set("counter", 2)
+
+    # Latest backup should hold counter=1 (the state before the second commit)
+    PipelineState.restore_backup(tmp_path, slot="latest")
+    after = PipelineState.read(tmp_path)
+    assert after.data["counter"] == 1

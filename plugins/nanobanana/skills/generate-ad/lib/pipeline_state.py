@@ -79,6 +79,37 @@ def atomic_write(path: Path, state: dict) -> None:
 
 PIPELINE_STATE_FILENAME = "pipeline_state.json"
 
+# ---------------------------------------------------------------------------
+# Backup rotation constants (Task 9)
+# ---------------------------------------------------------------------------
+
+BACKUP_PATTERN = "pipeline_state.backup.{n}.json"
+BACKUP_LATEST = "pipeline_state.backup.latest"
+BACKUP_SLOTS = 5
+
+
+def _next_backup_slot(workspace: Path) -> int:
+    latest = workspace / BACKUP_LATEST
+    if latest.is_symlink():
+        target = latest.readlink().name
+        # extract N from "pipeline_state.backup.<N>.json"
+        try:
+            current = int(target.split(".")[2])
+        except (IndexError, ValueError):
+            current = 0
+        return (current % BACKUP_SLOTS) + 1
+    return 1
+
+
+def _write_backup(workspace: Path, base_state: dict) -> None:
+    n = _next_backup_slot(workspace)
+    backup_path = workspace / BACKUP_PATTERN.format(n=n)
+    atomic_write(backup_path, base_state)
+    latest = workspace / BACKUP_LATEST
+    if latest.is_symlink() or latest.exists():
+        latest.unlink()
+    latest.symlink_to(backup_path.name)
+
 
 @dataclass
 class PipelineState:
@@ -99,6 +130,28 @@ class PipelineState:
             raise PipelineStateCorrupted(
                 f"checksum mismatch in {path}: stored={stored}, recomputed={recomputed}"
             )
+        return cls(workspace=workspace, data=data)
+
+    @classmethod
+    def restore_backup(cls, workspace: "Path | str", slot: str = "latest") -> "PipelineState":
+        """Restore a backup slot to pipeline_state.json.
+
+        slot='latest' follows the symlink; slot='N' (integer string) restores
+        pipeline_state.backup.N.json. Validates checksum before restoring.
+        """
+        workspace = Path(workspace)
+        if slot == "latest":
+            src_link = workspace / BACKUP_LATEST
+            if not src_link.is_symlink():
+                raise FileNotFoundError(f"no latest backup at {src_link}")
+            src = workspace / src_link.readlink().name
+        else:
+            src = workspace / BACKUP_PATTERN.format(n=int(slot))
+        raw = src.read_bytes()
+        data = json.loads(raw)
+        if data.get("_checksum_sha256") != compute_checksum(data):
+            raise PipelineStateCorrupted(f"backup {src} has invalid checksum")
+        atomic_write(workspace / PIPELINE_STATE_FILENAME, data)
         return cls(workspace=workspace, data=data)
 
 
@@ -249,6 +302,8 @@ def _transaction_cm(
         except BaseException:
             # Exception path — release lock, do NOT write.
             raise
+        # Backup pre-mutation state (already checksum-validated by .read above)
+        _write_backup(workspace, base)
         # Clean exit — recompute checksum and persist atomically.
         new_state = txn.data
         new_state["_checksum_sha256"] = compute_checksum(new_state)
