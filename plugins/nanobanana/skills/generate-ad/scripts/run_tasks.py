@@ -115,6 +115,7 @@ def run_tasks(*, workspace: Path, provider: ImageProvider, config: dict[str, Any
                 continue
             attempts = 0
             last_err: str | None = None
+            breaker_caused_exit = False
             prompt = _load_prompt(workspace, t.criativo_id)
             ar = _aspect_ratio_for(workspace, t.criativo_id)
             out_path = workspace / "output" / f"{t.criativo_id}.png"
@@ -132,17 +133,23 @@ def run_tasks(*, workspace: Path, provider: ImageProvider, config: dict[str, Any
                 except CircuitBreakerOpen as e:
                     last_err = f"circuit breaker open: {e}"
                     breaker_tripped = True
+                    breaker_caused_exit = True
                     break
                 except Exception as e:
                     last_err = str(e)[:200]
                     try:
                         guard.report_failure(provider_name)
+                    except CircuitBreakerOpen:
+                        breaker_tripped = True
                     except Exception:
                         pass
             if last_err is not None:
-                tasks[i] = Task(kind=t.kind, criativo_id=t.criativo_id,
-                                status=TaskStatus.FAILED, error=last_err)
-                failed += 1
+                if breaker_caused_exit:
+                    breaker_aborted += 1
+                else:
+                    tasks[i] = Task(kind=t.kind, criativo_id=t.criativo_id,
+                                    status=TaskStatus.FAILED, error=last_err)
+                    failed += 1
             atomic_write_text(tasks_path, write_tasks_md(tasks))
 
         elif t.kind == "validate":

@@ -224,3 +224,28 @@ def test_run_tasks_skips_generate_when_output_already_exists(tmp_path: Path):
     gen_done = [t for t in tasks if t.kind == "generate" and t.status == TaskStatus.DONE]
     assert len(gen_done) == 2
     assert summary.get("generated_skipped_already_exists", 0) == 2
+
+
+def test_run_tasks_breaker_mid_retry_leaves_task_pending(tmp_path: Path):
+    """Breaker opens DURING a retry loop — that task stays PENDING for resume."""
+    from scripts.run_tasks import run_tasks
+    ws = _seed_workspace(tmp_path)
+    config = {
+        "target_total_usd": 25, "hard_cap_total_usd": 50,
+        "per_provider": {"mock": {"target": 1, "hard_cap": 100}},
+        "concorrencia_externa": {"mock": 1}, "alerta_humano_em_pct": 80,
+        "circuit_breaker": {"failures": 2, "window_sec": 60, "open_for_sec": 300},
+    }
+
+    class FailsAlwaysProvider:
+        def generate(self, *, prompt, aspect_ratio, output):
+            raise RuntimeError("transient fail")
+
+    summary = run_tasks(workspace=ws, provider=FailsAlwaysProvider(), config=config,
+                        provider_name="mock", max_retries=3)
+    from lib.tasks_md import parse_tasks_md, TaskStatus
+    tasks = parse_tasks_md((ws / "tasks.md").read_text())
+    gen_tasks = [t for t in tasks if t.kind == "generate"]
+    pending = [t for t in gen_tasks if t.status == TaskStatus.PENDING]
+    failed = [t for t in gen_tasks if t.status == TaskStatus.FAILED]
+    assert len(pending) == 2, f"expected 2 PENDING, got pending={pending} failed={failed}"
