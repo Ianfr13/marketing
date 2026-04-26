@@ -43,3 +43,36 @@ def test_atomic_write_no_temp_files_left(tmp_path: Path):
     atomic_write(target, {"_checksum_sha256": "x"})
     leftovers = [p for p in tmp_path.iterdir() if p.name.startswith("state.json.tmp.")]
     assert leftovers == []
+
+
+def test_read_returns_state_when_checksum_valid(tmp_path: Path):
+    from lib.pipeline_state import PipelineState, atomic_write, compute_checksum
+
+    state = {
+        "_warning": "x",
+        "campanha_slug": "creatina-douravita",
+        "pipeline_version": "2.0",
+        "celulas": {},
+    }
+    state["_checksum_sha256"] = compute_checksum(state)
+    atomic_write(tmp_path / "pipeline_state.json", state)
+    out = PipelineState.read(tmp_path)
+    assert out.data["campanha_slug"] == "creatina-douravita"
+
+
+def test_read_raises_on_corrupted_checksum(tmp_path: Path):
+    from lib.pipeline_state import PipelineState, atomic_write, compute_checksum
+    from lib.errors import PipelineStateCorrupted
+
+    state = {"_warning": "x", "campanha_slug": "creatina-douravita", "pipeline_version": "2.0", "celulas": {}}
+    state["_checksum_sha256"] = "0" * 64  # wrong
+    atomic_write(tmp_path / "pipeline_state.json", state)
+    with pytest.raises(PipelineStateCorrupted):
+        PipelineState.read(tmp_path)
+
+
+def test_read_raises_when_file_missing(tmp_path: Path):
+    from lib.pipeline_state import PipelineState
+
+    with pytest.raises(FileNotFoundError):
+        PipelineState.read(tmp_path)

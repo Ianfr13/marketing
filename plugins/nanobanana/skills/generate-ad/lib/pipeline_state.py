@@ -15,6 +15,7 @@ import json
 import os
 import secrets
 import socket
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -70,3 +71,28 @@ def atomic_write(path: Path, state: dict) -> None:
         os.fsync(dir_fd)
     finally:
         os.close(dir_fd)
+
+
+PIPELINE_STATE_FILENAME = "pipeline_state.json"
+
+
+@dataclass
+class PipelineState:
+    workspace: Path
+    data: dict
+
+    @classmethod
+    def read(cls, workspace: Path | str) -> "PipelineState":
+        workspace = Path(workspace)
+        path = workspace / PIPELINE_STATE_FILENAME
+        raw = path.read_bytes()
+        data = json.loads(raw)
+        if not isinstance(data, dict):
+            raise PipelineStateCorrupted(f"top-level not an object in {path}")
+        stored = data.get("_checksum_sha256")
+        recomputed = compute_checksum(data)
+        if stored != recomputed:
+            raise PipelineStateCorrupted(
+                f"checksum mismatch in {path}: stored={stored}, recomputed={recomputed}"
+            )
+        return cls(workspace=workspace, data=data)
