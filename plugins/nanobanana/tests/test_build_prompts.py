@@ -150,3 +150,24 @@ def test_build_prompts_missing_copy_bank_returns_exit_2(tmp_path: Path):
     output = res.stderr + res.stdout
     assert "missing_bank.yaml" in output or "not found" in output.lower()
     assert "Traceback" not in output
+
+
+def test_build_prompts_writes_prompts_atomically(tmp_path: Path):
+    """No .tmp files left in prompts/ after a successful build_prompts run."""
+    import shutil
+    for f in ("context.minimal.yaml", "copy_bank.minimal.yaml", "design_bank.minimal.yaml"):
+        shutil.copy(FIX / f, tmp_path / f.replace(".minimal", ""))
+    ctx = (tmp_path / "context.yaml").read_text()
+    ctx = ctx.replace("copy_bank.minimal.yaml", "copy_bank.yaml")
+    ctx = ctx.replace("design_bank.minimal.yaml", "design_bank.yaml")
+    (tmp_path / "context.yaml").write_text(ctx)
+    res = subprocess.run(
+        [sys.executable, str(CLI),
+         "--context", str(tmp_path / "context.yaml"),
+         "--workspace", str(tmp_path)],
+        capture_output=True, text=True,
+    )
+    assert res.returncode == 0, res.stderr
+    tmp_residue = sorted(p.name for p in (tmp_path / "prompts").iterdir()
+                          if p.name.startswith(".") and ".tmp." in p.name)
+    assert tmp_residue == [], f"orphan tmp files: {tmp_residue}"

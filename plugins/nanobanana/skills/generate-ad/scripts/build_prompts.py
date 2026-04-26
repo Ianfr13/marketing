@@ -24,6 +24,7 @@ SKILL_DIR = SCRIPT_DIR.parent
 if str(SKILL_DIR) not in sys.path:
     sys.path.insert(0, str(SKILL_DIR))
 
+from lib.atomic import atomic_write_text
 from lib.format_loader import load_format
 from lib.prompt_builder import build_prompt, PromptBuildError
 
@@ -153,7 +154,7 @@ def main() -> int:
         except ValueError as e:
             print(f"[error] {e}", file=sys.stderr)
             return 2
-        out_path.write_text(text, encoding="utf-8")
+        atomic_write_text(out_path, text)
         written += 1
 
     print(f"[build_prompts] wrote {written} prompt(s) to {out_dir}")
