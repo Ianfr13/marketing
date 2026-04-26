@@ -12,21 +12,14 @@ import os
 import secrets
 import socket
 import time as _t
-from datetime import datetime, timezone
 from pathlib import Path
 
-from .conventions import assert_valid_log_phase
+from .conventions import assert_valid_log_phase, now_iso as _now_iso
 
 # One unique ID per process — all log_event calls from this process share a fragment file.
 _PROC_ID: str = f"{socket.gethostname()}.{os.getpid()}.{secrets.token_hex(4)}"
 # Monotonic sequence counter for stable intra-process ordering.
 _seq: int = 0
-
-
-def _now_iso() -> str:
-    """ISO 8601 UTC with millisecond precision."""
-    now = datetime.now(timezone.utc)
-    return now.strftime("%Y-%m-%dT%H:%M:%S.") + f"{now.microsecond // 1000:03d}Z"
 
 
 def _phase_filename(phase: str) -> str:

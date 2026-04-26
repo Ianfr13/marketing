@@ -4,9 +4,8 @@
 This module is the ONLY legitimate path to mutate pipeline_state.json.
 See spec §4.4.1.
 
-Initial responsibilities (this task): canonical JSON, checksum, atomic write.
-Subsequent tasks extend with: read+validate, transaction context, patch ops,
-backup rotation, schema validation, reconcile, CLI.
+Responsibilities: canonical JSON, checksum, atomic write, read+validate,
+transaction context, patch ops, backup rotation, schema validation, reconcile, CLI.
 """
 from __future__ import annotations
 
@@ -29,6 +28,7 @@ from typing import Any, Iterator
 from jsonschema import Draft202012Validator
 
 try:
+    from .conventions import now_iso as _now_iso
     from .errors import (
         PipelineStateCorrupted, PipelineStateInvariantViolated,
         PipelineStateVersionMismatch, LockTimeout,
@@ -41,6 +41,7 @@ except ImportError:
     _skill_root = _os.path.dirname(_lib_dir)
     if _skill_root not in _sys.path:
         _sys.path.insert(0, _skill_root)
+    from lib.conventions import now_iso as _now_iso  # type: ignore[no-redef]
     from lib.errors import (  # type: ignore[no-redef]
         PipelineStateCorrupted, PipelineStateInvariantViolated,
         PipelineStateVersionMismatch, LockTimeout,
@@ -149,7 +150,7 @@ def cleanup_tmp_orphans(workspace: Path, max_age_hours: float = 24) -> list[str]
 
 
 # ---------------------------------------------------------------------------
-# Backup rotation constants (Task 9)
+# Backup rotation constants
 # ---------------------------------------------------------------------------
 
 BACKUP_PATTERN = "pipeline_state.backup.{n}.json"
@@ -241,7 +242,7 @@ class PipelineState:
 
 
 # ---------------------------------------------------------------------------
-# Lock constants (Task 7)
+# Lock constants
 # ---------------------------------------------------------------------------
 
 LOCK_FILENAME = "pipeline_state.json.lock"
@@ -280,7 +281,7 @@ def _flock(workspace: Path, timeout: float) -> Iterator[None]:
 
 
 # ---------------------------------------------------------------------------
-# Path-traversal helper (Task 8)
+# Path-traversal helper
 # ---------------------------------------------------------------------------
 
 def _walk(obj: dict, path: str, *, parent: bool = False):
@@ -305,14 +306,14 @@ def _walk(obj: dict, path: str, *, parent: bool = False):
 
 
 # ---------------------------------------------------------------------------
-# Transaction (Task 7 + Task 8 patch ops)
+# Transaction
 # ---------------------------------------------------------------------------
 
 class _Transaction:
     """Mutable wrapper carrying a fresh copy of state during a transaction.
 
     Direct assignment (``txn.data[...] = ...``) is allowed for compatibility.
-    Patch ops (set/increment/add_decimal/append) are preferred for Task 8+.
+    Patch ops (set/increment/add_decimal/append) are preferred.
     """
 
     def __init__(self, workspace: Path, base: dict, holder_label: str) -> None:
@@ -322,7 +323,7 @@ class _Transaction:
         self._patches: list = []
         self._touched_cells: set[str] = set()
 
-    # --- patch ops (Task 8) -------------------------------------------------
+    # --- patch ops -------------------------------------------------
 
     def _maybe_track_cell(self, path: str) -> None:
         """Record cell id if the path mutates inside a cell (spec §4.4.4)."""
@@ -397,7 +398,7 @@ def _transaction_cm(
             # Exception path — release lock, do NOT write.
             raise
         # Clean exit — stamp updated_at + write lock audit for touched cells, then persist.
-        ts_now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")[:-4] + "Z"
+        ts_now = _now_iso()
         if txn._touched_cells:
             for cid in txn._touched_cells:
                 if cid in txn.data.get("celulas", {}):
@@ -434,7 +435,7 @@ _attach_transaction_to_class()
 
 
 # ---------------------------------------------------------------------------
-# Reconcile (Task 12) — Spec §4.4.9
+# Reconcile — Spec §4.4.9
 # ---------------------------------------------------------------------------
 
 # TODO(spec §4.4.9 Case B): full orphan adoption requires scanning bank files for trace_id match.
@@ -547,7 +548,6 @@ def _diagnose(workspace: Path, cid: str, cell: dict) -> dict:
 
 
 def _quarantine_artifact(workspace: Path, rel: str) -> None:
-    from datetime import datetime, timezone
     src = workspace / rel
     if not src.exists():
         return
@@ -586,7 +586,7 @@ def reconcile(workspace: "Path | str", dry_run: bool = True) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# CLI (Task 13) — Spec §4.4.3, §4.4.7, §4.6
+# CLI — Spec §4.4.3, §4.4.7, §4.6
 # ---------------------------------------------------------------------------
 
 import argparse as _argparse

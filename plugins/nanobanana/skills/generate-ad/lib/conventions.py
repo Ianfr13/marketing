@@ -6,8 +6,15 @@ on bad input.
 from __future__ import annotations
 
 import re
+from datetime import datetime, timezone
 
 from .errors import ConventionViolation
+
+def now_iso() -> str:
+    """ISO 8601 UTC with millisecond precision (shared helper)."""
+    now = datetime.now(timezone.utc)
+    return now.strftime("%Y-%m-%dT%H:%M:%S.") + f"{now.microsecond // 1000:03d}Z"
+
 
 CAMPAIGN_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{2,48}[a-z0-9]$")
 # 6 dimensions separated by `_`, each dimension is kebab/digits

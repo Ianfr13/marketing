@@ -11,7 +11,7 @@ from pathlib import Path
 import yaml
 
 try:
-    from .conventions import DAY_RE, assert_valid_slug
+    from .conventions import DAY_RE, assert_valid_slug, now_iso
     from .errors import ConventionViolation
     from .pipeline_state import (
         atomic_write, compute_checksum, PIPELINE_STATE_FILENAME,
@@ -25,7 +25,7 @@ except ImportError:
     _skill_root = _os.path.dirname(_lib_dir)
     if _skill_root not in _sys.path:
         _sys.path.insert(0, _skill_root)
-    from lib.conventions import DAY_RE, assert_valid_slug  # type: ignore[no-redef]
+    from lib.conventions import DAY_RE, assert_valid_slug, now_iso  # type: ignore[no-redef]
     from lib.errors import ConventionViolation  # type: ignore[no-redef]
     from lib.pipeline_state import (  # type: ignore[no-redef]
         atomic_write, compute_checksum, PIPELINE_STATE_FILENAME,
@@ -154,7 +154,7 @@ def bootstrap(workspace_root: Path, slug: str, *, day: str | None = None,
         PipelineState.read(ws)  # raises PipelineStateCorrupted / VersionMismatch on issue
         return ws
 
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")[:-4] + "Z"
+    now = now_iso()
     state = {
         "_warning": "Mutate ONLY via lib/pipeline_state.py. Direct edits invalidate _checksum_sha256 and abort next read.",
         "_checksum_sha256": "",
