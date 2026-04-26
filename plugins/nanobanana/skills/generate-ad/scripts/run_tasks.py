@@ -211,10 +211,21 @@ def main() -> int:
                     help="Also run validate tasks after generate")
     args = ap.parse_args()
 
-    config = json.loads(args.config.read_text())
+    try:
+        config_text = args.config.read_text()
+    except FileNotFoundError:
+        print(f"[error] config file not found: {args.config}", file=sys.stderr)
+        return 2
+
+    try:
+        config = json.loads(config_text)
+    except json.JSONDecodeError as e:
+        print(f"[error] invalid JSON in {args.config}: {e}", file=sys.stderr)
+        return 2
+
     if args.provider == "mock":
         from lib.image_provider import MockImageProvider
-        provider = MockImageProvider()
+        provider: ImageProvider = MockImageProvider()
         provider_name = "mock"
     else:
         provider = NanoBananaProvider(env_file=args.env_file)
@@ -223,9 +234,20 @@ def main() -> int:
     summary = run_tasks(workspace=args.workspace, provider=provider,
                         config=config, provider_name=provider_name,
                         max_retries=args.max_retries, validate=args.validate)
-    print(f"[run_tasks] generated={summary['generated']} "
-          f"failed={summary['failed']} skipped={summary['skipped']}")
-    return 0 if summary["failed"] == 0 else 1
+    print(
+        f"[run_tasks] generated={summary['generated']} "
+        f"skipped_already_exists={summary['generated_skipped_already_exists']} "
+        f"failed={summary['failed']} "
+        f"skipped={summary['skipped']} "
+        f"breaker_aborted={summary['breaker_aborted']} "
+        f"validated={summary['validated']} "
+        f"validated_failed={summary['validated_failed']}"
+    )
+    if summary["failed"] > 0 or summary["validated_failed"] > 0:
+        return 1
+    if summary["breaker_aborted"] > 0:
+        return 3
+    return 0
 
 
 if __name__ == "__main__":

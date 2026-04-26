@@ -249,3 +249,55 @@ def test_run_tasks_breaker_mid_retry_leaves_task_pending(tmp_path: Path):
     pending = [t for t in gen_tasks if t.status == TaskStatus.PENDING]
     failed = [t for t in gen_tasks if t.status == TaskStatus.FAILED]
     assert len(pending) == 2, f"expected 2 PENDING, got pending={pending} failed={failed}"
+
+
+def test_run_tasks_missing_config_returns_exit_2(tmp_path: Path):
+    import subprocess
+    SKILLS_LOCAL = Path(__file__).resolve().parent.parent / "skills" / "generate-ad"
+    cli = SKILLS_LOCAL / "scripts" / "run_tasks.py"
+    res = subprocess.run(
+        [sys.executable, str(cli),
+         "--workspace", str(tmp_path),
+         "--config", str(tmp_path / "missing.json")],
+        capture_output=True, text=True,
+    )
+    assert res.returncode == 2
+    output = res.stderr + res.stdout
+    assert "not found" in output.lower() or "no such" in output.lower()
+    assert "Traceback" not in output
+
+
+def test_run_tasks_malformed_config_returns_exit_2(tmp_path: Path):
+    import subprocess
+    (tmp_path / "config.json").write_text("{not valid json")
+    SKILLS_LOCAL = Path(__file__).resolve().parent.parent / "skills" / "generate-ad"
+    cli = SKILLS_LOCAL / "scripts" / "run_tasks.py"
+    res = subprocess.run(
+        [sys.executable, str(cli),
+         "--workspace", str(tmp_path),
+         "--config", str(tmp_path / "config.json")],
+        capture_output=True, text=True,
+    )
+    assert res.returncode == 2
+    assert "Traceback" not in (res.stderr + res.stdout)
+
+
+def test_run_tasks_summary_includes_all_counters(tmp_path: Path):
+    """Summary must surface all 7 counters."""
+    from scripts.run_tasks import run_tasks
+    from lib.image_provider import MockImageProvider
+    ws = _seed_workspace(tmp_path)
+    config = {
+        "target_total_usd": 25, "hard_cap_total_usd": 50,
+        "per_provider": {"mock": {"target": 1, "hard_cap": 100}},
+        "concorrencia_externa": {"mock": 1}, "alerta_humano_em_pct": 80,
+    }
+    summary = run_tasks(workspace=ws, provider=MockImageProvider(), config=config,
+                        provider_name="mock", validate=False)
+    assert "generated" in summary
+    assert "failed" in summary
+    assert "skipped" in summary
+    assert "breaker_aborted" in summary
+    assert "validated" in summary
+    assert "validated_failed" in summary
+    assert "generated_skipped_already_exists" in summary
