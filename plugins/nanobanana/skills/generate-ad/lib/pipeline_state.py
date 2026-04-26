@@ -317,16 +317,25 @@ class _Transaction:
         self.data = json.loads(json.dumps(base))  # deep copy
         self.holder_label = holder_label
         self._patches: list = []
+        self._touched_cells: set[str] = set()
 
     # --- patch ops (Task 8) -------------------------------------------------
 
+    def _maybe_track_cell(self, path: str) -> None:
+        """Record cell id if the path mutates inside a cell (spec §4.4.4)."""
+        if path.startswith("celulas.") and "." in path[len("celulas."):]:
+            cid = path.split(".", 2)[1]
+            self._touched_cells.add(cid)
+
     def set(self, path: str, value: Any) -> None:
         """Set a dotted-path value. Auto-creates intermediate dicts."""
+        self._maybe_track_cell(path)
         parent, key = _walk(self.data, path, parent=True)
         parent[key] = value
 
     def increment(self, path: str, delta: int = 1) -> None:
         """Increment an integer field by delta. Raises TypeError if not int."""
+        self._maybe_track_cell(path)
         parent, key = _walk(self.data, path, parent=True)
         current = parent.get(key)
         if not isinstance(current, int) or isinstance(current, bool):
@@ -345,6 +354,7 @@ class _Transaction:
             raise TypeError(
                 f"add_decimal amount must be Decimal, got {type(amount).__name__}"
             )
+        self._maybe_track_cell(path)
         parent, key = _walk(self.data, path, parent=True)
         current_str = parent.get(key)
         if not isinstance(current_str, str):
@@ -358,6 +368,7 @@ class _Transaction:
 
     def append(self, path: str, item: Any) -> None:
         """Append item to a list at the given dotted path."""
+        self._maybe_track_cell(path)
         parent, key = _walk(self.data, path, parent=True)
         target = parent.get(key)
         if not isinstance(target, list):
@@ -382,7 +393,18 @@ def _transaction_cm(
         except BaseException:
             # Exception path — release lock, do NOT write.
             raise
-        # Clean exit — recompute checksum, validate against schema, then persist.
+        # Clean exit — write lock audit for touched cells (spec §4.4.4), then persist.
+        if txn._touched_cells:
+            from datetime import datetime, timezone
+            ts_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")[:-4] + "Z"
+            for cid in txn._touched_cells:
+                if cid in txn.data.get("celulas", {}):
+                    txn.data["celulas"][cid]["lock"] = {
+                        "hostname": _hostname(),
+                        "ts_iso": ts_iso,
+                        "nonce": _new_nonce(),
+                        "holder_label": holder_label,
+                    }
         new_state = txn.data
         new_state["_checksum_sha256"] = compute_checksum(new_state)
         _validate_or_raise(new_state)

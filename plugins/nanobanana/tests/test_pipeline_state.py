@@ -581,3 +581,38 @@ def test_restore_backup_rejects_version_mismatch(tmp_path):
 
     with pytest.raises(PipelineStateVersionMismatch, match=r"1\.0"):
         PipelineState.restore_backup(ws, slot=1)
+
+
+def test_transaction_writes_lock_audit_on_touched_cells(tmp_path):
+    from lib.pipeline_state import PipelineState
+    from lib.workspace import bootstrap
+    ws = bootstrap(tmp_path, "creatina-douravita")
+
+    # Seed a cell first
+    with PipelineState.transaction(ws, holder_label="seed_test") as txn:
+        txn.set("celulas.p1_h_pas_f1_bofu_ig-feed", {
+            "status": "drafted", "trace_id": "creatina-douravita-x-1",
+            "cost_so_far_usd": "0.0000", "retries": 0, "last_error": None, "lock": None,
+            "copy_id": None, "design_id": None, "criativo_id": None,
+        })
+
+    # Now mutate the cell — lock audit must appear
+    with PipelineState.transaction(ws, holder_label="copy-writer-agent") as txn:
+        txn.set("celulas.p1_h_pas_f1_bofu_ig-feed.status", "copy_emitted")
+
+    state = PipelineState.read(ws)
+    cell = state.data["celulas"]["p1_h_pas_f1_bofu_ig-feed"]
+    assert cell["lock"] is not None
+    assert cell["lock"]["holder_label"] == "copy-writer-agent"
+    assert cell["lock"]["hostname"]      # non-empty
+    assert cell["lock"]["ts_iso"]        # ISO timestamp
+    import re
+    assert re.fullmatch(r"^[0-9a-f]{8}$", cell["lock"]["nonce"])
+
+    # A second transaction not touching the cell should NOT change its lock
+    with PipelineState.transaction(ws, holder_label="other_holder") as txn:
+        # Touch a different path (alerts append)
+        txn.append("alerts", {"ts": "2026-04-26T00:00:00Z", "level": "info", "msg": "x"})
+    state = PipelineState.read(ws)
+    cell = state.data["celulas"]["p1_h_pas_f1_bofu_ig-feed"]
+    assert cell["lock"]["holder_label"] == "copy-writer-agent"  # unchanged
