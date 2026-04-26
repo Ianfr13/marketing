@@ -21,10 +21,12 @@ if __name__ == "__main__" and __package__ is None:
     _SKILL_ROOT = str(_HERE.parent)
     if _SKILL_ROOT not in sys.path:
         sys.path.insert(0, _SKILL_ROOT)
+    from lib.conventions import assert_valid_pipeline_phase
     from lib.errors import BudgetExceeded, CircuitBreakerOpen
     from lib.logger import log_event
     from lib.pipeline_state import PipelineState
 else:
+    from .conventions import assert_valid_pipeline_phase
     from .errors import BudgetExceeded, CircuitBreakerOpen
     from .logger import log_event
     from .pipeline_state import PipelineState
@@ -74,17 +76,23 @@ class AsyncExternalGuard:
         if not isinstance(amount_usd, Decimal):
             raise TypeError(f"amount_usd must be Decimal, got {type(amount_usd).__name__}")
 
+        # Validate phase against the pipeline_state namespace (not the logger namespace).
+        # See conventions.PIPELINE_PHASE_KEYS for the allowlist.
+        assert_valid_pipeline_phase(phase)
+
         cap = self._provider_caps[provider]
 
-        # Check-and-commit atomically: read current cost, reject BEFORE committing if over hard_cap.
+        # Phase argument is a pipeline_state phase key (e.g., "phase_1_research"),
+        # NOT a logger topic. See lib/README.md and conventions.PIPELINE_PHASE_KEYS.
         #
-        # NOTE: Per-provider hard caps are enforced against per-phase cost.
+        # Per-provider hard caps are enforced against per-phase cost.
         # This works correctly when each provider charges to a unique phase
-        # (the intended use case: apify→research, gemini→research, wavespeed→generate).
-        # If two providers ever charge to the same phase, the cap check uses the
-        # combined phase cost and may falsely raise BudgetExceeded for the second
-        # provider even though it is under its individual cap. Future work: track
-        # cost per (phase, provider) in pipeline_state.
+        # (the intended use case: apify→phase_1_research, gemini→phase_1_research,
+        # wavespeed→phase_5_generate). If two providers ever charge to the same
+        # phase, the cap check uses the combined phase cost and may falsely raise
+        # BudgetExceeded for the second provider even though it is under its
+        # individual cap. Future work: track cost per (phase, provider) in
+        # pipeline_state.
         def _do_transaction():
             with PipelineState.transaction(self.workspace, holder_label="external_guard.charge") as txn:
                 phase_data = txn.data["phases"][phase]

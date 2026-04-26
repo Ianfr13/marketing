@@ -174,3 +174,30 @@ def test_cli_charge(tmp_path: Path):
         "--phase", "phase_5_generate",
     ], capture_output=True, text=True)
     assert res.returncode == 0, res.stderr
+
+
+@pytest.mark.asyncio
+async def test_async_charge_rejects_unknown_phase(tmp_path: Path):
+    from decimal import Decimal
+    from lib.external_guard import AsyncExternalGuard
+    from lib.errors import ConventionViolation
+
+    ws = _bootstrap_with_budget(tmp_path)
+    config = {
+        "target_total_usd": 25, "hard_cap_total_usd": 50,
+        "per_provider": {"wavespeed": {"target": 1, "hard_cap": 100}},
+        "concorrencia_externa": {"wavespeed": 1},
+        "alerta_humano_em_pct": 80,
+    }
+    g = AsyncExternalGuard(workspace=ws, config=config)
+
+    with pytest.raises(ConventionViolation):
+        await g.charge(provider="wavespeed",
+                       amount_usd=Decimal("0.05"),
+                       phase="research",            # logger-style name; should be phase_1_research
+                       trace_id=None)
+    with pytest.raises(ConventionViolation):
+        await g.charge(provider="wavespeed",
+                       amount_usd=Decimal("0.05"),
+                       phase="phase_99_bogus",
+                       trace_id=None)

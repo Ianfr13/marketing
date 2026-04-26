@@ -54,3 +54,42 @@ def assert_valid_relative_path(path: str) -> None:
 def assert_valid_pipeline_version(v: str) -> None:
     if not isinstance(v, str) or not PIPELINE_VERSION_RE.fullmatch(v):
         raise ConventionViolation("pipeline_version", str(v), "must match semver-like ^\\d+\\.\\d+(\\.\\d+)?$")
+
+
+# ---------------------------------------------------------------------------
+# Pipeline phase-key namespace
+# ---------------------------------------------------------------------------
+# There are two parallel, intentionally different namespaces:
+#
+# 1. pipeline_state phase keys (this module) — lifecycle states written to
+#    pipeline_state.json.  Keys follow the pattern phase_N[a|b]_<name>.
+#    Used as the `phase` argument to external_guard.charge().
+#
+# 2. logger phase topics (lib/metrics.py PHASES) — event channels passed
+#    as `phase=` to log_event().  Short names such as "research",
+#    "copy_build", "generation", "foundation", etc.
+#
+# Do NOT mix the two.  See lib/README.md for the full namespace separation.
+# ---------------------------------------------------------------------------
+
+PIPELINE_PHASE_KEYS: frozenset[str] = frozenset({
+    "phase_1_research",
+    "phase_2_briefing",
+    "phase_3_matriz",
+    "phase_3a_copy",
+    "phase_3b_design",
+    "phase_4_validate",
+    "phase_5_generate",
+})
+
+
+def assert_valid_pipeline_phase(phase: str) -> None:
+    """Validate a pipeline_state phase key (NOT a logger topic).
+
+    pipeline_state phase keys: phase_1_research, phase_3a_copy, ... (lifecycle)
+    logger phase topics:        research, copy_build, generation, ... (event channel)
+    See lib/README.md for the namespace separation.
+    """
+    if not isinstance(phase, str) or phase not in PIPELINE_PHASE_KEYS:
+        raise ConventionViolation("pipeline_phase", str(phase),
+                                  f"must be one of {sorted(PIPELINE_PHASE_KEYS)}")
