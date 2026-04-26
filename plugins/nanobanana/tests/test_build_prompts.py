@@ -1,0 +1,56 @@
+import subprocess
+import sys
+from pathlib import Path
+import pytest
+
+
+SKILLS = Path(__file__).resolve().parent.parent / "skills" / "generate-ad"
+FIX = Path(__file__).resolve().parent / "fixtures"
+CLI = SKILLS / "scripts" / "build_prompts.py"
+
+
+def test_build_prompts_writes_one_txt_per_criativo(tmp_path: Path):
+    # Arrange: copy fixtures into tmp_path so paths in context.yaml resolve relative to it
+    import shutil
+    for f in ("context.minimal.yaml", "copy_bank.minimal.yaml", "design_bank.minimal.yaml"):
+        shutil.copy(FIX / f, tmp_path / f.replace(".minimal", ""))
+    # Rewrite refs in context.yaml to drop the .minimal suffix (already done by rename above)
+    ctx = (tmp_path / "context.yaml").read_text()
+    ctx = ctx.replace("copy_bank.minimal.yaml", "copy_bank.yaml")
+    ctx = ctx.replace("design_bank.minimal.yaml", "design_bank.yaml")
+    (tmp_path / "context.yaml").write_text(ctx)
+
+    res = subprocess.run(
+        [sys.executable, str(CLI),
+         "--context", str(tmp_path / "context.yaml"),
+         "--workspace", str(tmp_path)],
+        capture_output=True, text=True,
+    )
+    assert res.returncode == 0, res.stderr
+    prompts_dir = tmp_path / "prompts"
+    assert (prompts_dir / "F121-v1.txt").exists()
+    assert (prompts_dir / "F122-v1.txt").exists()
+    body = (prompts_dir / "F121-v1.txt").read_text()
+    assert "creatina" in body.lower() or "absorvida" in body  # text_lock content survived
+    assert "#1A1A2E" in body  # design palette survived
+
+
+def test_build_prompts_fails_when_copy_id_missing(tmp_path: Path):
+    """An unresolved copy_id is a fatal config error."""
+    import shutil, yaml
+    shutil.copy(FIX / "copy_bank.minimal.yaml", tmp_path / "copy_bank.yaml")
+    shutil.copy(FIX / "design_bank.minimal.yaml", tmp_path / "design_bank.yaml")
+    ctx = yaml.safe_load((FIX / "context.minimal.yaml").read_text())
+    ctx["copy_bank_ref"] = "copy_bank.yaml"
+    ctx["design_bank_ref"] = "design_bank.yaml"
+    ctx["criativos"][0]["copy_id"] = "COPY_NONEXISTENT"
+    (tmp_path / "context.yaml").write_text(yaml.safe_dump(ctx))
+
+    res = subprocess.run(
+        [sys.executable, str(CLI),
+         "--context", str(tmp_path / "context.yaml"),
+         "--workspace", str(tmp_path)],
+        capture_output=True, text=True,
+    )
+    assert res.returncode != 0
+    assert "COPY_NONEXISTENT" in (res.stderr + res.stdout)

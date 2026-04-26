@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+# plugins/nanobanana/skills/generate-ad/scripts/build_prompts.py
+"""build_prompts: context.yaml + copy_bank.yaml + design_bank.yaml → prompts/<id>.txt
+
+Pure deterministic merge. No LLM, no API calls. Output is byte-stable for
+checksum-based drift detection in build_tasks.
+
+Usage:
+    python build_prompts.py --context CTX_PATH --workspace WS_PATH
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import yaml
+from jsonschema import Draft202012Validator, ValidationError
+
+# Allow `import lib.*` when invoked as a script
+SCRIPT_DIR = Path(__file__).resolve().parent
+SKILL_DIR = SCRIPT_DIR.parent
+if str(SKILL_DIR) not in sys.path:
+    sys.path.insert(0, str(SKILL_DIR))
+
+from lib.format_loader import load_format
+from lib.prompt_builder import build_prompt, PromptBuildError
+
+
+def _load_yaml(path: Path) -> dict:
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def _validate(data: dict, schema_path: Path) -> None:
+    schema = json.loads(schema_path.read_text())
+    Draft202012Validator(schema).validate(data)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--context", type=Path, required=True)
+    ap.add_argument("--workspace", type=Path, required=True)
+    args = ap.parse_args()
+
+    schemas_dir = SKILL_DIR / "references" / "schemas"
+    formats_dir = SKILL_DIR / "references" / "formats"
+
+    ctx = _load_yaml(args.context)
+    ctx_root = args.context.resolve().parent
+    copy_bank_path = (ctx_root / ctx["copy_bank_ref"]).resolve()
+    design_bank_path = (ctx_root / ctx["design_bank_ref"]).resolve()
+    copy_bank = _load_yaml(copy_bank_path)
+    design_bank = _load_yaml(design_bank_path)
+
+    try:
+        _validate(copy_bank, schemas_dir / "copy_bank.schema.json")
+    except ValidationError as e:
+        print(f"[error] copy_bank.yaml invalid: {e.message} (path={list(e.absolute_path)})",
+              file=sys.stderr)
+        return 2
+    try:
+        _validate(design_bank, schemas_dir / "design_bank.schema.json")
+    except ValidationError as e:
+        print(f"[error] design_bank.yaml invalid: {e.message} (path={list(e.absolute_path)})",
+              file=sys.stderr)
+        return 2
+
+    copy_by_id = {e["id"]: e for e in copy_bank["entries"]}
+    design_by_id = {e["id"]: e for e in design_bank["entries"]}
+
+    out_dir = args.workspace / "prompts"
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    written = 0
+    for criativo in ctx.get("criativos", []):
+        cid = criativo["id"]
+        copy_id = criativo["copy_id"]
+        design_id = criativo["design_id"]
+        if copy_id not in copy_by_id:
+            print(f"[error] criativo {cid!r}: copy_id {copy_id!r} not in copy_bank",
+                  file=sys.stderr)
+            return 2
+        if design_id not in design_by_id:
+            print(f"[error] criativo {cid!r}: design_id {design_id!r} not in design_bank",
+                  file=sys.stderr)
+            return 2
+        try:
+            fmt = load_format(criativo["formato"], formats_dir=formats_dir)
+        except FileNotFoundError as e:
+            print(f"[error] criativo {cid!r}: {e}", file=sys.stderr)
+            return 2
+        try:
+            text = build_prompt(
+                criativo=criativo,
+                copy_entry=copy_by_id[copy_id],
+                design_entry=design_by_id[design_id],
+                fmt=fmt,
+            )
+        except PromptBuildError as e:
+            print(f"[error] {e}", file=sys.stderr)
+            return 2
+        (out_dir / f"{cid}.txt").write_text(text, encoding="utf-8")
+        written += 1
+
+    print(f"[build_prompts] wrote {written} prompt(s) to {out_dir}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
