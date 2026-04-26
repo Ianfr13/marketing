@@ -38,3 +38,21 @@ def test_format_frontmatter_is_read_only():
     fmt = load_format("C51", formats_dir=FORMATS_DIR)
     with pytest.raises(TypeError):
         fmt.frontmatter["template_version"] = "3.0"
+
+
+def test_format_recommended_aspect_ratio_picks_flagged_one():
+    fmt = load_format("C51", formats_dir=FORMATS_DIR)
+    # C51 frontmatter has "4:5": { ..., recommended: true }
+    assert fmt.recommended_aspect_ratio() == "4:5"
+
+
+def test_format_pixels_for_returns_string():
+    fmt = load_format("C51", formats_dir=FORMATS_DIR)
+    assert fmt.pixels_for("4:5") == "1080x1350"
+    assert fmt.pixels_for("1:1") == "1080x1080"
+
+
+def test_format_pixels_for_unknown_ar_raises():
+    fmt = load_format("C51", formats_dir=FORMATS_DIR)
+    with pytest.raises(KeyError, match="3:2"):
+        fmt.pixels_for("3:2")

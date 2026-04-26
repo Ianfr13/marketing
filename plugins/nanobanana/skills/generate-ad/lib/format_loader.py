@@ -33,6 +33,27 @@ class Format:
     body_md: str
     source_path: Path
 
+    def recommended_aspect_ratio(self) -> str:
+        """The AR flagged 'recommended: true' in frontmatter, or the first key."""
+        ars = self.frontmatter.get("aspect_ratios") or {}
+        for ar, meta in ars.items():
+            if isinstance(meta, dict) and meta.get("recommended"):
+                return ar
+        if ars:
+            return next(iter(ars))
+        raise KeyError(f"{self.id}: no aspect_ratios declared in frontmatter")
+
+    def pixels_for(self, aspect_ratio: str) -> str:
+        """Pixel dimensions string (e.g. '1080x1350') for a declared AR."""
+        ars = self.frontmatter.get("aspect_ratios") or {}
+        meta = ars.get(aspect_ratio)
+        if not isinstance(meta, dict):
+            raise KeyError(f"{self.id}: aspect_ratio {aspect_ratio!r} not declared")
+        px = meta.get("pixels")
+        if not isinstance(px, str):
+            raise KeyError(f"{self.id}: aspect_ratio {aspect_ratio!r} missing 'pixels'")
+        return px
+
 
 def load_format(format_id: str, *, formats_dir: Path) -> Format:
     """Load a format template by id.
