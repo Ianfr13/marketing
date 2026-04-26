@@ -10,9 +10,10 @@ the body describes the visual DNA in prose. Both are needed downstream:
 
 from __future__ import annotations
 
+import types
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, Mapping
 
 import yaml
 
@@ -28,7 +29,7 @@ class FormatParseError(ValueError):
 @dataclass(frozen=True)
 class Format:
     id: str
-    frontmatter: dict[str, Any]
+    frontmatter: Mapping[str, Any]   # read-only view
     body_md: str
     source_path: Path
 
@@ -43,7 +44,7 @@ def load_format(format_id: str, *, formats_dir: Path) -> Format:
     if not matches:
         raise FormatNotFound(f"No format file matching id={format_id!r} in {formats_dir}")
     src = matches[0]
-    text = src.read_text(encoding="utf-8")
+    text = src.read_text(encoding="utf-8-sig").replace("\r\n", "\n")
     if not text.startswith("---\n"):
         raise FormatParseError(f"{src}: missing leading '---' frontmatter delimiter")
     try:
@@ -59,4 +60,10 @@ def load_format(format_id: str, *, formats_dir: Path) -> Format:
     # Normalize version field: YAML parses bare "2.0" as float; callers expect str.
     if "template_version" in fm:
         fm["template_version"] = str(fm["template_version"])
-    return Format(id=format_id, frontmatter=fm, body_md=body_md.lstrip("\n"), source_path=src)
+    canonical_id = fm.get("id") or format_id
+    return Format(
+        id=canonical_id,
+        frontmatter=types.MappingProxyType(fm),
+        body_md=body_md.lstrip("\n"),
+        source_path=src,
+    )

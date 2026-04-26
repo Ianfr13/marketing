@@ -31,3 +31,10 @@ def test_load_format_raises_when_frontmatter_missing():
         bad.write_text("# Just markdown, no frontmatter\n\nbody")
         with pytest.raises(FormatParseError, match="frontmatter"):
             load_format("BAD-no-fm", formats_dir=Path(td))
+
+
+def test_format_frontmatter_is_read_only():
+    """Mutating fmt.frontmatter must raise — Format is a value object."""
+    fmt = load_format("C51", formats_dir=FORMATS_DIR)
+    with pytest.raises(TypeError):
+        fmt.frontmatter["template_version"] = "3.0"
