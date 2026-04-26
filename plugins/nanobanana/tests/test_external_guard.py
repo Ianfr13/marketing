@@ -201,3 +201,38 @@ async def test_async_charge_rejects_unknown_phase(tmp_path: Path):
                        amount_usd=Decimal("0.05"),
                        phase="phase_99_bogus",
                        trace_id=None)
+
+
+@pytest.mark.asyncio
+async def test_circuit_breaker_open_carries_real_opened_at(tmp_path: Path):
+    import asyncio
+    from datetime import datetime, timezone
+    from lib.external_guard import AsyncExternalGuard
+    from lib.errors import CircuitBreakerOpen
+
+    ws = _bootstrap_with_budget(tmp_path)
+    config = {
+        "target_total_usd": 25, "hard_cap_total_usd": 50,
+        "per_provider": {"wavespeed": {"target": 1, "hard_cap": 100}},
+        "concorrencia_externa": {"wavespeed": 8},
+        "circuit_breaker": {"failures": 5, "window_sec": 60, "open_for_sec": 300},
+        "alerta_humano_em_pct": 80,
+    }
+    g = AsyncExternalGuard(workspace=ws, config=config)
+    for _ in range(4):
+        await g.report_failure("wavespeed")
+    open_moment = datetime.now(timezone.utc)
+    await g.report_failure("wavespeed")   # 5th failure: breaker opens here
+    await asyncio.sleep(1.1)  # ensure ≥1s difference
+
+    try:
+        async with g.rate_limit("wavespeed"):
+            pass
+        raise AssertionError("expected CircuitBreakerOpen")
+    except CircuitBreakerOpen as e:
+        opened_at = datetime.strptime(e.opened_at, "%Y-%m-%dT%H:%M:%S.%fZ").replace(tzinfo=timezone.utc)
+        delta_to_open = abs((open_moment - opened_at).total_seconds())
+        delta_to_now  = abs((datetime.now(timezone.utc) - opened_at).total_seconds())
+        # opened_at must reflect the moment the breaker opened, not now (≥1s ago)
+        assert delta_to_open < 0.5, f"opened_at off by {delta_to_open}s from real open time"
+        assert delta_to_now  > 1.0, f"opened_at appears to be 'now'; delta={delta_to_now}s"

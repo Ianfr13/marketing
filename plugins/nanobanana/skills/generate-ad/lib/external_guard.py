@@ -35,7 +35,8 @@ else:
 @dataclass
 class _BreakerState:
     failures: list[float] = field(default_factory=list)
-    opened_at: float | None = None
+    opened_at: float | None = None          # monotonic
+    opened_at_iso: str | None = None        # wall-clock ISO 8601
 
 
 @dataclass
@@ -141,9 +142,11 @@ class AsyncExternalGuard:
         st.failures.append(now)
         if len(st.failures) >= self._cb_failures and st.opened_at is None:
             st.opened_at = now
+            import datetime as _dt
+            st.opened_at_iso = _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
             log_event(self.workspace, phase="foundation",
                       event="external_rate_limiter.circuit_breaker_open",
-                      provider=provider)
+                      provider=provider, opened_at=st.opened_at_iso)
 
     def _check_breaker(self, provider: str) -> None:
         st = self._breakers[provider]
@@ -152,16 +155,15 @@ class AsyncExternalGuard:
         now = _t.monotonic()
         if now - st.opened_at >= self._cb_open_for:
             st.opened_at = None
+            st.opened_at_iso = None
             st.failures = []
             log_event(self.workspace, phase="foundation",
                       event="external_rate_limiter.circuit_breaker_closed",
                       provider=provider)
             return
-        import datetime as _dt
-        opened_iso = _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         seconds_left = max(0, int(self._cb_open_for - (now - st.opened_at)))
         retries_until = f"{seconds_left}s"
-        raise CircuitBreakerOpen(provider=provider, opened_at=opened_iso, retries_until=retries_until)
+        raise CircuitBreakerOpen(provider=provider, opened_at=st.opened_at_iso or "", retries_until=retries_until)
 
 
 class SyncExternalGuard:
