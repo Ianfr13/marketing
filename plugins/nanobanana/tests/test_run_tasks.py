@@ -198,3 +198,29 @@ def test_run_tasks_atomic_write_leaves_no_tmp_files(tmp_path: Path):
               provider_name="mock")
     siblings = sorted(p.name for p in ws.iterdir() if p.name.startswith(".tasks.md"))
     assert siblings == [], f"orphan tmp files: {siblings}"
+
+
+def test_run_tasks_skips_generate_when_output_already_exists(tmp_path: Path):
+    """If the output PNG already exists, run_tasks must not re-call the provider."""
+    from scripts.run_tasks import run_tasks
+    from lib.image_provider import MockImageProvider, _write_minimal_png
+    ws = _seed_workspace(tmp_path)
+    config = {
+        "target_total_usd": 25, "hard_cap_total_usd": 50,
+        "per_provider": {"mock": {"target": 1, "hard_cap": 100}},
+        "concorrencia_externa": {"mock": 1}, "alerta_humano_em_pct": 80,
+    }
+    out_dir = ws / "output"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    _write_minimal_png(out_dir / "F121-v1.png")
+    _write_minimal_png(out_dir / "F122-v1.png")
+
+    provider = MockImageProvider()
+    summary = run_tasks(workspace=ws, provider=provider, config=config,
+                        provider_name="mock")
+    assert provider.call_count == 0
+    from lib.tasks_md import parse_tasks_md, TaskStatus
+    tasks = parse_tasks_md((ws / "tasks.md").read_text())
+    gen_done = [t for t in tasks if t.kind == "generate" and t.status == TaskStatus.DONE]
+    assert len(gen_done) == 2
+    assert summary.get("generated_skipped_already_exists", 0) == 2

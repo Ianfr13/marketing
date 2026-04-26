@@ -83,6 +83,7 @@ def run_tasks(*, workspace: Path, provider: ImageProvider, config: dict[str, Any
     breaker_tripped = False
     validated = 0
     validated_failed = 0
+    generated_skipped_already_exists = 0
 
     for i, t in enumerate(tasks):
         if t.status != TaskStatus.PENDING:
@@ -91,6 +92,16 @@ def run_tasks(*, workspace: Path, provider: ImageProvider, config: dict[str, Any
             continue
 
         if t.kind == "generate":
+            out_path = workspace / "output" / f"{t.criativo_id}.png"
+            if out_path.exists():
+                # Idempotency: PNG already on disk from a prior run.
+                # Mark DONE without calling the provider or charging again.
+                # Operator must delete the PNG to force regeneration.
+                tasks[i] = Task(kind=t.kind, criativo_id=t.criativo_id,
+                                status=TaskStatus.DONE)
+                generated_skipped_already_exists += 1
+                atomic_write_text(tasks_path, write_tasks_md(tasks))
+                continue
             if breaker_tripped:
                 breaker_aborted += 1
                 continue
@@ -176,6 +187,7 @@ def run_tasks(*, workspace: Path, provider: ImageProvider, config: dict[str, Any
         "generated": generated, "failed": failed, "skipped": skipped,
         "breaker_aborted": breaker_aborted,
         "validated": validated, "validated_failed": validated_failed,
+        "generated_skipped_already_exists": generated_skipped_already_exists,
     }
 
 
