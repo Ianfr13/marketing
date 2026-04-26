@@ -79,3 +79,64 @@ def test_trace_id_regex():
     assert TRACE_ID_RE.fullmatch("creatina-douravita-p1-curiosity-gap-pas-f1xx-price-bofu-ig-feed-1714058400")
     assert not TRACE_ID_RE.fullmatch("Creatina-X")
     assert not TRACE_ID_RE.fullmatch("a_b")  # underscore
+
+
+def test_pipeline_state_schema_loads_and_validates_minimal():
+    import json
+    from pathlib import Path
+    from jsonschema import Draft202012Validator
+
+    schema_path = Path(__file__).resolve().parent.parent / "skills" / "generate-ad" / "references" / "schemas" / "pipeline_state.schema.json"
+    schema = json.loads(schema_path.read_text())
+    Draft202012Validator.check_schema(schema)
+
+    minimal = {
+        "_warning": "Mutate ONLY via lib/pipeline_state.py. Direct edits invalidate _checksum_sha256 and abort next read.",
+        "_checksum_sha256": "0" * 64,
+        "campanha_slug": "creatina-douravita",
+        "pipeline_version": "2.0",
+        "context_hash": None,
+        "trace_id_root": "creatina-douravita-2026-04-25T14:00:00",
+        "created_at": "2026-04-25T14:00:00.000Z",
+        "updated_at": "2026-04-25T14:00:00.000Z",
+        "phases": {
+            "phase_1_research": {"status": "pending"},
+            "phase_2_briefing": {"status": "pending"},
+            "phase_3_matriz":   {"status": "pending"},
+            "phase_3a_copy":    {"status": "pending"},
+            "phase_3b_design":  {"status": "pending"},
+            "phase_4_validate": {"status": "pending"},
+            "phase_5_generate": {"status": "pending"},
+        },
+        "celulas": {},
+        "alerts": [],
+    }
+    Draft202012Validator(schema).validate(minimal)
+
+
+def test_pipeline_state_schema_rejects_float_cost():
+    import json
+    from pathlib import Path
+    from jsonschema import Draft202012Validator, ValidationError
+    import pytest as _p
+
+    schema_path = Path(__file__).resolve().parent.parent / "skills" / "generate-ad" / "references" / "schemas" / "pipeline_state.schema.json"
+    schema = json.loads(schema_path.read_text())
+
+    bad = {
+        "_warning": "x", "_checksum_sha256": "0"*64,
+        "campanha_slug": "creatina-douravita", "pipeline_version": "2.0",
+        "context_hash": None,
+        "trace_id_root": "creatina-douravita-x",
+        "created_at": "2026-04-25T14:00:00.000Z",
+        "updated_at": "2026-04-25T14:00:00.000Z",
+        "phases": {
+            "phase_1_research": {"status": "completed", "cost_usd": 14.27},  # float, must be string
+            "phase_2_briefing": {"status": "pending"}, "phase_3_matriz": {"status": "pending"},
+            "phase_3a_copy": {"status": "pending"}, "phase_3b_design": {"status": "pending"},
+            "phase_4_validate": {"status": "pending"}, "phase_5_generate": {"status": "pending"},
+        },
+        "celulas": {}, "alerts": [],
+    }
+    with _p.raises(ValidationError):
+        Draft202012Validator(schema).validate(bad)
