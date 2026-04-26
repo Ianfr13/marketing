@@ -76,3 +76,63 @@ def test_read_raises_when_file_missing(tmp_path: Path):
 
     with pytest.raises(FileNotFoundError):
         PipelineState.read(tmp_path)
+
+
+def test_transaction_writes_committed_state(tmp_path: Path):
+    from lib.pipeline_state import PipelineState, atomic_write, compute_checksum
+
+    state = {
+        "_warning": "x", "campanha_slug": "creatina-douravita",
+        "pipeline_version": "2.0", "celulas": {}, "_checksum_sha256": "",
+    }
+    state["_checksum_sha256"] = compute_checksum(state)
+    atomic_write(tmp_path / "pipeline_state.json", state)
+
+    with PipelineState.transaction(tmp_path, holder_label="test") as txn:
+        txn.data["celulas"]["x"] = {"status": "drafted"}
+
+    after = PipelineState.read(tmp_path)
+    assert after.data["celulas"]["x"]["status"] == "drafted"
+    # checksum must now reflect new content
+    assert after.data["_checksum_sha256"] == compute_checksum(after.data)
+
+
+def test_transaction_rolls_back_on_exception(tmp_path: Path):
+    from lib.pipeline_state import PipelineState, atomic_write, compute_checksum
+
+    state = {"_warning": "x", "campanha_slug": "creatina-douravita", "pipeline_version": "2.0", "celulas": {}, "_checksum_sha256": ""}
+    state["_checksum_sha256"] = compute_checksum(state)
+    atomic_write(tmp_path / "pipeline_state.json", state)
+
+    class Boom(Exception):
+        pass
+
+    with pytest.raises(Boom):
+        with PipelineState.transaction(tmp_path, holder_label="test") as txn:
+            txn.data["celulas"]["x"] = {"status": "drafted"}
+            raise Boom()
+
+    after = PipelineState.read(tmp_path)
+    assert after.data["celulas"] == {}
+
+
+def test_transaction_serializes_concurrent_writers(tmp_path: Path):
+    """Two threads in transactions on same workspace must serialize."""
+    import threading
+    from lib.pipeline_state import PipelineState, atomic_write, compute_checksum
+
+    state = {"_warning": "x", "campanha_slug": "creatina-douravita", "pipeline_version": "2.0", "celulas": {}, "counter": 0, "_checksum_sha256": ""}
+    state["_checksum_sha256"] = compute_checksum(state)
+    atomic_write(tmp_path / "pipeline_state.json", state)
+
+    def bump():
+        for _ in range(50):
+            with PipelineState.transaction(tmp_path, holder_label="t") as txn:
+                txn.data["counter"] = txn.data.get("counter", 0) + 1
+
+    threads = [threading.Thread(target=bump) for _ in range(4)]
+    for t in threads: t.start()
+    for t in threads: t.join()
+
+    after = PipelineState.read(tmp_path)
+    assert after.data["counter"] == 200
