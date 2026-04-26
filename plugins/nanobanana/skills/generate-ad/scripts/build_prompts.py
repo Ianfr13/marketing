@@ -66,7 +66,14 @@ def main() -> int:
         print(f"[error] context.yaml invalid: {e.message} (path={list(e.absolute_path)})",
               file=sys.stderr)
         return 2
-    ctx_root = args.context.resolve().parent
+    # Anchor to the LITERAL parent of args.context (not args.context.resolve()
+    # .parent) so a symlinked context.yaml cannot shift the trust root.
+    ctx_root = args.context.parent.resolve()
+    try:
+        _assert_contained(args.context.resolve(), ctx_root, "context.yaml")
+    except ValueError as e:
+        print(f"[error] {e}", file=sys.stderr)
+        return 2
     copy_bank_path = (ctx_root / ctx["copy_bank_ref"]).resolve()
     design_bank_path = (ctx_root / ctx["design_bank_ref"]).resolve()
     try:

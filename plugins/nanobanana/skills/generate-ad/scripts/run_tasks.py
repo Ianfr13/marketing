@@ -41,14 +41,26 @@ from lib.validation import (
 )
 
 
-def _load_validated_context(workspace: Path) -> tuple[dict, dict, dict]:
-    """Load + schema-validate context.yaml, copy_bank, design_bank from workspace.
+def _load_validated_context(workspace: Path, *, load_banks: bool = True
+                            ) -> tuple[dict, dict | None, dict | None]:
+    """Load + schema-validate context.yaml. Optionally load+validate banks.
+
+    The trust root is `workspace.resolve()`. context.yaml MUST resolve to a
+    path under that root — a symlink pointing outside the workspace is rejected
+    so it cannot move the bank-ref base directory under attacker control.
+
+    When `load_banks=False`, only context.yaml is parsed and validated. This
+    keeps generate-only resume working when copy/design banks have been
+    deleted after prompts/ was built.
 
     Raises FileNotFoundError, yaml.YAMLError, ValidationError, or ValueError
     (path-traversal). Caller maps these to clean exit-2 messages.
     """
     import yaml
+    workspace_resolved = workspace.resolve()
     ctx_path = workspace / "context.yaml"
+    if ctx_path.exists():
+        assert_contained(ctx_path.resolve(), workspace_resolved, "context.yaml")
     ctx = yaml.safe_load(ctx_path.read_text(encoding="utf-8"))
     if ctx is None or not isinstance(ctx, dict):
         raise ValueError(f"context.yaml top level must be a mapping in {ctx_path}")
@@ -56,11 +68,16 @@ def _load_validated_context(workspace: Path) -> tuple[dict, dict, dict]:
         ctx["criativos"] = []
     validate_context_dict(ctx)
 
-    ctx_root = ctx_path.resolve().parent
-    copy_bank_path = (ctx_root / ctx["copy_bank_ref"]).resolve()
-    design_bank_path = (ctx_root / ctx["design_bank_ref"]).resolve()
-    assert_contained(copy_bank_path, ctx_root, "copy_bank_ref")
-    assert_contained(design_bank_path, ctx_root, "design_bank_ref")
+    if not load_banks:
+        return ctx, None, None
+
+    # Anchor bank refs to workspace, NOT to ctx_path.resolve().parent — the
+    # latter follows symlinks in context.yaml and would let an attacker shift
+    # the trust root outside the workspace.
+    copy_bank_path = (workspace_resolved / ctx["copy_bank_ref"]).resolve()
+    design_bank_path = (workspace_resolved / ctx["design_bank_ref"]).resolve()
+    assert_contained(copy_bank_path, workspace_resolved, "copy_bank_ref")
+    assert_contained(design_bank_path, workspace_resolved, "design_bank_ref")
 
     copy_bank = yaml.safe_load(copy_bank_path.read_text(encoding="utf-8"))
     design_bank = yaml.safe_load(design_bank_path.read_text(encoding="utf-8"))
@@ -78,11 +95,16 @@ def _load_prompt(workspace: Path, criativo_id: str) -> str:
 
 
 def _output_path(workspace: Path, criativo_id: str) -> Path:
-    """Resolve output PNG path with traversal guard."""
+    """Resolve output PNG path with traversal guard.
+
+    The output directory is resolved (follows symlinks intentionally — operator
+    may symlink workspace/output → fast-storage), but the file component is NOT
+    resolved here so that `_is_complete_png` can lstat-detect symlinks and
+    refuse to credit a F121.png → F122.png symlink as a complete generation.
+    """
     assert_valid_criativo_id(criativo_id)
     output_dir = (workspace / "output").resolve()
-    out = (output_dir / f"{criativo_id}.png").resolve()
-    assert_contained(out, output_dir, f"output for criativo {criativo_id!r}")
+    out = output_dir / f"{criativo_id}.png"
     return out
 
 
@@ -156,7 +178,9 @@ def _run_tasks_locked(*, workspace: Path, provider: ImageProvider,
                       max_retries: int, validate: bool) -> dict[str, int]:
     tasks_path = workspace / "tasks.md"
     tasks = parse_tasks_md(tasks_path.read_text(encoding="utf-8"))
-    ctx, copy_bank, design_bank = _load_validated_context(workspace)
+    # Banks are only needed for the validate phase. Generate-only resume must
+    # keep working when banks were deleted after prompts/ was built.
+    ctx, copy_bank, design_bank = _load_validated_context(workspace, load_banks=validate)
     criativo_by_id = {c["id"]: c for c in ctx["criativos"]}
     guard = SyncExternalGuard(workspace=workspace, config=config)
 

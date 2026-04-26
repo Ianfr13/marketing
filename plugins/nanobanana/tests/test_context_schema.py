@@ -109,3 +109,32 @@ def test_context_schema_rejects_exact_duplicate_criativos():
     }
     with pytest.raises(ValidationError):
         Draft202012Validator(schema).validate(data)
+
+
+def test_context_schema_rejects_typo_at_root():
+    """Typos like pipeline_verison must be rejected, not silently ignored."""
+    schema = _load_schema()
+    data = {
+        "campanha_slug": "x", "pipeline_version": "2.0",
+        "pipeline_verison": "2.0",  # typo
+        "copy_bank_ref": "x.yaml", "design_bank_ref": "y.yaml",
+        "criativos": [],
+    }
+    with pytest.raises(ValidationError):
+        Draft202012Validator(schema).validate(data)
+
+
+def test_context_schema_rejects_typo_in_criativo():
+    """Typos in criativo fields must be rejected."""
+    schema = _load_schema()
+    data = {
+        "campanha_slug": "x", "pipeline_version": "2.0",
+        "copy_bank_ref": "x.yaml", "design_bank_ref": "y.yaml",
+        "criativos": [{
+            "id": "F1", "formato": "C57", "aspect_ratio": "4:5",
+            "copy_id": "COPY_X", "design_id": "DESIGN_X",
+            "asppect_ratio": "9:16",  # typo
+        }],
+    }
+    with pytest.raises(ValidationError):
+        Draft202012Validator(schema).validate(data)

@@ -3,7 +3,7 @@
   "$id": "https://douravita.com.br/schemas/context.schema.json",
   "title": "Campaign Context",
   "type": "object",
-  "additionalProperties": true,
+  "additionalProperties": false,
   "required": ["campanha_slug", "pipeline_version", "copy_bank_ref", "design_bank_ref", "criativos"],
   "properties": {
     "campanha_slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
@@ -15,7 +15,7 @@
       "uniqueItems": true,
       "items": {
         "type": "object",
-        "additionalProperties": true,
+        "additionalProperties": false,
         "required": ["id", "formato", "aspect_ratio", "copy_id", "design_id"],
         "properties": {
           "id":            { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$" },

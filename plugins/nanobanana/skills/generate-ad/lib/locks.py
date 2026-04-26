@@ -41,8 +41,9 @@ def workspace_lock(workspace: Path, *, blocking: bool = False) -> Iterator[None]
             raise WorkspaceBusyError(
                 f"workspace {workspace} is locked by another process. "
                 f"lockfile: {lock_path}. Wait for the running build_tasks/run_tasks "
-                f"to finish, or remove the lockfile if you are sure no other process "
-                f"is active."
+                f"to finish. Identify the holder with `lsof {lock_path}` if needed; "
+                f"do NOT delete the lockfile — fcntl locks live on the open fd, so "
+                f"deleting the file lets a new process race in and break safety."
             ) from e
         try:
             yield

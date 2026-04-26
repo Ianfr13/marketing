@@ -456,3 +456,73 @@ def test_run_tasks_breaker_preserves_provider_error_message(tmp_path: Path, caps
     err = capsys.readouterr().err
     # The original error message must surface in stderr even though task stays PENDING.
     assert "borked widgets" in err
+
+
+def test_run_tasks_rejects_symlinked_context_yaml_outside_workspace(tmp_path: Path):
+    """A symlinked context.yaml pointing outside the workspace must be refused.
+
+    Else: `ctx_root` would shift to the symlink target and let bank refs
+    resolve to attacker-chosen files outside the workspace.
+    """
+    from scripts.run_tasks import run_tasks
+    from lib.image_provider import MockImageProvider
+    ws = _seed_workspace(tmp_path)
+    # Move the real context.yaml outside, replace with symlink pointing there.
+    real_ctx = tmp_path / "elsewhere" / "context.yaml"
+    real_ctx.parent.mkdir(parents=True, exist_ok=True)
+    shutil.move(str(ws / "context.yaml"), str(real_ctx))
+    (ws / "context.yaml").symlink_to(real_ctx)
+
+    config = {
+        "target_total_usd": 25, "hard_cap_total_usd": 50,
+        "per_provider": {"mock": {"target": 1, "hard_cap": 100}},
+        "concorrencia_externa": {"mock": 1}, "alerta_humano_em_pct": 80,
+    }
+    with pytest.raises(ValueError, match="context.yaml"):
+        run_tasks(workspace=ws, provider=MockImageProvider(), config=config,
+                  provider_name="mock")
+
+
+def test_run_tasks_generate_only_works_when_banks_missing(tmp_path: Path):
+    """Generate-only resume must NOT require copy/design banks (lazy load)."""
+    from scripts.run_tasks import run_tasks
+    from lib.image_provider import MockImageProvider
+    ws = _seed_workspace(tmp_path)
+    # Delete banks AFTER prompts are built — simulate cleanup before resume.
+    (ws / "copy_bank.yaml").unlink()
+    (ws / "design_bank.yaml").unlink()
+
+    config = {
+        "target_total_usd": 25, "hard_cap_total_usd": 50,
+        "per_provider": {"mock": {"target": 1, "hard_cap": 100}},
+        "concorrencia_externa": {"mock": 1}, "alerta_humano_em_pct": 80,
+    }
+    summary = run_tasks(workspace=ws, provider=MockImageProvider(), config=config,
+                        provider_name="mock", validate=False)
+    assert summary["generated"] == 2
+
+
+def test_run_tasks_refuses_symlinked_output_png(tmp_path: Path):
+    """A symlink F121.png → F122.png must not credit F121 as complete."""
+    from scripts.run_tasks import run_tasks
+    from lib.image_provider import MockImageProvider, _write_minimal_png
+    ws = _seed_workspace(tmp_path)
+    out_dir = ws / "output"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    _write_minimal_png(out_dir / "F122-v1.png")
+    (out_dir / "F121-v1.png").symlink_to(out_dir / "F122-v1.png")
+
+    config = {
+        "target_total_usd": 25, "hard_cap_total_usd": 50,
+        "per_provider": {"mock": {"target": 1, "hard_cap": 100}},
+        "concorrencia_externa": {"mock": 1}, "alerta_humano_em_pct": 80,
+    }
+    provider = MockImageProvider()
+    summary = run_tasks(workspace=ws, provider=provider, config=config,
+                        provider_name="mock")
+    # F121 (symlink) must be FAILED — not credited as DONE.
+    from lib.tasks_md import parse_tasks_md, TaskStatus
+    tasks = parse_tasks_md((ws / "tasks.md").read_text())
+    f121 = next(t for t in tasks if t.criativo_id == "F121-v1" and t.kind == "generate")
+    assert f121.status == TaskStatus.FAILED, f"symlink should not be credited; got {f121.status}"
+    assert summary["failed"] >= 1
