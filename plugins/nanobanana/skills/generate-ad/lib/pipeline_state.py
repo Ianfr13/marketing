@@ -29,7 +29,10 @@ from typing import Any, Iterator
 from jsonschema import Draft202012Validator
 
 try:
-    from .errors import PipelineStateCorrupted, PipelineStateVersionMismatch
+    from .errors import (
+        PipelineStateCorrupted, PipelineStateInvariantViolated,
+        PipelineStateVersionMismatch, LockTimeout,
+    )
 except ImportError:
     # Running as __main__ (python lib/pipeline_state.py ...): fix sys.path first.
     import sys as _sys
@@ -38,7 +41,10 @@ except ImportError:
     _skill_root = _os.path.dirname(_lib_dir)
     if _skill_root not in _sys.path:
         _sys.path.insert(0, _skill_root)
-    from lib.errors import PipelineStateCorrupted, PipelineStateVersionMismatch  # type: ignore[no-redef]
+    from lib.errors import (  # type: ignore[no-redef]
+        PipelineStateCorrupted, PipelineStateInvariantViolated,
+        PipelineStateVersionMismatch, LockTimeout,
+    )
 
 
 _SCHEMA_REL = "../references/schemas/pipeline_state.schema.json"
@@ -242,10 +248,6 @@ LOCK_FILENAME = "pipeline_state.json.lock"
 DEFAULT_LOCK_TIMEOUT = float(os.environ.get("PIPELINE_LOCK_TIMEOUT", "30"))
 
 
-class _LockTimeout(PipelineStateCorrupted):
-    pass
-
-
 def _acquire_flock(lock_path: Path, timeout: float) -> int:
     """Acquire exclusive flock on lock_path. Return open fd."""
     lock_path.parent.mkdir(parents=True, exist_ok=True)
@@ -258,7 +260,7 @@ def _acquire_flock(lock_path: Path, timeout: float) -> int:
         except BlockingIOError:
             if time.monotonic() >= deadline:
                 os.close(fd)
-                raise _LockTimeout(
+                raise LockTimeout(
                     f"failed to acquire {lock_path} within {timeout}s"
                     " — another process holds the lock"
                 )
@@ -493,10 +495,6 @@ def _expected_artifact_path(cell_id: str, cell: dict, status: str) -> str | None
         trace = cell.get("trace_id")
         fields["trace_hash8"] = hashlib.sha256(trace.encode("utf-8")).hexdigest()[:8]
     if cell.get("criativo_id") is None and "{criativo_id}" in template:
-        try:
-            from .errors import PipelineStateInvariantViolated
-        except ImportError:
-            from lib.errors import PipelineStateInvariantViolated  # type: ignore[no-redef]
         raise PipelineStateInvariantViolated(
             f"cell {cell_id} has status {status} but criativo_id is null"
         )

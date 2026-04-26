@@ -691,3 +691,15 @@ def test_transaction_updates_updated_at_on_commit(tmp_path):
 
     s1 = PipelineState.read(ws).data
     assert s1["updated_at"] > initial, f"updated_at not refreshed: {initial} → {s1['updated_at']}"
+
+
+# ---------------------------------------------------------------------------
+# Task 12 (I7): LockTimeout must NOT be a subclass of PipelineStateCorrupted
+# ---------------------------------------------------------------------------
+
+def test_lock_timeout_is_not_pipeline_state_corrupted():
+    """Catching PipelineStateCorrupted must NOT also catch LockTimeout."""
+    from lib.errors import PipelineStateCorrupted, LockTimeout, FoundationError
+    e = LockTimeout("boom")
+    assert isinstance(e, FoundationError)
+    assert not isinstance(e, PipelineStateCorrupted)

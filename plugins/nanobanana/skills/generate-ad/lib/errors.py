@@ -21,6 +21,10 @@ class PipelineStateCorrupted(FoundationError):
     pass
 
 
+class LockTimeout(FoundationError):
+    """Raised when acquiring a transaction flock takes longer than the configured timeout."""
+
+
 class PipelineStateInvariantViolated(FoundationError):
     pass
 
