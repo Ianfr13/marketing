@@ -1,0 +1,67 @@
+"""Deterministic prompt builder.
+
+Joins a format template + a copy_bank entry + a design_bank entry into the final
+text prompt fed to the image provider. No LLM, no randomness. Same inputs always
+produce byte-identical output (so build_tasks.py can checksum and detect drift).
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+from .format_loader import Format
+
+
+class PromptBuildError(ValueError):
+    """Raised when a criativo cannot be merged with its referenced copy/design entries."""
+
+
+def build_prompt(*, criativo: dict[str, Any], copy_entry: dict[str, Any],
+                 design_entry: dict[str, Any], fmt: Format) -> str:
+    """Return the final prompt text for one image.
+
+    The prompt has four sections in fixed order:
+      1. Format header (id, name, aspect_ratio, pixels)
+      2. Visual DNA (from format body)
+      3. Copy locks (headline, cta, optional subheadline/body) — exact strings
+      4. Design locks (palette hex, typography)
+    """
+    ar = criativo["aspect_ratio"]
+    try:
+        pixels = fmt.pixels_for(ar)
+    except KeyError as e:
+        raise PromptBuildError(
+            f"criativo {criativo['id']!r}: aspect_ratio {ar!r} not supported by format {fmt.id}"
+        ) from e
+
+    text_lock = copy_entry["text_lock"]
+    headline = text_lock["headline"]
+    cta = text_lock["cta"]
+    subheadline = text_lock.get("subheadline")
+    body = text_lock.get("body")
+
+    palette = ", ".join(design_entry["color_lock"])
+    typo = design_entry["typography"]
+    headline_font = typo["headline_font"]
+    body_font = typo["body_font"]
+
+    sections: list[str] = []
+    sections.append(
+        f"FORMAT: {fmt.id} — {fmt.frontmatter.get('name', '')}\n"
+        f"ASPECT_RATIO: {ar} ({pixels})\n"
+    )
+    sections.append("VISUAL DNA:\n" + fmt.body_md.strip() + "\n")
+    copy_block = [f'HEADLINE (exact, no edits): "{headline}"',
+                  f'CTA (exact, no edits): "{cta}"']
+    if subheadline:
+        copy_block.append(f'SUBHEADLINE (exact): "{subheadline}"')
+    if body:
+        copy_block.append(f'BODY (exact): "{body}"')
+    sections.append("COPY LOCK:\n" + "\n".join(copy_block) + "\n")
+    sections.append(
+        "DESIGN LOCK:\n"
+        f"Palette (use these hex values exactly): {palette}\n"
+        f"Headline font: {headline_font}\n"
+        f"Body font: {body_font}\n"
+    )
+    return "\n".join(sections)
