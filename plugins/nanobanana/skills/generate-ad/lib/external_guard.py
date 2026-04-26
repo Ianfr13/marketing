@@ -5,14 +5,22 @@ Spec §8 (budget) and §9 (rate limit + breaker). Async-native core; sync wrappe
 from __future__ import annotations
 
 import asyncio
+import contextlib
+import time as _t
 from dataclasses import dataclass, field
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-from .errors import BudgetExceeded
+from .errors import BudgetExceeded, CircuitBreakerOpen
 from .logger import log_event
 from .pipeline_state import PipelineState
+
+
+@dataclass
+class _BreakerState:
+    failures: list[float] = field(default_factory=list)
+    opened_at: float | None = None
 
 
 @dataclass
@@ -20,12 +28,26 @@ class AsyncExternalGuard:
     workspace: Path
     config: dict
     _provider_caps: dict[str, dict] = field(init=False)
+    _semaphores: dict[str, asyncio.Semaphore] = field(init=False)
+    _breakers: dict[str, _BreakerState] = field(init=False)
+    _cb_failures: int = field(init=False)
+    _cb_window: float = field(init=False)
+    _cb_open_for: float = field(init=False)
 
     def __post_init__(self):
         self._provider_caps = {p: {
             "target": Decimal(str(v["target"])),
             "hard_cap": Decimal(str(v["hard_cap"])),
         } for p, v in self.config["per_provider"].items()}
+        conc = self.config.get("concorrencia_externa", {})
+        self._semaphores = {
+            p: asyncio.Semaphore(int(conc.get(p, 1))) for p in self._provider_caps
+        }
+        self._breakers = {p: _BreakerState() for p in self._provider_caps}
+        cb = self.config.get("circuit_breaker", {"failures": 5, "window_sec": 60, "open_for_sec": 300})
+        self._cb_failures = int(cb["failures"])
+        self._cb_window = float(cb["window_sec"])
+        self._cb_open_for = float(cb["open_for_sec"])
 
     @classmethod
     def from_context(cls, workspace: Path) -> "AsyncExternalGuard":
@@ -74,3 +96,38 @@ class AsyncExternalGuard:
                       event="external_budget.warn_80pct",
                       provider=provider, used=f"{used:.4f}",
                       target=f"{cap['target']:.4f}")
+
+    @contextlib.asynccontextmanager
+    async def rate_limit(self, provider: str):
+        if provider not in self._semaphores:
+            raise ValueError(f"unknown provider: {provider!r}")
+        self._check_breaker(provider)
+        async with self._semaphores[provider]:
+            yield
+
+    async def report_failure(self, provider: str) -> None:
+        st = self._breakers[provider]
+        now = _t.monotonic()
+        st.failures = [t for t in st.failures if now - t <= self._cb_window]
+        st.failures.append(now)
+        if len(st.failures) >= self._cb_failures and st.opened_at is None:
+            st.opened_at = now
+            log_event(self.workspace, phase="foundation",
+                      event="external_rate_limiter.circuit_breaker_open",
+                      provider=provider)
+
+    def _check_breaker(self, provider: str) -> None:
+        st = self._breakers[provider]
+        if st.opened_at is None:
+            return
+        now = _t.monotonic()
+        if now - st.opened_at >= self._cb_open_for:
+            st.opened_at = None
+            st.failures = []
+            log_event(self.workspace, phase="foundation",
+                      event="external_rate_limiter.circuit_breaker_closed",
+                      provider=provider)
+            return
+        opened_iso = "open"
+        retries_until = "5min"
+        raise CircuitBreakerOpen(provider=provider, opened_at=opened_iso, retries_until=retries_until)

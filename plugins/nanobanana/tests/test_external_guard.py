@@ -83,3 +83,53 @@ async def test_async_charge_commits_successful_increment(tmp_path: Path):
 
     state = PipelineState.read(ws)
     assert state.data["phases"]["phase_5_generate"]["cost_usd"] == "0.7500"
+
+
+@pytest.mark.asyncio
+async def test_rate_limit_serializes_to_concurrency(tmp_path: Path):
+    """semaphore=2 → at most 2 in flight."""
+    from lib.external_guard import AsyncExternalGuard
+    ws = _bootstrap_with_budget(tmp_path)
+    config = {
+        "target_total_usd": 25, "hard_cap_total_usd": 50,
+        "per_provider": {"wavespeed": {"target": 1, "hard_cap": 100}},
+        "concorrencia_externa": {"wavespeed": 2},
+        "alerta_humano_em_pct": 80,
+    }
+    guard = AsyncExternalGuard(workspace=ws, config=config)
+
+    in_flight = 0
+    peak = 0
+
+    async def call():
+        nonlocal in_flight, peak
+        async with guard.rate_limit("wavespeed"):
+            in_flight += 1
+            peak = max(peak, in_flight)
+            await asyncio.sleep(0.05)
+            in_flight -= 1
+
+    await asyncio.gather(*[call() for _ in range(8)])
+    assert peak <= 2
+
+
+@pytest.mark.asyncio
+async def test_circuit_breaker_opens_after_5_failures(tmp_path: Path):
+    from lib.external_guard import AsyncExternalGuard
+    from lib.errors import CircuitBreakerOpen
+
+    ws = _bootstrap_with_budget(tmp_path)
+    config = {
+        "target_total_usd": 25, "hard_cap_total_usd": 50,
+        "per_provider": {"wavespeed": {"target": 1, "hard_cap": 100}},
+        "concorrencia_externa": {"wavespeed": 8},
+        "circuit_breaker": {"failures": 5, "window_sec": 60, "open_for_sec": 300},
+        "alerta_humano_em_pct": 80,
+    }
+    guard = AsyncExternalGuard(workspace=ws, config=config)
+    for _ in range(5):
+        await guard.report_failure("wavespeed")
+
+    with pytest.raises(CircuitBreakerOpen):
+        async with guard.rate_limit("wavespeed"):
+            pass
