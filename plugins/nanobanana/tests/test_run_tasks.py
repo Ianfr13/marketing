@@ -159,3 +159,27 @@ def test_run_tasks_stops_on_circuit_breaker_open(tmp_path: Path):
     gen_tasks = [t for t in tasks if t.kind == "generate"]
     pending_count = sum(1 for t in gen_tasks if t.status == TaskStatus.PENDING)
     assert pending_count == 1
+
+
+def test_run_tasks_executes_validate_after_generate(tmp_path: Path, monkeypatch):
+    from scripts.run_tasks import run_tasks
+    from lib.image_provider import MockImageProvider
+    # Avoid loading easyocr (heavy first-call cost)
+    import scripts.validate_image as vi
+    monkeypatch.setattr(vi, "_ocr_text", lambda p: "")
+    ws = _seed_workspace(tmp_path)
+    config = {
+        "target_total_usd": 25, "hard_cap_total_usd": 50,
+        "per_provider": {"mock": {"target": 1, "hard_cap": 100}},
+        "concorrencia_externa": {"mock": 1}, "alerta_humano_em_pct": 80,
+    }
+    summary = run_tasks(workspace=ws, provider=MockImageProvider(), config=config,
+                        provider_name="mock", validate=True)
+    assert summary["generated"] == 2
+    # Mock provider writes a 1x1 PNG, so AR check FAILS for both
+    assert summary["validated_failed"] == 2
+    from lib.tasks_md import parse_tasks_md, TaskStatus
+    tasks = parse_tasks_md((ws / "tasks.md").read_text())
+    val_tasks = [t for t in tasks if t.kind == "validate"]
+    assert all(t.status == TaskStatus.FAILED for t in val_tasks)
+    assert all("dimensions" in (t.error or "") for t in val_tasks)

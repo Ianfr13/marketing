@@ -49,12 +49,27 @@ def _aspect_ratio_for(workspace: Path, criativo_id: str) -> str:
     raise KeyError(f"criativo {criativo_id!r} not in context.yaml")
 
 
-def run_tasks(*, workspace: Path, provider: ImageProvider, config: dict[str, Any],
-              provider_name: str, max_retries: int = 0) -> dict[str, int]:
-    """Execute pending `generate` tasks. Returns summary {generated, failed, skipped}.
+def _criativo_validation_inputs(workspace: Path, criativo_id: str) -> dict:
+    """Resolve expected pixels + text substrings + palette for a criativo."""
+    import yaml
+    ctx = yaml.safe_load((workspace / "context.yaml").read_text(encoding="utf-8"))
+    copy_bank = yaml.safe_load((workspace / ctx["copy_bank_ref"]).read_text(encoding="utf-8"))
+    design_bank = yaml.safe_load((workspace / ctx["design_bank_ref"]).read_text(encoding="utf-8"))
+    criativo = next(c for c in ctx["criativos"] if c["id"] == criativo_id)
+    copy_e = next(e for e in copy_bank["entries"] if e["id"] == criativo["copy_id"])
+    design_e = next(e for e in design_bank["entries"] if e["id"] == criativo["design_id"])
 
-    max_retries: how many times to retry on transient failure (Exception from provider).
-    """
+    from lib.format_loader import load_format
+    fmt = load_format(criativo["formato"], formats_dir=SKILL_DIR / "references" / "formats")
+    pixels = fmt.pixels_for(criativo["aspect_ratio"])
+    text_substrings = [copy_e["text_lock"]["headline"], copy_e["text_lock"]["cta"]]
+    return {"pixels": pixels, "text": text_substrings, "palette": list(design_e["color_lock"])}
+
+
+def run_tasks(*, workspace: Path, provider: ImageProvider, config: dict[str, Any],
+              provider_name: str, max_retries: int = 0,
+              validate: bool = False) -> dict[str, int]:
+    """Execute pending generate (and optionally validate) tasks."""
     workspace = Path(workspace)
     tasks_path = workspace / "tasks.md"
     tasks = parse_tasks_md(tasks_path.read_text(encoding="utf-8"))
@@ -64,61 +79,103 @@ def run_tasks(*, workspace: Path, provider: ImageProvider, config: dict[str, Any
     failed = 0
     skipped = 0
     breaker_aborted = 0
+    breaker_tripped = False
+    validated = 0
+    validated_failed = 0
 
     for i, t in enumerate(tasks):
-        if t.kind != "generate":
-            continue
         if t.status != TaskStatus.PENDING:
-            skipped += 1
+            if t.kind in ("generate", "validate"):
+                skipped += 1
             continue
 
-        # Pre-flight: check if the circuit breaker is already open before attempting.
-        # This ensures tasks that were never started remain PENDING (resumable) rather
-        # than being marked FAILED.
-        try:
-            with guard.rate_limit_sync(provider_name):
-                pass
-        except CircuitBreakerOpen:
-            breaker_aborted += 1
-            # Leave task PENDING so a future invocation can resume
-            continue
-
-        attempts = 0
-        last_err: str | None = None
-        prompt = _load_prompt(workspace, t.criativo_id)
-        ar = _aspect_ratio_for(workspace, t.criativo_id)
-        out_path = workspace / "output" / f"{t.criativo_id}.png"
-        while attempts <= max_retries:
-            attempts += 1
+        if t.kind == "generate":
+            if breaker_tripped:
+                breaker_aborted += 1
+                continue
+            # Pre-flight breaker probe
             try:
                 with guard.rate_limit_sync(provider_name):
-                    result = provider.generate(prompt=prompt, aspect_ratio=ar, output=out_path)
-                guard.charge(provider=provider_name, amount_usd=result.cost_usd,
-                             phase="phase_5_generate", trace_id=None)
-                tasks[i] = Task(kind=t.kind, criativo_id=t.criativo_id, status=TaskStatus.DONE)
-                generated += 1
-                last_err = None
-                break
-            except CircuitBreakerOpen as e:
-                # Breaker opened during this task's attempt — mark as failed and stop dispatch.
-                last_err = f"circuit breaker open: {e}"
-                break
-            except Exception as e:
-                last_err = str(e)[:200]
-                try:
-                    guard.report_failure(provider_name)
-                except Exception:
                     pass
-                # Retry — keep prompt unchanged for now; future task will inject error context
-        if last_err is not None:
-            tasks[i] = Task(kind=t.kind, criativo_id=t.criativo_id,
-                            status=TaskStatus.FAILED, error=last_err)
-            failed += 1
-        # Atomic write after each task — if the script is killed, prior progress survives
-        tasks_path.write_text(write_tasks_md(tasks), encoding="utf-8")
+            except CircuitBreakerOpen:
+                breaker_tripped = True
+                breaker_aborted += 1
+                continue
+            attempts = 0
+            last_err: str | None = None
+            prompt = _load_prompt(workspace, t.criativo_id)
+            ar = _aspect_ratio_for(workspace, t.criativo_id)
+            out_path = workspace / "output" / f"{t.criativo_id}.png"
+            while attempts <= max_retries:
+                attempts += 1
+                try:
+                    with guard.rate_limit_sync(provider_name):
+                        result = provider.generate(prompt=prompt, aspect_ratio=ar, output=out_path)
+                    guard.charge(provider=provider_name, amount_usd=result.cost_usd,
+                                 phase="phase_5_generate", trace_id=None)
+                    tasks[i] = Task(kind=t.kind, criativo_id=t.criativo_id, status=TaskStatus.DONE)
+                    generated += 1
+                    last_err = None
+                    break
+                except CircuitBreakerOpen as e:
+                    last_err = f"circuit breaker open: {e}"
+                    breaker_tripped = True
+                    break
+                except Exception as e:
+                    last_err = str(e)[:200]
+                    try:
+                        guard.report_failure(provider_name)
+                    except Exception:
+                        pass
+            if last_err is not None:
+                tasks[i] = Task(kind=t.kind, criativo_id=t.criativo_id,
+                                status=TaskStatus.FAILED, error=last_err)
+                failed += 1
+            tasks_path.write_text(write_tasks_md(tasks), encoding="utf-8")
 
-    return {"generated": generated, "failed": failed, "skipped": skipped,
-            "breaker_aborted": breaker_aborted}
+        elif t.kind == "validate":
+            if not validate:
+                continue  # leave PENDING when --validate not requested
+            png = workspace / "output" / f"{t.criativo_id}.png"
+            if not png.exists():
+                tasks[i] = Task(kind=t.kind, criativo_id=t.criativo_id,
+                                status=TaskStatus.FAILED,
+                                error=f"missing output PNG: {png}")
+                validated_failed += 1
+                tasks_path.write_text(write_tasks_md(tasks), encoding="utf-8")
+                continue
+            try:
+                expected = _criativo_validation_inputs(workspace, t.criativo_id)
+            except Exception as e:
+                tasks[i] = Task(kind=t.kind, criativo_id=t.criativo_id,
+                                status=TaskStatus.FAILED,
+                                error=f"validation setup error: {e}")
+                validated_failed += 1
+                tasks_path.write_text(write_tasks_md(tasks), encoding="utf-8")
+                continue
+            from scripts.validate_image import validate_image
+            res = validate_image(
+                image_path=png, expected_pixels=expected["pixels"],
+                expected_text=expected["text"], expected_palette=expected["palette"],
+            )
+            if res.ok:
+                tasks[i] = Task(kind=t.kind, criativo_id=t.criativo_id, status=TaskStatus.DONE)
+                validated += 1
+            else:
+                tasks[i] = Task(kind=t.kind, criativo_id=t.criativo_id,
+                                status=TaskStatus.FAILED, error="; ".join(res.failures))
+                validated_failed += 1
+            tasks_path.write_text(write_tasks_md(tasks), encoding="utf-8")
+
+        else:
+            # build-prompt is currently a no-op (build_prompts.py CLI handles it externally)
+            continue
+
+    return {
+        "generated": generated, "failed": failed, "skipped": skipped,
+        "breaker_aborted": breaker_aborted,
+        "validated": validated, "validated_failed": validated_failed,
+    }
 
 
 def main() -> int:
@@ -130,6 +187,8 @@ def main() -> int:
                     choices=["nano-banana-pro", "mock"])
     ap.add_argument("--env-file", default=None)
     ap.add_argument("--max-retries", type=int, default=3)
+    ap.add_argument("--validate", action="store_true",
+                    help="Also run validate tasks after generate")
     args = ap.parse_args()
 
     config = json.loads(args.config.read_text())
@@ -143,7 +202,7 @@ def main() -> int:
 
     summary = run_tasks(workspace=args.workspace, provider=provider,
                         config=config, provider_name=provider_name,
-                        max_retries=args.max_retries)
+                        max_retries=args.max_retries, validate=args.validate)
     print(f"[run_tasks] generated={summary['generated']} "
           f"failed={summary['failed']} skipped={summary['skipped']}")
     return 0 if summary["failed"] == 0 else 1
