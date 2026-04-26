@@ -289,3 +289,26 @@ async def test_rate_limit_rechecks_breaker_after_acquire(tmp_path: Path):
     assert body_executed is False, (
         "post-acquire breaker re-check failed: body executed despite open breaker"
     )
+
+
+def test_sync_guard_breaker_persists_across_calls(tmp_path: Path):
+    """5 failures via SyncExternalGuard must open the breaker for the next sync call."""
+    from decimal import Decimal
+    from lib.external_guard import SyncExternalGuard
+    from lib.errors import CircuitBreakerOpen
+
+    ws = _bootstrap_with_budget(tmp_path)
+    config = {
+        "target_total_usd": 25, "hard_cap_total_usd": 50,
+        "per_provider": {"wavespeed": {"target": 1, "hard_cap": 100}},
+        "concorrencia_externa": {"wavespeed": 1},
+        "circuit_breaker": {"failures": 5, "window_sec": 60, "open_for_sec": 300},
+        "alerta_humano_em_pct": 80,
+    }
+    g = SyncExternalGuard(workspace=ws, config=config)
+    for _ in range(5):
+        g.report_failure("wavespeed")
+    # Next call must see the breaker open
+    with pytest.raises(CircuitBreakerOpen):
+        with g.rate_limit_sync("wavespeed"):
+            pass
