@@ -1,0 +1,15 @@
+entries:
+  - id: COPY_001
+    cell: p1_h_pas_f1_bofu_ig-feed
+    text_lock:
+      headline: "7 sinais de que sua creatina não está sendo absorvida"
+      cta: "Testar agora"
+    placement: ig-feed
+    aprovado: true
+  - id: COPY_002
+    cell: p1_h_pas_f1_bofu_ig-stories
+    text_lock:
+      headline: "Por que sua creatina pode estar passando direto?"
+      cta: "Descobrir"
+    placement: ig-stories
+    aprovado: true

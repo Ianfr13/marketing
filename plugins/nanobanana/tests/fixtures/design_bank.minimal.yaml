@@ -1,0 +1,21 @@
+entries:
+  - id: DESIGN_001
+    cell: p1_h_pas_f1_bofu_ig-feed
+    color_lock:
+      - "#1A1A2E"
+      - "#E94560"
+      - "#F8F9FA"
+    typography:
+      headline_font: "Montserrat Black"
+      body_font: "Inter Regular"
+    aprovado: true
+  - id: DESIGN_002
+    cell: p1_h_pas_f1_bofu_ig-stories
+    color_lock:
+      - "#0F3460"
+      - "#06A77D"
+      - "#FAF3E0"
+    typography:
+      headline_font: "Montserrat ExtraBold"
+      body_font: "Inter Medium"
+    aprovado: true
