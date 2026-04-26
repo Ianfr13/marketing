@@ -80,6 +80,27 @@ def test_bootstrap_emits_event_via_logger(tmp_path):
     assert "phase" in e and e["phase"] == "foundation"
 
 
+def test_bootstrap_warns_on_same_slug_different_day(tmp_path):
+    from lib.workspace import bootstrap
+    from lib.logger import tail
+    ws_a = bootstrap(tmp_path, "creatina-douravita", day="2026-04-25")
+    # Different day, same slug
+    ws_b = bootstrap(tmp_path, "creatina-douravita", day="2026-04-26")
+    assert ws_a != ws_b
+    rows = tail(ws_b, phase="foundation")
+    dup_events = [r for r in rows if r.get("event") == "workspace.bootstrap.duplicate_slug"]
+    assert len(dup_events) == 1
+    assert dup_events[0]["existing_day"] == "2026-04-25"
+
+
+def test_bootstrap_strict_mode_raises_on_duplicate_slug(tmp_path):
+    from lib.workspace import bootstrap
+    from lib.errors import ConventionViolation
+    bootstrap(tmp_path, "creatina-douravita", day="2026-04-25")
+    with pytest.raises(ConventionViolation):
+        bootstrap(tmp_path, "creatina-douravita", day="2026-04-26", strict=True)
+
+
 def test_cli_bootstrap(tmp_path: Path):
     import subprocess, sys
     cli = Path(__file__).resolve().parent.parent / "skills" / "generate-ad" / "lib" / "workspace.py"

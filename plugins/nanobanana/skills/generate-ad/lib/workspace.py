@@ -107,7 +107,7 @@ def _check_fs_type(workspace: Path, allow_fuse: bool = False) -> None:
 
 
 def bootstrap(workspace_root: Path, slug: str, *, day: str | None = None,
-              allow_fuse: bool = False) -> Path:
+              allow_fuse: bool = False, strict: bool = False) -> Path:
     """Create workspace/<day>/<slug>/ with empty pipeline_state.json. Idempotent."""
     assert_valid_slug(slug)
     if day is None:
@@ -116,6 +116,25 @@ def bootstrap(workspace_root: Path, slug: str, *, day: str | None = None,
         raise ConventionViolation("day", day, "must be YYYY-MM-DD UTC")
 
     ws = Path(workspace_root) / day / slug
+
+    # Detect duplicate slug across days (scan before mkdir so strict can raise early)
+    existing_other_days: list[str] = []
+    _root = Path(workspace_root)
+    if _root.exists():
+        for entry in _root.iterdir():
+            if not entry.is_dir() or not DAY_RE.fullmatch(entry.name):
+                continue
+            if entry.name == day:
+                continue
+            if (entry / slug).is_dir() and (entry / slug / PIPELINE_STATE_FILENAME).exists():
+                existing_other_days.append(entry.name)
+    if existing_other_days:
+        if strict:
+            raise ConventionViolation(
+                "duplicate-slug", slug,
+                f"workspace for slug {slug!r} already exists on day(s): {existing_other_days}",
+            )
+
     ws.mkdir(parents=True, exist_ok=True)
     for sub in SUBDIRS:
         (ws / sub).mkdir(parents=True, exist_ok=True)
@@ -160,6 +179,11 @@ def bootstrap(workspace_root: Path, slug: str, *, day: str | None = None,
     except ImportError:
         from lib.logger import log_event  # type: ignore[no-redef]
     log_event(ws, phase="foundation", event="workspace.bootstrap", campanha_slug=slug)
+
+    if existing_other_days:
+        log_event(ws, phase="foundation", event="workspace.bootstrap.duplicate_slug",
+                  campanha_slug=slug, existing_day=existing_other_days[0],
+                  all_existing_days=existing_other_days)
 
     return ws
 
