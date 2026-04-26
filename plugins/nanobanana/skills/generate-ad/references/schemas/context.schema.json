@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://douravita.com.br/schemas/context.schema.json",
+  "title": "Campaign Context",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["campanha_slug", "pipeline_version", "copy_bank_ref", "design_bank_ref", "criativos"],
+  "properties": {
+    "campanha_slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "pipeline_version": { "type": "string", "pattern": "^\\d+\\.\\d+$" },
+    "copy_bank_ref": { "type": "string", "minLength": 1, "pattern": "^[^\\\\]+$" },
+    "design_bank_ref": { "type": "string", "minLength": 1, "pattern": "^[^\\\\]+$" },
+    "criativos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["id", "formato", "aspect_ratio", "copy_id", "design_id"],
+        "properties": {
+          "id":            { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$" },
+          "formato":       { "type": "string", "pattern": "^[A-Z][0-9]+(?:-[a-z0-9-]+)?$" },
+          "aspect_ratio":  { "type": "string", "pattern": "^\\d+:\\d+$" },
+          "copy_id":       { "type": "string", "pattern": "^COPY_[A-Z0-9_]+$" },
+          "design_id":     { "type": "string", "pattern": "^DESIGN_[A-Z0-9_]+$" }
+        }
+      }
+    }
+  }
+}

@@ -60,6 +60,12 @@ def main() -> int:
     formats_dir = SKILL_DIR / "references" / "formats"
 
     ctx = _load_yaml(args.context)
+    try:
+        _validate(ctx, schemas_dir / "context.schema.json")
+    except ValidationError as e:
+        print(f"[error] context.yaml invalid: {e.message} (path={list(e.absolute_path)})",
+              file=sys.stderr)
+        return 2
     ctx_root = args.context.resolve().parent
     copy_bank_path = (ctx_root / ctx["copy_bank_ref"]).resolve()
     design_bank_path = (ctx_root / ctx["design_bank_ref"]).resolve()
