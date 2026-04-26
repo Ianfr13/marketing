@@ -217,14 +217,7 @@ class PipelineState:
         if data.get("_checksum_sha256") != compute_checksum(data):
             raise PipelineStateCorrupted(f"backup {src} has invalid checksum")
         # Version compatibility check — major must match.
-        backup_version = str(data.get("pipeline_version", ""))
-        if not backup_version:
-            raise PipelineStateCorrupted(f"backup {src} missing pipeline_version")
-        backup_major = backup_version.split(".")[0]
-        current_major = PIPELINE_VERSION_CURRENT.split(".")[0]
-        if backup_major != current_major:
-            raise PipelineStateVersionMismatch(found=backup_version,
-                                               expected=PIPELINE_VERSION_CURRENT)
+        _check_version(data)
 
         # Apply through the transaction so flock + schema validation + backup-of-old happen.
         with PipelineState.transaction(workspace, holder_label="restore_backup") as txn:

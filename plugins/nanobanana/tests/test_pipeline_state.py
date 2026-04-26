@@ -560,7 +560,7 @@ def test_restore_backup_runs_under_flock_and_validates_schema(tmp_path):
     backup_path.parent.mkdir(parents=True, exist_ok=True)
     atomic_write(backup_path, bogus)
 
-    with pytest.raises(ValidationError):
+    with pytest.raises(ValidationError, match="phases"):
         PipelineState.restore_backup(ws, slot=1)
 
 
@@ -579,5 +579,5 @@ def test_restore_backup_rejects_version_mismatch(tmp_path):
     backup_path.parent.mkdir(parents=True, exist_ok=True)
     atomic_write(backup_path, v1)
 
-    with pytest.raises(PipelineStateVersionMismatch):
+    with pytest.raises(PipelineStateVersionMismatch, match=r"1\.0"):
         PipelineState.restore_backup(ws, slot=1)
