@@ -48,12 +48,13 @@ def test_full_lifecycle(tmp_path: Path):
             txn.set(f"celulas.{cid}.status", "copy_emitted")
             txn.set(f"celulas.{cid}.copy_id", "COPY_001" if cid.startswith("p1") else "COPY_002")
 
-    # Without copy_bank files, reconcile should roll back to drafted
+    # Without copy_bank files, reconcile should demote one step (copy_emitted → copy_in_progress)
     summary = reconcile(ws, dry_run=False)
     after = PipelineState.read(ws)
     for cid in cells:
-        assert after.data["celulas"][cid]["status"] == "drafted"
+        assert after.data["celulas"][cid]["status"] == "copy_in_progress"
         assert summary[cid]["case"] == "A"
+        assert summary[cid]["to"] == "copy_in_progress"
 
     # Metrics work
     merge(ws, phase="copy_build")

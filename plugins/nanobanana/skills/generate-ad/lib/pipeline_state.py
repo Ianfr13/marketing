@@ -463,6 +463,23 @@ STATUS_PROGRESS = [
     "built", "generated", "image_validated", "DONE",
 ]
 
+# Maps each status to its immediate predecessor for Case A one-step demote.
+# `drafted` and `manual_fallback` have no demote target (fall back to "drafted").
+STATUS_PREVIOUS: dict[str, str] = {
+    "copy_in_progress":   "drafted",
+    "copy_emitted":       "copy_in_progress",
+    "copy_validated":     "copy_emitted",
+    "copy_approved":      "copy_validated",
+    "design_in_progress": "copy_approved",
+    "design_emitted":     "design_in_progress",
+    "design_validated":   "design_emitted",
+    "design_approved":    "design_validated",
+    "built":              "design_approved",
+    "generated":          "built",
+    "image_validated":    "generated",
+    "DONE":               "image_validated",
+}
+
 
 def _expected_artifact_path(cell_id: str, cell: dict, status: str) -> str | None:
     template = EXPECTED_ARTIFACTS.get(status)
@@ -504,7 +521,7 @@ def _diagnose(workspace: Path, cid: str, cell: dict) -> dict:
         expected_path = workspace / _expected_artifact_path(cid, cell, status)
         if expected_path.exists():
             return {"case": "C", "from": status, "to": status}
-        return {"case": "A", "from": status, "to": "drafted"}
+        return {"case": "A", "from": status, "to": STATUS_PREVIOUS.get(status, "drafted")}
     # Case B candidate: status without expected artifact (e.g. "drafted") but artifact may exist.
     # Try probing copy_bank and design_bank for trace_id match.
     trace_id = cell.get("trace_id")

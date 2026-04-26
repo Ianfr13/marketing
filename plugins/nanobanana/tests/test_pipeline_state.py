@@ -390,7 +390,7 @@ def _bootstrap_minimal_state(tmp_path: Path, cells: dict) -> dict:
 
 
 def test_reconcile_case_a_rolls_back_when_artifact_missing(tmp_path: Path):
-    """state says copy_emitted but copy_bank/cell_x.yaml is missing → rollback to drafted."""
+    """state says copy_emitted but copy_bank/cell_x.yaml is missing → demote one step to copy_in_progress."""
     from lib.pipeline_state import PipelineState, atomic_write, compute_checksum, reconcile
 
     cell = "p1_h_f_fa_bofu_ig-feed"
@@ -403,8 +403,10 @@ def test_reconcile_case_a_rolls_back_when_artifact_missing(tmp_path: Path):
 
     summary = reconcile(tmp_path, dry_run=False)
     after = PipelineState.read(tmp_path)
-    assert after.data["celulas"][cell]["status"] == "drafted"
+    # copy_emitted's predecessor is copy_in_progress (one step back, not all the way to drafted)
+    assert after.data["celulas"][cell]["status"] == "copy_in_progress"
     assert summary[cell]["case"] == "A"
+    assert summary[cell]["to"] == "copy_in_progress"
 
 
 def test_reconcile_case_b_adopts_valid_artifact(tmp_path: Path):
@@ -632,14 +634,43 @@ def test_reconcile_rolls_back_done_cell_when_png_missing(tmp_path):
             "copy_id": "COPY_001", "design_id": "DESIGN_001", "criativo_id": "F1-v1",
         })
 
-    # PNG is NOT on disk (we never created it). reconcile should roll back to drafted.
+    # PNG is NOT on disk (we never created it). reconcile should demote one step to image_validated.
     summary = reconcile(ws, dry_run=False)
     assert summary[cid]["case"] == "A"
     assert summary[cid]["from"] == "DONE"
-    assert summary[cid]["to"] == "drafted"
+    # DONE's predecessor is image_validated (one step back, not all the way to drafted)
+    assert summary[cid]["to"] == "image_validated"
 
     state = PipelineState.read(ws)
-    assert state.data["celulas"][cid]["status"] == "drafted"
+    assert state.data["celulas"][cid]["status"] == "image_validated"
+
+
+# ---------------------------------------------------------------------------
+# Task 11 (I4): reconcile Case A demotes to previous status (not always drafted)
+# ---------------------------------------------------------------------------
+
+def test_reconcile_case_a_demotes_to_previous_status_not_drafted(tmp_path):
+    """A `built` cell with missing prompt must demote to `design_approved`, not all the way to drafted."""
+    from lib.pipeline_state import PipelineState, reconcile
+    from lib.workspace import bootstrap
+    ws = bootstrap(tmp_path, "creatina-douravita")
+    cid = "p1_h_pas_f1_bofu_ig-feed"
+
+    # Seed cell at "built"
+    with PipelineState.transaction(ws, holder_label="seed") as txn:
+        txn.set(f"celulas.{cid}", {
+            "status": "built", "trace_id": "creatina-douravita-x-1",
+            "cost_so_far_usd": "0.0500", "retries": 0, "last_error": None, "lock": None,
+            "copy_id": "COPY_001", "design_id": "DESIGN_001", "criativo_id": "F1-v1",
+        })
+
+    # No artifacts on disk → reconcile finds prompt missing for `built`
+    summary = reconcile(ws, dry_run=False)
+    assert summary[cid]["case"] == "A"
+    assert summary[cid]["from"] == "built"
+    # Should demote to the previous status (design_approved), NOT drafted
+    assert summary[cid]["to"] == "design_approved", \
+        f"Case A should demote one step, got {summary[cid]['to']}"
 
 
 # ---------------------------------------------------------------------------
