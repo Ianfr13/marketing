@@ -34,6 +34,12 @@ python lib/external_guard.py charge \
   --amount-usd 0.05 \
   --phase phase_5_generate
 
+# Register a provider failure from a shell subagent (trips the circuit breaker)
+python lib/external_guard.py report-failure \
+  --workspace workspace/2026-04-25/creatina-douravita \
+  --config /path/to/guard_config.json \
+  --provider wavespeed
+
 python lib/logger.py emit \
   --workspace workspace/2026-04-25/creatina-douravita \
   --phase copy_build \
@@ -41,6 +47,69 @@ python lib/logger.py emit \
   --trace-id "creatina-douravita-..." \
   --payload '{"duration_sec": 47, "cost_usd": "0.0720"}'
 ```
+
+## API surface (Foundation Remediation — T12/T17/T19)
+
+### `SyncExternalGuard` (`lib/external_guard.py`)
+
+Companion to `AsyncExternalGuard` for shell-callable subagents. Persists breaker state to
+`<workspace>/.lock/breaker_state.json` so failures survive across process boundaries.
+
+```python
+from lib.external_guard import SyncExternalGuard
+import json
+
+config = json.load(open("guard_config.json"))
+guard = SyncExternalGuard(workspace="workspace/2026-04-25/creatina-douravita", config=config)
+
+# Check breaker before calling provider; raises CircuitBreakerOpen if open
+with guard.rate_limit_sync("wavespeed"):
+    result = call_wavespeed(...)
+
+# Record a failure (increments failure count; opens breaker when threshold reached)
+guard.report_failure("wavespeed")
+```
+
+| Method | Description |
+|--------|-------------|
+| `rate_limit_sync(provider)` | Context manager — checks persisted breaker state; raises `CircuitBreakerOpen` if open. |
+| `report_failure(provider)` | Records a provider failure into persisted state. Available on both `SyncExternalGuard` and `AsyncExternalGuard`. |
+
+### `LockTimeout` (`lib/errors.py`)
+
+**Breaking change for legacy handlers.** `LockTimeout` is a direct subclass of `FoundationError`,
+NOT of `PipelineStateCorrupted`. Any code that relied on:
+
+```python
+except PipelineStateCorrupted:   # WRONG — does NOT catch LockTimeout
+    ...
+```
+
+must be updated to catch `LockTimeout` directly (or `FoundationError` to catch both):
+
+```python
+from lib.errors import LockTimeout, PipelineStateCorrupted, FoundationError
+
+except LockTimeout:              # correct — lock contention
+    ...
+except PipelineStateCorrupted:   # correct — corrupt state
+    ...
+# or, to catch both:
+except FoundationError:
+    ...
+```
+
+### Breaker timestamp format duality
+
+`CircuitBreakerOpen.opened_at` carries an ISO 8601 string whose precision depends on which guard
+produced it:
+
+| Guard | Format | Example |
+|-------|--------|---------|
+| `AsyncExternalGuard` (in-memory) | `%Y-%m-%dT%H:%M:%S.%fZ` (microseconds) | `2026-04-26T14:03:22.418731Z` |
+| `SyncExternalGuard` (persisted) | `%Y-%m-%dT%H:%M:%SZ` (seconds) | `2026-04-26T14:03:22Z` |
+
+Callers that compare or parse `opened_at` across guard variants must handle both formats.
 
 ## Como testar
 
