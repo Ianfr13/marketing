@@ -133,3 +133,44 @@ async def test_circuit_breaker_opens_after_5_failures(tmp_path: Path):
     with pytest.raises(CircuitBreakerOpen):
         async with guard.rate_limit("wavespeed"):
             pass
+
+
+def test_sync_guard_charges(tmp_path: Path):
+    from decimal import Decimal
+    from lib.external_guard import SyncExternalGuard
+    from lib.pipeline_state import PipelineState
+
+    ws = _bootstrap_with_budget(tmp_path)
+    config = {
+        "target_total_usd": 25, "hard_cap_total_usd": 50,
+        "per_provider": {"wavespeed": {"target": 1, "hard_cap": 100}},
+        "concorrencia_externa": {"wavespeed": 1},
+        "alerta_humano_em_pct": 80,
+    }
+    g = SyncExternalGuard(workspace=ws, config=config)
+    g.charge(provider="wavespeed", amount_usd=Decimal("0.10"),
+             phase="phase_5_generate", trace_id=None)
+    state = PipelineState.read(ws)
+    assert state.data["phases"]["phase_5_generate"]["cost_usd"] == "0.1000"
+
+
+def test_cli_charge(tmp_path: Path):
+    import subprocess, sys, json as _j
+    cli = Path(__file__).resolve().parent.parent / "skills" / "generate-ad" / "lib" / "external_guard.py"
+    ws = _bootstrap_with_budget(tmp_path)
+    config_path = tmp_path / "guard_config.json"
+    config_path.write_text(_j.dumps({
+        "target_total_usd": 25, "hard_cap_total_usd": 50,
+        "per_provider": {"wavespeed": {"target": 1, "hard_cap": 100}},
+        "concorrencia_externa": {"wavespeed": 1},
+        "alerta_humano_em_pct": 80,
+    }))
+    res = subprocess.run([
+        sys.executable, str(cli), "charge",
+        "--workspace", str(ws),
+        "--config", str(config_path),
+        "--provider", "wavespeed",
+        "--amount-usd", "0.05",
+        "--phase", "phase_5_generate",
+    ], capture_output=True, text=True)
+    assert res.returncode == 0, res.stderr

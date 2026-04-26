@@ -1,20 +1,33 @@
 """External API budget + rate limit + circuit breaker.
 
-Spec §8 (budget) and §9 (rate limit + breaker). Async-native core; sync wrapper in next task.
+Spec §8 (budget) and §9 (rate limit + breaker). Async-native core; sync wrapper (§8.2/§9.2) and
+Bash CLI included.
 """
 from __future__ import annotations
 
 import asyncio
 import contextlib
+import sys
 import time as _t
 from dataclasses import dataclass, field
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-from .errors import BudgetExceeded, CircuitBreakerOpen
-from .logger import log_event
-from .pipeline_state import PipelineState
+# Support both `python -m lib.external_guard` (package) and `python external_guard.py` (direct).
+if __name__ == "__main__" and __package__ is None:
+    # Insert the parent dir (lib's parent = skill root) so absolute imports work.
+    _HERE = Path(__file__).resolve().parent
+    _SKILL_ROOT = str(_HERE.parent)
+    if _SKILL_ROOT not in sys.path:
+        sys.path.insert(0, _SKILL_ROOT)
+    from lib.errors import BudgetExceeded, CircuitBreakerOpen
+    from lib.logger import log_event
+    from lib.pipeline_state import PipelineState
+else:
+    from .errors import BudgetExceeded, CircuitBreakerOpen
+    from .logger import log_event
+    from .pipeline_state import PipelineState
 
 
 @dataclass
@@ -131,3 +144,63 @@ class AsyncExternalGuard:
         opened_iso = "open"
         retries_until = "5min"
         raise CircuitBreakerOpen(provider=provider, opened_at=opened_iso, retries_until=retries_until)
+
+
+class SyncExternalGuard:
+    """Synchronous wrapper around AsyncExternalGuard for shell-callable use.
+
+    Each method creates a fresh AsyncExternalGuard to avoid stale event-loop state
+    across asyncio.run() boundaries.
+    """
+
+    def __init__(self, workspace: Path, config: dict) -> None:
+        self.workspace = workspace
+        self.config = config
+
+    def _new_async(self) -> AsyncExternalGuard:
+        return AsyncExternalGuard(workspace=self.workspace, config=self.config)
+
+    def charge(self, *, provider: str, amount_usd: Decimal, phase: str,
+               trace_id: str | None) -> None:
+        asyncio.run(self._new_async().charge(
+            provider=provider, amount_usd=amount_usd, phase=phase, trace_id=trace_id,
+        ))
+
+    @contextlib.contextmanager
+    def rate_limit_sync(self, provider: str):
+        """Sync context manager — no-op semaphore (cross-run semantics undefined); checks breaker."""
+        guard = self._new_async()
+        guard._check_breaker(provider)
+        yield
+
+
+def main(argv=None) -> int:
+    import argparse
+    import json as _json
+
+    parser = argparse.ArgumentParser(prog="external_guard.py")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    c = sub.add_parser("charge")
+    c.add_argument("--workspace", type=Path, required=True)
+    c.add_argument("--config", type=Path, required=True)
+    c.add_argument("--provider", required=True)
+    c.add_argument("--amount-usd", required=True)
+    c.add_argument("--phase", required=True)
+    c.add_argument("--trace-id", default=None)
+
+    args = parser.parse_args(argv)
+    if args.cmd == "charge":
+        config = _json.loads(Path(args.config).read_text())
+        g = SyncExternalGuard(workspace=args.workspace, config=config)
+        g.charge(
+            provider=args.provider,
+            amount_usd=Decimal(args.amount_usd),
+            phase=args.phase,
+            trace_id=args.trace_id,
+        )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
