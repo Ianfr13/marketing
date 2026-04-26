@@ -21,6 +21,7 @@ import secrets
 import socket
 import time
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from typing import Any, Iterator
@@ -393,18 +394,18 @@ def _transaction_cm(
         except BaseException:
             # Exception path — release lock, do NOT write.
             raise
-        # Clean exit — write lock audit for touched cells (spec §4.4.4), then persist.
+        # Clean exit — stamp updated_at + write lock audit for touched cells, then persist.
+        ts_now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")[:-4] + "Z"
         if txn._touched_cells:
-            from datetime import datetime, timezone
-            ts_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")[:-4] + "Z"
             for cid in txn._touched_cells:
                 if cid in txn.data.get("celulas", {}):
                     txn.data["celulas"][cid]["lock"] = {
                         "hostname": _hostname(),
-                        "ts_iso": ts_iso,
+                        "ts_iso": ts_now,
                         "nonce": _new_nonce(),
                         "holder_label": holder_label,
                     }
+        txn.data["updated_at"] = ts_now
         new_state = txn.data
         new_state["_checksum_sha256"] = compute_checksum(new_state)
         _validate_or_raise(new_state)

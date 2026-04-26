@@ -640,3 +640,23 @@ def test_reconcile_rolls_back_done_cell_when_png_missing(tmp_path):
 
     state = PipelineState.read(ws)
     assert state.data["celulas"][cid]["status"] == "drafted"
+
+
+# ---------------------------------------------------------------------------
+# Task 10 (I1): _transaction_cm refreshes updated_at on commit
+# ---------------------------------------------------------------------------
+
+def test_transaction_updates_updated_at_on_commit(tmp_path):
+    import time
+    from lib.pipeline_state import PipelineState
+    from lib.workspace import bootstrap
+    ws = bootstrap(tmp_path, "creatina-douravita")
+    s0 = PipelineState.read(ws).data
+    initial = s0["updated_at"]
+
+    time.sleep(0.05)  # ensure different ms timestamp
+    with PipelineState.transaction(ws, holder_label="t") as txn:
+        txn.append("alerts", {"ts": "2026-04-26T00:00:00Z", "level": "info", "msg": "x"})
+
+    s1 = PipelineState.read(ws).data
+    assert s1["updated_at"] > initial, f"updated_at not refreshed: {initial} → {s1['updated_at']}"
