@@ -19,6 +19,7 @@ import secrets
 import socket
 import time
 from dataclasses import dataclass
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from typing import Any, Iterator
 
@@ -145,22 +146,94 @@ def _flock(workspace: Path, timeout: float) -> Iterator[None]:
 
 
 # ---------------------------------------------------------------------------
-# Transaction (Task 7)
+# Path-traversal helper (Task 8)
+# ---------------------------------------------------------------------------
+
+def _walk(obj: dict, path: str, *, parent: bool = False):
+    """Walk a dot-separated path through nested dicts.
+
+    If parent=True, returns (parent_dict, last_key).
+    Otherwise returns the value at the path.
+    Auto-creates intermediate dicts when writing (parent=True).
+    """
+    parts = path.split(".")
+    if parent:
+        cursor = obj
+        for p in parts[:-1]:
+            if p not in cursor:
+                cursor[p] = {}
+            cursor = cursor[p]
+        return cursor, parts[-1]
+    cursor = obj
+    for p in parts:
+        cursor = cursor[p]
+    return cursor
+
+
+# ---------------------------------------------------------------------------
+# Transaction (Task 7 + Task 8 patch ops)
 # ---------------------------------------------------------------------------
 
 class _Transaction:
     """Mutable wrapper carrying a fresh copy of state during a transaction.
 
-    Direct assignment (``txn.data[...] = ...``) is allowed for now (Task 7).
-    Task 8 introduces patch ops (set/increment/…) and discourages direct mutation.
+    Direct assignment (``txn.data[...] = ...``) is allowed for compatibility.
+    Patch ops (set/increment/add_decimal/append) are preferred for Task 8+.
     """
 
     def __init__(self, workspace: Path, base: dict, holder_label: str) -> None:
         self.workspace = workspace
         self.data = json.loads(json.dumps(base))  # deep copy
         self.holder_label = holder_label
-        # Task 8 will record patch ops here.
         self._patches: list = []
+
+    # --- patch ops (Task 8) -------------------------------------------------
+
+    def set(self, path: str, value: Any) -> None:
+        """Set a dotted-path value. Auto-creates intermediate dicts."""
+        parent, key = _walk(self.data, path, parent=True)
+        parent[key] = value
+
+    def increment(self, path: str, delta: int = 1) -> None:
+        """Increment an integer field by delta. Raises TypeError if not int."""
+        parent, key = _walk(self.data, path, parent=True)
+        current = parent.get(key)
+        if not isinstance(current, int) or isinstance(current, bool):
+            raise TypeError(
+                f"increment target {path!r} is not int (got {type(current).__name__})"
+            )
+        parent[key] = current + delta
+
+    def add_decimal(self, path: str, amount: Decimal) -> None:
+        """Add a Decimal amount to a string-encoded decimal field.
+
+        Reads current value as Decimal, adds amount, stores as 4-decimal-place
+        string. Never uses float arithmetic.
+        """
+        if not isinstance(amount, Decimal):
+            raise TypeError(
+                f"add_decimal amount must be Decimal, got {type(amount).__name__}"
+            )
+        parent, key = _walk(self.data, path, parent=True)
+        current_str = parent.get(key)
+        if not isinstance(current_str, str):
+            raise TypeError(
+                f"add_decimal target {path!r} is not a string Decimal"
+                f" (got {type(current_str).__name__})"
+            )
+        current = Decimal(current_str)
+        result = (current + amount).quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP)
+        parent[key] = f"{result:.4f}"
+
+    def append(self, path: str, item: Any) -> None:
+        """Append item to a list at the given dotted path."""
+        parent, key = _walk(self.data, path, parent=True)
+        target = parent.get(key)
+        if not isinstance(target, list):
+            raise TypeError(
+                f"append target {path!r} is not list (got {type(target).__name__})"
+            )
+        target.append(item)
 
 
 @contextlib.contextmanager

@@ -136,3 +136,78 @@ def test_transaction_serializes_concurrent_writers(tmp_path: Path):
 
     after = PipelineState.read(tmp_path)
     assert after.data["counter"] == 200
+
+
+def test_patch_set_writes_nested_path(tmp_path: Path):
+    from lib.pipeline_state import PipelineState, atomic_write, compute_checksum
+    base = {"_warning": "x", "campanha_slug": "creatina-douravita", "pipeline_version": "2.0",
+            "celulas": {"c1": {"status": "drafted"}}, "_checksum_sha256": ""}
+    base["_checksum_sha256"] = compute_checksum(base)
+    atomic_write(tmp_path / "pipeline_state.json", base)
+
+    with PipelineState.transaction(tmp_path, holder_label="t") as txn:
+        txn.set("celulas.c1.status", "copy_emitted")
+        txn.set("celulas.c1.copy_id", "COPY_001")
+
+    after = PipelineState.read(tmp_path)
+    assert after.data["celulas"]["c1"]["status"] == "copy_emitted"
+    assert after.data["celulas"]["c1"]["copy_id"] == "COPY_001"
+
+
+def test_patch_increment_int_field(tmp_path: Path):
+    from lib.pipeline_state import PipelineState, atomic_write, compute_checksum
+    base = {"_warning": "x", "campanha_slug": "creatina-douravita", "pipeline_version": "2.0",
+            "celulas": {}, "phases": {"phase_3a_copy": {"status": "in_progress", "n_done": 5}},
+            "_checksum_sha256": ""}
+    base["_checksum_sha256"] = compute_checksum(base)
+    atomic_write(tmp_path / "pipeline_state.json", base)
+
+    with PipelineState.transaction(tmp_path, holder_label="t") as txn:
+        txn.increment("phases.phase_3a_copy.n_done", 3)
+
+    after = PipelineState.read(tmp_path)
+    assert after.data["phases"]["phase_3a_copy"]["n_done"] == 8
+
+
+def test_patch_increment_rejects_non_int_field(tmp_path: Path):
+    from lib.pipeline_state import PipelineState, atomic_write, compute_checksum
+    base = {"_warning": "x", "campanha_slug": "creatina-douravita", "pipeline_version": "2.0",
+            "celulas": {}, "phases": {"phase_3a_copy": {"status": "in_progress", "cost_usd": "1.0000"}},
+            "_checksum_sha256": ""}
+    base["_checksum_sha256"] = compute_checksum(base)
+    atomic_write(tmp_path / "pipeline_state.json", base)
+
+    with pytest.raises(TypeError):
+        with PipelineState.transaction(tmp_path, holder_label="t") as txn:
+            txn.increment("phases.phase_3a_copy.cost_usd", 1)
+
+
+def test_patch_add_decimal_canonical_4_places(tmp_path: Path):
+    from decimal import Decimal
+    from lib.pipeline_state import PipelineState, atomic_write, compute_checksum
+    base = {"_warning": "x", "campanha_slug": "creatina-douravita", "pipeline_version": "2.0",
+            "celulas": {}, "phases": {"phase_3a_copy": {"status": "in_progress", "cost_usd": "14.2700"}},
+            "_checksum_sha256": ""}
+    base["_checksum_sha256"] = compute_checksum(base)
+    atomic_write(tmp_path / "pipeline_state.json", base)
+
+    with PipelineState.transaction(tmp_path, holder_label="t") as txn:
+        txn.add_decimal("phases.phase_3a_copy.cost_usd", Decimal("0.0723"))
+
+    after = PipelineState.read(tmp_path)
+    assert after.data["phases"]["phase_3a_copy"]["cost_usd"] == "14.3423"
+
+
+def test_patch_append_to_alerts(tmp_path: Path):
+    from lib.pipeline_state import PipelineState, atomic_write, compute_checksum
+    base = {"_warning": "x", "campanha_slug": "creatina-douravita", "pipeline_version": "2.0",
+            "celulas": {}, "alerts": [], "_checksum_sha256": ""}
+    base["_checksum_sha256"] = compute_checksum(base)
+    atomic_write(tmp_path / "pipeline_state.json", base)
+
+    with PipelineState.transaction(tmp_path, holder_label="t") as txn:
+        txn.append("alerts", {"ts": "2026-04-25T14:00:00.000Z", "level": "info", "msg": "hi"})
+
+    after = PipelineState.read(tmp_path)
+    assert len(after.data["alerts"]) == 1
+    assert after.data["alerts"][0]["msg"] == "hi"
