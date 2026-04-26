@@ -131,8 +131,11 @@ class AsyncExternalGuard:
     async def rate_limit(self, provider: str):
         if provider not in self._semaphores:
             raise ValueError(f"unknown provider: {provider!r}")
+        # Fast-path check (saves a permit if breaker is already open).
         self._check_breaker(provider)
         async with self._semaphores[provider]:
+            # Re-check after acquire — the breaker may have opened during the wait.
+            self._check_breaker(provider)
             yield
 
     async def report_failure(self, provider: str) -> None:

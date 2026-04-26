@@ -236,3 +236,45 @@ async def test_circuit_breaker_open_carries_real_opened_at(tmp_path: Path):
         # opened_at must reflect the moment the breaker opened, not now (≥1s ago)
         assert delta_to_open < 0.5, f"opened_at off by {delta_to_open}s from real open time"
         assert delta_to_now  > 1.0, f"opened_at appears to be 'now'; delta={delta_to_now}s"
+
+
+@pytest.mark.asyncio
+async def test_rate_limit_rechecks_breaker_after_acquire(tmp_path: Path):
+    """A request waiting on the semaphore must see breaker open if it opens during wait."""
+    import asyncio
+    from lib.external_guard import AsyncExternalGuard
+    from lib.errors import CircuitBreakerOpen
+
+    ws = _bootstrap_with_budget(tmp_path)
+    config = {
+        "target_total_usd": 25, "hard_cap_total_usd": 50,
+        "per_provider": {"wavespeed": {"target": 1, "hard_cap": 100}},
+        "concorrencia_externa": {"wavespeed": 1},  # serialize
+        "circuit_breaker": {"failures": 1, "window_sec": 60, "open_for_sec": 300},
+        "alerta_humano_em_pct": 80,
+    }
+    g = AsyncExternalGuard(workspace=ws, config=config)
+
+    holder_done = asyncio.Event()
+    breaker_opened = asyncio.Event()
+
+    async def first_holder():
+        async with g.rate_limit("wavespeed"):
+            # While holding the slot, open the breaker
+            await g.report_failure("wavespeed")
+            breaker_opened.set()
+            await holder_done.wait()
+
+    async def second_caller():
+        await breaker_opened.wait()
+        try:
+            async with g.rate_limit("wavespeed"):
+                raise AssertionError("expected breaker check after acquire")
+        except CircuitBreakerOpen:
+            pass
+
+    t1 = asyncio.create_task(first_holder())
+    t2 = asyncio.create_task(second_caller())
+    await asyncio.sleep(0.1)
+    holder_done.set()
+    await asyncio.gather(t1, t2)
