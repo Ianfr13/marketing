@@ -53,6 +53,20 @@ def test_bootstrap_state_has_valid_checksum(tmp_path: Path):
     assert all(state.data["phases"][p]["status"] == "pending" for p in state.data["phases"])
 
 
+def test_bootstrap_rejects_corrupted_existing_state(tmp_path):
+    from lib.workspace import bootstrap
+    from lib.errors import PipelineStateCorrupted
+    ws = bootstrap(tmp_path, "creatina-douravita")
+    # Corrupt the checksum
+    state_path = ws / "pipeline_state.json"
+    raw = state_path.read_text()
+    corrupted = raw.replace('"_checksum_sha256":', '"_checksum_sha256_X":', 1)
+    state_path.write_text(corrupted)
+
+    with pytest.raises(PipelineStateCorrupted):
+        bootstrap(tmp_path, "creatina-douravita")
+
+
 def test_cli_bootstrap(tmp_path: Path):
     import subprocess, sys
     cli = Path(__file__).resolve().parent.parent / "skills" / "generate-ad" / "lib" / "workspace.py"

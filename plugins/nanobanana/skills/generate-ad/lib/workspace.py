@@ -127,7 +127,13 @@ def bootstrap(workspace_root: Path, slug: str, *, day: str | None = None,
 
     state_path = ws / PIPELINE_STATE_FILENAME
     if state_path.exists():
-        return ws  # idempotent
+        # Validate checksum + version of existing state before returning.
+        try:
+            from .pipeline_state import PipelineState  # local to avoid circular at import time
+        except ImportError:
+            from lib.pipeline_state import PipelineState  # type: ignore[no-redef]
+        PipelineState.read(ws)  # raises PipelineStateCorrupted / VersionMismatch on issue
+        return ws
 
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")[:-4] + "Z"
     state = {
