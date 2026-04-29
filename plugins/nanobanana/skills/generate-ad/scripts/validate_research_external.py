@@ -34,7 +34,7 @@ import argparse
 import json
 import sys
 from dataclasses import dataclass
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any
 
@@ -205,22 +205,54 @@ def _check_persona_cover(briefing: dict) -> list[Issue]:
 
 
 def _check_custo(voz: dict) -> list[Issue]:
-    """[2] custo_estimado — total cost across fontes ≤ $25."""
+    """[2] custo_estimado — total cost across fontes ≤ $25.
+
+    WR-04: a non-numeric `cost_usd` (string, list, dict, NaN) is no longer
+    silently coerced to zero — that would let an attacker (or a corrupted
+    cache row) inject `cost_usd: "lots"` and force the validator to claim
+    `under-cap` while the real budget had already over-spent. Anything
+    that cannot be parsed as a Decimal becomes an explicit fail Issue.
+    """
     total = Decimal("0")
+    issues: list[Issue] = []
     for f in voz.get("fontes_pesquisadas", []) or []:
+        raw = f.get("cost_usd", 0)
         try:
-            total += Decimal(str(f.get("cost_usd", 0)))
-        except Exception:  # noqa: BLE001 — anything non-numeric counts as zero
+            value = Decimal(str(raw))
+        except (InvalidOperation, TypeError, ValueError):
+            issues.append(
+                Issue(
+                    check="custo_estimado",
+                    severity="fail",
+                    message=(
+                        f"non-numeric cost_usd in fonte "
+                        f"{f.get('canal', '?')!r}: {raw!r}"
+                    ),
+                )
+            )
             continue
+        # Decimal('NaN') passes Decimal() but breaks arithmetic — treat as fail.
+        if value.is_nan():
+            issues.append(
+                Issue(
+                    check="custo_estimado",
+                    severity="fail",
+                    message=(
+                        f"NaN cost_usd in fonte {f.get('canal', '?')!r}"
+                    ),
+                )
+            )
+            continue
+        total += value
     if total > COST_CAP_USD:
-        return [
+        issues.append(
             Issue(
                 check="custo_estimado",
                 severity="fail",
                 message=f"custo total ${total} > cap ${COST_CAP_USD}",
             )
-        ]
-    return []
+        )
+    return issues
 
 
 def _check_idioma(voz: dict) -> list[Issue]:

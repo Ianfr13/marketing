@@ -311,6 +311,46 @@ def test_custo_exceeds_cap(tmp_path: Path) -> None:
 
 
 # ---------------------------------------------------------------------------
+# WR-04 regression: malformed cost_usd in fontes is a fail Issue,
+# not a silent zero
+# ---------------------------------------------------------------------------
+
+
+def test_wr04_non_numeric_cost_usd_emits_fail_issue(tmp_path: Path) -> None:
+    """A non-numeric cost_usd ('lots', list, dict) MUST surface as a fail
+    Issue. Previously it was swallowed and contributed 0 toward the total,
+    letting an attacker bypass the $25 cap by injecting garbage."""
+    ws = _bootstrap_workspace(tmp_path, "voz_cliente_valid")
+    voz_path = ws / "research" / "voz_cliente.yaml"
+    doc = yaml.safe_load(voz_path.read_text())
+    doc["fontes_pesquisadas"][0]["cost_usd"] = "lots"  # non-numeric
+    voz_path.write_text(yaml.safe_dump(doc, allow_unicode=True), encoding="utf-8")
+    issues, _ = vre.validate_research_external(ws)
+    custo_fails = [
+        i for i in issues
+        if i.check == "custo_estimado" and i.severity == "fail"
+    ]
+    assert custo_fails, "expected custo_estimado fail Issue for non-numeric cost"
+    assert "non-numeric" in custo_fails[0].message
+
+
+def test_wr04_nan_cost_usd_emits_fail_issue(tmp_path: Path) -> None:
+    """NaN parses through Decimal() but breaks arithmetic — MUST be a fail."""
+    ws = _bootstrap_workspace(tmp_path, "voz_cliente_valid")
+    voz_path = ws / "research" / "voz_cliente.yaml"
+    doc = yaml.safe_load(voz_path.read_text())
+    doc["fontes_pesquisadas"][0]["cost_usd"] = "NaN"
+    voz_path.write_text(yaml.safe_dump(doc, allow_unicode=True), encoding="utf-8")
+    issues, _ = vre.validate_research_external(ws)
+    custo_fails = [
+        i for i in issues
+        if i.check == "custo_estimado" and i.severity == "fail"
+    ]
+    assert custo_fails, "expected custo_estimado fail Issue for NaN cost"
+    assert "NaN" in custo_fails[0].message
+
+
+# ---------------------------------------------------------------------------
 # 14. Pure-Python — no LLM imports
 # ---------------------------------------------------------------------------
 
