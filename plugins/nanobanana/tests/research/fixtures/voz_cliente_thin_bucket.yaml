@@ -1,0 +1,1535 @@
+research_run_id: VR-2026-04-29-creatina-50plus
+research_data: '2026-04-29'
+pipeline_version: '1.0'
+cache_safe: true
+fontes_pesquisadas:
+- canal: reddit
+  apify_actor: trudax/reddit-scraper
+  run_id: act_run_001
+  n_brutos: 200
+  n_aceitos: 105
+  data: '2026-04-29T10:00:00Z'
+  cost_usd: 0.3
+  n_quotes_removidas_lgpd: 0
+- canal: reclame_aqui
+  apify_actor: viralanalyzer/reclameaqui-scraper
+  run_id: act_run_002
+  n_brutos: 100
+  n_aceitos: 0
+  data: '2026-04-29T10:30:00Z'
+  cost_usd: 2.5
+  n_quotes_removidas_lgpd: 3
+quotes_brutas:
+- id: Q001
+  texto: depois dos 50 fica difícil voltar a sentir energia mesmo treinando duro como antes
+  autor_origem: user_hash_0007
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 11
+  score_qualidade: 0.51
+  url_original: https://example.com/thread
+- id: Q002
+  texto: minha forca caiu muito e ate carregar sacola do mercado virou um sufoco diario para mim
+  autor_origem: user_hash_0014
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 12
+  score_qualidade: 0.52
+  url_original: https://example.com/thread
+- id: Q003
+  texto: acordo cansado todo dia mesmo dormindo oito horas e ja nao reconheco mais meu corpo
+  autor_origem: user_hash_0021
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 13
+  score_qualidade: 0.53
+  url_original: https://example.com/thread
+- id: Q004
+  texto: nao consigo subir escada sem sentir falta de ar e isso me deixa muito frustrado agora
+  autor_origem: user_hash_0028
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 14
+  score_qualidade: 0.54
+  url_original: https://example.com/thread
+- id: Q005
+  texto: sinto dor nas articulacoes que nao some com nada que eu ja tentei nesses ultimos anos
+  autor_origem: user_hash_0035
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 15
+  score_qualidade: 0.55
+  url_original: https://example.com/thread
+- id: Q006
+  texto: perdi massa muscular e nao sei mais como recuperar isso na minha idade atual de hoje
+  autor_origem: user_hash_0042
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 16
+  score_qualidade: 0.56
+  url_original: https://example.com/thread
+- id: Q007
+  texto: sinto que envelheci dez anos de uma hora pra outra sem nenhum motivo aparente real
+  autor_origem: user_hash_0049
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 17
+  score_qualidade: 0.57
+  url_original: https://example.com/thread
+- id: Q008
+  texto: ja nao tenho disposicao para brincar com meus netos como gostaria de poder fazer
+  autor_origem: user_hash_0056
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 18
+  score_qualidade: 0.58
+  url_original: https://example.com/thread
+- id: Q009
+  texto: minha memoria anda falhando e isso me preocupa muito quando esqueco coisas simples
+  autor_origem: user_hash_0063
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 19
+  score_qualidade: 0.59
+  url_original: https://example.com/thread
+- id: Q010
+  texto: perdi o tesao pela vida e nao sei mais o que fazer pra voltar a me sentir vivo de novo
+  autor_origem: user_hash_0070
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 20
+  score_qualidade: 0.6
+  url_original: https://example.com/thread
+- id: Q011
+  texto: sinto fraqueza nas pernas e parece que cada ano fica pior do que era no anterior
+  autor_origem: user_hash_0077
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 21
+  score_qualidade: 0.61
+  url_original: https://example.com/thread
+- id: Q012
+  texto: estou desanimado e cansado com facilidade mesmo nao fazendo grandes esforcos diarios
+  autor_origem: user_hash_0084
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 22
+  score_qualidade: 0.62
+  url_original: https://example.com/thread
+- id: Q013
+  texto: depois dos 50 fica difícil voltar a sentir energia mesmo treinando duro como antes
+  autor_origem: user_hash_0091
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 23
+  score_qualidade: 0.63
+  url_original: https://example.com/thread
+- id: Q014
+  texto: minha forca caiu muito e ate carregar sacola do mercado virou um sufoco diario para mim
+  autor_origem: user_hash_0098
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 24
+  score_qualidade: 0.64
+  url_original: https://example.com/thread
+- id: Q015
+  texto: acordo cansado todo dia mesmo dormindo oito horas e ja nao reconheco mais meu corpo
+  autor_origem: user_hash_0105
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 25
+  score_qualidade: 0.65
+  url_original: https://example.com/thread
+- id: Q016
+  texto: nao consigo subir escada sem sentir falta de ar e isso me deixa muito frustrado agora
+  autor_origem: user_hash_0112
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 26
+  score_qualidade: 0.66
+  url_original: https://example.com/thread
+- id: Q017
+  texto: sinto dor nas articulacoes que nao some com nada que eu ja tentei nesses ultimos anos
+  autor_origem: user_hash_0119
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 27
+  score_qualidade: 0.67
+  url_original: https://example.com/thread
+- id: Q018
+  texto: perdi massa muscular e nao sei mais como recuperar isso na minha idade atual de hoje
+  autor_origem: user_hash_0126
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 28
+  score_qualidade: 0.68
+  url_original: https://example.com/thread
+- id: Q019
+  texto: sinto que envelheci dez anos de uma hora pra outra sem nenhum motivo aparente real
+  autor_origem: user_hash_0133
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 29
+  score_qualidade: 0.69
+  url_original: https://example.com/thread
+- id: Q020
+  texto: ja nao tenho disposicao para brincar com meus netos como gostaria de poder fazer
+  autor_origem: user_hash_0140
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 30
+  score_qualidade: 0.7
+  url_original: https://example.com/thread
+- id: Q021
+  texto: minha memoria anda falhando e isso me preocupa muito quando esqueco coisas simples
+  autor_origem: user_hash_0147
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 31
+  score_qualidade: 0.71
+  url_original: https://example.com/thread
+- id: Q022
+  texto: perdi o tesao pela vida e nao sei mais o que fazer pra voltar a me sentir vivo de novo
+  autor_origem: user_hash_0154
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 32
+  score_qualidade: 0.72
+  url_original: https://example.com/thread
+- id: Q023
+  texto: sinto fraqueza nas pernas e parece que cada ano fica pior do que era no anterior
+  autor_origem: user_hash_0161
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 33
+  score_qualidade: 0.73
+  url_original: https://example.com/thread
+- id: Q024
+  texto: estou desanimado e cansado com facilidade mesmo nao fazendo grandes esforcos diarios
+  autor_origem: user_hash_0168
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 34
+  score_qualidade: 0.74
+  url_original: https://example.com/thread
+- id: Q025
+  texto: depois dos 50 fica difícil voltar a sentir energia mesmo treinando duro como antes
+  autor_origem: user_hash_0175
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 35
+  score_qualidade: 0.75
+  url_original: https://example.com/thread
+- id: Q026
+  texto: minha forca caiu muito e ate carregar sacola do mercado virou um sufoco diario para mim
+  autor_origem: user_hash_0182
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 36
+  score_qualidade: 0.76
+  url_original: https://example.com/thread
+- id: Q027
+  texto: acordo cansado todo dia mesmo dormindo oito horas e ja nao reconheco mais meu corpo
+  autor_origem: user_hash_0189
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 37
+  score_qualidade: 0.77
+  url_original: https://example.com/thread
+- id: Q028
+  texto: nao consigo subir escada sem sentir falta de ar e isso me deixa muito frustrado agora
+  autor_origem: user_hash_0196
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 38
+  score_qualidade: 0.78
+  url_original: https://example.com/thread
+- id: Q029
+  texto: sinto dor nas articulacoes que nao some com nada que eu ja tentei nesses ultimos anos
+  autor_origem: user_hash_0203
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 39
+  score_qualidade: 0.79
+  url_original: https://example.com/thread
+- id: Q030
+  texto: perdi massa muscular e nao sei mais como recuperar isso na minha idade atual de hoje
+  autor_origem: user_hash_0210
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 10
+  score_qualidade: 0.8
+  url_original: https://example.com/thread
+- id: Q031
+  texto: sinto que envelheci dez anos de uma hora pra outra sem nenhum motivo aparente real
+  autor_origem: user_hash_0217
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 11
+  score_qualidade: 0.81
+  url_original: https://example.com/thread
+- id: Q032
+  texto: ja nao tenho disposicao para brincar com meus netos como gostaria de poder fazer
+  autor_origem: user_hash_0224
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 12
+  score_qualidade: 0.82
+  url_original: https://example.com/thread
+- id: Q033
+  texto: minha memoria anda falhando e isso me preocupa muito quando esqueco coisas simples
+  autor_origem: user_hash_0231
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 13
+  score_qualidade: 0.83
+  url_original: https://example.com/thread
+- id: Q034
+  texto: perdi o tesao pela vida e nao sei mais o que fazer pra voltar a me sentir vivo de novo
+  autor_origem: user_hash_0238
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 14
+  score_qualidade: 0.84
+  url_original: https://example.com/thread
+- id: Q035
+  texto: sinto fraqueza nas pernas e parece que cada ano fica pior do que era no anterior
+  autor_origem: user_hash_0245
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 15
+  score_qualidade: 0.85
+  url_original: https://example.com/thread
+- id: Q036
+  texto: estou desanimado e cansado com facilidade mesmo nao fazendo grandes esforcos diarios
+  autor_origem: user_hash_0252
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 16
+  score_qualidade: 0.86
+  url_original: https://example.com/thread
+- id: Q037
+  texto: depois dos 50 fica difícil voltar a sentir energia mesmo treinando duro como antes
+  autor_origem: user_hash_0259
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 17
+  score_qualidade: 0.87
+  url_original: https://example.com/thread
+- id: Q038
+  texto: minha forca caiu muito e ate carregar sacola do mercado virou um sufoco diario para mim
+  autor_origem: user_hash_0266
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 18
+  score_qualidade: 0.88
+  url_original: https://example.com/thread
+- id: Q039
+  texto: acordo cansado todo dia mesmo dormindo oito horas e ja nao reconheco mais meu corpo
+  autor_origem: user_hash_0273
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 19
+  score_qualidade: 0.89
+  url_original: https://example.com/thread
+- id: Q040
+  texto: nao consigo subir escada sem sentir falta de ar e isso me deixa muito frustrado agora
+  autor_origem: user_hash_0280
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 20
+  score_qualidade: 0.9
+  url_original: https://example.com/thread
+- id: Q041
+  texto: sinto dor nas articulacoes que nao some com nada que eu ja tentei nesses ultimos anos
+  autor_origem: user_hash_0287
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 21
+  score_qualidade: 0.91
+  url_original: https://example.com/thread
+- id: Q042
+  texto: perdi massa muscular e nao sei mais como recuperar isso na minha idade atual de hoje
+  autor_origem: user_hash_0294
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 22
+  score_qualidade: 0.92
+  url_original: https://example.com/thread
+- id: Q043
+  texto: sinto que envelheci dez anos de uma hora pra outra sem nenhum motivo aparente real
+  autor_origem: user_hash_0301
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 23
+  score_qualidade: 0.93
+  url_original: https://example.com/thread
+- id: Q044
+  texto: ja nao tenho disposicao para brincar com meus netos como gostaria de poder fazer
+  autor_origem: user_hash_0308
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 24
+  score_qualidade: 0.94
+  url_original: https://example.com/thread
+- id: Q045
+  texto: minha memoria anda falhando e isso me preocupa muito quando esqueco coisas simples
+  autor_origem: user_hash_0315
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 25
+  score_qualidade: 0.95
+  url_original: https://example.com/thread
+- id: Q046
+  texto: perdi o tesao pela vida e nao sei mais o que fazer pra voltar a me sentir vivo de novo
+  autor_origem: user_hash_0322
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 26
+  score_qualidade: 0.96
+  url_original: https://example.com/thread
+- id: Q047
+  texto: sinto fraqueza nas pernas e parece que cada ano fica pior do que era no anterior
+  autor_origem: user_hash_0329
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 27
+  score_qualidade: 0.97
+  url_original: https://example.com/thread
+- id: Q048
+  texto: estou desanimado e cansado com facilidade mesmo nao fazendo grandes esforcos diarios
+  autor_origem: user_hash_0336
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 28
+  score_qualidade: 0.98
+  url_original: https://example.com/thread
+- id: Q049
+  texto: depois dos 50 fica difícil voltar a sentir energia mesmo treinando duro como antes
+  autor_origem: user_hash_0343
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 29
+  score_qualidade: 0.99
+  url_original: https://example.com/thread
+- id: Q050
+  texto: minha forca caiu muito e ate carregar sacola do mercado virou um sufoco diario para mim
+  autor_origem: user_hash_0350
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: dor
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 30
+  score_qualidade: 0.5
+  url_original: https://example.com/thread
+- id: Q051
+  texto: queria voltar a ter aquela energia que eu tinha quando jovem para curtir minha familia
+  autor_origem: user_hash_0357
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: desejo
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 31
+  score_qualidade: 0.51
+  url_original: https://example.com/thread
+- id: Q052
+  texto: sonho em poder caminhar todo dia sem sentir cansaco extremo logo nos primeiros minutos
+  autor_origem: user_hash_0364
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: desejo
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 32
+  score_qualidade: 0.52
+  url_original: https://example.com/thread
+- id: Q053
+  texto: quero viver bem ate os noventa anos e ainda jogar bola com os netos no quintal
+  autor_origem: user_hash_0371
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: desejo
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 33
+  score_qualidade: 0.53
+  url_original: https://example.com/thread
+- id: Q054
+  texto: gostaria de me sentir forte de novo para fazer trilhas como eu fazia faz uns anos
+  autor_origem: user_hash_0378
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: desejo
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 34
+  score_qualidade: 0.54
+  url_original: https://example.com/thread
+- id: Q055
+  texto: queria voltar a dormir bem e acordar com disposicao real para enfrentar o dia inteiro
+  autor_origem: user_hash_0385
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: desejo
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 35
+  score_qualidade: 0.55
+  url_original: https://example.com/thread
+- id: Q056
+  texto: ja tentei mil suplementos e nenhum deu resultado real entao por que esse seria diferente
+  autor_origem: user_hash_0392
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: objecao
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 36
+  score_qualidade: 0.56
+  url_original: https://example.com/thread
+- id: Q057
+  texto: tenho medo de tomar coisa nova e ter efeito colateral no figado ou nos rins agora
+  autor_origem: user_hash_0399
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: objecao
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 37
+  score_qualidade: 0.57
+  url_original: https://example.com/thread
+- id: Q058
+  texto: esses produtos sao muito caros pra quem vive de aposentadoria como eu vivo hoje
+  autor_origem: user_hash_0406
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: objecao
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 38
+  score_qualidade: 0.58
+  url_original: https://example.com/thread
+- id: Q059
+  texto: nao confio em propaganda da internet promete muito e na pratica raramente funciona
+  autor_origem: user_hash_0413
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: objecao
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 39
+  score_qualidade: 0.59
+  url_original: https://example.com/thread
+- id: Q060
+  texto: meu medico nao recomendou nenhum suplemento entao prefiro nao arriscar por conta
+  autor_origem: user_hash_0420
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: objecao
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 10
+  score_qualidade: 0.6
+  url_original: https://example.com/thread
+- id: Q061
+  texto: fiquei com vergonha de comprar algo que parece coisa de academia para jovem garoto
+  autor_origem: user_hash_0427
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: objecao
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 11
+  score_qualidade: 0.61
+  url_original: https://example.com/thread
+- id: Q062
+  texto: ja gastei muito dinheiro com chas e tudo mais e nada nunca trouxe resultado real
+  autor_origem: user_hash_0434
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: objecao
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 12
+  score_qualidade: 0.62
+  url_original: https://example.com/thread
+- id: Q063
+  texto: tenho receio de criar dependencia desse tipo de produto sem saber o que acontece
+  autor_origem: user_hash_0441
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: objecao
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 13
+  score_qualidade: 0.63
+  url_original: https://example.com/thread
+- id: Q064
+  texto: nao sei se posso tomar junto com meus remedios da pressao alta sem causar problema
+  autor_origem: user_hash_0448
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: objecao
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 14
+  score_qualidade: 0.64
+  url_original: https://example.com/thread
+- id: Q065
+  texto: duvido muito que algo natural possa resolver o que so o tempo poderia talvez resolver
+  autor_origem: user_hash_0455
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: objecao
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 15
+  score_qualidade: 0.65
+  url_original: https://example.com/thread
+- id: Q066
+  texto: ja li sobre creatina e dizem que faz mal pro rim entao prefiro ficar bem longe disso
+  autor_origem: user_hash_0462
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: objecao
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 16
+  score_qualidade: 0.66
+  url_original: https://example.com/thread
+- id: Q067
+  texto: esse produto nao tem registro na anvisa entao nao tem como confiar mesmo nele agora
+  autor_origem: user_hash_0469
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: objecao
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 17
+  score_qualidade: 0.67
+  url_original: https://example.com/thread
+- id: Q068
+  texto: ja tentei mil suplementos e nenhum deu resultado real entao por que esse seria diferente
+  autor_origem: user_hash_0476
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: objecao
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 18
+  score_qualidade: 0.68
+  url_original: https://example.com/thread
+- id: Q069
+  texto: tenho medo de tomar coisa nova e ter efeito colateral no figado ou nos rins agora
+  autor_origem: user_hash_0483
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: objecao
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 19
+  score_qualidade: 0.69
+  url_original: https://example.com/thread
+- id: Q070
+  texto: esses produtos sao muito caros pra quem vive de aposentadoria como eu vivo hoje
+  autor_origem: user_hash_0490
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: objecao
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 20
+  score_qualidade: 0.7
+  url_original: https://example.com/thread
+- id: Q071
+  texto: nao confio em propaganda da internet promete muito e na pratica raramente funciona
+  autor_origem: user_hash_0497
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: objecao
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 21
+  score_qualidade: 0.71
+  url_original: https://example.com/thread
+- id: Q072
+  texto: meu medico nao recomendou nenhum suplemento entao prefiro nao arriscar por conta
+  autor_origem: user_hash_0504
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: objecao
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 22
+  score_qualidade: 0.72
+  url_original: https://example.com/thread
+- id: Q073
+  texto: fiquei com vergonha de comprar algo que parece coisa de academia para jovem garoto
+  autor_origem: user_hash_0511
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: objecao
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 23
+  score_qualidade: 0.73
+  url_original: https://example.com/thread
+- id: Q074
+  texto: ja gastei muito dinheiro com chas e tudo mais e nada nunca trouxe resultado real
+  autor_origem: user_hash_0518
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: objecao
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 24
+  score_qualidade: 0.74
+  url_original: https://example.com/thread
+- id: Q075
+  texto: tenho receio de criar dependencia desse tipo de produto sem saber o que acontece
+  autor_origem: user_hash_0525
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: objecao
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 25
+  score_qualidade: 0.75
+  url_original: https://example.com/thread
+- id: Q076
+  texto: nao sei se posso tomar junto com meus remedios da pressao alta sem causar problema
+  autor_origem: user_hash_0532
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: objecao
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 26
+  score_qualidade: 0.76
+  url_original: https://example.com/thread
+- id: Q077
+  texto: duvido muito que algo natural possa resolver o que so o tempo poderia talvez resolver
+  autor_origem: user_hash_0539
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: objecao
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 27
+  score_qualidade: 0.77
+  url_original: https://example.com/thread
+- id: Q078
+  texto: ja li sobre creatina e dizem que faz mal pro rim entao prefiro ficar bem longe disso
+  autor_origem: user_hash_0546
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: objecao
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 28
+  score_qualidade: 0.78
+  url_original: https://example.com/thread
+- id: Q079
+  texto: esse produto nao tem registro na anvisa entao nao tem como confiar mesmo nele agora
+  autor_origem: user_hash_0553
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: objecao
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 29
+  score_qualidade: 0.79
+  url_original: https://example.com/thread
+- id: Q080
+  texto: tomo ha tres meses e ja sinto diferenca real na disposicao do dia a dia inteiro
+  autor_origem: user_hash_0560
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: prova-social
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 30
+  score_qualidade: 0.8
+  url_original: https://example.com/thread
+- id: Q081
+  texto: minha esposa que tem sessenta anos comecou a tomar e voltou a fazer caminhada diaria
+  autor_origem: user_hash_0567
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: prova-social
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 31
+  score_qualidade: 0.81
+  url_original: https://example.com/thread
+- id: Q082
+  texto: recomendei pra dois amigos meus e os dois tambem voltaram a treinar com gosto agora
+  autor_origem: user_hash_0574
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: prova-social
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 32
+  score_qualidade: 0.82
+  url_original: https://example.com/thread
+- id: Q083
+  texto: vi um video de uma senhora de setenta anos que voltou a malhar depois de anos parada
+  autor_origem: user_hash_0581
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: prova-social
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 33
+  score_qualidade: 0.83
+  url_original: https://example.com/thread
+- id: Q084
+  texto: meu pai de oitenta e cinco toma e ate o medico dele aprovou no ultimo exame de rotina
+  autor_origem: user_hash_0588
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: prova-social
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 34
+  score_qualidade: 0.84
+  url_original: https://example.com/thread
+- id: Q085
+  texto: uma vizinha minha disse que voltou a dormir bem depois de comecar com esse suplemento
+  autor_origem: user_hash_0595
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: prova-social
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 35
+  score_qualidade: 0.85
+  url_original: https://example.com/thread
+- id: Q086
+  texto: ja perdi cinco quilos e ganhei massa magra desde que comecei a tomar regularmente
+  autor_origem: user_hash_0602
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: prova-social
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 36
+  score_qualidade: 0.86
+  url_original: https://example.com/thread
+- id: Q087
+  texto: tem um cara la na academia que tem setenta e treina pesado todo dia sem dor nenhuma
+  autor_origem: user_hash_0609
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: prova-social
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 37
+  score_qualidade: 0.87
+  url_original: https://example.com/thread
+- id: Q088
+  texto: minha mae diz que melhorou muito a memoria depois de comecar a tomar todo dia certinho
+  autor_origem: user_hash_0616
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: prova-social
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 38
+  score_qualidade: 0.88
+  url_original: https://example.com/thread
+- id: Q089
+  texto: ja vi resenhas de varios medicos brasileiros falando bem desse tipo de suplementacao
+  autor_origem: user_hash_0623
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: prova-social
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 39
+  score_qualidade: 0.89
+  url_original: https://example.com/thread
+- id: Q090
+  texto: voltei a ter ereccoes matinais como antes e isso nao acontecia havia muitos anos atras
+  autor_origem: user_hash_0630
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: prova-social
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 10
+  score_qualidade: 0.9
+  url_original: https://example.com/thread
+- id: Q091
+  texto: meu colega de trabalho indicou e ja completei o segundo mes sentindo muita diferenca
+  autor_origem: user_hash_0637
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: prova-social
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 11
+  score_qualidade: 0.91
+  url_original: https://example.com/thread
+- id: Q092
+  texto: tomo ha tres meses e ja sinto diferenca real na disposicao do dia a dia inteiro
+  autor_origem: user_hash_0644
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: prova-social
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 12
+  score_qualidade: 0.92
+  url_original: https://example.com/thread
+- id: Q093
+  texto: minha esposa que tem sessenta anos comecou a tomar e voltou a fazer caminhada diaria
+  autor_origem: user_hash_0651
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: prova-social
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 13
+  score_qualidade: 0.93
+  url_original: https://example.com/thread
+- id: Q094
+  texto: acho que so academia adianta nessa idade nada de poder resolver com pozinho magico
+  autor_origem: user_hash_0658
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: mito
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 14
+  score_qualidade: 0.94
+  url_original: https://example.com/thread
+- id: Q095
+  texto: se fosse bom mesmo todo medico ja estaria receitando isso pra todo paciente seu velho
+  autor_origem: user_hash_0665
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: mito
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 15
+  score_qualidade: 0.95
+  url_original: https://example.com/thread
+- id: Q096
+  texto: essas coisas so funcionam pros mais novos com meus sessenta anos ja era tarde demais
+  autor_origem: user_hash_0672
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: mito
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 16
+  score_qualidade: 0.96
+  url_original: https://example.com/thread
+- id: Q097
+  texto: creatina engorda e retem muito liquido e fica todo inchado por tempo que ninguem quer
+  autor_origem: user_hash_0679
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: mito
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 17
+  score_qualidade: 0.97
+  url_original: https://example.com/thread
+- id: Q098
+  texto: nao adianta tomar suplemento se nao faz exercicio entao prefiro continuar parado mesmo
+  autor_origem: user_hash_0686
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: mito
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 18
+  score_qualidade: 0.98
+  url_original: https://example.com/thread
+- id: Q099
+  texto: essas vitaminas modernas todas dao cancer no longo prazo segundo um amigo me disse
+  autor_origem: user_hash_0693
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: mito
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 19
+  score_qualidade: 0.99
+  url_original: https://example.com/thread
+- id: Q100
+  texto: homem de minha idade nao precisa cuidar do corpo igual mulher mais nova faz hoje
+  autor_origem: user_hash_0700
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: mito
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 20
+  score_qualidade: 0.5
+  url_original: https://example.com/thread
+- id: Q101
+  texto: se eu cuidar demais da saude vou virar maniaco e parar de aproveitar a vida real
+  autor_origem: user_hash_0707
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: mito
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 21
+  score_qualidade: 0.51
+  url_original: https://example.com/thread
+- id: Q102
+  texto: qualquer suplemento natural ou nao acaba sobrecarregando o figado mais cedo ou tarde
+  autor_origem: user_hash_0714
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: mito
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 22
+  score_qualidade: 0.52
+  url_original: https://example.com/thread
+- id: Q103
+  texto: isso e coisa de marketing pra tirar dinheiro de aposentado igual eu nao caio nessa
+  autor_origem: user_hash_0721
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: mito
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 23
+  score_qualidade: 0.53
+  url_original: https://example.com/thread
+- id: Q104
+  texto: comer arroz com feijao todo dia ja basta meus avos viveram noventa anos so com isso
+  autor_origem: user_hash_0728
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: mito
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 24
+  score_qualidade: 0.54
+  url_original: https://example.com/thread
+- id: Q105
+  texto: no meu tempo nao tinha nada disso e a gente vivia bem entao nao preciso disso agora
+  autor_origem: user_hash_0735
+  contexto: reddit_thread_50plus_creatine_2026
+  sentimento: mito
+  tags:
+  - energia
+  - 50plus
+  - creatina
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 25
+  score_qualidade: 0.55
+  url_original: https://example.com/thread
+vocabulario:
+  in:
+  - energia
+  - vigor
+  - disposicao
+  - forca
+  - massa magra
+  - envelhecer bem
+  - longevidade
+  - ativo
+  - movimento
+  - saude
+  - qualidade de vida
+  out:
+  - anabolizante
+  - bombado
+  - marombeiro
+metaforas_recorrentes:
+- voltar a ter vinte anos
+- carro velho que volta a ligar
+- bateria que recarregou
+objecoes_mapeadas:
+- id: O01
+  objecao: tenho medo de efeito colateral no rim
+  frequencia: 12
+  fontes:
+  - reclame_aqui
+  - reddit
+  refutacao_publica: Estudos longitudinais mostram seguranca em adultos saudaveis.
+  quotes_relacionadas:
+  - Q001
+  - Q002
+  dificuldade_vencer: 3
+competidores_atacaveis:
+- nome: Marca X Power
+  rating_externo: 3.2
+  pontos_fracos:
+  - tema: sabor ruim
+    frequencia: 14
+  - tema: demora pra entregar
+    frequencia: 11
+  angulo_atacavel: atacar sabor agradavel + entrega rapida
+  fonte_url: https://example.com/competitor

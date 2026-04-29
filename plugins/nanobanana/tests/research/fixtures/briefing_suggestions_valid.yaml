@@ -1,0 +1,38 @@
+funil_sugerido: mofu
+estagio_consciencia: problem-aware
+tom_sugerido:
+  primario: honesto-direto
+  racional: publico 50+ rejeita marketing exagerado
+publico_sugerido:
+  perfil: homens 55-70 que queriam recuperar disposicao
+  dores_top:
+  - fadiga
+  - perda de massa
+  desejos_top:
+  - energia
+  - longevidade
+  objecoes_top:
+  - medo de efeito colateral
+personas_sugeridas:
+- id: P01
+  nome: Joao 62
+  arquetipo: aposentado-ativo
+  pct_audiencia: 60
+  quotes_relacionadas:
+  - Q001
+  - Q002
+  - Q003
+  - Q004
+  - Q005
+  - Q006
+  - Q007
+  - Q008
+  - Q009
+  - Q010
+  - Q011
+  - Q012
+sofisticacao_sugerida:
+  nivel: 3
+  racional: categoria conhecida mas com claims novos
+alertas:
+- evitar termos academia-jovem
