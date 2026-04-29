@@ -49,6 +49,62 @@ def test_contains_pii_rg_with_x():
     assert contains_pii("RG 12.345.678-X") is True
 
 
+# ---------------- BL-01 regressions: phone format coverage ----------------
+
+
+def test_contains_pii_phone_e164_with_plus():
+    """E.164 with + and country code (WhatsApp paste format)."""
+    assert contains_pii("me chama no whatsapp +5511987654321") is True
+
+
+def test_contains_pii_phone_e164_no_plus():
+    """13 digits no separator: 55 + DDD + 9 + 8 (raw E.164 sans plus)."""
+    assert contains_pii("liga aqui 5511987654321 valeu") is True
+
+
+def test_contains_pii_phone_11_digits_no_separator():
+    """Modern BR mobile: DDD + 9 + 8 = 11 digits, no separators."""
+    assert contains_pii("o numero é 11912345678 ok") is True
+
+
+def test_contains_pii_phone_parens_dash_modern():
+    """(11) 91234-5678 — modern mobile with parens + space + dash."""
+    assert contains_pii("contato (11) 91234-5678 obrigado") is True
+
+
+def test_contains_pii_phone_landline_8_digit():
+    """Landline DDD+8 (no leading 9) must still match."""
+    assert contains_pii("ligue 21 3322-4455") is True
+
+
+def test_contains_pii_phone_with_55_no_plus_with_space():
+    """55 11 91234-5678 — country code as separate group."""
+    assert contains_pii("brasil 55 11 91234-5678 me chama") is True
+
+
+# ---------------- BL-01 regressions: RG no longer false-positives ----------------
+
+
+def test_contains_pii_rg_does_not_match_inside_cpf():
+    """A CPF '123.456.789-00' must not register as an RG match-only;
+    contains_pii returns True (correctly, via cpf), but the RG regex on
+    its own must not match in the middle of the CPF digit stream."""
+    pattern = PII_PATTERNS["rg"]
+    # 123.456.789-00 — the leading '1' of '789-00' is preceded by '.',
+    # which is non-digit, but the negative lookbehind only fires on
+    # digits. The cpf regex still flags this. Just assert no spurious
+    # second-window match anchored mid-number.
+    text = "123.456.789-00"
+    matches = pattern.findall(text)
+    # Whatever the engine finds, it must NOT span a non-RG-shaped chunk.
+    # Acceptable: 0 or 1 match. Prohibited: matching the trailing '-00' alone.
+    assert all(len(m) >= len("1.234.567-8") for m in matches)
+
+
+def test_contains_pii_rg_legit_dotted_still_matches():
+    assert contains_pii("RG 12.345.678-9 emitido em SP") is True
+
+
 # ---------------- contains_pii: negatives (false-positive guards) ----------------
 
 

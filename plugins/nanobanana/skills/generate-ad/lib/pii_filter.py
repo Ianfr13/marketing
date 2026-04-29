@@ -30,8 +30,24 @@ from typing import Tuple
 PII_PATTERNS: dict[str, re.Pattern[str]] = {
     "cpf": re.compile(r"\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b"),
     "email": re.compile(r"[\w._-]+@[\w.-]+\.\w{2,}"),
-    "phone": re.compile(r"\b\(?\d{2}\)?\s?9?\d{4}-?\d{4}\b"),
-    "rg": re.compile(r"\b\d{1,2}\.\d{3}\.\d{3}-?[\dXx]\b"),
+    # Phone (BL-01): explicit alternation to cover
+    #   (a) E.164 with optional +55 country code,
+    #   (b) DDD+9+8 mobile (modern 11-digit BR mobile),
+    #   (c) DDD+8 landline,
+    # with or without parens/space/hyphen separators. Negative lookahead
+    # `(?!\d)` refuses trailing digits so 13+-digit numeric runs don't get
+    # silently truncated and matched on a sub-window.
+    "phone": re.compile(
+        r"(?<!\d)"                  # no leading digit (avoid mid-number match)
+        r"(?:\+?55[\s-]?)?"         # optional country code +55 / 55
+        r"\(?\d{2}\)?[\s-]?"        # DDD with optional parens/space/hyphen
+        r"9?\d{4}[\s-]?\d{4}"       # 9-prefix optional, then 8 digits
+        r"(?!\d)"                   # no trailing digit
+    ),
+    # RG (BL-01): require dotted form; reject if preceding char is a digit
+    # (avoids overlap-driven false-positives where the regex eats only part
+    # of an 11-digit run that does not actually look like an RG).
+    "rg": re.compile(r"(?<!\d)\d{1,2}\.\d{3}\.\d{3}-?[\dXx]\b"),
 }
 
 
