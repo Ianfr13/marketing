@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://douravita.com.br/schemas/research_global.schema.json",
+  "title": "references/research_global/<slug>.yaml — global research cache",
+  "description": "Cache global por nicho (D5-13). Espelha voz_cliente.schema.json mas adiciona cache_validade + campanhas_anteriores e CONST-LOCKS cache_safe=true (research_cache.save() recusa qualquer outra coisa; D5-13). Strictness: Draft 2020-12 + additionalProperties:false everywhere (D-043 r2).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "research_run_id",
+    "research_data",
+    "pipeline_version",
+    "cache_safe",
+    "cache_validade",
+    "fontes_pesquisadas",
+    "quotes_brutas",
+    "vocabulario",
+    "metaforas_recorrentes",
+    "objecoes_mapeadas",
+    "competidores_atacaveis"
+  ],
+  "properties": {
+    "research_run_id": {
+      "type": "string",
+      "pattern": "^VR-\\d{4}-\\d{2}-\\d{2}-[a-z0-9-]+$"
+    },
+    "research_data": {
+      "type": "string",
+      "format": "date"
+    },
+    "pipeline_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+$"
+    },
+    "cache_safe": {
+      "type": "boolean",
+      "const": true,
+      "description": "D5-13: cache global MUST always be safe. const true makes the schema reject false at validate time, not just at save time."
+    },
+    "cache_validade": {
+      "type": "string",
+      "format": "date",
+      "description": "ISO date when this cache entry expires. research_cache.is_valid() compares to today."
+    },
+    "campanhas_anteriores": {
+      "type": "array",
+      "default": [],
+      "description": "Spec §10: campanhas que já consumiram este cache (research_run_id + data). Permite herança de vocabulário comportamental.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["research_run_id", "data"],
+        "properties": {
+          "research_run_id": {
+            "type": "string",
+            "pattern": "^VR-\\d{4}-\\d{2}-\\d{2}-[a-z0-9-]+$"
+          },
+          "data": {"type": "string", "format": "date"},
+          "campanha_slug": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"}
+        }
+      }
+    },
+    "fontes_pesquisadas": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["canal", "apify_actor", "n_brutos", "n_aceitos", "data", "cost_usd"],
+        "properties": {
+          "canal": {
+            "type": "string",
+            "enum": [
+              "reddit",
+              "youtube",
+              "tiktok",
+              "instagram",
+              "mercado_livre",
+              "amazon",
+              "amazon_br",
+              "amazon_us",
+              "magalu",
+              "shopee",
+              "reclame_aqui",
+              "google_maps"
+            ]
+          },
+          "apify_actor": {"type": "string", "minLength": 1},
+          "run_id": {"type": "string"},
+          "n_brutos": {"type": "integer", "minimum": 0},
+          "n_aceitos": {"type": "integer", "minimum": 0},
+          "data": {"type": "string", "format": "date-time"},
+          "cost_usd": {"type": "number", "minimum": 0},
+          "cache_origem": {"type": ["string", "null"]},
+          "n_quotes_removidas_lgpd": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "quotes_brutas": {
+      "type": "array",
+      "minItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "texto",
+          "autor_origem",
+          "contexto",
+          "sentimento",
+          "tags",
+          "uso_permitido",
+          "verificavel",
+          "engagement",
+          "score_qualidade",
+          "url_original"
+        ],
+        "properties": {
+          "id": {"type": "string", "pattern": "^Q\\d+$"},
+          "texto": {"type": "string", "minLength": 40, "maxLength": 2000},
+          "autor_origem": {"type": "string"},
+          "contexto": {"type": "string"},
+          "sentimento": {
+            "type": "string",
+            "enum": ["dor", "desejo", "objecao", "prova-social", "mito"]
+          },
+          "tags": {"type": "array", "items": {"type": "string"}},
+          "uso_permitido": {"type": "string", "enum": ["verbatim", "parafraseado"]},
+          "verificavel": {"type": "boolean"},
+          "engagement": {"type": "integer", "minimum": 0},
+          "score_qualidade": {"type": "number", "minimum": 0, "maximum": 1},
+          "url_original": {"type": "string"}
+        }
+      }
+    },
+    "vocabulario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["in", "out"],
+      "properties": {
+        "in": {
+          "type": "array",
+          "minItems": 10,
+          "items": {"type": "string"}
+        },
+        "out": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "metaforas_recorrentes": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "objecoes_mapeadas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "objecao", "frequencia", "fontes", "quotes_relacionadas", "dificuldade_vencer"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^O\\d+$"},
+          "objecao": {"type": "string"},
+          "frequencia": {"type": "integer", "minimum": 1},
+          "fontes": {"type": "array", "items": {"type": "string"}},
+          "refutacao_publica": {"type": "string"},
+          "quotes_relacionadas": {
+            "type": "array",
+            "items": {"type": "string", "pattern": "^Q\\d+$"}
+          },
+          "dificuldade_vencer": {"type": "integer", "minimum": 1, "maximum": 5}
+        }
+      }
+    },
+    "competidores_atacaveis": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["nome", "rating_externo", "pontos_fracos", "angulo_atacavel"],
+        "properties": {
+          "nome": {"type": "string"},
+          "rating_externo": {"type": "number"},
+          "pontos_fracos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["tema", "frequencia"],
+              "properties": {
+                "tema": {"type": "string"},
+                "frequencia": {"type": "integer", "minimum": 1}
+              }
+            }
+          },
+          "angulo_atacavel": {"type": "string"},
+          "fonte_url": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}
