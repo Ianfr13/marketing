@@ -97,7 +97,17 @@ restam para esta milestone.
   4. Cache hit (<90 dias) em `references/research_global/<nicho-slug>.yaml` reutiliza sem re-scrape; quotes Reddit/YouTube/TikTok armazenadas só com hash do username; CPF/RG/email/phone strip-aplicado em quotes Reclame Aqui antes de gravar (CON-lgpd)
   5. Dedup cosine ≥0.92 via Gemini embedding-004 (D-009 confirmado); langdetect dropa quotes não-PT; PT-PT flagged mas mantido (CON-pt-br-only)
   6. `validate_research_external.py` re-roda checks que o subagente auto-validou; discrepância >15% loga e re-invoca
-**Plans**: TBD
+**Plans**: 9 plans
+Plans:
+- [ ] 05-01-PLAN.md — lib/pii_filter.py + lib/secrets.py + .env.example (LGPD + REQ-secrets-management)
+- [ ] 05-02-PLAN.md — lib/research_sources.py (Apify actors locked) + 3 JSON schemas (voz_cliente, briefing_suggestions, research_global)
+- [ ] 05-03-PLAN.md — tests/research/conftest.py with MockApifyClient + MockGeminiClient + 7 fixture JSONs
+- [ ] 05-04-PLAN.md — lib/research_cache.py (90-day TTL + cache_safe gate + symlink trust-root)
+- [ ] 05-05-PLAN.md — scripts/research_voice.py (Apify orchestration, parallel, hash_username, PII strip)
+- [ ] 05-06-PLAN.md — scripts/classify_quotes.py (Gemini embed+classify+dedup ≥0.92 + langdetect)
+- [ ] 05-07-PLAN.md — scripts/validate_research_external.py (10 self-validation checks, Python-pure)
+- [ ] 05-08-PLAN.md — agents/voice-researcher.md (subagent system prompt synthesizing spec)
+- [ ] 05-09-PLAN.md — scripts/run_research_agent.py + e2e test (orchestrator entry point)
 
 ### Phase 6: copy-writer subagent
 **Goal**: Operator roda `/generate-ad copy "<slug>"` e recebe `copy_bank.yaml` (com N candidates por célula da matriz `persona × hook × framework × formato_familia × placement`) + `copy_bank.review.md` (mockups ASCII para review humano). Cada candidate tem rastreabilidade obrigatória, zero claims proibidos, e PT-BR limpo. Defesa em 4 camadas contra prompt injection ativa.
@@ -168,7 +178,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 2. Foundation Remediation | 0/0 | Landed pre-roadmap | pre-2026-04-29 |
 | 3. Deterministic Pipeline | 0/0 | Landed pre-roadmap | pre-2026-04-29 |
 | 4. Pipeline Hardening | 0/0 | Landed pre-roadmap | 2026-04-29 (commit c74d0c1) |
-| 5. voice-researcher subagent | 0/TBD | Not started | - |
+| 5. voice-researcher subagent | 0/9 | Not started | - |
 | 6. copy-writer subagent | 0/TBD | Not started | - |
 | 7. design-writer subagent | 0/TBD | Not started | - |
 | 8. End-to-end orchestration | 0/TBD | Not started | - |
