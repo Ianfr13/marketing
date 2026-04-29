@@ -41,8 +41,9 @@ import argparse
 import json
 import sys
 import time
+import traceback
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any, Callable, Optional
 
@@ -92,6 +93,19 @@ EXIT_OK: int = 0
 EXIT_RUNTIME: int = 1
 EXIT_MISSING: int = 2
 EXIT_BUDGET: int = 3
+
+# BL-02: per-call cost ceiling (defense in depth before guard.charge).
+# No single Apify run for any of the supported channels should ever exceed
+# this — the table in lib.research_sources tops out around $1.50/run on the
+# `deep` profile. $10 is a generous ceiling that still catches any
+# inflated/spoofed cost_usd well before the $25 hard cap is at risk.
+SINGLE_CALL_MAX_USD: Decimal = Decimal("10.00")
+
+
+class BudgetSanityError(ValueError):
+    """Raised when an actor reports a cost outside the [0, SINGLE_CALL_MAX_USD]
+    sanity envelope — the value is refused and never forwarded to
+    SyncExternalGuard.charge. Surfaced as exit 1 (runtime) by main()."""
 
 
 # ---------------------------------------------------------------------------
@@ -236,11 +250,63 @@ def run_apify_scrape(
     # Cost determination — prefer the actor-reported cost_usd, fall back to
     # the ACTOR_COMPUTE_UNITS × $0.10/unit heuristic that mirrors Apify's
     # billing surface.
+    #
+    # BL-02 hardening: the value is treated as untrusted input. We coerce to
+    # Decimal carefully (rejecting non-numeric / NaN), require [0,
+    # SINGLE_CALL_MAX_USD] bounds, and emit a `cost_sanity_violation` audit
+    # event when the actor reports something out of envelope. Without this
+    # check a negative cost would credit the budget and an inflated cost
+    # could exhaust it, in either case bypassing the $25 hard cap that
+    # SyncExternalGuard.charge enforces.
     cost_raw = run.get("cost_usd")
     if cost_raw is None:
         units = run.get("usage", {}).get("ACTOR_COMPUTE_UNITS", 0)
+        if not isinstance(units, (int, float)) or units < 0:
+            units = 0
         cost_raw = Decimal(str(units)) * Decimal("0.10")
-    cost = cost_raw if isinstance(cost_raw, Decimal) else Decimal(str(cost_raw))
+    elif isinstance(cost_raw, Decimal):
+        pass
+    else:
+        try:
+            cost_raw = Decimal(str(cost_raw))
+        except (InvalidOperation, TypeError, ValueError) as exc:
+            log_event(workspace, phase="research",
+                      event="cost_sanity_violation", trace_id=trace_id,
+                      canal=canal, reason="non_numeric",
+                      reported=repr(run.get("cost_usd")))
+            raise BudgetSanityError(
+                f"actor {actor_id} returned non-numeric cost_usd "
+                f"{run.get('cost_usd')!r}: {exc}"
+            ) from exc
+
+    # NaN check — Decimal('NaN') is_nan() and would silently pass < / >.
+    if cost_raw.is_nan() if hasattr(cost_raw, "is_nan") else False:
+        log_event(workspace, phase="research",
+                  event="cost_sanity_violation", trace_id=trace_id,
+                  canal=canal, reason="nan",
+                  reported=repr(run.get("cost_usd")))
+        raise BudgetSanityError(
+            f"actor {actor_id} returned NaN cost_usd"
+        )
+    if cost_raw < 0:
+        log_event(workspace, phase="research",
+                  event="cost_sanity_violation", trace_id=trace_id,
+                  canal=canal, reason="negative",
+                  reported=str(cost_raw))
+        raise BudgetSanityError(
+            f"actor {actor_id} returned negative cost_usd {cost_raw}"
+        )
+    if cost_raw > SINGLE_CALL_MAX_USD:
+        log_event(workspace, phase="research",
+                  event="cost_sanity_violation", trace_id=trace_id,
+                  canal=canal, reason="exceeds_ceiling",
+                  reported=str(cost_raw),
+                  ceiling=str(SINGLE_CALL_MAX_USD))
+        raise BudgetSanityError(
+            f"actor {actor_id} reported cost_usd {cost_raw} > "
+            f"per-call ceiling {SINGLE_CALL_MAX_USD}; refuse to charge"
+        )
+    cost = cost_raw
 
     guard.charge(provider="apify", amount_usd=cost,
                  phase="phase_1_research", trace_id=trace_id)
@@ -378,33 +444,60 @@ def main(
         return EXIT_OK
 
     # 5. Run all pending channels in parallel, capped at APIFY_CONCURRENCY_CAP.
+    #
+    # WR-01: any worker exception cancels still-pending futures so siblings
+    # don't keep charging the budget after the orchestrator has decided to
+    # fail. Budget/breaker errors abort hard (exit 3); BudgetSanityError
+    # (BL-02) and any other runtime error are logged with a full traceback
+    # to research.jsonl and exit 1. The first exception wins; subsequent
+    # ones are suppressed but not lost (the breaker / per-canal log retains
+    # them).
     max_workers = min(APIFY_CONCURRENCY_CAP, len(pending))
-    try:
-        with ThreadPoolExecutor(max_workers=max_workers) as ex:
-            futs = {
-                ex.submit(
-                    run_apify_scrape, workspace, canal, profundidade,
-                    client=client, guard=guard, trace_id=trace_id,
-                ): canal
-                for canal in pending
-            }
+    with ThreadPoolExecutor(max_workers=max_workers) as ex:
+        futs = {
+            ex.submit(
+                run_apify_scrape, workspace, canal, profundidade,
+                client=client, guard=guard, trace_id=trace_id,
+            ): canal
+            for canal in pending
+        }
+        try:
             for fut in as_completed(futs):
                 fut.result()
-    except CircuitBreakerOpen as e:
-        log_event(workspace, phase="research", event="breaker_open",
-                  trace_id=trace_id, provider=e.provider,
-                  retries_until=e.retries_until)
-        print(f"breaker open: {e}", file=sys.stderr)
-        return EXIT_BUDGET
-    except BudgetExceeded as e:
-        log_event(workspace, phase="research", event="budget_exceeded",
-                  trace_id=trace_id, provider=e.provider,
-                  used=e.used, cap=e.cap)
-        print(f"budget: {e}", file=sys.stderr)
-        return EXIT_BUDGET
-    except Exception as e:  # pragma: no cover — defensive fallthrough
-        print(f"runtime: {e}", file=sys.stderr)
-        return EXIT_RUNTIME
+        except CircuitBreakerOpen as e:
+            for f in futs:
+                f.cancel()
+            log_event(workspace, phase="research", event="breaker_open",
+                      trace_id=trace_id, provider=e.provider,
+                      retries_until=e.retries_until)
+            print(f"breaker open: {e}", file=sys.stderr)
+            return EXIT_BUDGET
+        except BudgetExceeded as e:
+            for f in futs:
+                f.cancel()
+            log_event(workspace, phase="research", event="budget_exceeded",
+                      trace_id=trace_id, provider=e.provider,
+                      used=e.used, cap=e.cap)
+            print(f"budget: {e}", file=sys.stderr)
+            return EXIT_BUDGET
+        except BudgetSanityError as e:
+            for f in futs:
+                f.cancel()
+            log_event(workspace, phase="research",
+                      event="scrape_runtime_error", trace_id=trace_id,
+                      error="BudgetSanityError", message=str(e))
+            print(f"runtime: BudgetSanityError: {e}", file=sys.stderr)
+            return EXIT_RUNTIME
+        except Exception as e:
+            for f in futs:
+                f.cancel()
+            tb = traceback.format_exc()
+            log_event(workspace, phase="research",
+                      event="scrape_runtime_error", trace_id=trace_id,
+                      error=type(e).__name__, message=str(e),
+                      traceback=tb)
+            print(f"runtime: {type(e).__name__}: {e}", file=sys.stderr)
+            return EXIT_RUNTIME
 
     return EXIT_OK
 

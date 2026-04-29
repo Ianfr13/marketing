@@ -482,3 +482,184 @@ def test_parallel_concurrency_capped(
     assert captured["max_workers"] is not None
     assert captured["max_workers"] <= 10
     assert captured["max_workers"] == min(10, len(channels))
+
+
+# ---------------------------------------------------------------------------
+# BL-02 regression: cost_usd outside [0, SINGLE_CALL_MAX_USD] is refused
+# ---------------------------------------------------------------------------
+
+
+class _SpoofingApifyClient:
+    """Apify mock that lets the test override cost_usd per actor call."""
+
+    def __init__(self, base, override_cost):
+        self._base = base
+        self._override = override_cost
+        self.charged_total_usd = base.charged_total_usd
+        self._datasets = base._datasets
+
+    def actor(self, actor_id):
+        real = self._base.actor(actor_id)
+        outer = self
+
+        class _A:
+            def call(self, run_input=None):
+                run = real.call(run_input)
+                run["cost_usd"] = outer._override
+                return run
+
+        return _A()
+
+    def dataset(self, dataset_id):
+        return self._base.dataset(dataset_id)
+
+
+def test_negative_cost_usd_is_refused(mock_workspace, mock_apify_client, monkeypatch):
+    """BL-02: a negative cost_usd from the actor must NOT credit the budget;
+    the orchestrator must surface it as a runtime error and emit a
+    cost_sanity_violation audit event."""
+    monkeypatch.setenv("APIFY_TOKEN", "tk_test")
+    cfg = _write_config(mock_workspace, ["reddit"], "quick")
+
+    spoof = _SpoofingApifyClient(mock_apify_client, Decimal("-5.00"))
+
+    rc = research_voice.main(
+        ["--workspace", str(mock_workspace), "--config", str(cfg),
+         "--trace-id", "test-trace-bl02-neg"],
+        apify_client_factory=lambda: spoof,
+        guard_factory=_make_guard_factory(),
+    )
+
+    assert rc == research_voice.EXIT_RUNTIME, \
+        "negative cost_usd must NOT silently pass; expected EXIT_RUNTIME"
+
+    from lib.logger import tail
+    events = tail(mock_workspace, phase="research")
+    sanity = [e for e in events if e["event"] == "cost_sanity_violation"]
+    assert sanity, "expected cost_sanity_violation event"
+    assert sanity[0]["reason"] == "negative"
+
+    # Reddit output must NOT have been written (the failure happened before
+    # atomic_write_text).
+    assert not (mock_workspace / "research" / "raw" / "reddit.json").exists()
+
+
+def test_inflated_cost_usd_is_refused(mock_workspace, mock_apify_client, monkeypatch):
+    """BL-02: a cost_usd > SINGLE_CALL_MAX_USD ($10) is rejected before
+    being forwarded to guard.charge — defense in depth on the $25 cap."""
+    monkeypatch.setenv("APIFY_TOKEN", "tk_test")
+    cfg = _write_config(mock_workspace, ["reddit"], "quick")
+
+    spoof = _SpoofingApifyClient(mock_apify_client, Decimal("999.99"))
+
+    rc = research_voice.main(
+        ["--workspace", str(mock_workspace), "--config", str(cfg),
+         "--trace-id", "test-trace-bl02-inf"],
+        apify_client_factory=lambda: spoof,
+        guard_factory=_make_guard_factory(),
+    )
+
+    assert rc == research_voice.EXIT_RUNTIME
+
+    from lib.logger import tail
+    events = tail(mock_workspace, phase="research")
+    sanity = [e for e in events if e["event"] == "cost_sanity_violation"]
+    assert sanity, "expected cost_sanity_violation event"
+    assert sanity[0]["reason"] == "exceeds_ceiling"
+
+
+def test_non_numeric_cost_usd_is_refused(mock_workspace, mock_apify_client, monkeypatch):
+    """BL-02: actor returning a non-numeric cost_usd (e.g. 'lots') must
+    raise BudgetSanityError, not silently default to 0."""
+    monkeypatch.setenv("APIFY_TOKEN", "tk_test")
+    cfg = _write_config(mock_workspace, ["reddit"], "quick")
+
+    spoof = _SpoofingApifyClient(mock_apify_client, "not-a-number")
+
+    rc = research_voice.main(
+        ["--workspace", str(mock_workspace), "--config", str(cfg),
+         "--trace-id", "test-trace-bl02-str"],
+        apify_client_factory=lambda: spoof,
+        guard_factory=_make_guard_factory(),
+    )
+
+    assert rc == research_voice.EXIT_RUNTIME
+
+    from lib.logger import tail
+    events = tail(mock_workspace, phase="research")
+    sanity = [e for e in events if e["event"] == "cost_sanity_violation"]
+    assert sanity, "expected cost_sanity_violation event"
+    assert sanity[0]["reason"] == "non_numeric"
+
+
+def test_legit_cost_under_ceiling_still_charges(
+    mock_workspace, mock_apify_client, monkeypatch
+):
+    """BL-02 sanity-check: a legitimate sub-ceiling cost still flows through
+    to guard.charge (regression guard against the validation being too
+    strict)."""
+    monkeypatch.setenv("APIFY_TOKEN", "tk_test")
+    cfg = _write_config(mock_workspace, ["reddit"], "quick")
+
+    rc = research_voice.main(
+        ["--workspace", str(mock_workspace), "--config", str(cfg),
+         "--trace-id", "test-trace-bl02-ok"],
+        apify_client_factory=lambda: mock_apify_client,
+        guard_factory=_make_guard_factory(),
+    )
+
+    assert rc == 0
+    state = json.loads((mock_workspace / "pipeline_state.json").read_text())
+    assert Decimal(state["phases"]["phase_1_research"]["cost_usd"]) == Decimal("0.30")
+
+
+# ---------------------------------------------------------------------------
+# WR-01 regression: ThreadPoolExecutor worker errors are logged + traced
+# ---------------------------------------------------------------------------
+
+
+class _RaisingApifyClient:
+    """Apify mock that raises a generic OSError mid-flight."""
+
+    def __init__(self, base):
+        self._base = base
+        self._datasets = base._datasets
+        self.charged_total_usd = base.charged_total_usd
+
+    def actor(self, actor_id):
+        class _A:
+            def call(self, run_input=None):
+                raise OSError("simulated network failure")
+        return _A()
+
+    def dataset(self, dataset_id):
+        return self._base.dataset(dataset_id)
+
+
+def test_worker_runtime_error_is_logged_with_traceback(
+    mock_workspace, mock_apify_client, monkeypatch
+):
+    """WR-01: a non-budget exception in run_apify_scrape must produce a
+    `scrape_runtime_error` jsonl event including a traceback, instead of
+    falling silently into the bare except: pragma."""
+    monkeypatch.setenv("APIFY_TOKEN", "tk_test")
+    cfg = _write_config(mock_workspace, ["reddit"], "quick")
+
+    raiser = _RaisingApifyClient(mock_apify_client)
+
+    rc = research_voice.main(
+        ["--workspace", str(mock_workspace), "--config", str(cfg),
+         "--trace-id", "test-trace-wr01"],
+        apify_client_factory=lambda: raiser,
+        guard_factory=_make_guard_factory(),
+    )
+
+    assert rc == research_voice.EXIT_RUNTIME
+
+    from lib.logger import tail
+    events = tail(mock_workspace, phase="research")
+    runtime = [e for e in events if e["event"] == "scrape_runtime_error"]
+    assert runtime, f"expected scrape_runtime_error event in {[e['event'] for e in events]}"
+    assert runtime[0]["error"] == "OSError"
+    assert "traceback" in runtime[0]
+    assert "simulated network failure" in runtime[0]["traceback"]
