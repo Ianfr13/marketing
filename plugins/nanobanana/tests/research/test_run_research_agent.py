@@ -1,0 +1,310 @@
+"""Unit tests for scripts/run_research_agent.py (Plan 05-09 / Task 1).
+
+Two-mode orchestrator (D5-08):
+  --mode bootstrap → renders initial_briefing.md, exits 0
+  --mode finalize  → runs validator, on pass saves cache, on fail with retries
+                      remaining writes retry_briefing.md and exits 4 (signal
+                      Skill to re-dispatch). After 1 retry already attempted,
+                      second failure exits 3.
+
+All tests inject a `validator_runner` callable (lambda ws: 0|3) so we don't
+shell out to a real validator subprocess.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import pytest
+import yaml
+
+# Make `scripts.<module>` importable.
+SKILL_ROOT = Path(__file__).resolve().parents[2] / "skills" / "generate-ad"
+if str(SKILL_ROOT) not in sys.path:
+    sys.path.insert(0, str(SKILL_ROOT))
+
+from scripts import run_research_agent as rra  # noqa: E402
+
+
+# ---------------------------------------------------------------------------
+# Helpers — minimal valid voz_cliente.yaml on disk for finalize tests.
+# ---------------------------------------------------------------------------
+
+
+def _make_voz(cache_safe: bool = True) -> dict:
+    return {
+        "research_run_id": "VR-2026-04-29-creatina-test",
+        "research_data": "2026-04-29",
+        "pipeline_version": "1.0",
+        "cache_safe": cache_safe,
+        "cache_validade": "2026-07-29",
+        "fontes_pesquisadas": [
+            {
+                "canal": "reddit", "apify_actor": "trudax/reddit-scraper",
+                "n_brutos": 100, "n_aceitos": 100,
+                "data": "2026-04-29T00:00:00Z", "cost_usd": 0.30,
+            }
+        ],
+        "quotes_brutas": [],
+        "vocabulario": {"in": ["a"]*10, "out": []},
+        "metaforas_recorrentes": [],
+        "objecoes_mapeadas": [],
+        "competidores_atacaveis": [],
+    }
+
+
+def _populate_outputs(ws: Path, *, cache_safe: bool = True) -> None:
+    """Write the 7 expected outputs so finalize doesn't fail on missing files."""
+    research = ws / "research"
+    research.mkdir(parents=True, exist_ok=True)
+    voz = _make_voz(cache_safe=cache_safe)
+    (research / "voz_cliente.yaml").write_text(
+        yaml.safe_dump(voz, allow_unicode=True), encoding="utf-8"
+    )
+    (research / "objecoes-mapeadas.yaml").write_text("objecoes: []\n")
+    (research / "concorrencia.yaml").write_text("competidores: []\n")
+    (research / "vocabulario.yaml").write_text("in: []\nout: []\n")
+    (research / "metaforas.txt").write_text("- exemplo\n")
+    (research / "research-report.md").write_text("# report\n")
+    (research / "briefing-suggestions.yaml").write_text("personas: []\n")
+
+
+def _briefing_json(tmp_path: Path, slug: str = "creatina-test") -> Path:
+    p = tmp_path / "briefing.json"
+    p.write_text(json.dumps({
+        "nicho": "creatina suplementacao 50+",
+        "produto": {
+            "nome": "Creatina DouraVita 300g",
+            "categoria": "suplemento",
+            "marca": "Douravita",
+        },
+        "publico_alvo": "homens 50+ ativos",
+        "profundidade": "standard",
+        "campanha_slug": slug,
+    }))
+    return p
+
+
+# ---------------------------------------------------------------------------
+# Tests
+# ---------------------------------------------------------------------------
+
+
+def test_bootstrap_creates_partial_dir(tmp_path: Path):
+    briefing = _briefing_json(tmp_path)
+    ws = tmp_path / "ws" / "2026-04-29" / "creatina-test"
+    rc = rra.main([
+        "--mode", "bootstrap",
+        "--workspace", str(ws),
+        "--briefing-json", str(briefing),
+        "--day", "2026-04-29",
+    ])
+    assert rc == 0
+    assert (ws / "research" / ".partial" / "initial_briefing.md").exists()
+
+
+def test_initial_briefing_contains_required_sections(tmp_path: Path):
+    briefing = _briefing_json(tmp_path)
+    ws = tmp_path / "ws" / "2026-04-29" / "creatina-test"
+    rra.main([
+        "--mode", "bootstrap",
+        "--workspace", str(ws),
+        "--briefing-json", str(briefing),
+        "--day", "2026-04-29",
+    ])
+    text = (ws / "research" / ".partial" / "initial_briefing.md").read_text()
+    # Required sections / hints
+    assert "creatina suplementacao 50+" in text
+    assert "Creatina DouraVita 300g" in text
+    assert "standard" in text
+    assert "$25" in text or "25" in text
+    # All 7 required output filenames must be referenced.
+    for fname in rra.REQUIRED_OUTPUTS:
+        assert fname in text, f"missing reference to {fname}"
+    # Reference to spec
+    assert "research-agent.spec.md" in text
+
+
+def test_initial_briefing_pt_br(tmp_path: Path):
+    briefing = _briefing_json(tmp_path)
+    ws = tmp_path / "ws" / "2026-04-29" / "creatina-test"
+    rra.main([
+        "--mode", "bootstrap",
+        "--workspace", str(ws),
+        "--briefing-json", str(briefing),
+        "--day", "2026-04-29",
+    ])
+    text = (ws / "research" / ".partial" / "initial_briefing.md").read_text().lower()
+    # Heuristic: contains at least one PT-BR cue
+    assert any(token in text for token in ("voz do cliente", "cache_safe",
+                                           "reclame aqui", "cache",
+                                           "constraints", "outputs"))
+    # And NOT mostly English
+    assert "you are" not in text
+
+
+def test_finalize_missing_files_exits_2(tmp_path: Path):
+    briefing = _briefing_json(tmp_path)
+    ws = tmp_path / "ws" / "2026-04-29" / "creatina-test"
+    rra.main([
+        "--mode", "bootstrap",
+        "--workspace", str(ws),
+        "--briefing-json", str(briefing),
+        "--day", "2026-04-29",
+    ])
+    # Don't populate outputs.
+    rc = rra.main([
+        "--mode", "finalize",
+        "--workspace", str(ws),
+    ])
+    assert rc == rra.EXIT_MISSING
+
+
+def test_finalize_runs_validator(tmp_path: Path):
+    briefing = _briefing_json(tmp_path)
+    ws = tmp_path / "ws" / "2026-04-29" / "creatina-test"
+    rra.main([
+        "--mode", "bootstrap",
+        "--workspace", str(ws),
+        "--briefing-json", str(briefing),
+        "--day", "2026-04-29",
+    ])
+    _populate_outputs(ws, cache_safe=False)  # cache_safe=false so save skipped
+    calls = []
+
+    def runner(workspace):
+        calls.append(workspace)
+        return 0
+
+    rc = rra.main(
+        ["--mode", "finalize", "--workspace", str(ws)],
+        validator_runner=runner,
+    )
+    assert rc == 0
+    assert len(calls) == 1
+
+
+def test_finalize_validator_fail_first_attempt_writes_retry_briefing(
+    tmp_path: Path,
+):
+    briefing = _briefing_json(tmp_path)
+    ws = tmp_path / "ws" / "2026-04-29" / "creatina-test"
+    rra.main([
+        "--mode", "bootstrap",
+        "--workspace", str(ws),
+        "--briefing-json", str(briefing),
+        "--day", "2026-04-29",
+    ])
+    _populate_outputs(ws)
+    rc = rra.main(
+        ["--mode", "finalize", "--workspace", str(ws)],
+        validator_runner=lambda _ws: 3,
+    )
+    assert rc == rra.EXIT_RETRY  # 4
+    retry_path = ws / "research" / ".partial" / "retry_briefing.md"
+    assert retry_path.exists()
+    assert "RETRY" in retry_path.read_text()
+    # Retry counter bumped to 1
+    counter = (ws / "research" / ".partial" / "retry_count.txt").read_text().strip()
+    assert counter == "1"
+
+
+def test_finalize_validator_fail_second_attempt_exits_3(tmp_path: Path):
+    briefing = _briefing_json(tmp_path)
+    ws = tmp_path / "ws" / "2026-04-29" / "creatina-test"
+    rra.main([
+        "--mode", "bootstrap",
+        "--workspace", str(ws),
+        "--briefing-json", str(briefing),
+        "--day", "2026-04-29",
+    ])
+    _populate_outputs(ws)
+    # Simulate retry already attempted once.
+    (ws / "research" / ".partial" / "retry_count.txt").write_text("1")
+    rc = rra.main(
+        ["--mode", "finalize", "--workspace", str(ws)],
+        validator_runner=lambda _ws: 3,
+    )
+    assert rc == rra.EXIT_FAIL  # 3
+
+
+def test_finalize_passes_runs_cache_save(tmp_path: Path, monkeypatch):
+    briefing = _briefing_json(tmp_path)
+    ws = tmp_path / "ws" / "2026-04-29" / "creatina-test"
+    rra.main([
+        "--mode", "bootstrap",
+        "--workspace", str(ws),
+        "--briefing-json", str(briefing),
+        "--day", "2026-04-29",
+    ])
+    _populate_outputs(ws, cache_safe=True)
+
+    saved: list[tuple[str, dict]] = []
+
+    def fake_save(slug: str, data: dict):
+        saved.append((slug, data))
+        return tmp_path / "fake.yaml"
+
+    monkeypatch.setattr(rra, "cache_save", fake_save)
+
+    rc = rra.main(
+        ["--mode", "finalize", "--workspace", str(ws)],
+        validator_runner=lambda _ws: 0,
+    )
+    assert rc == 0
+    assert len(saved) == 1
+    slug, data = saved[0]
+    assert slug == "creatina-test"
+    assert data["cache_safe"] is True
+
+
+def test_finalize_cache_save_skipped_if_unsafe(tmp_path: Path, monkeypatch):
+    briefing = _briefing_json(tmp_path)
+    ws = tmp_path / "ws" / "2026-04-29" / "creatina-test"
+    rra.main([
+        "--mode", "bootstrap",
+        "--workspace", str(ws),
+        "--briefing-json", str(briefing),
+        "--day", "2026-04-29",
+    ])
+    _populate_outputs(ws, cache_safe=False)
+
+    called = []
+
+    def fake_save(slug: str, data: dict):
+        called.append(slug)
+        # Mirror real lib.research_cache.save: would raise CacheUnsafe.
+        from lib.research_cache import CacheUnsafe
+        raise CacheUnsafe("cache_safe must be literal True")
+
+    monkeypatch.setattr(rra, "cache_save", fake_save)
+
+    rc = rra.main(
+        ["--mode", "finalize", "--workspace", str(ws)],
+        validator_runner=lambda _ws: 0,
+    )
+    # validator passed → exit 0 even though cache save was skipped.
+    assert rc == 0
+    # save was attempted exactly once (orchestrator delegates the gate).
+    assert len(called) == 1
+
+
+def test_resume_skips_existing_raw_files(tmp_path: Path):
+    briefing = _briefing_json(tmp_path)
+    ws_base = tmp_path / "ws" / "2026-04-29" / "creatina-test"
+    # Pre-populate raw/reddit.json BEFORE bootstrap.
+    raw_dir = ws_base / "research" / "raw"
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    (raw_dir / "reddit.json").write_text(json.dumps({"items": []}))
+
+    rc = rra.main([
+        "--mode", "bootstrap",
+        "--workspace", str(ws_base),
+        "--briefing-json", str(briefing),
+        "--day", "2026-04-29",
+    ])
+    assert rc == 0
+    text = (ws_base / "research" / ".partial" / "initial_briefing.md").read_text()
+    # Resume hint must mention reddit.json so subagente knows not to re-run Apify.
+    assert "reddit.json" in text
