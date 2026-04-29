@@ -81,6 +81,23 @@ VALID_BUCKETS: frozenset[str] = frozenset(
     {"dor", "desejo", "objecao", "prova-social", "mito"}
 )
 
+# WR-03: a 6th out-of-band bucket for outputs the model produced that don't
+# match the 5 valid sentiments. Reported in the validator stats but NOT
+# counted toward bucket-floor PASS in _check_buckets, so a flood of
+# misclassified-as-dor doesn't mask thin desejo/objecao buckets.
+UNCATEGORIZED_BUCKET: str = "uncategorized"
+
+# WR-02: dedup determinism is incidental on the ORDER of input. The greedy
+# single-pass implementation in dedup_by_cosine breaks transitivity, so
+# changing the sort key silently re-clusters and re-numbers Q-IDs across
+# reruns. This constant is the contract: any change MUST bump
+# pipeline_version (research_global.schema.json) so cached results are
+# invalidated. Keep `(canal, raw_id)` — both are stable per source row.
+def DEDUP_SORT_KEY(q: dict) -> tuple[str, str]:
+    """Stable, dedup-determinism-defining sort key. DO NOT CHANGE without
+    bumping pipeline_version (see WR-02)."""
+    return (q["canal"], q["raw_id"])
+
 DEFAULT_GUARD_CONFIG: dict = {
     "target_total_usd": 25,
     "hard_cap_total_usd": 50,
@@ -151,6 +168,15 @@ def dedup_by_cosine(
       - Otherwise it joins the kept set.
 
     Returns (kept, dropped_raw_ids).
+
+    WR-02 — DETERMINISM CONTRACT:
+        This is a greedy single-pass clusterer; it is NOT order-independent.
+        Result depends on the input ordering. Callers MUST sort the input
+        with `DEDUP_SORT_KEY` (defined at module top) before calling here;
+        any change to that sort key requires bumping `pipeline_version` in
+        research_global.schema.json so cached campaign outputs are
+        invalidated. The current sort `(canal, raw_id)` is stable per source
+        row and survives re-runs without renumbering Q-IDs downstream.
     """
     kept: list[dict] = []
     dropped: list[str] = []
@@ -203,12 +229,18 @@ def classify_batch(client, texts: Sequence[str]) -> list[str]:
 
     The mock exposes `.classify(text) -> str`. The real wrapper translates a
     `generate_content` call into the same shape.
+
+    WR-03: any output that does NOT match one of the 5 valid buckets
+    becomes `uncategorized` rather than a silent coercion to `dor`. This
+    keeps prompt-injection attempts and genuine classifier confusion
+    visible in the validator stats instead of inflating the dor bucket
+    (which would mask thin desejo/objecao floors in _check_buckets).
     """
     out: list[str] = []
     for t in texts:
         bucket = client.classify(t)
         if bucket not in VALID_BUCKETS:
-            bucket = "dor"  # neutral fallback — never crash on stray output
+            bucket = UNCATEGORIZED_BUCKET
         out.append(bucket)
     return out
 
@@ -278,7 +310,8 @@ def _real_gemini():  # pragma: no cover — touched only outside tests
             )
             raw = (resp.text or "").strip().lower()
             tok = raw.split()[0] if raw else ""
-            return tok if tok in VALID_BUCKETS else "dor"
+            # WR-03: surface stray model output as `uncategorized`, not `dor`.
+            return tok if tok in VALID_BUCKETS else UNCATEGORIZED_BUCKET
 
     return _RealGemini()
 
@@ -330,8 +363,8 @@ def main(
         print(str(e), file=sys.stderr)
         return EXIT_RUNTIME
 
-    # Stable sort — drives Q-ID determinism downstream.
-    all_quotes.sort(key=lambda q: (q["canal"], q["raw_id"]))
+    # Stable sort — drives Q-ID determinism downstream (WR-02).
+    all_quotes.sort(key=DEDUP_SORT_KEY)
     n_input = len(all_quotes)
 
     # 4. Langdetect filter — drops non-pt; flags pt-pt but keeps.
@@ -395,6 +428,7 @@ def main(
 
     # 8. Assign Q-IDs and strip embeddings before persistence.
     buckets = {b: 0 for b in sorted(VALID_BUCKETS)}
+    n_uncategorized = 0  # WR-03: surfaced separately — not counted toward floors
     out_quotes: list[dict] = []
     for idx, q in enumerate(deduped, start=1):
         q.pop("_embedding", None)
@@ -402,6 +436,8 @@ def main(
         sentimento = q.get("sentimento", "dor")
         if sentimento in buckets:
             buckets[sentimento] += 1
+        elif sentimento == UNCATEGORIZED_BUCKET:
+            n_uncategorized += 1
         out_quotes.append(q)
 
     out = {
@@ -412,6 +448,7 @@ def main(
             "n_dropped_non_pt": n_dropped_non_pt,
             "n_flagged_pt_pt": n_flagged_pt_pt,
             "n_per_bucket": buckets,
+            "n_uncategorized": n_uncategorized,
         },
         "trace_id": trace_id,
     }

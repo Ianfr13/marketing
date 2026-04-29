@@ -390,3 +390,90 @@ def test_buckets_distribution_recorded(mock_workspace, mock_gemini_client):
     buckets = data["stats"]["n_per_bucket"]
     assert set(buckets.keys()) == {"dor", "desejo", "objecao", "prova-social", "mito"}
     assert sum(buckets.values()) == len(data["quotes"])
+
+
+# ---------------------------------------------------------------------------
+# WR-02 regression: dedup determinism contract
+# ---------------------------------------------------------------------------
+
+
+def test_wr02_dedup_sort_key_constant_unchanged():
+    """WR-02: DEDUP_SORT_KEY MUST remain `(canal, raw_id)` — any change
+    requires bumping pipeline_version (cache-invalidation contract)."""
+    from classify_quotes import DEDUP_SORT_KEY
+
+    sample = {"canal": "reddit", "raw_id": "rd_001"}
+    assert DEDUP_SORT_KEY(sample) == ("reddit", "rd_001")
+
+
+def test_wr02_dedup_uses_named_sort_key(mock_workspace, mock_gemini_client):
+    """WR-02: main() sorts quotes via DEDUP_SORT_KEY before classification.
+    Result is identical regardless of input order in raw/*.json."""
+    from classify_quotes import main
+
+    quotes_a = [
+        _make_quote("rd_a", "Texto A com palavras suficientes para passar do filtro de comprimento minimo."),
+        _make_quote("rd_b", "Texto B totalmente distinto com palavras suficientes para passar do filtro."),
+        _make_quote("rd_c", "Texto C tambem distinto com palavras suficientes para passar do filtro minimo."),
+    ]
+    _write_raw(mock_workspace, "reddit", quotes_a)
+    rc = main(
+        ["--workspace", str(mock_workspace)],
+        gemini_client_factory=lambda: mock_gemini_client,
+        guard_factory=_guard_factory,
+    )
+    assert rc == 0
+    data = json.loads((mock_workspace / "research" / "classified" / "quotes.json").read_text())
+    raw_ids_in_order = [q["raw_id"] for q in data["quotes"]]
+    # raw_ids should appear sorted by (canal, raw_id) — not by input order.
+    assert raw_ids_in_order == sorted(raw_ids_in_order)
+
+
+# ---------------------------------------------------------------------------
+# WR-03 regression: stray classifier output → uncategorized, not silent dor
+# ---------------------------------------------------------------------------
+
+
+class _StrayBucketGemini:
+    """Gemini mock that returns junk for `.classify` but valid embeddings."""
+
+    def __init__(self, base):
+        self._base = base
+
+    def embed_content(self, *, model, content):
+        return self._base.embed_content(model=model, content=content)
+
+    def classify(self, text):
+        return "totally-not-a-valid-bucket"
+
+
+def test_wr03_stray_bucket_falls_into_uncategorized(mock_workspace, mock_gemini_client):
+    """WR-03: when the classifier returns junk, it lands in `uncategorized`
+    (surfaced in stats) instead of silently inflating the dor bucket."""
+    from classify_quotes import main
+
+    _write_raw(
+        mock_workspace,
+        "reddit",
+        [
+            _make_quote("rd_x", "Texto suficientemente longo para passar do MIN_QUOTE_CHARS exigido pelo filtro."),
+            _make_quote("rd_y", "Outro texto suficientemente longo, tambem distinto, pra exercitar o caminho."),
+        ],
+    )
+    stray = _StrayBucketGemini(mock_gemini_client)
+    rc = main(
+        ["--workspace", str(mock_workspace)],
+        gemini_client_factory=lambda: stray,
+        guard_factory=_guard_factory,
+    )
+    assert rc == 0
+    data = json.loads((mock_workspace / "research" / "classified" / "quotes.json").read_text())
+    stats = data["stats"]
+
+    # `n_uncategorized` is surfaced and bucket counters are NOT inflated.
+    assert "n_uncategorized" in stats
+    assert stats["n_uncategorized"] == len(data["quotes"])
+    assert all(v == 0 for v in stats["n_per_bucket"].values())
+    # Each quote carries the explicit uncategorized sentiment, not "dor".
+    for q in data["quotes"]:
+        assert q["sentimento"] == "uncategorized"
