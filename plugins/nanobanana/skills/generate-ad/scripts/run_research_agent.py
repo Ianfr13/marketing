@@ -36,6 +36,7 @@ import argparse
 import json
 import subprocess
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any, Callable, Optional
 
@@ -83,6 +84,9 @@ REQUIRED_OUTPUTS: tuple[str, ...] = (
 SPEC_REL_PATH: str = (
     "plugins/nanobanana/skills/generate-ad/references/research-agent.spec.md"
 )
+
+# Cache validity window — research-agent.spec.md §3.9 / D5-14: 90 days.
+CACHE_VALIDITY_DAYS: int = 90
 
 
 # ---------------------------------------------------------------------------
@@ -394,8 +398,17 @@ def _on_validator_pass(ws: Path, *, trace_id: str) -> int:
         )
         return EXIT_OK
 
+    # voz_cliente.yaml on disk has additionalProperties:false, so cache_validade
+    # is NOT in it. Inject it here for the research_global write — research_global
+    # schema requires it. Default window is 90 days from today (D5-14).
+    voz_for_cache = dict(voz)
+    if "cache_validade" not in voz_for_cache:
+        voz_for_cache["cache_validade"] = (
+            date.today() + timedelta(days=CACHE_VALIDITY_DAYS)
+        ).isoformat()
+
     try:
-        cache_save(slug, voz)
+        cache_save(slug, voz_for_cache)
         log_event(
             ws, phase="research", event="cache_saved",
             trace_id=trace_id, slug=slug,
