@@ -21,7 +21,7 @@ restam para esta milestone.
 - [x] **Phase 2: Foundation Remediation** - Close 19 critical+important fixes from multi-LLM review (atomic write, flock, schema strictness, dual phase namespaces) — 90 → 117 tests
 - [x] **Phase 3: Deterministic Pipeline** - 4 scripts (build_prompts, build_tasks, run_tasks, validate) + MockImageProvider + minimal fixtures — fixture E2E passing — 117 → 160 tests
 - [x] **Phase 4: Pipeline Hardening (Fatia 1.5)** - 4 CRITICAL + 8 HIGH issues from 3 deep CLI reviews + schema strictness round 2 — 160 → 166+ tests
-- [ ] **Phase 5: voice-researcher subagent** - Apify scrape + Gemini classify + 7 outputs (voz_cliente, objecoes, vocabulario, etc.) + LGPD strip
+- [x] **Phase 5: voice-researcher subagent** - Apify scrape + Gemini classify + 7 outputs (voz_cliente, objecoes, vocabulario, etc.) + LGPD strip
 - [ ] **Phase 6: copy-writer subagent** - Emit copy_bank.yaml per matrix cell with rastreabilidade obrigatória + ASCII review mockups + prompt-injection defense
 - [ ] **Phase 7: design-writer subagent** - Emit color_lock + typography + visual_anchors per (formato × hook × copy_id) — NOT per placement (P0.6/D-026)
 - [ ] **Phase 8: End-to-end orchestration** - Wire 3 subagents into ORCHESTRATION.md DAG; expose 8 skill subcommands; replace fixtures with real subagent outputs
@@ -99,15 +99,16 @@ restam para esta milestone.
   6. `validate_research_external.py` re-roda checks que o subagente auto-validou; discrepância >15% loga e re-invoca
 **Plans**: 9 plans
 Plans:
-- [ ] 05-01-PLAN.md — lib/pii_filter.py + lib/secrets.py + .env.example (LGPD + REQ-secrets-management)
-- [ ] 05-02-PLAN.md — lib/research_sources.py (Apify actors locked) + 3 JSON schemas (voz_cliente, briefing_suggestions, research_global)
-- [ ] 05-03-PLAN.md — tests/research/conftest.py with MockApifyClient + MockGeminiClient + 7 fixture JSONs
-- [ ] 05-04-PLAN.md — lib/research_cache.py (90-day TTL + cache_safe gate + symlink trust-root)
-- [ ] 05-05-PLAN.md — scripts/research_voice.py (Apify orchestration, parallel, hash_username, PII strip)
-- [ ] 05-06-PLAN.md — scripts/classify_quotes.py (Gemini embed+classify+dedup ≥0.92 + langdetect)
-- [ ] 05-07-PLAN.md — scripts/validate_research_external.py (10 self-validation checks, Python-pure)
-- [ ] 05-08-PLAN.md — agents/voice-researcher.md (subagent system prompt synthesizing spec)
-- [ ] 05-09-PLAN.md — scripts/run_research_agent.py + e2e test (orchestrator entry point)
+- [x] 05-01-PLAN.md — lib/pii_filter.py + lib/secrets.py + .env.example (LGPD + REQ-secrets-management)
+- [x] 05-02-PLAN.md — lib/research_sources.py (Apify actors locked) + 3 JSON schemas (voz_cliente, briefing_suggestions, research_global)
+- [x] 05-03-PLAN.md — tests/research/conftest.py with MockApifyClient + MockGeminiClient + 7 fixture JSONs
+- [x] 05-04-PLAN.md — lib/research_cache.py (90-day TTL + cache_safe gate + symlink trust-root)
+- [x] 05-05-PLAN.md — scripts/research_voice.py (Apify orchestration, parallel, hash_username, PII strip)
+- [x] 05-06-PLAN.md — scripts/classify_quotes.py (Gemini embed+classify+dedup ≥0.92 + langdetect)
+- [x] 05-07-PLAN.md — scripts/validate_research_external.py (10 self-validation checks, Python-pure)
+- [x] 05-08-PLAN.md — agents/voice-researcher.md (subagent system prompt synthesizing spec)
+- [x] 05-09-PLAN.md — scripts/run_research_agent.py + e2e test (orchestrator entry point)
+- **Status**: ✓ LANDED 2026-04-29 — 384 cumulative tests (target ≥180 met 2.1×); D-023 invariant clean
 
 ### Phase 6: copy-writer subagent
 **Goal**: Operator roda `/generate-ad copy "<slug>"` e recebe `copy_bank.yaml` (com N candidates por célula da matriz `persona × hook × framework × formato_familia × placement`) + `copy_bank.review.md` (mockups ASCII para review humano). Cada candidate tem rastreabilidade obrigatória, zero claims proibidos, e PT-BR limpo. Defesa em 4 camadas contra prompt injection ativa.

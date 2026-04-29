@@ -1,3 +1,19 @@
+---
+gsd_state_version: 1.0
+milestone: v1.0
+milestone_name: milestone
+status: in-progress
+stopped_at: Phase 5 (voice-researcher subagent) LANDED 2026-04-29 — 9/9 plans complete, 384 cumulative tests, D-023 invariant clean. Ready for `/gsd-plan-phase 6` (copy-writer subagent).
+last_updated: "2026-04-29T23:50:00.000Z"
+last_activity: 2026-04-29 — Plan 05-09 closed (orchestrator entry point + e2e test); Phase 5 complete; 368 → 384 tests (+16); 6 ROADMAP success criteria asserted in single combined test
+progress:
+  total_phases: 9
+  completed_phases: 5
+  total_plans: 9
+  completed_plans: 9
+  percent: 100
+---
+
 # Project State
 
 ## Project Reference
@@ -5,20 +21,21 @@
 See: .planning/PROJECT.md (updated 2026-04-29)
 
 **Core value:** Tirar a criatividade do caminho crítico — humano revisa só a spec; prompts mecânicos; tasks granulares; validação de imagem por regra (OCR/histograma/AR).
-**Current focus:** Phase 5 (voice-researcher subagent) — Phases 1–4 already landed via prior commits.
+**Current focus:** Phase 5 (voice-researcher subagent) LANDED. Next: Phase 6 (copy-writer subagent).
 
 ## Current Position
 
-Phase: 5 of 9 (voice-researcher subagent)
-Plan: 0 of TBD in current phase
-Status: Ready to plan
-Last activity: 2026-04-29 — Roadmap synthesized from intel ingest (50 decisions, 22 requirements, 22 constraints across 11 source docs); operator resolved 3 WARNINGS (C20 opt-in, NLP Gemini-only, cost baseline = ORCHESTRATION.md §3 figures)
+Phase: 5 of 9 (voice-researcher subagent — LANDED)
+Plan: 9 of 9 complete (05-09 — orchestrator entry point + e2e test)
+Status: Phase 5 complete; ready for Phase 6 plan
+Last activity: 2026-04-29 — Plan 05-09 closed; 384 cumulative tests; 6 ROADMAP success criteria asserted in `test_e2e_six_roadmap_criteria`
 
-Progress: [████░░░░░░] 44% (4 of 9 phases landed pre-roadmap)
+Progress: [█████░░░░░] 56% (5 of 9 phases landed)
 
 ## Performance Metrics
 
 **Velocity:**
+
 - Total plans completed: 0 (under this roadmap)
 - Average duration: —
 - Total execution time: —
@@ -28,8 +45,10 @@ Progress: [████░░░░░░] 44% (4 of 9 phases landed pre-roadmap
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1–4 | landed pre-roadmap | — | — |
+| 5 | 9 | ~6h cumulative | ~40min/plan |
 
 **Recent Trend:**
+
 - Last 5 plans: —
 - Trend: New roadmap, no data yet
 

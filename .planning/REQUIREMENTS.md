@@ -15,7 +15,7 @@
 
 ### Subagentes (Phase 0–3 do pipeline)
 
-- [ ] **REQ-research-agent** — voice-researcher orquestra Apify+Gemini e sintetiza 7 saídas (voz_cliente, objecoes, concorrencia, vocabulario, metaforas, research-report, briefing-suggestions); cache global ≤90 dias; LGPD strip de PII
+- [x] **REQ-research-agent** — voice-researcher orquestra Apify+Gemini e sintetiza 7 saídas (voz_cliente, objecoes, concorrencia, vocabulario, metaforas, research-report, briefing-suggestions); cache global ≤90 dias; LGPD strip de PII
   - Source: research-agent.spec.md §1–§3; ORCHESTRATION.md §2 Phase 1
 - [ ] **REQ-copy-agent** — copy-writer preenche copy_bank por célula `(persona × hook × framework × formato_familia × placement)` com `rastreabilidade` obrigatória (vocabulario_in tokens + quotes_inspiradoras IDs); auto-validação honesta (mentir = discrepância e re-roda)
   - Source: copy-agent.spec.md §1, §3, §5; ORCHESTRATION.md §2 Phase 3a
@@ -68,7 +68,7 @@
 
 - [ ] **REQ-cost-tracking** — plugin contabiliza `$` SOMENTE para Apify/Gemini/Wavespeed; Anthropic absorvido pelo Claude Pro/Max (out-of-scope per D-023); 80% alert / 120% block / hard cap $50
   - Source: DESIGN.md §0.3.5; ORCHESTRATION.md §16; D-023, D-027
-- [ ] **REQ-secrets-management** — APIFY_TOKEN, Gemini key, Wavespeed key todos no Infisical (global project para tokens pessoais); auto-export via SessionStart hook; nunca hardcoded, nunca .env real
+- [x] **REQ-secrets-management** — APIFY_TOKEN, Gemini key, Wavespeed key todos no Infisical (global project para tokens pessoais); auto-export via SessionStart hook; nunca hardcoded, nunca .env real
   - Source: D-010; CLAUDE.md project policy
 - [ ] **REQ-tdd-coverage** — toda mudança de comportamento red-green-commit; baselines: Foundation 90 → Remediation 117 → Deterministic 160 → Hardening 166+; sem regressões; `pytest filterwarnings = ["error"]`; Conventional Commits
   - Source: foundation plan + remediation + deterministic + hardening — Conventions sections
@@ -119,8 +119,8 @@ Mapeamento gerado durante criação do roadmap (2026-04-29). Cada REQ mapeia par
 | REQ-image-validation | Phase 3 | Pending |
 | REQ-fixtures-and-providers | Phase 3 | Pending |
 | REQ-context-schema | Phase 4 | Pending |
-| REQ-research-agent | Phase 5 | Pending |
-| REQ-secrets-management | Phase 5 | Pending |
+| REQ-research-agent | Phase 5 | Complete (2026-04-29, Plan 05-09) |
+| REQ-secrets-management | Phase 5 | Complete (2026-04-29, Plan 05-01) |
 | REQ-copy-agent | Phase 6 | Pending |
 | REQ-orchestration-prompt-injection | Phase 6 | Pending |
 | REQ-design-agent | Phase 7 | Pending |
