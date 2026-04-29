@@ -94,8 +94,18 @@ CACHE_VALIDITY_DAYS: int = 90
 # ---------------------------------------------------------------------------
 
 
-def _load_cache_index() -> dict[str, str]:
-    """Walk references/research_global/ and return {slug: cache_validade}."""
+def _load_cache_index(
+    ws: Path | None = None,
+    *,
+    trace_id: str | None = None,
+) -> dict[str, str]:
+    """Walk references/research_global/ and return {slug: cache_validade}.
+
+    WR-05: corrupt YAML entries are skipped (so a single bad file does not
+    take down the briefing render) but now emit a `cache_index_skip`
+    research.jsonl event so the operator notices the rot rather than
+    silently proceeding with a smaller cache index.
+    """
     if not RESEARCH_GLOBAL_DIR.exists():
         return {}
     out: dict[str, str] = {}
@@ -103,7 +113,16 @@ def _load_cache_index() -> dict[str, str]:
         try:
             d = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
             out[f.stem] = str(d.get("cache_validade", "?"))
-        except Exception:  # noqa: BLE001 — corrupted cache entry: skip
+        except Exception as exc:  # noqa: BLE001 — corrupted cache entry: skip
+            if ws is not None:
+                try:
+                    log_event(
+                        ws, phase="research", event="cache_index_skip",
+                        trace_id=trace_id, file=str(f),
+                        error=type(exc).__name__, message=str(exc),
+                    )
+                except Exception:  # pragma: no cover — never fail the bootstrap on log
+                    pass
             continue
     return out
 
@@ -324,7 +343,9 @@ def _run_bootstrap(args) -> int:
     # Persist the briefing JSON so finalize can re-read it (for retry render).
     atomic_write_text(_saved_briefing_path(ws), json.dumps(briefing, ensure_ascii=False, indent=2))
 
-    text = render_initial_briefing(briefing, _load_cache_index(), ws)
+    text = render_initial_briefing(
+        briefing, _load_cache_index(ws, trace_id=args.trace_id), ws
+    )
     out_path = ws / "research" / ".partial" / "initial_briefing.md"
     atomic_write_text(out_path, text)
 
@@ -452,7 +473,9 @@ def _on_validator_fail(ws: Path, *, trace_id: str) -> int:
         except Exception:  # noqa: BLE001
             briefing = {}
 
-    body = render_initial_briefing(briefing, _load_cache_index(), ws)
+    body = render_initial_briefing(
+        briefing, _load_cache_index(ws, trace_id=trace_id), ws
+    )
     body += (
         "\n\n## RETRY: validador externo falhou na primeira tentativa.\n"
         "- Releia stdout do validador (.log/research.jsonl, eventos "

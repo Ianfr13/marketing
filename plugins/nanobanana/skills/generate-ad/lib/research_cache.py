@@ -26,6 +26,7 @@ Symlink trust-root (D-041):
 
 from __future__ import annotations
 
+import functools
 import json
 from datetime import date
 from pathlib import Path
@@ -108,13 +109,32 @@ def _resolve_under_trust(p: Path) -> Path:
     return rp
 
 
-def _load_schema() -> dict[str, Any]:
-    """Read and parse the research_global JSON Schema fresh on every save.
+@functools.lru_cache(maxsize=8)
+def _load_schema_for(path_str: str, mtime_ns: int) -> dict[str, Any]:
+    """Memoised schema load, keyed on (resolved path, mtime).
 
-    The file is small (~5KB) and rarely loaded (only on cache writes), so we
-    don't bother caching — keeping it lazy lets tests monkeypatch SCHEMA_PATH.
+    Tests that monkeypatch SCHEMA_PATH still hit fresh disk on the first
+    call after the patch (different path key). When the file on disk
+    changes, the new mtime invalidates the cache transparently.
     """
-    return json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+    return json.loads(Path(path_str).read_text(encoding="utf-8"))
+
+
+def _load_schema() -> dict[str, Any]:
+    """Return the research_global JSON Schema, memoised by (path, mtime).
+
+    WR-05: previously re-read the file on every save() — under the test
+    suite this fired hundreds of times. The lru_cache key on resolved
+    path + mtime preserves the monkeypatch-friendly behaviour while
+    eliminating the redundant disk IO + JSON parse cost.
+    """
+    p = SCHEMA_PATH
+    try:
+        mtime_ns = p.stat().st_mtime_ns
+    except OSError:
+        # Fall back to fresh read if stat fails (preserves prior semantics).
+        return json.loads(p.read_text(encoding="utf-8"))
+    return _load_schema_for(str(p.resolve()), mtime_ns)
 
 
 def _parse_yaml_strict(text: str) -> dict[str, Any]:

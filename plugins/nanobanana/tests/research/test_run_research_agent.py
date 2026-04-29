@@ -308,3 +308,69 @@ def test_resume_skips_existing_raw_files(tmp_path: Path):
     text = (ws_base / "research" / ".partial" / "initial_briefing.md").read_text()
     # Resume hint must mention reddit.json so subagente knows not to re-run Apify.
     assert "reddit.json" in text
+
+
+# ---------------------------------------------------------------------------
+# WR-05 regression: corrupt cache index entries emit cache_index_skip event
+# ---------------------------------------------------------------------------
+
+
+def test_wr05_cache_index_skip_event_on_corrupted_yaml(tmp_path, monkeypatch):
+    """WR-05: a corrupt YAML in references/research_global/ MUST be skipped
+    AND surface a `cache_index_skip` jsonl event so the operator notices the
+    rot rather than silently proceeding with a smaller cache index."""
+    fake_cache_dir = tmp_path / "research_global"
+    fake_cache_dir.mkdir()
+    (fake_cache_dir / "ok.yaml").write_text("cache_validade: 2026-12-31\n")
+    # Deliberate YAML corruption: unbalanced bracket.
+    (fake_cache_dir / "rotten.yaml").write_text("cache_validade: [unclosed\n")
+
+    monkeypatch.setattr(rra, "RESEARCH_GLOBAL_DIR", fake_cache_dir)
+
+    briefing = _briefing_json(tmp_path)
+    ws = tmp_path / "ws" / "2026-04-29" / "creatina-test"
+    rc = rra.main([
+        "--mode", "bootstrap",
+        "--workspace", str(ws),
+        "--briefing-json", str(briefing),
+        "--day", "2026-04-29",
+        "--trace-id", "test-wr05",
+    ])
+    assert rc == 0
+
+    # Event must be in the jsonl log.
+    from lib.logger import tail
+    events = tail(ws, phase="research")
+    skip_events = [e for e in events if e["event"] == "cache_index_skip"]
+    assert skip_events, f"expected cache_index_skip in {[e['event'] for e in events]}"
+    assert "rotten.yaml" in skip_events[0]["file"]
+
+
+# ---------------------------------------------------------------------------
+# WR-05 regression: schema is loaded once, not per save()
+# ---------------------------------------------------------------------------
+
+
+def test_wr05_schema_load_is_memoised(tmp_path, monkeypatch):
+    """WR-05: _load_schema is now memoised by (path, mtime). Saving the
+    same cache twice must NOT trigger two filesystem reads of the schema."""
+    from lib import research_cache as rc
+    # Force a fresh cache (clear any prior test run's entries).
+    rc._load_schema_for.cache_clear()
+
+    real_read_text = Path.read_text
+    schema_reads = {"count": 0}
+
+    def _spy_read_text(self, *args, **kwargs):
+        if str(self).endswith("research_global.schema.json"):
+            schema_reads["count"] += 1
+        return real_read_text(self, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "read_text", _spy_read_text)
+
+    # Two _load_schema invocations on the same file → exactly one disk read.
+    rc._load_schema()
+    rc._load_schema()
+    assert schema_reads["count"] == 1, (
+        f"expected single schema read; got {schema_reads['count']}"
+    )
