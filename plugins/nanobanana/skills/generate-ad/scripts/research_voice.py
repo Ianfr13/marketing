@@ -63,6 +63,7 @@ from lib.api_secrets import MissingSecretError, hash_username, require_env  # no
 from lib.atomic import atomic_write_text  # noqa: E402
 from lib.errors import BudgetExceeded, CircuitBreakerOpen  # noqa: E402
 from lib.external_guard import SyncExternalGuard  # noqa: E402
+from lib.locks import workspace_lock  # noqa: E402
 from lib.logger import log_event  # noqa: E402
 from lib.pii_filter import scrub_quotes  # noqa: E402
 from lib.research_sources import ACTORS, profundidade_volumes  # noqa: E402
@@ -322,7 +323,13 @@ def run_apify_scrape(
         "trace_id": trace_id,
         "quotes": kept,
     }
-    atomic_write_text(out_path, json.dumps(payload, ensure_ascii=False, indent=2))
+    # WR-06: serialize disk writes through the workspace flock so a
+    # concurrent classify_quotes / second research_voice instance cannot
+    # clobber this output. blocking=True so siblings on the same workspace
+    # queue up rather than crashing — Phase-5 scripts inside this run are
+    # supposed to cooperate.
+    with workspace_lock(workspace, blocking=True):
+        atomic_write_text(out_path, json.dumps(payload, ensure_ascii=False, indent=2))
 
     log_event(workspace, phase="research", event="scrape_completed",
               trace_id=trace_id, canal=canal, n_kept=len(kept),

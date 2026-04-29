@@ -50,6 +50,7 @@ if str(SKILL_DIR) not in sys.path:
 from lib.api_secrets import MissingSecretError, require_env  # noqa: E402
 from lib.atomic import atomic_write_text  # noqa: E402
 from lib.external_guard import SyncExternalGuard  # noqa: E402
+from lib.locks import workspace_lock  # noqa: E402
 from lib.logger import log_event  # noqa: E402
 
 EXIT_OK = 0
@@ -454,7 +455,11 @@ def main(
     }
 
     out_path = workspace / "research" / "classified" / "quotes.json"
-    atomic_write_text(out_path, json.dumps(out, ensure_ascii=False, indent=2))
+    # WR-06: serialize the classified-output write through the workspace
+    # flock so a concurrent research_voice cannot clobber the file. Same
+    # contract as Phase-4 build_tasks/run_tasks.
+    with workspace_lock(workspace, blocking=True):
+        atomic_write_text(out_path, json.dumps(out, ensure_ascii=False, indent=2))
 
     log_event(
         workspace,

@@ -636,6 +636,48 @@ class _RaisingApifyClient:
         return self._base.dataset(dataset_id)
 
 
+def test_wr06_research_voice_acquires_workspace_lock_before_write(
+    mock_workspace, mock_apify_client, monkeypatch
+):
+    """WR-06: research_voice must hold the workspace flock at the time of
+    atomic_write_text — a concurrent classify_quotes / second
+    research_voice instance must not clobber the per-canal output."""
+    import fcntl
+
+    monkeypatch.setenv("APIFY_TOKEN", "tk_test")
+    cfg = _write_config(mock_workspace, ["reddit"], "quick")
+
+    held: dict[str, bool] = {"locked_during_write": False}
+    real_atomic = research_voice.atomic_write_text
+
+    def _spy(path, content, **kw):
+        # If the workspace lock is held, attempting LOCK_NB on the same
+        # lockfile must fail with BlockingIOError. We do that probe here
+        # to assert the write happens INSIDE the with-workspace_lock block.
+        lock_path = mock_workspace / ".run_tasks.lock"
+        try:
+            with open(lock_path, "a+") as f:
+                fcntl.flock(f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                fcntl.flock(f.fileno(), fcntl.LOCK_UN)
+                held["locked_during_write"] = False
+        except BlockingIOError:
+            held["locked_during_write"] = True
+        return real_atomic(path, content, **kw)
+
+    monkeypatch.setattr(research_voice, "atomic_write_text", _spy)
+
+    rc = research_voice.main(
+        ["--workspace", str(mock_workspace), "--config", str(cfg),
+         "--trace-id", "test-wr06"],
+        apify_client_factory=lambda: mock_apify_client,
+        guard_factory=_make_guard_factory(),
+    )
+    assert rc == 0
+    assert held["locked_during_write"], (
+        "atomic_write_text must run while the workspace_lock is held"
+    )
+
+
 def test_worker_runtime_error_is_logged_with_traceback(
     mock_workspace, mock_apify_client, monkeypatch
 ):
