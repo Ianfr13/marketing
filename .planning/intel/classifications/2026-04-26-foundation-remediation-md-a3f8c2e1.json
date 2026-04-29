@@ -1,0 +1,32 @@
+{
+  "source_path": "/root/projects/marketing/docs/superpowers/plans/2026-04-26-foundation-remediation.md",
+  "type": "SPEC",
+  "confidence": "high",
+  "manifest_override": true,
+  "title": "Foundation Remediation — Implementation Plan",
+  "summary": "TDD-driven implementation plan to fix 10 critical and 9 important issues in the generate-ad Foundation modules surfaced by multi-LLM review.",
+  "scope": [
+    "plugins/nanobanana/skills/generate-ad/lib/conventions.py",
+    "plugins/nanobanana/skills/generate-ad/lib/errors.py",
+    "plugins/nanobanana/skills/generate-ad/lib/logger.py",
+    "plugins/nanobanana/skills/generate-ad/lib/pipeline_state.py",
+    "plugins/nanobanana/skills/generate-ad/lib/workspace.py",
+    "plugins/nanobanana/skills/generate-ad/lib/external_guard.py",
+    "plugins/nanobanana/skills/generate-ad/lib/metrics.py",
+    "plugins/nanobanana/skills/generate-ad/references/schemas/pipeline_state.schema.json",
+    "pipeline_state schema (additionalProperties hardening)",
+    "pipeline phase namespace vs logger phase namespace",
+    "external_guard charge phase validation",
+    "Decimal-string cost invariant",
+    "test suite (90+ pytest tests)"
+  ],
+  "cross_refs": [
+    "docs/superpowers/specs/2026-04-25-foundation-design.md",
+    "docs/superpowers/plans/2026-04-25-generate-ad-foundation.md",
+    "plugins/nanobanana/skills/generate-ad/lib/README.md",
+    "plugins/nanobanana/skills/generate-ad/references/schemas/pipeline_state.schema.json"
+  ],
+  "locked": false,
+  "precedence": 4,
+  "notes": ""
+}

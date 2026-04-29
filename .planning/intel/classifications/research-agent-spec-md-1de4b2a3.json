@@ -1,0 +1,37 @@
+{
+  "source_path": "/root/projects/marketing/plugins/nanobanana/skills/generate-ad/references/research-agent.spec.md",
+  "type": "SPEC",
+  "confidence": "high",
+  "manifest_override": true,
+  "title": "Research Agent — Specification",
+  "summary": "Contrato técnico do subagente voice-researcher: orquestra coleta (Apify), classificação (Gemini) e síntese de quotes de voz do cliente para campanhas DR 55+.",
+  "scope": [
+    "voice-researcher subagent",
+    "research pipeline Phase 1",
+    "Apify scraping orchestration",
+    "Gemini classification + dedup",
+    "research_global cache",
+    "voz_cliente.yaml schema",
+    "briefing-suggestions output",
+    "LGPD compliance",
+    "prompt injection sanitization",
+    "tool emit_research_results"
+  ],
+  "cross_refs": [
+    "../DESIGN.md",
+    "copy-agent.spec.md",
+    "design-agent.spec.md",
+    "../ORCHESTRATION.md",
+    "agent-tools.json",
+    "scripts/run_research_agent.py",
+    "scripts/research_voice.py",
+    "scripts/classify_quotes.py",
+    "validate_research_external.py",
+    "references/research_global/",
+    "agents/voice-researcher.md",
+    "context.schema.json"
+  ],
+  "locked": false,
+  "precedence": 1,
+  "notes": ""
+}

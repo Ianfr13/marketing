@@ -1,0 +1,34 @@
+{
+  "source_path": "/root/projects/marketing/plugins/nanobanana/skills/generate-ad/lib/README.md",
+  "type": "DOC",
+  "confidence": "high",
+  "manifest_override": true,
+  "title": "Foundation libs",
+  "summary": "Developer guide for the generate-ad Foundation libs: usage examples, API surface, known limitations, and deterministic pipeline CLI invocations.",
+  "scope": [
+    "pipeline_state",
+    "external_guard",
+    "logger",
+    "workspace",
+    "errors",
+    "format_loader",
+    "prompt_builder",
+    "tasks_md",
+    "image_provider",
+    "deterministic pipeline scripts"
+  ],
+  "cross_refs": [
+    "docs/superpowers/specs/2026-04-25-foundation-design.md",
+    "lib/external_guard.py",
+    "lib/errors.py",
+    "scripts/build_prompts.py",
+    "scripts/build_tasks.py",
+    "scripts/run_tasks.py",
+    "scripts/validate_image.py",
+    "scripts/generate.py",
+    "references/formats/"
+  ],
+  "locked": false,
+  "precedence": 3,
+  "notes": ""
+}

@@ -1,0 +1,35 @@
+{
+  "source_path": "/root/projects/marketing/plugins/nanobanana/skills/generate-ad/references/design-agent.spec.md",
+  "type": "SPEC",
+  "confidence": "high",
+  "manifest_override": true,
+  "title": "Design Agent — Specification",
+  "summary": "Contrato técnico do subagente design-writer (Claude Opus) que produz color_lock, typography e visual_anchors por célula (formato × hook × copy_id) para a skill generate-ad.",
+  "scope": [
+    "design-writer subagent",
+    "design_bank.yaml",
+    "color_lock",
+    "typography",
+    "visual_anchors",
+    "WCAG contrast validation",
+    "aspect_ratio handling",
+    "placement safe zones",
+    "tool emit_design_candidate",
+    "validate_design_external.py",
+    "build_design.py orchestration"
+  ],
+  "cross_refs": [
+    "../DESIGN.md",
+    "copy-agent.spec.md",
+    "../ORCHESTRATION.md",
+    "agent-tools.json",
+    "copy_estatico.agent.final.md",
+    "references/formats/<ID>.md",
+    "references/formats/<ID>.schema.json",
+    "references/design_bank_global.yaml",
+    "workspace/<dia>/<campanha>/context.md",
+    "workspace/<dia>/<campanha>/copy_bank.yaml"
+  ],
+  "locked": false,
+  "precedence": 1
+}

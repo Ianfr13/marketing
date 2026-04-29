@@ -1,0 +1,36 @@
+{
+  "source_path": "/root/projects/marketing/docs/superpowers/plans/2026-04-26-pipeline-hardening.md",
+  "type": "SPEC",
+  "confidence": "high",
+  "manifest_override": true,
+  "title": "Pipeline Deterministic — Hardening (Fatia 1.5) Implementation Plan",
+  "summary": "Implementation plan to close 4 CRITICAL and 8 HIGH issues found in build_prompts.py, build_tasks.py, and run_tasks.py via atomic writes, schema validation, and path guards.",
+  "scope": [
+    "build_prompts.py",
+    "build_tasks.py",
+    "run_tasks.py",
+    "lib/atomic.py",
+    "context.schema.json",
+    "atomic write infrastructure",
+    "idempotency guard",
+    "circuit breaker",
+    "path traversal guards",
+    "schema validation"
+  ],
+  "cross_refs": [
+    "lib/pipeline_state.py",
+    "plugins/nanobanana/skills/generate-ad/lib/atomic.py",
+    "plugins/nanobanana/skills/generate-ad/references/schemas/context.schema.json",
+    "plugins/nanobanana/skills/generate-ad/scripts/build_prompts.py",
+    "plugins/nanobanana/skills/generate-ad/scripts/build_tasks.py",
+    "plugins/nanobanana/skills/generate-ad/scripts/run_tasks.py",
+    "plugins/nanobanana/tests/test_atomic.py",
+    "plugins/nanobanana/tests/test_context_schema.py",
+    "plugins/nanobanana/tests/test_build_prompts.py",
+    "plugins/nanobanana/tests/test_build_tasks.py",
+    "plugins/nanobanana/tests/test_run_tasks.py"
+  ],
+  "locked": false,
+  "precedence": 4,
+  "notes": ""
+}

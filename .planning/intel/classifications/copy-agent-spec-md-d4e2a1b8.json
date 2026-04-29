@@ -1,0 +1,43 @@
+{
+  "source_path": "/root/projects/marketing/plugins/nanobanana/skills/generate-ad/references/copy-agent.spec.md",
+  "type": "SPEC",
+  "confidence": "high",
+  "manifest_override": true,
+  "title": "Copy Agent — Specification",
+  "summary": "Contract specification for a Claude Code subagent that generates DR copy candidates per matrix cell, defining inputs, hard constraints, output schema, and self-validation protocol.",
+  "scope": [
+    "copy-writer subagent",
+    "copy_bank.yaml generation",
+    "Anthropic Tool Use emit_copy_candidates",
+    "external validator validate_copy_external.py",
+    "compliance blacklist (CDC/Anvisa)",
+    "hook frameworks (11 hooks)",
+    "framework taxonomy (PAS/AIDA/BAB/4Ps/etc)",
+    "rastreabilidade (vocabulario_in + quotes_inspiradoras)",
+    "anti-redundancy (cosine similarity)",
+    "self-validation protocol",
+    "retry protocol",
+    "copy_bank_global.yaml history"
+  ],
+  "cross_refs": [
+    "../DESIGN.md",
+    "../ORCHESTRATION.md",
+    "agent-tools.json",
+    "copy_estatico.agent.final.md",
+    "design-agent.spec.md",
+    "references/formats/<ID>.md",
+    "references/formats/<ID>.schema.json",
+    "references/copy_bank_global.yaml",
+    "references/schemas/pt-br-exceptions.txt",
+    "workspace/<dia>/<campanha>/context.md",
+    "workspace/<dia>/<campanha>/research/voz_cliente.yaml",
+    "workspace/<dia>/<campanha>/research/objecoes-mapeadas.yaml",
+    "workspace/<dia>/<campanha>/research/concorrencia.yaml",
+    "workspace/<dia>/<campanha>/research/vocabulario.yaml",
+    "workspace/<dia>/<campanha>/research/metaforas.txt",
+    "scripts/build_copy.py",
+    "agents/copy-writer.md"
+  ],
+  "locked": false,
+  "precedence": 1
+}

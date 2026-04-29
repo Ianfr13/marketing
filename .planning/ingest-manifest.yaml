@@ -1,0 +1,39 @@
+docs:
+  # Design contracts (highest precedence — define the target architecture)
+  - path: plugins/nanobanana/skills/generate-ad/DESIGN.md
+    type: SPEC
+    precedence: 0
+  - path: plugins/nanobanana/skills/generate-ad/ORCHESTRATION.md
+    type: SPEC
+    precedence: 0
+  - path: plugins/nanobanana/skills/generate-ad/references/copy-agent.spec.md
+    type: SPEC
+    precedence: 1
+  - path: plugins/nanobanana/skills/generate-ad/references/design-agent.spec.md
+    type: SPEC
+    precedence: 1
+  - path: plugins/nanobanana/skills/generate-ad/references/research-agent.spec.md
+    type: SPEC
+    precedence: 1
+
+  # Plugin manifest + foundation doc
+  - path: plugins/nanobanana/skills/generate-ad/SKILL.md
+    type: DOC
+    precedence: 2
+  - path: plugins/nanobanana/skills/generate-ad/lib/README.md
+    type: DOC
+    precedence: 3
+
+  # Implementation plans (lowest precedence — describe how to build, not what)
+  - path: docs/superpowers/plans/2026-04-25-generate-ad-foundation.md
+    type: SPEC
+    precedence: 4
+  - path: docs/superpowers/plans/2026-04-26-foundation-remediation.md
+    type: SPEC
+    precedence: 4
+  - path: docs/superpowers/plans/2026-04-26-pipeline-deterministic.md
+    type: SPEC
+    precedence: 4
+  - path: docs/superpowers/plans/2026-04-26-pipeline-hardening.md
+    type: SPEC
+    precedence: 4

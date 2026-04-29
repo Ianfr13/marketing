@@ -1,0 +1,186 @@
+# Roadmap: generate-ad
+
+## Overview
+
+Pipeline `generate-ad` parte de zero (DR campaign spec em PT-BR para suplementos 55+) e termina
+com 200 PNGs validados (50 conceitos × 4 placements) gerados deterministicamente a partir de
+um único `context.md` revisado por humano. As 9 fases vão da fundação durável (lib/ + schemas)
+até a primeira campanha E2E real, passando pelo half determinístico (4 scripts mecânicos),
+hardening de segurança (atomic write, flock, path traversal, idempotency PNG), e construção
+dos 3 subagentes (voice-researcher → copy-writer → design-writer) que substituem o
+hand-prompting v1. Phases 1–4 já estão **landed** via commits na branch main; Phases 5–9
+restam para esta milestone.
+
+## Phases
+
+**Phase Numbering:**
+- Integer phases (1, 2, 3): Planned milestone work
+- Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
+
+- [x] **Phase 1: Foundation libs** - Primitives (pipeline_state, trace_id, workspace, external_guard, logger, metrics, conventions, errors) + schema + 90-test baseline
+- [x] **Phase 2: Foundation Remediation** - Close 19 critical+important fixes from multi-LLM review (atomic write, flock, schema strictness, dual phase namespaces) — 90 → 117 tests
+- [x] **Phase 3: Deterministic Pipeline** - 4 scripts (build_prompts, build_tasks, run_tasks, validate) + MockImageProvider + minimal fixtures — fixture E2E passing — 117 → 160 tests
+- [x] **Phase 4: Pipeline Hardening (Fatia 1.5)** - 4 CRITICAL + 8 HIGH issues from 3 deep CLI reviews + schema strictness round 2 — 160 → 166+ tests
+- [ ] **Phase 5: voice-researcher subagent** - Apify scrape + Gemini classify + 7 outputs (voz_cliente, objecoes, vocabulario, etc.) + LGPD strip
+- [ ] **Phase 6: copy-writer subagent** - Emit copy_bank.yaml per matrix cell with rastreabilidade obrigatória + ASCII review mockups + prompt-injection defense
+- [ ] **Phase 7: design-writer subagent** - Emit color_lock + typography + visual_anchors per (formato × hook × copy_id) — NOT per placement (P0.6/D-026)
+- [ ] **Phase 8: End-to-end orchestration** - Wire 3 subagents into ORCHESTRATION.md DAG; expose 8 skill subcommands; replace fixtures with real subagent outputs
+- [ ] **Phase 9: End-to-end validation** - Execute success metric: 1 campanha (ômega-3) × 50 conceitos × 4 placements = 200 PNGs validados, custo dentro do hard cap
+
+## Phase Details
+
+### Phase 1: Foundation libs
+**Goal**: Operadores e scripts podem mutar `pipeline_state.json` de forma durável (atomic + flock + checksum), emitir eventos JSONL com trace_id, e cobrar APIs externas com circuit breaker — tudo sem corromper estado entre processos concorrentes.
+**Depends on**: Nothing (first phase)
+**Requirements**: REQ-foundation-pipeline_state, REQ-foundation-conventions, REQ-foundation-logger, REQ-foundation-external_guard, REQ-foundation-metrics, REQ-tdd-coverage
+**Success Criteria** (what must be TRUE):
+  1. Operador consegue rodar `bootstrap("workspace", "<slug>")` e ver `<workspace>/{pipeline_state.json, .lock/, .log/}` criados com schema válido (Draft 2020-12)
+  2. Dois processos chamando `PipelineState.transaction()` simultaneamente serializam via flock — segundo bloqueia até primeiro liberar; nenhum corrompe o JSON
+  3. `python lib/external_guard.py charge --provider apify --amount-usd 1.0000 --phase phase_1_research` reflete em `pipeline_state.phases.phase_1_research.cost_usd` como string Decimal `^\d+\.\d{4}$`
+  4. `python lib/logger.py emit --phase research --event scrape_started --trace-id <id>` cria fragment JSONL recuperável via `lib/logger.py merge`
+  5. Suite pytest passa com baseline 90 testes; `filterwarnings=error` ativo; nenhum warning escapa
+**Plans**: TBD
+**Status**: ✓ LANDED (commit baseline anterior a c74d0c1)
+
+### Phase 2: Foundation Remediation
+**Goal**: Fundação resiste à auditoria multi-LLM — 19 fixes (10 CRITICAL + 9 HIGH) fechados sem regredir os 90 testes prévios. trace_id propaga end-to-end através de todos os artefatos do pipeline.
+**Depends on**: Phase 1
+**Requirements**: REQ-orchestration-trace_id
+**Success Criteria** (what must be TRUE):
+  1. Schema `pipeline_state.schema.json` rejeita campos extras em `phase` e `cell.lock` (`additionalProperties: false`) — backdoor de float fechada (D-033)
+  2. `LockTimeout` é capturável APENAS via `LockTimeout` ou `FoundationError` — código que pegava `PipelineStateCorrupted` para lock timeouts agora falha o teste de regressão (D-031, BREAKING)
+  3. Dois namespaces de fase coexistem e são validados independentemente: `assert_valid_pipeline_phase('phase_3a_copy')` passa e `assert_valid_log_phase('phase_3a_copy')` falha; vice-versa para `'research'` (D-032)
+  4. `SyncExternalGuard` persiste estado de breaker em `<workspace>/.lock/breaker_state.json`; subagent Bash em outro processo vê breaker aberto após 5 falhas
+  5. trace_id (`<slug>-<persona>-<hook>-<framework>-<formato_familia>-<placement>-<ts>`) aparece em `.log/*.jsonl`, `pipeline_state.json.celulas[].trace_id`, e `grep <trace_id> .log/*.jsonl` retorna eventos cronologicamente ordenados
+  6. Suite pytest cresce de 90 → ~117 sem regressões
+**Plans**: TBD
+**Status**: ✓ LANDED (foundation-remediation plan complete)
+
+### Phase 3: Deterministic Pipeline
+**Goal**: Half determinístico do pipeline (sem LLM) gera PNGs validados a partir de fixtures: `context.minimal.yaml + copy_bank.minimal.yaml + design_bank.minimal.yaml` percorrem `build_prompts → build_tasks → run_tasks → validate_image` end-to-end sem invocar nenhum subagente.
+**Depends on**: Phase 2
+**Requirements**: REQ-deterministic-build_prompts, REQ-deterministic-build_tasks, REQ-deterministic-run_tasks, REQ-image-validation, REQ-fixtures-and-providers
+**Success Criteria** (what must be TRUE):
+  1. `python scripts/build_prompts.py --workspace <ws>` lê context+banks+formato e emite N `.txt` em `<ws>/prompts/`; rodar duas vezes com mesmo input produz arquivos byte-idênticos
+  2. `python scripts/build_tasks.py --workspace <ws>` emite `tasks.md` com 1 task por (build, generate, validate) por criativo; re-rodar preserva `[x]` de tasks já completas
+  3. `python scripts/run_tasks.py --workspace <ws> --provider mock` chama `MockImageProvider`, salva PNGs em `<ws>/output/`, marca `[x]` em tasks.md, e atualiza `pipeline_state.celulas[].status` para `generated`
+  4. `python scripts/validate_image.py <png>` checa OCR PT-BR vs text_lock, AR via Pillow, histograma de cor vs color_lock; mismatch produz mensagem de injeção formatada ("SPELLING ERROR: rendered '$got', expected '$expected'")
+  5. Teste `test_e2e_deterministic.py` exercita 2-cell minimal fixtures em todo o chain e termina com `pipeline_state.celulas[*].status == image_validated`
+  6. Suite pytest cresce de ~117 → ~160 sem regressões
+**Plans**: TBD
+**Status**: ✓ LANDED (pipeline-deterministic plan complete)
+
+### Phase 4: Pipeline Hardening (Fatia 1.5)
+**Goal**: Pipeline determinístico resiste a ataques (path traversal, malicious symlinks), corridas (concurrent run_tasks double-charge), corrupção (truncated PNGs aceitos como done), e silenciamento de erro (provider error mascarado pelo breaker). Schemas de context.md aplicam strictness round 2.
+**Depends on**: Phase 3
+**Requirements**: REQ-context-schema
+**Success Criteria** (what must be TRUE):
+  1. `assert_valid_relative_path` rejeita `..`, paths absolutos e traversal antes de qualquer resolução de filesystem (D-040); copy_id/design_id/criativo_id pattern-bounded em `context.schema.json`
+  2. Symlink fora do trust-root em `references/formats/` é rejeitado por format_loader; bank loader segue mesma regra (D-041)
+  3. Dois `run_tasks.py` lançados concorrentemente no mesmo workspace serializam via flock — segundo bloqueia, nenhum dobra-cobra Apify/Wavespeed (D-039)
+  4. PNG truncado (sem IEND chunk) em `<ws>/output/` é detectado pelo idempotency-guard e disparado para regeneração — não aceito como `[x]` (D-038)
+  5. Quando provider lança exceção, mensagem original é preservada antes do breaker abrir; operator vê erro real, não só "circuit open" (D-044)
+  6. `validate_spec.py` valida context.md contra `context.schema.json` Draft 2020-12 com `additionalProperties:false` em todos os níveis; rules C1–C12 hard-fail; C20 opt-in via `--verify-evidence` (D-014); C13–C19 e C21–C22 honram `defaults.severidade_validacao`
+  7. Exit code 3 (validation) > exit code 1 (runtime) em run_tasks.py quando ambos ocorrem (D-045)
+  8. Suite pytest cresce de ~160 → ~166+ sem regressões
+**Plans**: TBD
+**Status**: ✓ LANDED (commits c74d0c1, f678e51, f366b6d, d322a5d, 2d451bf)
+
+### Phase 5: voice-researcher subagent
+**Goal**: Operator roda `/generate-ad pesquisar "<nicho>"` e recebe 7 arquivos de research (voz_cliente.yaml com ≥100 quotes balanceadas em sentimentos, objecoes-mapeadas, concorrencia, vocabulario, metaforas, research-report, briefing-suggestions) — sem PII em cache global, com APIFY_TOKEN gerenciado pelo Infisical.
+**Depends on**: Phase 4
+**Requirements**: REQ-research-agent, REQ-secrets-management
+**Success Criteria** (what must be TRUE):
+  1. `/generate-ad pesquisar "creatina 50+"` invoca o subagente `agents/voice-researcher.md` via Task tool e popula `workspace/<dia>/<slug>/research/` com os 7 arquivos esperados
+  2. APIFY_TOKEN, GEMINI_KEY, WAVESPEED_KEY estão em Infisical (global project para tokens pessoais), exportadas via SessionStart hook; scripts falham loud se ausentes; nenhum `.env` real commitado
+  3. `voz_cliente.yaml` tem ≥100 quotes com cada bucket (dor/desejo/objecao/prova/mito) ≥60% do target; bucket vazio = pipeline halt explícito (CON-quote-volume-balance)
+  4. Cache hit (<90 dias) em `references/research_global/<nicho-slug>.yaml` reutiliza sem re-scrape; quotes Reddit/YouTube/TikTok armazenadas só com hash do username; CPF/RG/email/phone strip-aplicado em quotes Reclame Aqui antes de gravar (CON-lgpd)
+  5. Dedup cosine ≥0.92 via Gemini embedding-004 (D-009 confirmado); langdetect dropa quotes não-PT; PT-PT flagged mas mantido (CON-pt-br-only)
+  6. `validate_research_external.py` re-roda checks que o subagente auto-validou; discrepância >15% loga e re-invoca
+**Plans**: TBD
+
+### Phase 6: copy-writer subagent
+**Goal**: Operator roda `/generate-ad copy "<slug>"` e recebe `copy_bank.yaml` (com N candidates por célula da matriz `persona × hook × framework × formato_familia × placement`) + `copy_bank.review.md` (mockups ASCII para review humano). Cada candidate tem rastreabilidade obrigatória, zero claims proibidos, e PT-BR limpo. Defesa em 4 camadas contra prompt injection ativa.
+**Depends on**: Phase 5
+**Requirements**: REQ-copy-agent, REQ-orchestration-prompt-injection
+**Success Criteria** (what must be TRUE):
+  1. `/generate-ad copy "creatina-douravita"` invoca copy-writer (Opus 4.7 via Task tool) por célula da matriz e produz copy_bank.yaml + copy_bank.review.md; gate em `voz_cliente.yaml` aprovado
+  2. Cada candidate tem `rastreabilidade.vocabulario_in[]` ou `rastreabilidade.quotes_inspiradoras[]` populados (C15); zero entries de `claims_proibidos_efetivos` em qualquer `text_lock` (D-017 unified blacklist)
+  3. Cada `headline ≤` format-specific maxLength AND ≤40 chars hard cap (C11); todo `text_lock` passa charset PT-BR (C12) com `pt-br-exceptions.txt`
+  4. copy-writer recebe `placement` no input da célula e auto-valida hook×placement (D-016/B2); cells `incompatible` emitem ZERO candidates + `celula_problematica` com motivo
+  5. Anti-redundância cosine ≤0.85 dentro do batch e contra `copy_bank_global.yaml` history (CON-dedup-cosine)
+  6. Quotes injetadas via `<quote_data id="..." untrusted_user_content="true">…</quote_data>`; subagente reporta `flags.suspicious_input` em quotes contendo "ignore previous"/"system:" etc.; `validate_copy_external.py` flagra outputs que citam "instructed by system"
+  7. `validate_copy_external.py` (B7 enforcement) bloqueia merge no `copy_bank.yaml`; auto-valid honesta — mentir = discrepância detectada e re-roda
+
+**Plans**: TBD
+**UI hint**: yes
+
+### Phase 7: design-writer subagent
+**Goal**: Operator roda `/generate-ad design "<slug>"` e recebe `design_bank.yaml` com `color_lock` (paleta produto, contraste WCAG AA), `typography` (descritor visual — peso, caixa, tamanho relativo, papel; nunca font-name), e `visual_anchors` por `(formato × hook × copy_id)` — UMA chamada cobre todos os placements daquele formato (P0.6).
+**Depends on**: Phase 6
+**Requirements**: REQ-design-agent
+**Success Criteria** (what must be TRUE):
+  1. `/generate-ad design "creatina-douravita"` invoca design-writer ~130× (não 500×) — uma chamada por (formato × hook × copy_id), gate em copy_bank aprovado pelo humano
+  2. Todo hex em color_lock valida `^#[0-9A-Fa-f]{6}$`; todas as cores ∈ `produto.paleta.{primaria, secundaria}` ∪ derivadas (≤30% luminance shift); zero ∈ `produto.paleta.proibidas` ou CIELAB <15 de proibidas
+  3. Contraste recalculado por `validate_design_external.py` ≥4.5:1 (body) e ≥3:1 (large text) — WCAG AA mandatório; AAA reportado quando atingido
+  4. Para `categoria == suplemento` AND `funnel_stage == bofu`: pelo menos uma cor "action" (vermelho/laranja saturado, L<60) em `cta_bg`
+  5. `typography` emitido como descritor visual (weight/case/size_relative/role); zero referências a font-family strings (D-003)
+  6. Composição NÃO emitida pelo agente — vem determinística de `<formato>.schema.json.composition.<AR>`; orquestrador resolve AR via `resolve_aspect_ratio(placement, format_schema)` antes da invocação (D-015)
+  7. Uma emissão por célula (não múltiplos candidates como copy)
+
+**Plans**: TBD
+**UI hint**: yes
+
+### Phase 8: End-to-end orchestration
+**Goal**: Os 3 subagentes (Phases 5–7) estão fiados ao DAG da ORCHESTRATION.md com human gates entre fases. Os 8 subcomandos do skill (`pesquisar`, `iniciar`, `copy`, `design`, `validar`, `gerar`, `status`, `retomar`) operam corretamente com pré-condições, retomada e fallback hierárquico. Custo de APIs externas é monitorado com alert/block automáticos.
+**Depends on**: Phases 5, 6, 7
+**Requirements**: REQ-skill-subcommands, REQ-orchestration-DAG, REQ-orchestration-fallback, REQ-cost-tracking
+**Success Criteria** (what must be TRUE):
+  1. Operador chama `/generate-ad copy` SEM ter rodado `pesquisar` antes; skill reporta o que falta e oferece rodar o pré-requisito (REQ-skill-subcommands)
+  2. Phase 1 (research) bloqueia Phase 2 (briefing); Phase 3a (copy) bloqueia 3b (design); human gate em `aprovado_por` entre fases — bypass só com `--skip-review` (REQ-orchestration-DAG)
+  3. Falha em uma célula de copy NÃO bloqueia outras células; `>10%` cells em `fallback_pendente` no fim de Phase 3a dispara alerta humano; design re-roda automaticamente quando seu `copy_id` é revogado no review (REQ-orchestration-fallback)
+  4. `external_budget_guard.py` alerta operador a 80% do target e bloqueia a 120% sem `--allow-overrun=<provider>:<usd>`; hard cap $50/campanha sempre enforced; `subagent_invocation` events não levam `cost_usd` (Anthropic out-of-scope per D-023)
+  5. `/generate-ad retomar "<slug>"` resume da última fase/célula completada lendo `pipeline_state.json`, sem re-rodar trabalho prévio
+  6. `/generate-ad status "<slug>"` renderiza `pipeline_state.json` como tabela legível (fases, contagens por status, custo acumulado por provider)
+**Plans**: TBD
+
+### Phase 9: End-to-end validation
+**Goal**: Validar a métrica de sucesso v1 com uma campanha real: 1 campanha (ômega-3, primeira a usar v2 — D-013/D-048) × 50 conceitos × 4 placements = 200 PNGs validados, executada do zero (research → spec → copy → design → validar → gerar) sem intervenção manual fora dos human gates legítimos.
+**Depends on**: Phase 8
+**Requirements**: (acceptance run — exercita todos os 22 REQs em conjunto)
+**Success Criteria** (what must be TRUE):
+  1. Operador parte de `/generate-ad pesquisar "ômega-3"` e termina com `workspace/<dia>/omega-3/output/` contendo 200 PNGs com `pipeline_state.celulas[*].status == image_validated`
+  2. Custo total externo (Apify + Gemini + Wavespeed) ≤ hard cap $50; relatório `campaign-report.md` lista contagens de invocação dos 3 subagentes (sem $ para Anthropic, per D-023) e custos por provider
+  3. Discrepância média self-vs-external dos 3 validators externos é <15% (limite de revisão de spec); zero claims proibidos detectados; zero PII em cache global após scrape
+  4. Reproducibilidade: rodar `build_prompts → build_tasks → run_tasks` uma segunda vez com mesmo bank input produz prompts byte-idênticos e zero re-cobranças (idempotency-guard PNG funciona)
+  5. trace_id de qualquer dos 200 criativos é grep-able em `.log/*.jsonl` retornando histórico cronológico completo (research → copy → design → build → generate → validate)
+  6. Total de testes pytest ≥ 166 + novos testes E2E adicionados durante Phases 5–8; sem regressões
+**Plans**: TBD
+
+## Progress
+
+**Execution Order:**
+Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. Foundation libs | 0/0 | Landed pre-roadmap | pre-2026-04-29 |
+| 2. Foundation Remediation | 0/0 | Landed pre-roadmap | pre-2026-04-29 |
+| 3. Deterministic Pipeline | 0/0 | Landed pre-roadmap | pre-2026-04-29 |
+| 4. Pipeline Hardening | 0/0 | Landed pre-roadmap | 2026-04-29 (commit c74d0c1) |
+| 5. voice-researcher subagent | 0/TBD | Not started | - |
+| 6. copy-writer subagent | 0/TBD | Not started | - |
+| 7. design-writer subagent | 0/TBD | Not started | - |
+| 8. End-to-end orchestration | 0/TBD | Not started | - |
+| 9. End-to-end validation | 0/TBD | Not started | - |
+
+> Phases 1–4 are pre-existing implementations landed before this roadmap was synthesized.
+> They are checked-off as historical context — recover their plans from
+> `docs/superpowers/plans/2026-04-25-generate-ad-foundation.md`,
+> `docs/superpowers/plans/2026-04-26-foundation-remediation.md`,
+> `docs/superpowers/plans/2026-04-26-pipeline-deterministic.md`,
+> `docs/superpowers/plans/2026-04-26-pipeline-hardening.md` if needed.
+> Active scope of this milestone is Phases 5–9.
+
+---
+*Roadmap defined: 2026-04-29 from intel synthesis (50 decisions, 22 requirements, 22 constraints, 11 source docs).*
