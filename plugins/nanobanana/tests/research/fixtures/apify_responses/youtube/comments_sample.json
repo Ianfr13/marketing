@@ -1,0 +1,29 @@
+{
+  "actor": "streamers/youtube-scraper",
+  "scenario": "comments_sample",
+  "video_id": "anon_video_creatina_50plus",
+  "items": [
+    {"comment_id": "yt_001", "text": "Aos 56 anos sinto que perdi quase metade da forca que tinha aos quarenta, e uma sensacao horrivel de declinio.", "like_count": 142, "channel_id": "user_8a7b3c", "_sentimento": "dor"},
+    {"comment_id": "yt_002", "text": "Acordo com o corpo travado, levo meia hora pra conseguir andar direito, depois dos 60 isso virou rotina diaria minha.", "like_count": 87, "channel_id": "user_3f2e1d", "_sentimento": "dor"},
+    {"comment_id": "yt_003", "text": "Cansaco de vinte e quatro horas por dia, mesmo dormindo bem nao acordo descansado, isso esta me afundando psicologicamente.", "like_count": 211, "channel_id": "user_9c4d5e", "_sentimento": "dor"},
+    {"comment_id": "yt_004", "text": "Minha barriga so cresce e a perna so afina, virou uma luta diaria que nao consigo vencer mais sozinho.", "like_count": 67, "channel_id": "user_7b8a9c", "_sentimento": "dor"},
+    {"comment_id": "yt_005", "text": "Doutor disse que tenho sarcopenia leve, fiquei assustado porque nao queria virar idoso fragil tao cedo.", "like_count": 143, "channel_id": "user_2d3e4f", "_sentimento": "dor"},
+    {"comment_id": "yt_006", "text": "Memoria recente esta uma porcaria, esqueco onde estacionei o carro no shopping com uma frequencia preocupante.", "like_count": 92, "channel_id": "user_5g6h7i", "_sentimento": "dor"},
+    {"comment_id": "yt_007", "text": "Dor no quadril me impede de dormir de lado, ja troquei colchao tres vezes e nada resolve a situacao.", "like_count": 58, "channel_id": "user_8j9k0l", "_sentimento": "dor"},
+    {"comment_id": "yt_008", "text": "Falta de energia esta acabando com minha vida social, recuso convite pra tudo porque sei que vou estar exausto.", "like_count": 105, "channel_id": "user_1m2n3o", "_sentimento": "dor"},
+    {"comment_id": "yt_009", "text": "Quero recuperar a forca que tinha pra brincar de cavalinho com meus netos, e meu maior objetivo agora.", "like_count": 198, "channel_id": "user_4p5q6r", "_sentimento": "desejo"},
+    {"comment_id": "yt_010", "text": "Vou ganhar massa muscular esse ano custe o que custar, decidi que aos 60 vou estar mais forte que aos 50.", "like_count": 134, "channel_id": "user_7s8t9u", "_sentimento": "desejo"},
+    {"comment_id": "yt_011", "text": "Sonho em fazer bench press de oitenta quilos de novo, era meu pico aos 45 e quero voltar pra la.", "like_count": 76, "channel_id": "user_0v1w2x", "_sentimento": "desejo"},
+    {"comment_id": "yt_012", "text": "Meu plano e chegar nos 70 fazendo musculacao tres vezes por semana sem dor, totalmente independente.", "like_count": 154, "channel_id": "user_3y4z5a", "_sentimento": "desejo"},
+    {"comment_id": "yt_013", "text": "Quero impressionar minha esposa nas ferias da praia, voltar a usar regata sem vergonha do corpo.", "like_count": 89, "channel_id": "user_6b7c8d", "_sentimento": "desejo"},
+    {"comment_id": "yt_014", "text": "Vou voltar a jogar futebol de salao com meus amigos, faz cinco anos que parei e sinto muita falta.", "like_count": 121, "channel_id": "user_9e0f1g", "_sentimento": "desejo"},
+    {"comment_id": "yt_015", "text": "Tenho medo de creatina sobrecarregar meu rim, ja tenho pressao alta e o nefrologista nem comentou sobre isso.", "like_count": 45, "channel_id": "user_2h3i4j", "_sentimento": "objecao"},
+    {"comment_id": "yt_016", "text": "Ja gastei rios de dinheiro com suplemento e nunca senti nada, prefiro investir em comida boa de verdade.", "like_count": 38, "channel_id": "user_5k6l7m", "_sentimento": "objecao"},
+    {"comment_id": "yt_017", "text": "Tomei creatina por seis meses aos 58, sai do sedentarismo total, hoje aos 60 puxo treino pesado normalmente.", "like_count": 287, "channel_id": "user_8n9o0p", "_sentimento": "prova-social"},
+    {"comment_id": "yt_018", "text": "Meu pai de 72 anos comecou e ate o medico dele ficou impressionado com a forca de prensa de mao melhorando.", "like_count": 165, "channel_id": "user_1q2r3s", "_sentimento": "prova-social"},
+    {"comment_id": "yt_019", "text": "Aos 55 anos consegui voltar a fazer flexao com pes elevados depois de incluir creatina e treino regular.", "like_count": 119, "channel_id": "user_4t5u6v", "_sentimento": "prova-social"},
+    {"comment_id": "yt_020", "text": "Creatina e bomba de academia, nao confio em po branco vendido como solucao milagrosa pra problemas reais.", "like_count": 24, "channel_id": "user_7w8x9y", "_sentimento": "mito"},
+    {"comment_id": "yt_021", "text": "Idoso nao precisa de academia nem suplemento, basta comer feijao com arroz e caminhar pra ter saude plena.", "like_count": 31, "channel_id": "user_0z1a2b", "_sentimento": "mito"},
+    {"comment_id": "yt_022", "text": "Esses suplementos sao tudo conversa de marketing, na minha epoca homem ficava forte trabalhando na roca.", "like_count": 18, "channel_id": "user_3c4d5e", "_sentimento": "mito"}
+  ]
+}

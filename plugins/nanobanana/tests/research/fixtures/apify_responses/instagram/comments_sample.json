@@ -1,0 +1,22 @@
+{
+  "actor": "apify/instagram-scraper",
+  "scenario": "comments_sample",
+  "post_url": "https://instagram.com/p/anon_post_creatina_50plus",
+  "items": [
+    {"comment_id": "ig_001", "text": "Sinto que estou caindo aos pedacos depois dos 55, dor em tudo quanto e canto e disposicao zero pra qualquer atividade.", "username": "user_3a4b5c", "like_count": 87, "_sentimento": "dor"},
+    {"comment_id": "ig_002", "text": "Minha forca de avo sumiu, nao consigo nem tirar minha neta do carrinho sem reclamar das costas, isso me deprime.", "username": "user_6d7e8f", "like_count": 142, "_sentimento": "dor"},
+    {"comment_id": "ig_003", "text": "Cansaco virou minha companhia diaria, durmo oito horas e acordo arrasada como se nao tivesse dormido nada.", "username": "user_9g0h1i", "like_count": 76, "_sentimento": "dor"},
+    {"comment_id": "ig_004", "text": "Meu joelho esta uma desgraca, subir um lance de escada virou desafio olimpico de tao dolorido que esta.", "username": "user_2j3k4l", "like_count": 98, "_sentimento": "dor"},
+    {"comment_id": "ig_005", "text": "Perdi tanto musculo nesse ultimo ano que minha alianca de casamento cai do dedo, e angustiante essa decadencia.", "username": "user_5m6n7o", "like_count": 65, "_sentimento": "dor"},
+    {"comment_id": "ig_006", "text": "Quero voltar a sentir aquela energia dos quarenta anos, levantar sem dor, treinar com vontade, viver pleno.", "username": "user_8p9q0r", "like_count": 154, "_sentimento": "desejo"},
+    {"comment_id": "ig_007", "text": "Meu objetivo e cruzar a linha dos sessenta anos forte, magro e com saude, sem precisar de remedio diario.", "username": "user_1s2t3u", "like_count": 121, "_sentimento": "desejo"},
+    {"comment_id": "ig_008", "text": "Sonho em fazer trilha pesada de novo, mochila de quinze quilos nas costas, subindo serra com folego de sobra.", "username": "user_4v5w6x", "like_count": 89, "_sentimento": "desejo"},
+    {"comment_id": "ig_009", "text": "Quero recuperar massa muscular esse ano, vou treinar pesado e suplementar certo pra chegar no shape antigo.", "username": "user_7y8z9a", "like_count": 132, "_sentimento": "desejo"},
+    {"comment_id": "ig_010", "text": "Vou voltar a dancar forro com minha esposa sem ofegar, esse e meu grande sonho atual aos 58 anos.", "username": "user_0b1c2d", "like_count": 178, "_sentimento": "desejo"},
+    {"comment_id": "ig_011", "text": "Tenho duvida se vale a pena investir em creatina aos 60, ouvi historias de pessoas que tiveram problemas no rim.", "username": "user_3e4f5g", "like_count": 42, "_sentimento": "objecao"},
+    {"comment_id": "ig_012", "text": "Custo desses suplementos esta absurdo, minha aposentadoria nao cabe pote de duzentos reais todo mes pra testar.", "username": "user_6h7i8j", "like_count": 38, "_sentimento": "objecao"},
+    {"comment_id": "ig_013", "text": "Aos 60 anos recuperei vinte por cento da minha forca de prensa apos seis meses de creatina, recomendo demais.", "username": "user_9k0l1m", "like_count": 245, "_sentimento": "prova-social"},
+    {"comment_id": "ig_014", "text": "Minha sogra de 68 anos comecou e o medico aprovou, hoje ela ate dirige melhor, mais lucida e desperta.", "username": "user_2n3o4p", "like_count": 187, "_sentimento": "prova-social"},
+    {"comment_id": "ig_015", "text": "Creatina engorda e incha o rosto, vai ficar parecendo balao, isso nao e coisa pra senhora respeitavel usar.", "username": "user_5q6r7s", "like_count": 21, "_sentimento": "mito"}
+  ]
+}

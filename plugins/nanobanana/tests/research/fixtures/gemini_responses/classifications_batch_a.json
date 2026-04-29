@@ -1,0 +1,27 @@
+{
+  "model": "models/gemini-2.0-flash",
+  "task": "classify_sentimento",
+  "buckets": ["dor", "desejo", "objecao", "prova-social", "mito"],
+  "entries": [
+    {"text": "Sinto que perdi quase metade da forca que tinha aos quarenta anos.", "sentimento": "dor"},
+    {"text": "Sinto que perdi praticamente metade da forca que eu tinha aos 40 anos.", "sentimento": "dor"},
+    {"text": "Quero recuperar a forca pra brincar com meus netos sem cansar.", "sentimento": "desejo"},
+    {"text": "Tenho medo de creatina sobrecarregar o rim depois dos 60.", "sentimento": "objecao"},
+    {"text": "Tomei creatina por seis meses e recuperei forca pra treino pesado.", "sentimento": "prova-social"},
+    {"text": "Creatina e so pra atleta jovem de academia, idoso nao precisa.", "sentimento": "mito"},
+    {"text": "Meu joelho esta uma desgraca, subir escada virou desafio.", "sentimento": "dor"},
+    {"text": "Vou voltar a dancar forro com minha esposa sem ofegar.", "sentimento": "desejo"},
+    {"text": "Embalagem chegou furada e parte do produto se perdeu.", "sentimento": "objecao"},
+    {"text": "Sabor estranho metalico e nao dissolve direito na agua.", "sentimento": "objecao"},
+    {"text": "Aos 58 anos consegui voltar a fazer flexao com pes elevados.", "sentimento": "prova-social"},
+    {"text": "Minha mae de 70 anos comecou e melhorou a memoria muito.", "sentimento": "prova-social"},
+    {"text": "Custo desses suplementos esta absurdo pra aposentado.", "sentimento": "objecao"},
+    {"text": "Idoso nao precisa de academia nem suplemento, basta comer feijao.", "sentimento": "mito"},
+    {"text": "Sonho em fazer trilha pesada de novo com mochila pesada.", "sentimento": "desejo"},
+    {"text": "Meu plano e chegar nos 70 fazendo musculacao tres vezes por semana.", "sentimento": "desejo"},
+    {"text": "Acordo cansado e termino o dia exausto sem energia.", "sentimento": "dor"},
+    {"text": "Memoria recente esta uma porcaria, esqueco onde estacionei o carro.", "sentimento": "dor"},
+    {"text": "Aos 55 perdi muita massa magra e isso esta me afundando.", "sentimento": "dor"},
+    {"text": "Producto chegou rapido e lacrado com validade longa.", "sentimento": "prova-social"}
+  ]
+}
