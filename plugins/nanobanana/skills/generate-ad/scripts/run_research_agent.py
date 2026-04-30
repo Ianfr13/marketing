@@ -34,11 +34,16 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Any, Callable, Optional
+
+# Day shape used both by --day validation and by the inferred-from-path
+# fallback in _run_bootstrap. WR-07.
+_DAY_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 # ---------------------------------------------------------------------------
 # sys.path bootstrap — let `lib.*` imports work regardless of how the script
@@ -329,8 +334,24 @@ def _run_bootstrap(args) -> int:
         day = args.day
         workspace_root = ws_arg.parent.parent
     else:
-        # Try to infer from path; fall back to today.
-        day = ws_arg.parent.name
+        # WR-07: previously this branch always took ws_arg.parent.name as
+        # `day` and parent.parent as the root, even when the path was
+        # relative (`./creatina-test`) or shaped wrong (`/foo/bar`). That
+        # silently bootstrapped the workspace at the wrong location with a
+        # bogus day label like "bar". Now we require the inferred segment
+        # to look like YYYY-MM-DD; otherwise the operator gets a clear
+        # actionable error.
+        inferred_day = ws_arg.parent.name
+        if not _DAY_RE.fullmatch(inferred_day):
+            print(
+                f"--day omitted and {inferred_day!r} (parent of "
+                f"{ws_arg!s}) is not in YYYY-MM-DD shape — pass --day "
+                f"explicitly or invoke with the canonical workspace "
+                f"layout <root>/<YYYY-MM-DD>/<slug>/",
+                file=sys.stderr,
+            )
+            return EXIT_MISSING
+        day = inferred_day
         workspace_root = ws_arg.parent.parent
 
     try:
@@ -411,6 +432,21 @@ def _on_validator_pass(ws: Path, *, trace_id: str) -> int:
             parts = rrid.split("-", 4)
             if len(parts) == 5:
                 slug = parts[4]
+
+    # WR-08: validate the slug shape inline. Previously a malformed
+    # research_run_id like "VR-2026-04-29-" produced an empty slug here,
+    # which then crashed inside cache_save under assert_valid_slug and
+    # got swallowed by the bare `except Exception` below as a generic
+    # cache_skip_error — operator never saw the actual reason. Now we
+    # emit an explicit cache_skip_invalid_slug event with the offending
+    # value before hitting cache_save.
+    _SLUG_RE = re.compile(r"[a-z0-9][a-z0-9-]*")
+    if slug and not _SLUG_RE.fullmatch(slug):
+        log_event(
+            ws, phase="research", event="cache_skip_invalid_slug",
+            trace_id=trace_id, attempted_slug=slug,
+        )
+        return EXIT_OK
 
     if not slug:
         log_event(

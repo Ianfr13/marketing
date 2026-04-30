@@ -311,6 +311,109 @@ def test_resume_skips_existing_raw_files(tmp_path: Path):
 
 
 # ---------------------------------------------------------------------------
+# WR-08 regression: malformed research_run_id slug → cache_skip_invalid_slug
+# ---------------------------------------------------------------------------
+
+
+def test_wr08_malformed_rrid_emits_cache_skip_invalid_slug(tmp_path: Path, monkeypatch):
+    """WR-08: a research_run_id with a trailing dash ('VR-2026-04-29-')
+    yields an empty slug under the rrid-fallback. The orchestrator must
+    emit a cache_skip_invalid_slug event AND must NOT call cache_save."""
+    briefing = _briefing_json(tmp_path)
+    ws = tmp_path / "ws" / "2026-04-29" / "creatina-test"
+    rra.main([
+        "--mode", "bootstrap",
+        "--workspace", str(ws),
+        "--briefing-json", str(briefing),
+        "--day", "2026-04-29",
+    ])
+    # Force the rrid-fallback path by removing the saved briefing.json so
+    # campanha_slug isn't read from there. Then write a voz_cliente.yaml
+    # whose research_run_id has a malformed (uppercase) slug suffix.
+    saved = ws / "research" / ".partial" / "briefing.json"
+    if saved.exists():
+        saved.unlink()
+    voz = _make_voz(cache_safe=True)
+    voz["research_run_id"] = "VR-2026-04-29-NotALowerSlug"  # uppercase = invalid
+    research = ws / "research"
+    research.mkdir(parents=True, exist_ok=True)
+    (research / "voz_cliente.yaml").write_text(
+        yaml.safe_dump(voz, allow_unicode=True), encoding="utf-8"
+    )
+    # Required side-files for finalize.
+    (research / "objecoes-mapeadas.yaml").write_text("objecoes: []\n")
+    (research / "concorrencia.yaml").write_text("competidores: []\n")
+    (research / "vocabulario.yaml").write_text("in: []\nout: []\n")
+    (research / "metaforas.txt").write_text("- exemplo\n")
+    (research / "research-report.md").write_text("# report\n")
+    (research / "briefing-suggestions.yaml").write_text("personas: []\n")
+
+    saved_calls = []
+
+    def fake_save(slug, data):
+        saved_calls.append(slug)
+        return tmp_path / "fake.yaml"
+
+    monkeypatch.setattr(rra, "cache_save", fake_save)
+
+    rc = rra.main(
+        ["--mode", "finalize", "--workspace", str(ws), "--trace-id", "test-wr08"],
+        validator_runner=lambda _ws: 0,
+    )
+    assert rc == 0
+    assert saved_calls == [], (
+        f"cache_save must NOT be called for invalid slug; got {saved_calls}"
+    )
+    from lib.logger import tail
+    events = tail(ws, phase="research")
+    invalid = [e for e in events if e["event"] == "cache_skip_invalid_slug"]
+    assert invalid, f"expected cache_skip_invalid_slug in {[e['event'] for e in events]}"
+    assert invalid[0]["attempted_slug"] == "NotALowerSlug"
+
+
+# ---------------------------------------------------------------------------
+# WR-07 regression: --day omitted with non-canonical path → exit 2
+# ---------------------------------------------------------------------------
+
+
+def test_wr07_missing_day_with_bad_path_shape_returns_exit_2(tmp_path: Path, capsys):
+    """If --day is omitted AND the workspace path's parent isn't YYYY-MM-DD,
+    bootstrap must NOT silently use the parent.name as a day label — it must
+    fail with EXIT_MISSING (2) and a clear error pointing the operator at
+    --day."""
+    briefing = _briefing_json(tmp_path)
+    # Path with non-date parent: <tmp>/random/creatina-test
+    ws_bad = tmp_path / "random" / "creatina-test"
+
+    rc = rra.main([
+        "--mode", "bootstrap",
+        "--workspace", str(ws_bad),
+        "--briefing-json", str(briefing),
+        # NO --day
+    ])
+    assert rc == rra.EXIT_MISSING
+    err = capsys.readouterr().err
+    assert "YYYY-MM-DD" in err
+    assert "--day" in err
+
+
+def test_wr07_inferred_day_yyyy_mm_dd_still_works(tmp_path: Path):
+    """Sanity check: when the parent IS YYYY-MM-DD, the inferred fallback
+    still works (regression guard against being too strict)."""
+    briefing = _briefing_json(tmp_path)
+    ws_ok = tmp_path / "ws" / "2026-04-29" / "creatina-test"
+
+    rc = rra.main([
+        "--mode", "bootstrap",
+        "--workspace", str(ws_ok),
+        "--briefing-json", str(briefing),
+        # NO --day — fallback path
+    ])
+    assert rc == 0
+    assert (ws_ok / "research" / ".partial" / "initial_briefing.md").exists()
+
+
+# ---------------------------------------------------------------------------
 # WR-05 regression: corrupt cache index entries emit cache_index_skip event
 # ---------------------------------------------------------------------------
 
