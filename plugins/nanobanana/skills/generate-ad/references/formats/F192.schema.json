@@ -1,0 +1,80 @@
+{
+  "$id": "https://douravita.com.br/schemas/formats/F192.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "description": "Validation schema for format composition.  Parsed data lives in-process via parse_format(md_path); the on-disk schema is for validation only (W-2 self-consistency).",
+  "properties": {
+    "aspect_ratios_suportados": {
+      "items": {
+        "enum": [
+          "1:1",
+          "4:5",
+          "9:16",
+          "16:9"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "composition": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^(1:1|4:5|9:16|16:9)$": {
+          "additionalProperties": false,
+          "properties": {
+            "headline_position": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "layer_priority": {
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "product_position": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "safe_bottom_px": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "safe_left_px": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "safe_right_px": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "safe_top_px": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "layer_priority",
+            "product_position",
+            "headline_position",
+            "safe_top_px",
+            "safe_bottom_px",
+            "safe_left_px",
+            "safe_right_px"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "required": [
+    "composition",
+    "aspect_ratios_suportados"
+  ],
+  "title": "F192 — format composition schema",
+  "type": "object"
+}
