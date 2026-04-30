@@ -180,6 +180,19 @@ def test_invalid_id_pattern(bank_with_entry):
         jsonschema.Draft7Validator(schema).validate(bad)
 
 
+def test_centroide_quotes_minitems_one(bank_with_entry):
+    """WR-02 (Phase 6 review): empty centroide_quotes must fail.
+
+    Parity with copy_candidate.schema.json (which requires minItems: 1).
+    Was missing in copy_bank.schema.json — drift in load-bearing constraint.
+    """
+    schema = _load()
+    bad = copy.deepcopy(bank_with_entry)
+    bad["entries"][0]["score_aderencia"]["centroide_quotes"] = []
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.Draft7Validator(schema).validate(bad)
+
+
 def test_entry_with_manual_fallback_true_bypasses_rastreabilidade(bank_with_entry):
     """D6-25 spec §6.6: manual_fallback=true means humano editou,
     rastreabilidade não precisa de vocabulario_in nem quotes_inspiradoras."""

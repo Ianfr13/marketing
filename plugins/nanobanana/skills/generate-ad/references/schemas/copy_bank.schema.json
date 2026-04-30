@@ -139,7 +139,8 @@
               "modelo": {"type": "string", "const": "gemini-embedding-004"},
               "centroide_quotes": {
                 "type": "array",
-                "items": {"type": "string", "pattern": "^Q\\d+$"}
+                "items": {"type": "string", "pattern": "^Q\\d+$"},
+                "minItems": 1
               }
             }
           },
