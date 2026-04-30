@@ -46,6 +46,8 @@ SKILL_DIR = SCRIPT_DIR.parent
 if str(SKILL_DIR) not in sys.path:
     sys.path.insert(0, str(SKILL_DIR))
 
+import json  # noqa: E402
+
 from lib.atomic import atomic_write_text  # noqa: E402
 from lib.copy_embeddings import THRESHOLD_GLOBAL, cosine  # noqa: E402
 from lib.copy_render import render_box  # noqa: E402
@@ -74,22 +76,43 @@ def _detect_conflicts(
     entries: list[dict],
     *,
     threshold: float = THRESHOLD_GLOBAL,
+    embeddings_by_id: dict[str, list[float]] | None = None,
 ) -> list[tuple[str, str, float, str, str]]:
     """Return cross-batch cosine pairs ``> threshold`` sorted by sim desc.
 
-    Each tuple is ``(id_a, id_b, sim, cell_a_label, cell_b_label)``. Entries
-    without an ``_embedding`` key (or with falsy embedding) are skipped — the
-    section is intentionally lazy (D6-19): when no embeddings have been
-    stored yet (e.g. during early Wave 2 smoke tests), the section is empty.
+    Each tuple is ``(id_a, id_b, sim, cell_a_label, cell_b_label)``.
+
+    BL-N1 (Phase 6 re-review): post-WR-07 the consolidated bank no longer
+    carries ``_embedding`` on entries (additionalProperties:false strips
+    reserved-prefix fields). The validator instead writes a sidecar
+    ``copy_bank.embeddings.json`` mapping ``{copy_id: vector}``; this
+    function accepts that map via ``embeddings_by_id`` and resolves each
+    entry's vector from sidecar first, with the legacy ``_embedding`` key
+    as a backward-compat fallback for older banks / synthetic test
+    fixtures. When neither source carries a vector for a given pair, that
+    pair is skipped — section stays intentionally lazy (D6-19).
     """
+    sidecar = embeddings_by_id or {}
+
+    def _emb(entry: dict) -> list[float] | None:
+        legacy = entry.get("_embedding")
+        if legacy:
+            return list(legacy)
+        eid = entry.get("id")
+        if isinstance(eid, str):
+            v = sidecar.get(eid)
+            if v:
+                return list(v)
+        return None
+
     out: list[tuple[str, str, float, str, str]] = []
     n = len(entries)
     for i in range(n):
-        ei = entries[i].get("_embedding")
+        ei = _emb(entries[i])
         if not ei:
             continue
         for j in range(i + 1, n):
-            ej = entries[j].get("_embedding")
+            ej = _emb(entries[j])
             if not ej:
                 continue
             sim = cosine(ei, ej)
@@ -149,12 +172,22 @@ def _entry_block(entry: dict) -> str:
 # ---------------------------------------------------------------------------
 
 
-def render_review(bank: dict) -> str:
+def render_review(
+    bank: dict,
+    *,
+    embeddings_by_id: dict[str, list[float]] | None = None,
+) -> str:
     """Build the full review markdown body as a single string.
 
     No I/O — caller is responsible for writing the result via
     :func:`atomic_write_text`. ``bank`` is the parsed ``copy_bank.yaml``
     dict (as defined by ``copy_bank.schema.json``).
+
+    BL-N1: ``embeddings_by_id`` is the parsed
+    ``copy_bank.embeddings.json`` sidecar map ``{copy_id: vector}`` used
+    by :func:`_detect_conflicts`. When ``None`` the conflicts section
+    falls back to the legacy ``entry["_embedding"]`` lookup which is
+    empty post-WR-07 — so the cross-batch section is simply omitted.
     """
     today = _dt.date.today().isoformat()
     entries = bank.get("entries") or []
@@ -186,7 +219,7 @@ def render_review(bank: dict) -> str:
     # Conflitos cross-batch (D6-19) — only render section header when at
     # least one pair exceeds the threshold; otherwise omit silently to keep
     # the review focused.
-    conflicts = _detect_conflicts(entries)
+    conflicts = _detect_conflicts(entries, embeddings_by_id=embeddings_by_id)
     if conflicts:
         lines.extend(["", "## Conflitos cross-batch", ""])
         for id_a, id_b, sim, cell_a, cell_b in conflicts:
@@ -241,7 +274,24 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         bank = yaml.safe_load(bank_path.read_text(encoding="utf-8")) or {}
-        text = render_review(bank)
+        # BL-N1: load <ws>/copy_bank.embeddings.json sidecar (written by
+        # validate_copy_external) so the cross-batch conflicts section
+        # can resolve embeddings post-WR-07. Absence is benign — the
+        # section just stays empty.
+        sidecar_path = workspace / "copy_bank.embeddings.json"
+        embeddings_by_id: dict[str, list[float]] | None = None
+        if sidecar_path.exists():
+            try:
+                raw = json.loads(sidecar_path.read_text(encoding="utf-8"))
+                if isinstance(raw, dict):
+                    embeddings_by_id = {
+                        str(k): list(v)
+                        for k, v in raw.items()
+                        if isinstance(v, list) and v
+                    }
+            except (OSError, json.JSONDecodeError):
+                embeddings_by_id = None
+        text = render_review(bank, embeddings_by_id=embeddings_by_id)
         out_path: Path = args.out if args.out is not None else (
             workspace / "copy_bank.review.md"
         )

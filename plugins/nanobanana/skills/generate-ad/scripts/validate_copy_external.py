@@ -402,6 +402,7 @@ def _check_anti_redundancia_global(
     global_bank: list[dict] | None,
     *,
     candidate_embedding: list[float] | None = None,
+    global_embeddings_by_id: dict[str, list[float]] | None = None,
 ) -> list[Issue]:
     """Check 8 — cosine vs copy_bank_global.yaml entries (if loaded).
 
@@ -411,14 +412,26 @@ def _check_anti_redundancia_global(
     check after schema validation cannot carry ``_embedding`` — the
     fallback was provably dead in production. Tests that exercise this
     path directly must pass ``candidate_embedding=`` explicitly.
+
+    BL-N1 (Phase 6 re-review): global-bank entries no longer carry
+    ``_embedding`` post-WR-07 (consolidate_bank strips reserved-prefix
+    fields). When ``global_embeddings_by_id`` is supplied, it is the
+    sidecar map ``{copy_id: vector}`` resolved from
+    ``<global_bank_path>.embeddings.json`` — used as the authoritative
+    source for previous-bank embeddings. The legacy in-entry
+    ``_embedding`` is honored as a fallback so synthetic test fixtures
+    that pre-populate the field continue to work.
     """
     if not global_bank:
         return []
     ei = candidate_embedding
     if not ei:
         return []
+    sidecar = global_embeddings_by_id or {}
     for prev in global_bank:
         ep = prev.get("_embedding")
+        if not ep:
+            ep = sidecar.get(prev.get("id"))
         if not ep:
             continue
         sim = cosine(ei, ep)
@@ -627,6 +640,7 @@ def validate_copy_external(
     *,
     trace_id: str = "copy-validate",
     global_bank: list[dict] | None = None,
+    global_embeddings_by_id: dict[str, list[float]] | None = None,
     produto: dict | None = None,
     gemini_client: Any = None,
     guard: Any = None,
@@ -655,6 +669,10 @@ def validate_copy_external(
         raise FileNotFoundError(str(cell_dir))
 
     issues: list[Issue] = []
+    # BL-N1 (Phase 6 re-review): accumulate per-(cell_id, cand_idx)
+    # embeddings so main() can write the sidecar copy_bank.embeddings.json
+    # after consolidate_bank's stable COPY_id assignment is on disk.
+    embeddings_by_cell: dict[str, dict[int, list[float]]] = {}
 
     if cell_dir.exists():
         for cell_path in sorted(cell_dir.glob("cell_*.yaml")):
@@ -673,6 +691,8 @@ def validate_copy_external(
                 guard=guard,
                 trace_id=trace_id,
             )
+            if embeddings_by_idx:
+                embeddings_by_cell[cell_id] = embeddings_by_idx
             cell_issues: list[Issue] = []
             for cand_idx, cand in enumerate(candidates):
                 if not isinstance(cand, dict):
@@ -691,7 +711,9 @@ def validate_copy_external(
                 cand_issues += _check_rastreabilidade(cand)
                 cand_issues += _check_mecanismo_evidencia(cand)
                 cand_issues += _check_anti_redundancia_global(
-                    cand, global_bank, candidate_embedding=cand_emb,
+                    cand, global_bank,
+                    candidate_embedding=cand_emb,
+                    global_embeddings_by_id=global_embeddings_by_id,
                 )
                 cand_issues += _check_sofisticacao(cand)
                 cand_issues += _check_hook_compatibility(cand)
@@ -723,6 +745,11 @@ def validate_copy_external(
         "n_fail": sum(1 for i in issues if i.severity == "fail"),
         "n_warn": sum(1 for i in issues if i.severity == "warn"),
         "n_info": sum(1 for i in issues if i.severity == "info"),
+        # BL-N1: hand the per-(cell_id, cand_idx) embeddings to the caller
+        # so main() can write the sidecar copy_bank.embeddings.json keyed
+        # by the consolidated COPY_id. Excluded from JSON stdout dump
+        # (popped before json.dumps) — it's an internal handoff only.
+        "_embeddings_by_cell": embeddings_by_cell,
         "cells_failed": sorted(
             {
                 i.cell_id
@@ -837,6 +864,109 @@ def _autodiscover_global_bank(workspace: Path) -> list[dict] | None:
     return None
 
 
+def _resolve_global_bank_sidecar(
+    workspace: Path,
+    explicit_path: Path | None,
+) -> dict[str, list[float]] | None:
+    """BL-N1: resolve ``<global_bank_path>.embeddings.json`` sidecar.
+
+    Search order:
+      1. ``<explicit_path>.embeddings.json`` when --global-bank flag was passed.
+      2. ``<ws>/references/copy_bank_global.yaml.embeddings.json``.
+      3. ``<ws>/copy_bank_global.yaml.embeddings.json``.
+
+    Returns the parsed ``{copy_id: vector}`` map, or ``None`` if no sidecar
+    is found / readable. Logs nothing — sidecar absence is normal for
+    fresh runs without prior consolidated banks.
+    """
+    candidates: list[Path] = []
+    if explicit_path is not None:
+        candidates.append(explicit_path.with_suffix(
+            explicit_path.suffix + ".embeddings.json"
+        ) if explicit_path.suffix else
+            Path(str(explicit_path) + ".embeddings.json"))
+    candidates.append(
+        workspace / "references" / "copy_bank_global.yaml.embeddings.json"
+    )
+    candidates.append(
+        workspace / "copy_bank_global.yaml.embeddings.json"
+    )
+    for p in candidates:
+        if not p.exists():
+            continue
+        try:
+            data = json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if isinstance(data, dict):
+            return {
+                str(k): list(v)
+                for k, v in data.items()
+                if isinstance(v, list) and v
+            }
+    return None
+
+
+def _build_copy_bank_embeddings_sidecar(
+    workspace: Path,
+    embeddings_by_cell: dict[str, dict[int, list[float]]],
+) -> dict[str, list[float]]:
+    """BL-N1: derive ``{copy_id: vector}`` from per-(cell_id, cand_idx)
+    embeddings + the consolidated ``<ws>/copy_bank.yaml`` on disk.
+
+    Replicates ``consolidate_bank``'s stable COPY_id assignment:
+    iterate ``sorted(cell_dir.glob('cell_*.yaml'))``, increment a counter
+    once per accepted candidate. Cells listed in ``fallbacks_pendentes``
+    are skipped (they emit zero candidates → no COPY_id consumed).
+
+    Returns an empty dict when no embeddings were computed (gemini_client
+    not wired) or the consolidated bank is missing.
+    """
+    if not embeddings_by_cell:
+        return {}
+    consolidated = workspace / "copy_bank.yaml"
+    if not consolidated.exists():
+        return {}
+    try:
+        bank = yaml.safe_load(consolidated.read_text(encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError):
+        return {}
+    entries = bank.get("entries") if isinstance(bank, dict) else None
+    if not isinstance(entries, list):
+        return {}
+
+    cell_dir = workspace / "copy_bank"
+    if not cell_dir.exists():
+        return {}
+
+    fallback_ids: set[str] = set()
+    for fp in (bank.get("fallbacks_pendentes") or []):
+        if isinstance(fp, dict) and isinstance(fp.get("cell_id"), str):
+            fallback_ids.add(fp["cell_id"])
+
+    out: dict[str, list[float]] = {}
+    next_id = 1
+    for cell_path in sorted(cell_dir.glob("cell_*.yaml")):
+        cell_id = cell_path.stem.replace("cell_", "", 1)
+        if cell_id in fallback_ids:
+            continue
+        try:
+            cell_data = yaml.safe_load(cell_path.read_text(encoding="utf-8")) or {}
+        except (OSError, yaml.YAMLError):
+            continue
+        candidates = cell_data.get("candidates") or []
+        cell_embs = embeddings_by_cell.get(cell_id, {})
+        for cand_idx, cand in enumerate(candidates):
+            if not isinstance(cand, dict):
+                continue
+            copy_id = f"COPY_{next_id:03d}"
+            emb = cell_embs.get(cand_idx)
+            if emb:
+                out[copy_id] = list(emb)
+            next_id += 1
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="validate_copy_external",
@@ -896,6 +1026,14 @@ def main(argv: list[str] | None = None) -> int:
     if global_bank is None:
         global_bank = _autodiscover_global_bank(args.workspace)
 
+    # BL-N1 (Phase 6 re-review): WR-07 strips _embedding from consolidated
+    # bank entries, so cross-batch anti-redundância needs to read embeddings
+    # from a sidecar. Resolve <global_bank_path>.embeddings.json (or the
+    # ws-level convention) into the kwarg passed to the validator.
+    global_embeddings_by_id = _resolve_global_bank_sidecar(
+        args.workspace, args.global_bank,
+    )
+
     # WR-06 (Phase 6 review): cells_failed.json must always exist post-run
     # so build_copy can trust the M-3 contract. The default contents — an
     # empty list — are written first; the validation pass overwrites with
@@ -913,6 +1051,7 @@ def main(argv: list[str] | None = None) -> int:
             trace_id=args.trace_id,
             produto=produto,
             global_bank=global_bank,
+            global_embeddings_by_id=global_embeddings_by_id,
         )
     except FileNotFoundError as e:
         print(f"missing artifact: {e}", file=sys.stderr)
@@ -931,6 +1070,21 @@ def main(argv: list[str] | None = None) -> int:
         )
         + "\n",
     )
+
+    # BL-N1: write copy_bank.embeddings.json sidecar so downstream consumers
+    # (render_copy_review._detect_conflicts, future runs that load this
+    # bank as their global_bank) have access to per-COPY_id embeddings
+    # without leaking _embedding into the schema-clean consolidated bank.
+    embeddings_by_cell = stats.pop("_embeddings_by_cell", {}) or {}
+    sidecar = _build_copy_bank_embeddings_sidecar(
+        args.workspace, embeddings_by_cell,
+    )
+    if sidecar:
+        sidecar_path = args.workspace / "copy_bank.embeddings.json"
+        atomic_write_text(
+            sidecar_path,
+            json.dumps(sidecar, ensure_ascii=False, sort_keys=True) + "\n",
+        )
 
     # Human/agent stdout
     for issue in issues:
