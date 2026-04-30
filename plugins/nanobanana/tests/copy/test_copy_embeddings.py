@@ -138,7 +138,15 @@ def test_module_constants() -> None:
     assert ce.EMBED_BATCH == 50
     assert ce.THRESHOLD_INTRA == 0.85
     assert ce.THRESHOLD_GLOBAL == 0.85
+    # MODEL_ID is the schema-const metadata tag the agent declares on
+    # score_aderencia.modelo; SDK_MODEL_ID is the actual identifier passed to
+    # genai.embed_content (BL-N11 — Google API requires the 'models/' prefix).
     assert ce.MODEL_ID == "gemini-embedding-004"
+    assert ce.SDK_MODEL_ID == "models/embedding-004"
+    assert ce.SDK_MODEL_ID.startswith("models/"), (
+        "SDK_MODEL_ID must use the SDK-required 'models/' prefix; "
+        "see lib/copy_embeddings.py docstring."
+    )
     assert ce.EMBED_BATCH_COST == Decimal("0.0050")
 
 
@@ -230,3 +238,43 @@ def test_embed_batch_empty_input(mock_gemini, mock_guard) -> None:
     )
     assert out == []
     assert mock_guard.calls == []
+
+
+def test_embed_batch_passes_sdk_valid_model_arg(mock_guard) -> None:
+    """BL-N11 regression guard — embed_batch MUST call gemini_client.embed_content
+    with ``model="models/embedding-004"`` (the SDK-required form), NOT the
+    bare ``gemini-embedding-004`` schema nickname.
+
+    Every prior mock (`MockGeminiClient`, `_IdenticalEmbeddingsClient`, the
+    `mock_gemini` fixture) accepts any model string — the bug hid across two
+    iterations because no test enforced the SDK contract. This recording mock
+    closes that gap: any future regression to ``model=MODEL_ID`` (or any
+    string lacking the ``models/`` prefix) will fail this test.
+    """
+    from lib.copy_embeddings import SDK_MODEL_ID, embed_batch
+
+    recorded_calls: list[dict] = []
+
+    class _RecordingMock:
+        def embed_content(self, *, model: str, content: str) -> dict:
+            recorded_calls.append({"model": model, "content": content})
+            assert model.startswith("models/"), (
+                f"Google generative-AI SDK requires the 'models/' prefix; "
+                f"got {model!r}. This is the BL-N11 regression: do not pass "
+                f"the schema-const nickname (lib.copy_embeddings.MODEL_ID) "
+                f"as the SDK arg — pass SDK_MODEL_ID instead."
+            )
+            return {"embedding": [0.1] * 768}
+
+    out = embed_batch(
+        ["headline 1", "headline 2", "headline 3"],
+        gemini_client=_RecordingMock(),
+        guard=mock_guard,
+        trace_id="bl-n11-trace",
+    )
+
+    assert len(out) == 3
+    assert len(recorded_calls) == 3
+    for call in recorded_calls:
+        assert call["model"] == SDK_MODEL_ID
+        assert call["model"] == "models/embedding-004"
