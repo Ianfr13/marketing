@@ -331,12 +331,23 @@ def test_main_exit_2_when_workspace_missing(tmp_path: Path) -> None:
     assert rc == EXIT_MISSING
 
 
-def test_main_finalize_is_stub_06b(tmp_path: Path) -> None:
-    """Plan 06a leaves --mode finalize as NotImplementedError (Plan 06b implements)."""
-    from scripts.build_design import EXIT_RUNTIME, main
+def test_main_finalize_implemented_post_06b(tmp_path: Path) -> None:
+    """Plan 07-06b lands --mode finalize. With no cell_*.yaml on disk and a
+    stub validator that says ok, finalize returns EXIT_OK (consolidation
+    produces an empty design_bank.yaml; pipeline_state.phase_3b_design is
+    marked completed).
+
+    Pre-06b this test asserted EXIT_RUNTIME (NotImplementedError stub);
+    once 06b landed the assertion flips. Documented as Rule 1 deviation in
+    the 06b SUMMARY (test was specific to 06a's stub state).
+    """
+    from scripts.build_design import EXIT_OK, main
 
     ws = _write_workspace(tmp_path)
-    rc = main(["--mode", "finalize", "--workspace", str(ws)])
-    # main() catches NotImplementedError and returns EXIT_RUNTIME with a
-    # message mentioning 06b.
-    assert rc == EXIT_RUNTIME
+    # Inject a stub validator so we don't shell out to the real
+    # validate_design_external.py — keeps the test hermetic.
+    rc = main(
+        ["--mode", "finalize", "--workspace", str(ws)],
+        validator_runner=lambda _ws: 0,
+    )
+    assert rc == EXIT_OK

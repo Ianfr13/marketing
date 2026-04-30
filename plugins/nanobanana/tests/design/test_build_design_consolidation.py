@@ -286,18 +286,7 @@ def test_finalize_schema_invalid_cell_dropped(tmp_path: Path) -> None:
         "malformed F127 cell should have been dropped"
     )
 
-    # Look for the cell_schema_invalid event in the design-build log fragments.
-    log_dir = ws / ".log" / "design-build.jsonl"
-    events: list[dict] = []
-    if log_dir.is_dir():
-        for frag in log_dir.iterdir():
-            for line in frag.read_text(encoding="utf-8").splitlines():
-                if line.strip():
-                    events.append(json.loads(line))
-    elif log_dir.exists():
-        for line in log_dir.read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                events.append(json.loads(line))
+    events = _read_design_build_events(ws)
     assert any(e.get("event") == "cell_schema_invalid" for e in events), (
         "cell_schema_invalid event missing from design-build log"
     )
@@ -496,12 +485,15 @@ def test_finalize_cells_failed_json_corrupt_falls_back_to_all(
 
 
 def _read_design_build_events(ws: Path) -> list[dict]:
-    """Read all jsonl events emitted under <ws>/.log/design-build.jsonl/.
+    """Read all jsonl events emitted for the ``design_build`` phase.
 
-    The logger fragments by trace; we accept both directory-of-fragments and
-    a single file (defensive — current logger uses fragment dirs).
+    ``lib.logger`` writes a consolidated file named ``design-build.jsonl`` only
+    after merge, and writes live fragments as flat siblings named
+    ``design-build.jsonl.<proc>``. Older tests expected a fragment directory, so
+    keep that shape as a defensive fallback while matching the real logger.
     """
-    log_path = ws / ".log" / "design-build.jsonl"
+    log_dir = ws / ".log"
+    log_path = log_dir / "design-build.jsonl"
     events: list[dict] = []
     if log_path.is_dir():
         for frag in log_path.iterdir():
@@ -515,6 +507,16 @@ def _read_design_build_events(ws: Path) -> list[dict]:
         for line in log_path.read_text(encoding="utf-8").splitlines():
             if line.strip():
                 events.append(json.loads(line))
+    if log_dir.exists():
+        for frag in sorted(log_dir.glob("design-build.jsonl.*")):
+            if frag.name.endswith(".merge.tmp") or not frag.is_file():
+                continue
+            try:
+                for line in frag.read_text(encoding="utf-8").splitlines():
+                    if line.strip():
+                        events.append(json.loads(line))
+            except (OSError, json.JSONDecodeError):
+                continue
     return events
 
 
