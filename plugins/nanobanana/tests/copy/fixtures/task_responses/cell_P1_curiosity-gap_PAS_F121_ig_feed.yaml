@@ -1,0 +1,92 @@
+cell_processada:
+  persona: P1
+  hook: curiosity-gap
+  framework: PAS
+  formato_familia: F121
+  funnel_stage: tofu
+  placement: ig_feed
+  formatos_alvo: [F121]
+  quantidade_solicitada: 3
+candidates:
+  - id_provisorio: 'a'
+    formato_compativel: [F121]
+    text_lock:
+      headline: "Energia de volta aos 55"
+      sub_headline: "Não foi academia. Foi outra coisa."
+      cta_button: "Como assim?"
+    rastreabilidade:
+      vocabulario_in: [energia, voltar]
+      quotes_inspiradoras: [Q01, Q03]
+      template_usado: "PAS clássico"
+      racional: "Aborda dor de energia baixa, agita com curiosidade gap, oferece descoberta sem prometer cura."
+    self_validation:
+      length_ok: true
+      pt_br_ok: true
+      no_proibidos: true
+      vocabulary_present: true
+      regex_match: true
+      sofisticacao_compativel: true
+      tone_match: true
+      mecanismo_evidencia_ok: not-applicable
+      anti_redundancia_intra_celula: true
+      anti_redundancia_global: true
+      placement_compatibility: compatible
+    score_aderencia: {valor: 0.91, modelo: 'gemini-embedding-004', centroide_quotes: [Q01, Q03]}
+    confianca: high
+  - id_provisorio: 'b'
+    formato_compativel: [F121]
+    text_lock:
+      headline: "Você sentiu a queda. Ela tem nome."
+      sub_headline: "Aos 55, o corpo muda. Tem solução."
+      cta_button: "Descobrir"
+    rastreabilidade:
+      vocabulario_in: [força]
+      quotes_inspiradoras: [Q02]
+      template_usado: "Curiosity-gap nomeação"
+      racional: "Nomeia a sensação física da queda de energia para gerar identificação imediata e abrir loop curioso."
+    self_validation:
+      length_ok: true
+      pt_br_ok: true
+      no_proibidos: true
+      vocabulary_present: true
+      regex_match: true
+      sofisticacao_compativel: true
+      tone_match: true
+      mecanismo_evidencia_ok: not-applicable
+      anti_redundancia_intra_celula: true
+      anti_redundancia_global: true
+      placement_compatibility: compatible
+    score_aderencia: {valor: 0.87, modelo: 'gemini-embedding-004', centroide_quotes: [Q02]}
+    confianca: medium
+  - id_provisorio: 'c'
+    formato_compativel: [F121]
+    text_lock:
+      headline: "O que ninguém te conta sobre os 55"
+      sub_headline: "Não é genética. É um detalhe."
+      cta_button: "Quero saber"
+    rastreabilidade:
+      vocabulario_in: [vida]
+      quotes_inspiradoras: [Q04]
+      template_usado: "Secret-reveal teaser"
+      racional: "Posiciona como revelação de informação privilegiada, tom contrarian sem prometer resultados."
+    self_validation:
+      length_ok: true
+      pt_br_ok: true
+      no_proibidos: true
+      vocabulary_present: true
+      regex_match: true
+      sofisticacao_compativel: true
+      tone_match: true
+      mecanismo_evidencia_ok: not-applicable
+      anti_redundancia_intra_celula: true
+      anti_redundancia_global: true
+      placement_compatibility: compatible
+    score_aderencia: {valor: 0.83, modelo: 'gemini-embedding-004', centroide_quotes: [Q04]}
+    confianca: medium
+diagnostico:
+  quotes_consumidas: [Q01, Q02, Q03, Q04]
+  vocabulario_consumido: [energia, voltar, força, vida]
+  objecoes_atacadas: []
+  mecanismo_evidencia_consumida: []
+  tempo_gerar_segundos: 12
+  tentativas_internas: 1

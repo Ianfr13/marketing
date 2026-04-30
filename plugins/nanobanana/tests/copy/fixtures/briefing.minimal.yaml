@@ -1,0 +1,31 @@
+cells:
+  - persona: P1
+    hook: curiosity-gap
+    framework: PAS
+    formato_familia: F121
+    funnel_stage: tofu
+    placement: ig_feed
+    formatos_alvo: [F121]
+    quantidade_solicitada: 3
+  - persona: P2
+    hook: problem-agitation
+    framework: AIDA
+    formato_familia: F121
+    funnel_stage: mofu
+    placement: ig_feed
+    formatos_alvo: [F121]
+    quantidade_solicitada: 2
+  - persona: P1
+    hook: us-vs-them
+    framework: PAS
+    formato_familia: F133
+    funnel_stage: bofu
+    placement: ig_stories
+    formatos_alvo: [F133]
+    quantidade_solicitada: 2
+vocabulario:
+  in: [energia, voltar, força, vida]
+  out: [aposentado, idoso, velho]
+objecoes:
+  - {id: O01, texto: 'caro demais'}
+  - {id: O02, texto: 'já tentei e não funciona'}

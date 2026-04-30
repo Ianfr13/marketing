@@ -1,0 +1,30 @@
+research_run_id: VR-2026-04-30-test
+research_data: '2026-04-30'
+pipeline_version: '1.0'
+cache_safe: true
+fontes_pesquisadas:
+  - canal: reddit
+    n_brutos: 10
+    n_aceitos: 10
+    data: '2026-04-30T00:00:00Z'
+quotes_brutas:
+  - {id: Q01, persona_target: P1, sentimento: dor, texto: "Aos 55 minha energia caiu drasticamente"}
+  - {id: Q02, persona_target: P1, sentimento: dor, texto: "Não consigo levantar do sofá depois do almoço"}
+  - {id: Q03, persona_target: P1, sentimento: desejo, texto: "Quero ter energia para brincar com meus netos"}
+  - {id: Q04, persona_target: P1, sentimento: desejo, texto: "Sonho em voltar a malhar como antes"}
+  - {id: Q05, persona_target: P1, sentimento: objecao, texto: "Esses suplementos são caros demais"}
+  - {id: Q06, persona_target: P1, sentimento: objecao, texto: "Já tomei vários e nada funcionou"}
+  - {id: Q07, persona_target: P1, sentimento: prova-social, texto: "Minha vizinha tomou e melhorou bastante"}
+  - {id: Q08, persona_target: P1, sentimento: prova-social, texto: "Recomendado pelo médico da família"}
+  - {id: Q09, persona_target: P1, sentimento: mito, texto: "Acham que é só para atletas jovens"}
+  - {id: Q10, persona_target: P2, sentimento: mito, texto: "Pensam que vai dar problema no rim"}
+buckets_finais: {dor: 2, desejo: 2, objecao: 2, prova-social: 2, mito: 2, total: 10}
+personas_identificadas:
+  - {id: P1, nome: 'Aposentado ativo', arquetipo: 'longevidade', pct_audiencia: 80, n_quotes: 9}
+  - {id: P2, nome: 'Cuidador familiar', arquetipo: 'protetor', pct_audiencia: 20, n_quotes: 1}
+vocabulario:
+  in: [energia, voltar, força, vida]
+  out: [aposentado, idoso, velho]
+metaforas_recorrentes: []
+objecoes_mapeadas: []
+competidores_atacaveis: []

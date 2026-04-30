@@ -1,0 +1,67 @@
+cell_processada:
+  persona: P2
+  hook: problem-agitation
+  framework: AIDA
+  formato_familia: F121
+  funnel_stage: mofu
+  placement: ig_feed
+  formatos_alvo: [F121]
+  quantidade_solicitada: 2
+candidates:
+  - id_provisorio: 'a'
+    formato_compativel: [F121]
+    text_lock:
+      headline: "Cuidar de quem ama começa em casa"
+      sub_headline: "Pequeno hábito diário muda muita coisa."
+      cta_button: "Ver detalhes"
+    rastreabilidade:
+      vocabulario_in: [vida]
+      quotes_inspiradoras: [Q08]
+      template_usado: "AIDA cuidador"
+      racional: "Fala direto com o cuidador familiar (P2) sobre rotina diária protetiva sem promessas exageradas."
+    self_validation:
+      length_ok: true
+      pt_br_ok: true
+      no_proibidos: true
+      vocabulary_present: true
+      regex_match: true
+      sofisticacao_compativel: true
+      tone_match: true
+      mecanismo_evidencia_ok: not-applicable
+      anti_redundancia_intra_celula: true
+      anti_redundancia_global: true
+      placement_compatibility: compatible
+    score_aderencia: {valor: 0.84, modelo: 'gemini-embedding-004', centroide_quotes: [Q08]}
+    confianca: medium
+  - id_provisorio: 'b'
+    formato_compativel: [F121]
+    text_lock:
+      headline: "O que o médico da família já recomenda"
+      sub_headline: "Reposição que cabe no orçamento mensal."
+      cta_button: "Saiba mais"
+    rastreabilidade:
+      vocabulario_in: [força]
+      quotes_inspiradoras: [Q10]
+      template_usado: "AIDA prova-social autoridade"
+      racional: "Ancora em autoridade médica conhecida pela persona cuidadora e quebra objeção de custo no sub."
+    self_validation:
+      length_ok: true
+      pt_br_ok: true
+      no_proibidos: true
+      vocabulary_present: true
+      regex_match: true
+      sofisticacao_compativel: true
+      tone_match: true
+      mecanismo_evidencia_ok: not-applicable
+      anti_redundancia_intra_celula: true
+      anti_redundancia_global: true
+      placement_compatibility: compatible
+    score_aderencia: {valor: 0.80, modelo: 'gemini-embedding-004', centroide_quotes: [Q10]}
+    confianca: medium
+diagnostico:
+  quotes_consumidas: [Q08, Q10]
+  vocabulario_consumido: [vida, força]
+  objecoes_atacadas: [O01]
+  mecanismo_evidencia_consumida: []
+  tempo_gerar_segundos: 9
+  tentativas_internas: 1
