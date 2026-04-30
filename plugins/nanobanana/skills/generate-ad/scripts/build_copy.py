@@ -494,14 +494,14 @@ def _resolve_cells_failed(
     Returns the list of cell_ids that should have their retry counter
     bumped.
 
-    Post WR-06: validate_copy_external.main() writes the file (default
-    `[]`) at the start of every run, so under normal conditions this
-    function reads back exactly what the validator emitted. The "missing
-    file" / "corrupt JSON" fallbacks remain as defense-in-depth against
-    file-format corruption (concurrent writes, disk failure, manual
-    deletion) — they emit ``cells_failed_json_missing`` /
-    ``cells_failed_json_corrupt`` events for triage and fall back to
-    "all cells on disk" so a stale partial run still gets retried.
+    After WR-06 the validator always emits this file with at minimum
+    ``[]`` (written before the validation pass starts). The missing-file
+    / corrupt-JSON branches handle external corruption (manual deletion,
+    partial fsync after kernel panic) and degrade to "bump every cell on
+    disk" as a worst-case bounded retry. Note: this fallback is only
+    consulted when the validator returned ``EXIT_FAIL`` — runtime-error
+    paths skip retry bumping entirely (see ``_run_finalize``), so the
+    "stale partial run" framing of pre-WR-06 docs no longer applies.
     """
     failed_path = ws / "copy_bank" / ".partial" / CELLS_FAILED_FILENAME
 
