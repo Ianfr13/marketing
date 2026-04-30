@@ -734,6 +734,72 @@ def validate_copy_external(
     return issues, stats
 
 
+def _load_yaml_file(path: Path | None) -> Any:
+    """Helper: yaml.safe_load a file or return None if path is None / missing.
+
+    BL-03: used by main() to load the optional --produto and --global-bank
+    files passed by the orchestrator (or auto-discovered under <ws>).
+    """
+    if path is None:
+        return None
+    if not path.exists():
+        return None
+    try:
+        return yaml.safe_load(path.read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError):
+        return None
+
+
+def _autodiscover_produto(workspace: Path) -> dict | None:
+    """BL-03: pick up ``produto`` from canonical workspace locations.
+
+    Search order:
+      1. <ws>/research/briefing.json (whole 'produto' subtree if present)
+      2. <ws>/research/briefing-suggestions.yaml#/produto
+
+    Returns the produto dict, or None if no source carries one.
+    """
+    briefing_json = workspace / "research" / "briefing.json"
+    if briefing_json.exists():
+        try:
+            data = json.loads(briefing_json.read_text(encoding="utf-8")) or {}
+            produto = data.get("produto")
+            if isinstance(produto, dict):
+                return produto
+        except (OSError, json.JSONDecodeError):
+            pass
+
+    bs_yaml = workspace / "research" / "briefing-suggestions.yaml"
+    if bs_yaml.exists():
+        try:
+            data = yaml.safe_load(bs_yaml.read_text(encoding="utf-8")) or {}
+            produto = data.get("produto")
+            if isinstance(produto, dict):
+                return produto
+        except (OSError, yaml.YAMLError):
+            pass
+    return None
+
+
+def _autodiscover_global_bank(workspace: Path) -> list[dict] | None:
+    """BL-03: pick up ``copy_bank_global.yaml#/entries`` from <ws>/references/."""
+    candidate_paths = [
+        workspace / "references" / "copy_bank_global.yaml",
+        workspace / "copy_bank_global.yaml",
+    ]
+    for p in candidate_paths:
+        if not p.exists():
+            continue
+        try:
+            data = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+        except (OSError, yaml.YAMLError):
+            continue
+        entries = data.get("entries") if isinstance(data, dict) else None
+        if isinstance(entries, list):
+            return entries
+    return None
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="validate_copy_external",
@@ -741,15 +807,62 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--workspace", required=True, type=Path)
     parser.add_argument("--trace-id", default="copy-validate")
+    parser.add_argument(
+        "--produto",
+        type=Path,
+        default=None,
+        help=(
+            "Path to a YAML/JSON file carrying the produto config "
+            "(produto.compliance.claims_proibidos extends the hardcoded "
+            "blacklist via D6-22). When absent, the validator auto-loads "
+            "from <ws>/research/briefing.json or briefing-suggestions.yaml."
+        ),
+    )
+    parser.add_argument(
+        "--global-bank",
+        dest="global_bank",
+        type=Path,
+        default=None,
+        help=(
+            "Path to copy_bank_global.yaml for cross-batch anti-redundância. "
+            "When absent, auto-loads from <ws>/references/ if present."
+        ),
+    )
     args = parser.parse_args(argv)
 
     if not args.workspace.exists():
         print(f"workspace not found: {args.workspace}", file=sys.stderr)
         return EXIT_MISSING
 
+    # BL-03: produto + global_bank wiring. Explicit CLI flag wins; otherwise
+    # auto-discover from <ws>. Empty/missing source → empty dict / None
+    # (matches today's silent-no-op semantics for backward compat).
+    produto: dict | None = None
+    if args.produto is not None:
+        produto_loaded = _load_yaml_file(args.produto)
+        if isinstance(produto_loaded, dict):
+            produto = produto_loaded
+    if produto is None:
+        produto = _autodiscover_produto(args.workspace)
+
+    global_bank: list[dict] | None = None
+    if args.global_bank is not None:
+        gb_loaded = _load_yaml_file(args.global_bank)
+        if isinstance(gb_loaded, dict):
+            entries = gb_loaded.get("entries")
+            if isinstance(entries, list):
+                global_bank = entries
+        elif isinstance(gb_loaded, list):
+            global_bank = gb_loaded
+    if global_bank is None:
+        global_bank = _autodiscover_global_bank(args.workspace)
+
     try:
         issues, stats = validate_copy_external(
-            args.workspace, trace_id=args.trace_id
+            args.workspace,
+            trace_id=args.trace_id,
+            produto=produto,
+            global_bank=global_bank,
         )
     except FileNotFoundError as e:
         print(f"missing artifact: {e}", file=sys.stderr)

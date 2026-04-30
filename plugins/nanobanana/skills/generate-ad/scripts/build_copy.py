@@ -337,11 +337,38 @@ def consolidate_bank(ws: Path, *, copy_run_id: str, research_data: str,
 
 
 def _default_validator(ws: Path) -> int:
-    return subprocess.call([
+    """Subprocess into validate_copy_external.py with produto + global_bank
+    auto-wired (BL-03 fix).
+
+    The validator already auto-discovers ``produto`` from
+    ``<ws>/research/briefing.json`` (or briefing-suggestions.yaml) and
+    ``global_bank`` from ``<ws>/references/copy_bank_global.yaml`` when the
+    flags are absent — so we just shell out with --workspace. We also
+    surface the optional explicit paths when the orchestrator has them on
+    disk so the validator's logs reference the resolved file (defense in
+    depth: silent fallback if the file vanished between check and exec).
+    """
+    cmd: list[str] = [
         sys.executable,
         str(SCRIPT_DIR / "validate_copy_external.py"),
         "--workspace", str(ws),
-    ])
+    ]
+
+    # Optional: surface explicit paths when present (validator
+    # auto-discovers anyway, but explicit beats implicit for the audit
+    # trail in the validator's log_event payloads).
+    briefing_json = ws / "research" / "briefing.json"
+    briefing_yaml = ws / "research" / "briefing-suggestions.yaml"
+    if briefing_json.exists():
+        cmd += ["--produto", str(briefing_json)]
+    elif briefing_yaml.exists():
+        cmd += ["--produto", str(briefing_yaml)]
+
+    global_bank_yaml = ws / "references" / "copy_bank_global.yaml"
+    if global_bank_yaml.exists():
+        cmd += ["--global-bank", str(global_bank_yaml)]
+
+    return subprocess.call(cmd)
 
 
 # ---------------------------------------------------------------------------

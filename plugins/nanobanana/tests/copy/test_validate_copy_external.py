@@ -683,6 +683,99 @@ def test_main_cells_failed_json_empty_on_clean(ws: Path) -> None:
 
 
 # ---------------------------------------------------------------------------
+# BL-03 (Phase 6 review): produto + global_bank wiring through main()
+# Validator main() previously called validate_copy_external() without
+# either kwarg, so D6-22 (HARDCODED_BLACKLIST_BR ∪
+# produto.compliance.claims_proibidos) was silently skipped at runtime.
+# The CLI now accepts --produto / --global-bank and auto-discovers from
+# the workspace.
+# ---------------------------------------------------------------------------
+
+
+def test_main_produto_flag_extends_blacklist(ws: Path, tmp_path: Path) -> None:
+    """BL-03 verification gate: --produto <yaml> extends the compliance
+    blacklist with operator-defined terms."""
+    cand = make_candidate(text_lock={"headline": "Compre o creatina-pura"})
+    write_cell_yaml(ws, "PRD1", [cand])
+    produto_path = tmp_path / "produto.yaml"
+    produto_path.write_text(
+        yaml.safe_dump({"compliance": {"claims_proibidos": ["creatina-pura"]}}),
+        encoding="utf-8",
+    )
+
+    code = vce.main([
+        "--workspace", str(ws),
+        "--trace-id", "t-prd",
+        "--produto", str(produto_path),
+    ])
+    assert code == vce.EXIT_FAIL, (
+        "expected EXIT_FAIL: operator-extended blacklist must catch the "
+        "headline term via --produto wiring"
+    )
+
+
+def test_main_produto_autodiscovered_from_briefing_json(
+    ws: Path,
+) -> None:
+    """When --produto is absent, validator auto-loads produto from
+    <ws>/research/briefing.json (BL-03 fix)."""
+    cand = make_candidate(text_lock={"headline": "Sem prescricao medica"})
+    write_cell_yaml(ws, "PRD2", [cand])
+    research = ws / "research"
+    research.mkdir(parents=True, exist_ok=True)
+    (research / "briefing.json").write_text(
+        json.dumps(
+            {
+                "produto": {
+                    "compliance": {
+                        "claims_proibidos": ["prescricao medica"],
+                    },
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    code = vce.main(["--workspace", str(ws), "--trace-id", "t-auto"])
+    assert code == vce.EXIT_FAIL, (
+        "auto-discovery from briefing.json must catch operator-extended "
+        "claims_proibidos at runtime"
+    )
+
+
+def test_main_global_bank_flag_loads_entries(ws: Path, tmp_path: Path) -> None:
+    """--global-bank loads entries[] for cross-batch anti-redundância (BL-03)."""
+    # Pre-populate _embedding directly on the candidate (legacy fallback —
+    # works without a Gemini client wired) so the global-bank check has a
+    # candidate-side vector to compare with.
+    cand = make_candidate(id_provisorio="A")
+    cand["_embedding"] = [1.0, 0.0, 0.0, 0.0]
+    write_cell_yaml(ws, "GB1", [cand])
+
+    global_bank_path = tmp_path / "copy_bank_global.yaml"
+    global_bank_path.write_text(
+        yaml.safe_dump(
+            {
+                "entries": [
+                    {"id": "COPY_999", "_embedding": [1.0, 0.0, 0.0, 0.0]},
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    code = vce.main([
+        "--workspace", str(ws),
+        "--trace-id", "t-gb",
+        "--global-bank", str(global_bank_path),
+    ])
+    assert code == vce.EXIT_FAIL, (
+        "expected EXIT_FAIL: cosine 1.0 vs global bank entry must trigger "
+        "anti_redundancia_global via --global-bank wiring"
+    )
+
+
+# ---------------------------------------------------------------------------
 # 26-27: logger phase invariant (Caveat #1)
 # ---------------------------------------------------------------------------
 
