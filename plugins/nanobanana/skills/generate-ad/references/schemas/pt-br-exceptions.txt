@@ -1,0 +1,18 @@
+# pt-br-exceptions.txt — whitelist of EN tokens accepted in PT-BR copy.
+# One term per line, lowercase. # starts a comment. Blank lines ignored.
+# Maintained MANUALLY (no auto-update — would create silent jargon backdoor).
+
+# Substance / supplement nomenclature
+monohydrate
+amino acid
+scoop
+shake
+whey
+isolate
+creatine
+
+# Brand-context exemptions (when used in compare-against-importada copy)
+nutrition
+
+# Tech terms with no PT-BR equivalent (rare in DR copy but kept)
+software
