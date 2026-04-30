@@ -43,10 +43,38 @@ def build_prompt(*, criativo: dict[str, Any], copy_entry: dict[str, Any],
     subheadline = text_lock.get("sub_headline") or text_lock.get("subheadline")
     body = text_lock.get("body")
 
-    palette = ", ".join(design_entry["color_lock"])
+    # Phase 7 (D7-04/D7-08) migrated design_bank.schema.json to the consolidated
+    # shape: color_lock is now a closed dict (fundo/texto_principal/cta_bg/cta_text +
+    # 6 optional roles) and typography is a descritor visual (D-003 — no font-name).
+    # Accept both legacy (list/strings) and new (dict/descritor) shapes for the
+    # transition until Phase 8 wires the new pipeline.
+    color_lock_raw = design_entry["color_lock"]
+    if isinstance(color_lock_raw, dict):
+        # New shape: emit the 4 required roles in canonical order.
+        palette = ", ".join(
+            color_lock_raw[k] for k in ("fundo", "texto_principal", "cta_bg", "cta_text")
+        )
+    else:
+        palette = ", ".join(color_lock_raw)
+
     typo = design_entry["typography"]
-    headline_font = typo["headline_font"]
-    body_font = typo["body_font"]
+    if "headline_font" in typo:
+        # Legacy primitive shape — font-name strings.
+        headline_font = typo["headline_font"]
+        body_font = typo["body_font"]
+    else:
+        # New descritor visual shape (D-003): role/weight/case/size_relative.
+        # Render as a deterministic descritor string so prompt output stays stable.
+        h = typo.get("headline", {})
+        headline_font = (
+            f"{h.get('role', 'primaria')} {h.get('weight', 'regular')} "
+            f"{h.get('case', 'title')}"
+        ).strip()
+        sub = typo.get("sub_headline") or {}
+        body_font = (
+            f"{sub.get('role', 'secundaria')} {sub.get('weight', 'regular')} "
+            f"{sub.get('case', 'sentence')}"
+        ).strip()
 
     sections: list[str] = []
     sections.append(

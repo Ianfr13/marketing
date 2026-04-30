@@ -17,9 +17,10 @@ def test_copy_bank_minimal_fixture_passes_schema():
 
 
 def test_design_bank_minimal_fixture_passes_schema():
+    """design_bank.schema.json migrated to Draft 7 (D7-04, Phase 7)."""
     schema = json.loads((SCHEMAS / "design_bank.schema.json").read_text())
     data = yaml.safe_load((FIX / "design_bank.minimal.yaml").read_text())
-    Draft202012Validator(schema).validate(data)
+    Draft7Validator(schema).validate(data)
 
 
 def test_context_minimal_fixture_cross_references_resolve():

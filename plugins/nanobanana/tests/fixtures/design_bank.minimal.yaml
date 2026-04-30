@@ -1,21 +1,101 @@
+# Minimal valid design_bank fixture for Draft 7 consolidated schema (Phase 7, D7-04/D7-08).
+# Migration: was primitive Draft 2020-12 stub (color_lock as flat list, typography as font-name strings).
+# Now: consolidated post-merge shape with one entry per (formato × hook × copy_id × placement),
+# color_lock as closed dict (4 required + 6 optional roles), typography as descritor visual,
+# composition merged per placement (D7-08).
+#
+# DESIGN_001 / DESIGN_002 IDs preserved for context.minimal.yaml cross-references.
+design_run_id: DW-2026-04-30-creatina-douravita
+research_data: "2026-04-30"
+pipeline_version: "2.0"
+celulas_problematicas: []
+fallbacks_pendentes: []
 entries:
   - id: DESIGN_001
-    cell: p1_h_pas_f1_bofu_ig-feed
+    cell:
+      formato: F121
+      hook: curiosity-gap
+      copy_id: COPY_001
+      funnel_stage: bofu
+      placement: ig_feed
+      aspect_ratio: "4:5"
     color_lock:
-      - "#1A1A2E"
-      - "#E94560"
-      - "#F8F9FA"
+      fundo: "#1A1A2E"
+      texto_principal: "#F8F9FA"
+      cta_bg: "#E94560"
+      cta_text: "#FFFFFF"
     typography:
-      headline_font: "Montserrat Black"
-      body_font: "Inter Regular"
+      headline:
+        role: primaria
+        weight: black
+        case: title
+        size_relative: 0.12
+      cta_button: {}
+    visual_anchors:
+      - "halo dourado discreto sobre o produto"
+    contrast_check:
+      headline_vs_fundo: 14.8
+      cta_text_vs_cta_bg: 4.8
+      todos_passam: true
+      nivel: AA
+    rastreabilidade:
+      paleta_origem: produto.paleta.primaria
+      tom_aplicado: premium-cientifico
+      hook_origem: curiosity-gap
+      racional: >
+        Paleta escura com CTA vermelho saturado maximiza contraste sobre fundo
+        navy e mantém alinhamento com voz premium da marca para BOFU.
+    composition:
+      layer_priority: [bg, product, headline, cta]
+      product_position: center
+      headline_position: top
+      safe_top_px: 64
+      safe_bottom_px: 96
+      safe_left_px: 48
+      safe_right_px: 48
     aprovado: true
+    manual_fallback: false
   - id: DESIGN_002
-    cell: p1_h_pas_f1_bofu_ig-stories
+    cell:
+      formato: F121
+      hook: curiosity-gap
+      copy_id: COPY_002
+      funnel_stage: bofu
+      placement: ig_stories
+      aspect_ratio: "9:16"
     color_lock:
-      - "#0F3460"
-      - "#06A77D"
-      - "#FAF3E0"
+      fundo: "#0F3460"
+      texto_principal: "#FAF3E0"
+      cta_bg: "#06A77D"
+      cta_text: "#FFFFFF"
     typography:
-      headline_font: "Montserrat ExtraBold"
-      body_font: "Inter Medium"
+      headline:
+        role: primaria
+        weight: bold
+        case: title
+        size_relative: 0.10
+      cta_button: {}
+    visual_anchors:
+      - "glow suave atrás do CTA"
+    contrast_check:
+      headline_vs_fundo: 11.2
+      cta_text_vs_cta_bg: 4.6
+      todos_passam: true
+      nivel: AA
+    rastreabilidade:
+      paleta_origem: produto.paleta.secundaria
+      tom_aplicado: premium-cientifico
+      hook_origem: curiosity-gap
+      racional: >
+        Paleta navy com verde-esmeralda mantém serenidade da marca em stories
+        verticais; contraste suficiente para AA sem agredir o usuário.
+    composition:
+      layer_priority: [bg, product, headline, cta]
+      product_position: center
+      headline_position: top
+      safe_top_px: 220
+      safe_bottom_px: 220
+      safe_left_px: 48
+      safe_right_px: 48
     aprovado: true
+    manual_fallback: false

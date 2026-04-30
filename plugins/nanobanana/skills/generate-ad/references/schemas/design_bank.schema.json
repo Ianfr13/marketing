@@ -1,36 +1,167 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://douravita.com.br/schemas/design_bank.schema.json",
-  "title": "Design Bank",
+  "title": "design_bank.yaml — design-writer consolidated output",
+  "description": "Consolidated bank assembled by build_design.py from per-cell cell_*.yaml. UPGRADE from primitive Draft 2020-12 stub (typography was headline_font/body_font strings; color_lock was a flat array) to full Draft 7 output schema with composition merged per placement (D7-08, D7-04). One entry per (formato × hook × copy_id × placement). composition is PRESENT here (post-merge artifact); composition is PROHIBITED in design_candidate.schema.json (pre-merge agent output, P0.6/D7-11) — divergence is intentional and guarded by tests/design/test_schema_parity.py W-1 clause.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["entries"],
+  "required": [
+    "design_run_id",
+    "research_data",
+    "pipeline_version",
+    "entries",
+    "celulas_problematicas",
+    "fallbacks_pendentes"
+  ],
   "properties": {
+    "design_run_id": {
+      "type": "string",
+      "pattern": "^DW-\\d{4}-\\d{2}-\\d{2}-[a-z0-9-]+$"
+    },
+    "research_data": {
+      "type": "string",
+      "format": "date"
+    },
+    "pipeline_version": {
+      "type": "string",
+      "minLength": 1
+    },
     "entries": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "cell", "color_lock", "typography", "aprovado"],
+        "required": [
+          "id",
+          "cell",
+          "color_lock",
+          "typography",
+          "visual_anchors",
+          "contrast_check",
+          "rastreabilidade",
+          "composition",
+          "aprovado",
+          "manual_fallback"
+        ],
         "properties": {
-          "id": { "type": "string", "pattern": "^DESIGN_[A-Z0-9_]+$" },
-          "cell": { "type": "string", "minLength": 1 },
+          "id": {
+            "type": "string",
+            "pattern": "^DESIGN_[A-Za-z0-9_-]+$"
+          },
+          "cell": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["formato", "hook", "copy_id", "funnel_stage", "placement"],
+            "properties": {
+              "formato": {"type": "string"},
+              "hook": {"type": "string"},
+              "copy_id": {"type": "string", "pattern": "^COPY_\\d+$"},
+              "funnel_stage": {"type": "string"},
+              "placement": {
+                "type": "string",
+                "enum": ["ig_feed", "ig_stories", "ig_reels", "ig_square", "fb_feed", "fb_marketplace", "tiktok", "yt_shorts"]
+              },
+              "aspect_ratio": {
+                "type": "string",
+                "enum": ["1:1", "4:5", "9:16", "16:9"]
+              }
+            }
+          },
           "color_lock": {
-            "type": "array",
-            "minItems": 1,
-            "maxItems": 8,
-            "items": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["fundo", "texto_principal", "cta_bg", "cta_text"],
+            "properties": {
+              "fundo": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+              "texto_principal": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+              "cta_bg": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+              "cta_text": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+              "preco_destaque": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+              "acento_secundario": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+              "headline_destaque": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+              "split_left_bg": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+              "split_right_bg": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+              "stat_destaque": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}
+            }
           },
           "typography": {
             "type": "object",
-            "additionalProperties": false,
-            "required": ["headline_font", "body_font"],
+            "description": "Descritor visual (D-003) — papel/peso/caixa/tamanho relativo. Sem font-family string."
+          },
+          "visual_anchors": {
+            "type": "array",
+            "items": {"type": "string"},
+            "minItems": 0,
+            "maxItems": 6
+          },
+          "contrast_check": {
+            "type": "object"
+          },
+          "rastreabilidade": {
+            "type": "object"
+          },
+          "self_validation": {
+            "type": "object"
+          },
+          "flags": {
+            "type": "object"
+          },
+          "confianca": {
+            "type": "string",
+            "enum": ["high", "medium", "low"]
+          },
+          "composition": {
+            "type": "object",
+            "description": "D7-08: composition determinística mergeada do format_schema.composition[<AR>] no consolidado. PRESENTE aqui (post-merge); PROIBIDA em design_candidate.schema.json (pre-merge, P0.6/D7-11).",
+            "additionalProperties": true,
+            "required": ["layer_priority", "product_position", "headline_position"],
             "properties": {
-              "headline_font": { "type": "string", "minLength": 1 },
-              "body_font":     { "type": "string", "minLength": 1 }
+              "layer_priority": {
+                "type": "array",
+                "items": {"type": "string"},
+                "minItems": 1
+              },
+              "product_position": {"type": "string"},
+              "headline_position": {"type": "string"},
+              "safe_top_px": {"type": "integer", "minimum": 0},
+              "safe_bottom_px": {"type": "integer", "minimum": 0},
+              "safe_left_px": {"type": "integer", "minimum": 0},
+              "safe_right_px": {"type": "integer", "minimum": 0}
             }
           },
-          "aprovado": { "type": "boolean" }
+          "aprovado": {
+            "type": "boolean",
+            "default": false
+          },
+          "manual_fallback": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      }
+    },
+    "celulas_problematicas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["cell_id", "motivo", "sugestao_orquestrador"],
+        "properties": {
+          "cell_id": {"type": "string"},
+          "motivo": {"type": "string"},
+          "sugestao_orquestrador": {"type": "string"}
+        }
+      }
+    },
+    "fallbacks_pendentes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["cell_id"],
+        "properties": {
+          "cell_id": {"type": "string"},
+          "tentativas": {"type": "integer", "minimum": 1}
         }
       }
     }

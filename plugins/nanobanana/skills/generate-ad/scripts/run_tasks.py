@@ -153,7 +153,14 @@ def _criativo_validation_inputs(*, ctx: dict, copy_bank: dict, design_bank: dict
     _tl = copy_e["text_lock"]
     _cta = _tl.get("cta_button") or _tl.get("cta")
     text_substrings = [_tl["headline"], _cta]
-    return {"pixels": pixels, "text": text_substrings, "palette": list(design_e["color_lock"])}
+    # Phase 7 (D7-04/D7-08): color_lock migrated from list to closed dict
+    # (fundo/texto_principal/cta_bg/cta_text + 6 optional roles). Accept both.
+    _cl = design_e["color_lock"]
+    if isinstance(_cl, dict):
+        palette = [_cl[k] for k in ("fundo", "texto_principal", "cta_bg", "cta_text")]
+    else:
+        palette = list(_cl)
+    return {"pixels": pixels, "text": text_substrings, "palette": palette}
 
 
 def run_tasks(*, workspace: Path, provider: ImageProvider, config: dict[str, Any],
