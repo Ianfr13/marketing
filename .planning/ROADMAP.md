@@ -22,7 +22,7 @@ restam para esta milestone.
 - [x] **Phase 3: Deterministic Pipeline** - 4 scripts (build_prompts, build_tasks, run_tasks, validate) + MockImageProvider + minimal fixtures — fixture E2E passing — 117 → 160 tests
 - [x] **Phase 4: Pipeline Hardening (Fatia 1.5)** - 4 CRITICAL + 8 HIGH issues from 3 deep CLI reviews + schema strictness round 2 — 160 → 166+ tests
 - [x] **Phase 5: voice-researcher subagent** - Apify scrape + Gemini classify + 7 outputs (voz_cliente, objecoes, vocabulario, etc.) + LGPD strip
-- [ ] **Phase 6: copy-writer subagent** - Emit copy_bank.yaml per matrix cell with rastreabilidade obrigatória + ASCII review mockups + prompt-injection defense
+- [x] **Phase 6: copy-writer subagent** - Emit copy_bank.yaml per matrix cell with rastreabilidade obrigatória + ASCII review mockups + prompt-injection defense
 - [ ] **Phase 7: design-writer subagent** - Emit color_lock + typography + visual_anchors per (formato × hook × copy_id) — NOT per placement (P0.6/D-026)
 - [ ] **Phase 8: End-to-end orchestration** - Wire 3 subagents into ORCHESTRATION.md DAG; expose 8 skill subcommands; replace fixtures with real subagent outputs
 - [ ] **Phase 9: End-to-end validation** - Execute success metric: 1 campanha (ômega-3) × 50 conceitos × 4 placements = 200 PNGs validados, custo dentro do hard cap
@@ -125,16 +125,16 @@ Plans:
 
 **Plans**: 10 plans
 Plans:
-- [ ] 06-01-PLAN.md — lib/copy_compliance.py (HARDCODED_BLACKLIST_BR + claims_proibidos_efetivos + word-boundary regex)
-- [ ] 06-02-PLAN.md — lib/copy_pt_br.py + references/schemas/pt-br-exceptions.txt (whitelist loader + EN detector)
-- [ ] 06-03-PLAN.md — lib/prompt_safety.py (Camada 1 wrap_untrusted) + lib/copy_render.py (ASCII box renderer)
-- [ ] 06-04-PLAN.md — lib/copy_embeddings.py (Gemini embedding-004 cosine + batching, MockGeminiClient reuse)
-- [ ] 06-05-PLAN.md — copy_candidate.schema.json (Draft 7 mirror) + copy_bank.schema.json (expanded) + schema parity test
-- [ ] 06-06-PLAN.md — scripts/validate_copy_external.py (Python-pure 10 checks + Camada-4 regex + discrepancy)
-- [ ] 06-07-PLAN.md — scripts/render_copy_review.py (ASCII mockup + cross-batch conflicts section)
-- [ ] 06-08-PLAN.md — scripts/build_copy.py (orchestrator: bootstrap + finalize + retry + fallback)
-- [ ] 06-09-PLAN.md — agents/copy-writer.md (Claude Code subagent system prompt)
-- [ ] 06-10-PLAN.md — tests/copy/test_copy_writer_e2e.py + fixtures (full chain + 6 ROADMAP criteria)
+- [x] 06-01-PLAN.md — lib/copy_compliance.py (HARDCODED_BLACKLIST_BR + claims_proibidos_efetivos + word-boundary regex)
+- [x] 06-02-PLAN.md — lib/copy_pt_br.py + references/schemas/pt-br-exceptions.txt (whitelist loader + EN detector)
+- [x] 06-03-PLAN.md — lib/prompt_safety.py (Camada 1 wrap_untrusted) + lib/copy_render.py (ASCII box renderer)
+- [x] 06-04-PLAN.md — lib/copy_embeddings.py (Gemini embedding-004 cosine + batching, MockGeminiClient reuse)
+- [x] 06-05-PLAN.md — copy_candidate.schema.json (Draft 7 mirror) + copy_bank.schema.json (expanded) + schema parity test
+- [x] 06-06-PLAN.md — scripts/validate_copy_external.py (Python-pure 10 checks + Camada-4 regex + discrepancy)
+- [x] 06-07-PLAN.md — scripts/render_copy_review.py (ASCII mockup + cross-batch conflicts section)
+- [x] 06-08-PLAN.md — scripts/build_copy.py (orchestrator: bootstrap + finalize + retry + fallback)
+- [x] 06-09-PLAN.md — agents/copy-writer.md (Claude Code subagent system prompt)
+- [x] 06-10-PLAN.md — tests/copy/test_copy_writer_e2e.py + fixtures (full chain + 6 ROADMAP criteria)
 **UI hint**: yes
 
 ### Phase 7: design-writer subagent
