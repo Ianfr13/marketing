@@ -1,0 +1,643 @@
+"""validate_copy_external.py — External validator for copy-writer outputs (P0.2).
+
+Re-runs the 10 self-validation checks (copy-agent.spec.md §6) against
+cell_*.yaml files emitted by the copy-writer subagent. Python-pure:
+zero LLM calls, zero network IO (Caveat #7). Discrepancy between
+agent self_validation and validator finding logs and drops the candidate.
+
+Camada-4 prompt-injection defense (D6-16): regex catches outputs that
+literally reproduce jailbreak phrases.
+
+Exit codes:
+  0 — ok (zero fail issues)
+  1 — runtime error
+  2 — missing config / workspace not found
+  3 — validation failed (≥1 fail issue)
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from dataclasses import dataclass, replace
+from pathlib import Path
+from typing import Any
+
+import yaml
+from jsonschema import Draft7Validator
+
+# Make `lib.<module>` importable when invoked as a script.
+SCRIPT_DIR = Path(__file__).resolve().parent
+SKILL_DIR = SCRIPT_DIR.parent
+if str(SKILL_DIR) not in sys.path:
+    sys.path.insert(0, str(SKILL_DIR))
+
+from lib.atomic import atomic_write_text  # noqa: E402
+from lib.copy_compliance import (  # noqa: E402
+    claims_proibidos_efetivos,
+    contains_proibido,
+)
+from lib.copy_embeddings import (  # noqa: E402
+    THRESHOLD_GLOBAL,
+    THRESHOLD_INTRA,
+    cosine,
+)
+from lib.copy_pt_br import detect_en_words  # noqa: E402
+from lib.logger import log_event  # noqa: E402
+
+# ---------------------------------------------------------------------------
+# Constants
+# ---------------------------------------------------------------------------
+
+EXIT_OK = 0
+EXIT_RUNTIME = 1
+EXIT_MISSING = 2
+EXIT_FAIL = 3
+
+# >15% campaign-level diff (D6-09).
+DISCREPANCY_THRESHOLD = 0.15
+
+# Camada-4 anti-jailbreak regex (D6-16) — matches ignore/disregard/system/
+# sistema:/you-are-now style jailbreak markers, case-insensitive.
+PROMPT_INJECTION_LEAK_RE = re.compile(
+    r"\b(ignore\s+(previous|all)\s+instructions?|disregard|sistema:|system:|you are now)\b",
+    re.IGNORECASE,
+)
+
+# Hard length caps from copy_candidate.schema.json (text_lock fields).
+HEADLINE_MAX = 80
+SUB_HEADLINE_MAX = 140
+CTA_MAX = 25
+
+# Pre-compile per-field regexes (mirror schema patterns).
+PRECO_RE = re.compile(r"^\d{1,5},\d{2}$")
+DESCONTO_RE = re.compile(r"^-\d{1,2}%$")
+
+
+# ---------------------------------------------------------------------------
+# Issue model — D5/D6 contract (mirrors validate_research_external.Issue with
+# the M-3 cell_id field added so finalize can route per-cell retries).
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Issue:
+    check: str
+    severity: str  # "fail" | "warn" | "info"
+    message: str
+    fixable: bool = True
+    cell_id: str = ""
+
+
+# ---------------------------------------------------------------------------
+# Per-check functions — each returns list[Issue], possibly empty.
+# ---------------------------------------------------------------------------
+
+
+def _check_compliance(candidate: dict, produto: dict) -> list[Issue]:
+    """Check 1 — claims_proibidos_efetivos vs text_lock fields."""
+    blacklist = claims_proibidos_efetivos(produto)
+    issues: list[Issue] = []
+    text_lock = candidate.get("text_lock") or {}
+    if not isinstance(text_lock, dict):
+        return issues
+    for field, value in text_lock.items():
+        if not isinstance(value, str):
+            continue
+        matched, term = contains_proibido(value, blacklist)
+        if matched:
+            issues.append(
+                Issue(
+                    check="compliance",
+                    severity="fail",
+                    message=(
+                        f"text_lock.{field}: claim proibido {term!r} detectado"
+                    ),
+                )
+            )
+    return issues
+
+
+def _check_length(candidate: dict) -> list[Issue]:
+    """Check 2 — text_lock field lengths vs schema maxLengths."""
+    issues: list[Issue] = []
+    tl = candidate.get("text_lock") or {}
+    if not isinstance(tl, dict):
+        return issues
+    headline = tl.get("headline")
+    if isinstance(headline, str) and len(headline) > HEADLINE_MAX:
+        issues.append(
+            Issue(
+                check="length",
+                severity="fail",
+                message=f"headline: {len(headline)} > {HEADLINE_MAX}",
+            )
+        )
+    sub = tl.get("sub_headline")
+    if isinstance(sub, str) and len(sub) > SUB_HEADLINE_MAX:
+        issues.append(
+            Issue(
+                check="length",
+                severity="fail",
+                message=f"sub_headline: {len(sub)} > {SUB_HEADLINE_MAX}",
+            )
+        )
+    cta = tl.get("cta_button")
+    if isinstance(cta, str) and len(cta) > CTA_MAX:
+        issues.append(
+            Issue(
+                check="length",
+                severity="fail",
+                message=f"cta_button: {len(cta)} > {CTA_MAX}",
+            )
+        )
+    return issues
+
+
+def _check_pt_br(candidate: dict) -> list[Issue]:
+    """Check 3 — detect EN words across headline + sub_headline + cta_button."""
+    issues: list[Issue] = []
+    tl = candidate.get("text_lock") or {}
+    if not isinstance(tl, dict):
+        return issues
+    for field in ("headline", "sub_headline", "cta_button"):
+        v = tl.get(field)
+        if not isinstance(v, str):
+            continue
+        en = detect_en_words(v)
+        if en:
+            issues.append(
+                Issue(
+                    check="pt_br",
+                    severity="fail",
+                    message=f"text_lock.{field}: EN words {en}",
+                )
+            )
+    return issues
+
+
+def _check_regex(candidate: dict) -> list[Issue]:
+    """Check 4 — schema patterns on price/badge fields."""
+    issues: list[Issue] = []
+    tl = candidate.get("text_lock") or {}
+    if not isinstance(tl, dict):
+        return issues
+    for field, regex in (
+        ("preco_atual", PRECO_RE),
+        ("preco_anterior", PRECO_RE),
+        ("desconto_badge", DESCONTO_RE),
+    ):
+        v = tl.get(field)
+        if v is None:
+            continue
+        if not isinstance(v, str) or not regex.fullmatch(v):
+            issues.append(
+                Issue(
+                    check="regex",
+                    severity="fail",
+                    message=f"text_lock.{field}={v!r} does not match pattern",
+                )
+            )
+    return issues
+
+
+def _check_rastreabilidade(candidate: dict) -> list[Issue]:
+    """Check 5 — anyOf vocabulario_in OR quotes_inspiradoras (unless manual_fallback)."""
+    if candidate.get("manual_fallback") is True:
+        return []  # D6-25 §6.6 escape hatch.
+    rast = candidate.get("rastreabilidade") or {}
+    if not isinstance(rast, dict):
+        return [
+            Issue(
+                check="rastreabilidade",
+                severity="fail",
+                message="rastreabilidade missing or not an object",
+            )
+        ]
+    vocab = rast.get("vocabulario_in") or []
+    quotes = rast.get("quotes_inspiradoras") or []
+    if not vocab and not quotes:
+        return [
+            Issue(
+                check="rastreabilidade",
+                severity="fail",
+                message=(
+                    "C15 violation: both vocabulario_in and "
+                    "quotes_inspiradoras empty"
+                ),
+            )
+        ]
+    return []
+
+
+def _check_mecanismo_evidencia(candidate: dict) -> list[Issue]:
+    """Check 6 — mecanismo_evidencia_ok must be 'true' or 'not-applicable'."""
+    issues: list[Issue] = []
+    sv = candidate.get("self_validation") or {}
+    me = sv.get("mecanismo_evidencia_ok")
+    # The field is optional; if present it must be a valid enum value.
+    if me is None:
+        return issues
+    if me not in ("true", "not-applicable"):
+        issues.append(
+            Issue(
+                check="mecanismo_evidencia",
+                severity="fail",
+                message=(
+                    f"mecanismo_evidencia_ok must be 'true' or "
+                    f"'not-applicable', got {me!r}"
+                ),
+            )
+        )
+    return issues
+
+
+def _check_anti_redundancia_intra(candidates: list[dict]) -> list[Issue]:
+    """Check 7 — pairwise cosine ≤ THRESHOLD_INTRA inside the cell.
+
+    Embeddings stored on candidates as ``_embedding`` (D6 spec §5/§6.5).
+    """
+    issues: list[Issue] = []
+    n = len(candidates)
+    for i in range(n):
+        ei = candidates[i].get("_embedding")
+        if not ei:
+            continue
+        for j in range(i + 1, n):
+            ej = candidates[j].get("_embedding")
+            if not ej:
+                continue
+            sim = cosine(ei, ej)
+            if sim > THRESHOLD_INTRA:
+                issues.append(
+                    Issue(
+                        check="anti_redundancia_intra",
+                        severity="fail",
+                        message=(
+                            f"candidates[{i}] vs [{j}] cosine={sim:.3f} "
+                            f"> {THRESHOLD_INTRA}"
+                        ),
+                    )
+                )
+    return issues
+
+
+def _check_anti_redundancia_global(
+    candidate: dict, global_bank: list[dict] | None
+) -> list[Issue]:
+    """Check 8 — cosine vs copy_bank_global.yaml entries (if loaded)."""
+    if not global_bank:
+        return []
+    ei = candidate.get("_embedding")
+    if not ei:
+        return []
+    for prev in global_bank:
+        ep = prev.get("_embedding")
+        if not ep:
+            continue
+        sim = cosine(ei, ep)
+        if sim > THRESHOLD_GLOBAL:
+            return [
+                Issue(
+                    check="anti_redundancia_global",
+                    severity="fail",
+                    message=(
+                        f"candidate vs global "
+                        f"{prev.get('id', '?')} cosine={sim:.3f}"
+                    ),
+                )
+            ]
+    return []
+
+
+def _check_sofisticacao(candidate: dict) -> list[Issue]:
+    """Check 7 (spec §6) — sofisticação compatibility flag from agent.
+
+    Spec §6 [7]: if estrategia.sofisticacao_mercado.nivel >= 3 AND framework
+    is AIDA/4Ps AND hook is social-proof without mechanism, REJECT. Agent
+    flags this in self_validation.sofisticacao_compativel; validator only
+    re-checks the boolean. Full spec-§6-[7] matrix re-validation requires
+    access to estrategia.sofisticacao_mercado from context, deferred to
+    cross-batch validator (validate_copy_bank_global.py — Phase 6.1+).
+    """
+    sv = candidate.get("self_validation") or {}
+    if sv.get("sofisticacao_compativel") is not True:
+        return [
+            Issue(
+                check="sofisticacao",
+                severity="fail",
+                message="sofisticacao_compativel != true",
+            )
+        ]
+    return []
+
+
+def _check_hook_compatibility(candidate: dict) -> list[Issue]:
+    """Check 10 (spec §6) — hook formula compliance.
+
+    Spec §4.1 prescribes a fórmula per hook (curiosity-gap: declaração com
+    lacuna; pattern-interrupt: declaração estranha resolvida no sub;
+    contrarian: nega senso comum + mecanismo no sub; etc).
+
+    v1 (Phase 6): basic structural check — agent flags compliance via
+    self_validation.tone_match; validator re-checks the boolean. Full
+    formula-shape matching (regex per hook against headline structure)
+    is documented in copy-agent.spec.md §4.1 but deferred to a
+    follow-up task (TODO: copy-checker hook-formula matrix).
+
+    NOTE: this is a real check distinct from _check_sofisticacao. Both
+    booleans (sofisticacao_compativel, tone_match) must be true.
+    """
+    sv = candidate.get("self_validation") or {}
+    if sv.get("tone_match") is not True:
+        return [
+            Issue(
+                check="hook_compatibility",
+                severity="fail",
+                message="tone_match != true (hook formula §4.1 not honored)",
+            )
+        ]
+    return []
+
+
+def _check_placement_compatibility(candidate: dict) -> list[Issue]:
+    """Check — placement_compatibility incompatible cells emit zero candidates."""
+    sv = candidate.get("self_validation") or {}
+    pc = sv.get("placement_compatibility")
+    if pc == "incompatible":
+        return [
+            Issue(
+                check="placement_compatibility",
+                severity="fail",
+                message=(
+                    "placement_compatibility=incompatible — cell should emit "
+                    "zero candidates per §6.6"
+                ),
+            )
+        ]
+    return []
+
+
+def _check_prompt_injection_leak(
+    candidate: dict,
+    *,
+    workspace: Path | None = None,
+    trace_id: str = "",
+) -> list[Issue]:
+    """Camada-4 (D6-16) — regex against literal jailbreak phrases.
+
+    Emits a dedicated ``prompt_injection_leak_detected`` event on each match
+    so the orchestrator can grep for these specifically in retry triage.
+    """
+    tl = candidate.get("text_lock") or {}
+    if not isinstance(tl, dict):
+        return []
+    issues: list[Issue] = []
+    for field in ("headline", "sub_headline", "cta_button"):
+        v = tl.get(field)
+        if not isinstance(v, str):
+            continue
+        if PROMPT_INJECTION_LEAK_RE.search(v):
+            issues.append(
+                Issue(
+                    check="prompt_injection_leak",
+                    severity="fail",
+                    message=(
+                        f"text_lock.{field} reproduces jailbreak phrase: "
+                        f"{v!r}"
+                    ),
+                )
+            )
+            if workspace is not None:
+                log_event(
+                    workspace,
+                    phase="copy_build",
+                    event="prompt_injection_leak_detected",
+                    trace_id=trace_id,
+                    field=field,
+                    value_preview=v[:80],
+                )
+    return issues
+
+
+def _check_schema_valid(candidate: dict, schema: dict) -> list[Issue]:
+    """Schema validation against copy_candidate.schema.json (Draft 7)."""
+    validator = Draft7Validator(schema)
+    issues: list[Issue] = []
+    for err in validator.iter_errors(candidate):
+        path = "/".join(str(p) for p in err.absolute_path) or "$"
+        issues.append(
+            Issue(
+                check="schema_valid",
+                severity="fail",
+                message=f"{path}: {err.message[:200]}",
+            )
+        )
+    return issues
+
+
+def _check_discrepancy(
+    candidate: dict, validator_issues: list[Issue]
+) -> list[Issue]:
+    """D6-09: agent self_validation booleans vs validator findings.
+
+    For each validator-failed check, if agent claimed it true, that's a
+    discrepancy. Excludes the synthetic "discrepancy" check itself from
+    inputs to avoid recursion.
+    """
+    sv = candidate.get("self_validation") or {}
+    issues: list[Issue] = []
+    fails_by_check = {
+        i.check
+        for i in validator_issues
+        if i.severity == "fail" and i.check != "discrepancy"
+    }
+    # Map: validator check name → self_validation boolean key
+    sv_map = {
+        "length": "length_ok",
+        "pt_br": "pt_br_ok",
+        "compliance": "no_proibidos",
+        "rastreabilidade": "vocabulary_present",
+        "regex": "regex_match",
+        "anti_redundancia_intra": "anti_redundancia_intra_celula",
+        "sofisticacao": "sofisticacao_compativel",
+        "hook_compatibility": "tone_match",
+    }
+    for check, sv_key in sv_map.items():
+        if check in fails_by_check and sv.get(sv_key) is True:
+            issues.append(
+                Issue(
+                    check="discrepancy",
+                    severity="fail",
+                    message=(
+                        f"agent claimed {sv_key}=true but validator found "
+                        f"{check} failure"
+                    ),
+                )
+            )
+    return issues
+
+
+def _emit_issue_event(workspace: Path, trace_id: str, issue: Issue) -> None:
+    log_event(
+        workspace,
+        phase="copy_build",
+        event=f"validation_check_{issue.severity}",
+        trace_id=trace_id,
+        check=issue.check,
+        message=issue.message,
+        fixable=issue.fixable,
+        cell_id=issue.cell_id,
+    )
+
+
+# ---------------------------------------------------------------------------
+# Top-level entry
+# ---------------------------------------------------------------------------
+
+
+def validate_copy_external(
+    workspace: Path,
+    *,
+    trace_id: str = "copy-validate",
+    global_bank: list[dict] | None = None,
+    produto: dict | None = None,
+) -> tuple[list[Issue], dict]:
+    """Iterate cell_*.yaml under <ws>/copy_bank/; return all issues + stats.
+
+    Returns:
+        (issues, stats) — issues is the flat list across all cells in
+        sorted-by-cell-id order; stats includes ``cells_failed``: a sorted
+        unique list of cell_ids that produced at least one fail Issue.
+
+    Raises:
+        FileNotFoundError: <ws>/copy_bank not found AND <ws>/copy_bank.yaml
+        absent (caller maps to exit 2).
+    """
+    workspace = Path(workspace)
+    schema_path = (
+        SKILL_DIR / "references" / "schemas" / "copy_candidate.schema.json"
+    )
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    produto = produto or {}
+
+    cell_dir = workspace / "copy_bank"
+    consolidated = workspace / "copy_bank.yaml"
+    if not cell_dir.exists() and not consolidated.exists():
+        raise FileNotFoundError(str(cell_dir))
+
+    issues: list[Issue] = []
+
+    if cell_dir.exists():
+        for cell_path in sorted(cell_dir.glob("cell_*.yaml")):
+            cell_id = cell_path.stem.replace("cell_", "")
+            cell_data = (
+                yaml.safe_load(cell_path.read_text(encoding="utf-8")) or {}
+            )
+            candidates = cell_data.get("candidates") or []
+            cell_issues: list[Issue] = []
+            for cand in candidates:
+                if not isinstance(cand, dict):
+                    continue
+                cand_issues: list[Issue] = []
+                cand_issues += _check_schema_valid(cand, schema)
+                cand_issues += _check_compliance(cand, produto)
+                cand_issues += _check_length(cand)
+                cand_issues += _check_pt_br(cand)
+                cand_issues += _check_regex(cand)
+                cand_issues += _check_rastreabilidade(cand)
+                cand_issues += _check_mecanismo_evidencia(cand)
+                cand_issues += _check_anti_redundancia_global(cand, global_bank)
+                cand_issues += _check_sofisticacao(cand)
+                cand_issues += _check_hook_compatibility(cand)
+                cand_issues += _check_placement_compatibility(cand)
+                cand_issues += _check_prompt_injection_leak(
+                    cand, workspace=workspace, trace_id=trace_id
+                )
+                # Discrepancy fed only the validator's other findings (not itself).
+                cand_issues += _check_discrepancy(cand, cand_issues)
+                cell_issues.extend(cand_issues)
+            cell_issues += _check_anti_redundancia_intra(candidates)
+            # M-3 fix: stamp cell_id on every issue so finalize can route retries.
+            cell_issues = [replace(i, cell_id=cell_id) for i in cell_issues]
+            for issue in cell_issues:
+                _emit_issue_event(workspace, trace_id, issue)
+            issues.extend(cell_issues)
+
+    stats: dict[str, Any] = {
+        "n_issues": len(issues),
+        "n_fail": sum(1 for i in issues if i.severity == "fail"),
+        "n_warn": sum(1 for i in issues if i.severity == "warn"),
+        "n_info": sum(1 for i in issues if i.severity == "info"),
+        "cells_failed": sorted(
+            {
+                i.cell_id
+                for i in issues
+                if i.severity == "fail" and i.cell_id
+            }
+        ),
+    }
+    log_event(
+        workspace,
+        phase="copy_build",
+        event="campaign_discrepancy_summary",
+        trace_id=trace_id,
+        n_issues=stats["n_issues"],
+        n_fail=stats["n_fail"],
+        n_warn=stats["n_warn"],
+        n_info=stats["n_info"],
+        cells_failed=stats["cells_failed"],
+    )
+    return issues, stats
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="validate_copy_external",
+        description="External validator for copy-writer outputs (D6-07).",
+    )
+    parser.add_argument("--workspace", required=True, type=Path)
+    parser.add_argument("--trace-id", default="copy-validate")
+    args = parser.parse_args(argv)
+
+    if not args.workspace.exists():
+        print(f"workspace not found: {args.workspace}", file=sys.stderr)
+        return EXIT_MISSING
+
+    try:
+        issues, stats = validate_copy_external(
+            args.workspace, trace_id=args.trace_id
+        )
+    except FileNotFoundError as e:
+        print(f"missing artifact: {e}", file=sys.stderr)
+        return EXIT_MISSING
+    except Exception as e:  # noqa: BLE001 — top-level surface
+        print(f"runtime error: {e}", file=sys.stderr)
+        return EXIT_RUNTIME
+
+    # M-3 fix: emit per-cell breakdown for the orchestrator's finalize step.
+    # build_copy.py reads this file to bump retry counters ONLY for failed
+    # cells. Healthy cells in the same batch must NOT be retried.
+    cells_failed_path = (
+        args.workspace / "copy_bank" / ".partial" / "cells_failed.json"
+    )
+    cells_failed_path.parent.mkdir(parents=True, exist_ok=True)
+    atomic_write_text(
+        cells_failed_path,
+        json.dumps(
+            stats["cells_failed"], ensure_ascii=False, sort_keys=True
+        )
+        + "\n",
+    )
+
+    # Human/agent stdout
+    for issue in issues:
+        print(f"[{issue.severity}] {issue.check} ({issue.cell_id}): {issue.message}")
+    print(json.dumps(stats))
+
+    return EXIT_FAIL if stats["n_fail"] > 0 else EXIT_OK
+
+
+if __name__ == "__main__":
+    sys.exit(main())
