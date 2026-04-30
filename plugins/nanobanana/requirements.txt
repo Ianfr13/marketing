@@ -3,3 +3,4 @@ PyYAML
 jsonschema>=4.18
 httpx>=0.27
 aiofiles>=23
+colormath==3.0.0

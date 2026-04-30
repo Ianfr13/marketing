@@ -3,6 +3,9 @@ name = "nanobanana-foundation"
 version = "0.1.0"
 description = "generate-ad pipeline Foundation libraries"
 requires-python = ">=3.11"
+dependencies = [
+    "colormath==3.0.0",  # D7-14/D7-22 — CIELAB ΔE 2000 (Phase 7)
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
