@@ -178,7 +178,7 @@ Plans:
   6. `/generate-ad status "<slug>"` renderiza `pipeline_state.json` como tabela legível (fases, contagens por status, custo acumulado por provider)
 **Plans**: 3 plans
 Plans:
-- [ ] 08-01-PLAN.md — orchestration core (preconditions, DAG gates, status, resume, fallback summary, budget evaluator)
+- [x] 08-01-PLAN.md — orchestration core (preconditions, DAG gates, status, resume, fallback summary, budget evaluator)
 - [ ] 08-02-PLAN.md — CLI wrappers + SKILL.md executable wiring (`orchestrate.py`, `external_budget_guard.py`)
 - [ ] 08-03-PLAN.md — E2E orchestration regression for all 6 roadmap criteria
 
