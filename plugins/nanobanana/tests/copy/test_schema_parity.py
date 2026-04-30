@@ -185,6 +185,64 @@ def test_minlength_match():
     assert not bad, "minLength drift:\n  " + "\n  ".join(bad)
 
 
+def _load_bank_entry_schema() -> dict:
+    """Return copy_bank.schema.json#/properties/entries/items (Draft 7).
+
+    WR-N2 (Phase 6 re-review): bank entry items must mirror every
+    minItems/minLength/required constraint declared on the candidate
+    schema (the bank is the published artifact and must enforce the
+    stricter — never looser — constraint).
+    """
+    raw = json.loads(
+        (SCHEMA_DIR / "copy_bank.schema.json").read_text(encoding="utf-8")
+    )
+    return raw["properties"]["entries"]["items"]
+
+
+def test_minitems_parity_bank_vs_candidate():
+    """WR-N2 (Phase 6 re-review): every STRICT `minItems` (>= 1) declared
+    in copy_candidate.schema.json must be enforced — at any path — inside
+    copy_bank.schema.json#/properties/entries/items.
+
+    Catches drift like the historical missing minItems:1 on
+    score_aderencia.centroide_quotes that prior reviews flagged. The
+    bank is the published artifact and its constraint must be at least
+    as strict as the per-candidate input contract.
+
+    Implementation notes:
+      * minItems: 0 is the implicit default — skipped (no real
+        constraint, just documenting the array shape).
+      * Path matching is by the LEAF property name + its STRICT minItems
+        value because bank/candidate wrap the anyOf differently
+        (bank gates anyOf on manual_fallback=false via if/then for the
+        D6-25 §6.6 escape hatch). What matters is that the bank
+        ENFORCES the same lower bound somewhere on that property.
+    """
+    cand_entries: list[tuple[str, int]] = []
+    for path, node in _walk(_load_candidate_schema()):
+        m = node.get("minItems")
+        if isinstance(m, int) and m >= 1:
+            # The leaf property name is the last "$.properties.X" segment.
+            # Use the full path's terminal property name as the matching key.
+            leaf = path.rsplit(".properties.", 1)[-1]
+            cand_entries.append((leaf, m))
+
+    bank_entries: list[tuple[str, int]] = []
+    for path, node in _walk(_load_bank_entry_schema()):
+        m = node.get("minItems")
+        if isinstance(m, int) and m >= 1:
+            leaf = path.rsplit(".properties.", 1)[-1]
+            bank_entries.append((leaf, m))
+
+    cand_set = set(cand_entries)
+    bank_set = set(bank_entries)
+    missing = cand_set - bank_set
+    assert not missing, (
+        "Bank entries.items lacks strict minItems present on candidate:\n  "
+        + "\n  ".join(f"{leaf}: minItems>={m}" for leaf, m in sorted(missing))
+    )
+
+
 def test_additional_properties_false_preserved():
     """Every `additionalProperties: false` in agent-tools must also be set in copy_candidate."""
     agent = _index_by_path(_load_agent_candidate_schema())
