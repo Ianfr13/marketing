@@ -398,19 +398,23 @@ def _check_anti_redundancia_intra(
 
 
 def _check_anti_redundancia_global(
-    candidate: dict,
+    candidate: dict,  # noqa: ARG001 — kept for stable signature; embedding source moved to kwarg
     global_bank: list[dict] | None,
     *,
     candidate_embedding: list[float] | None = None,
 ) -> list[Issue]:
-    """Check 8 — cosine vs copy_bank_global.yaml entries (if loaded)."""
+    """Check 8 — cosine vs copy_bank_global.yaml entries (if loaded).
+
+    WR-N5 (Phase 6 re-review): the legacy ``candidate.get('_embedding')``
+    fallback is dropped. ``copy_candidate.schema.json`` declares
+    ``additionalProperties: false`` so any candidate that reaches this
+    check after schema validation cannot carry ``_embedding`` — the
+    fallback was provably dead in production. Tests that exercise this
+    path directly must pass ``candidate_embedding=`` explicitly.
+    """
     if not global_bank:
         return []
     ei = candidate_embedding
-    if not ei:
-        # Legacy fallback: tests that pre-populate _embedding directly
-        # on the candidate dict.
-        ei = candidate.get("_embedding")
     if not ei:
         return []
     for prev in global_bank:
