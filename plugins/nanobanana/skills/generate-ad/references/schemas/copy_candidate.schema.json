@@ -1,0 +1,146 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://douravita.com.br/schemas/copy_candidate.schema.json",
+  "title": "Single copy candidate — copy-writer output",
+  "description": "Mirror of agent-tools.json#/copy_writer/input_schema/properties/candidates/items, downgraded to Draft 7 for Python local validation. Sync verified by tests/copy/test_schema_parity.py — drift between this file and the agent-tools source IS the regression risk for Phase 6.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id_provisorio", "formato_compativel", "text_lock", "rastreabilidade", "self_validation", "score_aderencia", "confianca"],
+  "properties": {
+    "id_provisorio": {
+      "type": "string",
+      "description": "ID provisório atribuído pelo agente. Orquestrador re-numera no merge."
+    },
+    "formato_compativel": {
+      "type": "array",
+      "items": {"type": "string"},
+      "minItems": 1
+    },
+    "text_lock": {
+      "type": "object",
+      "description": "Campos comuns a todos os formato_compativel. P0.1 fix: campos restritos a um superconjunto conhecido. Validação fina (per-formato maxLength + pattern) feita pelo validate_copy_external.py contra <ID>.schema.json. additionalProperties: false impede campos inventados.",
+      "additionalProperties": false,
+      "properties": {
+        "headline": {"type": "string", "minLength": 1, "maxLength": 80},
+        "sub_headline": {"type": "string", "maxLength": 140},
+        "cta_button": {"type": "string", "minLength": 2, "maxLength": 25},
+        "preco_atual": {"type": "string", "pattern": "^\\d{1,5},\\d{2}$"},
+        "preco_anterior": {"type": "string", "pattern": "^\\d{1,5},\\d{2}$"},
+        "desconto_badge": {"type": "string", "pattern": "^-\\d{1,2}%$"},
+        "preco_destaque": {"type": "string"},
+        "feature_title": {"type": "string", "maxLength": 60},
+        "feature_bullets": {"type": "array", "items": {"type": "string", "maxLength": 60}, "maxItems": 5},
+        "quote_text": {"type": "string", "maxLength": 200},
+        "quote_autor": {"type": "string", "maxLength": 50},
+        "quote_idade": {"type": "string", "pattern": "^\\d{2,3}$"},
+        "quote_cidade": {"type": "string", "maxLength": 30},
+        "compare_at_text": {"type": "string", "maxLength": 60},
+        "urgencia_subtext": {"type": "string", "maxLength": 60},
+        "stat_number": {"type": "string"},
+        "stat_label": {"type": "string", "maxLength": 30},
+        "before_label": {"type": "string", "maxLength": 30},
+        "after_label": {"type": "string", "maxLength": 30},
+        "myth_text": {"type": "string", "maxLength": 80},
+        "fact_text": {"type": "string", "maxLength": 120},
+        "step_titles": {"type": "array", "items": {"type": "string", "maxLength": 40}, "maxItems": 8},
+        "step_descriptions": {"type": "array", "items": {"type": "string", "maxLength": 120}, "maxItems": 8},
+        "carousel_slides": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "slide_n": {"type": "integer", "minimum": 1},
+              "headline": {"type": "string", "maxLength": 80},
+              "sub_headline": {"type": "string", "maxLength": 140},
+              "body_text": {"type": "string", "maxLength": 200},
+              "cta_button": {"type": "string", "maxLength": 25}
+            }
+          }
+        }
+      }
+    },
+    "text_lock_overrides": {
+      "type": "object",
+      "description": "Campos exclusivos por formato. P0.N2 fix (Kimi r2): patternProperties também tem additionalProperties: false — campos override são restritos a um superconjunto conhecido. Validação fina (per-formato) feita pelo validate_copy_external.py contra <ID>.schema.json#/properties/text_lock_overrides_schema.",
+      "patternProperties": {
+        "^[A-Z]\\d+$": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "urgencia_subtext": {"type": "string", "maxLength": 60},
+            "countdown_badge": {"type": "string", "pattern": "^\\d+[hd]$"},
+            "compare_at_text": {"type": "string", "maxLength": 60},
+            "review_count_text": {"type": "string", "maxLength": 30},
+            "rating_stars": {"type": "string", "pattern": "^[0-5](\\.[0-9])?$"},
+            "founder_credential": {"type": "string", "maxLength": 50},
+            "stat_caption": {"type": "string", "maxLength": 50},
+            "before_after_metric": {"type": "string", "maxLength": 30},
+            "myth_label": {"type": "string", "maxLength": 30},
+            "fact_label": {"type": "string", "maxLength": 30},
+            "vs_left_label": {"type": "string", "maxLength": 30},
+            "vs_right_label": {"type": "string", "maxLength": 30},
+            "secret_teaser": {"type": "string", "maxLength": 80},
+            "identity_hook": {"type": "string", "maxLength": 80}
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "rastreabilidade": {
+      "type": "object",
+      "description": "P0.2 fix: anyOf movido do interior de properties para o nível raiz. Garante que pelo menos UM dentre vocabulario_in (≥1 item) e quotes_inspiradoras (≥1 item) esteja preenchido.",
+      "required": ["template_usado", "racional"],
+      "additionalProperties": false,
+      "properties": {
+        "vocabulario_in": {"type": "array", "items": {"type": "string"}, "minItems": 0},
+        "quotes_inspiradoras": {"type": "array", "items": {"type": "string", "pattern": "^Q\\d+$"}, "minItems": 0},
+        "template_usado": {"type": "string", "minLength": 3},
+        "objecao_atacada": {"type": ["string", "null"], "pattern": "^O\\d+$"},
+        "racional": {"type": "string", "minLength": 50}
+      },
+      "anyOf": [
+        {"properties": {"vocabulario_in": {"minItems": 1}}, "required": ["vocabulario_in"]},
+        {"properties": {"quotes_inspiradoras": {"minItems": 1}}, "required": ["quotes_inspiradoras"]}
+      ]
+    },
+    "self_validation": {
+      "type": "object",
+      "description": "Tool Use força candidatos a ter TODOS estes true. Se agente não consegue, NÃO emite (B7 enforcement).",
+      "required": ["length_ok", "pt_br_ok", "no_proibidos", "vocabulary_present", "regex_match", "sofisticacao_compativel", "tone_match", "anti_redundancia_intra_celula", "placement_compatibility"],
+      "properties": {
+        "length_ok": {"type": "boolean", "const": true},
+        "pt_br_ok": {"type": "boolean", "const": true},
+        "no_proibidos": {"type": "boolean", "const": true},
+        "vocabulary_present": {"type": "boolean", "const": true},
+        "regex_match": {"type": "boolean", "const": true},
+        "sofisticacao_compativel": {"type": "boolean", "const": true},
+        "tone_match": {"type": "boolean", "const": true},
+        "mecanismo_evidencia_ok": {"type": "string", "enum": ["true", "not-applicable"]},
+        "anti_redundancia_intra_celula": {"type": "boolean", "const": true},
+        "anti_redundancia_global": {"type": "boolean"},
+        "placement_compatibility": {"type": "string", "enum": ["compatible", "warning", "incompatible"]}
+      }
+    },
+    "score_aderencia": {
+      "type": "object",
+      "required": ["valor", "modelo", "centroide_quotes"],
+      "properties": {
+        "valor": {"type": "number", "minimum": 0, "maximum": 1},
+        "modelo": {"type": "string", "const": "gemini-embedding-004"},
+        "centroide_quotes": {"type": "array", "items": {"type": "string", "pattern": "^Q\\d+$"}, "minItems": 1}
+      }
+    },
+    "flags": {
+      "type": "object",
+      "properties": {
+        "incompatibilidade_funnel": {"type": "boolean"},
+        "shelf_life_dias": {"type": ["integer", "null"]},
+        "requer_evidencia_lp": {"type": "boolean"},
+        "suspicious_input": {"type": "boolean", "description": "B6 fix: agente flag se quote contém prompt injection suspeito"}
+      }
+    },
+    "confianca": {"type": "string", "enum": ["high", "medium", "low"]}
+  }
+}
