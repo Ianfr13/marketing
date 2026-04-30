@@ -1,0 +1,258 @@
+---
+name: generate-ad
+description: Pipeline completo para geração de criativos estáticos/carousels (anúncios DR Meta) — orquestra 3 subagentes especializados (voice-researcher, copy-writer, design-writer) + scripts mecânicos para geração de imagem via Wavespeed/Nano Banana Pro. Use quando o usuário pedir para gerar/criar/produzir anúncio, criativo, peça, ad, banner, campanha em escala (10+ peças), lote de criativos, ou mencionar placement (feed, stories, reels, carousel), funil (TOFU/MOFU/BOFU), formato (price-drop, testimonial, meme, before/after). Triggers: "criar ad", "gerar anúncio", "campanha de criativos", "monta lote de ads", "preciso de X criativos pra Y", "iniciar campanha generate-ad", "/generate-ad pesquisar/iniciar/copy/design/validar/gerar". Sempre use esta skill — ela é a orquestradora master.
+argument-hint: "[subcomando] [slug-da-campanha]"
+allowed-tools: Read, Write, Edit, Bash, Glob, Grep, Task
+---
+
+# Generate Ad — Pipeline Master
+
+Orquestra todo o pipeline de geração de criativos para campanhas DR Meta. **Você é a skill orquestradora** — invoca os 3 subagentes especializados (`voice-researcher`, `copy-writer`, `design-writer`) e os scripts mecânicos.
+
+## Fontes da verdade
+
+Antes de começar qualquer subcomando, você deve estar familiarizado com:
+
+- **Arquitetura geral:** `DESIGN.md` — visão completa do pipeline, decisões, fixes aplicados
+- **Contratos formais:** `ORCHESTRATION.md` — DAG, contratos input/output por phase, retry/fallback, concorrência, budget
+- **Schemas de output:** `references/agent-tools.json` — JSON Schema dos outputs dos 3 subagentes (usado por validate_*_external.py)
+- **Spec de cada subagente:** `references/{research,copy,design}-agent.spec.md` — system prompt completo
+
+Subagentes leem suas próprias specs ao serem invocados. Você não precisa repassar.
+
+## Subcomandos
+
+Antes de executar qualquer subcomando com workspace existente, rode o preflight mecanico:
+
+```bash
+python plugins/nanobanana/skills/generate-ad/scripts/orchestrate.py preflight --workspace <workspace> --subcommand <subcomando> [--skip-review]
+```
+
+Exit `0` permite seguir; exit `3` indica pre-requisito/gate faltante e imprime JSON com `missing` + `offers`; exit `2` indica workspace ausente. Para chamadas externas, rode budget preflight com `scripts/external_budget_guard.py` antes de Apify/Gemini/Wavespeed. Eventos `subagent_invocation`/Anthropic ficam fora de custo do plugin.
+
+
+### `/generate-ad pesquisar "<nicho>"` (ou `--slug <slug>`)
+
+Fase 0 — pesquisa de voz do cliente. Invoca subagente `voice-researcher`.
+
+**Inputs:**
+- Nicho (string, ex: "creatina suplementação 50+")
+- Produto (nome, categoria, marca)
+- Público alvo (string)
+- Concorrentes conhecidos (opcional)
+- Profundidade: `quick` | `standard` (default) | `deep`
+
+**O que faz:**
+1. Conversa com operador para coletar briefing inicial
+2. Cria workspace `workspace/<dia>/<slug>/` com `research-config.yaml`
+3. Invoca via Task:
+   ```
+   Task(
+     description="Research voz cliente: <nicho>",
+     subagent_type="voice-researcher",
+     prompt=initial_briefing
+   )
+   ```
+4. Aguarda subagente terminar (multi-turn — ele faz scraping Apify, classify Gemini, sintetiza)
+5. Roda `python plugins/nanobanana/skills/generate-ad/scripts/validate_research_external.py <workspace>` (validador externo)
+6. Se válido, copia para cache global `references/research_global/<nicho-slug>.yaml`
+7. Reporta resumo: 145 quotes, 12 objeções, 3 concorrentes, custo Apify $X
+
+**Output:**
+- `workspace/<dia>/<slug>/research/voz_cliente.yaml` (+ 5 outros arquivos)
+- `workspace/<dia>/<slug>/research/research-report.md` (legível)
+- `workspace/<dia>/<slug>/research/briefing-suggestions.yaml` (alimenta Fase 1)
+
+### `/generate-ad iniciar "<slug>"`
+
+Fases 1+2+3 — briefing humano + estratégia + matriz de teste. Conversacional.
+
+**Pré-requisito:** `voz_cliente.yaml` válido em workspace.
+
+**O que faz:**
+1. Carrega `briefing-suggestions.yaml` da pesquisa
+2. Conversa com operador para confirmar:
+   - **Fase 1 (briefing):** funil, persona, oferta, placements, tom
+   - **Fase 2 (estratégia):** big idea, mecanismo único (problema + solução), sofisticação Schwartz, belief shifts
+   - **Fase 3 (matriz teste):** 3-3-3 + PDA — define células `(persona × hook × framework × placement × formato)`
+3. Escreve `workspace/<dia>/<slug>/context.md` (frontmatter YAML completo conforme schema)
+4. Roda `python scripts/validate_spec.py <workspace>/context.md` (regras C1-C12, C20)
+5. Se válido, marca `campanha.status = ready_for_copy`
+
+**Output:** `workspace/<dia>/<slug>/context.md` validado.
+
+### `/generate-ad copy "<slug>"`
+
+Fase 3.5a — preenche `copy_bank.yaml` invocando `copy-writer` em paralelo por célula.
+
+**Pré-requisito:** `context.md` validado.
+
+**O que faz:**
+1. Lê `context.md` e expande células da matriz_teste
+2. Para cada batch de até 8 células, invoca:
+   ```
+   for cell in batch:
+     Task(
+       description=f"Copy {cell.id}",
+       subagent_type="copy-writer",
+       prompt=render_cell_input(cell, context, history)
+     )
+   ```
+3. Aguarda batch terminar, processa próximo
+4. Subagentes escrevem em `workspace/<dia>/<slug>/copy_bank/cell_<id>.yaml`
+5. Após todos: roda `python scripts/validate_copy_external.py <workspace>` (B7 enforcement)
+6. Para discrepâncias (self vs external), invoca novo Task com erro injetado (até 3 retries)
+7. Após 3 retries falhos, marca célula `fallback_pendente`
+8. Merge em `copy_bank.yaml` consolidado
+9. Gera `copy_bank.review.md` com mockup ASCII para humano
+
+**Output:**
+- `workspace/<dia>/<slug>/copy_bank.yaml` (consolidado)
+- `workspace/<dia>/<slug>/copy_bank.review.md` (revisão humana)
+
+**Gate humano obrigatório:** humano revisa `copy_bank.review.md` e marca aprovação manual no YAML antes de Fase 3.5b.
+
+### `/generate-ad design "<slug>"`
+
+Fase 3.5b — preenche `design_bank.yaml` invocando `design-writer` por (formato × hook × copy_id).
+
+**Pré-requisito:** `copy_bank.yaml` aprovado.
+
+**O que faz:**
+1. Lê `copy_bank.yaml` e expande células de design (1 por formato × hook × copy_id, **não** por placement)
+2. Para cada batch de até 8 células:
+   ```
+   Task(
+     description=f"Design {cell.formato} × {cell.hook}",
+     subagent_type="design-writer",
+     prompt=render_design_input(cell, context, copy_entry)
+   )
+   ```
+3. Subagentes escrevem em `workspace/<dia>/<slug>/design_bank/cell_<id>.yaml` (**apenas** color_lock + typography + visual_anchors — composition vem do schema)
+4. Para CADA placement em `cell.placements_alvo`, resolve composition determinística do `<formato>.schema.json`
+5. Roda `python scripts/validate_design_external.py <workspace>` POR AR (recalcula contrast WCAG, valida paleta)
+6. Discrepância → retry com erro injetado (até 3)
+7. Merge em `design_bank.yaml`
+
+**Output:**
+- `workspace/<dia>/<slug>/design_bank.yaml`
+- `workspace/<dia>/<slug>/design_bank.review.md` (com swatches ASCII de paleta)
+
+### `/generate-ad validar "<slug>"`
+
+Roda `validate_spec.py` com regras estendidas (C1-C22) cruzando context + copy_bank + design_bank.
+
+**Output:** lista de issues por severidade. Se OK, marca `campanha.status = validated`.
+
+### `/generate-ad gerar "<slug>"`
+
+Fases 6-9 — pipeline mecânico de geração. **Sem LLM.**
+
+**Pré-requisito:** `campanha.status = validated`.
+
+**O que faz:**
+1. `python scripts/build_prompts.py <workspace>` — substitui copy_bank + design_bank + composition no template do formato. Gera 1 .txt por imagem em `workspace/<dia>/<slug>/prompts/`
+2. `python scripts/build_tasks.py <workspace>` — gera `tasks.md` granular (1 task por imagem)
+3. Antes de Wavespeed, rode `python scripts/external_budget_guard.py --workspace <workspace> --provider wavespeed --phase phase_5_generate --amount-usd <estimado>`; respeite alert/block e use `--allow-overrun=wavespeed:<usd>` apenas com aprovacao explicita.
+4. `python scripts/run_tasks.py <workspace>` — executor batch, chama Wavespeed para cada prompt, salva PNG, marca `[x]` no tasks.md
+5. `python scripts/validate.py <workspace>` — OCR + color histogram + AR check + PT-BR pós-imagem
+6. Falhas viram retry com instrução adicional injetada no prompt
+
+### `/generate-ad status "<slug>"`
+
+Rode `python plugins/nanobanana/skills/generate-ad/scripts/orchestrate.py status --workspace <workspace>` para renderizar `pipeline_state.json` em formato de tabela. Inclui:
+- Phase atual + estado por célula
+- N imagens geradas / total
+- N células em fallback_pendente
+- Custo APIs externas até agora
+
+### `/generate-ad retomar "<slug>"`
+
+Rode `python plugins/nanobanana/skills/generate-ad/scripts/orchestrate.py retomar --workspace <workspace>`; o JSON retornado indica o proximo subcomando/fase sem re-rodar trabalho ja completo.
+
+## Workflow típico (E2E)
+
+```
+1. /generate-ad pesquisar "creatina 50+"           [voice-researcher subagent]
+   → workspace/2026-04-25/creatina-douravita/research/
+
+2. /generate-ad iniciar "creatina-douravita"       [conversa humano]
+   → workspace/<dia>/<slug>/context.md validado
+
+3. /generate-ad copy "creatina-douravita"          [132× copy-writer subagent]
+   → copy_bank.yaml + copy_bank.review.md
+   → [humano aprova]
+
+4. /generate-ad design "creatina-douravita"        [130× design-writer subagent]
+   → design_bank.yaml + design_bank.review.md
+   → [humano aprova]
+
+5. /generate-ad validar "creatina-douravita"       [validate_spec.py extended]
+
+6. /generate-ad gerar "creatina-douravita"         [scripts mecânicos + Wavespeed]
+   → workspace/<dia>/<slug>/output/*.png (2128 imagens)
+```
+
+## Ordem de pré-condições
+
+```
+voz_cliente.yaml → context.md → copy_bank.yaml → design_bank.yaml → tasks.md → output/*.png
+```
+
+Se subcomando é chamado fora de ordem, você reporta o que falta e oferece pra rodar o subcomando anterior.
+
+## Configuração de workspace
+
+```
+workspace/
+└── YYYY-MM-DD/
+    └── <campanha-slug>/
+        ├── context.md                    # spec único
+        ├── pipeline_state.json           # lifecycle por célula
+        ├── tasks.md                      # gerado, executado
+        ├── .log/<phase>.jsonl            # auditoria estruturada
+        ├── research/
+        │   ├── voz_cliente.yaml
+        │   ├── objecoes-mapeadas.yaml
+        │   ├── concorrencia.yaml
+        │   ├── vocabulario.yaml
+        │   ├── metaforas.txt
+        │   ├── research-report.md
+        │   └── briefing-suggestions.yaml
+        ├── copy_bank/
+        │   └── cell_<id>.yaml            # 1 por célula
+        ├── copy_bank.yaml                # consolidado
+        ├── copy_bank.review.md           # mockup ASCII para humano
+        ├── design_bank/
+        │   └── cell_<id>.yaml
+        ├── design_bank.yaml
+        ├── design_bank.review.md
+        ├── prompts/                      # gerados por build_prompts.py
+        │   └── <criativo_id>.txt
+        └── output/                       # gerados por run_tasks.py
+            └── <criativo_id>.png
+```
+
+## Recovery de erros comuns
+
+| Erro | Ação |
+|------|------|
+| Subagente reporta `celula_problematica` | Mostra ao humano, pergunta se aceita ou refaz com hook diferente |
+| Validador externo discorda do self_validation | Retry direcionado com erro injetado (até 3 tentativas) |
+| Wavespeed 429 | Backoff exponencial, retry |
+| OCR detecta texto em inglês | Regenera com instrução PT-BR explícita |
+| Cobertura matriz < 80% | Alerta humano, oferece rodar células faltantes |
+
+## Referências (para você ler quando precisar)
+
+- `DESIGN.md` — arquitetura completa, fixes aplicados, custos
+- `ORCHESTRATION.md` — contratos formais, retry/fallback, paths
+- `references/agent-tools.json` — schemas dos outputs dos 3 subagentes
+- `references/research-agent.spec.md` — spec do voice-researcher
+- `references/copy-agent.spec.md` — spec do copy-writer
+- `references/design-agent.spec.md` — spec do design-writer
+- `references/copy_estatico.agent.final.md` — frameworks de copy DR (referenciado por copy-writer)
+- `references/formats/<ID>.md` — templates dos 432 formatos
+- `references/formats/<ID>.schema.json` — schemas polimórficos por AR
+
+Não carregue tudo de uma vez. Read sob demanda.
