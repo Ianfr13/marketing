@@ -806,6 +806,42 @@ def test_bootstrap_skips_malicious_cells_without_aborting(tmp_path: Path) -> Non
     ), "expected cell_briefing_skipped_invalid_id event for the poisoned cell"
 
 
+def test_consolidate_bank_strips_embedding_field(tmp_path: Path) -> None:
+    """WR-07 (Phase 6 review): consolidated bank entries must NOT carry
+    per-candidate _embedding vectors (large + not part of the human
+    review artifact). Defense-in-depth even after the BL-02 fix means
+    candidates shouldn't have _embedding in the first place."""
+    ws = _bootstrap_ws(tmp_path)
+    cell_id = "P1_curiosity-gap_PAS_F121_ig-feed"
+    cell_data = _make_cell_yaml(cell_id, n_candidates=1)
+    # Inject _embedding (and a second underscore-prefixed reserved key)
+    # into the candidate as if the agent had emitted it.
+    cell_data["candidates"][0]["_embedding"] = [0.1, 0.2, 0.3, 0.4]
+    cell_data["candidates"][0]["_internal_debug"] = "should_not_leak"
+
+    cell_dir = ws / "copy_bank"
+    cell_dir.mkdir(parents=True, exist_ok=True)
+    (cell_dir / f"cell_{cell_id}.yaml").write_text(
+        yaml.safe_dump(cell_data, allow_unicode=True, sort_keys=False),
+        encoding="utf-8",
+    )
+
+    bank = bc.consolidate_bank(
+        ws,
+        copy_run_id="CW-2026-04-30-creatina-test",
+        research_data="2026-04-30",
+    )
+    assert bank["entries"], "expected one consolidated entry"
+    entry = bank["entries"][0]
+    assert "_embedding" not in entry, (
+        f"_embedding leaked into consolidated bank entry: keys={list(entry)}"
+    )
+    # Defense-in-depth: NO key starting with '_' may leak.
+    assert not [k for k in entry if isinstance(k, str) and k.startswith("_")], (
+        f"reserved-prefix keys leaked: {[k for k in entry if k.startswith('_')]}"
+    )
+
+
 def test_resolve_cells_failed_drops_malicious_cell_id(tmp_path: Path) -> None:
     """cells_failed.json carrying a '..' entry must be dropped before the
     join into _retry_path — preserves correctness of the retry counters

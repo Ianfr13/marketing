@@ -329,6 +329,19 @@ def consolidate_bank(ws: Path, *, copy_run_id: str, research_data: str,
             entry.setdefault("aprovado", False)
             entry.setdefault("manual_fallback", False)
             entry.pop("id_provisorio", None)
+            # WR-07 (Phase 6 review): defense-in-depth. With the BL-02 fix
+            # the validator computes embeddings on-the-fly and never
+            # attaches _embedding to candidates, but a stale per-cell YAML
+            # could still carry one. Strip it before consolidation so the
+            # bank stays small and the bank schema (additionalProperties:
+            # false on entries) doesn't reject the row.
+            entry.pop("_embedding", None)
+            # Strip every other reserved-prefix internal field too — same
+            # rationale: anything starting with '_' is by convention
+            # validator-internal and must not leak into the published
+            # consolidated bank.
+            for k in [k for k in entry if isinstance(k, str) and k.startswith("_")]:
+                entry.pop(k, None)
             entries.append(entry)
             next_id += 1
 
