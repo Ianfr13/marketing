@@ -639,6 +639,11 @@ def _run_finalize(args, *, validator_runner: Callable[[Path], int]) -> int:
         # Else EXIT_RETRY (Skill re-dispatches Task only for the listed
         # cells in cells_failed_ids; healthy cells stay).
         return EXIT_FAIL if cells_fallback else EXIT_RETRY
+    # WR-05 (Phase 6 review): preserve EXIT_MISSING so the Skill consumer
+    # can distinguish 'validator says inputs were missing' from
+    # 'validator crashed'. Was previously collapsed into EXIT_RUNTIME.
+    if rc == EXIT_MISSING:
+        return EXIT_MISSING
     if rc != EXIT_OK:
         return EXIT_RUNTIME
     return EXIT_OK

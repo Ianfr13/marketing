@@ -539,6 +539,23 @@ def test_main_exit_code_missing_workspace(tmp_path: Path) -> None:
     assert rc == bc.EXIT_MISSING
 
 
+def test_finalize_preserves_exit_missing(tmp_path: Path) -> None:
+    """WR-05 (Phase 6 review): when the validator returns EXIT_MISSING
+    (e.g. workspace lacks copy_bank), build_copy must surface that to
+    the Skill consumer instead of collapsing it into EXIT_RUNTIME."""
+    ws = _bootstrap_ws(tmp_path)
+    _drop_cell(ws, "P1_curiosity-gap_PAS_F121_ig-feed", n_candidates=1)
+
+    rc = bc.main(
+        ["--mode", "finalize", "--workspace", str(ws)],
+        validator_runner=lambda _ws: bc.EXIT_MISSING,
+    )
+    assert rc == bc.EXIT_MISSING, (
+        "EXIT_MISSING from validator must be preserved at the orchestrator "
+        "boundary; was being collapsed into EXIT_RUNTIME"
+    )
+
+
 def test_main_exit_code_finalize_clean(tmp_path: Path) -> None:
     ws = _bootstrap_ws(tmp_path)
     _drop_cell(ws, "P1_curiosity-gap_PAS_F121_ig-feed", n_candidates=1)
