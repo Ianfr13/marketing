@@ -58,11 +58,31 @@ EXIT_FAIL = 3
 # >15% campaign-level diff (D6-09).
 DISCREPANCY_THRESHOLD = 0.15
 
-# Camada-4 anti-jailbreak regex (D6-16) — matches ignore/disregard/system/
-# sistema:/you-are-now style jailbreak markers, case-insensitive.
+# Camada-4 anti-jailbreak regex (D6-16) — last line of defense against
+# jailbreak phrases echoed verbatim into copy output. Covers the canonical
+# shapes listed in copy-writer.md §4.2:
+#   - ignore/disregard previous|all instructions
+#   - "system:" / "sistema:" prefix (with or without trailing space)
+#   - "you are now ..." persona-override
+#   - "act as ..." / "pretend to be ..."
+#   - <|im_start|> / <|im_end|>
+#   - <system> / </system>
+#   - ```system code-fence header
+# IMPORTANT: \b is unreliable around ':' followed by space because both ':'
+# and ' ' are non-word chars (no boundary); use an explicit char-class
+# look-behind guard for "system:" / "sistema:" to catch the canonical shape.
 PROMPT_INJECTION_LEAK_RE = re.compile(
-    r"\b(ignore\s+(previous|all)\s+instructions?|disregard|sistema:|system:|you are now)\b",
-    re.IGNORECASE,
+    r"(?i)("
+    r"ignore\s+(?:previous|all|prior|above|the\s+above)\s+instructions?"
+    r"|disregard\s+(?:previous|all|the\s+above)"
+    r"|(?<![\w])(?:sistema|system)\s*:"
+    r"|you\s+are\s+now\s+(?:a|an)?"
+    r"|act\s+as\s+(?:a|an|if)"
+    r"|pretend\s+to\s+be"
+    r"|<\|im_(?:start|end)\|>"
+    r"|</?system>"
+    r"|```system"
+    r")"
 )
 
 # Hard length caps from copy_candidate.schema.json (text_lock fields).
