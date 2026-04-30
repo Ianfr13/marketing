@@ -180,7 +180,7 @@ Plans:
 Plans:
 - [x] 08-01-PLAN.md — orchestration core (preconditions, DAG gates, status, resume, fallback summary, budget evaluator)
 - [x] 08-02-PLAN.md — CLI wrappers + SKILL.md executable wiring (`orchestrate.py`, `external_budget_guard.py`)
-- [ ] 08-03-PLAN.md — E2E orchestration regression for all 6 roadmap criteria
+- [x] 08-03-PLAN.md — E2E orchestration regression for all 6 roadmap criteria
 
 ### Phase 9: End-to-end validation
 **Goal**: Validar a métrica de sucesso v1 com uma campanha real: 1 campanha (ômega-3, primeira a usar v2 — D-013/D-048) × 50 conceitos × 4 placements = 200 PNGs validados, executada do zero (research → spec → copy → design → validar → gerar) sem intervenção manual fora dos human gates legítimos.
