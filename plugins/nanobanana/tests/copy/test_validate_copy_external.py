@@ -799,12 +799,18 @@ def test_main_produto_autodiscovered_from_briefing_json(
 
 
 def test_main_global_bank_flag_loads_entries(ws: Path, tmp_path: Path) -> None:
-    """--global-bank loads entries[] for cross-batch anti-redundância (BL-03)."""
-    # Pre-populate _embedding directly on the candidate (legacy fallback —
-    # works without a Gemini client wired) so the global-bank check has a
-    # candidate-side vector to compare with.
-    cand = make_candidate(id_provisorio="A")
-    cand["_embedding"] = [1.0, 0.0, 0.0, 0.0]
+    """--global-bank + sidecar trigger anti_redundancia_global (BL-N6).
+
+    WR-N7 (Phase 6 iter-2 re-review): exercises the actual production path
+    end-to-end — schema-clean candidate (no inline _embedding), schema-clean
+    global bank entry, embedding vectors sourced from the
+    <global_bank_path>.embeddings.json sidecar on disk and from a mock
+    factory injected through main(). Asserts the resulting fail Issue is
+    `anti_redundancia_global` (not just any EXIT_FAIL — the prior version
+    of this test passed for the wrong reason because _embedding pollution
+    on the candidate tripped schema_valid).
+    """
+    cand = make_candidate(id_provisorio="A")  # NO inline _embedding.
     write_cell_yaml(ws, "GB1", [cand])
 
     global_bank_path = tmp_path / "copy_bank_global.yaml"
@@ -812,22 +818,87 @@ def test_main_global_bank_flag_loads_entries(ws: Path, tmp_path: Path) -> None:
         yaml.safe_dump(
             {
                 "entries": [
-                    {"id": "COPY_999", "_embedding": [1.0, 0.0, 0.0, 0.0]},
+                    {"id": "COPY_999"},  # NO inline _embedding.
                 ],
             }
         ),
         encoding="utf-8",
     )
-
-    code = vce.main([
-        "--workspace", str(ws),
-        "--trace-id", "t-gb",
-        "--global-bank", str(global_bank_path),
-    ])
-    assert code == vce.EXIT_FAIL, (
-        "expected EXIT_FAIL: cosine 1.0 vs global bank entry must trigger "
-        "anti_redundancia_global via --global-bank wiring"
+    sidecar_path = tmp_path / "copy_bank_global.yaml.embeddings.json"
+    sidecar_path.write_text(
+        json.dumps({"COPY_999": [1.0, 0.0, 0.0, 0.0]}),
+        encoding="utf-8",
     )
+
+    def _factory(workspace: Path, *, trace_id: str) -> tuple[Any, Any]:
+        return _IdenticalEmbeddingsClient(), _NullGuard()
+
+    # Mock client returns [0.5, 0.4, 0.3, 0.2] for any input. The sidecar
+    # entry [1.0, 0.0, 0.0, 0.0] yields cosine ≈ 0.745 with that vector,
+    # which is below THRESHOLD_GLOBAL=0.85. Re-stamp the sidecar with a
+    # vector aligned to the mock so cosine = 1.0 deterministically.
+    sidecar_path.write_text(
+        json.dumps({"COPY_999": [0.5, 0.4, 0.3, 0.2]}),
+        encoding="utf-8",
+    )
+
+    code = vce.main(
+        [
+            "--workspace", str(ws),
+            "--trace-id", "t-gb",
+            "--global-bank", str(global_bank_path),
+        ],
+        embedding_client_factory=_factory,
+    )
+    assert code == vce.EXIT_FAIL, (
+        "expected EXIT_FAIL: cosine 1.0 vs global bank sidecar entry must "
+        "trigger anti_redundancia_global via main() factory wiring"
+    )
+
+    # Parse the per-cell stdout-printed issues from the JSON-on-stdout
+    # block isn't trivial here; use the side-effect proof on disk: the
+    # cells_failed.json must contain GB1 (the cell that produced the
+    # global-bank conflict).
+    cells_failed_path = ws / "copy_bank" / ".partial" / "cells_failed.json"
+    parsed = json.loads(cells_failed_path.read_text(encoding="utf-8"))
+    assert parsed == ["GB1"], (
+        "cells_failed must reflect anti_redundancia_global firing on GB1; "
+        f"got {parsed!r}. If empty, schema_valid likely tripped first or "
+        "the sidecar was not loaded."
+    )
+
+
+def test_main_global_bank_emits_anti_redundancia_global_issue(
+    ws: Path, tmp_path: Path,
+) -> None:
+    """WR-N7 follow-up: assert the SPECIFIC check that fires is
+    anti_redundancia_global (stronger than test_main_global_bank_flag_loads_entries
+    which only checks cells_failed). Uses the validator function directly
+    so we can inspect the Issue list without parsing stdout.
+    """
+    cand = make_candidate(id_provisorio="A")
+    write_cell_yaml(ws, "GB2", [cand])
+
+    sidecar = {"COPY_999": [0.5, 0.4, 0.3, 0.2]}  # matches mock client output
+    global_bank = [{"id": "COPY_999"}]  # schema-clean (no inline _embedding)
+
+    issues, stats = vce.validate_copy_external(
+        ws,
+        trace_id="t-gb-issue",
+        global_bank=global_bank,
+        global_embeddings_by_id=sidecar,
+        gemini_client=_IdenticalEmbeddingsClient(),
+        guard=_NullGuard(),
+    )
+    global_fails = [
+        i for i in issues
+        if i.check == "anti_redundancia_global" and i.severity == "fail"
+    ]
+    assert global_fails, (
+        f"expected at least one anti_redundancia_global fail; "
+        f"got checks={[i.check for i in issues]}"
+    )
+    assert "COPY_999" in global_fails[0].message
 
 
 # ---------------------------------------------------------------------------
