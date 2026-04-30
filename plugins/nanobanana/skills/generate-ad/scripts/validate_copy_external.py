@@ -907,10 +907,12 @@ def _resolve_global_bank_sidecar(
     """
     candidates: list[Path] = []
     if explicit_path is not None:
-        candidates.append(explicit_path.with_suffix(
-            explicit_path.suffix + ".embeddings.json"
-        ) if explicit_path.suffix else
-            Path(str(explicit_path) + ".embeddings.json"))
+        # WR-N10 (Phase 6 iter-2): the convention is literal-append. The
+        # prior with_suffix branch was equivalent for .yaml-suffixed paths
+        # by coincidence (the new "suffix" started with the original) but
+        # obscured intent and broke subtly on path-strings with mid-component
+        # dots. Collapse to one unconditional form.
+        candidates.append(Path(str(explicit_path) + ".embeddings.json"))
     candidates.append(
         workspace / "references" / "copy_bank_global.yaml.embeddings.json"
     )
