@@ -27,37 +27,72 @@ import re
 # Module-level compiled regex — D5-style (regex-compile-on-load).
 _ATTR_ID_RE: re.Pattern[str] = re.compile(r"Q\d+")
 
+# Phase 7 (07-06a) extension — design-writer cell briefings wrap copy_bank
+# entries in ``<copy_data>`` sentinels (Camada-1, D7 §0.3) using stable
+# COPY_NNN ids; the orchestrator also wraps free-form context blocks under
+# ``context``/``global`` ids. Both pre-compiled here so the wrap path stays
+# allocation-free in the hot loop. Backwards-compatible: the default tag
+# remains ``quote_data`` and the default id pattern remains ``r"Q\d+"`` so
+# all existing Phase 6 callsites are unaffected.
+_COPY_ATTR_ID_RE: re.Pattern[str] = re.compile(r"COPY_\d+")
+_FREEFORM_ATTR_ID_RE: re.Pattern[str] = re.compile(r"(?:context|global)")
 
-def wrap_untrusted(text: str, *, attr_id: str) -> str:
-    """Wrap ``text`` in a ``<quote_data>`` sentinel.
+
+def wrap_untrusted(text: str, *, attr_id: str,
+                   tag: str = "quote_data",
+                   id_pattern: re.Pattern[str] | str | None = None) -> str:
+    """Wrap ``text`` in an ``<{tag}>`` sentinel marking it as untrusted DATA.
+
+    Default behaviour (Phase 6) wraps in ``<quote_data>`` with attr_id
+    matching ``r"Q\\d+"``. Phase 7 design-writer briefings pass
+    ``tag="copy_data"`` (with attr_id matching ``r"COPY_\\d+"``) or the
+    free-form ``id_pattern=r"(?:context|global)"`` for orchestrator-side
+    wraps of context/global-bank blocks.
 
     Args:
-        text: untrusted content (Reddit/YouTube/marketplace quote, etc.).
-        attr_id: stable quote identifier; must match ``r"Q\\d+"`` (e.g.
-            ``"Q12"``, ``"Q999"``).
+        text: untrusted content (quote, copy entry, context block, …).
+        attr_id: stable identifier; default validation is ``r"Q\\d+"``.
+        tag: sentinel tag name. Must be a non-empty ASCII identifier-ish
+            token (letters/digits/underscore). Default ``"quote_data"``.
+        id_pattern: optional override for ``attr_id`` validation. Accepts
+            either a compiled :class:`re.Pattern` or a regex string. When
+            ``None`` (default) the legacy ``Q\\d+`` rule applies.
 
     Returns:
-        The string
-        ``'<quote_data id="<attr_id>" untrusted_user_content="true">...</quote_data>'``
-        with any embedded ``</quote_data>`` HTML-entity-encoded inside the
-        payload.
+        ``f'<{tag} id="{attr_id}" untrusted_user_content="true">…</{tag}>'``
+        with any embedded ``</{tag}>`` HTML-entity-encoded inside the payload.
 
     Raises:
         TypeError: if ``text`` is not :class:`str`.
-        ValueError: if ``attr_id`` does not fully match ``r"Q\\d+"``.
+        ValueError: if ``tag`` is malformed, or if ``attr_id`` does not
+            fully match the active id pattern.
     """
     if not isinstance(text, str):
         raise TypeError(f"text must be str, got {type(text).__name__}")
-    if not _ATTR_ID_RE.fullmatch(attr_id):
-        raise ValueError(f"attr_id must match Q\\d+, got {attr_id!r}")
+    if not isinstance(tag, str) or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", tag):
+        raise ValueError(f"tag must be a simple identifier, got {tag!r}")
+
+    if id_pattern is None:
+        id_re = _ATTR_ID_RE
+    elif isinstance(id_pattern, re.Pattern):
+        id_re = id_pattern
+    else:
+        id_re = re.compile(id_pattern)
+
+    if not id_re.fullmatch(attr_id):
+        raise ValueError(
+            f"attr_id must match {id_re.pattern!r}, got {attr_id!r}"
+        )
+
     # Defensively neutralize stray closing tag inside the payload — if a quote
-    # literally contained "</quote_data>", a naive wrap would let it break out
+    # literally contained "</{tag}>", a naive wrap would let it break out
     # of the sentinel and inject downstream tokens as instruction. Replace with
     # the HTML-entity-encoded form so the agent still SEES the literal string
     # (D6-17) but cannot escape the wrapper.
-    safe = text.replace("</quote_data>", "&lt;/quote_data&gt;")
+    closer = f"</{tag}>"
+    safe = text.replace(closer, f"&lt;/{tag}&gt;")
     return (
-        f'<quote_data id="{attr_id}" untrusted_user_content="true">'
+        f'<{tag} id="{attr_id}" untrusted_user_content="true">'
         f"{safe}"
-        "</quote_data>"
+        f"</{tag}>"
     )

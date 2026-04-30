@@ -54,3 +54,13 @@ class CircuitBreakerOpen(FoundationError):
         self.opened_at = opened_at
         self.retries_until = retries_until
         super().__init__(f"circuit breaker open for {provider} until {retries_until}")
+
+
+class OrchestrationError(FoundationError):
+    """Raised when orchestration phase encounters unrecoverable error.
+
+    Examples:
+      - placement has no aspect_ratio intersection with format schema
+      - format schema missing for declared formato
+      - cell_id collision detected during consolidation
+    """
