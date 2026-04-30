@@ -682,3 +682,134 @@ def argparse_namespace(**kw):
     if not hasattr(ns, "trace_id"):
         ns.trace_id = "test-trace"
     return ns
+
+
+# ---------------------------------------------------------------------------
+# WR-01 (Phase 6 review): path-traversal exposure via cell_id-derived
+# filenames. _cell_id concatenates 5 raw cell fields from
+# briefing-suggestions.yaml (which Phase 5 derives from untrusted scrape
+# content). A persona/hook/framework value containing '..' or '/' would
+# produce a cid that escapes the workspace via out_dir / f"cell_{cid}.md".
+# ---------------------------------------------------------------------------
+
+
+def test_cell_id_rejects_dotdot_segment() -> None:
+    """A clean '..' path segment in the joined cid (e.g. via a field
+    containing '/../') is the actual workspace-escape vector. The
+    assert_valid_relative_path guard rejects it before any filename
+    derivation."""
+    from lib.errors import ConventionViolation
+
+    # framework='a/../../etc' → cid contains clean '..' segments after
+    # the '/' splits → assert_valid_relative_path rejects.
+    bad_cell = {
+        "persona": "P1",
+        "hook": "curiosity-gap",
+        "framework": "a/../../etc",
+        "formato_familia": "F121",
+        "placement": "ig_feed",
+    }
+    with pytest.raises(ConventionViolation):
+        bc._cell_id(bad_cell)
+
+
+def test_cell_id_rejects_absolute_segment() -> None:
+    """A leading '/' makes the cid start with '/' → assert_valid_relative_path
+    refuses absolute paths."""
+    from lib.errors import ConventionViolation
+
+    bad_cell = {
+        "persona": "/etc/passwd",
+        "hook": "curiosity-gap",
+        "framework": "PAS",
+        "formato_familia": "F121",
+        "placement": "ig_feed",
+    }
+    with pytest.raises(ConventionViolation):
+        bc._cell_id(bad_cell)
+
+
+def test_cell_id_rejects_nul_byte() -> None:
+    """A NUL byte injected into a cell field must be refused — pathlib
+    accepts NUL but most syscalls don't, and downstream code may misread."""
+    from lib.errors import ConventionViolation
+
+    bad_cell = {
+        "persona": "P1\x00x",
+        "hook": "curiosity-gap",
+        "framework": "PAS",
+        "formato_familia": "F121",
+        "placement": "ig_feed",
+    }
+    with pytest.raises(ConventionViolation):
+        bc._cell_id(bad_cell)
+
+
+def test_bootstrap_skips_malicious_cells_without_aborting(tmp_path: Path) -> None:
+    """A poisoned cell entry from briefing-suggestions.yaml must NOT take
+    down the rest of the bootstrap. The good cell still gets a briefing."""
+    ws = _bootstrap_ws(tmp_path)
+    _seed_voz(ws)
+
+    poisoned_briefing = {
+        "cells": [
+            # Good cell.
+            {
+                "persona": "P1", "hook": "curiosity-gap",
+                "framework": "PAS", "formato_familia": "F121",
+                "funnel_stage": "tofu", "placement": "ig_feed",
+                "formatos_alvo": ["F121"], "quantidade_solicitada": 5,
+            },
+            # Poisoned cell — '/../' segment must be refused.
+            {
+                "persona": "P1", "hook": "x/../../etc/y",
+                "framework": "PAS", "formato_familia": "F121",
+                "funnel_stage": "tofu", "placement": "ig_feed",
+                "formatos_alvo": ["F121"], "quantidade_solicitada": 5,
+            },
+        ]
+    }
+
+    rc = bc._run_bootstrap(
+        argparse_namespace(workspace=ws, trace_id="t-traverse"),
+        briefing=poisoned_briefing,
+    )
+    assert rc == bc.EXIT_OK
+    out_dir = ws / "copy_bank" / ".partial" / "cell_briefings"
+    files = sorted(out_dir.glob("cell_*.md"))
+    # Only the good cell wrote a briefing.
+    assert len(files) == 1, f"expected only the good cell to land; got {[f.name for f in files]}"
+
+    # No file ended up outside out_dir.
+    assert all("etc" not in f.name for f in files)
+    # The skip event surfaced for triage.
+    events = _read_log_events(ws)
+    assert any(
+        e.get("event") == "cell_briefing_skipped_invalid_id" for e in events
+    ), "expected cell_briefing_skipped_invalid_id event for the poisoned cell"
+
+
+def test_resolve_cells_failed_drops_malicious_cell_id(tmp_path: Path) -> None:
+    """cells_failed.json carrying a '..' entry must be dropped before the
+    join into _retry_path — preserves correctness of the retry counters
+    for the rest of the batch."""
+    ws = _bootstrap_ws(tmp_path)
+
+    failed_path = ws / "copy_bank" / ".partial" / bc.CELLS_FAILED_FILENAME
+    failed_path.parent.mkdir(parents=True, exist_ok=True)
+    failed_path.write_text(
+        json.dumps(["A", "../../etc/passwd", "B"]),
+        encoding="utf-8",
+    )
+
+    resolved = bc._resolve_cells_failed(ws, trace_id="t-traverse-rcf")
+    assert resolved == ["A", "B"], (
+        f"malicious cell_id entry should be dropped; got {resolved}"
+    )
+
+    events = _read_log_events(ws)
+    assert any(
+        e.get("event") == "cells_failed_json_invalid_cell_id"
+        and e.get("cell_id") == "../../etc/passwd"
+        for e in events
+    ), "expected cells_failed_json_invalid_cell_id event for malicious entry"

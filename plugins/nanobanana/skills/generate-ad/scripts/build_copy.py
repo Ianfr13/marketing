@@ -77,10 +77,12 @@ if str(SKILL_DIR) not in sys.path:
 import yaml  # noqa: E402
 
 from lib.atomic import atomic_write_text  # noqa: E402
-from lib.conventions import now_iso  # noqa: E402
+from lib.conventions import assert_valid_relative_path, now_iso  # noqa: E402
+from lib.errors import ConventionViolation  # noqa: E402
 from lib.logger import log_event  # noqa: E402
 from lib.pipeline_state import PipelineState  # noqa: E402
 from lib.prompt_safety import wrap_untrusted  # noqa: E402
+from lib.validation import assert_contained  # noqa: E402
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -111,11 +113,20 @@ def _cell_id(cell: dict) -> str:
     Shape: ``persona_hook_framework_formato-familia_placement`` (5 dimensions
     joined by '_'). Matches the on-disk ``cell_<id>.yaml`` naming so finalize
     can derive cell_id by stem-stripping ``cell_``.
+
+    WR-01 (Phase 6 review): cell field values come from
+    ``research/briefing-suggestions.yaml`` which itself derives from
+    untrusted scrape content (Phase 5). A field containing ``..`` or ``/``
+    would let the joined cid escape the workspace via the
+    ``out_dir / f"cell_{cid}.md"`` filename. Apply Phase 4
+    ``assert_valid_relative_path`` as the trust-root guard.
     """
-    return (
+    cid = (
         f"{cell['persona']}_{cell['hook']}_{cell['framework']}_"
         f"{cell['formato_familia']}_{cell['placement']}"
     )
+    assert_valid_relative_path(cid)
+    return cid
 
 
 def _coerce_attr_id(qid: Any) -> str:
@@ -421,13 +432,29 @@ def _run_bootstrap(args, *, briefing: dict | None = None) -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     for cell in cells:
+        try:
+            cid = _cell_id(cell)
+        except ConventionViolation as e:
+            # WR-01: malformed cell field rejected at the trust root —
+            # log and skip, do not abort the rest of the batch.
+            log_event(
+                ws,
+                phase="copy_build",
+                event="cell_briefing_skipped_invalid_id",
+                trace_id=getattr(args, "trace_id", "copy-orchestrator"),
+                cell_payload_keys=sorted(list(cell.keys())) if isinstance(cell, dict) else [],
+                error=str(e),
+            )
+            continue
         text = render_cell_briefing(
             cell, voz,
             briefing.get("vocabulario"),
             briefing.get("objecoes"),
         )
-        cid = _cell_id(cell)
         path = out_dir / f"cell_{cid}.md"
+        # WR-01 defense-in-depth: even if the cid passed the relative-path
+        # check, ensure the resolved path stays under out_dir.
+        assert_contained(path, out_dir, "cell_briefing_path")
         atomic_write_text(path, text)
         log_event(ws, phase="copy_build", event="cell_briefing_written",
                   trace_id=getattr(args, "trace_id", "copy-orchestrator"),
@@ -479,7 +506,28 @@ def _resolve_cells_failed(
                   trace_id=trace_id, path=str(failed_path),
                   reason=f"top-level not list: {type(data).__name__}")
         return _all_cells_on_disk()
-    return [str(x) for x in data]
+    # WR-01: cell_id is later joined into a filename via _retry_path; reject
+    # values that contain '/', '..', NUL, etc. before the join. Drop bad
+    # entries with a log event rather than raising — preserves the rest of
+    # the batch, mirrors the cell_briefings_skipped_invalid_id pattern.
+    safe: list[str] = []
+    for x in data:
+        s = str(x)
+        try:
+            assert_valid_relative_path(s)
+        except ConventionViolation as e:
+            log_event(
+                ws,
+                phase="copy_build",
+                event="cells_failed_json_invalid_cell_id",
+                trace_id=trace_id,
+                path=str(failed_path),
+                cell_id=s,
+                error=str(e),
+            )
+            continue
+        safe.append(s)
+    return safe
 
 
 def _mutate_pipeline_state(
