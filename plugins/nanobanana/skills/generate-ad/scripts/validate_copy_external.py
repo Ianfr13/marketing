@@ -18,11 +18,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 from dataclasses import dataclass, replace
+from decimal import Decimal
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 import yaml
 from jsonschema import Draft7Validator
@@ -967,7 +969,105 @@ def _build_copy_bank_embeddings_sidecar(
     return out
 
 
-def main(argv: list[str] | None = None) -> int:
+def _make_embedding_client(
+    workspace: Path, *, trace_id: str,
+) -> tuple[Any, Any]:
+    """BL-N6: instantiate a real Gemini client + budget guard for the
+    validator's on-the-fly embeddings, or fall back to ``(None, None)``.
+
+    The CLI ``main()`` runs as a subprocess from ``build_copy._default_validator``
+    with no Python-API surface for injecting clients. Without this helper,
+    ``_compute_cell_embeddings`` returns ``{}`` in production, the sidecar
+    ``copy_bank.embeddings.json`` is never written, and both intra-cell +
+    cross-batch anti-redundância checks become dead code (BL-02 / BL-N1
+    fixes had no live source of embeddings).
+
+    Resolution:
+      1. Read ``GEMINI_KEY`` from os.environ (same env var Phase 5 uses,
+         see classify_quotes._real_gemini). Empty/unset → ``(None, None)``
+         + a ``embedding_client_unavailable`` log event so operators see
+         the silent-skip in the audit trail.
+      2. With a key present, build a thin shim with ``embed_content``
+         matching ``MockGeminiClient`` (Phase 5 pattern) plus a
+         ``SyncExternalGuard`` configured with the Phase 5 defaults so
+         budget accounting flows through the same provider key.
+
+    Returns ``(client, guard)`` where either both are non-None or both
+    are None — never a half-wired pair.
+    """
+    api_key = os.environ.get("GEMINI_KEY")
+    if not api_key:
+        log_event(
+            workspace,
+            phase="copy_build",
+            event="embedding_client_unavailable",
+            trace_id=trace_id,
+            reason="GEMINI_KEY env var unset",
+            impact=(
+                "anti_redundancia_intra and anti_redundancia_global checks "
+                "will be skipped; copy_bank.embeddings.json sidecar will "
+                "not be written"
+            ),
+        )
+        return None, None
+
+    try:
+        import google.generativeai as genai  # type: ignore[import-not-found]
+        from lib.external_guard import SyncExternalGuard  # noqa: E402
+    except ImportError as e:  # pragma: no cover — defensive
+        log_event(
+            workspace,
+            phase="copy_build",
+            event="embedding_client_unavailable",
+            trace_id=trace_id,
+            reason=f"import failed: {e}",
+        )
+        return None, None
+
+    genai.configure(api_key=api_key)
+
+    class _RealGemini:
+        """Mirrors classify_quotes._RealGemini.embed_content surface."""
+
+        def embed_content(self, *, model: str, content: str) -> dict:
+            return genai.embed_content(model=model, content=content)
+
+    # Phase 5 default config (mirrors classify_quotes.DEFAULT_GUARD_CONFIG).
+    # Kept inline rather than imported to avoid coupling to the Phase 5
+    # script's import surface; budget caps match.
+    guard_config: dict = {
+        "target_total_usd": 25,
+        "hard_cap_total_usd": 50,
+        "per_provider": {
+            "gemini": {"target": Decimal("0.30"), "hard_cap": Decimal("1.00")},
+            "apify": {"target": 14, "hard_cap": 25},
+            "wavespeed": {"target": 11, "hard_cap": 25},
+        },
+        "concorrencia_externa": {"gemini": 1, "apify": 1, "wavespeed": 1},
+        "alerta_humano_em_pct": 80,
+    }
+    try:
+        guard = SyncExternalGuard(workspace=workspace, config=guard_config)
+    except Exception as e:  # pragma: no cover — defensive
+        log_event(
+            workspace,
+            phase="copy_build",
+            event="embedding_client_unavailable",
+            trace_id=trace_id,
+            reason=f"guard construction failed: {e}",
+        )
+        return None, None
+
+    return _RealGemini(), guard
+
+
+def main(
+    argv: list[str] | None = None,
+    *,
+    embedding_client_factory: Callable[
+        ..., tuple[Any, Any]
+    ] | None = None,
+) -> int:
     parser = argparse.ArgumentParser(
         prog="validate_copy_external",
         description="External validator for copy-writer outputs (D6-07).",
@@ -1034,6 +1134,14 @@ def main(argv: list[str] | None = None) -> int:
         args.workspace, args.global_bank,
     )
 
+    # BL-N6 (Phase 6 iter-2 re-review): construct a real embedding client +
+    # budget guard so _compute_cell_embeddings can produce vectors in the
+    # CLI/subprocess production path. Tests inject a factory that returns
+    # mocks; the default factory reads GEMINI_KEY and falls back to
+    # (None, None) (silent skip with audit-trail log_event) when absent.
+    factory = embedding_client_factory or _make_embedding_client
+    gemini_client, guard = factory(args.workspace, trace_id=args.trace_id)
+
     # WR-06 (Phase 6 review): cells_failed.json must always exist post-run
     # so build_copy can trust the M-3 contract. The default contents — an
     # empty list — are written first; the validation pass overwrites with
@@ -1052,6 +1160,8 @@ def main(argv: list[str] | None = None) -> int:
             produto=produto,
             global_bank=global_bank,
             global_embeddings_by_id=global_embeddings_by_id,
+            gemini_client=gemini_client,
+            guard=guard,
         )
     except FileNotFoundError as e:
         print(f"missing artifact: {e}", file=sys.stderr)
