@@ -43,18 +43,9 @@ gives a 400× margin)."""
 
 MODEL_ID: str = "gemini-embedding-004"
 """D6-10/D6-11 — corrects spec §5 stale reference to
-'paraphrase-multilingual-MiniLM-L12-v2'. Metadata tag the agent writes into
-``score_aderencia.modelo`` (schema const at agent-tools.json#/copy_writer.
-score_aderencia.modelo and copy_candidate.schema.json). NOT a valid
-google-generativeai SDK identifier — see ``SDK_MODEL_ID`` below."""
-
-SDK_MODEL_ID: str = "models/embedding-004"
-"""BL-N11 — actual identifier passed to ``genai.embed_content``. The Google
-generative-AI SDK requires the ``models/`` prefix (e.g. ``models/embedding-004``,
-``models/gemini-embedding-001``); calls with the bare nickname raise 404 from
-the API. Phase 5 ``classify_quotes.embed_batch`` uses the same string
-(``models/embedding-004``) on its own SDK call — keeping that idiom here
-ensures both phases address the same physical model."""
+'paraphrase-multilingual-MiniLM-L12-v2'. Single source of truth for the
+model name; agent-tools.json#/copy_writer.score_aderencia.modelo and
+copy_candidate.schema.json both pin this exact string."""
 
 
 # ---------------------------------------------------------------------------
@@ -141,17 +132,12 @@ def embed_batch(
     Phase 5 ``MockGeminiClient`` and ``classify_quotes.embed_batch``: a
     single call per text, with the *batch* as a budget-charge boundary
     (not a multi-input API call).
-
-    BL-N11: the ``model`` kwarg passes ``SDK_MODEL_ID`` (``models/embedding-004``),
-    NOT ``MODEL_ID`` (``gemini-embedding-004``). The latter is the schema-const
-    metadata tag the agent declares on ``score_aderencia.modelo``; the SDK
-    rejects it as 404. See ``SDK_MODEL_ID`` docstring for the contract.
     """
     out: list[list[float]] = []
     for start in range(0, len(texts), EMBED_BATCH):
         batch = list(texts[start : start + EMBED_BATCH])
         for t in batch:
-            resp = gemini_client.embed_content(model=SDK_MODEL_ID, content=t)
+            resp = gemini_client.embed_content(model=MODEL_ID, content=t)
             out.append(list(resp["embedding"]))
         guard.charge(
             provider="gemini",
