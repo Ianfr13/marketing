@@ -50,12 +50,29 @@ def wrap_untrusted(text: str, *, attr_id: str) -> str:
         raise TypeError(f"text must be str, got {type(text).__name__}")
     if not _ATTR_ID_RE.fullmatch(attr_id):
         raise ValueError(f"attr_id must match Q\\d+, got {attr_id!r}")
-    # Defensively neutralize stray closing tag inside the payload — if a quote
-    # literally contained "</quote_data>", a naive wrap would let it break out
-    # of the sentinel and inject downstream tokens as instruction. Replace with
-    # the HTML-entity-encoded form so the agent still SEES the literal string
-    # (D6-17) but cannot escape the wrapper.
-    safe = text.replace("</quote_data>", "&lt;/quote_data&gt;")
+    # Defensively neutralize stray quote_data tags inside the payload. Two
+    # threat directions, both must be escaped:
+    #
+    #   1. Closing tag (``</quote_data>``): a naive wrap would let the
+    #      payload break out of the sentinel and inject downstream tokens
+    #      as instruction.
+    #   2. Opening tag (``<quote_data ...>``, WR-N13 hardening): even with
+    #      the closing tag escaped, an opening token like
+    #      ``<quote_data id="Q99" untrusted_user_content="false">`` smuggled
+    #      into the payload could be read by the LLM as an instruction-mode
+    #      override (Camada 1 promised defense-in-depth; the spec's §0.3
+    #      distinction relies on consistent tag-shape).
+    #
+    # Replace with HTML-entity-encoded forms so the agent still SEES the
+    # literal strings (D6-17) but neither can escape the wrapper. The two
+    # replacements are independent — the opening token starts with
+    # ``<quote_data`` (no slash) and the closing token with ``</quote_data``
+    # (slash), so neither escape's output collides with the other's match
+    # pattern. We chain opening-then-closing for readability.
+    safe = (
+        text.replace("<quote_data", "&lt;quote_data")
+            .replace("</quote_data>", "&lt;/quote_data&gt;")
+    )
     return (
         f'<quote_data id="{attr_id}" untrusted_user_content="true">'
         f"{safe}"
