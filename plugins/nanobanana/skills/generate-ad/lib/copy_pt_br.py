@@ -62,6 +62,7 @@ def load_exceptions() -> frozenset[str]:
       - lines starting with '#' (after strip) are treated as comments and ignored
       - blank lines (after strip) are ignored
       - multi-word entries (e.g. "amino acid") are stored as single keys
+        and matched as token n-grams by ``detect_en_words`` (WR-03 fix).
 
     Returns frozenset[str] of lowercased entries.
     """
@@ -73,6 +74,30 @@ def load_exceptions() -> frozenset[str]:
             continue
         out.add(s.lower())
     return frozenset(out)
+
+
+@functools.lru_cache(maxsize=1)
+def _multiword_exceptions() -> frozenset[str]:
+    """Subset of load_exceptions() that contain at least one whitespace.
+
+    Cached separately so detect_en_words doesn't re-scan the full set on
+    every call. Memoised; cleared together with load_exceptions when tests
+    monkeypatch EXCEPTIONS_PATH.
+    """
+    return frozenset(e for e in load_exceptions() if " " in e)
+
+
+@functools.lru_cache(maxsize=1)
+def _max_ngram_size() -> int:
+    """Largest N (in tokens) across multi-word whitelist entries — drives
+    the lookahead window in detect_en_words. Today all entries are bigrams
+    (N=2) so this is 2; if someone adds a trigram entry the function still
+    works without code changes.
+    """
+    mw = _multiword_exceptions()
+    if not mw:
+        return 1
+    return max(len(e.split()) for e in mw)
 
 
 # Token boundary: any run of ASCII letters or Latin-1 supplement letters
@@ -100,17 +125,21 @@ def _is_ascii_alpha(token: str) -> bool:
 def detect_en_words(text: str) -> list[str]:
     """Return suspect EN tokens in `text` that are not in the manual whitelist.
 
-    Heuristic (in order):
+    Heuristic (in order, per WR-03 fix):
       1. Tokenize with [A-Za-zÀ-ÿ]+
-      2. Lowercase the token
-      3. If the lowercased token is in load_exceptions() — accept (skip)
-      4. If the token contains a PT-accented char — accept (skip; assume PT)
-      5. If the lowercased token is in EN_HINTS — flag
-      (length ≤ 2 short tokens that are not in EN_HINTS naturally fall through
-      to no-flag since EN_HINTS contains nothing of length ≤ 2.)
+      2. At each position, FIRST scan a multi-word lookahead window of
+         size up to ``_max_ngram_size()`` against the multi-word
+         whitelist. If a 2..N-gram matches, consume those tokens (skip).
+      3. Single-token whitelist exemption (substance/supplement nomenclature).
+      4. PT-accented char → accept (skip; assume PT).
+      5. EN_HINTS → flag.
 
-    Returns suspects in input order. Duplicates are preserved (each occurrence
-    flagged separately) — caller may dedup.
+    Multi-word whitelist support is needed because tokens are individual
+    alpha runs — a whitelist entry like "amino acid" never matches the
+    unigram path. The bigram pass at step 2 fixes that.
+
+    Returns suspects in input order. Duplicates are preserved (each
+    occurrence flagged separately) — caller may dedup.
 
     Raises:
         TypeError: if `text` is not a str.
@@ -118,17 +147,40 @@ def detect_en_words(text: str) -> list[str]:
     if not isinstance(text, str):
         raise TypeError(f"text must be str, got {type(text).__name__}")
     whitelist = load_exceptions()
+    multiword = _multiword_exceptions()
+    max_n = _max_ngram_size()
     tokens = _TOKEN_RE.findall(text)
+    n = len(tokens)
     suspects: list[str] = []
-    for tok in tokens:
+    i = 0
+    while i < n:
+        # WR-03: multi-word lookahead first. Try the largest possible
+        # n-gram and shrink — first hit wins so entries like "best seller"
+        # take precedence over the unigram "best" being flagged.
+        consumed = False
+        if multiword:
+            upper = min(max_n, n - i)
+            for size in range(upper, 1, -1):
+                phrase = " ".join(tokens[i : i + size]).lower()
+                if phrase in multiword:
+                    i += size
+                    consumed = True
+                    break
+        if consumed:
+            continue
+
+        tok = tokens[i]
         low = tok.lower()
         # Whitelist exemption (substance / supplement nomenclature)
         if low in whitelist:
+            i += 1
             continue
         # Has PT accent → assume PT (mágico, infalível, créatina, etc.)
         if not _is_ascii_alpha(tok):
+            i += 1
             continue
         # Explicit EN marker — flag.
         if low in EN_HINTS:
             suspects.append(low)
+        i += 1
     return suspects

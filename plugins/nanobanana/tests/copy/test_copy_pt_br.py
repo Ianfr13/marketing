@@ -153,3 +153,86 @@ def test_en_hints_is_tuple_of_str():
     # Sanity: must include the markers used in the plan tests.
     for marker in ("the", "best", "amazing", "results"):
         assert marker in EN_HINTS, f"EN_HINTS missing required marker: {marker!r}"
+
+
+# ---------------------------------------------------------------------------
+# WR-03 (Phase 6 review): multi-word whitelist entries (e.g. "amino acid")
+# were dead. Tokenizer scans alpha runs; the unigram lookup never sees a
+# space. Fix adds a bigram (more generally n-gram) lookahead before the
+# unigram path so multi-word entries actually exempt their tokens.
+# ---------------------------------------------------------------------------
+
+
+def test_detect_en_words_multiword_whitelist_exempts_amino_acid(
+    tmp_path, monkeypatch,
+):
+    """An 'amino acid' bigram in the whitelist must exempt both tokens.
+
+    Without WR-03 fix the unigram pass would flag 'amino' (it's an EN
+    word per heuristic) — confirm that with the multi-word entry present,
+    neither token is flagged.
+    """
+    fake_path = tmp_path / "fake-exceptions.txt"
+    fake_path.write_text("amino acid\n", encoding="utf-8")
+    import lib.copy_pt_br as mod
+    monkeypatch.setattr(mod, "EXCEPTIONS_PATH", fake_path)
+    mod.load_exceptions.cache_clear()
+    mod._multiword_exceptions.cache_clear()
+    mod._max_ngram_size.cache_clear()
+    # Inject 'amino' into EN_HINTS so the unigram path WOULD flag it
+    # without the multiword pass — guaranteed signal that the bigram
+    # pass took precedence.
+    original_hints = mod.EN_HINTS
+    monkeypatch.setattr(mod, "EN_HINTS", original_hints + ("amino",))
+    try:
+        result = mod.detect_en_words("amino acid puro 100%")
+        assert "amino" not in result, (
+            f"'amino acid' bigram must exempt both tokens; got {result}"
+        )
+    finally:
+        mod.load_exceptions.cache_clear()
+        mod._multiword_exceptions.cache_clear()
+        mod._max_ngram_size.cache_clear()
+
+
+def test_detect_en_words_multiword_whitelist_does_not_consume_partial_match(
+    tmp_path, monkeypatch,
+):
+    """If the bigram doesn't fully match, the unigram path runs as usual
+    and flags individual EN tokens normally."""
+    fake_path = tmp_path / "fake-exceptions.txt"
+    fake_path.write_text("amino acid\n", encoding="utf-8")
+    import lib.copy_pt_br as mod
+    monkeypatch.setattr(mod, "EXCEPTIONS_PATH", fake_path)
+    mod.load_exceptions.cache_clear()
+    mod._multiword_exceptions.cache_clear()
+    mod._max_ngram_size.cache_clear()
+    # Add 'amino' to EN_HINTS so unigram path catches it.
+    original_hints = mod.EN_HINTS
+    monkeypatch.setattr(mod, "EN_HINTS", original_hints + ("amino",))
+    try:
+        # Here 'amino' is followed by 'puro', not 'acid' — the bigram
+        # 'amino puro' doesn't match the whitelist; unigram pass
+        # therefore flags 'amino' as EN.
+        result = mod.detect_en_words("amino puro 100%")
+        assert "amino" in result, (
+            f"unigram fallback must still flag isolated 'amino'; got {result}"
+        )
+    finally:
+        mod.load_exceptions.cache_clear()
+        mod._multiword_exceptions.cache_clear()
+        mod._max_ngram_size.cache_clear()
+
+
+def test_detect_en_words_seed_amino_acid_actually_works():
+    """Regression: the seed file's 'amino acid' entry must actually work.
+
+    Before the WR-03 fix this entry was dead because the tokenizer
+    operates on alpha runs only and the unigram lookup never saw a space.
+    """
+    load_exceptions.cache_clear()
+    text = "amino acid biodisponivel a 99%"
+    flagged = detect_en_words(text)
+    assert "amino" not in flagged, (
+        f"'amino' must be exempted by multi-word entry; got {flagged}"
+    )

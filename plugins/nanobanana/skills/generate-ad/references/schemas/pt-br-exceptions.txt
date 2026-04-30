@@ -1,6 +1,9 @@
 # pt-br-exceptions.txt — whitelist of EN tokens accepted in PT-BR copy.
 # One term per line, lowercase. # starts a comment. Blank lines ignored.
 # Maintained MANUALLY (no auto-update — would create silent jargon backdoor).
+# Multi-word entries (e.g. "amino acid") match as token n-grams — the
+# detector tries the largest possible window first, so multi-word entries
+# take precedence over their unigram constituents.
 
 # Substance / supplement nomenclature
 monohydrate
