@@ -78,6 +78,14 @@ produto:
   # restruturar o briefing precisa passar --produto explícito ao validator,
   # caso contrário claims_proibidos cai pra baseline-only e o evento
   # `produto_autodiscover_empty` aparece nos logs.
+  #
+  # WR-N9 (Phase 6 iter-2): mesma exigência de TOP-LEVEL aplica-se ao
+  # banco global. _autodiscover_global_bank lê
+  # `<ws>/references/copy_bank_global.yaml` E exige um TOP-LEVEL
+  # `entries:` (lista de dicts). Shapes errados (lista no topo, dict
+  # sem `entries`) caem silenciosamente pra "sem global bank" e emitem
+  # `global_bank_autodiscover_empty` no log. Operador que mantém um
+  # banco com shape diferente precisa passar --global-bank explícito.
 
 briefing:
   funil, publico, posicionamento, oferta, prova_social, placements, tom

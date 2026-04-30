@@ -847,12 +847,26 @@ def _autodiscover_produto(
     return None
 
 
-def _autodiscover_global_bank(workspace: Path) -> list[dict] | None:
-    """BL-03: pick up ``copy_bank_global.yaml#/entries`` from <ws>/references/."""
+def _autodiscover_global_bank(
+    workspace: Path,
+    *,
+    trace_id: str | None = None,
+) -> list[dict] | None:
+    """BL-03: pick up ``copy_bank_global.yaml#/entries`` from <ws>/references/.
+
+    WR-N9 (Phase 6 iter-2 re-review): mirror the WR-N3 pattern. When a
+    candidate file exists and parses but yields no usable ``entries``
+    list (wrong top-level shape, e.g. a flat list instead of
+    ``{entries: [...]}``, or a dict missing the ``entries`` key), emit
+    a ``global_bank_autodiscover_empty`` log_event so operators see the
+    silent-fallback-to-no-global-bank in the audit trail. Symmetric with
+    ``produto_autodiscover_empty``.
+    """
     candidate_paths = [
         workspace / "references" / "copy_bank_global.yaml",
         workspace / "copy_bank_global.yaml",
     ]
+    found_but_empty: list[str] = []
     for p in candidate_paths:
         if not p.exists():
             continue
@@ -863,6 +877,16 @@ def _autodiscover_global_bank(workspace: Path) -> list[dict] | None:
         entries = data.get("entries") if isinstance(data, dict) else None
         if isinstance(entries, list):
             return entries
+        found_but_empty.append(str(p))
+
+    if found_but_empty:
+        log_event(
+            workspace,
+            phase="copy_build",
+            event="global_bank_autodiscover_empty",
+            trace_id=trace_id or "copy-validate",
+            paths=found_but_empty,
+        )
     return None
 
 
@@ -1124,7 +1148,9 @@ def main(
         elif isinstance(gb_loaded, list):
             global_bank = gb_loaded
     if global_bank is None:
-        global_bank = _autodiscover_global_bank(args.workspace)
+        global_bank = _autodiscover_global_bank(
+            args.workspace, trace_id=args.trace_id,
+        )
 
     # BL-N1 (Phase 6 re-review): WR-07 strips _embedding from consolidated
     # bank entries, so cross-batch anti-redundância needs to read embeddings
