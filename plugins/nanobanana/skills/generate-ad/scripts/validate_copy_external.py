@@ -42,6 +42,7 @@ from lib.copy_embeddings import (  # noqa: E402
     THRESHOLD_GLOBAL,
     THRESHOLD_INTRA,
     cosine,
+    embed_batch,
 )
 from lib.copy_pt_br import detect_en_words  # noqa: E402
 from lib.logger import log_event  # noqa: E402
@@ -273,19 +274,112 @@ def _check_mecanismo_evidencia(candidate: dict) -> list[Issue]:
     return issues
 
 
-def _check_anti_redundancia_intra(candidates: list[dict]) -> list[Issue]:
+def _candidate_embed_text(candidate: dict) -> str:
+    """Return the canonical text used for anti-redundância embeddings.
+
+    Spec §3.10/§6.5: anti-redundância compares candidates by the textual
+    surface that the user actually sees. We concatenate ``headline`` and
+    ``sub_headline`` (in that order) — both stripped, single-space joined.
+    """
+    tl = candidate.get("text_lock") or {}
+    if not isinstance(tl, dict):
+        return ""
+    parts: list[str] = []
+    for f in ("headline", "sub_headline"):
+        v = tl.get(f)
+        if isinstance(v, str) and v.strip():
+            parts.append(v.strip())
+    return " ".join(parts)
+
+
+def _candidate_embedding(
+    candidate: dict,
+    *,
+    embeddings_by_idx: dict[int, list[float]] | None = None,
+    idx: int | None = None,
+) -> list[float] | None:
+    """Resolve the embedding vector for ``candidate``.
+
+    Two sources, in order:
+      1. legacy: ``candidate['_embedding']`` set explicitly by the caller
+         or by tests (kept for backward compatibility — note that this
+         field violates copy_candidate.schema.json#/additionalProperties:false
+         so it should NOT appear on production candidates emitted by the
+         agent).
+      2. on-the-fly: pre-computed by ``_compute_cell_embeddings`` when a
+         ``gemini_client`` was supplied to ``validate_copy_external``.
+    """
+    legacy = candidate.get("_embedding")
+    if legacy:
+        return list(legacy)
+    if embeddings_by_idx is not None and idx is not None:
+        emb = embeddings_by_idx.get(idx)
+        if emb:
+            return list(emb)
+    return None
+
+
+def _compute_cell_embeddings(
+    candidates: list[dict],
+    *,
+    gemini_client: Any,
+    guard: Any,
+    trace_id: str,
+) -> dict[int, list[float]]:
+    """Embed each candidate's ``headline + sub_headline`` once per cell.
+
+    BL-02 fix: anti-redundância checks previously read ``_embedding`` from
+    the candidate, but the schema rejects that field — the checks were
+    dead code in production. With a ``gemini_client`` wired (mock under
+    tests, real provider under production), the validator now computes
+    embeddings on-the-fly from the visible copy text.
+
+    Returns ``{idx: vector}`` for each candidate that produced a non-empty
+    embed text. Candidates with empty text are absent from the dict.
+    """
+    if gemini_client is None or guard is None:
+        return {}
+    indexed: list[tuple[int, str]] = []
+    for i, cand in enumerate(candidates):
+        if not isinstance(cand, dict):
+            continue
+        text = _candidate_embed_text(cand)
+        if text:
+            indexed.append((i, text))
+    if not indexed:
+        return {}
+    vectors = embed_batch(
+        [t for _, t in indexed],
+        gemini_client=gemini_client,
+        guard=guard,
+        trace_id=trace_id,
+    )
+    return {idx: vec for (idx, _), vec in zip(indexed, vectors)}
+
+
+def _check_anti_redundancia_intra(
+    candidates: list[dict],
+    *,
+    embeddings_by_idx: dict[int, list[float]] | None = None,
+) -> list[Issue]:
     """Check 7 — pairwise cosine ≤ THRESHOLD_INTRA inside the cell.
 
-    Embeddings stored on candidates as ``_embedding`` (D6 spec §5/§6.5).
+    Embeddings come from either the legacy ``_embedding`` field (tests
+    that pre-populate it) or from ``embeddings_by_idx`` (computed on-the-fly
+    by ``_compute_cell_embeddings`` when a client is wired).
     """
     issues: list[Issue] = []
     n = len(candidates)
     for i in range(n):
-        ei = candidates[i].get("_embedding")
+        ei = _candidate_embedding(
+            candidates[i], embeddings_by_idx=embeddings_by_idx, idx=i
+        )
         if not ei:
             continue
         for j in range(i + 1, n):
-            ej = candidates[j].get("_embedding")
+            ej = _candidate_embedding(
+                candidates[j], embeddings_by_idx=embeddings_by_idx, idx=j
+            )
             if not ej:
                 continue
             sim = cosine(ei, ej)
@@ -304,12 +398,19 @@ def _check_anti_redundancia_intra(candidates: list[dict]) -> list[Issue]:
 
 
 def _check_anti_redundancia_global(
-    candidate: dict, global_bank: list[dict] | None
+    candidate: dict,
+    global_bank: list[dict] | None,
+    *,
+    candidate_embedding: list[float] | None = None,
 ) -> list[Issue]:
     """Check 8 — cosine vs copy_bank_global.yaml entries (if loaded)."""
     if not global_bank:
         return []
-    ei = candidate.get("_embedding")
+    ei = candidate_embedding
+    if not ei:
+        # Legacy fallback: tests that pre-populate _embedding directly
+        # on the candidate dict.
+        ei = candidate.get("_embedding")
     if not ei:
         return []
     for prev in global_bank:
@@ -523,6 +624,8 @@ def validate_copy_external(
     trace_id: str = "copy-validate",
     global_bank: list[dict] | None = None,
     produto: dict | None = None,
+    gemini_client: Any = None,
+    guard: Any = None,
 ) -> tuple[list[Issue], dict]:
     """Iterate cell_*.yaml under <ws>/copy_bank/; return all issues + stats.
 
@@ -556,10 +659,25 @@ def validate_copy_external(
                 yaml.safe_load(cell_path.read_text(encoding="utf-8")) or {}
             )
             candidates = cell_data.get("candidates") or []
+            # BL-02: compute per-cell embeddings ONCE (cached for both intra
+            # and global checks). When no gemini_client is wired, this is a
+            # silent no-op and the legacy ``_embedding`` field still works
+            # for tests that pre-populate it directly on the candidate.
+            embeddings_by_idx = _compute_cell_embeddings(
+                candidates,
+                gemini_client=gemini_client,
+                guard=guard,
+                trace_id=trace_id,
+            )
             cell_issues: list[Issue] = []
-            for cand in candidates:
+            for cand_idx, cand in enumerate(candidates):
                 if not isinstance(cand, dict):
                     continue
+                cand_emb = _candidate_embedding(
+                    cand,
+                    embeddings_by_idx=embeddings_by_idx,
+                    idx=cand_idx,
+                )
                 cand_issues: list[Issue] = []
                 cand_issues += _check_schema_valid(cand, schema)
                 cand_issues += _check_compliance(cand, produto)
@@ -568,7 +686,9 @@ def validate_copy_external(
                 cand_issues += _check_regex(cand)
                 cand_issues += _check_rastreabilidade(cand)
                 cand_issues += _check_mecanismo_evidencia(cand)
-                cand_issues += _check_anti_redundancia_global(cand, global_bank)
+                cand_issues += _check_anti_redundancia_global(
+                    cand, global_bank, candidate_embedding=cand_emb,
+                )
                 cand_issues += _check_sofisticacao(cand)
                 cand_issues += _check_hook_compatibility(cand)
                 cand_issues += _check_placement_compatibility(cand)
@@ -578,7 +698,9 @@ def validate_copy_external(
                 # Discrepancy fed only the validator's other findings (not itself).
                 cand_issues += _check_discrepancy(cand, cand_issues)
                 cell_issues.extend(cand_issues)
-            cell_issues += _check_anti_redundancia_intra(candidates)
+            cell_issues += _check_anti_redundancia_intra(
+                candidates, embeddings_by_idx=embeddings_by_idx,
+            )
             # M-3 fix: stamp cell_id on every issue so finalize can route retries.
             cell_issues = [replace(i, cell_id=cell_id) for i in cell_issues]
             for issue in cell_issues:

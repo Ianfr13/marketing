@@ -303,6 +303,111 @@ def test_check_anti_redundancia_intra_distinct(ws: Path) -> None:
 
 
 # ---------------------------------------------------------------------------
+# BL-02 (Phase 6 review): anti-redundância checks were dead in production
+# because copy_candidate.schema.json#additionalProperties:false rejects the
+# `_embedding` field. Fix path (b): validator now computes embeddings
+# on-the-fly via embed_batch when a gemini_client + guard are wired.
+# Tests inject a MockGeminiClient. Without _embedding on the candidate
+# (so schema_valid stays clean), the cosine check still fires.
+# ---------------------------------------------------------------------------
+
+
+class _NullGuard:
+    """Minimal guard stub for embed_batch.charge — accepts and discards."""
+
+    def __init__(self) -> None:
+        self.calls: list[dict] = []
+
+    def charge(self, *, provider, amount_usd, phase, trace_id) -> None:
+        self.calls.append(
+            {"provider": provider, "amount_usd": amount_usd,
+             "phase": phase, "trace_id": trace_id}
+        )
+
+
+class _IdenticalEmbeddingsClient:
+    """Mock client returning identical vectors for any input — guarantees
+    cosine == 1.0 between any two candidates so the intra-cell redundância
+    check fires deterministically."""
+
+    def embed_content(self, *, model: str, content: str) -> dict:
+        return {"embedding": [0.5, 0.4, 0.3, 0.2]}
+
+
+def test_anti_redundancia_intra_fires_with_onthefly_embeddings(
+    ws: Path,
+) -> None:
+    """BL-02 verification gate: cosine check fires when 2 candidates have
+    identical headlines and the validator computes embeddings on the fly
+    (no _embedding pre-attached → schema_valid stays clean)."""
+    a = make_candidate(
+        id_provisorio="A",
+        text_lock={
+            "headline": "Energia de volta aos 55",
+            "sub_headline": "Disposição que devolve a vida.",
+            "cta_button": "Quero saber",
+        },
+    )
+    b = make_candidate(
+        id_provisorio="B",
+        text_lock={
+            "headline": "Energia de volta aos 55",  # identical headline
+            "sub_headline": "Disposição que devolve a vida.",
+            "cta_button": "Quero saber",
+        },
+    )
+    write_cell_yaml(ws, "AR3", [a, b])
+
+    issues, _ = vce.validate_copy_external(
+        ws,
+        gemini_client=_IdenticalEmbeddingsClient(),
+        guard=_NullGuard(),
+    )
+    intra = [
+        i for i in issues
+        if i.check == "anti_redundancia_intra" and i.severity == "fail"
+    ]
+    assert intra, (
+        "expected anti_redundancia_intra fail when on-the-fly embeddings "
+        "compute cosine ~1.0 (BL-02 fix)"
+    )
+    # No schema_valid violation should be reported because we did NOT
+    # pre-attach _embedding to the candidates.
+    schema = [
+        i for i in issues
+        if i.check == "schema_valid" and "_embedding" in i.message
+    ]
+    assert not schema, (
+        "candidates did not carry _embedding; schema_valid must not flag it"
+    )
+
+
+def test_anti_redundancia_intra_silent_without_client(ws: Path) -> None:
+    """Without gemini_client + guard wired, the on-the-fly path is a no-op.
+    Pre-existing tests that don't inject a client must keep passing."""
+    a = make_candidate(
+        id_provisorio="A",
+        text_lock={
+            "headline": "Energia de volta aos 55",
+            "sub_headline": "Disposição que devolve a vida.",
+            "cta_button": "Quero saber",
+        },
+    )
+    b = make_candidate(
+        id_provisorio="B",
+        text_lock={
+            "headline": "Energia de volta aos 55",
+            "sub_headline": "Disposição que devolve a vida.",
+            "cta_button": "Quero saber",
+        },
+    )
+    write_cell_yaml(ws, "AR4", [a, b])
+    issues, _ = vce.validate_copy_external(ws)
+    intra = [i for i in issues if i.check == "anti_redundancia_intra"]
+    assert not intra, "without client, the cosine check must stay silent"
+
+
+# ---------------------------------------------------------------------------
 # 15: placement_compatibility (incompatible cells emit zero candidates per §6.6)
 # ---------------------------------------------------------------------------
 
