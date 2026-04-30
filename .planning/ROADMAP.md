@@ -150,18 +150,19 @@ Plans:
   6. Composição NÃO emitida pelo agente — vem determinística de `<formato>.schema.json.composition.<AR>`; orquestrador resolve AR via `resolve_aspect_ratio(placement, format_schema)` antes da invocação (D-015)
   7. Uma emissão por célula (não múltiplos candidates como copy)
 
-**Plans**: 10 plans
+**Plans**: 11 plans (06 split into 06a + 06b — task density relief per B-3 revision)
 Plans:
 - [ ] 07-01-PLAN.md — design_color lib (WCAG manual + CIELAB ΔE 2000 + palette helpers)
-- [ ] 07-02-PLAN.md — design_validation lib (color_lock + contrast + schema_composition + palette_similarity)
-- [ ] 07-03-PLAN.md — design_candidate.schema.json + design_bank.schema.json + parity test (P0.6 guard)
-- [ ] 07-04-PLAN.md — generate_format_schemas.py (parse 432 .md → emit 432 .schema.json)
-- [ ] 07-05-PLAN.md — agents/design-writer.md (Claude Code subagent, 14-section synthetic system prompt)
-- [ ] 07-06-PLAN.md — build_design.py (orchestrator: bootstrap + finalize + AR resolution + composition merge)
-- [ ] 07-07-PLAN.md — validate_design_external.py (Python-pure: WCAG recalc + CIELAB + discrepancy + Camada-4)
+- [ ] 07-02-PLAN.md — design_validation lib (color_lock + contrast + schema_composition + palette_similarity + supplement_bofu_cta_action) — closes ROADMAP success criterion #4
+- [ ] 07-03-PLAN.md — design_candidate.schema.json + design_bank.schema.json + parity test (P0.6 guard, W-1 scope)
+- [ ] 07-04-PLAN.md — generate_format_schemas.py (parse 432 .md → emit 432 .schema.json) + 432-format coverage + golden files (B-1, W-2)
+- [ ] 07-05-PLAN.md — agents/design-writer.md (Claude Code subagent, 14-section synthetic system prompt + literal-fidelity W-3)
+- [ ] 07-06a-PLAN.md — build_design.py bootstrap (AR resolution, briefing rendering, Camada-1 wrap, verify-before-edit B-2, OrchestrationError W-5)
+- [ ] 07-06b-PLAN.md — build_design.py finalize (consolidation, composition merge, retry/fallback, pipeline_state, SyncExternalGuard cost cap B-4)
+- [ ] 07-07-PLAN.md — validate_design_external.py (Python-pure: WCAG recalc + CIELAB + discrepancy + Camada-4 EN+PT-BR W-6)
 - [ ] 07-08-PLAN.md — design_render lib + render_design_review.py (ASCII boxes + multi-AR + carousel + conflicts)
-- [ ] 07-09-PLAN.md — validate_design_bank_global.py (cross-batch anti-redundância + intra-cell coherence)
-- [ ] 07-10-PLAN.md — E2E test + conftest harness (MockTaskRunner + mock_design_yaml + full pipeline)
+- [ ] 07-09-PLAN.md — validate_design_bank_global.py (cross-batch anti-redundância + intra-cell coherence W-7 ordering)
+- [ ] 07-10-PLAN.md — E2E test + conftest harness (MockTaskRunner + mock_design_yaml + full pipeline + W-4 corrected test count)
 **UI hint**: yes
 
 ### Phase 8: End-to-end orchestration
