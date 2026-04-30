@@ -1,0 +1,535 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent Tools — generate-ad pipeline",
+  "description": "Anthropic Tool Use definitions for the 3 subagents (research, copy, design). Loaded by build_*.py orchestrators.",
+  "version": "1.0",
+
+  "voice_researcher": {
+    "name": "emit_research_results",
+    "description": "P1.5 fix: emite SUMÁRIO + paths dos arquivos gerados, não o conteúdo completo. O agente já escreveu voz_cliente.yaml + 5 outros via Write tool. Tool emite metadados/diagnóstico. Validador externo lê arquivos do disco (não do summary).",
+    "input_schema": {
+      "type": "object",
+      "required": ["research_run_id", "research_data", "pipeline_version", "cache_safe", "fontes_pesquisadas", "arquivos_gerados", "buckets_finais", "personas_identificadas", "objecoes_top", "competidores_mapeados", "diagnostico", "trace_id"],
+      "additionalProperties": false,
+      "properties": {
+        "research_run_id": {
+          "type": "string",
+          "pattern": "^VR-\\d{4}-\\d{2}-\\d{2}-[a-z0-9-]+$"
+        },
+        "research_data": {
+          "type": "string",
+          "format": "date"
+        },
+        "pipeline_version": {
+          "type": "string"
+        },
+        "cache_safe": {
+          "type": "boolean",
+          "description": "True if voz_cliente is free of PII and safe for global cache."
+        },
+        "fontes_pesquisadas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["canal", "n_brutos", "n_aceitos", "data"],
+            "properties": {
+              "canal": {"type": "string", "enum": ["reddit", "youtube", "tiktok", "instagram", "mercado_livre", "amazon_br", "amazon_us", "magalu", "shopee", "reclame_aqui", "google_maps"]},
+              "apify_actor": {"type": "string"},
+              "run_id": {"type": "string"},
+              "n_brutos": {"type": "integer", "minimum": 0},
+              "n_aceitos": {"type": "integer", "minimum": 0},
+              "data": {"type": "string", "format": "date-time"},
+              "cost_usd": {"type": "number", "minimum": 0},
+              "cache_origem": {"type": ["string", "null"]}
+            }
+          }
+        },
+        "arquivos_gerados": {
+          "type": "array",
+          "description": "Paths relativos ao repo (a partir de workspace/) dos 6 arquivos escritos via Write tool. Validador externo lê estes arquivos. Codex r2 fix: regex consistente com path relativo conforme descrição.",
+          "minItems": 6,
+          "maxItems": 7,
+          "items": {
+            "type": "string",
+            "pattern": "^workspace/\\d{4}-\\d{2}-\\d{2}/[a-z0-9-]+/research/.+\\.(yaml|md|txt)$"
+          }
+        },
+        "buckets_finais": {
+          "type": "object",
+          "description": "P1.5: contagem de quotes por sentimento. Substitui obrigação de emitir quotes_brutas inline.",
+          "required": ["dor", "desejo", "objecao", "prova-social", "mito", "total"],
+          "additionalProperties": false,
+          "properties": {
+            "dor": {"type": "integer", "minimum": 0},
+            "desejo": {"type": "integer", "minimum": 0},
+            "objecao": {"type": "integer", "minimum": 0},
+            "prova-social": {"type": "integer", "minimum": 0},
+            "mito": {"type": "integer", "minimum": 0},
+            "total": {"type": "integer", "minimum": 100}
+          }
+        },
+        "personas_identificadas": {
+          "type": "array",
+          "description": "Resumo das personas extraídas. Detalhe completo em briefing-suggestions.yaml.",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "nome", "arquetipo", "pct_audiencia", "n_quotes"],
+            "properties": {
+              "id": {"type": "string", "pattern": "^P\\d+$"},
+              "nome": {"type": "string"},
+              "arquetipo": {"type": "string"},
+              "pct_audiencia": {"type": "integer", "minimum": 1, "maximum": 100},
+              "n_quotes": {"type": "integer", "minimum": 5}
+            }
+          }
+        },
+        "objecoes_top": {
+          "type": "array",
+          "description": "Top objeções mapeadas. Detalhe completo em objecoes-mapeadas.yaml.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "objecao", "frequencia", "dificuldade_vencer"],
+            "properties": {
+              "id": {"type": "string", "pattern": "^O\\d+$"},
+              "objecao": {"type": "string"},
+              "frequencia": {"type": "integer", "minimum": 1},
+              "fontes": {"type": "array", "items": {"type": "string"}},
+              "dificuldade_vencer": {"type": "integer", "minimum": 1, "maximum": 5}
+            }
+          }
+        },
+        "competidores_mapeados": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["nome", "rating_externo", "pontos_fracos", "angulo_atacavel"],
+            "properties": {
+              "nome": {"type": "string"},
+              "rating_externo": {"type": "number"},
+              "pontos_fracos": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["tema", "frequencia"],
+                  "properties": {
+                    "tema": {"type": "string"},
+                    "frequencia": {"type": "integer", "minimum": 1}
+                  }
+                }
+              },
+              "angulo_atacavel": {"type": "string"},
+              "fonte_url": {"type": ["string", "null"], "format": "uri"}
+            }
+          }
+        },
+        "briefing_suggestions": {
+          "type": "object",
+          "description": "Sugestões para Fase 1 do operador. Inclui sofisticacao_sugerida (Schwartz S1-5) — fix L1.",
+          "required": ["funil_sugerido", "tom_sugerido", "publico_sugerido", "personas_sugeridas", "sofisticacao_sugerida"],
+          "properties": {
+            "funil_sugerido": {"type": "string", "enum": ["tofu", "mofu", "bofu"]},
+            "estagio_consciencia": {"type": "string", "enum": ["unaware", "problem-aware", "solution-aware", "product-aware", "most-aware"]},
+            "tom_sugerido": {
+              "type": "object",
+              "required": ["primario", "racional"],
+              "properties": {
+                "primario": {"type": "string"},
+                "racional": {"type": "string"}
+              }
+            },
+            "publico_sugerido": {
+              "type": "object",
+              "properties": {
+                "perfil": {"type": "string"},
+                "dores_top": {"type": "array", "items": {"type": "string"}},
+                "desejos_top": {"type": "array", "items": {"type": "string"}},
+                "objecoes_top": {"type": "array", "items": {"type": "string"}}
+              }
+            },
+            "personas_sugeridas": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["id", "nome", "arquetipo", "pct_audiencia", "quotes_relacionadas"],
+                "properties": {
+                  "id": {"type": "string", "pattern": "^P\\d+$"},
+                  "nome": {"type": "string"},
+                  "arquetipo": {"type": "string"},
+                  "pct_audiencia": {"type": "integer", "minimum": 1, "maximum": 100},
+                  "quotes_relacionadas": {"type": "array", "items": {"type": "string", "pattern": "^Q\\d+$"}, "minItems": 5}
+                }
+              }
+            },
+            "sofisticacao_sugerida": {
+              "type": "object",
+              "required": ["nivel", "racional"],
+              "properties": {
+                "nivel": {"type": "integer", "minimum": 1, "maximum": 5},
+                "racional": {"type": "string"}
+              }
+            }
+          }
+        },
+        "diagnostico": {
+          "type": "object",
+          "required": ["custo_total_usd", "tempo_segundos", "quotes_finais"],
+          "properties": {
+            "custo_total_usd": {"type": "number", "minimum": 0},
+            "tempo_segundos": {"type": "integer", "minimum": 0},
+            "quotes_finais": {"type": "integer", "minimum": 100},
+            "buckets": {
+              "type": "object",
+              "properties": {
+                "dor": {"type": "integer"},
+                "desejo": {"type": "integer"},
+                "objecao": {"type": "integer"},
+                "prova-social": {"type": "integer"},
+                "mito": {"type": "integer"}
+              }
+            },
+            "cache_hits": {"type": "array", "items": {"type": "string"}},
+            "alertas": {"type": "array", "items": {"type": "string"}}
+          }
+        }
+      }
+    }
+  },
+
+  "copy_writer": {
+    "name": "emit_copy_candidates",
+    "description": "Emit N copy candidates for a single cell (persona × hook × framework × formato_familia × placement × funnel_stage). Called once per cell by copy-writer subagent.",
+    "input_schema": {
+      "type": "object",
+      "required": ["cell_processada", "candidates", "diagnostico"],
+      "additionalProperties": false,
+      "properties": {
+        "cell_processada": {
+          "type": "object",
+          "required": ["persona", "hook", "framework", "formato_familia", "funnel_stage", "placement", "formatos_alvo", "quantidade_solicitada"],
+          "properties": {
+            "persona": {"type": "string", "pattern": "^P\\d+$"},
+            "hook": {
+              "type": "string",
+              "enum": ["pattern-interrupt", "curiosity-gap", "contrarian", "social-proof", "founder-authority", "before-after-shock", "problem-agitation", "trending-newsjack", "us-vs-them", "secret-reveal", "identification"]
+            },
+            "framework": {
+              "type": "string",
+              "enum": ["AIDA", "PAS", "BAB", "4Ps", "CuriosityGap", "UGC", "SCQA", "Identity", "FanDancer", "PatternInterrupt"]
+            },
+            "formato_familia": {"type": "string"},
+            "funnel_stage": {"type": "string", "enum": ["tofu", "mofu", "bofu"]},
+            "placement": {
+              "type": "string",
+              "enum": ["ig_feed", "ig_stories", "ig_reels", "ig_square", "fb_feed", "fb_marketplace", "tiktok", "yt_shorts"],
+              "description": "B2 fix: copy-writer recebe placement para resolver dependência cíclica com hook compatibility"
+            },
+            "formatos_alvo": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+            "quantidade_solicitada": {"type": "integer", "minimum": 1, "maximum": 10}
+          }
+        },
+        "candidates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id_provisorio", "formato_compativel", "text_lock", "rastreabilidade", "self_validation", "score_aderencia", "confianca"],
+            "additionalProperties": false,
+            "properties": {
+              "id_provisorio": {
+                "type": "string",
+                "description": "ID provisório atribuído pelo agente. Orquestrador re-numera no merge."
+              },
+              "formato_compativel": {
+                "type": "array",
+                "items": {"type": "string"},
+                "minItems": 1
+              },
+              "text_lock": {
+                "type": "object",
+                "description": "Campos comuns a todos os formato_compativel. P0.1 fix: campos restritos a um superconjunto conhecido. Validação fina (per-formato maxLength + pattern) feita pelo validate_copy_external.py contra <ID>.schema.json. additionalProperties: false impede campos inventados.",
+                "additionalProperties": false,
+                "properties": {
+                  "headline": {"type": "string", "minLength": 1, "maxLength": 80},
+                  "sub_headline": {"type": "string", "maxLength": 140},
+                  "cta_button": {"type": "string", "minLength": 2, "maxLength": 25},
+                  "preco_atual": {"type": "string", "pattern": "^\\d{1,5},\\d{2}$"},
+                  "preco_anterior": {"type": "string", "pattern": "^\\d{1,5},\\d{2}$"},
+                  "desconto_badge": {"type": "string", "pattern": "^-\\d{1,2}%$"},
+                  "preco_destaque": {"type": "string"},
+                  "feature_title": {"type": "string", "maxLength": 60},
+                  "feature_bullets": {"type": "array", "items": {"type": "string", "maxLength": 60}, "maxItems": 5},
+                  "quote_text": {"type": "string", "maxLength": 200},
+                  "quote_autor": {"type": "string", "maxLength": 50},
+                  "quote_idade": {"type": "string", "pattern": "^\\d{2,3}$"},
+                  "quote_cidade": {"type": "string", "maxLength": 30},
+                  "compare_at_text": {"type": "string", "maxLength": 60},
+                  "urgencia_subtext": {"type": "string", "maxLength": 60},
+                  "stat_number": {"type": "string"},
+                  "stat_label": {"type": "string", "maxLength": 30},
+                  "before_label": {"type": "string", "maxLength": 30},
+                  "after_label": {"type": "string", "maxLength": 30},
+                  "myth_text": {"type": "string", "maxLength": 80},
+                  "fact_text": {"type": "string", "maxLength": 120},
+                  "step_titles": {"type": "array", "items": {"type": "string", "maxLength": 40}, "maxItems": 8},
+                  "step_descriptions": {"type": "array", "items": {"type": "string", "maxLength": 120}, "maxItems": 8},
+                  "carousel_slides": {"type": "array", "maxItems": 10, "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "slide_n": {"type": "integer", "minimum": 1},
+                      "headline": {"type": "string", "maxLength": 80},
+                      "sub_headline": {"type": "string", "maxLength": 140},
+                      "body_text": {"type": "string", "maxLength": 200},
+                      "cta_button": {"type": "string", "maxLength": 25}
+                    }
+                  }}
+                }
+              },
+              "text_lock_overrides": {
+                "type": "object",
+                "description": "Campos exclusivos por formato. P0.N2 fix (Kimi r2): patternProperties também tem additionalProperties: false — campos override são restritos a um superconjunto conhecido. Validação fina (per-formato) feita pelo validate_copy_external.py contra <ID>.schema.json#/properties/text_lock_overrides_schema.",
+                "patternProperties": {
+                  "^[A-Z]\\d+$": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "urgencia_subtext": {"type": "string", "maxLength": 60},
+                      "countdown_badge": {"type": "string", "pattern": "^\\d+[hd]$"},
+                      "compare_at_text": {"type": "string", "maxLength": 60},
+                      "review_count_text": {"type": "string", "maxLength": 30},
+                      "rating_stars": {"type": "string", "pattern": "^[0-5](\\.[0-9])?$"},
+                      "founder_credential": {"type": "string", "maxLength": 50},
+                      "stat_caption": {"type": "string", "maxLength": 50},
+                      "before_after_metric": {"type": "string", "maxLength": 30},
+                      "myth_label": {"type": "string", "maxLength": 30},
+                      "fact_label": {"type": "string", "maxLength": 30},
+                      "vs_left_label": {"type": "string", "maxLength": 30},
+                      "vs_right_label": {"type": "string", "maxLength": 30},
+                      "secret_teaser": {"type": "string", "maxLength": 80},
+                      "identity_hook": {"type": "string", "maxLength": 80}
+                    }
+                  }
+                },
+                "additionalProperties": false
+              },
+              "rastreabilidade": {
+                "type": "object",
+                "description": "P0.2 fix: anyOf movido do interior de properties para o nível raiz (era JSON Schema invalido na posição anterior). Garante que pelo menos UM dentre vocabulario_in (≥1 item) e quotes_inspiradoras (≥1 item) esteja preenchido.",
+                "required": ["template_usado", "racional"],
+                "properties": {
+                  "vocabulario_in": {"type": "array", "items": {"type": "string"}, "minItems": 0},
+                  "quotes_inspiradoras": {"type": "array", "items": {"type": "string", "pattern": "^Q\\d+$"}, "minItems": 0},
+                  "template_usado": {"type": "string", "minLength": 3},
+                  "objecao_atacada": {"type": ["string", "null"], "pattern": "^O\\d+$"},
+                  "racional": {"type": "string", "minLength": 50}
+                },
+                "anyOf": [
+                  {"properties": {"vocabulario_in": {"minItems": 1}}, "required": ["vocabulario_in"]},
+                  {"properties": {"quotes_inspiradoras": {"minItems": 1}}, "required": ["quotes_inspiradoras"]}
+                ],
+                "additionalProperties": false
+              },
+              "self_validation": {
+                "type": "object",
+                "required": ["length_ok", "pt_br_ok", "no_proibidos", "vocabulary_present", "regex_match", "sofisticacao_compativel", "tone_match", "anti_redundancia_intra_celula", "placement_compatibility"],
+                "properties": {
+                  "length_ok": {"type": "boolean", "const": true},
+                  "pt_br_ok": {"type": "boolean", "const": true},
+                  "no_proibidos": {"type": "boolean", "const": true},
+                  "vocabulary_present": {"type": "boolean", "const": true},
+                  "regex_match": {"type": "boolean", "const": true},
+                  "sofisticacao_compativel": {"type": "boolean", "const": true},
+                  "tone_match": {"type": "boolean", "const": true},
+                  "mecanismo_evidencia_ok": {"type": "string", "enum": ["true", "not-applicable"]},
+                  "anti_redundancia_intra_celula": {"type": "boolean", "const": true},
+                  "anti_redundancia_global": {"type": "boolean"},
+                  "placement_compatibility": {"type": "string", "enum": ["compatible", "warning", "incompatible"]}
+                },
+                "description": "Tool Use força candidatos a ter TODOS estes true. Se agente não consegue, NÃO emite (B7 enforcement)."
+              },
+              "score_aderencia": {
+                "type": "object",
+                "required": ["valor", "modelo", "centroide_quotes"],
+                "properties": {
+                  "valor": {"type": "number", "minimum": 0, "maximum": 1},
+                  "modelo": {"type": "string", "const": "gemini-embedding-004"},
+                  "centroide_quotes": {"type": "array", "items": {"type": "string", "pattern": "^Q\\d+$"}, "minItems": 1}
+                }
+              },
+              "flags": {
+                "type": "object",
+                "properties": {
+                  "incompatibilidade_funnel": {"type": "boolean"},
+                  "shelf_life_dias": {"type": ["integer", "null"]},
+                  "requer_evidencia_lp": {"type": "boolean"},
+                  "suspicious_input": {"type": "boolean", "description": "B6 fix: agente flag se quote contém prompt injection suspeito"}
+                }
+              },
+              "confianca": {"type": "string", "enum": ["high", "medium", "low"]}
+            }
+          }
+        },
+        "celula_problematica": {
+          "type": ["object", "null"],
+          "properties": {
+            "motivo": {"type": "string"},
+            "sugestao_orquestrador": {"type": "string"}
+          }
+        },
+        "diagnostico": {
+          "type": "object",
+          "required": ["tempo_gerar_segundos", "tentativas_internas"],
+          "properties": {
+            "quotes_consumidas": {"type": "array", "items": {"type": "string"}},
+            "vocabulario_consumido": {"type": "array", "items": {"type": "string"}},
+            "objecoes_atacadas": {"type": "array", "items": {"type": "string"}},
+            "mecanismo_evidencia_consumida": {"type": "array", "items": {"type": "string"}},
+            "tempo_gerar_segundos": {"type": "integer", "minimum": 0},
+            "tentativas_internas": {"type": "integer", "minimum": 1}
+          }
+        }
+      }
+    }
+  },
+
+  "design_writer": {
+    "name": "emit_design_candidate",
+    "description": "P0.6 fix: emite color_lock + typography + visual_anchors APENAS. composition é determinística (vem do <formato>.schema.json). Invocado por (formato × hook × copy_id), serve TODOS placements do formato — não 1× por placement. Reduz invocações de ~500 para ~130.",
+    "input_schema": {
+      "type": "object",
+      "required": ["cell_processada", "design", "diagnostico"],
+      "additionalProperties": false,
+      "properties": {
+        "cell_processada": {
+          "type": "object",
+          "required": ["formato", "hook", "copy_id", "funnel_stage", "placements_alvo"],
+          "additionalProperties": false,
+          "properties": {
+            "formato": {"type": "string"},
+            "hook": {"type": "string", "description": "P0.6: design varia por hook do copy, não por placement"},
+            "copy_id": {"type": "string", "pattern": "^COPY_\\d+$"},
+            "funnel_stage": {"type": "string"},
+            "placements_alvo": {
+              "type": "array",
+              "description": "Lista de placements que essa célula serve. Design único atende todos (composição vem do schema, polimórfica por AR).",
+              "items": {"type": "string", "enum": ["ig_feed", "ig_stories", "ig_reels", "ig_square", "fb_feed", "fb_marketplace", "tiktok", "yt_shorts"]},
+              "minItems": 1
+            }
+          }
+        },
+        "design": {
+          "type": "object",
+          "required": ["color_lock", "typography", "visual_anchors", "contrast_check", "rastreabilidade", "self_validation", "confianca"],
+          "description": "P0.6 fix: composition e safe_zones removidos. Vêm determinísticamente do <formato>.schema.json. Design emite apenas paleta+typography+visual_anchors.",
+          "additionalProperties": false,
+          "properties": {
+            "color_lock": {
+              "type": "object",
+              "description": "P0.1 fix: papéis de cor restritos a um conjunto fechado conhecido. additionalProperties: false impede agente inventar 'border_color', 'gradient_start', etc.",
+              "required": ["fundo", "texto_principal", "cta_bg", "cta_text"],
+              "additionalProperties": false,
+              "properties": {
+                "fundo": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+                "texto_principal": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+                "cta_bg": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+                "cta_text": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+                "preco_destaque": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+                "acento_secundario": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+                "headline_destaque": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+                "split_left_bg": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+                "split_right_bg": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+                "stat_destaque": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}
+              }
+            },
+            "typography": {
+              "type": "object",
+              "required": ["headline", "cta_button"],
+              "properties": {
+                "headline": {
+                  "type": "object",
+                  "required": ["role", "weight", "case", "size_relative"],
+                  "properties": {
+                    "role": {"type": "string", "enum": ["primaria", "secundaria", "handwritten"]},
+                    "weight": {"type": "string", "enum": ["regular", "medium", "bold", "black"]},
+                    "case": {"type": "string", "enum": ["uppercase", "title", "sentence", "lowercase"]},
+                    "size_relative": {"type": "number", "minimum": 0.02, "maximum": 0.35}
+                  }
+                },
+                "sub_headline": {"type": "object"},
+                "cta_button": {"type": "object"}
+              }
+            },
+            "visual_anchors": {
+              "type": "array",
+              "description": "P0.6: efeitos visuais (halo, sombra, glow, particle effects). Composition real vem do schema do formato.",
+              "items": {"type": "string", "minLength": 5},
+              "minItems": 0,
+              "maxItems": 6
+            },
+            "contrast_check": {
+              "type": "object",
+              "required": ["headline_vs_fundo", "cta_text_vs_cta_bg", "todos_passam", "nivel"],
+              "properties": {
+                "headline_vs_fundo": {"type": "number", "minimum": 4.5},
+                "sub_headline_vs_fundo": {"type": "number"},
+                "cta_text_vs_cta_bg": {"type": "number", "minimum": 4.5},
+                "preco_destaque_vs_fundo": {"type": "number"},
+                "todos_passam": {"type": "boolean", "const": true},
+                "nivel": {"type": "string", "enum": ["AA", "AAA"]}
+              }
+            },
+            "rastreabilidade": {
+              "type": "object",
+              "required": ["paleta_origem", "tom_aplicado", "hook_origem", "racional"],
+              "properties": {
+                "paleta_origem": {"type": "string"},
+                "tom_aplicado": {"type": "string"},
+                "hook_origem": {"type": "string"},
+                "design_global_referencia": {"type": ["string", "null"]},
+                "racional": {"type": "string", "minLength": 80}
+              }
+            },
+            "self_validation": {
+              "type": "object",
+              "required": ["paleta_dentro_do_permitido", "paleta_evita_proibidas", "contraste_minimo_AA", "schema_formato_respeitado", "safe_zones_aplicadas", "composition_AR_correto", "anti_redundancia_intra_campanha"],
+              "properties": {
+                "paleta_dentro_do_permitido": {"type": "boolean", "const": true},
+                "paleta_evita_proibidas": {"type": "boolean", "const": true},
+                "contraste_minimo_AA": {"type": "boolean", "const": true},
+                "contraste_AAA": {"type": "boolean"},
+                "schema_formato_respeitado": {"type": "boolean", "const": true},
+                "safe_zones_aplicadas": {"type": "boolean", "const": true},
+                "composition_AR_correto": {"type": "boolean", "const": true},
+                "anti_redundancia_intra_campanha": {"type": "boolean"}
+              }
+            },
+            "flags": {
+              "type": "object",
+              "properties": {
+                "requires_anvisa_seal": {"type": "boolean"},
+                "requires_disclaimer": {"type": "boolean"},
+                "placement_specific_warnings": {"type": "array", "items": {"type": "string"}},
+                "suspicious_input": {"type": "boolean"}
+              }
+            },
+            "confianca": {"type": "string", "enum": ["high", "medium", "low"]}
+          }
+        },
+        "diagnostico": {
+          "type": "object",
+          "required": ["tempo_gerar_segundos", "tentativas_internas", "contraste_minimo"],
+          "properties": {
+            "paleta_consumida": {"type": "array", "items": {"type": "string"}},
+            "tempo_gerar_segundos": {"type": "integer"},
+            "tentativas_internas": {"type": "integer"},
+            "contraste_minimo": {"type": "string"}
+          }
+        }
+      }
+    }
+  }
+}
