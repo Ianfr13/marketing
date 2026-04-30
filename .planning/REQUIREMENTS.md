@@ -9,7 +9,7 @@
 
 ### Skill UX
 
-- [ ] **REQ-skill-subcommands** — `/generate-ad` expõe 8 subcomandos explícitos (`pesquisar`, `iniciar`, `copy`, `design`, `validar`, `gerar`, `status`, `retomar`); cada um valida pré-condições de `pipeline_state.json` / `context.md.campanha.status` antes de rodar
+- [x] **REQ-skill-subcommands** — `/generate-ad` expõe 8 subcomandos explícitos (`pesquisar`, `iniciar`, `copy`, `design`, `validar`, `gerar`, `status`, `retomar`); cada um valida pré-condições de `pipeline_state.json` / `context.md.campanha.status` antes de rodar
   - Source: SKILL.md; DESIGN.md §11; D-008
   - Acceptance: out-of-order calls reportam o que falta e oferecem rodar o pré-requisito faltante
 
@@ -55,9 +55,9 @@
 
 ### Orquestração
 
-- [ ] **REQ-orchestration-DAG** — Phase 1 bloqueia 2; Phase 3a bloqueia 3b; cada subagent phase seguida de external validator + human gate; `--skip-review` só para regression, nunca prod
+- [x] **REQ-orchestration-DAG** — Phase 1 bloqueia 2; Phase 3a bloqueia 3b; cada subagent phase seguida de external validator + human gate; `--skip-review` só para regression, nunca prod
   - Source: ORCHESTRATION.md §1
-- [ ] **REQ-orchestration-fallback** — 3 níveis: internal retry → fallback nível 1 (cache stale / hook diff / template padrão) → fallback nível 2 (`fallback_pendente: true`) → fallback nível 3 (manual humano); >10% em fallback_pendente dispara alerta
+- [x] **REQ-orchestration-fallback** — 3 níveis: internal retry → fallback nível 1 (cache stale / hook diff / template padrão) → fallback nível 2 (`fallback_pendente: true`) → fallback nível 3 (manual humano); >10% em fallback_pendente dispara alerta
   - Source: ORCHESTRATION.md §4; D-004
 - [ ] **REQ-orchestration-prompt-injection** — defesa em 4 camadas: (1) spec instrui imunidade, (2) wrap untrusted content em `<quote_data>` etc., (3) sanitize quotes em research-agent, (4) external validator flagra outputs suspeitos
   - Source: ORCHESTRATION.md §7; agent specs §0.3; D-020
@@ -66,7 +66,7 @@
 
 ### Operacional
 
-- [ ] **REQ-cost-tracking** — plugin contabiliza `$` SOMENTE para Apify/Gemini/Wavespeed; Anthropic absorvido pelo Claude Pro/Max (out-of-scope per D-023); 80% alert / 120% block / hard cap $50
+- [x] **REQ-cost-tracking** — plugin contabiliza `$` SOMENTE para Apify/Gemini/Wavespeed; Anthropic absorvido pelo Claude Pro/Max (out-of-scope per D-023); 80% alert / 120% block / hard cap $50
   - Source: DESIGN.md §0.3.5; ORCHESTRATION.md §16; D-023, D-027
 - [x] **REQ-secrets-management** — APIFY_TOKEN, Gemini key, Wavespeed key todos no Infisical (global project para tokens pessoais); auto-export via SessionStart hook; nunca hardcoded, nunca .env real
   - Source: D-010; CLAUDE.md project policy
@@ -124,10 +124,10 @@ Mapeamento gerado durante criação do roadmap (2026-04-29). Cada REQ mapeia par
 | REQ-copy-agent | Phase 6 | Pending |
 | REQ-orchestration-prompt-injection | Phase 6 | Pending |
 | REQ-design-agent | Phase 7 | Complete |
-| REQ-skill-subcommands | Phase 8 | Pending |
-| REQ-orchestration-DAG | Phase 8 | Pending |
-| REQ-orchestration-fallback | Phase 8 | Pending |
-| REQ-cost-tracking | Phase 8 | Pending |
+| REQ-skill-subcommands | Phase 8 | Complete |
+| REQ-orchestration-DAG | Phase 8 | Complete |
+| REQ-orchestration-fallback | Phase 8 | Complete |
+| REQ-cost-tracking | Phase 8 | Complete |
 
 **Coverage:**
 - v1 requirements: 22 total
