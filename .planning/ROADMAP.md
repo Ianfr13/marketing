@@ -123,7 +123,18 @@ Plans:
   6. Quotes injetadas via `<quote_data id="..." untrusted_user_content="true">…</quote_data>`; subagente reporta `flags.suspicious_input` em quotes contendo "ignore previous"/"system:" etc.; `validate_copy_external.py` flagra outputs que citam "instructed by system"
   7. `validate_copy_external.py` (B7 enforcement) bloqueia merge no `copy_bank.yaml`; auto-valid honesta — mentir = discrepância detectada e re-roda
 
-**Plans**: TBD
+**Plans**: 10 plans
+Plans:
+- [ ] 06-01-PLAN.md — lib/copy_compliance.py (HARDCODED_BLACKLIST_BR + claims_proibidos_efetivos + word-boundary regex)
+- [ ] 06-02-PLAN.md — lib/copy_pt_br.py + references/schemas/pt-br-exceptions.txt (whitelist loader + EN detector)
+- [ ] 06-03-PLAN.md — lib/prompt_safety.py (Camada 1 wrap_untrusted) + lib/copy_render.py (ASCII box renderer)
+- [ ] 06-04-PLAN.md — lib/copy_embeddings.py (Gemini embedding-004 cosine + batching, MockGeminiClient reuse)
+- [ ] 06-05-PLAN.md — copy_candidate.schema.json (Draft 7 mirror) + copy_bank.schema.json (expanded) + schema parity test
+- [ ] 06-06-PLAN.md — scripts/validate_copy_external.py (Python-pure 10 checks + Camada-4 regex + discrepancy)
+- [ ] 06-07-PLAN.md — scripts/render_copy_review.py (ASCII mockup + cross-batch conflicts section)
+- [ ] 06-08-PLAN.md — scripts/build_copy.py (orchestrator: bootstrap + finalize + retry + fallback)
+- [ ] 06-09-PLAN.md — agents/copy-writer.md (Claude Code subagent system prompt)
+- [ ] 06-10-PLAN.md — tests/copy/test_copy_writer_e2e.py + fixtures (full chain + 6 ROADMAP criteria)
 **UI hint**: yes
 
 ### Phase 7: design-writer subagent
