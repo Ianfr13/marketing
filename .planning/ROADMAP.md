@@ -160,7 +160,7 @@ Plans:
 - [x] 07-06a-PLAN.md — build_design.py bootstrap (AR resolution, briefing rendering, Camada-1 wrap, verify-before-edit B-2, OrchestrationError W-5)
 - [x] 07-06b-PLAN.md — build_design.py finalize (consolidation, composition merge, retry/fallback, pipeline_state, SyncExternalGuard cost cap B-4)
 - [x] 07-07-PLAN.md — validate_design_external.py (Python-pure: WCAG recalc + CIELAB + discrepancy + Camada-4 EN+PT-BR W-6)
-- [ ] 07-08-PLAN.md — design_render lib + render_design_review.py (ASCII boxes + multi-AR + carousel + conflicts)
+- [x] 07-08-PLAN.md — design_render lib + render_design_review.py (ASCII boxes + multi-AR + carousel + conflicts)
 - [ ] 07-09-PLAN.md — validate_design_bank_global.py (cross-batch anti-redundância + intra-cell coherence W-7 ordering)
 - [ ] 07-10-PLAN.md — E2E test + conftest harness (MockTaskRunner + mock_design_yaml + full pipeline + W-4 corrected test count)
 **UI hint**: yes
