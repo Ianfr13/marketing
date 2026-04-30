@@ -1,7 +1,7 @@
 import json
 import yaml
 from pathlib import Path
-from jsonschema import Draft202012Validator
+from jsonschema import Draft202012Validator, Draft7Validator
 
 
 SKILLS = Path(__file__).resolve().parent.parent / "skills" / "generate-ad"
@@ -10,9 +10,10 @@ FIX = Path(__file__).resolve().parent / "fixtures"
 
 
 def test_copy_bank_minimal_fixture_passes_schema():
+    """copy_bank.schema.json migrated to Draft 7 (D6-04, Phase 6)."""
     schema = json.loads((SCHEMAS / "copy_bank.schema.json").read_text())
     data = yaml.safe_load((FIX / "copy_bank.minimal.yaml").read_text())
-    Draft202012Validator(schema).validate(data)
+    Draft7Validator(schema).validate(data)
 
 
 def test_design_bank_minimal_fixture_passes_schema():

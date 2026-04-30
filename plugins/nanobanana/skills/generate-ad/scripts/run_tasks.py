@@ -148,7 +148,11 @@ def _criativo_validation_inputs(*, ctx: dict, copy_bank: dict, design_bank: dict
     from lib.format_loader import load_format
     fmt = load_format(criativo["formato"], formats_dir=SKILL_DIR / "references" / "formats")
     pixels = fmt.pixels_for(criativo["aspect_ratio"])
-    text_substrings = [copy_e["text_lock"]["headline"], copy_e["text_lock"]["cta"]]
+    # Phase 6 (D6-04) renamed cta -> cta_button in the consolidated bank.
+    # Accept both during the transition.
+    _tl = copy_e["text_lock"]
+    _cta = _tl.get("cta_button") or _tl.get("cta")
+    text_substrings = [_tl["headline"], _cta]
     return {"pixels": pixels, "text": text_substrings, "palette": list(design_e["color_lock"])}
 
 

@@ -36,8 +36,11 @@ def build_prompt(*, criativo: dict[str, Any], copy_entry: dict[str, Any],
 
     text_lock = copy_entry["text_lock"]
     headline = text_lock["headline"]
-    cta = text_lock["cta"]
-    subheadline = text_lock.get("subheadline")
+    # Phase 6 (D6-04) renamed cta -> cta_button, subheadline -> sub_headline
+    # to match agent-tools.json#/copy_writer schema. Accept both for back-compat
+    # during the transition.
+    cta = text_lock.get("cta_button") or text_lock["cta"]
+    subheadline = text_lock.get("sub_headline") or text_lock.get("subheadline")
     body = text_lock.get("body")
 
     palette = ", ".join(design_entry["color_lock"])

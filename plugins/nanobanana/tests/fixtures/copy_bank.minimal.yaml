@@ -1,15 +1,52 @@
+copy_run_id: CW-2026-04-30-creatina-douravita
+research_data: "2026-04-25"
+pipeline_version: "2.0"
+celulas_problematicas: []
+fallbacks_pendentes: []
 entries:
   - id: COPY_001
-    cell: p1_h_pas_f1_bofu_ig-feed
+    cell:
+      persona: P1
+      hook: curiosity-gap
+      framework: PAS
+      formato_familia: static-square
+      funnel_stage: bofu
+      placement: ig_feed
     text_lock:
       headline: "7 sinais de que sua creatina não está sendo absorvida"
-      cta: "Testar agora"
-    placement: ig-feed
+      cta_button: "Testar agora"
+    rastreabilidade:
+      vocabulario_in: ["creatina", "absorção"]
+      quotes_inspiradoras: ["Q12"]
+      template_usado: pas-curiosity-v1
+      racional: "Headline ataca objeção de absorção via curiosity-gap; vocabulário casa com persona P1, sem claim médico proibido."
+    score_aderencia:
+      valor: 0.88
+      modelo: gemini-embedding-004
+      centroide_quotes: ["Q12", "Q43"]
+    confianca: high
     aprovado: true
+    manual_fallback: false
   - id: COPY_002
-    cell: p1_h_pas_f1_bofu_ig-stories
+    cell:
+      persona: P1
+      hook: curiosity-gap
+      framework: PAS
+      formato_familia: static-square
+      funnel_stage: bofu
+      placement: ig_stories
     text_lock:
       headline: "Por que sua creatina pode estar passando direto?"
-      cta: "Descobrir"
-    placement: ig-stories
+      cta_button: "Descobrir"
+    rastreabilidade:
+      vocabulario_in: ["creatina"]
+      quotes_inspiradoras: ["Q15"]
+      template_usado: pas-curiosity-v1
+      racional: "Variação para placement stories — pergunta direta dispara curiosity-gap sem fazer claim de cura."
+    score_aderencia:
+      valor: 0.85
+      modelo: gemini-embedding-004
+      centroide_quotes: ["Q15"]
+    confianca: high
     aprovado: true
+    manual_fallback: false

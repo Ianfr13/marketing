@@ -1,33 +1,206 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://douravita.com.br/schemas/copy_bank.schema.json",
-  "title": "Copy Bank",
+  "title": "copy_bank.yaml — copy-writer consolidated output",
+  "description": "Consolidated bank assembled by build_copy.py from per-cell cell_*.yaml. Migration: was Draft 2020-12 stub, now Draft 7 (D6-04, Caveat #3) and expanded with copy_run_id, research_data, pipeline_version, celulas_problematicas, fallbacks_pendentes per spec §11. Each entry mirrors copy_candidate plus bank-only fields aprovado:bool and manual_fallback:bool (D6-25 spec §6.6).",
   "type": "object",
   "additionalProperties": false,
-  "required": ["entries"],
+  "required": [
+    "copy_run_id",
+    "research_data",
+    "pipeline_version",
+    "entries",
+    "celulas_problematicas",
+    "fallbacks_pendentes"
+  ],
   "properties": {
+    "copy_run_id": {
+      "type": "string",
+      "pattern": "^CW-\\d{4}-\\d{2}-\\d{2}-[a-z0-9-]+$"
+    },
+    "research_data": {
+      "type": "string",
+      "format": "date"
+    },
+    "pipeline_version": {
+      "type": "string",
+      "minLength": 1
+    },
     "entries": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "cell", "text_lock", "placement", "aprovado"],
+        "required": [
+          "id",
+          "cell",
+          "text_lock",
+          "rastreabilidade",
+          "score_aderencia",
+          "confianca",
+          "aprovado",
+          "manual_fallback"
+        ],
         "properties": {
-          "id": { "type": "string", "pattern": "^COPY_[A-Z0-9_]+$" },
-          "cell": { "type": "string", "minLength": 1 },
-          "text_lock": {
+          "id": {
+            "type": "string",
+            "pattern": "^COPY_\\d+$"
+          },
+          "cell": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["headline", "cta"],
+            "required": [
+              "persona",
+              "hook",
+              "framework",
+              "formato_familia",
+              "funnel_stage",
+              "placement"
+            ],
             "properties": {
-              "headline":   { "type": "string", "minLength": 1, "maxLength": 280 },
-              "subheadline":{ "type": "string", "minLength": 1, "maxLength": 280 },
-              "body":       { "type": "string", "minLength": 1, "maxLength": 1000 },
-              "cta":        { "type": "string", "minLength": 1, "maxLength": 80 }
+              "persona": {"type": "string", "pattern": "^P\\d+$"},
+              "hook": {
+                "type": "string",
+                "enum": [
+                  "pattern-interrupt",
+                  "curiosity-gap",
+                  "contrarian",
+                  "social-proof",
+                  "founder-authority",
+                  "before-after-shock",
+                  "problem-agitation",
+                  "trending-newsjack",
+                  "us-vs-them",
+                  "secret-reveal",
+                  "identification"
+                ]
+              },
+              "framework": {
+                "type": "string",
+                "enum": [
+                  "AIDA",
+                  "PAS",
+                  "BAB",
+                  "4Ps",
+                  "CuriosityGap",
+                  "UGC",
+                  "SCQA",
+                  "Identity",
+                  "FanDancer",
+                  "PatternInterrupt"
+                ]
+              },
+              "formato_familia": {"type": "string", "minLength": 1},
+              "funnel_stage": {"type": "string", "enum": ["tofu", "mofu", "bofu"]},
+              "placement": {
+                "type": "string",
+                "enum": [
+                  "ig_feed",
+                  "ig_stories",
+                  "ig_reels",
+                  "ig_square",
+                  "fb_feed",
+                  "fb_marketplace",
+                  "tiktok",
+                  "yt_shorts"
+                ]
+              }
             }
           },
-          "placement": { "type": "string", "minLength": 1 },
-          "aprovado":  { "type": "boolean" }
+          "formato_compativel": {
+            "type": "array",
+            "items": {"type": "string"},
+            "minItems": 1
+          },
+          "text_lock": {"type": "object"},
+          "text_lock_overrides": {"type": "object"},
+          "rastreabilidade": {
+            "type": "object",
+            "required": ["template_usado", "racional"],
+            "properties": {
+              "vocabulario_in": {
+                "type": "array",
+                "items": {"type": "string"}
+              },
+              "quotes_inspiradoras": {
+                "type": "array",
+                "items": {"type": "string", "pattern": "^Q\\d+$"}
+              },
+              "template_usado": {"type": "string", "minLength": 3},
+              "objecao_atacada": {"type": ["string", "null"], "pattern": "^O\\d+$"},
+              "racional": {"type": "string", "minLength": 50}
+            }
+          },
+          "score_aderencia": {
+            "type": "object",
+            "required": ["valor", "modelo", "centroide_quotes"],
+            "properties": {
+              "valor": {"type": "number", "minimum": 0, "maximum": 1},
+              "modelo": {"type": "string", "const": "gemini-embedding-004"},
+              "centroide_quotes": {
+                "type": "array",
+                "items": {"type": "string", "pattern": "^Q\\d+$"}
+              }
+            }
+          },
+          "confianca": {"type": "string", "enum": ["high", "medium", "low"]},
+          "aprovado": {"type": "boolean"},
+          "manual_fallback": {"type": "boolean", "default": false},
+          "flags": {"type": "object"}
+        },
+        "allOf": [
+          {
+            "description": "D6-25 spec §6.6: when manual_fallback=false, rastreabilidade must have at least one of vocabulario_in (≥1 item) or quotes_inspiradoras (≥1 item). Humano editando direto (manual_fallback=true) bypassa este anyOf.",
+            "if": {
+              "properties": {"manual_fallback": {"const": false}},
+              "required": ["manual_fallback"]
+            },
+            "then": {
+              "properties": {
+                "rastreabilidade": {
+                  "anyOf": [
+                    {
+                      "properties": {
+                        "vocabulario_in": {"type": "array", "minItems": 1}
+                      },
+                      "required": ["vocabulario_in"]
+                    },
+                    {
+                      "properties": {
+                        "quotes_inspiradoras": {"type": "array", "minItems": 1}
+                      },
+                      "required": ["quotes_inspiradoras"]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "celulas_problematicas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["cell_id", "motivo", "sugestao_orquestrador"],
+        "properties": {
+          "cell_id": {"type": "string", "minLength": 1},
+          "motivo": {"type": "string", "minLength": 1},
+          "sugestao_orquestrador": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "fallbacks_pendentes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["cell_id"],
+        "properties": {
+          "cell_id": {"type": "string", "minLength": 1},
+          "tentativas": {"type": "integer", "minimum": 1}
         }
       }
     }
