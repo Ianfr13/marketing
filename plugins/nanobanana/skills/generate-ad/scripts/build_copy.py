@@ -479,9 +479,16 @@ def _resolve_cells_failed(
     """Read the validator-emitted ``cells_failed.json`` (M-3 contract).
 
     Returns the list of cell_ids that should have their retry counter
-    bumped. On contract violation (file missing, corrupt JSON), logs the
-    appropriate ``cells_failed_json_*`` event and falls back to "all cells
-    on disk" — preserves correctness while surfacing the validator bug.
+    bumped.
+
+    Post WR-06: validate_copy_external.main() writes the file (default
+    `[]`) at the start of every run, so under normal conditions this
+    function reads back exactly what the validator emitted. The "missing
+    file" / "corrupt JSON" fallbacks remain as defense-in-depth against
+    file-format corruption (concurrent writes, disk failure, manual
+    deletion) — they emit ``cells_failed_json_missing`` /
+    ``cells_failed_json_corrupt`` events for triage and fall back to
+    "all cells on disk" so a stale partial run still gets retried.
     """
     failed_path = ws / "copy_bank" / ".partial" / CELLS_FAILED_FILENAME
 

@@ -864,6 +864,17 @@ def main(argv: list[str] | None = None) -> int:
     if global_bank is None:
         global_bank = _autodiscover_global_bank(args.workspace)
 
+    # WR-06 (Phase 6 review): cells_failed.json must always exist post-run
+    # so build_copy can trust the M-3 contract. The default contents — an
+    # empty list — are written first; the validation pass overwrites with
+    # the real cells_failed list on success. Validator runtime errors leave
+    # the empty list in place (no spurious cell retries).
+    cells_failed_path = (
+        args.workspace / "copy_bank" / ".partial" / "cells_failed.json"
+    )
+    cells_failed_path.parent.mkdir(parents=True, exist_ok=True)
+    atomic_write_text(cells_failed_path, "[]\n")
+
     try:
         issues, stats = validate_copy_external(
             args.workspace,
@@ -878,13 +889,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"runtime error: {e}", file=sys.stderr)
         return EXIT_RUNTIME
 
-    # M-3 fix: emit per-cell breakdown for the orchestrator's finalize step.
-    # build_copy.py reads this file to bump retry counters ONLY for failed
-    # cells. Healthy cells in the same batch must NOT be retried.
-    cells_failed_path = (
-        args.workspace / "copy_bank" / ".partial" / "cells_failed.json"
-    )
-    cells_failed_path.parent.mkdir(parents=True, exist_ok=True)
+    # M-3 contract: emit per-cell breakdown for the orchestrator's finalize
+    # step. build_copy.py reads this file to bump retry counters ONLY for
+    # failed cells; healthy cells in the same batch must NOT be retried.
     atomic_write_text(
         cells_failed_path,
         json.dumps(

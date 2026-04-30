@@ -712,6 +712,31 @@ def test_main_cells_failed_json_empty_on_clean(ws: Path) -> None:
     assert text == "[]\n"
 
 
+def test_main_cells_failed_json_exists_on_validator_runtime_error(
+    ws: Path, monkeypatch
+) -> None:
+    """WR-06 (Phase 6 review): when the validator raises, main() still
+    writes cells_failed.json='[]' so build_copy._resolve_cells_failed has
+    a stable contract surface (no spurious 'fall back to all cells'
+    behavior just because the validator crashed)."""
+    cand = make_candidate()
+    write_cell_yaml(ws, "OK", [cand])
+
+    def _boom(*args, **kwargs):
+        raise RuntimeError("synthetic validator crash")
+
+    monkeypatch.setattr(vce, "validate_copy_external", _boom)
+    code = vce.main(["--workspace", str(ws), "--trace-id", "t-boom"])
+    assert code == vce.EXIT_RUNTIME
+
+    cells_failed_path = ws / "copy_bank" / ".partial" / "cells_failed.json"
+    assert cells_failed_path.exists(), (
+        "cells_failed.json must exist even when the validator raised "
+        "(WR-06 fix)"
+    )
+    assert cells_failed_path.read_text(encoding="utf-8") == "[]\n"
+
+
 # ---------------------------------------------------------------------------
 # BL-03 (Phase 6 review): produto + global_bank wiring through main()
 # Validator main() previously called validate_copy_external() without
