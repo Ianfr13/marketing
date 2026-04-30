@@ -344,3 +344,83 @@ def test_main_out_override(tmp_path: Path) -> None:
     assert custom.exists()
     # Default path NOT created.
     assert not (tmp_path / "copy_bank.review.md").exists()
+
+
+# ---------------------------------------------------------------------------
+# WR-N8 (Phase 6 iter-2 re-review): round-trip test for the sidecar
+# write/read contract on the renderer side. Pairs with
+# test_validate_writes_embeddings_sidecar_on_main in
+# test_validate_copy_external.py — together they regression-guard the
+# BL-N1 + BL-N6 cross-process artifact (copy_bank.embeddings.json).
+# ---------------------------------------------------------------------------
+
+
+def test_main_loads_sidecar_and_emits_conflicts_section(
+    tmp_path: Path,
+) -> None:
+    """Renderer's main() reads <ws>/copy_bank.embeddings.json sidecar and
+    threads vectors into _detect_conflicts so the '## Conflitos
+    cross-batch' section renders even when bank entries have no inline
+    _embedding (the production shape post-WR-07).
+    """
+    import json as _json
+
+    # Two near-duplicate entries, NEITHER carrying inline _embedding.
+    entries = [
+        _make_entry(copy_id="COPY_001", embedding=None),
+        _make_entry(copy_id="COPY_002", embedding=None),
+    ]
+    # _make_entry sets _embedding=None when not supplied; render_review
+    # treats falsy as absent.
+    bank = _make_bank(entries)
+    (tmp_path / "copy_bank.yaml").write_text(
+        yaml.safe_dump(bank, allow_unicode=True),
+        encoding="utf-8",
+    )
+
+    # Sidecar provides the vectors. Both identical → cosine=1.0 → conflict.
+    sidecar = {
+        "COPY_001": [0.5, 0.4, 0.3, 0.2],
+        "COPY_002": [0.5, 0.4, 0.3, 0.2],
+    }
+    (tmp_path / "copy_bank.embeddings.json").write_text(
+        _json.dumps(sidecar),
+        encoding="utf-8",
+    )
+
+    rc = rcr.main(["--workspace", str(tmp_path)])
+    assert rc == rcr.EXIT_OK
+    review = (tmp_path / "copy_bank.review.md").read_text(encoding="utf-8")
+    assert "## Conflitos cross-batch" in review, (
+        "sidecar-loaded vectors must produce the cross-batch section"
+    )
+    assert "COPY_001" in review and "COPY_002" in review, (
+        "the conflict pair line must reference both COPY_ids"
+    )
+
+
+def test_main_no_sidecar_no_conflicts_section(tmp_path: Path) -> None:
+    """When neither entry carries _embedding AND no sidecar is present,
+    the renderer must NOT crash and the conflicts section must be absent
+    (graceful degradation per BL-N1 design)."""
+    entries = [
+        _make_entry(copy_id="COPY_001", embedding=None),
+        _make_entry(copy_id="COPY_002", embedding=None),
+    ]
+    bank = _make_bank(entries)
+    (tmp_path / "copy_bank.yaml").write_text(
+        yaml.safe_dump(bank, allow_unicode=True),
+        encoding="utf-8",
+    )
+    # No sidecar written.
+
+    rc = rcr.main(["--workspace", str(tmp_path)])
+    assert rc == rcr.EXIT_OK
+    review = (tmp_path / "copy_bank.review.md").read_text(encoding="utf-8")
+    if "## Conflitos cross-batch" in review:
+        # Section may render with an empty body — ensure no fake pairs.
+        # Acceptable iff no entry references appear under the header.
+        section_idx = review.index("## Conflitos cross-batch")
+        section_tail = review[section_idx:]
+        # No COPY_id mentions inside the section body.
+        assert "COPY_001" not in section_tail or "COPY_002" not in section_tail

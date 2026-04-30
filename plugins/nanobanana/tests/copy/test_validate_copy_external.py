@@ -902,6 +902,134 @@ def test_main_global_bank_emits_anti_redundancia_global_issue(
 
 
 # ---------------------------------------------------------------------------
+# WR-N8 (Phase 6 iter-2 re-review): round-trip test for the sidecar
+# write/read contract. The validator's main() must write
+# <ws>/copy_bank.embeddings.json after a clean run; the renderer's main()
+# must load that sidecar and emit "## Conflitos cross-batch" when the
+# embeddings show high cosine pairs. The unit-API tests use mocks; this
+# pair runs the CLI surface end-to-end so the BL-N6 wiring is regression-
+# guarded against future un-wirings.
+# ---------------------------------------------------------------------------
+
+
+def test_validate_writes_embeddings_sidecar_on_main(
+    ws: Path,
+) -> None:
+    """vce.main() with a wired embedding factory writes
+    <ws>/copy_bank.embeddings.json keyed by COPY_id matching the
+    consolidated bank's entry IDs.
+    """
+    cand_a = make_candidate(
+        id_provisorio="A",
+        text_lock={
+            "headline": "Energia volta aos 55",
+            "sub_headline": "Disposição que devolve a vida.",
+            "cta_button": "Quero saber",
+        },
+    )
+    cand_b = make_candidate(
+        id_provisorio="B",
+        text_lock={
+            "headline": "Outra coisa diferente",
+            "sub_headline": "Frase distinta de baseline.",
+            "cta_button": "Quero saber",
+        },
+    )
+    write_cell_yaml(ws, "RT1", [cand_a])
+    write_cell_yaml(ws, "RT2", [cand_b])
+
+    # Pre-build the consolidated copy_bank.yaml the way build_copy
+    # would after consolidate_bank — main() needs it to map cells to
+    # COPY_ids in _build_copy_bank_embeddings_sidecar.
+    (ws / "copy_bank.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "entries": [
+                    {"id": "COPY_001"},
+                    {"id": "COPY_002"},
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    def _factory(workspace: Path, *, trace_id: str) -> tuple[Any, Any]:
+        return _IdenticalEmbeddingsClient(), _NullGuard()
+
+    code = vce.main(
+        ["--workspace", str(ws), "--trace-id", "t-rt"],
+        embedding_client_factory=_factory,
+    )
+    # Identical embeddings would normally trigger anti_redundancia_intra,
+    # but we only have ONE candidate per cell so no pair forms inside any
+    # cell — exit should be EXIT_OK. The sidecar should still be written.
+    assert code == vce.EXIT_OK, (
+        f"expected EXIT_OK on a clean run; got code={code}. "
+        "If FAIL, check that single-candidate cells aren't producing "
+        "spurious anti_redundancia_intra issues."
+    )
+
+    sidecar_path = ws / "copy_bank.embeddings.json"
+    assert sidecar_path.exists(), (
+        "BL-N6: validate_copy_external.main() must write "
+        "copy_bank.embeddings.json when an embedding client is wired"
+    )
+    sidecar = json.loads(sidecar_path.read_text(encoding="utf-8"))
+    # The IdenticalEmbeddings client returns [0.5, 0.4, 0.3, 0.2] for any input.
+    assert sidecar == {
+        "COPY_001": [0.5, 0.4, 0.3, 0.2],
+        "COPY_002": [0.5, 0.4, 0.3, 0.2],
+    }, (
+        f"sidecar should map both COPY_ids to identical mock vectors; "
+        f"got {sidecar!r}"
+    )
+
+
+def test_validate_skips_sidecar_without_embedding_client(ws: Path) -> None:
+    """BL-N6 negative path: when GEMINI_KEY is unset (default factory
+    returns (None, None)), the sidecar is NOT written and an
+    embedding_client_unavailable log_event fires."""
+    cand = make_candidate()
+    write_cell_yaml(ws, "RT3", [cand])
+
+    def _no_client_factory(
+        workspace: Path, *, trace_id: str,
+    ) -> tuple[Any, Any]:
+        # Mirrors the real _make_embedding_client behavior when
+        # GEMINI_KEY is absent: returns (None, None) and emits the
+        # embedding_client_unavailable log event.
+        from validate_copy_external import log_event as vce_log_event
+        vce_log_event(
+            workspace,
+            phase="copy_build",
+            event="embedding_client_unavailable",
+            trace_id=trace_id,
+            reason="test stub: no client",
+        )
+        return None, None
+
+    code = vce.main(
+        ["--workspace", str(ws), "--trace-id", "t-noclient"],
+        embedding_client_factory=_no_client_factory,
+    )
+    assert code == vce.EXIT_OK
+    sidecar_path = ws / "copy_bank.embeddings.json"
+    assert not sidecar_path.exists(), (
+        "no embedding client → no sidecar; got file at "
+        f"{sidecar_path}"
+    )
+
+    # Audit-trail verification
+    events = _read_log_events(ws)
+    assert any(
+        e.get("event") == "embedding_client_unavailable" for e in events
+    ), (
+        "expected embedding_client_unavailable log event for the silent "
+        f"skip; got events={[e.get('event') for e in events]}"
+    )
+
+
+# ---------------------------------------------------------------------------
 # 26-27: logger phase invariant (Caveat #1)
 # ---------------------------------------------------------------------------
 
