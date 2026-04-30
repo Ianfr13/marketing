@@ -19,7 +19,7 @@
   - Source: research-agent.spec.md §1–§3; ORCHESTRATION.md §2 Phase 1
 - [ ] **REQ-copy-agent** — copy-writer preenche copy_bank por célula `(persona × hook × framework × formato_familia × placement)` com `rastreabilidade` obrigatória (vocabulario_in tokens + quotes_inspiradoras IDs); auto-validação honesta (mentir = discrepância e re-roda)
   - Source: copy-agent.spec.md §1, §3, §5; ORCHESTRATION.md §2 Phase 3a
-- [ ] **REQ-design-agent** — design-writer emite `color_lock` + `typography` (descritiva) + `visual_anchors` por `(formato × hook × copy_id)` — NÃO por placement (P0.6/D-026); composição vem determinística do format schema
+- [x] **REQ-design-agent** — design-writer emite `color_lock` + `typography` (descritiva) + `visual_anchors` por `(formato × hook × copy_id)` — NÃO por placement (P0.6/D-026); composição vem determinística do format schema
   - Source: design-agent.spec.md §1, §3, §5; DESIGN.md §0.4 P0.6
 
 ### Schema & Validação
@@ -123,7 +123,7 @@ Mapeamento gerado durante criação do roadmap (2026-04-29). Cada REQ mapeia par
 | REQ-secrets-management | Phase 5 | Complete (2026-04-29, Plan 05-01) |
 | REQ-copy-agent | Phase 6 | Pending |
 | REQ-orchestration-prompt-injection | Phase 6 | Pending |
-| REQ-design-agent | Phase 7 | Pending |
+| REQ-design-agent | Phase 7 | Complete |
 | REQ-skill-subcommands | Phase 8 | Pending |
 | REQ-orchestration-DAG | Phase 8 | Pending |
 | REQ-orchestration-fallback | Phase 8 | Pending |

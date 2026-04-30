@@ -23,7 +23,7 @@ restam para esta milestone.
 - [x] **Phase 4: Pipeline Hardening (Fatia 1.5)** - 4 CRITICAL + 8 HIGH issues from 3 deep CLI reviews + schema strictness round 2 — 160 → 166+ tests
 - [x] **Phase 5: voice-researcher subagent** - Apify scrape + Gemini classify + 7 outputs (voz_cliente, objecoes, vocabulario, etc.) + LGPD strip
 - [x] **Phase 6: copy-writer subagent** - Emit copy_bank.yaml per matrix cell with rastreabilidade obrigatória + ASCII review mockups + prompt-injection defense
-- [ ] **Phase 7: design-writer subagent** - Emit color_lock + typography + visual_anchors per (formato × hook × copy_id) — NOT per placement (P0.6/D-026)
+- [x] **Phase 7: design-writer subagent** - Emit color_lock + typography + visual_anchors per (formato × hook × copy_id) — NOT per placement (P0.6/D-026)
 - [ ] **Phase 8: End-to-end orchestration** - Wire 3 subagents into ORCHESTRATION.md DAG; expose 8 skill subcommands; replace fixtures with real subagent outputs
 - [ ] **Phase 9: End-to-end validation** - Execute success metric: 1 campanha (ômega-3) × 50 conceitos × 4 placements = 200 PNGs validados, custo dentro do hard cap
 
@@ -204,7 +204,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 4. Pipeline Hardening | 0/0 | Landed pre-roadmap | 2026-04-29 (commit c74d0c1) |
 | 5. voice-researcher subagent | 0/9 | Not started | - |
 | 6. copy-writer subagent | 0/TBD | Not started | - |
-| 7. design-writer subagent | 0/TBD | Not started | - |
+| 7. design-writer subagent | 11/11 | Complete | 2026-04-30 |
 | 8. End-to-end orchestration | 0/TBD | Not started | - |
 | 9. End-to-end validation | 0/TBD | Not started | - |
 
