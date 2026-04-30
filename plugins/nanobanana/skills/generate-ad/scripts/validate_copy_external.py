@@ -702,7 +702,14 @@ def validate_copy_external(
                 candidates, embeddings_by_idx=embeddings_by_idx,
             )
             # M-3 fix: stamp cell_id on every issue so finalize can route retries.
-            cell_issues = [replace(i, cell_id=cell_id) for i in cell_issues]
+            # WR-04 (Phase 6 review): only overwrite when the issue carries
+            # the empty-string default. A future check that stamps a
+            # non-empty cell_id (e.g. '*' to mean campaign-level) would
+            # otherwise be silently rewritten.
+            cell_issues = [
+                replace(i, cell_id=cell_id) if i.cell_id == "" else i
+                for i in cell_issues
+            ]
             for issue in cell_issues:
                 _emit_issue_event(workspace, trace_id, issue)
             issues.extend(cell_issues)

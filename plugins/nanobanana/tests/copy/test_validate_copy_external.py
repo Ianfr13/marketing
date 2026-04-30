@@ -614,6 +614,36 @@ def test_issue_carries_cell_id(ws: Path) -> None:
         )
 
 
+def test_cell_id_stamp_preserves_pre_stamped_value(
+    ws: Path, monkeypatch
+) -> None:
+    """WR-04 (Phase 6 review): the cell_id stamp must NOT overwrite an
+    Issue that already carries a non-empty cell_id (e.g. a future
+    cross-cell check returning cell_id='*' for campaign-level)."""
+    sentinel = "*"
+
+    def _spy_check(candidates, *, embeddings_by_idx=None):
+        return [
+            vce.Issue(
+                check="cross_cell_demo",
+                severity="warn",
+                message="campaign-level signal",
+                cell_id=sentinel,
+            )
+        ]
+
+    monkeypatch.setattr(vce, "_check_anti_redundancia_intra", _spy_check)
+    cand = make_candidate()
+    write_cell_yaml(ws, "WR4", [cand])
+    issues, _ = vce.validate_copy_external(ws)
+    cross = [i for i in issues if i.check == "cross_cell_demo"]
+    assert cross, "stub must produce its issue"
+    assert all(i.cell_id == sentinel for i in cross), (
+        f"pre-stamped cell_id={sentinel!r} must survive the post-loop "
+        f"replace; got {[i.cell_id for i in cross]}"
+    )
+
+
 def test_stats_cells_failed_sorted_unique(ws: Path) -> None:
     """M-3: stats.cells_failed is sorted, unique, contains only fail-cells."""
     cell_a = [
