@@ -761,7 +761,11 @@ def _load_yaml_file(path: Path | None) -> Any:
         return None
 
 
-def _autodiscover_produto(workspace: Path) -> dict | None:
+def _autodiscover_produto(
+    workspace: Path,
+    *,
+    trace_id: str | None = None,
+) -> dict | None:
     """BL-03: pick up ``produto`` from canonical workspace locations.
 
     Search order:
@@ -769,7 +773,18 @@ def _autodiscover_produto(workspace: Path) -> dict | None:
       2. <ws>/research/briefing-suggestions.yaml#/produto
 
     Returns the produto dict, or None if no source carries one.
+
+    WR-N3 (Phase 6 re-review): when a candidate file was found and parsed
+    successfully but yielded no usable ``produto`` dict, emit a
+    ``produto_autodiscover_empty`` log event so operators see the silent
+    fallback to baseline-only ``claims_proibidos`` in the audit trail.
+    Phase-5 ``briefing-suggestions.yaml`` does not currently carry a
+    top-level ``produto`` key, so this event fires on every vanilla run
+    until the operator wires the field — which is the explicit signal
+    we want.
     """
+    found_but_empty: list[str] = []
+
     briefing_json = workspace / "research" / "briefing.json"
     if briefing_json.exists():
         try:
@@ -777,6 +792,7 @@ def _autodiscover_produto(workspace: Path) -> dict | None:
             produto = data.get("produto")
             if isinstance(produto, dict):
                 return produto
+            found_but_empty.append(str(briefing_json))
         except (OSError, json.JSONDecodeError):
             pass
 
@@ -787,8 +803,18 @@ def _autodiscover_produto(workspace: Path) -> dict | None:
             produto = data.get("produto")
             if isinstance(produto, dict):
                 return produto
+            found_but_empty.append(str(bs_yaml))
         except (OSError, yaml.YAMLError):
             pass
+
+    if found_but_empty:
+        log_event(
+            workspace,
+            phase="copy_build",
+            event="produto_autodiscover_empty",
+            trace_id=trace_id or "copy-validate",
+            paths=found_but_empty,
+        )
     return None
 
 
@@ -854,7 +880,9 @@ def main(argv: list[str] | None = None) -> int:
         if isinstance(produto_loaded, dict):
             produto = produto_loaded
     if produto is None:
-        produto = _autodiscover_produto(args.workspace)
+        produto = _autodiscover_produto(
+            args.workspace, trace_id=args.trace_id,
+        )
 
     global_bank: list[dict] | None = None
     if args.global_bank is not None:

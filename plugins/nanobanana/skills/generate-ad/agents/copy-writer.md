@@ -70,6 +70,14 @@ produto:
   identidade, visual, paleta, tipografia, compliance
   # claims_proibidos é HARD CONSTRAINT — você não emite copy com termos desta lista
   # baseline HARDCODED_BLACKLIST_BR é sempre incluída (mesmo se operador omitir)
+  #
+  # WR-N3 (Phase 6 re-review): on-disk shape que o validator lê
+  # (validate_copy_external._autodiscover_produto) requer um TOP-LEVEL
+  # `produto:` em briefing.json OU briefing-suggestions.yaml — caminho
+  # nested (ex.: briefing.produto) NÃO é discoverable. Operador que
+  # restruturar o briefing precisa passar --produto explícito ao validator,
+  # caso contrário claims_proibidos cai pra baseline-only e o evento
+  # `produto_autodiscover_empty` aparece nos logs.
 
 briefing:
   funil, publico, posicionamento, oferta, prova_social, placements, tom
