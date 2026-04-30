@@ -893,6 +893,8 @@ def _autodiscover_global_bank(
 def _resolve_global_bank_sidecar(
     workspace: Path,
     explicit_path: Path | None,
+    *,
+    trace_id: str | None = None,
 ) -> dict[str, list[float]] | None:
     """BL-N1: resolve ``<global_bank_path>.embeddings.json`` sidecar.
 
@@ -902,8 +904,17 @@ def _resolve_global_bank_sidecar(
       3. ``<ws>/copy_bank_global.yaml.embeddings.json``.
 
     Returns the parsed ``{copy_id: vector}`` map, or ``None`` if no sidecar
-    is found / readable. Logs nothing — sidecar absence is normal for
-    fresh runs without prior consolidated banks.
+    is found / readable. Logs nothing for the no-sidecar case — sidecar
+    absence is normal for fresh runs without prior consolidated banks.
+
+    WR-N12 (Phase 6 iter-3): the explicit-path branch derives a Path from
+    external input (``--global-bank`` argv string). When the resolved
+    sidecar lands outside ``workspace`` it is silently dropped from the
+    candidate list (a ``global_bank_sidecar_outside_workspace`` log_event
+    captures the skip for the audit trail). The two workspace-rooted
+    candidates are inherently contained and need no extra check. Mirrors
+    the ``assert_contained`` idiom already used in ``run_tasks.py``,
+    ``build_copy._run_bootstrap`` and ``build_copy._default_validator``.
     """
     candidates: list[Path] = []
     if explicit_path is not None:
@@ -912,7 +923,29 @@ def _resolve_global_bank_sidecar(
         # by coincidence (the new "suffix" started with the original) but
         # obscured intent and broke subtly on path-strings with mid-component
         # dots. Collapse to one unconditional form.
-        candidates.append(Path(str(explicit_path) + ".embeddings.json"))
+        derived = Path(str(explicit_path) + ".embeddings.json")
+        # WR-N12: assert containment under workspace before adding to the
+        # candidate list. Mirrors the ``lib.validation.assert_contained``
+        # idiom used in run_tasks.py:79-80 (assert_contained for copy_bank_path
+        # / design_bank_path) and build_copy.py:470 (assert_contained for
+        # cell_briefing_path); inlined here to avoid pulling
+        # ``lib.validation`` (which transitively imports
+        # ``jsonschema.Draft202012Validator`` and breaks test collection on
+        # jsonschema<4) into the validator's import surface.
+        derived_resolved = derived.resolve()
+        workspace_resolved = workspace.resolve()
+        try:
+            derived_resolved.relative_to(workspace_resolved)
+        except ValueError:
+            log_event(
+                workspace,
+                phase="copy_build",
+                event="global_bank_sidecar_outside_workspace",
+                trace_id=trace_id or "copy-validate",
+                path=str(derived_resolved),
+            )
+        else:
+            candidates.append(derived_resolved)
     candidates.append(
         workspace / "references" / "copy_bank_global.yaml.embeddings.json"
     )
@@ -1159,7 +1192,7 @@ def main(
     # from a sidecar. Resolve <global_bank_path>.embeddings.json (or the
     # ws-level convention) into the kwarg passed to the validator.
     global_embeddings_by_id = _resolve_global_bank_sidecar(
-        args.workspace, args.global_bank,
+        args.workspace, args.global_bank, trace_id=args.trace_id,
     )
 
     # BL-N6 (Phase 6 iter-2 re-review): construct a real embedding client +
