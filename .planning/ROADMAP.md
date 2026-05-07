@@ -200,8 +200,8 @@ Plans:
   6. Suite pytest sem regressões; full suite (~1373) continua verde
 **Plans**: 5 plans
 Plans:
-- [ ] 05.1-01-PLAN.md — lib/pii_filter.py BL-01 fix (regex hardening + regression tests)
-- [ ] 05.1-02-PLAN.md — lib/research_sources.py + scripts/research_voice.py BL-02 fix (server-side cost derivation)
+- [x] 05.1-01-PLAN.md — lib/pii_filter.py BL-01 fix (regex hardening + regression tests)
+- [x] 05.1-02-PLAN.md — lib/research_sources.py + scripts/research_voice.py BL-02 fix (server-side cost derivation)
 - [ ] 05.1-03-PLAN.md — scripts/run_research_agent.py status transition + trace_id_root-derived default
 - [ ] 05.1-04-PLAN.md — 05-REVIEW-FIX.md authoring (cumulative cross-ref of all 15 findings)
 - [ ] 05.1-05-PLAN.md — 05-VERIFICATION.md authoring (status: passed, 6/6 criteria, full suite evidence)

@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: ready_to_plan
-stopped_at: Phase 8 (end-to-end orchestration) LANDED 2026-04-30 — 3/3 plans complete, 25 orchestration tests + 1373 full nanobanana tests passing. Ready for `/gsd-plan-phase 9` (end-to-end validation).
-last_updated: "2026-04-30T23:13:46.000Z"
-last_activity: 2026-04-30 — Phase 8 verified (6/6 ROADMAP criteria, 25/25 orchestration tests, 1373/1373 nanobanana tests); ready for Phase 9 plan
+status: planning
+stopped_at: Phase 8 verified and marked complete; ready to invoke `/gsd-plan-phase 9` for end-to-end validation.
+last_updated: "2026-05-07T13:25:46.980Z"
+last_activity: 2026-04-30
 progress:
-  total_phases: 9
-  completed_phases: 8
-  total_plans: 33
-  completed_plans: 33
-  percent: 89
+  total_phases: 13
+  completed_phases: 4
+  total_plans: 38
+  completed_plans: 35
+  percent: 92
 ---
 
 # Project State
@@ -69,6 +69,7 @@ Recent operator-locked decisions affecting current work:
 - D-023 (all phases): Plugin Claude Code, NÃO Anthropic API standalone — Anthropic absorvido pelo Pro/Max
 - D-026 (Phase 7): design-writer 500 → 130 invocações (uma por formato × hook × copy_id, não por placement)
 - D-050 (cost): Cost baseline para planning = ORCHESTRATION.md §3 ($66 copy / $150 design / $241 total); reduções via cache medidas pós-implementação
+- [Phase ?]: BL-02 fechado: cost Apify derivado server-side de RATE_USD_PER_UNIT × len(items) — Bypass do hard cap por actor mock/comprometido foi eliminado; actor reply é advisory-only
 
 ### Pending Todos
 
@@ -92,6 +93,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-30 (Phase 8 autonomous execution)
+Last session: 2026-05-07T13:25:35.834Z
 Stopped at: Phase 8 verified and marked complete; ready to invoke `/gsd-plan-phase 9` for end-to-end validation.
-Resume file: None; continue from Phase 9 planning.
+Resume file: None
