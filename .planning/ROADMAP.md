@@ -391,7 +391,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 5.1 → 6 → 7 �
 | 8.5. pesquisar robustness (INSERTED 2026-05-07) | 0/5 | Not started | - |
 | 8.6. google-genai SDK sweep (INSERTED 2026-05-07) | 0/1 | Not started | - |
 | 8.7. prompt_builder substitution (INSERTED 2026-05-07) | 3/3 | Complete | 2026-05-07 |
-| 8.8. format hex placeholderize (INSERTED 2026-05-07) | 1/3 | In Progress | - |
+| 8.8. format hex placeholderize (INSERTED 2026-05-07) | 2/3 | In Progress|  |
 | 9. End-to-end validation | 0/TBD | Not started | - |
 
 > Phases 1–4 are pre-existing implementations landed before this roadmap was synthesized.
