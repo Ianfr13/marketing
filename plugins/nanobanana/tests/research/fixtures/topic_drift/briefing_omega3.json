@@ -1,0 +1,20 @@
+{
+  "nicho": "ômega-3 / suplementação para idosos",
+  "produto": {
+    "nome": "ômega-3 Douravita 1000mg EPA+DHA",
+    "categoria": "suplemento",
+    "marca": "Douravita"
+  },
+  "publico_alvo": "brasileiros 55+ com colesterol alto, hipertensão ou interesse em longevidade cardiovascular",
+  "concorrentes_conhecidos": {
+    "diretos": ["Vitafor", "Essential Nutrition"],
+    "importados": ["Nordic Naturals"]
+  },
+  "idiomas": ["pt-BR"],
+  "profundidade": "standard",
+  "campanha_slug": "omega3-douravita-2026-05-07",
+  "defaults": {
+    "relevance_floor": "0.50",
+    "topic_drift_max_pct": "40"
+  }
+}

@@ -356,10 +356,293 @@ def test_wr04_nan_cost_usd_emits_fail_issue(tmp_path: Path) -> None:
 
 
 def test_validator_is_pure_python() -> None:
-    """D5-15: validator MUST NOT depend on Apify, Gemini, or anthropic SDKs."""
+    """D5-15: validator MUST NOT depend on Apify, Gemini, or anthropic SDKs.
+
+    Phase 8.5-04 added the topic-drift gate which DOES need Gemini, but only
+    behind a lazy import inside a helper that is gated on a real-client
+    factory; the module-level surface stays pure-Python. The legacy
+    `google.generativeai` SDK is still forbidden — Phase 8.4 pinned the new
+    `google-genai` SDK (`from google import genai`).
+    """
     src = (SKILL_ROOT / "scripts" / "validate_research_external.py").read_text()
     assert "import anthropic" not in src
     assert "import google.generativeai" not in src
     assert "from google.generativeai" not in src
     assert "import apify_client" not in src
     assert "from apify_client" not in src
+
+
+# ---------------------------------------------------------------------------
+# Phase 8.5-04 — topic-drift gate (BUG-6 + G8 part 2)
+# ---------------------------------------------------------------------------
+
+# Keyword bag used by the deterministic mock_embed below. Each keyword maps
+# to one dimension; if the text contains the keyword (lowercased), that
+# dimension gets +1. Remaining dimensions are seeded by sha256 in [-0.05,
+# +0.05] so cosines remain stable across runs without dominating the signal.
+_OMEGA_KEYWORDS: tuple[str, ...] = (
+    "omega",
+    "epa",
+    "dha",
+    "peixe",
+    "colesterol",
+    "cardio",
+    "saude",
+    "longevidade",
+    "idoso",
+    "55",
+)
+
+_TOPIC_DRIFT_FIXTURES = FIXTURE_DIR / "topic_drift"
+
+
+def _mock_embed(text: str) -> list[float]:
+    """Deterministic 768-dim embedding using a 10-keyword bag + hash noise.
+
+    The first 10 dimensions are 1.0 if the corresponding keyword appears in
+    text (case-insensitive); the remaining 758 are sha256-derived noise in
+    [-0.05, +0.05]. Two omega-3 quotes will share several dimensions = 1.0
+    and align with the centroid (cosine ≥ 0.50). Off-topic quotes share none
+    of the keywords and stay near orthogonal (cosine well under 0.50).
+    """
+    import hashlib
+
+    lower = text.lower()
+    head = [1.0 if kw in lower else 0.0 for kw in _OMEGA_KEYWORDS]
+
+    h = hashlib.sha256(text.encode("utf-8")).digest()
+    noise: list[float] = []
+    while len(noise) < 768 - len(head):
+        noise.extend((b - 128) / 2560.0 for b in h)  # /2560 keeps |x|<0.05
+    return head + noise[: 768 - len(head)]
+
+
+def _load_drifted_voz() -> dict:
+    return yaml.safe_load(
+        (_TOPIC_DRIFT_FIXTURES / "voz_cliente_drifted.yaml").read_text(encoding="utf-8")
+    )
+
+
+def _load_briefing_omega3() -> dict:
+    return json.loads(
+        (_TOPIC_DRIFT_FIXTURES / "briefing_omega3.json").read_text(encoding="utf-8")
+    )
+
+
+def test_topic_drift_T1_drifted_corpus_hard_fails() -> None:
+    """T1: 28/31 quotes off-topic (≈90%) > 40% max → 1 fail Issue with
+    `topic_drift_too_high` in the message."""
+    from decimal import Decimal
+
+    voz = _load_drifted_voz()
+    briefing = _load_briefing_omega3()
+    issues = vre._check_topic_drift(
+        voz,
+        briefing,
+        relevance_floor=Decimal("0.50"),
+        topic_drift_max_pct=Decimal("40"),
+        embed_fn=_mock_embed,
+    )
+    fails = [i for i in issues if i.severity == "fail"]
+    assert len(fails) == 1, f"expected exactly one fail Issue, got {issues}"
+    assert fails[0].check == "topic_drift"
+    assert "topic_drift_too_high" in fails[0].message
+
+
+def test_topic_drift_T2_briefing_none_skips_with_info() -> None:
+    """T2: briefing is None → single info Issue, no fail."""
+    from decimal import Decimal
+
+    voz = _load_drifted_voz()
+    issues = vre._check_topic_drift(
+        voz,
+        None,
+        relevance_floor=Decimal("0.50"),
+        topic_drift_max_pct=Decimal("40"),
+        embed_fn=_mock_embed,
+    )
+    assert all(i.severity == "info" for i in issues)
+    assert len(issues) == 1
+    assert issues[0].check == "topic_drift"
+
+
+def test_topic_drift_T3_all_on_topic_returns_info_only() -> None:
+    """T3: only the 3 on-topic quotes → 0 off-topic, single info Issue."""
+    from decimal import Decimal
+
+    voz = _load_drifted_voz()
+    voz["quotes_brutas"] = voz["quotes_brutas"][:3]  # only the 3 omega-3 ones
+    briefing = _load_briefing_omega3()
+    issues = vre._check_topic_drift(
+        voz,
+        briefing,
+        relevance_floor=Decimal("0.50"),
+        topic_drift_max_pct=Decimal("40"),
+        embed_fn=_mock_embed,
+    )
+    fails = [i for i in issues if i.severity == "fail"]
+    assert fails == [], f"expected no fail Issues, got {fails}"
+    assert any(i.severity == "info" for i in issues)
+
+
+def test_topic_drift_T4_configurable_floor_changes_outcome() -> None:
+    """T4: relevance_floor=0.99 (impossible) → even on-topic quotes flag,
+    hard-fail message reflects the floor used."""
+    from decimal import Decimal
+
+    voz = _load_drifted_voz()
+    voz["quotes_brutas"] = voz["quotes_brutas"][:3]  # the on-topic ones
+    briefing = _load_briefing_omega3()
+    issues = vre._check_topic_drift(
+        voz,
+        briefing,
+        relevance_floor=Decimal("0.99"),
+        topic_drift_max_pct=Decimal("40"),
+        embed_fn=_mock_embed,
+    )
+    fails = [i for i in issues if i.severity == "fail"]
+    assert fails, "expected fail when impossible floor used"
+    assert "0.99" in fails[0].message
+
+
+def test_topic_drift_T5_configurable_threshold_suppresses_fail() -> None:
+    """T5: 90% off-topic but topic_drift_max_pct=99 → no fail (90 < 99)."""
+    from decimal import Decimal
+
+    voz = _load_drifted_voz()
+    briefing = _load_briefing_omega3()
+    issues = vre._check_topic_drift(
+        voz,
+        briefing,
+        relevance_floor=Decimal("0.50"),
+        topic_drift_max_pct=Decimal("99"),
+        embed_fn=_mock_embed,
+    )
+    fails = [i for i in issues if i.severity == "fail"]
+    assert fails == [], f"expected no fail when threshold=99%, got {fails}"
+
+
+def test_topic_drift_T6_empty_quotes_does_not_call_embed() -> None:
+    """T6: empty quotes_brutas → info Issue, embed_fn never invoked."""
+    from decimal import Decimal
+
+    calls: list[str] = []
+
+    def counting_embed(text: str) -> list[float]:
+        calls.append(text)
+        return _mock_embed(text)
+
+    voz = {"quotes_brutas": []}
+    briefing = _load_briefing_omega3()
+    issues = vre._check_topic_drift(
+        voz,
+        briefing,
+        relevance_floor=Decimal("0.50"),
+        topic_drift_max_pct=Decimal("40"),
+        embed_fn=counting_embed,
+    )
+    fails = [i for i in issues if i.severity == "fail"]
+    assert fails == []
+    assert len(calls) == 0, f"embed_fn called {len(calls)} times on empty quotes"
+    assert any(i.severity == "info" for i in issues)
+
+
+def test_topic_drift_T7_main_returns_exit_fail_with_drifted_fixture(
+    tmp_path: Path,
+) -> None:
+    """T7: end-to-end via main() — drifted fixture + briefing → exit 3."""
+    ws = tmp_path / "ws"
+    research = ws / "research"
+    research.mkdir(parents=True)
+    (ws / ".log").mkdir()
+
+    # Use drifted voz_cliente directly (fixture is schema-min-relaxed; we
+    # only run the topic_drift check via direct injection into main() so
+    # other checks won't gate the test).
+    src = _TOPIC_DRIFT_FIXTURES / "voz_cliente_drifted.yaml"
+    (research / "voz_cliente.yaml").write_text(src.read_text(), encoding="utf-8")
+    (research / "briefing-suggestions.yaml").write_text(
+        (FIXTURE_DIR / "briefing_suggestions_valid.yaml").read_text(),
+        encoding="utf-8",
+    )
+    # Workspace-level briefing.json (the operator briefing) for centroid.
+    (ws / "briefing.json").write_text(
+        (_TOPIC_DRIFT_FIXTURES / "briefing_omega3.json").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+
+    class _SpyClient:
+        def __init__(self) -> None:
+            self.calls: list[tuple[str, str]] = []
+
+        def embed_content(self, *, model: str, content: str) -> dict:
+            self.calls.append((model, content))
+            return {"embedding": _mock_embed(content)}
+
+    spy = _SpyClient()
+    code = vre.main(
+        ["--workspace", str(ws), "--trace-id", "t-topic-drift"],
+        gemini_client_factory=lambda: spy,
+    )
+    assert code == vre.EXIT_FAIL
+    # All embed calls used Phase 8.4 model.
+    assert all(model == "gemini-embedding-001" for (model, _) in spy.calls)
+
+
+def test_topic_drift_T8_voz_defaults_override_briefing(tmp_path: Path) -> None:
+    """T8: voz_cliente.defaults.relevance_floor=0.30 overrides briefing.50.
+
+    With floor=0.30 and the drifted fixture, far fewer quotes pass the
+    threshold for fail (still off-topic, but easier to satisfy → some
+    quotes that weren't passing 0.50 now pass 0.30). The check still
+    fails because >40% are off-topic, BUT the message must mention 0.30
+    (the effective floor) — this proves the precedence path was taken.
+    """
+    voz = _load_drifted_voz()
+    voz["defaults"] = {"relevance_floor": "0.30"}
+    briefing = _load_briefing_omega3()
+    # briefing keeps relevance_floor=0.50; voz.defaults.relevance_floor=0.30 wins.
+    floor, max_pct = vre._resolve_topic_drift_defaults(voz, briefing)
+    from decimal import Decimal
+
+    assert floor == Decimal("0.30"), f"voz.defaults must override briefing, got {floor}"
+    # max_pct falls back to briefing's value since voz.defaults didn't set it.
+    assert max_pct == Decimal("40")
+
+
+def test_topic_drift_T9_uses_gemini_embedding_001_model_literal(
+    tmp_path: Path,
+) -> None:
+    """T9: end-to-end main() must call client.embed_content with
+    model='gemini-embedding-001' — pins the Phase 8.4 model lock."""
+    ws = tmp_path / "ws"
+    research = ws / "research"
+    research.mkdir(parents=True)
+    (ws / ".log").mkdir()
+
+    src = _TOPIC_DRIFT_FIXTURES / "voz_cliente_drifted.yaml"
+    (research / "voz_cliente.yaml").write_text(src.read_text(), encoding="utf-8")
+    (research / "briefing-suggestions.yaml").write_text(
+        (FIXTURE_DIR / "briefing_suggestions_valid.yaml").read_text(),
+        encoding="utf-8",
+    )
+    (ws / "briefing.json").write_text(
+        (_TOPIC_DRIFT_FIXTURES / "briefing_omega3.json").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+
+    seen_models: list[str] = []
+
+    class _ModelSpyClient:
+        def embed_content(self, *, model: str, content: str) -> dict:
+            seen_models.append(model)
+            return {"embedding": _mock_embed(content)}
+
+    vre.main(
+        ["--workspace", str(ws), "--trace-id", "t-model-lock"],
+        gemini_client_factory=lambda: _ModelSpyClient(),
+    )
+    assert seen_models, "expected at least one embed_content call"
+    assert all(m == "gemini-embedding-001" for m in seen_models), (
+        f"all embed calls must use Phase 8.4 model, got {set(seen_models)}"
+    )

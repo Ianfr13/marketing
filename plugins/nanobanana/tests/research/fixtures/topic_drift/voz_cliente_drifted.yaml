@@ -1,0 +1,364 @@
+# Drifted voz_cliente fixture for Phase 8.5-04 (BUG-6 + G8 part 2 regression).
+# Derived from real Apify Reddit dataset gC8VH2zW37gWcClGw (Phase 9 dry-run,
+# 2026-05-07). Original split: 31 items, 3 mention omega/EPA/DHA, 28 are
+# off-topic completely (r/desabafos, r/cachorros, r/conselhodecarreira,
+# r/saopaulo, r/farialima, r/CentralDosAchados, r/ComentariosMelhores).
+# All quotes are PT-BR (langdetect passes) so the topic-drift gate is the
+# ONLY line of defense.
+research_run_id: VR-2026-05-07-omega3-drifted
+research_data: '2026-05-07'
+pipeline_version: '1.0'
+cache_safe: false
+fontes_pesquisadas:
+- canal: reddit
+  apify_actor: trudax/reddit-scraper-lite
+  run_id: gC8VH2zW37gWcClGw
+  n_brutos: 31
+  n_aceitos: 31
+  data: '2026-05-07T14:00:00Z'
+  cost_usd: 0.30
+  n_quotes_removidas_lgpd: 0
+quotes_brutas:
+# --- 3 ON-TOPIC (omega-3 / EPA / DHA / colesterol cardiovascular) ---
+- id: Q001
+  texto: comecei a tomar omega 3 EPA DHA depois que meu colesterol subiu e meu cardio melhorou bastante em poucos meses
+  autor_origem: user_hash_0001
+  contexto: reddit_thread_omega3_pt
+  sentimento: dor
+  tags: [omega, cardio, colesterol]
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 18
+  score_qualidade: 0.62
+  url_original: https://reddit.com/r/Suplementacao/omega3
+- id: Q002
+  texto: meu medico recomendou omega 3 oleo de peixe para a saude cardiovascular e longevidade depois dos 55 anos
+  autor_origem: user_hash_0002
+  contexto: reddit_thread_omega3_pt
+  sentimento: dor
+  tags: [omega, peixe, idoso]
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 22
+  score_qualidade: 0.68
+  url_original: https://reddit.com/r/SaudeBrasil/omega
+- id: Q003
+  texto: tomo capsula de omega 3 com EPA e DHA todos os dias pela saude do coracao e cerebro na velhice
+  autor_origem: user_hash_0003
+  contexto: reddit_thread_omega3_pt
+  sentimento: dor
+  tags: [omega, longevidade]
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 15
+  score_qualidade: 0.58
+  url_original: https://reddit.com/r/longevidade/omega
+# --- 28 OFF-TOPIC (PT-BR but unrelated subreddits) ---
+- id: Q004
+  texto: estou completamente desabafando aqui porque ninguem me entende e a vida ta dificil demais
+  autor_origem: user_hash_0004
+  contexto: r/desabafos
+  sentimento: dor
+  tags: [desabafo]
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 5
+  score_qualidade: 0.41
+  url_original: https://reddit.com/r/desabafos/01
+- id: Q005
+  texto: meu cachorro ta com problema de pele e o veterinario nao sabe o que fazer alguem ja passou por isso
+  autor_origem: user_hash_0005
+  contexto: r/cachorros
+  sentimento: dor
+  tags: [pet]
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 8
+  score_qualidade: 0.42
+  url_original: https://reddit.com/r/cachorros/01
+- id: Q006
+  texto: vaga PJ de 2500 reais sem registro alguem realmente aceita esse tipo de proposta hoje em dia
+  autor_origem: user_hash_0006
+  contexto: r/conselhodecarreira
+  sentimento: dor
+  tags: [carreira, vaga]
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 4
+  score_qualidade: 0.38
+  url_original: https://reddit.com/r/conselhodecarreira/01
+- id: Q007
+  texto: alguem sabe qual a melhor escola particular em sao paulo zona sul para meu filho de 8 anos
+  autor_origem: user_hash_0007
+  contexto: r/saopaulo
+  sentimento: dor
+  tags: [escola]
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 6
+  score_qualidade: 0.40
+  url_original: https://reddit.com/r/saopaulo/01
+- id: Q008
+  texto: relogio de luxo na faria lima vale a pena ou e so ostentacao para impressionar colegas
+  autor_origem: user_hash_0008
+  contexto: r/farialima
+  sentimento: dor
+  tags: [relogio]
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 12
+  score_qualidade: 0.44
+  url_original: https://reddit.com/r/farialima/01
+- id: Q009
+  texto: perdi minha bota feminina de couro marrom no shopping ontem alguem viu por favor avisa
+  autor_origem: user_hash_0009
+  contexto: r/CentralDosAchados
+  sentimento: dor
+  tags: [achados]
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 2
+  score_qualidade: 0.36
+  url_original: https://reddit.com/r/CentralDosAchados/01
+- id: Q010
+  texto: comentario meta sobre como o reddit brasileiro esta degradando a qualidade dos posts ultimamente
+  autor_origem: user_hash_0010
+  contexto: r/ComentariosMelhores
+  sentimento: dor
+  tags: [meta]
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 7
+  score_qualidade: 0.41
+  url_original: https://reddit.com/r/ComentariosMelhores/01
+- id: Q011
+  texto: ninguem aguenta mais a rotina de trabalho remoto sem nenhuma vida social para distrair a cabeca
+  autor_origem: user_hash_0011
+  contexto: r/desabafos
+  sentimento: dor
+  tags: [desabafo]
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 9
+  score_qualidade: 0.43
+  url_original: https://reddit.com/r/desabafos/02
+- id: Q012
+  texto: minha gata vomitou racao premium tres vezes essa semana o que pode ser veterinario abre amanha
+  autor_origem: user_hash_0012
+  contexto: r/ApoioVet
+  sentimento: dor
+  tags: [pet]
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 5
+  score_qualidade: 0.40
+  url_original: https://reddit.com/r/ApoioVet/01
+- id: Q013
+  texto: empresa quer pagar como PJ mas exige horario fixo CLT disfarcado e ainda quer dedicacao exclusiva
+  autor_origem: user_hash_0013
+  contexto: r/conselhodecarreira
+  sentimento: dor
+  tags: [carreira]
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 11
+  score_qualidade: 0.45
+  url_original: https://reddit.com/r/conselhodecarreira/02
+- id: Q014
+  texto: como faco para mudar de area sem comecar do zero salarial alguem ja passou por isso recentemente
+  autor_origem: user_hash_0014
+  contexto: r/conselhodecarreira
+  sentimento: dor
+  tags: [carreira]
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 13
+  score_qualidade: 0.46
+  url_original: https://reddit.com/r/conselhodecarreira/03
+- id: Q015
+  texto: minha dor nas costas piorou depois que comecei home office e nao tenho cadeira ergonomica
+  autor_origem: user_hash_0015
+  contexto: r/desabafos
+  sentimento: dor
+  tags: [costas]
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 8
+  score_qualidade: 0.42
+  url_original: https://reddit.com/r/desabafos/03
+- id: Q016
+  texto: dor de cabeca cronica ja faz tres meses que nao passa o que fazer alguem indica neurologista bom
+  autor_origem: user_hash_0016
+  contexto: r/desabafos
+  sentimento: dor
+  tags: [cabeca]
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 10
+  score_qualidade: 0.44
+  url_original: https://reddit.com/r/desabafos/04
+- id: Q017
+  texto: depois de cinco anos no mesmo emprego decidi pedir demissao sem ter outro garantido foi acertado
+  autor_origem: user_hash_0017
+  contexto: r/conselhodecarreira
+  sentimento: dor
+  tags: [carreira]
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 14
+  score_qualidade: 0.47
+  url_original: https://reddit.com/r/conselhodecarreira/04
+- id: Q018
+  texto: filho adolescente de 16 anos quer largar a escola e nao sei mais o que falar em casa
+  autor_origem: user_hash_0018
+  contexto: r/saopaulo
+  sentimento: dor
+  tags: [familia]
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 11
+  score_qualidade: 0.45
+  url_original: https://reddit.com/r/saopaulo/02
+- id: Q019
+  texto: condominio do meu predio aumentou trinta porcento esse ano e a sindica nao explica para onde vai o dinheiro
+  autor_origem: user_hash_0019
+  contexto: r/saopaulo
+  sentimento: dor
+  tags: [condominio]
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 9
+  score_qualidade: 0.43
+  url_original: https://reddit.com/r/saopaulo/03
+- id: Q020
+  texto: tenis novo de corrida deu bolha no calcanhar logo na primeira semana arrependimento total da compra
+  autor_origem: user_hash_0020
+  contexto: r/CentralDosAchados
+  sentimento: dor
+  tags: [tenis]
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 6
+  score_qualidade: 0.41
+  url_original: https://reddit.com/r/CentralDosAchados/02
+- id: Q021
+  texto: lupa do iphone nao funciona direito desde a ultima atualizacao alguem teve esse problema tambem agora
+  autor_origem: user_hash_0021
+  contexto: r/ComentariosMelhores
+  sentimento: dor
+  tags: [tech]
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 4
+  score_qualidade: 0.39
+  url_original: https://reddit.com/r/ComentariosMelhores/02
+- id: Q022
+  texto: cachorro de pequeno porte qual a melhor racao para filhote de tres meses sem alergia
+  autor_origem: user_hash_0022
+  contexto: r/cachorros
+  sentimento: dor
+  tags: [pet, racao]
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 7
+  score_qualidade: 0.42
+  url_original: https://reddit.com/r/cachorros/02
+- id: Q023
+  texto: papagaio velho de quinze anos parou de comer e de falar sera que ele esta deprimido tambem
+  autor_origem: user_hash_0023
+  contexto: r/ApoioVet
+  sentimento: dor
+  tags: [pet]
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 3
+  score_qualidade: 0.38
+  url_original: https://reddit.com/r/ApoioVet/02
+- id: Q024
+  texto: chuva forte alagou todo o quintal de novo e a prefeitura nao toma providencia sobre o esgoto entupido
+  autor_origem: user_hash_0024
+  contexto: r/saopaulo
+  sentimento: dor
+  tags: [cidade]
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 12
+  score_qualidade: 0.45
+  url_original: https://reddit.com/r/saopaulo/04
+- id: Q025
+  texto: comprar roupa de marca usada no enjoei vale a pena ou e melhor pegar nova em promocao mesmo
+  autor_origem: user_hash_0025
+  contexto: r/CentralDosAchados
+  sentimento: dor
+  tags: [moda]
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 8
+  score_qualidade: 0.42
+  url_original: https://reddit.com/r/CentralDosAchados/03
+- id: Q026
+  texto: video do tiktok viralizou explicando como economizar dinheiro mas a tecnica parece muito milagrosa para mim
+  autor_origem: user_hash_0026
+  contexto: r/ComentariosMelhores
+  sentimento: dor
+  tags: [meta]
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 5
+  score_qualidade: 0.40
+  url_original: https://reddit.com/r/ComentariosMelhores/03
+- id: Q027
+  texto: namoro a distancia de oito meses nao aguento mais essa saudade vou desistir mesmo amando muito
+  autor_origem: user_hash_0027
+  contexto: r/desabafos
+  sentimento: dor
+  tags: [relacionamento]
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 11
+  score_qualidade: 0.45
+  url_original: https://reddit.com/r/desabafos/05
+- id: Q028
+  texto: assistente social do CRAS mandou esperar tres meses para ter resposta sobre auxilio que pedi urgente
+  autor_origem: user_hash_0028
+  contexto: r/desabafos
+  sentimento: dor
+  tags: [social]
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 6
+  score_qualidade: 0.41
+  url_original: https://reddit.com/r/desabafos/06
+- id: Q029
+  texto: barbeiro novo do bairro cobra cinquenta reais e demora duas horas para fazer um corte simples masculino
+  autor_origem: user_hash_0029
+  contexto: r/saopaulo
+  sentimento: dor
+  tags: [servico]
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 4
+  score_qualidade: 0.39
+  url_original: https://reddit.com/r/saopaulo/05
+- id: Q030
+  texto: meu chefe pediu para fazer hora extra de novo no fim de semana sem pagar e ja estou no limite mental
+  autor_origem: user_hash_0030
+  contexto: r/conselhodecarreira
+  sentimento: dor
+  tags: [carreira]
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 13
+  score_qualidade: 0.46
+  url_original: https://reddit.com/r/conselhodecarreira/05
+- id: Q031
+  texto: gato preto adotado da rua nao confia em ninguem ainda mesmo depois de seis meses em casa nova segura
+  autor_origem: user_hash_0031
+  contexto: r/cachorros
+  sentimento: dor
+  tags: [pet]
+  uso_permitido: parafraseado
+  verificavel: true
+  engagement: 7
+  score_qualidade: 0.42
+  url_original: https://reddit.com/r/cachorros/03
