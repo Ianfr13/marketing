@@ -82,6 +82,7 @@ SUBCOMMANDS: dict[str, dict[str, object]] = {
     },
     "validar": {
         "phase": "phase_4_validate",
+        "phases_advanced": ["phase_4_validate"],
         "requires": [
             "phase_1_research",
             "phase_2_briefing",
@@ -93,6 +94,7 @@ SUBCOMMANDS: dict[str, dict[str, object]] = {
     },
     "gerar": {
         "phase": "phase_5_generate",
+        "phases_advanced": ["phase_5_generate"],
         "requires": [
             "phase_1_research",
             "phase_2_briefing",

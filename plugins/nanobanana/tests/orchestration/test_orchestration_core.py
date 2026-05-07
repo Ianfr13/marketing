@@ -324,6 +324,38 @@ def test_phase_to_subcommand_maps_phase_3_matriz_to_iniciar() -> None:
     assert PHASE_TO_SUBCOMMAND["phase_3_matriz"] == "iniciar"
 
 
+# ---------------------------------------------------------------------------
+# Phase 08.2-04: data-model parity for validar + gerar. The actual transitions
+# are implemented in scripts/validate_banks.py (08.2-02) and scripts/run_tasks
+# ._maybe_finalize_generate (08.2-03); these declarations document the
+# contract in the SUBCOMMANDS table so audit/status/docs tooling can
+# introspect phase advancement without reading CLI source. Singular `phase`
+# field preserved for back-compat (preflight / status_table / resume_target).
+# ---------------------------------------------------------------------------
+
+
+def test_validar_subcommand_phases_advanced_declares_phase_4_validate() -> None:
+    from lib.orchestration import SUBCOMMANDS
+
+    assert "phases_advanced" in SUBCOMMANDS["validar"], (
+        "SUBCOMMANDS['validar'] must declare phases_advanced (Phase 08.2-04)"
+    )
+    assert SUBCOMMANDS["validar"]["phases_advanced"] == ["phase_4_validate"]
+    # back-compat: singular field preserved
+    assert SUBCOMMANDS["validar"]["phase"] == "phase_4_validate"
+
+
+def test_gerar_subcommand_phases_advanced_declares_phase_5_generate() -> None:
+    from lib.orchestration import SUBCOMMANDS
+
+    assert "phases_advanced" in SUBCOMMANDS["gerar"], (
+        "SUBCOMMANDS['gerar'] must declare phases_advanced (Phase 08.2-04)"
+    )
+    assert SUBCOMMANDS["gerar"]["phases_advanced"] == ["phase_5_generate"]
+    # back-compat: singular field preserved
+    assert SUBCOMMANDS["gerar"]["phase"] == "phase_5_generate"
+
+
 def test_copy_preflight_unblocks_after_iniciar_advances_both_phases(
     workspace: Path,
 ) -> None:
