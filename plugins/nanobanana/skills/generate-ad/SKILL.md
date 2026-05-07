@@ -383,6 +383,69 @@ workspace/
             └── <criativo_id>.png
 ```
 
+## Format template migration (Phase 8.7)
+
+Phase 9 dry-run revelou que `prompt_builder` dumpava `body_md` inteiro de cada
+format file — incluindo "Exemplo Renderizado Douravita Creatina" + cores hex
+hardcoded. Resultado: 20 PNGs de creatina foram gerados quando o briefing era
+ômega-3 (cross-product LEAK — RC-2 do `.planning/PROMPT-BUILDER-RC.md`).
+
+**Convenção pós-Phase-8.7:**
+
+Cada `.md` em `references/formats/` separa três zonas:
+
+1. **Documentação humana** — Visual DNA, layout, exemplos, compliance — NÃO
+   entra no prompt do Nano Banana.
+2. **Prompt template operacional** — delimitado por marker explícito:
+
+   ```nano-banana-template
+   Create a high-impact ... ad for {PRODUCT_NAME} ...
+   COMPOSITION:
+   - {HEADLINE} positioning, {ASPECT_RATIO} aspect, {CTA_TEXT} button, ...
+   ```
+
+3. **Exemplos brand-specific** — movidos para
+   `tests/fixtures/format-examples/<id>-<reference>.yaml` (test-only, fora do
+   template operacional).
+
+`prompt_builder.build_prompt()` lê APENAS o conteúdo do bloco
+`nano-banana-template` (via `format_loader.Format.template`), substitui as 17
+variáveis canônicas (`{PRODUCT_NAME}`, `{HEADLINE}`, `{CTA_TEXT}`,
+`{ASPECT_RATIO}`, `{OLD_PRICE}`, `{NEW_PRICE}`, `{DISCOUNT_PERCENT}`,
+`{CURRENCY_SYMBOL}`, `{SCARCITY_TAG}`, `{BRAND_PRIMARY}`, `{BRAND_BG}`,
+`{BRAND_CTA}`, `{LANGUAGE}`, `{TONE}`, `{PRODUCT_CATEGORY}`,
+`{PRODUCT_STYLE}`, `{PRODUCT_HERO_VISUAL}`) usando dict derivado de
+`briefing.json` + `copy_entry.text_lock` + `design_entry.color_lock` +
+`criativo.aspect_ratio`, e prepende o bloco OVERRIDE (COPY LOCK + DESIGN LOCK)
+no TOPO do prompt — não mais no fim, onde o modelo descontava (RC-3).
+
+**Validação automática:**
+
+```bash
+# Cross-format contamination scan — exit 0 quando todos os 432 templates
+# estão limpos de "Creatina" / "Douravita" inline literals.
+python plugins/nanobanana/scripts/audit_formats.py
+python plugins/nanobanana/scripts/audit_formats.py --json   # CI integration
+```
+
+```bash
+# Smoke-test live (gated em GEMINI_API_KEY) — gera 1 PNG real ômega-3 e
+# valida via OCR que cross-product LEAK foi de fato eliminado.
+cd plugins/nanobanana && pytest tests/test_prompt_builder_smoke_live.py -v -m smoke
+```
+
+**Quando adicionar novo format:**
+
+1. Estruture o `.md` com fenced block `​```nano-banana-template ... ​```` (o
+   primeiro fence dentro de "## Prompt Template Nano Banana Pro" é o canônico
+   — non-greedy regex; variant blocks podem seguir bare).
+2. NÃO embuta exemplos com nomes de produtos/marcas/preços específicos
+   dentro do block — use placeholders `{PRODUCT_NAME}`, `{NEW_PRICE}` etc.
+3. Mova qualquer "Exemplo Renderizado" para
+   `tests/fixtures/format-examples/<id>-<reference>.yaml`.
+4. Rode `python plugins/nanobanana/scripts/audit_formats.py` antes de commit
+   — exit 1 indica contamination que vazaria para o modelo.
+
 ## Recovery de erros comuns
 
 | Erro | Ação |

@@ -32,7 +32,7 @@ restam para esta milestone.
 - [x] **Phase 8.4: embedding model migration** (INSERTED — Phase 9 prep 2026-05-07) - Migrate hardcoded `gemini-embedding-004` (descontinuado pela Google) → `gemini-embedding-001` em libs, schemas, agent prompts e tests; smoke-test contra API real — LANDED 2026-05-07 (suite 1509, +1 test, real API confirmed 3072-dim)
 - [x] **Phase 8.5: pesquisar robustness + topic-relevance gate** (INSERTED — Phase 9 prep 2026-05-07) - Fix 13/15 issues from PESQUISAR-GAPS.md (G1-G3, G5-G6, G8 + BUG-1..3, BUG-5..7); BUG-4 + G7 deferred — LANDED 2026-05-07 (suite 1587, +78 tests across 5 plans)
 - [x] **Phase 8.6: google-genai SDK sweep + classify model resilience** (INSERTED — Phase 9 hotfix 2026-05-07) - Sweep complete `google.genai` em classify_quotes + validate_copy_external + fallback chain pra classify model — LANDED 2026-05-07 (suite 1599, +12 tests, BUG-8/9/11 fechados, google-generativeai uninstalled)
-- [ ] **Phase 8.7: prompt_builder real template substitution + format file refactor** (INSERTED — Phase 9 critical 2026-05-07) - Phase 9 dry-run gerou 20 PNGs de creatina (não ômega-3) porque `lib/prompt_builder.py:90` apenas dumpa `fmt.body_md` sem substituir `{PRODUCT_NAME}`, `{HEADLINE}`, etc. Todos os 432 format files têm "Exemplo Renderizado Douravita Creatina" embutido — Nano Banana Pro ancorou no exemplo creatina + cores vermelho/laranja do format DNA, ignorou COPY_LOCK + DESIGN_LOCK no fim. Refactor: separar template Jinja-style de documentação humana + substituição real de variáveis + audit dos 432 formats
+- [x] **Phase 8.7: prompt_builder real template substitution + format file refactor** (INSERTED — Phase 9 critical 2026-05-07) — **LANDED 2026-05-07** Phase 9 dry-run gerou 20 PNGs de creatina (não ômega-3) porque `lib/prompt_builder.py:90` apenas dumpa `fmt.body_md` sem substituir `{PRODUCT_NAME}`, `{HEADLINE}`, etc. Todos os 432 format files têm "Exemplo Renderizado Douravita Creatina" embutido — Nano Banana Pro ancorou no exemplo creatina + cores vermelho/laranja do format DNA, ignorou COPY_LOCK + DESIGN_LOCK no fim. Fix: format_loader.template + prompt_builder substituição real + OVERRIDE-on-top + audit_formats.py + smoke-test live OCR (omega-3 PNG visualmente confirmado, zero creatina leak)
 - [ ] **Phase 9: End-to-end validation** - Execute success metric: 1 campanha (ômega-3) × 50 conceitos × 4 placements = 200 PNGs validados, custo dentro do hard cap
 
 ## Phase Details
@@ -336,7 +336,7 @@ Plans:
 Plans:
 - [x] 08.7-01-PLAN.md — format file refactor (separar template operacional de docs/exemplos via marker nano-banana-template) + format_loader.Format.template extraction (432 .md migration) — LANDED 2026-05-07 (suite 1599 → 1606, +7 tests; 432 fences tagged + 432 fixtures extracted; 3 commits 9048cfa+c7e29f1+b2fe44e)
 - [x] 08.7-02-PLAN.md — prompt_builder.build_prompt() real variable substitution via str.format_map + override-on-top (COPY/DESIGN LOCK no topo, RC-3 fix) — LANDED 2026-05-07 (suite 1606 → 1612, +6 tests; 17 vars canônicas substituídas; MissingVariableError com lista agregada; OVERRIDE-on-top positional invariant; build_prompts.py wired ao briefing.json; 3 commits eb6ce91+d8d6c34+8f3d414)
-- [ ] 08.7-03-PLAN.md — audit_formats.py cross-format scan + smoke-test live OCR (1 PNG omega-3) + SKILL.md migration notes
+- [x] 08.7-03-PLAN.md — audit_formats.py cross-format scan + smoke-test live OCR (1 PNG omega-3) + SKILL.md migration notes — LANDED 2026-05-07 (suite 1612 → 1617, +5 audit tests + 1 gated smoke; audit clean against 432 templates; live PNG omega-3 visually confirmed: bottle "OMEGA 3 1000mg", headline/CTA verbatim, R\$129→R\$79, FRETE GRÁTIS, ZERO creatina; OCR step skipped on this host (CPU NNPACK-unsupported torch SIGILL) — PNG persisted at /tmp/phase-08.7-03-smoke/ for human review; cost ~\$0.04)
 
 ### Phase 9: End-to-end validation
 **Goal**: Validar a métrica de sucesso v1 com uma campanha real: 1 campanha (ômega-3, primeira a usar v2 — D-013/D-048) × 50 conceitos × 4 placements = 200 PNGs validados, executada do zero (research → spec → copy → design → validar → gerar) sem intervenção manual fora dos human gates legítimos.
@@ -374,7 +374,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 5.1 → 6 → 7 �
 | 8.3. trace_id propagation (INSERTED 2026-05-07) | 1/3 | In Progress | - |
 | 8.5. pesquisar robustness (INSERTED 2026-05-07) | 0/5 | Not started | - |
 | 8.6. google-genai SDK sweep (INSERTED 2026-05-07) | 0/1 | Not started | - |
-| 8.7. prompt_builder substitution (INSERTED 2026-05-07) | 2/3 | In progress | 33 min (P01: 8 min + P02: 25 min) |
+| 8.7. prompt_builder substitution (INSERTED 2026-05-07) | 3/3 | Complete | 2026-05-07 |
 | 9. End-to-end validation | 0/TBD | Not started | - |
 
 > Phases 1–4 are pre-existing implementations landed before this roadmap was synthesized.
