@@ -351,7 +351,8 @@ Plans:
   4. Smoke-test live: 5 PNGs ômega-3 (1 por hook) gerados via Nano Banana — todos têm fundo azul Douravita (#1E3A8A) — 5/5 consistente, não 1/5 (custo ~$0.20)
   5. Tests: `tests/test_hex_placeholderize.py` (audit + smoke) + `tests/test_prompt_builder.py` extension (color vars substitution)
   6. Suite verde 1617 → +20-30 sem regressões
-**Plans**: TBD
+**Plans**:
+- [x] 08.8-01-PLAN.md — refactor_format_hex.py heuristic role tagger + 432 template migration + audit_formats.py --check-hex invariant — LANDED 2026-05-07 (suite 1617 → 1627 collected, +10 tests = 8 refactor + 2 audit; 432 formats processed, 384 mutated, 1792 hex literals substituted; idempotent; F121 canonical post-migration; 30 prompt_builder/run_tasks tests fail expected MissingVariableError until 08.8-02 wires color vars; 5 deviations Rule 1-3; 3 commits 88d1d8a + 62297fb + 6807cda). §SC#1 + §SC#3 satisfied.
 
 ### Phase 9: End-to-end validation
 **Goal**: Validar a métrica de sucesso v1 com uma campanha real: 1 campanha (ômega-3, primeira a usar v2 — D-013/D-048) × 50 conceitos × 4 placements = 200 PNGs validados, executada do zero (research → spec → copy → design → validar → gerar) sem intervenção manual fora dos human gates legítimos.
@@ -390,6 +391,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 5.1 → 6 → 7 �
 | 8.5. pesquisar robustness (INSERTED 2026-05-07) | 0/5 | Not started | - |
 | 8.6. google-genai SDK sweep (INSERTED 2026-05-07) | 0/1 | Not started | - |
 | 8.7. prompt_builder substitution (INSERTED 2026-05-07) | 3/3 | Complete | 2026-05-07 |
+| 8.8. format hex placeholderize (INSERTED 2026-05-07) | 1/3 | In Progress | - |
 | 9. End-to-end validation | 0/TBD | Not started | - |
 
 > Phases 1–4 are pre-existing implementations landed before this roadmap was synthesized.
