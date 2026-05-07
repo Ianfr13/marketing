@@ -25,6 +25,7 @@ if str(SKILL_ROOT) not in sys.path:
 
 from scripts import build_copy as bc  # noqa: E402
 
+from lib.logger import merge as log_merge  # noqa: E402
 from lib.workspace import bootstrap as ws_bootstrap  # noqa: E402
 
 
@@ -185,9 +186,11 @@ def test_load_briefing_emits_warning_event_on_legacy_fallback(tmp_path: Path) ->
 
     bc._load_briefing(ws)
 
-    # log_event writes to <ws>/.log/copy_build.jsonl per the foundation logger
-    log_path = ws / ".log" / "copy_build.jsonl"
-    assert log_path.exists(), f"copy_build.jsonl must exist after fallback at {log_path}"
+    # Logger writes per-process fragments under <ws>/.log/; merge() consolidates
+    # them into copy-build.jsonl (kebab-cased phase name).
+    log_merge(ws, phase="copy_build")
+    log_path = ws / ".log" / "copy-build.jsonl"
+    assert log_path.exists(), f"copy-build.jsonl must exist after fallback at {log_path}"
     events = [json.loads(line) for line in log_path.read_text().splitlines() if line.strip()]
     assert any(ev.get("event") == "briefing_legacy_fallback" for ev in events), \
         f"briefing_legacy_fallback event must be emitted; saw events: " \
