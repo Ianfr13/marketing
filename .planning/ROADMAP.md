@@ -239,7 +239,13 @@ Plans:
   4. SKILL.md `gerar` step 5 aponta para o `scripts/validate.py` real
   5. Preflight da Phase 9 (E2E acceptance) deixa de bloquear pelo `phase_4_validate=pending` ou `phase_5_generate=pending`
   6. Testes: `tests/orchestration/test_validar_gerar_e2e.py` exercita o fluxo completo após `iniciar`+`copy`+`design`; suite sem regressões
-**Plans**: TBD
+**Plans**: 5 plans
+Plans:
+- [ ] 08.2-01-PLAN.md — validate_image.py canonical injection messages (SPELLING ERROR / AR EXPLICIT / COLOR DRIFT)
+- [ ] 08.2-02-PLAN.md — scripts/validate_banks.py (cross-bank + 3 external validators + phase_4_validate transition)
+- [ ] 08.2-03-PLAN.md — run_tasks.py finalize hook (phase_5_generate when all cells image_validated)
+- [ ] 08.2-04-PLAN.md — lib/orchestration SUBCOMMANDS phases_advanced for validar+gerar
+- [ ] 08.2-05-PLAN.md — SKILL.md update + tests/orchestration/test_validar_gerar_e2e.py
 
 ### Phase 8.3: cross-phase trace_id propagation (INSERTED 2026-05-07)
 **Goal**: Um único trace_id flui através de research → copy → design → build_prompts → run_tasks → validate, sem operator passar `--trace-id` manualmente. `grep <trace_id> .log/*.jsonl` retorna histórico cronológico end-to-end.
@@ -285,7 +291,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 5.1 → 6 → 7 �
 | 8. End-to-end orchestration | 3/3 | Complete | 2026-04-30 |
 | 5.1. voice-researcher closure (INSERTED 2026-05-07) | 0/5 | Not started | - |
 | 8.1. iniciar + context.md schema (INSERTED 2026-05-07) | 5/6 | In Progress | - |
-| 8.2. validar + gerar + image validation (INSERTED 2026-05-07) | 0/TBD | Not started | - |
+| 8.2. validar + gerar + image validation (INSERTED 2026-05-07) | 0/5 | In Progress | - |
 | 8.3. trace_id propagation (INSERTED 2026-05-07) | 0/TBD | Not started | - |
 | 9. End-to-end validation | 0/TBD | Not started | - |
 
