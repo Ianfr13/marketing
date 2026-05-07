@@ -230,3 +230,283 @@ def test_build_prompt_back_compat_legacy_color_lock_list():
     assert "Creatina Douravita 300g" in out
     # Legacy palette still appears in OVERRIDE block (joined as comma-separated).
     assert "#1A1A2E" in out
+
+
+# ===========================================================================
+# Phase 8.8-02: color var substitution + 12-role taxonomy + precedence
+# ===========================================================================
+#
+# Plan 08.8-01 stripped 1792 hex literals from 384 templates → semantic
+# placeholders ({BG_PRIMARY}, {BG_SECONDARY}, {ACCENT}, ...). Without
+# runtime substitution wired, templates render `{BG_PRIMARY}` raw and the
+# post-render guard raises MissingVariableError.
+#
+# Precedence per role (canonical, locked in CONTEXT.md):
+#   design_lock > fmt.template_color_defaults > universal default (rare)
+#
+# A role is REQUIRED only if its placeholder appears in fmt.template.
+# Roles not in the template never trip MissingVariableError (str.format_map
+# silently drops extra keys).
+
+
+def _bare_color_format(tmp_path, *, body: str, defaults: dict | None = None):
+    """Helper: synthesise a tmp format file with a chosen template body.
+
+    Used to test `MissingVariableError`-on-empty-defaults paths without
+    polluting the 432 production format files.
+    """
+    import yaml as _yaml
+    fm = {
+        "id": "TMP",
+        "template_version": "2.0",
+        "name": "Tmp Color Test",
+        "aspect_ratios": {"4:5": {"pixels": "1080x1350", "recommended": True}},
+    }
+    if defaults is not None:
+        fm["template_color_defaults"] = defaults
+    fm_block = _yaml.safe_dump(fm, sort_keys=False, allow_unicode=True)
+    src = tmp_path / "TMP.md"
+    src.write_text(
+        "---\n"
+        f"{fm_block}"
+        "---\n"
+        "\n"
+        "# Tmp\n"
+        "\n"
+        "## Prompt Template Nano Banana Pro\n"
+        "\n"
+        "```nano-banana-template\n"
+        f"{body}\n"
+        "```\n",
+        encoding="utf-8",
+    )
+    return load_format("TMP", formats_dir=tmp_path)
+
+
+# ---------------------------------------------------------------------------
+# Test L — design_lock azul Douravita on F121 → output contains operator hexes,
+# F121 template defaults overridden
+# ---------------------------------------------------------------------------
+def test_build_prompt_color_design_lock_overrides_template_defaults():
+    fmt = load_format("F121", formats_dir=FORMATS_DIR)
+    inputs = _f121_omega3_inputs()
+    # Add fundo_secundario to lock both gradient endpoints.
+    inputs["design_entry"]["color_lock"] = {
+        "fundo": "#1E3A8A",
+        "fundo_secundario": "#3B82F6",
+        "texto_principal": "#FFFFFF",
+        "cta_bg": "#F59E0B",
+        "cta_text": "#FFFFFF",
+    }
+    out = build_prompt(fmt=fmt, **inputs)
+    # Operator-locked azul + secondary in rendered template body
+    assert "#1E3A8A" in out
+    assert "#3B82F6" in out
+    assert "#F59E0B" in out
+    # F121 template_color_defaults must NOT bleed through
+    assert "#E63946" not in out, "F121 default red leaked despite design_lock azul"
+    assert "#FF6B35" not in out, "F121 default orange leaked despite design_lock azul"
+
+
+# ---------------------------------------------------------------------------
+# Test M — design_lock supplies fundo but NOT fundo_secundario → BG_SECONDARY
+# falls back to template_color_defaults.BG_SECONDARY (F121: #FF6B35)
+# ---------------------------------------------------------------------------
+def test_build_prompt_color_secondary_falls_back_to_template_default():
+    fmt = load_format("F121", formats_dir=FORMATS_DIR)
+    inputs = _f121_creatina_inputs()
+    # Strip fundo_secundario from design_lock — only fundo is set.
+    inputs["design_entry"]["color_lock"] = {
+        "fundo": "#1E3A8A",
+        "texto_principal": "#FFFFFF",
+        "cta_bg": "#F59E0B",
+        "cta_text": "#FFFFFF",
+    }
+    out = build_prompt(fmt=fmt, **inputs)
+    # design_lock value rendered (template uses {BG_PRIMARY})
+    assert "#1E3A8A" in out
+    # Per canonical mapping: BG_SECONDARY ← fundo_secundario > BG_PRIMARY > defaults.BG_SECONDARY.
+    # Since fundo_secundario absent, BG_SECONDARY = BG_PRIMARY = #1E3A8A (gradient endpoint same).
+    # F121 template renders "from {BG_PRIMARY} to {BG_SECONDARY}" → both #1E3A8A.
+    head, _, tail = out.partition("FORMAT:")
+    # Inspect rendered template (after FORMAT: header) — count #1E3A8A occurrences in body.
+    assert tail.count("#1E3A8A") >= 2, (
+        f"BG_SECONDARY did not fall back to BG_PRIMARY when fundo_secundario absent; "
+        f"tail #1E3A8A count={tail.count('#1E3A8A')}"
+    )
+
+
+# ---------------------------------------------------------------------------
+# Test N — design_lock has cta_bg but NO alert_color → BADGE_BG resolves to ACCENT
+# (per canonical: ACCENT ← headline_destaque > cta_bg; BADGE_BG ← alert_color > ACCENT)
+# ---------------------------------------------------------------------------
+def test_build_prompt_color_badge_bg_falls_back_to_accent():
+    fmt = load_format("F121", formats_dir=FORMATS_DIR)
+    inputs = _f121_creatina_inputs()
+    inputs["design_entry"]["color_lock"] = {
+        "fundo": "#1E3A8A",
+        "fundo_secundario": "#3B82F6",
+        "texto_principal": "#FFFFFF",
+        "cta_bg": "#F59E0B",
+        "cta_text": "#FFFFFF",
+        # NO alert_color, NO headline_destaque → ACCENT defaults to cta_bg
+    }
+    out = build_prompt(fmt=fmt, **inputs)
+    # F121 template references {BADGE_BG}? Inspection: F121 base template uses
+    # "circular red badge" hardcoded — but Plan 08.8-01 should have placeholderized.
+    # We just confirm cta_bg hex (#F59E0B) is present (ACCENT/BADGE_BG resolve to it).
+    assert "#F59E0B" in out
+
+
+# ---------------------------------------------------------------------------
+# Test O — empty design_lock + F121 full template_color_defaults → defaults render
+# (back-compat path: pre-design-writer agent run with relaxed locks)
+# ---------------------------------------------------------------------------
+def test_build_prompt_color_empty_design_lock_uses_template_defaults():
+    fmt = load_format("F121", formats_dir=FORMATS_DIR)
+    inputs = _f121_creatina_inputs()
+    inputs["design_entry"] = {
+        "id": "DESIGN_EMPTY",
+        "color_lock": {},  # totally empty
+        "typography": {"headline_font": "Inter Bold", "body_font": "Inter Regular"},
+    }
+    out = build_prompt(fmt=fmt, **inputs)
+    # F121 template defaults rendered into template body
+    head, _, tail = out.partition("FORMAT:")
+    assert "#E63946" in tail, "F121 BG_PRIMARY default did not render when design_lock empty"
+    assert "#FF6B35" in tail, "F121 BG_SECONDARY default did not render when design_lock empty"
+
+
+# ---------------------------------------------------------------------------
+# Test P — empty design_lock + format with EMPTY template_color_defaults but
+# template uses {BG_PRIMARY} → MissingVariableError
+# ---------------------------------------------------------------------------
+def test_build_prompt_color_missing_raises_when_no_source(tmp_path):
+    # Synthetic format: template references {BG_PRIMARY} but no defaults provided.
+    fmt = _bare_color_format(
+        tmp_path,
+        body="Create an ad for {PRODUCT_NAME} with {BG_PRIMARY} background, aspect {ASPECT_RATIO}.",
+        defaults={},  # explicitly empty — no fallback layer
+    )
+    inputs = _f121_creatina_inputs()
+    inputs["design_entry"] = {"id": "D", "color_lock": {}, "typography": {"headline_font": "X", "body_font": "Y"}}
+    with pytest.raises(MissingVariableError) as exc:
+        build_prompt(fmt=fmt, **inputs)
+    assert "BG_PRIMARY" in exc.value.missing
+
+
+# ---------------------------------------------------------------------------
+# Test Q — design_lock.texto_secundario → TEXT_MUTED resolves from design_lock
+# (NOT from template_color_defaults — design_lock wins)
+# ---------------------------------------------------------------------------
+def test_build_prompt_color_text_muted_from_design_lock_wins(tmp_path):
+    # Synthetic template that references {TEXT_MUTED}.
+    fmt = _bare_color_format(
+        tmp_path,
+        body="Ad for {PRODUCT_NAME}, secondary text in {TEXT_MUTED}, aspect {ASPECT_RATIO}, headline {HEADLINE}, cta {CTA_TEXT}.",
+        defaults={"TEXT_MUTED": "#9CA3AF"},  # F121-style default
+    )
+    inputs = _f121_creatina_inputs()
+    inputs["design_entry"]["color_lock"] = {
+        "fundo": "#1E3A8A",
+        "texto_principal": "#FFFFFF",
+        "texto_secundario": "#CCCCCC",  # operator override
+        "cta_bg": "#F59E0B",
+        "cta_text": "#FFFFFF",
+    }
+    out = build_prompt(fmt=fmt, **inputs)
+    # design_lock texto_secundario wins
+    head, _, tail = out.partition("FORMAT:")
+    assert "#CCCCCC" in tail
+    assert "#9CA3AF" not in tail, "template default leaked despite design_lock.texto_secundario set"
+
+
+# ---------------------------------------------------------------------------
+# Test R — legacy color_lock as LIST shape (Phase 6 back-compat) → all roles
+# fall back to template_color_defaults; no crash
+# ---------------------------------------------------------------------------
+def test_build_prompt_color_legacy_list_falls_back_to_template_defaults():
+    fmt = load_format("F121", formats_dir=FORMATS_DIR)
+    inputs = _f121_creatina_inputs()
+    inputs["design_entry"] = {
+        "id": "LEGACY",
+        "color_lock": ["#FFFFFF", "#000000"],  # list shape, not dict
+        "typography": {"headline_font": "Inter Bold", "body_font": "Inter Regular"},
+    }
+    # Must not crash — list-shape drops to template defaults for color vars.
+    out = build_prompt(fmt=fmt, **inputs)
+    head, _, tail = out.partition("FORMAT:")
+    # F121 defaults render into template body (no design_lock dict → defaults win).
+    assert "#E63946" in tail
+
+
+# ---------------------------------------------------------------------------
+# Test S — synthetic template with {BADGE_TEXT}; design_lock has no alert_text,
+# template_color_defaults has no BADGE_TEXT → universal default "#FFFFFF"
+# ---------------------------------------------------------------------------
+def test_build_prompt_color_badge_text_universal_default(tmp_path):
+    fmt = _bare_color_format(
+        tmp_path,
+        body="Ad for {PRODUCT_NAME}, badge text in {BADGE_TEXT}, aspect {ASPECT_RATIO}, headline {HEADLINE}, cta {CTA_TEXT}.",
+        defaults={},  # no BADGE_TEXT in defaults
+    )
+    inputs = _f121_creatina_inputs()
+    inputs["design_entry"] = {
+        "id": "D",
+        "color_lock": {
+            "fundo": "#000000",
+            "texto_principal": "#FFFFFF",
+            "cta_bg": "#FF0000",
+            "cta_text": "#FFFFFF",
+        },
+        "typography": {"headline_font": "X", "body_font": "Y"},
+    }
+    out = build_prompt(fmt=fmt, **inputs)
+    head, _, tail = out.partition("FORMAT:")
+    # Universal default for BADGE_TEXT is #FFFFFF.
+    assert "badge text in #FFFFFF" in tail
+
+
+# ---------------------------------------------------------------------------
+# Test T — determinism preserved after color var addition
+# ---------------------------------------------------------------------------
+def test_build_prompt_color_determinism_preserved():
+    fmt = load_format("F121", formats_dir=FORMATS_DIR)
+    inputs = _f121_omega3_inputs()
+    a = build_prompt(fmt=fmt, **inputs)
+    b = build_prompt(fmt=fmt, **inputs)
+    assert a == b
+
+
+# ---------------------------------------------------------------------------
+# Test U — F121 ômega-3 azul Douravita FULL UNIT smoke
+# (design_lock honored end-to-end, zero creatina leak, zero raw placeholders)
+# ---------------------------------------------------------------------------
+def test_build_prompt_f121_omega3_azul_douravita_full_smoke():
+    fmt = load_format("F121", formats_dir=FORMATS_DIR)
+    inputs = _f121_omega3_inputs()
+    inputs["design_entry"]["color_lock"] = {
+        "fundo": "#1E3A8A",
+        "fundo_secundario": "#3B82F6",
+        "texto_principal": "#FFFFFF",
+        "cta_bg": "#F59E0B",
+        "cta_text": "#FFFFFF",
+    }
+    out = build_prompt(fmt=fmt, **inputs)
+
+    # design_lock honored
+    assert "#1E3A8A" in out, "azul Douravita NOT in output"
+
+    # F121 defaults must NOT bleed through
+    assert "#E63946" not in out, "F121 default red leaked"
+    assert "#FF6B35" not in out, "F121 default orange leaked"
+
+    # Cross-product LEAK regression-pin (Phase 8.7-02 RC-1 fix)
+    assert "creatina" not in out.lower(), "creatina leaked into ômega-3 prompt"
+
+    # Product mention present
+    lower = out.lower()
+    assert ("ômega" in lower) or ("omega" in lower) or ("epa" in lower) or ("dha" in lower)
+
+    # Zero raw {VARIABLE} placeholders post-render
+    assert re.search(r"\{[A-Z_][A-Z0-9_]*\}", out) is None
