@@ -88,6 +88,24 @@ VALID_BUCKETS: frozenset[str] = frozenset(
 # misclassified-as-dor doesn't mask thin desejo/objecao buckets.
 UNCATEGORIZED_BUCKET: str = "uncategorized"
 
+# Phase 8.4 / 8.6 lock — bare model name (NOT 'models/embedding-001'). Pinned
+# at module top so audit greps catch model drift. Used by both `embed_batch`
+# (mock-friendly call surface) and `_real_gemini` (real-network factory).
+EMBEDDING_MODEL: str = "gemini-embedding-001"
+
+# Phase 8.6 (BUG-11) — Google deprecates / overloads classify models in
+# unpredictable windows. Try in order; first success wins. Each failure logs
+# `gemini_classify_model_fallback` to stderr (the factory has no workspace
+# handle, so log_event is not callable here — operator's
+# `python scripts/classify_quotes.py 2>&1 | tee log` captures the trail).
+# Confirmed live 2026-05-07: gemini-2.5-flash → 503 UNAVAILABLE,
+# gemini-flash-latest ✅, gemini-2.5-flash-lite ✅.
+CLASSIFY_FALLBACK_CHAIN: tuple[str, ...] = (
+    "gemini-2.5-flash",
+    "gemini-flash-latest",
+    "gemini-2.5-flash-lite",
+)
+
 # WR-02: dedup determinism is incidental on the ORDER of input. The greedy
 # single-pass implementation in dedup_by_cosine breaks transitivity, so
 # changing the sort key silently re-clusters and re-numbers Q-IDs across
@@ -220,7 +238,7 @@ def embed_batch(client, texts: Sequence[str]) -> list[list[float]]:
     """
     out: list[list[float]] = []
     for t in texts:
-        resp = client.embed_content(model="models/embedding-001", content=t)
+        resp = client.embed_content(model=EMBEDDING_MODEL, content=t)
         out.append(list(resp["embedding"]))
     return out
 
@@ -291,28 +309,65 @@ def _load_raw_quotes(workspace: Path) -> list[dict]:
 # ---------------------------------------------------------------------------
 
 
-def _real_gemini():  # pragma: no cover — touched only outside tests
+def _real_gemini():
     """Build a thin shim with the same `.embed_content` / `.classify` surface
-    the mock provides. Raises MissingSecretError when GEMINI_KEY is unset."""
-    api_key = require_env("GEMINI_KEY")
-    import google.generativeai as genai  # type: ignore[import-not-found]
+    the mock provides. Uses the new `google.genai` SDK (Phase 8.4 lock);
+    classify model uses fallback chain (Phase 8.6 / BUG-11) for 503/404
+    resilience.
 
-    genai.configure(api_key=api_key)
+    Raises MissingSecretError when GEMINI_KEY is unset.
+    """
+    api_key = require_env("GEMINI_KEY")
+    from google import genai  # type: ignore[import-not-found]
+
+    client = genai.Client(api_key=api_key)
 
     class _RealGemini:
         def embed_content(self, *, model: str, content: str) -> dict:
-            return genai.embed_content(model=model, content=content)
+            # Honor the caller's `model` keyword for surface compat with the
+            # mock, but pin to EMBEDDING_MODEL at the API boundary so the
+            # real path always uses the bare 'gemini-embedding-001' name.
+            resp = client.models.embed_content(
+                model=EMBEDDING_MODEL, contents=content
+            )
+            return {"embedding": list(resp.embeddings[0].values)}
 
         def classify(self, text: str) -> str:
-            model = genai.GenerativeModel("models/gemini-2.0-flash")
-            resp = model.generate_content(
+            prompt = (
                 "Classifique o sentimento desta quote em UMA palavra "
                 "(dor|desejo|objecao|prova-social|mito): " + text
             )
-            raw = (resp.text or "").strip().lower()
-            tok = raw.split()[0] if raw else ""
-            # WR-03: surface stray model output as `uncategorized`, not `dor`.
-            return tok if tok in VALID_BUCKETS else UNCATEGORIZED_BUCKET
+            last_err: Exception | None = None
+            for m in CLASSIFY_FALLBACK_CHAIN:
+                try:
+                    resp = client.models.generate_content(
+                        model=m, contents=prompt
+                    )
+                    raw = (resp.text or "").strip().lower()
+                    tok = raw.split()[0] if raw else ""
+                    # WR-03: surface stray model output as `uncategorized`,
+                    # NOT silently coerced to `dor`.
+                    return tok if tok in VALID_BUCKETS else UNCATEGORIZED_BUCKET
+                except Exception as e:  # 503 UNAVAILABLE / 404 NOT_FOUND / network
+                    last_err = e
+                    # Audit-log via stderr — `_real_gemini` has no workspace
+                    # handle (constructed once per `main()` call, not per
+                    # workspace). Operator's `2>&1 | tee log` captures the
+                    # trail; coupling to log_event would require threading
+                    # workspace+trace_id through the factory signature.
+                    import sys as _sys
+                    print(
+                        f"[gemini_classify_model_fallback] model={m} "
+                        f"error={type(e).__name__}: {e}",
+                        file=_sys.stderr,
+                    )
+                    continue
+            # All models in the chain failed — re-raise the last exception
+            # so `classify_batch` returns EXIT_RUNTIME via main(). WR-03
+            # contract preserved: UNCATEGORIZED is reserved for stray
+            # VALID_BUCKETS tokens, NOT API failure.
+            assert last_err is not None  # narrowing for type-checkers
+            raise last_err
 
     return _RealGemini()
 
