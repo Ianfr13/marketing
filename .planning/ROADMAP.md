@@ -276,7 +276,8 @@ Plans:
   4. `scripts/run_research_agent.py` (string em prompt do agente) e `scripts/classify_quotes.py` referem o modelo novo
   5. Tests + fixtures com `gemini-embedding-004` hardcoded migram para `gemini-embedding-001`; suite continua verde
   6. Smoke-test real: `python -c "from google import genai; client=genai.Client(api_key=os.environ['GEMINI_API_KEY']); r=client.models.embed_content(model='gemini-embedding-001', contents='test'); print(len(r.embeddings[0].values))"` retorna `3072`
-**Plans**: TBD
+**Plans**: 1 plan
+  - [x] 08.4-01-PLAN.md — Bulk-replace embedding-004 across 23 files, verify suite green, add real-API smoke test
 
 ### Phase 9: End-to-end validation
 **Goal**: Validar a métrica de sucesso v1 com uma campanha real: 1 campanha (ômega-3, primeira a usar v2 — D-013/D-048) × 50 conceitos × 4 placements = 200 PNGs validados, executada do zero (research → spec → copy → design → validar → gerar) sem intervenção manual fora dos human gates legítimos.
