@@ -218,7 +218,14 @@ Plans:
   4. `scripts/build_copy.py` lê `context.md` + matriz_teste do workspace; decisões operator-confirmadas de funil/persona/oferta/placement/big-idea aparecem na briefing renderizada para o copy-writer
   5. SKILL.md atualizado: `iniciar` step section aponta para os scripts reais; remove referências a scripts inexistentes
   6. Testes: `tests/orchestration/test_iniciar_e2e.py` exercita preflight `copy` antes/depois de `iniciar`; `tests/copy/test_build_copy_reads_context.py` verifica rethread; suite cresce sem regressões
-**Plans**: TBD
+**Plans**: 6 plans
+Plans:
+- [x] 08.1-01-PLAN.md — lib/iniciar.py (renderer + matriz expander + C1–C22 rule helpers, TDD)
+- [x] 08.1-02-PLAN.md — scripts/validate_spec.py (jsonschema + C1–C22 + severity overlay + --verify-evidence)
+- [ ] 08.1-03-PLAN.md — scripts/iniciar.py (CLI entry point + atomic phase_2_briefing+phase_3_matriz transition)
+- [ ] 08.1-04-PLAN.md — lib/orchestration.SUBCOMMANDS["iniciar"].phases_advanced (closes WIRING_GAP-5)
+- [ ] 08.1-05-PLAN.md — scripts/build_copy.py rethread (closes FLOW_GAP-4) + back-compat fallback
+- [ ] 08.1-06-PLAN.md — SKILL.md update + tests/orchestration/test_iniciar_e2e.py
 
 ### Phase 8.2: `validar` + `gerar` wiring + image validation (INSERTED 2026-05-07)
 **Goal**: Operator roda `/generate-ad validar` e `/generate-ad gerar` com fluxo funcional fim-a-fim. `scripts/validate.py` checa cada PNG (OCR PT-BR + AR + histograma); `validar` consolida bancos e marca `phase_4_validate=completed`; `gerar` finalize marca `phase_5_generate=completed`. Preflight do gerar deixa de ser bloqueado.
@@ -277,7 +284,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 5.1 → 6 → 7 �
 | 7. design-writer subagent | 11/11 | Complete | 2026-04-30 |
 | 8. End-to-end orchestration | 3/3 | Complete | 2026-04-30 |
 | 5.1. voice-researcher closure (INSERTED 2026-05-07) | 0/5 | Not started | - |
-| 8.1. iniciar + context.md schema (INSERTED 2026-05-07) | 0/TBD | Not started | - |
+| 8.1. iniciar + context.md schema (INSERTED 2026-05-07) | 0/6 | Not started | - |
 | 8.2. validar + gerar + image validation (INSERTED 2026-05-07) | 0/TBD | Not started | - |
 | 8.3. trace_id propagation (INSERTED 2026-05-07) | 0/TBD | Not started | - |
 | 9. End-to-end validation | 0/TBD | Not started | - |

@@ -25,9 +25,10 @@
 
 ### Schema & Validação
 
-- [ ] **REQ-context-schema** — `validate_spec.py` valida `context.md` frontmatter contra `context.schema.json` (Draft 2020-12, additionalProperties:false em todos os níveis); 22 regras C1–C22 com severidade configurável para C13–C19; C1–C12 + C20 hard-fail
+- [x] **REQ-context-schema** — `validate_spec.py` valida `context.md` frontmatter contra `context.schema.json` (Draft 2020-12, additionalProperties:false em todos os níveis); 22 regras C1–C22 com severidade configurável para C13–C19; C1–C12 + C20 hard-fail
   - Source: DESIGN.md §4; ORCHESTRATION.md §2; D-014 (C20 opt-in via `--verify-evidence`)
   - Reassigned to Phase 8.1 (gap closure 2026-05-07 — script ausente confirmado pelo audit)
+  - LANDED em 08.1-02 — `scripts/validate_spec.py` (commit `ebfb32e`) implementa schema + 22 regras + severity overlay; 15 testes em `tests/orchestration/test_validate_spec.py`.
 - [ ] **REQ-image-validation** — `validate_image.py` roda OCR (easyocr) + AR (Pillow) + histograma de cores + PT-BR check em cada PNG; falhas injetam mensagem ("SPELLING ERROR", "AR EXPLICIT", "COLOR DRIFT") na próxima retentativa
   - Source: DESIGN.md §7
   - Reassigned to Phase 8.2 (gap closure 2026-05-07 — script ausente confirmado pelo audit)
@@ -133,7 +134,7 @@ Mapeamento gerado durante criação do roadmap (2026-04-29). Cada REQ mapeia par
 | REQ-deterministic-run_tasks | Phase 3 | LANDED pre-roadmap (option A closure 2026-05-07) |
 | REQ-image-validation | Phase 8.2 (reassigned 2026-05-07) | Pending — script ausente confirmado pelo audit |
 | REQ-fixtures-and-providers | Phase 3 | LANDED pre-roadmap (option A closure 2026-05-07) |
-| REQ-context-schema | Phase 8.1 (reassigned 2026-05-07) | Pending — script ausente confirmado pelo audit |
+| REQ-context-schema | Phase 8.1 (reassigned 2026-05-07) | LANDED 2026-05-07 (08.1-02 — scripts/validate_spec.py + 15 tests) |
 | REQ-research-agent | Phase 5 + Phase 5.1 | Implementation landed; verification pending Phase 5.1 (gap closure) |
 | REQ-secrets-management | Phase 5 + Phase 5.1 | Implementation landed; verification pending Phase 5.1 (gap closure) |
 | REQ-copy-agent | Phase 6 + Phase 8.1 | Verified Phase 6 (06-VERIFICATION.md); rethread context.md/matriz pending Phase 8.1 |

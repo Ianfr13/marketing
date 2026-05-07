@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Phase 8.1 plan 01 LANDED — lib/iniciar.py renderer + matriz expander + 22 C-rule helpers (TDD). 11 new tests; full nanobanana suite 1412 passed. Next: 08.1-02 (validate_spec.py), 08.1-03 (scripts/iniciar.py CLI), 08.1-04 (orchestration.SUBCOMMANDS expansion).
-last_updated: "2026-05-07T14:35:00.000Z"
+stopped_at: Phase 8.1 plan 02 LANDED — scripts/validate_spec.py (Draft 2020-12 schema + C1–C22 rule layer + severity overlay + --verify-evidence opt-in for C20 per D-014). 15 new TDD tests; full nanobanana suite 1427 passed (1412 baseline + 15). Next: 08.1-03 (scripts/iniciar.py CLI), 08.1-04 (orchestration.SUBCOMMANDS expansion).
+last_updated: "2026-05-07T14:26:18.000Z"
 last_activity: 2026-05-07
 progress:
   total_phases: 13
   completed_phases: 5
   total_plans: 44
-  completed_plans: 40
-  percent: 91
+  completed_plans: 41
+  percent: 93
 ---
 
 # Project State
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-04-29)
 ## Current Position
 
 Phase: 8.1 of 9 (iniciar subcommand + context.md schema)
-Plan: 08.1-01 LANDED → 08.1-02 next (validate_spec.py)
-Status: In progress (1 of 4 plans landed in 08.1)
+Plan: 08.1-02 LANDED → 08.1-03 next (scripts/iniciar.py CLI)
+Status: In progress (2 of 4 plans landed in 08.1)
 Last activity: 2026-05-07
 
-Progress: [█████████░] 91% (8.25 of 9 phases landed)
+Progress: [█████████░] 93% (8.5 of 9 phases landed)
 
 ## Performance Metrics
 
@@ -72,6 +72,7 @@ Recent operator-locked decisions affecting current work:
 - [Phase ?]: BL-02 fechado: cost Apify derivado server-side de RATE_USD_PER_UNIT × len(items) — Bypass do hard cap por actor mock/comprometido foi eliminado; actor reply é advisory-only
 - [Phase 5.1-03]: WIRING_GAP-1 fechado — `_on_validator_pass` marca `phase_1_research.status = "completed"` no topo (cobre todos os early-returns de cache_skip_*) via `PipelineState.transaction(holder_label="research-orchestrator")`; `_on_validator_fail` marca `"failed"` apenas no branch retry-exhausted. EXIT_RETRY mantém status intocado.
 - [Phase 5.1-03]: WIRING_GAP-7 (slice research) fechado — `--trace-id` default deriva de `pipeline_state.trace_id_root` com sufixo `-research`; fallback para literal legado `"research-orchestrator"` quando pipeline_state.json é missing/corrupted/version-mismatch (com event `trace_id_default_fallback`). Padrão se estende em Phase 8.3 para copy/design/build/run/validate.
+- [Phase 8.1-02]: Schema-violation issues no validate_spec.py usam `rule_id="schema"` (não `"C00"`) — preserva o namespace C-rule e torna violações Draft 2020-12 facilmente greppáveis no `--json`. C20 short-circuita em apply_rules ANTES de chamar o helper (não confia no default do helper). `--severity-override` é flag de teste; iniciar.py em produção lê severidade exclusivamente do body `## Defaults`.
 
 ### Pending Todos
 
@@ -95,6 +96,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-05-07T14:35:00Z
-Stopped at: Phase 8.1 plan 01 LANDED — lib/iniciar.py (IniciarInput, render_context_md, expand_matriz, INCOMPATIBLE_HOOK_PLACEMENT, RULES C01..C22, Issue dataclass, MATRIZ_CELL_ID_RE). 11 new TDD tests; full nanobanana suite 1412 passed (baseline 1401 + 11). Next: 08.1-02 wires lib/iniciar.RULES into scripts/validate_spec.py with severity overrides per defaults.severidade_validacao and the --verify-evidence flag for C20 (D-014).
-Resume file: .planning/phases/08.1-iniciar-and-context-schema/08.1-02-PLAN.md
+Last session: 2026-05-07T14:26:18Z
+Stopped at: Phase 8.1 plan 02 LANDED — scripts/validate_spec.py CLI: Draft 2020-12 schema validation against context.schema.json, C1–C22 rule layer via lib.iniciar.RULES, severity overlay (HARD_FAIL_RULES = C01..C12 + C20; SEVERITY_TUNABLE = C13..C19, C21..C22 honor defaults.severidade_validacao), --verify-evidence opt-in for C20 (D-014), --json machine-readable output, exit codes 0/1/2/3. 15 new TDD tests; full nanobanana suite 1427 passed (1412 baseline + 15). Next: 08.1-03 wires scripts/iniciar.py CLI to invoke validate_spec.py and gate phase_0 → phase_1 transitions in pipeline_state.
+Resume file: .planning/phases/08.1-iniciar-and-context-schema/08.1-03-PLAN.md
