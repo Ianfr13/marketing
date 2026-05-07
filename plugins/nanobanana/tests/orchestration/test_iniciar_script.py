@@ -184,51 +184,26 @@ def test_iniciar_marks_both_phases_completed_atomically(tmp_path: Path) -> None:
 
 
 def test_iniciar_validator_failure_blocks_phase_completion(tmp_path: Path) -> None:
-    """Provide an input that violates a hard-fail rule (C01 — empty slug).
+    """Provide an input that the renderer accepts but the schema rejects.
 
-    The renderer rejects empty slug at construction time, so we instead trigger
-    a hard schema violation by injecting an invalid pipeline_version through
-    the template-mode path. Validator returns 3 ⇒ phases NOT advanced.
+    ``--pipeline-version 1.0.0`` passes ``lib.conventions.PIPELINE_VERSION_RE``
+    (which allows the optional ``.\\d+``) but fails the bundled
+    ``context.schema.json`` regex ``^\\d+\\.\\d+$``. Validator returns 3 ⇒
+    phase_2_briefing is marked 'failed', phase_3_matriz stays 'pending'.
     """
     ws = _bootstrap_workspace_with_research_completed(tmp_path)
-
-    template = {
-        "slug": "omega-3",
-        "pipeline_version": "1.0",
-        "funnel": "bofu",
-        "persona": "ana-55",
-        "oferta": "trial",
-        "placements": ["ig-feed-square"],
-        "hooks": ["dor"],
-        "frameworks": ["AIDA"],
-        "formatos": ["F121"],
-        "big_idea": "x",
-        "mecanismo_unico": {"nome": "x"},
-        "severidade": "warn",
-        # Force schema violation: copy/design refs identical AND additional
-        # garbage that breaks frontmatter — use an extra unknown key that
-        # the script forwards. Schema is additionalProperties:false, so
-        # any unknown frontmatter key fails. We simulate by smuggling in
-        # a craft that sets criativos to a non-list later. Easiest path:
-        # make placements a list with a malformed value, which surfaces
-        # downstream as a renderer exception that the script reports as
-        # EXIT_RUNTIME — that is also acceptable (phases NOT advanced).
-        "criativos": [{"id": "bad", "formato": "no", "aspect_ratio": "x", "copy_id": "y", "design_id": "z"}],
-    }
-    payload = tmp_path / "template.yaml"
-    payload.write_text(yaml.safe_dump(template, allow_unicode=True), encoding="utf-8")
-
-    r = _run("--workspace", str(ws), "--from-template", str(payload))
-    # Either EXIT_FAIL (3) from validator OR EXIT_RUNTIME (1) from renderer
-    # rejecting the malformed payload — both leave phases NOT advanced.
-    assert r.returncode in (1, 3), (
-        f"expected EXIT_FAIL or EXIT_RUNTIME; got {r.returncode}\n{r.stdout}\n{r.stderr}"
+    args = _flag_args(ws)
+    # Override pipeline-version to a value the schema rejects.
+    args += ["--pipeline-version", "1.0.0"]
+    r = _run(*args)
+    assert r.returncode == 3, (
+        f"expected EXIT_FAIL (3); got {r.returncode}\n{r.stdout}\n{r.stderr}"
     )
 
     state = _read_pipeline_state(ws)
     phases = state["phases"]
-    assert phases["phase_2_briefing"]["status"] in {"pending", "failed"}, (
-        f"phase_2_briefing must NOT be completed; got {phases['phase_2_briefing']['status']}"
+    assert phases["phase_2_briefing"]["status"] == "failed", (
+        f"phase_2_briefing must be 'failed'; got {phases['phase_2_briefing']['status']}"
     )
     assert phases["phase_3_matriz"]["status"] == "pending", (
         f"phase_3_matriz must remain pending; got {phases['phase_3_matriz']['status']}"
