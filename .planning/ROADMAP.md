@@ -332,7 +332,11 @@ Plans:
   4. Smoke-test live: gerar 1 PNG via Nano Banana Pro com fixture (formato + briefing ômega-3) e verificar via OCR (lib `easyocr` já instalado por Phase 3) que o output PNG NÃO contém "creatina" e contém "ômega" OR "EPA" OR "DHA".
   5. Tests: refactor de `tests/test_prompt_builder.py` cobrindo substituição completa + audit no-placeholder + assertion topic-relevance via grep.
   6. Suite continua verde sem regressões (current 1599).
-**Plans**: TBD
+**Plans**: 3 plans
+Plans:
+- [ ] 08.7-01-PLAN.md — format file refactor (separar template operacional de docs/exemplos via marker nano-banana-template) + format_loader.Format.template extraction (432 .md migration)
+- [ ] 08.7-02-PLAN.md — prompt_builder.build_prompt() real variable substitution via str.format_map + override-on-top (COPY/DESIGN LOCK no topo, RC-3 fix)
+- [ ] 08.7-03-PLAN.md — audit_formats.py cross-format scan + smoke-test live OCR (1 PNG omega-3) + SKILL.md migration notes
 
 ### Phase 9: End-to-end validation
 **Goal**: Validar a métrica de sucesso v1 com uma campanha real: 1 campanha (ômega-3, primeira a usar v2 — D-013/D-048) × 50 conceitos × 4 placements = 200 PNGs validados, executada do zero (research → spec → copy → design → validar → gerar) sem intervenção manual fora dos human gates legítimos.
@@ -370,6 +374,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 5.1 → 6 → 7 �
 | 8.3. trace_id propagation (INSERTED 2026-05-07) | 1/3 | In Progress | - |
 | 8.5. pesquisar robustness (INSERTED 2026-05-07) | 0/5 | Not started | - |
 | 8.6. google-genai SDK sweep (INSERTED 2026-05-07) | 0/1 | Not started | - |
+| 8.7. prompt_builder substitution (INSERTED 2026-05-07) | 0/3 | Not started | - |
 | 9. End-to-end validation | 0/TBD | Not started | - |
 
 > Phases 1–4 are pre-existing implementations landed before this roadmap was synthesized.
