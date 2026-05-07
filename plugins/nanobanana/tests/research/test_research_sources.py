@@ -51,7 +51,9 @@ def test_actors_keys_match_d5_05():
 @pytest.mark.parametrize(
     "channel,actor_id",
     [
-        ("reddit", "trudax/reddit-scraper"),
+        # BUG-1 fix (Phase 8.5-01): stale "trudax/reddit-scraper" → "-lite".
+        # Validated against Apify Marketplace 2026-05-07 (id oAuCIx3ItNrs2okjQ).
+        ("reddit", "trudax/reddit-scraper-lite"),
         ("reclame_aqui", "viralanalyzer/reclameaqui-scraper"),
         ("youtube", "streamers/youtube-scraper"),
         ("tiktok", "clockworks/tiktok-scraper"),
@@ -291,3 +293,134 @@ class TestRatePublicExport:
         from lib.research_sources import _RATE_USD_PER_UNIT, RATE_USD_PER_UNIT
 
         assert _RATE_USD_PER_UNIT is RATE_USD_PER_UNIT
+
+
+# ---------------------------------------------------------------------------
+# build_actor_input — per-canal Apify input contract (Phase 8.5-01 / G8 fix)
+# ---------------------------------------------------------------------------
+
+
+@pytest.fixture
+def sample_briefing():
+    """Briefing dict carrying all per-canal input seeds (mirrors plan §G8)."""
+    return {
+        "nicho": "omega-3",
+        "produto": {"nome": "Omega-3 DouraVita 60 caps", "categoria": "suplemento"},
+        "publico_alvo": {"faixa_etaria_idosos": True},
+        "subreddits": ["Suplementacao", "SaudeBrasil"],
+        "companies": ["vitafor", "centrum"],
+        "hashtags": ["omega3", "saude60"],
+        "searches": ["omega 3", "EPA DHA", "óleo de peixe"],
+        "searchQueries": ["omega 3 idoso brasil"],
+    }
+
+
+class TestBuildActorInput:
+    """Each canal in ACTORS must yield a schema-valid actor_input dict."""
+
+    def test_helper_is_exported(self):
+        from lib import research_sources
+
+        assert "build_actor_input" in research_sources.__all__
+        assert callable(research_sources.build_actor_input)
+
+    def test_unknown_canal_raises(self, sample_briefing):
+        from lib.research_sources import build_actor_input
+
+        with pytest.raises(ValueError, match="canal"):
+            build_actor_input("not_a_canal", sample_briefing)
+
+    def test_reddit_input_validates_against_schema(self, sample_briefing):
+        import json
+        from pathlib import Path
+
+        from jsonschema import Draft202012Validator
+
+        from lib.research_sources import build_actor_input
+
+        out = build_actor_input("reddit", sample_briefing)
+        schema_path = (
+            Path(__file__).resolve().parents[2]
+            / "skills"
+            / "generate-ad"
+            / "references"
+            / "schemas"
+            / "research_actor_input.schema.json"
+        )
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        validator = Draft202012Validator(schema)
+        errors = list(validator.iter_errors({"reddit": out}))
+        assert not errors, f"reddit input failed schema: {errors}"
+
+    def test_reddit_input_carries_required_fields(self, sample_briefing):
+        from lib.research_sources import build_actor_input
+
+        out = build_actor_input("reddit", sample_briefing)
+        # G8 hard requirements:
+        assert out["subreddits"] == ["Suplementacao", "SaudeBrasil"]
+        assert out["searchLanguage"] == "pt"
+        assert isinstance(out["minScore"], int) and out["minScore"] >= 0
+        assert isinstance(out["maxItems"], int) and out["maxItems"] >= 1
+        assert out["searches"] == ["omega 3", "EPA DHA", "óleo de peixe"]
+
+    def test_reddit_without_subreddits_raises(self, sample_briefing):
+        from lib.research_sources import build_actor_input
+
+        bad = dict(sample_briefing)
+        bad.pop("subreddits")
+        with pytest.raises(ValueError, match="subreddits"):
+            build_actor_input("reddit", bad)
+
+    def test_reddit_with_empty_subreddits_raises(self, sample_briefing):
+        from lib.research_sources import build_actor_input
+
+        bad = dict(sample_briefing)
+        bad["subreddits"] = []
+        with pytest.raises(ValueError, match="subreddits"):
+            build_actor_input("reddit", bad)
+
+    def test_youtube_input_carries_required_fields(self, sample_briefing):
+        from lib.research_sources import build_actor_input
+
+        out = build_actor_input("youtube", sample_briefing)
+        assert out["language"] == "pt"
+        assert out["searchQueries"] == ["omega 3 idoso brasil"]
+        assert isinstance(out["maxResults"], int) and out["maxResults"] >= 1
+
+    def test_youtube_without_search_queries_raises(self, sample_briefing):
+        from lib.research_sources import build_actor_input
+
+        bad = dict(sample_briefing)
+        bad.pop("searchQueries")
+        with pytest.raises(ValueError, match="searchQueries"):
+            build_actor_input("youtube", bad)
+
+    def test_tiktok_input_carries_hashtags(self, sample_briefing):
+        from lib.research_sources import build_actor_input
+
+        out = build_actor_input("tiktok", sample_briefing)
+        assert out["hashtags"] == ["omega3", "saude60"]
+        assert isinstance(out["maxItems"], int) and out["maxItems"] >= 1
+
+    def test_tiktok_without_hashtags_raises(self, sample_briefing):
+        from lib.research_sources import build_actor_input
+
+        bad = dict(sample_briefing)
+        bad.pop("hashtags")
+        with pytest.raises(ValueError, match="hashtags"):
+            build_actor_input("tiktok", bad)
+
+    def test_reclame_aqui_input_carries_companies(self, sample_briefing):
+        from lib.research_sources import build_actor_input
+
+        out = build_actor_input("reclame_aqui", sample_briefing)
+        assert out["companies"] == ["vitafor", "centrum"]
+        assert isinstance(out["maxItems"], int) and out["maxItems"] >= 1
+
+    def test_reclame_aqui_without_companies_raises(self, sample_briefing):
+        from lib.research_sources import build_actor_input
+
+        bad = dict(sample_briefing)
+        bad.pop("companies")
+        with pytest.raises(ValueError, match="companies"):
+            build_actor_input("reclame_aqui", bad)
