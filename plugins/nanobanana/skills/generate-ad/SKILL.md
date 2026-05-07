@@ -20,6 +20,48 @@ Antes de começar qualquer subcomando, você deve estar familiarizado com:
 
 Subagentes leem suas próprias specs ao serem invocados. Você não precisa repassar.
 
+## trace_id é auto-propagado
+
+O `trace_id` que aparece em `<workspace>/.log/*.jsonl`, em `pipeline_state.json`,
+e em todos os artefatos do pipeline é derivado automaticamente de
+`pipeline_state.trace_id_root` (semeado em `bootstrap`). Cada subcomando
+deriva o seu próprio sufixo via `lib.trace_id.resolve_default`:
+
+- `pesquisar` → `<root>-research`
+- `iniciar`   → `<root>-iniciar`
+- `copy`      → `<root>-copy`
+- `design`    → `<root>-design`
+- `validar`   → `<root>-validar`
+- `gerar`     → `<root>-generate`
+- `build_prompts` (interno)  → `<root>-build`
+- `validate_image` (com `--workspace`) → `<root>-validate`
+
+**O operador NUNCA precisa passar `--trace-id`.** A flag continua aceita em
+todos os scripts orquestradores como ponto de extensão (debug,
+reprocessamento direto, custom correlation IDs em pipelines externos), mas
+o caso de uso normal é deixar a propagação automática.
+
+Para correlacionar logs end-to-end de uma campanha:
+
+```bash
+grep <trace_id_root> <workspace>/.log/*.jsonl
+```
+
+Quando `pipeline_state.json` está corrompido, ausente, ou tem
+`trace_id_root` vazio/não-string, cada script cai para o literal histórico
+(`research-orchestrator`, `copy-orchestrator`, `gerar-orchestrator`,
+`validar-orchestrator`, `iniciar-orchestrator`, etc.) e emite um evento
+`trace_id_default_fallback` em `phase=foundation` para sinalizar a
+degradação ao SRE/audit.
+
+A regressão E2E em `tests/orchestration/test_trace_id_e2e.py` semeia um
+`trace_id_root` conhecido, roda o pipeline com mocks de subagent + image
+provider, e verifica que `grep <root> .log/*.jsonl` retorna eventos de pelo
+menos 5 fases distintas (`research`, `copy_build`, `design_build`,
+`foundation`, `generation`) em ordem cronológica. `build_prompts` está
+exempto da emissão de eventos por design (pure deterministic merge — Plan
+08.3-02 Task 3).
+
 ## Subcomandos
 
 Antes de executar qualquer subcomando com workspace existente, rode o preflight mecanico:
@@ -154,7 +196,7 @@ Cross-bank validation + 3 external validators + atomic `phase_4_validate` transi
 **O que faz:**
 1. Operator runs:
    ```
-   python plugins/nanobanana/skills/generate-ad/scripts/validate_banks.py <workspace> [--json] [--trace-id <id>]
+   python plugins/nanobanana/skills/generate-ad/scripts/validate_banks.py <workspace> [--json]
    ```
 2. Re-roda `scripts/validate_spec.py` (context.md + matriz_teste), `scripts/validate_copy_external.py` (cell_*.yaml em copy_bank/) e `scripts/validate_design_external.py` (cell_*.yaml em design_bank/) via subprocess.
 3. Cruza referências: cada `entries[*].cell.copy_id` em `design_bank.yaml` deve existir em `copy_bank.yaml#/entries[*].id` e não estar `revogado`.
