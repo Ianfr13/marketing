@@ -456,8 +456,45 @@ def _run_finalize(args, *, validator_runner: Callable[[Path], int]) -> int:
     return _on_validator_fail(ws, trace_id=args.trace_id)
 
 
+def _mutate_phase_1_research_status(
+    ws: Path, *, status: str, trace_id: str
+) -> None:
+    """Mutate phases.phase_1_research.status under PipelineState.transaction.
+
+    Mirrors `scripts/build_copy.py:_mutate_pipeline_state` (D-028, D-031).
+    Failures are logged but never re-raised — the validator outcome is
+    the source of truth for the operator. Phase 5.1 closure: WIRING_GAP-1
+    (research finalize) + WIRING_GAP-7 (trace_id default).
+    """
+    assert status in ("completed", "failed", "in_progress"), status
+    try:
+        with PipelineState.transaction(
+            ws, holder_label="research-orchestrator"
+        ) as txn:
+            phases = txn.data.setdefault("phases", {})
+            phase = phases.setdefault("phase_1_research", {"status": "pending"})
+            phase["status"] = status
+            ts = now_iso()
+            phase.setdefault("started", ts)
+            phase["ended"] = ts
+    except Exception as e:  # noqa: BLE001 — never mask validator outcome
+        log_event(
+            ws, phase="research",
+            event="pipeline_state_mutation_failed",
+            trace_id=trace_id, error=str(e),
+            error_type=type(e).__name__,
+            target_status=status,
+        )
+
+
 def _on_validator_pass(ws: Path, *, trace_id: str) -> int:
     """Validator passed: attempt cache save (gated by cache_safe in lib.research_cache)."""
+    # Phase 5.1 closure: validator pass is the authoritative success
+    # signal — mark phase_1_research completed atomically BEFORE any
+    # cache-resolution branching so all validator-pass return paths
+    # (including cache_skip_*) leave the canonical state coherent.
+    _mutate_phase_1_research_status(ws, status="completed", trace_id=trace_id)
+
     voz_path = ws / "research" / "voz_cliente.yaml"
     try:
         voz = yaml.safe_load(voz_path.read_text(encoding="utf-8")) or {}
@@ -541,6 +578,8 @@ def _on_validator_fail(ws: Path, *, trace_id: str) -> int:
     """Validator failed: write retry_briefing if first attempt; else exit 3."""
     attempts = _retry_count(ws)
     if attempts >= 1:
+        # Phase 5.1 closure: retry exhausted → mark phase_1_research failed.
+        _mutate_phase_1_research_status(ws, status="failed", trace_id=trace_id)
         log_event(
             ws, phase="research", event="finalize_failed_retry_exhausted",
             trace_id=trace_id, attempts=attempts,
