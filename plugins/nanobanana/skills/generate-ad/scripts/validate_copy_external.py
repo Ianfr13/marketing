@@ -1038,7 +1038,7 @@ def _make_embedding_client(
         return None, None
 
     try:
-        import google.generativeai as genai  # type: ignore[import-not-found]
+        from google import genai  # type: ignore[import-not-found]
         from lib.external_guard import SyncExternalGuard  # noqa: E402
     except ImportError as e:  # pragma: no cover — defensive
         log_event(
@@ -1050,13 +1050,25 @@ def _make_embedding_client(
         )
         return None, None
 
-    genai.configure(api_key=api_key)
+    inner_client = genai.Client(api_key=api_key)
 
     class _RealGemini:
-        """Mirrors classify_quotes._RealGemini.embed_content surface."""
+        """Mirrors classify_quotes._RealGemini.embed_content surface.
+
+        Phase 8.4/8.6 lock — the new google.genai SDK returns
+        `EmbedContentResponse(embeddings=[ContentEmbedding(values=[...])])`;
+        we normalize to the legacy `{"embedding": [...]}` dict shape so
+        `lib.copy_embeddings.embed_batch` (and the MockGeminiClient surface)
+        keep their caller contract unchanged. Bare model name
+        'gemini-embedding-001' is forced at the API boundary regardless of
+        the caller's `model=` argument.
+        """
 
         def embed_content(self, *, model: str, content: str) -> dict:
-            return genai.embed_content(model=model, content=content)
+            resp = inner_client.models.embed_content(
+                model="gemini-embedding-001", contents=content
+            )
+            return {"embedding": list(resp.embeddings[0].values)}
 
     # Phase 5 default config (mirrors classify_quotes.DEFAULT_GUARD_CONFIG).
     # Kept inline rather than imported to avoid coupling to the Phase 5
