@@ -16,6 +16,18 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
+# ---------------------------------------------------------------------------
+# sys.path bootstrap — let `lib.*` imports work when invoked as a script.
+# ---------------------------------------------------------------------------
+_SCRIPT_DIR = Path(__file__).resolve().parent
+_SKILL_DIR = _SCRIPT_DIR.parent
+if str(_SKILL_DIR) not in sys.path:
+    sys.path.insert(0, str(_SKILL_DIR))
+
+from lib.logger import log_event  # noqa: E402
+# Phase 8.3 closure: trace_id propagation via lib.trace_id.resolve_default — WIRING_GAP-7.
+from lib.trace_id import _LEGACY_FALLBACK, resolve_default  # noqa: E402
+
 
 @dataclass
 class ValidationResult:
@@ -118,7 +130,34 @@ def main() -> int:
                     help="Substring(s) the OCR text must contain (repeatable)")
     ap.add_argument("--expected-palette", action="append", default=None,
                     help="Hex color(s) the histogram must approximate (repeatable)")
+    ap.add_argument("--workspace", type=Path, default=None,
+                    help="optional workspace path; enables trace_id resolution "
+                         "from pipeline_state.json")
+    ap.add_argument("--trace-id", default=None,
+                    help="trace_id propagated into jsonl events; defaults to "
+                         "<pipeline_state.trace_id_root>-validate when "
+                         "--workspace is provided")
     args = ap.parse_args()
+
+    # Plan 08.3-02 (WIRING_GAP-7): resolve --trace-id default via the shared
+    # lib.trace_id.resolve_default helper, but ONLY when --workspace is
+    # provided. Single-image CLI invocations (no workspace) keep
+    # args.trace_id as None — they are not orchestrator entry points.
+    if args.trace_id is None and args.workspace is not None:
+        args.trace_id = resolve_default(args.workspace, "validate")
+        if (
+            args.trace_id == _LEGACY_FALLBACK["validate"]
+            and args.workspace.exists()
+        ):
+            try:
+                log_event(
+                    args.workspace, phase="generation",
+                    event="trace_id_default_fallback",
+                    trace_id=args.trace_id,
+                    reason="pipeline_state_unreadable",
+                )
+            except Exception:  # noqa: BLE001
+                pass
     res = validate_image(
         image_path=args.image, expected_pixels=args.expected_pixels,
         expected_text=args.expected_text, expected_palette=args.expected_palette,

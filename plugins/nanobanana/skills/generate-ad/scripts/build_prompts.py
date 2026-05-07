@@ -27,6 +27,8 @@ if str(SKILL_DIR) not in sys.path:
 from lib.atomic import atomic_write_text
 from lib.format_loader import load_format
 from lib.prompt_builder import build_prompt, PromptBuildError
+# Phase 8.3 closure: trace_id propagation via lib.trace_id.resolve_default — WIRING_GAP-7.
+from lib.trace_id import resolve_default
 from lib.validation import (
     assert_contained as _assert_contained,
     validate_context_dict,
@@ -46,7 +48,18 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--context", type=Path, required=True)
     ap.add_argument("--workspace", type=Path, required=True)
+    ap.add_argument(
+        "--trace-id", default=None,
+        help="trace_id propagated into jsonl events; defaults to "
+             "<pipeline_state.trace_id_root>-build",
+    )
     args = ap.parse_args()
+
+    # Plan 08.3-02 (WIRING_GAP-7): resolve --trace-id default via the shared
+    # lib.trace_id.resolve_default helper. build_prompts is a pure
+    # deterministic merge — no log_event emission.
+    if args.trace_id is None:
+        args.trace_id = resolve_default(args.workspace, "build")
 
     schemas_dir = SKILL_DIR / "references" / "schemas"
     formats_dir = SKILL_DIR / "references" / "formats"

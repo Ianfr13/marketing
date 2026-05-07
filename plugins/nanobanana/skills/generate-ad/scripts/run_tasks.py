@@ -37,6 +37,8 @@ from lib.pipeline_state import PipelineState
 from lib.tasks_md import Task, TaskStatus, parse_tasks_md, write_tasks_md
 from lib.external_guard import SyncExternalGuard
 from lib.errors import CircuitBreakerOpen
+# Phase 8.3 closure: trace_id propagation via lib.trace_id.resolve_default — WIRING_GAP-7.
+from lib.trace_id import _LEGACY_FALLBACK, resolve_default
 from lib.validation import (
     assert_contained,
     assert_valid_criativo_id,
@@ -168,13 +170,18 @@ def _criativo_validation_inputs(*, ctx: dict, copy_bank: dict, design_bank: dict
 
 def run_tasks(*, workspace: Path, provider: ImageProvider, config: dict[str, Any],
               provider_name: str, max_retries: int = 0,
-              validate: bool = False) -> dict[str, int]:
+              validate: bool = False,
+              trace_id: str | None = None) -> dict[str, int]:
     """Execute pending generate (and optionally validate) tasks.
 
     Acquires an exclusive workspace flock for the entire execution. Two concurrent
     run_tasks calls on the same workspace would both pass `_is_complete_png` and
     double-charge the provider; the lock makes that impossible. Raises
     WorkspaceBusyError if another process holds the lock.
+
+    ``trace_id`` is propagated to ``_maybe_finalize_generate`` (Plan 08.3-02 —
+    WIRING_GAP-7). When None, the finalize hook falls back to its legacy
+    ``"gerar-orchestrator"`` literal for direct in-process callers.
     """
     workspace = Path(workspace)
     tasks_path = workspace / "tasks.md"
@@ -191,7 +198,7 @@ def run_tasks(*, workspace: Path, provider: ImageProvider, config: dict[str, Any
     # conditional on all cells being ``image_validated``, so a partial-success
     # run is correctly NOT promoted while a subsequent run that finishes the
     # remaining cells eventually flips the phase.
-    _maybe_finalize_generate(workspace)
+    _maybe_finalize_generate(workspace, trace_id=trace_id)
     return summary
 
 
@@ -445,7 +452,31 @@ def main() -> int:
     ap.add_argument("--max-retries", type=int, default=3)
     ap.add_argument("--validate", action="store_true",
                     help="Also run validate tasks after generate")
+    ap.add_argument(
+        "--trace-id", default=None,
+        help="trace_id propagated into jsonl events; defaults to "
+             "<pipeline_state.trace_id_root>-generate",
+    )
     args = ap.parse_args()
+
+    # Plan 08.3-02 (WIRING_GAP-7): resolve --trace-id default via the shared
+    # lib.trace_id.resolve_default helper. Audit event only when the workspace
+    # already exists (log_event would otherwise mkdir(parents=True) it).
+    if args.trace_id is None:
+        args.trace_id = resolve_default(args.workspace, "generate")
+        if (
+            args.trace_id == _LEGACY_FALLBACK["generate"]
+            and args.workspace.exists()
+        ):
+            try:
+                log_event(
+                    args.workspace, phase="foundation",
+                    event="trace_id_default_fallback",
+                    trace_id=args.trace_id,
+                    reason="pipeline_state_unreadable",
+                )
+            except Exception:  # noqa: BLE001
+                pass
 
     try:
         config_text = args.config.read_text()
@@ -470,7 +501,8 @@ def main() -> int:
     try:
         summary = run_tasks(workspace=args.workspace, provider=provider,
                             config=config, provider_name=provider_name,
-                            max_retries=args.max_retries, validate=args.validate)
+                            max_retries=args.max_retries, validate=args.validate,
+                            trace_id=args.trace_id)
     except WorkspaceBusyError as e:
         print(f"[error] {e}", file=sys.stderr)
         return 4
