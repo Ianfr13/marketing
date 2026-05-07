@@ -50,7 +50,7 @@ ACTORS: Final[Mapping[str, str]] = MappingProxyType(_ACTORS_RAW)
 # Calibrated against spec §4.6 cost reference points using §4.7 volumes.
 # ---------------------------------------------------------------------------
 
-_RATE_USD_PER_UNIT: Final[Mapping[str, Decimal]] = MappingProxyType({
+RATE_USD_PER_UNIT: Final[Mapping[str, Decimal]] = MappingProxyType({
     # channel: cost per leaf unit (post / comment / review / complaint)
     "reddit":        Decimal("0.0005"),  # per post
     "youtube":       Decimal("0.001"),   # per comment
@@ -61,6 +61,18 @@ _RATE_USD_PER_UNIT: Final[Mapping[str, Decimal]] = MappingProxyType({
     "reclame_aqui":  Decimal("0.05"),    # per complaint (§4.1: "ouro caro")
     "google_maps":   Decimal("0.001"),   # per review
 })
+"""Public, frozen channel→USD-per-leaf-unit rate table.
+
+This is the **only** authoritative source for billing the Apify side of the
+research phase. `scripts/research_voice.py` derives the per-call charge as
+``RATE_USD_PER_UNIT[channel] × len(items)`` and forwards that value to
+``SyncExternalGuard.charge`` — the actor-reported ``run['cost_usd']`` is
+treated as advisory only (drift signal). Closes BL-02.
+"""
+
+# Back-compat alias for internal callers that still reference the private
+# name. Kept intentionally; do not delete without auditing the codebase.
+_RATE_USD_PER_UNIT = RATE_USD_PER_UNIT
 
 
 # ---------------------------------------------------------------------------
@@ -185,6 +197,7 @@ def cost_estimate(profundidade: str, channels: set[str]) -> Decimal:
 __all__ = [
     "ACTORS",
     "Profundidade",
+    "RATE_USD_PER_UNIT",
     "cost_estimate",
     "profundidade_volumes",
 ]
