@@ -291,6 +291,12 @@ def test_keep_public_nickname_for_marketplaces(
 def test_cost_charged_through_sync_external_guard(
     mock_workspace, mock_apify_client, monkeypatch
 ):
+    """Plan 05.1-02 migration: cost recorded in pipeline_state is the
+    server-derived value (RATE_USD_PER_UNIT × len(items)), NOT the
+    actor-reported `run['cost_usd']` from _APIFY_COST_MAP. With the
+    standard reddit fixture (30 items) and mercado_livre fixture (15
+    items) at quick rates ($0.0005/unit each), expected total is
+    0.0150 + 0.0075 = 0.0225."""
     monkeypatch.setenv("APIFY_TOKEN", "tk_test")
     cfg = _write_config(mock_workspace, ["reddit", "mercado_livre"], "quick")
 
@@ -308,9 +314,8 @@ def test_cost_charged_through_sync_external_guard(
     import re
     assert re.fullmatch(r"\d+\.\d{4}", cost_str), cost_str
     cost = Decimal(cost_str)
-    # Mock charged total is the sum of _APIFY_COST_MAP for the 2 channels: 0.30 + 0.15
-    assert cost == Decimal("0.45")
-    assert mock_apify_client.charged_total_usd == cost
+    # Server-derived: 0.0005 × 30 (reddit) + 0.0005 × 15 (mercado_livre).
+    assert cost == Decimal("0.0225")
 
 
 # ---------------------------------------------------------------------------
@@ -514,10 +519,14 @@ class _SpoofingApifyClient:
         return self._base.dataset(dataset_id)
 
 
-def test_negative_cost_usd_is_refused(mock_workspace, mock_apify_client, monkeypatch):
-    """BL-02: a negative cost_usd from the actor must NOT credit the budget;
-    the orchestrator must surface it as a runtime error and emit a
-    cost_sanity_violation audit event."""
+def test_negative_actor_cost_is_ignored_server_derives(
+    mock_workspace, mock_apify_client, monkeypatch
+):
+    """Plan 05.1-02 migration of BL-02 sanity-ceiling test: a negative
+    actor-reported `cost_usd` is now IGNORED — the run succeeds with the
+    server-derived value (RATE_USD_PER_UNIT × len(items)). A negative
+    actor reply cannot credit the budget because the actor reply never
+    reaches `guard.charge` in the new policy."""
     monkeypatch.setenv("APIFY_TOKEN", "tk_test")
     cfg = _write_config(mock_workspace, ["reddit"], "quick")
 
@@ -530,23 +539,28 @@ def test_negative_cost_usd_is_refused(mock_workspace, mock_apify_client, monkeyp
         guard_factory=_make_guard_factory(),
     )
 
-    assert rc == research_voice.EXIT_RUNTIME, \
-        "negative cost_usd must NOT silently pass; expected EXIT_RUNTIME"
+    # Server-derived value is sub-ceiling, run succeeds.
+    assert rc == 0
+    out = json.loads(
+        (mock_workspace / "research" / "raw" / "reddit.json").read_text()
+    )
+    # 30 reddit fixture items × 0.0005 = 0.0150
+    assert out["cost_usd"] == "0.0150"
 
-    from lib.logger import tail
-    events = tail(mock_workspace, phase="research")
-    sanity = [e for e in events if e["event"] == "cost_sanity_violation"]
-    assert sanity, "expected cost_sanity_violation event"
-    assert sanity[0]["reason"] == "negative"
-
-    # Reddit output must NOT have been written (the failure happened before
-    # atomic_write_text).
-    assert not (mock_workspace / "research" / "raw" / "reddit.json").exists()
+    state = json.loads((mock_workspace / "pipeline_state.json").read_text())
+    recorded = Decimal(state["phases"]["phase_1_research"]["cost_usd"])
+    assert recorded == Decimal("0.0150")
+    assert recorded > 0, "negative actor reply must not credit the budget"
 
 
-def test_inflated_cost_usd_is_refused(mock_workspace, mock_apify_client, monkeypatch):
-    """BL-02: a cost_usd > SINGLE_CALL_MAX_USD ($10) is rejected before
-    being forwarded to guard.charge — defense in depth on the $25 cap."""
+def test_inflated_actor_cost_is_ignored_server_derives(
+    mock_workspace, mock_apify_client, monkeypatch
+):
+    """Plan 05.1-02 migration: an actor-reported $999.99 (would exceed the
+    $10 SINGLE_CALL_MAX_USD if billed) is IGNORED entirely. The recorded
+    charge is the server-derived value (rate × items), which is bounded by
+    construction. A `cost_drift_detected` audit event is emitted because
+    the actor diverges sharply from the server value."""
     monkeypatch.setenv("APIFY_TOKEN", "tk_test")
     cfg = _write_config(mock_workspace, ["reddit"], "quick")
 
@@ -559,18 +573,27 @@ def test_inflated_cost_usd_is_refused(mock_workspace, mock_apify_client, monkeyp
         guard_factory=_make_guard_factory(),
     )
 
-    assert rc == research_voice.EXIT_RUNTIME
+    assert rc == 0
+    state = json.loads((mock_workspace / "pipeline_state.json").read_text())
+    # Server-derived: 0.0005 × 30 reddit items = 0.0150 (well under
+    # SINGLE_CALL_MAX_USD, irrespective of the inflated actor reply).
+    assert Decimal(state["phases"]["phase_1_research"]["cost_usd"]) == \
+        Decimal("0.0150")
 
     from lib.logger import tail
     events = tail(mock_workspace, phase="research")
-    sanity = [e for e in events if e["event"] == "cost_sanity_violation"]
-    assert sanity, "expected cost_sanity_violation event"
-    assert sanity[0]["reason"] == "exceeds_ceiling"
+    drift = [e for e in events if e["event"] == "cost_drift_detected"]
+    assert drift, "expected cost_drift_detected event for the inflated mock"
 
 
-def test_non_numeric_cost_usd_is_refused(mock_workspace, mock_apify_client, monkeypatch):
-    """BL-02: actor returning a non-numeric cost_usd (e.g. 'lots') must
-    raise BudgetSanityError, not silently default to 0."""
+def test_non_numeric_actor_cost_is_ignored_server_derives(
+    mock_workspace, mock_apify_client, monkeypatch
+):
+    """Plan 05.1-02 migration: a non-numeric actor `cost_usd` (e.g. the
+    string 'not-a-number') is no longer billed and no longer raises
+    BudgetSanityError. The drift-detection block silently swallows the
+    parse failure (best-effort) and the recorded charge is the
+    server-derived value."""
     monkeypatch.setenv("APIFY_TOKEN", "tk_test")
     cfg = _write_config(mock_workspace, ["reddit"], "quick")
 
@@ -583,21 +606,19 @@ def test_non_numeric_cost_usd_is_refused(mock_workspace, mock_apify_client, monk
         guard_factory=_make_guard_factory(),
     )
 
-    assert rc == research_voice.EXIT_RUNTIME
-
-    from lib.logger import tail
-    events = tail(mock_workspace, phase="research")
-    sanity = [e for e in events if e["event"] == "cost_sanity_violation"]
-    assert sanity, "expected cost_sanity_violation event"
-    assert sanity[0]["reason"] == "non_numeric"
+    assert rc == 0
+    state = json.loads((mock_workspace / "pipeline_state.json").read_text())
+    assert Decimal(state["phases"]["phase_1_research"]["cost_usd"]) == \
+        Decimal("0.0150")
 
 
-def test_legit_cost_under_ceiling_still_charges(
+def test_legit_cost_records_server_derived_value(
     mock_workspace, mock_apify_client, monkeypatch
 ):
-    """BL-02 sanity-check: a legitimate sub-ceiling cost still flows through
-    to guard.charge (regression guard against the validation being too
-    strict)."""
+    """Plan 05.1-02 migration: the recorded charge is now the server-derived
+    value (RATE_USD_PER_UNIT[reddit] × len(items)), not the actor-reported
+    `run['cost_usd']` from _APIFY_COST_MAP. With 30 reddit fixture items
+    @ $0.0005 each, expected = $0.0150."""
     monkeypatch.setenv("APIFY_TOKEN", "tk_test")
     cfg = _write_config(mock_workspace, ["reddit"], "quick")
 
@@ -610,7 +631,8 @@ def test_legit_cost_under_ceiling_still_charges(
 
     assert rc == 0
     state = json.loads((mock_workspace / "pipeline_state.json").read_text())
-    assert Decimal(state["phases"]["phase_1_research"]["cost_usd"]) == Decimal("0.30")
+    assert Decimal(state["phases"]["phase_1_research"]["cost_usd"]) == \
+        Decimal("0.0150")
 
 
 # ---------------------------------------------------------------------------

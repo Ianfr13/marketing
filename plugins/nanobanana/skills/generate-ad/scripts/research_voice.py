@@ -10,8 +10,13 @@ Behaviour (D5-03 / D5-04 / D5-11 / D5-12):
   - For each channel: invokes the corresponding Apify actor (locked IDs from
     lib.research_sources.ACTORS) in parallel via ThreadPoolExecutor capped at
     ≤ 10 concurrent runs (CON-circuit-breaker apify cap).
-  - Per actor finish: charges the run's cost_usd through SyncExternalGuard
-    (provider="apify", phase="phase_1_research").
+  - Per actor finish: derives the charge **server-side** as
+    `RATE_USD_PER_UNIT[canal] × len(items)` and forwards that value to
+    SyncExternalGuard.charge (provider="apify", phase="phase_1_research").
+    The actor-reported `run['cost_usd']` is advisory only — used for drift
+    detection (`cost_drift_detected` event when divergence > 20%), never
+    for billing. This closes BL-02: a mock or compromised actor cannot
+    spoof the budget guard.
   - Streams quotes through pii_filter.scrub_quotes BEFORE atomic_write_text
     (LGPD hard gate — D5-11 drops the entire quote, never partial-strip).
   - Reddit / YouTube / TikTok / Instagram authors are hashed via
@@ -66,7 +71,7 @@ from lib.external_guard import SyncExternalGuard  # noqa: E402
 from lib.locks import workspace_lock  # noqa: E402
 from lib.logger import log_event  # noqa: E402
 from lib.pii_filter import scrub_quotes  # noqa: E402
-from lib.research_sources import ACTORS, profundidade_volumes  # noqa: E402
+from lib.research_sources import ACTORS, RATE_USD_PER_UNIT, profundidade_volumes  # noqa: E402
 
 # ---------------------------------------------------------------------------
 # Module-level constants (D5-12 / D5-04)
@@ -104,9 +109,17 @@ SINGLE_CALL_MAX_USD: Decimal = Decimal("10.00")
 
 
 class BudgetSanityError(ValueError):
-    """Raised when an actor reports a cost outside the [0, SINGLE_CALL_MAX_USD]
-    sanity envelope — the value is refused and never forwarded to
-    SyncExternalGuard.charge. Surfaced as exit 1 (runtime) by main()."""
+    """Raised when the server-derived cost (`RATE_USD_PER_UNIT[canal] ×
+    len(items)`) exceeds SINGLE_CALL_MAX_USD — a defense-in-depth tripwire
+    against rate-table or volume-table mistakes. The value is refused and
+    never forwarded to SyncExternalGuard.charge. Surfaced as exit 1
+    (runtime) by main().
+
+    Pre-BL-02 (Plan 05.1-02 closure): this class also fired when the
+    actor-reported cost was negative / NaN / non-numeric / inflated. After
+    server-side derivation the actor reply is no longer billed, so those
+    paths are obsolete — the class is retained because the
+    server-derivation-exceeds-ceiling tripwire still uses it."""
 
 
 # ---------------------------------------------------------------------------
@@ -218,8 +231,11 @@ def run_apify_scrape(
       3. Pull dataset items, normalise via _normalize_quote.
       4. Run scrub_quotes BEFORE any disk write (LGPD hard gate).
       5. Emit pii_stripped (with removed/kept counters).
-      6. Charge cost_usd through SyncExternalGuard. Any CircuitBreakerOpen
-         or BudgetExceeded propagates up — main() converts it to exit 3.
+      6. Charge server-derived cost (RATE_USD_PER_UNIT[canal] × len(items))
+         through SyncExternalGuard. Actor-reported `run['cost_usd']` is
+         advisory only — never billed (BL-02 closure). Any
+         CircuitBreakerOpen or BudgetExceeded propagates up — main()
+         converts it to exit 3.
       7. Atomic write to <ws>/research/raw/<canal>.json.
       8. Emit scrape_completed.
     """
@@ -248,66 +264,56 @@ def run_apify_scrape(
     log_event(workspace, phase="research", event="pii_stripped",
               trace_id=trace_id, canal=canal, removed=removed, kept=len(kept))
 
-    # Cost determination — prefer the actor-reported cost_usd, fall back to
-    # the ACTOR_COMPUTE_UNITS × $0.10/unit heuristic that mirrors Apify's
-    # billing surface.
-    #
-    # BL-02 hardening: the value is treated as untrusted input. We coerce to
-    # Decimal carefully (rejecting non-numeric / NaN), require [0,
-    # SINGLE_CALL_MAX_USD] bounds, and emit a `cost_sanity_violation` audit
-    # event when the actor reports something out of envelope. Without this
-    # check a negative cost would credit the budget and an inflated cost
-    # could exhaust it, in either case bypassing the $25 hard cap that
-    # SyncExternalGuard.charge enforces.
-    cost_raw = run.get("cost_usd")
-    if cost_raw is None:
-        units = run.get("usage", {}).get("ACTOR_COMPUTE_UNITS", 0)
-        if not isinstance(units, (int, float)) or units < 0:
-            units = 0
-        cost_raw = Decimal(str(units)) * Decimal("0.10")
-    elif isinstance(cost_raw, Decimal):
-        pass
-    else:
-        try:
-            cost_raw = Decimal(str(cost_raw))
-        except (InvalidOperation, TypeError, ValueError) as exc:
-            log_event(workspace, phase="research",
-                      event="cost_sanity_violation", trace_id=trace_id,
-                      canal=canal, reason="non_numeric",
-                      reported=repr(run.get("cost_usd")))
-            raise BudgetSanityError(
-                f"actor {actor_id} returned non-numeric cost_usd "
-                f"{run.get('cost_usd')!r}: {exc}"
-            ) from exc
+    # BL-02 closure: the charge is derived server-side from the locked
+    # rate table × the number of dataset items returned by the actor. The
+    # actor-reported `run["cost_usd"]` is treated as advisory only — used
+    # for drift detection, never for billing. A misbehaving actor / mock
+    # cannot influence the budget guard regardless of what it returns.
+    n_items = len(items)
+    rate = RATE_USD_PER_UNIT[canal]
+    cost = (Decimal(n_items) * rate).quantize(Decimal("0.0001"))
 
-    # NaN check — Decimal('NaN') is_nan() and would silently pass < / >.
-    if cost_raw.is_nan() if hasattr(cost_raw, "is_nan") else False:
+    # Defense in depth: server-side derivation is bounded by leaf-units ×
+    # locked rate, so by construction it cannot exceed the deep-profile
+    # ceiling. SINGLE_CALL_MAX_USD remains as a tripwire if someone later
+    # bumps the rate table or volumes incorrectly. BudgetSanityError is
+    # still raised by this path (the class is preserved for back-compat).
+    if cost > SINGLE_CALL_MAX_USD:
         log_event(workspace, phase="research",
                   event="cost_sanity_violation", trace_id=trace_id,
-                  canal=canal, reason="nan",
-                  reported=repr(run.get("cost_usd")))
-        raise BudgetSanityError(
-            f"actor {actor_id} returned NaN cost_usd"
-        )
-    if cost_raw < 0:
-        log_event(workspace, phase="research",
-                  event="cost_sanity_violation", trace_id=trace_id,
-                  canal=canal, reason="negative",
-                  reported=str(cost_raw))
-        raise BudgetSanityError(
-            f"actor {actor_id} returned negative cost_usd {cost_raw}"
-        )
-    if cost_raw > SINGLE_CALL_MAX_USD:
-        log_event(workspace, phase="research",
-                  event="cost_sanity_violation", trace_id=trace_id,
-                  canal=canal, reason="exceeds_ceiling",
-                  reported=str(cost_raw),
+                  canal=canal, reason="server_derivation_exceeds_ceiling",
+                  derived=str(cost), n_items=n_items, rate=str(rate),
                   ceiling=str(SINGLE_CALL_MAX_USD))
         raise BudgetSanityError(
-            f"actor {actor_id} reported cost_usd {cost_raw} > "
-            f"per-call ceiling {SINGLE_CALL_MAX_USD}; refuse to charge"
+            f"server-derived cost {cost} for {canal} "
+            f"({n_items} items × {rate}) exceeds per-call ceiling "
+            f"{SINGLE_CALL_MAX_USD}"
         )
-    cost = cost_raw
+
+    # Drift detection: compare to actor-reported value if any, log if
+    # >20% absolute drift. The recorded charge is still `cost` (server
+    # value); drift detection is best-effort and never raises.
+    reported_raw = run.get("cost_usd")
+    if reported_raw is not None:
+        try:
+            reported = (
+                reported_raw if isinstance(reported_raw, Decimal)
+                else Decimal(str(reported_raw))
+            )
+            if not reported.is_nan() and cost > 0:
+                drift_ratio = abs(reported - cost) / cost
+                if drift_ratio > Decimal("0.20"):
+                    log_event(
+                        workspace, phase="research",
+                        event="cost_drift_detected", trace_id=trace_id,
+                        canal=canal, server_derived=str(cost),
+                        actor_reported=str(reported),
+                        drift_ratio=str(drift_ratio.quantize(Decimal("0.001"))),
+                    )
+        except (InvalidOperation, TypeError, ValueError):
+            # Drift detection is best-effort; the server value is
+            # authoritative regardless of what the actor returned.
+            pass
 
     guard.charge(provider="apify", amount_usd=cost,
                  phase="phase_1_research", trace_id=trace_id)
