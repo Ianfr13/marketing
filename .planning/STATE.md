@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: Phase 8.4 LANDED (1/1) — gemini-embedding-001 migration green; live API smoke confirmed 3072-dim vector; suite 1509 green
-stopped_at: "Phase 8.4 LANDED (1/1). gemini-embedding-004 → gemini-embedding-001 migrated em 23 arquivos (9 source + 14 test) via sed bulk + 7 Edits cirúrgicos em docstrings/comments sem prefixo. 3 schemas (`agent-tools.json`, `copy_bank.schema.json`, `copy_candidate.schema.json`) com `const: gemini-embedding-001` lock para milestone v1.0. `MockGeminiClient.EMBEDDING_DIM = 768` intocado (mock-detail decoupled de real-model 3072 dim). Novo `tests/lib/test_embedding_model_smoke.py` com 1 static guard always-runs + 1 live test gated em `GEMINI_API_KEY` — live call confirmou `len(values) == 3072`. `smoke` marker registrado em `pyproject.toml` (filterwarnings=error promove PytestUnknownMarkWarning a fatal). Rule 1 deviation: plan-verbatim static guard self-tripped via `__file__` self-reference — fixed reconstruindo literal deprecado por concatenação (`'gemini-embedding-' + '004'`). Suite 1508 → 1509 (+1 static guard) com 1 skipped (live test). 2 commits (bee499c feat migration + bbf09fc test smoke). Phase 9 (end-to-end acceptance) blocker resolvido — real Gemini calls agora hit modelo existente. Próximo: /gsd-verify-phase 8.4 e Phase 9 planning."
-last_updated: "2026-05-07T17:50:16.608Z"
+status: gemini-embedding-001 migration green; live API smoke confirmed 3072-dim vector; suite 1509 green
+stopped_at: "Phase 8.4 LANDED (1/1). gemini-embedding-004 → gemini-embedding-001 migrado em 23 arquivos (9 source + 14 test) via sed bulk em duas formas + 7 Edits cirúrgicos em docstrings/comments. 3 schemas (`agent-tools.json`, `copy_bank.schema.json`, `copy_candidate.schema.json`) com `const: gemini-embedding-001` lock. Novo `tests/lib/test_embedding_model_smoke.py` com static guard + live test gated em `GEMINI_API_KEY` — live call confirmou `len(values) == 3072`. `smoke` marker registrado em `pyproject.toml`. Rule 1 deviation: plan-verbatim static guard self-tripped via `__file__` self-reference — fix por string concatenation. Suite 1508 → 1509 (+1) + 1 skipped (live). 2 commits (bee499c feat + bbf09fc test). Phase 9 blocker resolvido — real Gemini calls agora hit modelo existente. Próximo: /gsd-verify-phase 8.4 e Phase 9 planning."
+last_updated: "2026-05-07T18:55:03.580Z"
 last_activity: 2026-05-07
 progress:
-  total_phases: 14
+  total_phases: 15
   completed_phases: 9
-  total_plans: 53
-  completed_plans: 53
-  percent: 100
+  total_plans: 58
+  completed_plans: 55
+  percent: 95
 ---
 
 # Project State
@@ -30,7 +30,7 @@ Plan: 08.4-01 LANDED → ROADMAP Phase 8.4 §SC#1-#6 mechanically closed
 Status: gemini-embedding-001 migration green; live API smoke confirmed 3072-dim vector; suite 1509 green
 Last activity: 2026-05-07
 
-Progress: [██████████] 100%
+Progress: [██████████] 95%
 
 ## Performance Metrics
 
