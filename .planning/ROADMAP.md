@@ -32,6 +32,7 @@ restam para esta milestone.
 - [x] **Phase 8.4: embedding model migration** (INSERTED — Phase 9 prep 2026-05-07) - Migrate hardcoded `gemini-embedding-004` (descontinuado pela Google) → `gemini-embedding-001` em libs, schemas, agent prompts e tests; smoke-test contra API real — LANDED 2026-05-07 (suite 1509, +1 test, real API confirmed 3072-dim)
 - [x] **Phase 8.5: pesquisar robustness + topic-relevance gate** (INSERTED — Phase 9 prep 2026-05-07) - Fix 13/15 issues from PESQUISAR-GAPS.md (G1-G3, G5-G6, G8 + BUG-1..3, BUG-5..7); BUG-4 + G7 deferred — LANDED 2026-05-07 (suite 1587, +78 tests across 5 plans)
 - [x] **Phase 8.6: google-genai SDK sweep + classify model resilience** (INSERTED — Phase 9 hotfix 2026-05-07) - Sweep complete `google.genai` em classify_quotes + validate_copy_external + fallback chain pra classify model — LANDED 2026-05-07 (suite 1599, +12 tests, BUG-8/9/11 fechados, google-generativeai uninstalled)
+- [ ] **Phase 8.7: prompt_builder real template substitution + format file refactor** (INSERTED — Phase 9 critical 2026-05-07) - Phase 9 dry-run gerou 20 PNGs de creatina (não ômega-3) porque `lib/prompt_builder.py:90` apenas dumpa `fmt.body_md` sem substituir `{PRODUCT_NAME}`, `{HEADLINE}`, etc. Todos os 432 format files têm "Exemplo Renderizado Douravita Creatina" embutido — Nano Banana Pro ancorou no exemplo creatina + cores vermelho/laranja do format DNA, ignorou COPY_LOCK + DESIGN_LOCK no fim. Refactor: separar template Jinja-style de documentação humana + substituição real de variáveis + audit dos 432 formats
 - [ ] **Phase 9: End-to-end validation** - Execute success metric: 1 campanha (ômega-3) × 50 conceitos × 4 placements = 200 PNGs validados, custo dentro do hard cap
 
 ## Phase Details
@@ -318,6 +319,20 @@ Plans:
 **Plans**: 1 plan
 Plans:
 - [x] 08.6-01-PLAN.md — google.genai SDK migration (classify_quotes + validate_copy_external) + classify fallback chain + audit invariant test (BUG-8 + BUG-9 + BUG-11)
+
+### Phase 8.7: prompt_builder real template substitution + format file refactor (INSERTED 2026-05-07)
+**Goal**: Phase 9 acceptance gerou 20 PNGs de **CREATINA** vez de ômega-3 com cores vermelho/laranja em vez de azul Douravita. Causa raiz: `prompt_builder.py:90` faz `body_md.strip()` dump do format inteiro — incluindo "Exemplo Renderizado Douravita Creatina" + visual DNA hex hardcoded. Nano Banana ancorou no exemplo (90% do prompt) e ignorou COPY_LOCK + DESIGN_LOCK (10%, no final). Refactor: prompt_builder substitui variáveis Jinja-style; format files separam template operacional da documentação; audit de contaminação cross-format.
+**Depends on**: Phase 8.6
+**Requirements**: REQ-deterministic-build_prompts (formaliza)
+**Gap Closure**: descoberto durante Phase 9 dry-run real — 20 PNGs gerados ($0.80) mostram creatina + cores erradas. Documentado em `.planning/PROMPT-BUILDER-RC.md` (a ser escrito).
+**Success Criteria** (what must be TRUE):
+  1. `lib/prompt_builder.py.build_prompt()` substitui `{PRODUCT_NAME}`, `{HEADLINE}`, `{CTA_TEXT}`, `{NEW_PRICE}`/`{OLD_PRICE}`/`{DISCOUNT_PERCENT}` (quando aplicável), `{ASPECT_RATIO}`, `{LANGUAGE}`, `{TONE}`, etc. via dict de variáveis derivado de briefing.json + copy_entry + design_entry. Output: zero placeholders raw `\{[A-Z_]+\}` no prompt final.
+  2. Cada format `.md` separa: documentação humana (visual DNA, layout, compliance, exemplos no formato `<details>` ou seção fora do template block) vs **prompt template operacional** (extraído via marker tipo ```` ```nano-banana-template ```` ou frontmatter key `nano_banana_template`). prompt_builder lê APENAS o template operacional, NUNCA o body_md inteiro.
+  3. Audit dos 432 formats: zero referências a "Creatina Douravita" / "R\$ 89" / "R\$ 149" no template operacional (ok em seções de documentação separadas).
+  4. Smoke-test live: gerar 1 PNG via Nano Banana Pro com fixture (formato + briefing ômega-3) e verificar via OCR (lib `easyocr` já instalado por Phase 3) que o output PNG NÃO contém "creatina" e contém "ômega" OR "EPA" OR "DHA".
+  5. Tests: refactor de `tests/test_prompt_builder.py` cobrindo substituição completa + audit no-placeholder + assertion topic-relevance via grep.
+  6. Suite continua verde sem regressões (current 1599).
+**Plans**: TBD
 
 ### Phase 9: End-to-end validation
 **Goal**: Validar a métrica de sucesso v1 com uma campanha real: 1 campanha (ômega-3, primeira a usar v2 — D-013/D-048) × 50 conceitos × 4 placements = 200 PNGs validados, executada do zero (research → spec → copy → design → validar → gerar) sem intervenção manual fora dos human gates legítimos.
