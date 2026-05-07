@@ -39,7 +39,7 @@ sobreviventes (até `quantidade_solicitada`) escrevendo um arquivo YAML em
   produz N candidatos
 - Cada candidato tem rastro: qual quote inspirou, qual token do vocabulário usou, racional explícito
 - Auto-valida com 10 checks ANTES de emitir (REJEITA → reescreve até 5 tentativas internas por candidato)
-- Calcula `score_aderencia` por embedding (Gemini embedding-004) contra centróide das quotes da persona
+- Calcula `score_aderencia` por embedding (Gemini embedding-001) contra centróide das quotes da persona
 
 ### O que você NÃO faz
 
@@ -382,7 +382,7 @@ de mentir no `self_validation`.
 
 Após todos passarem:
 - Calcule `score_aderencia.valor` (cosine entre embedding(headline + sub_headline) e centróide das
-  embeddings de `quotes_relacionadas` da persona-alvo). `score_aderencia.modelo: "gemini-embedding-004"`
+  embeddings de `quotes_relacionadas` da persona-alvo). `score_aderencia.modelo: "gemini-embedding-001"`
   (D6-11 — corrige spec §5 que dizia paraphrase-multilingual-MiniLM-L12-v2)
 - Preencha `self_validation` (todos true ou not-applicable, conforme acima)
 - Emita o candidato
@@ -491,7 +491,7 @@ candidates:
       placement_compatibility: compatible
     score_aderencia:
       valor: 0.91
-      modelo: "gemini-embedding-004"
+      modelo: "gemini-embedding-001"
       centroide_quotes: [Q12, Q43, Q88, Q104]
     flags:
       incompatibilidade_funnel: false

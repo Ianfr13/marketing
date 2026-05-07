@@ -22,7 +22,7 @@ entries:
       racional: "Headline ataca objeção de absorção via curiosity-gap; vocabulário casa com persona P1, sem claim médico proibido."
     score_aderencia:
       valor: 0.88
-      modelo: gemini-embedding-004
+      modelo: gemini-embedding-001
       centroide_quotes: ["Q12", "Q43"]
     confianca: high
     aprovado: true
@@ -45,7 +45,7 @@ entries:
       racional: "Variação para placement stories — pergunta direta dispara curiosity-gap sem fazer claim de cura."
     score_aderencia:
       valor: 0.85
-      modelo: gemini-embedding-004
+      modelo: gemini-embedding-001
       centroide_quotes: ["Q15"]
     confianca: high
     aprovado: true

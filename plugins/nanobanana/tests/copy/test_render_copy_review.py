@@ -78,7 +78,7 @@ def _make_entry(
         },
         "score_aderencia": {
             "valor": score,
-            "modelo": "gemini-embedding-004",
+            "modelo": "gemini-embedding-001",
             "centroide_quotes": ["Q12", "Q43"],
         },
         "confianca": "high",

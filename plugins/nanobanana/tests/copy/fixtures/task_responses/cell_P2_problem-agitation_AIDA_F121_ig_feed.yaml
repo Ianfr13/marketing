@@ -31,7 +31,7 @@ candidates:
       anti_redundancia_intra_celula: true
       anti_redundancia_global: true
       placement_compatibility: compatible
-    score_aderencia: {valor: 0.84, modelo: 'gemini-embedding-004', centroide_quotes: [Q08]}
+    score_aderencia: {valor: 0.84, modelo: 'gemini-embedding-001', centroide_quotes: [Q08]}
     confianca: medium
   - id_provisorio: 'b'
     formato_compativel: [F121]
@@ -56,7 +56,7 @@ candidates:
       anti_redundancia_intra_celula: true
       anti_redundancia_global: true
       placement_compatibility: compatible
-    score_aderencia: {valor: 0.80, modelo: 'gemini-embedding-004', centroide_quotes: [Q10]}
+    score_aderencia: {valor: 0.80, modelo: 'gemini-embedding-001', centroide_quotes: [Q10]}
     confianca: medium
 diagnostico:
   quotes_consumidas: [Q08, Q10]

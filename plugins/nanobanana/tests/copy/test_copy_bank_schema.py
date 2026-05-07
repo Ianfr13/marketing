@@ -87,7 +87,7 @@ def good_entry() -> dict:
         },
         "score_aderencia": {
             "valor": 0.91,
-            "modelo": "gemini-embedding-004",
+            "modelo": "gemini-embedding-001",
             "centroide_quotes": ["Q12", "Q43"],
         },
         "confianca": "high",

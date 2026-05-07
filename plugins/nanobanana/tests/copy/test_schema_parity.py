@@ -260,15 +260,15 @@ def test_additional_properties_false_preserved():
 
 
 def test_score_aderencia_modelo_const():
-    """Caveat #6: score_aderencia.modelo must enforce const 'gemini-embedding-004' on BOTH sides."""
+    """Caveat #6: score_aderencia.modelo must enforce const 'gemini-embedding-001' on BOTH sides."""
     agent = _load_agent_candidate_schema()
     cand = _load_candidate_schema()
     a_modelo = agent["properties"]["score_aderencia"]["properties"]["modelo"]
     c_modelo = cand["properties"]["score_aderencia"]["properties"]["modelo"]
-    assert a_modelo.get("const") == "gemini-embedding-004", (
+    assert a_modelo.get("const") == "gemini-embedding-001", (
         f"agent-tools.json modelo missing const: {a_modelo}"
     )
-    assert c_modelo.get("const") == "gemini-embedding-004", (
+    assert c_modelo.get("const") == "gemini-embedding-001", (
         f"copy_candidate modelo missing const: {c_modelo}"
     )
 
@@ -310,7 +310,7 @@ def candidate_minimal() -> dict:
         },
         "score_aderencia": {
             "valor": 0.91,
-            "modelo": "gemini-embedding-004",
+            "modelo": "gemini-embedding-001",
             "centroide_quotes": ["Q12", "Q43"],
         },
         "confianca": "high",

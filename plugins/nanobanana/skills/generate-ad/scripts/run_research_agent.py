@@ -183,7 +183,7 @@ def render_initial_briefing(
         "- Custo cap: $20 Apify + $5 Gemini = $25 total por campanha",
         "- LGPD strip aplicado pelos scripts (lib.pii_filter) — quote com "
         "CPF/email/telefone é REMOVIDA, não strip parcial",
-        "- Dedup cosine ≥ 0.92 via Gemini embedding-004 (D-009)",
+        "- Dedup cosine ≥ 0.92 via Gemini embedding-001 (D-009)",
         "- Bucket floor: cada bucket de sentimento ≥ 60% do target "
         "(dor 50, desejo 30, objecao 30, prova-social 20, mito 15)",
         "- Cache: cache_safe=true E cache_validade > hoje E pipeline_version atual",

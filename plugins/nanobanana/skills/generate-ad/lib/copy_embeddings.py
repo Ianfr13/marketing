@@ -1,4 +1,4 @@
-"""Copy embeddings — Gemini embedding-004 cosine + batching (D6-10..D6-12, D6-31).
+"""Copy embeddings — Gemini embedding-001 cosine + batching (D6-10..D6-12, D6-31).
 
 Reused for:
   - intra-célula anti-redundância (cosine ≤ 0.85 inside the agent batch)
@@ -41,7 +41,7 @@ EMBED_BATCH_COST: Decimal = Decimal("0.0050")
 classify_quotes accounting; D6-31 hard-cap at $30 for the whole copy phase
 gives a 400× margin)."""
 
-MODEL_ID: str = "gemini-embedding-004"
+MODEL_ID: str = "gemini-embedding-001"
 """D6-10/D6-11 — corrects spec §5 stale reference to
 'paraphrase-multilingual-MiniLM-L12-v2'. Single source of truth for the
 model name; agent-tools.json#/copy_writer.score_aderencia.modelo and

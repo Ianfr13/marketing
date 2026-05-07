@@ -136,7 +136,7 @@
             "required": ["valor", "modelo", "centroide_quotes"],
             "properties": {
               "valor": {"type": "number", "minimum": 0, "maximum": 1},
-              "modelo": {"type": "string", "const": "gemini-embedding-004"},
+              "modelo": {"type": "string", "const": "gemini-embedding-001"},
               "centroide_quotes": {
                 "type": "array",
                 "items": {"type": "string", "pattern": "^Q\\d+$"},

@@ -58,20 +58,20 @@ def test_mock_apify_client_all_5_actors_have_fixtures(mock_apify_client) -> None
 
 def test_mock_gemini_embed_content_returns_768_dim_vector(mock_gemini_client) -> None:
     text = "Sinto que perdi quase metade da forca que tinha aos quarenta anos."
-    out = mock_gemini_client.embed_content(model="models/embedding-004", content=text)
+    out = mock_gemini_client.embed_content(model="models/embedding-001", content=text)
     assert "embedding" in out
     assert len(out["embedding"]) == 768
     assert all(isinstance(x, float) for x in out["embedding"])
     # Determinism: same input → same output
-    out2 = mock_gemini_client.embed_content(model="models/embedding-004", content=text)
+    out2 = mock_gemini_client.embed_content(model="models/embedding-001", content=text)
     assert out["embedding"] == out2["embedding"]
 
 
 def test_mock_gemini_embed_content_unseen_text_still_returns_768(mock_gemini_client) -> None:
     """Fallback path for texts not in fixture: must still produce 768-dim deterministic vector."""
-    out = mock_gemini_client.embed_content(model="models/embedding-004", content="texto totalmente novo")
+    out = mock_gemini_client.embed_content(model="models/embedding-001", content="texto totalmente novo")
     assert len(out["embedding"]) == 768
-    out2 = mock_gemini_client.embed_content(model="models/embedding-004", content="texto totalmente novo")
+    out2 = mock_gemini_client.embed_content(model="models/embedding-001", content="texto totalmente novo")
     assert out["embedding"] == out2["embedding"]
 
 

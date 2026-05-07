@@ -150,7 +150,7 @@ def _make_cell_yaml(cell_id: str, n_candidates: int = 2,
                 "placement_compatibility": "compatible",
             },
             "score_aderencia": {
-                "valor": 0.9, "modelo": "gemini-embedding-004",
+                "valor": 0.9, "modelo": "gemini-embedding-001",
                 "centroide_quotes": ["Q1"],
             },
             "confianca": "high",

@@ -1,4 +1,4 @@
-"""Tests for lib.copy_embeddings — Gemini embedding-004 cosine + batching.
+"""Tests for lib.copy_embeddings — Gemini embedding-001 cosine + batching.
 
 Cobre:
 - cosine math (orthogonal/identical/zero-norm/negative)
@@ -138,7 +138,7 @@ def test_module_constants() -> None:
     assert ce.EMBED_BATCH == 50
     assert ce.THRESHOLD_INTRA == 0.85
     assert ce.THRESHOLD_GLOBAL == 0.85
-    assert ce.MODEL_ID == "gemini-embedding-004"
+    assert ce.MODEL_ID == "gemini-embedding-001"
     assert ce.EMBED_BATCH_COST == Decimal("0.0050")
 
 

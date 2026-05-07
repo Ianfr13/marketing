@@ -83,7 +83,7 @@ Você também tem acesso obrigatório ao **cache global** em `references/researc
 - Quote bruta `> 2000 chars` → trunca para primeiros 500 chars + `[...]`.
 
 ### 3.5 Dedup obrigatório
-- Cosine **≥ 0.92** via Gemini `embedding-004` (CON-dedup-cosine, D-009).
+- Cosine **≥ 0.92** via Gemini `embedding-001` (CON-dedup-cosine, D-009).
 - Se duas quotes obviamente equivalentes escaparem, marque-as e re-rode dedup com threshold 0.88.
 
 ### 3.6 Volume balanceado por bucket (CRÍTICO)

@@ -11,7 +11,7 @@ Pipeline (per research-agent.spec.md §3):
        "canal" key + a "quotes" list).
     2. Sort deterministically by (canal, raw_id) so reruns produce stable Q-IDs.
     3. Run langdetect — drop non-pt; flag PT-PT (european portuguese) but keep.
-    4. Embed surviving quotes via Gemini embedding-004 in batches of 100
+    4. Embed surviving quotes via Gemini embedding-001 in batches of 100
        (D5-07). Each batch finishes with a SyncExternalGuard.charge.
     5. Dedup via cosine ≥ 0.92 (D-009 + CON-dedup-cosine). When two quotes
        cluster, keep the one with the higher score_qualidade and record the
@@ -220,7 +220,7 @@ def embed_batch(client, texts: Sequence[str]) -> list[list[float]]:
     """
     out: list[list[float]] = []
     for t in texts:
-        resp = client.embed_content(model="models/embedding-004", content=t)
+        resp = client.embed_content(model="models/embedding-001", content=t)
         out.append(list(resp["embedding"]))
     return out
 
