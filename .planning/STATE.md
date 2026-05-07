@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: "Phase 8.2 plan 02 LANDED — scripts/validate_banks.py cascateia 3 validators externos (validate_spec/validate_copy_external/validate_design_external) + cross-ref check + atomic phase_4_validate transition via PipelineState.transaction(holder_label='validar-orchestrator'). WIRING_GAP-6 + validar half de WIRING_GAP-1 fechados. Suite 1458 → 1468 (10 novos tests). Próximos: 08.2-03 (gerar subcommand), 08.2-04 (SUBCOMMANDS wire), 08.2-05 (SKILL.md + E2E)."
-last_updated: "2026-05-07T16:00:00.000Z"
+stopped_at: "Phase 8.2 plan 03 LANDED — scripts/run_tasks.py ganhou _maybe_finalize_generate(workspace) que promove phase_5_generate.status para 'completed' via PipelineState.transaction(holder_label='gerar-orchestrator') quando todos celulas estão image_validated/DONE. Hook chamado de run_tasks(...) (não só main()) — direct in-process callers também acionam. Sticky started, rolling ended, no-op em celulas vazia (no vacuous-truth all([])). WIRING_GAP-1 gerar half fechado + ROADMAP §SC#3 satisfeito. Suite 1468 → 1474 (6 novos tests). Próximos: 08.2-04 (SUBCOMMANDS phases_advanced para validar+gerar), 08.2-05 (SKILL.md + E2E)."
+last_updated: "2026-05-07T16:30:00.000Z"
 last_activity: 2026-05-07
 progress:
   total_phases: 13
   completed_phases: 6
   total_plans: 49
-  completed_plans: 47
-  percent: 96
+  completed_plans: 48
+  percent: 98
 ---
 
 # Project State
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-04-29)
 ## Current Position
 
 Phase: 8.2 of 9 (validar + gerar + image-validation wiring) — IN PROGRESS
-Plan: 08.2-02 LANDED → 08.2-03 next (gerar subcommand + phase_5_build/run/image)
-Status: 2 of 5 plans landed in 08.2
+Plan: 08.2-03 LANDED → 08.2-04 next (SUBCOMMANDS phases_advanced for validar+gerar)
+Status: 3 of 5 plans landed in 08.2
 Last activity: 2026-05-07
 
-Progress: [████░░░░░░] 40% of 08.2 (2/5 plans)
+Progress: [██████░░░░] 60% of 08.2 (3/5 plans)
 
 ## Performance Metrics
 
@@ -58,6 +58,7 @@ Progress: [████░░░░░░] 40% of 08.2 (2/5 plans)
 *Updated after each plan completion*
 | Phase 08.1 P06 | 4 min | 3 tasks | 2 files |
 | Phase 08.2 P02 | 12 min | 2 tasks (RED+GREEN) | 2 files |
+| Phase 08.2 P03 | 18 min | 2 tasks (RED+GREEN) | 2 files |
 
 ## Accumulated Context
 
@@ -80,6 +81,7 @@ Recent operator-locked decisions affecting current work:
 - [Phase 8.1-05]: FLOW_GAP-4 fechado — `scripts/build_copy.py:_load_briefing` agora lê `<ws>/context.md` (decompondo via `scripts.validate_spec.parse_frontmatter`+`parse_body_sections` — single source of truth do 08.1-02) E `<ws>/matriz_teste.yaml` quando ambos existem, expondo `operator_decisions {funil,persona,oferta,big_idea,mecanismo_unico}` ao lado de `cells`. `vocabulario`/`objecoes` continuam vindo de `research/briefing-suggestions.yaml` (research-derived, fora do contrato iniciar). Fallback legacy (sem context.md ou matriz_teste.yaml) emite event `briefing_legacy_fallback` com payload `missing` para audit. `render_cell_briefing` ganhou kwarg opcional `operator_decisions` que prepende seção `## Decisões do Operador (iniciar)` após `## Célula` — copy-writer subagente vê escolhas humanas explicitamente. Back-compat 100% preservada (callers Phase 6/7 sem kwarg → seção ausente). 6 novos TDD tests; suite nanobanana 1448 (1442 + 6). `context.md` deixou de ser artefato write-only.
 - [Phase 08.1]: Phase 8.1 fully landed: SKILL.md iniciar+copy now reference real scripts/iniciar.py + validate_spec.py; tests/orchestration/test_iniciar_e2e.py (4 E2E tests) exercises preflight-blocked → iniciar → preflight-passes + operator_decisions rethread; suite 1448 → 1452 — Closes documentation drift (WIRING_GAP-2/3) and provides ROADMAP success criterion #6 (E2E regression)
 - [Phase 8.2-02]: WIRING_GAP-6 fechado + validar half de WIRING_GAP-1 fechado — `scripts/validate_banks.py` cascateia 3 validators externos (validate_spec, validate_copy_external, validate_design_external) via subprocess + cross-ref check (design_bank.copy_id ∈ copy_bank.id; rejeita revogados). Atomic transition `phase_4_validate.status` para `"completed"` (rc=0) ou `"failed"` (rc≠0) em UMA `PipelineState.transaction(holder_label="validar-orchestrator")`. Sticky `started`, rolling `ended`. EXIT_MISSING (2) para workspace ausente/não-dir; EXIT_RUNTIME (1) reservado para exceções não-tratadas. `--json` stdout shape: `{valid:bool, failures:[{category, reason, ...}]}` com 4 categorias (schema|copy_external|design_external|cross_ref). Suite 1458 → 1468 (10 novos TDD tests). Aviso: 08.2-04 ainda precisa wirar `SUBCOMMANDS["validar"].phases_advanced=["phase_4_validate"]`; 08.2-05 atualiza SKILL.md.
+- [Phase 8.2-03]: WIRING_GAP-1 gerar half fechado + ROADMAP §SC#3 satisfeito — `scripts/run_tasks.py` ganhou `_maybe_finalize_generate(workspace)` que entra em UMA `PipelineState.transaction(holder_label="gerar-orchestrator")` e promove `phase_5_generate.status="completed"` quando TODAS as celulas têm `status in {"image_validated","DONE"}`. Sticky `started`, rolling `ended`. No-op em celulas vazia (evita `all([])` vacuous-truth). No-op se qualquer celula está abaixo de `image_validated` (partial-success-safe — re-runs eventualmente promovem). Hook chamado de `run_tasks(...)` (NÃO só `main()`) APÓS workspace_lock release — direct in-process callers (testes + future skill invokers) também disparam. Falha de mutação swallowed + log_event(phase="foundation", event="pipeline_state_mutation_failed") — Phase 8.1 invariant: state-corruption nunca mascara executor outcome. Schema-correto: `celulas` é DICT keyed by cell_id (não list — plan snippet estava errado, Rule 1 deviation). DONE tratado como ≥image_validated per canonical promotion order. Suite 1468 → 1474 (6 novos TDD tests, zero regressões em 21 existing run_tasks tests). Próximos: 08.2-04 (SUBCOMMANDS wire), 08.2-05 (SKILL.md + E2E).
 
 ### Pending Todos
 
@@ -103,6 +105,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-05-07T16:00:00Z
-Stopped at: Phase 8.2 plan 02 LANDED — `scripts/validate_banks.py` (260 LOC) cascateia 3 validators externos + cross-ref check + atomic phase_4_validate transition. WIRING_GAP-6 fechado + validar half de WIRING_GAP-1 fechado. Suite nanobanana 1458 → 1468 (10 novos tests). Próximos: 08.2-03 (gerar subcommand + phase_5_build/run/image), 08.2-04 (wire SUBCOMMANDS validar.phases_advanced), 08.2-05 (SKILL.md update + E2E test).
-Resume file: .planning/phases/08.2-validar-gerar-image-validation/08.2-03-PLAN.md
+Last session: 2026-05-07T16:30:00Z
+Stopped at: Phase 8.2 plan 03 LANDED — `scripts/run_tasks.py` ganhou `_maybe_finalize_generate(workspace)` (60 LOC helper + 1 call site) que promove `phase_5_generate.status="completed"` em UMA `PipelineState.transaction(holder_label="gerar-orchestrator")` quando todas celulas estão image_validated/DONE. WIRING_GAP-1 gerar half fechado, ROADMAP §SC#3 satisfeito. Suite nanobanana 1468 → 1474 (6 novos TDD tests). Próximos: 08.2-04 (wire SUBCOMMANDS validar+gerar.phases_advanced), 08.2-05 (SKILL.md update + E2E test orchestration/test_validar_gerar_e2e.py).
+Resume file: .planning/phases/08.2-validar-gerar-image-validation/08.2-04-PLAN.md

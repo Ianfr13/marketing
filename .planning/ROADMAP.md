@@ -243,7 +243,7 @@ Plans:
 Plans:
 - [ ] 08.2-01-PLAN.md — validate_image.py canonical injection messages (SPELLING ERROR / AR EXPLICIT / COLOR DRIFT)
 - [ ] 08.2-02-PLAN.md — scripts/validate_banks.py (cross-bank + 3 external validators + phase_4_validate transition)
-- [ ] 08.2-03-PLAN.md — run_tasks.py finalize hook (phase_5_generate when all cells image_validated)
+- [x] 08.2-03-PLAN.md — run_tasks.py finalize hook (phase_5_generate when all cells image_validated) ✅ 2026-05-07 (suite 1474, +6 tests)
 - [ ] 08.2-04-PLAN.md — lib/orchestration SUBCOMMANDS phases_advanced for validar+gerar
 - [ ] 08.2-05-PLAN.md — SKILL.md update + tests/orchestration/test_validar_gerar_e2e.py
 
