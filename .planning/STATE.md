@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: Phase 8.7 P02 LANDED — prompt_builder real substitution + OVERRIDE-on-top; suite 1606 → 1612 (+6); zero regressões
-stopped_at: "Phase 8.7 P02 LANDED — build_prompt() substitui 17 vars canônicas via str.format_map sobre fmt.template (08.7-01 output). MissingVariableError(PromptBuildError) com lista agregada de gaps (pre-flight required-but-empty + format_map KeyError catcher). OVERRIDE block (COPY LOCK + DESIGN LOCK) prepended ao TOPO do prompt — RC-3 fix do PROMPT-BUILDER-RC.md (pre-refactor model anchorava em exemplos creatina embutidos no body_md de 256 linhas). _validate_no_raw_placeholders re-scaneia output via _PLACEHOLDER_RE e raise MissingVariableError se algum {VAR} sobrou. build_prompts.py carrega briefing.json do workspace (com fallback research/briefing.json — Phase 8.5 pattern) e forwarda via novo briefing= kwarg. 9 testes refactored (T1 full substitution, T2 zero-raw-placeholders, T3 audit ômega-3 não-vaza-creatina, T4 MissingVariableError, T5 OVERRIDE-precede-FORMAT positional invariant, T6 determinism, T7 design_lock palette override, T8 unsupported AR contract preserved, T9 legacy color_lock list back-compat). 2 deviations Rule 3: (1) context.minimal.yaml C57/C51 → F121 + briefing.minimal.json fixture + 5 e2e seed helpers staging briefing.json (carousel vars TOPIC/SLIDE_NUMBER fora dos 17 canônicos); (2) RED phase try/except ImportError wrapper para MissingVariableError import (pre-GREEN existência). Audit ômega-3 manual: 'creatina' not in out.lower() == True. Suite 1606 → 1612 (+6 net = 9 new − 3 retired). 3 commits (eb6ce91 RED + d8d6c34 feat + 8f3d414 wire). Phase 9 §SC#1 (substituição real) ATENDIDO mecanicamente. Próximo: 08.7-03 (audit_formats.py + smoke-test live OCR)."
-last_updated: "2026-05-07T22:30:00.000Z"
+status: Phase 8.7 P03 LANDED — audit_formats.py + smoke-test live OCR + SKILL.md migration notes; suite 1612 → 1617 (+5 audit tests + 1 gated smoke); Phase 8.7 fully closed (3/3 plans)
+stopped_at: "Phase 8.7 P03 LANDED — scripts/audit_formats.py CLI escaneia 432 templates extraídos via Format.template e detecta contaminação brand-specific (default patterns: \\bCreatina\\b, \\bDouravita\\b, Creatina\\s+Douravita). PATTERN_SEP='|||' para evitar collision com regex quantifier `{2,4}`. Default audit run contra references/formats real: clean (432 scanned, 0 violations). 5 unit tests A-E em test_audit_formats.py (synthetic clean + contaminated + JSON shape + snippet context + real-formats-dir invariant). tests/test_prompt_builder_smoke_live.py com 1 live test gated em GEMINI_API_KEY (não WAVESPEED — provider é NanoBananaProvider via google-genai, plan reference stale): F121 + briefing_omega3.json + ômega-3 copy/design → real PNG via Nano Banana Pro ($0.04) → easyocr em subprocess (torch SIGILL untrappable em CPU sem NNPACK/AVX2 → subprocess crash convertido a pytest.skip com PNG persistido). Pre-flight prompt-text assert ANTES do spend ($0.04 abort se prompt-level leak detectado). SMOKE_REUSE_PNG env override pra local iteration sem re-spend. PNG canônico em /tmp/phase-08.7-03-smoke/smoke_omega3.png (928x1152, 721KB) visualmente confirmado: garrafa navy/gold 'OMEGA 3 1000mg', headline 'EPA E DHA NA DOSE CERTA' verbatim, CTA 'Quero o meu' verbatim, R\\$129→R\\$79 (-39% OFF), FRETE GRÁTIS scarcity, ZERO creatina. 6 deviations: Rule 1 comma→pipe separator fix; Rule 2 5 residual Douravita inline mentions scrubbed em F134/F353/F365/F375/F377; Rule 3 (4×) WAVESPEED gate→GEMINI-only, easyocr UserWarning suppression, torch SIGILL→subprocess.skip, SMOKE_REUSE_PNG env. SKILL.md ganhou seção '## Format template migration (Phase 8.7)' com marker explanation + OVERRIDE-on-top + audit invocation + 4-step new-format checklist. ROADMAP Phase 8.7 marcado [x] LANDED 3/3 plans. Suite 1612 → 1617 (+5 audit tests + 1 gated smoke = 3 skipped total) + zero regressões. 4 commits (4f93f0d RED + c4a228a feat+scrub + e86eb0e smoke + 7bd913b docs). Phase 9 ROADMAP §SC#3 + §SC#4 + §SC#5 + §SC#6 ATENDIDOS. Phase 9 (E2E acceptance) totalmente unblocked do prompt_builder perspective. Próximo: /gsd-verify-phase 8.7 ou /gsd-plan-phase 9."
+last_updated: "2026-05-07T22:42:00.000Z"
 last_activity: 2026-05-07
 progress:
   total_phases: 17
-  completed_phases: 11
+  completed_phases: 12
   total_plans: 62
-  completed_plans: 61
-  percent: 98
+  completed_plans: 62
+  percent: 100
 ---
 
 # Project State
@@ -25,9 +25,9 @@ See: .planning/PROJECT.md (updated 2026-04-29)
 
 ## Current Position
 
-Phase: 8.6 of 9 (google-genai SDK sweep + classify fallback chain) — FULLY LANDED (1/1 plan)
-Plan: 08.6-01 LANDED → ROADMAP Phase 8.6 §SC#1-#6 closed (BUG-8 + BUG-9 + BUG-11)
-Status: Phase 8.6 fully landed; google.genai SDK sweep + classify model resilience; suite 1587 → 1599 (+12) + 2 skipped; legacy google-generativeai uninstalled
+Phase: 8.7 of 9 (prompt_builder real template substitution + format file refactor) — FULLY LANDED (3/3 plans)
+Plan: 08.7-03 LANDED → ROADMAP Phase 8.7 §SC#3 + §SC#4 + §SC#5 + §SC#6 closed (RC-2 cross-product LEAK fix proven end-to-end)
+Status: Phase 8.7 fully landed; audit_formats.py + smoke-test live OCR + SKILL.md migration notes; suite 1612 → 1617 (+5 audit) + 3 skipped (1 new gated smoke); zero regressões
 Last activity: 2026-05-07
 
 Progress: [██████████] 100%
@@ -71,6 +71,7 @@ Progress: [██████████] 100%
 | Phase 08.6 P01 | 50min | 4 tasks (RED + 2 GREEN + cleanup) | 5 files (3 created, 2 modified) |
 | Phase 08.7 P01 | 8 min | 3 tasks (RED + GREEN + migration) | 867 files (433 created, 434 modified) |
 | Phase 08.7 P02 | 25 min | 3 tasks (RED + GREEN + wire) | 12 files (3 created, 9 modified) |
+| Phase 08.7 P03 | 28 min | 4 tasks (RED + audit/scrub + smoke + docs) | 9 files (3 created, 6 modified) |
 
 ## Accumulated Context
 
@@ -129,6 +130,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-05-07T21:42:00Z
-Stopped at: Phase 8.7 P01 LANDED — Format.template extraction + 432-format migration (RC-2 fix). Format ganhou campo `template: str` via regex \`\`\`nano-banana-template; fail-loud quando marker ausente; body_md preservado para back-compat Phase 7. scripts/refactor_format_templates.py idempotente migrou 432 .md (tag fence + extract Exemplo Renderizado para fixtures/ + scrub 3 brand mentions). Audit ×1728 checks clean. Suite 1599 → 1606 (+7) + 2 skipped, zero regressões. 3 commits (9048cfa + c7e29f1 + b2fe44e). Próximo: 08.7-02 (prompt_builder substitution real).
+Last session: 2026-05-07T22:42:00Z
+Stopped at: Phase 8.7 P03 LANDED — audit_formats.py CLI cross-format scan (432 templates clean) + 5 unit tests + 1 live smoke ($0.04 ômega-3 PNG via Nano Banana Pro, OCR subprocess-isolated; PNG persistido em /tmp/phase-08.7-03-smoke/ visualmente confirma zero creatina + bottle "OMEGA 3 1000mg" + headline/CTA verbatim + R$129→R$79 + FRETE GRÁTIS) + SKILL.md "## Format template migration (Phase 8.7)" + ROADMAP Phase 8.7 fechada 3/3. 6 deviations Rule 1-3 documentadas (comma→pipe separator, 5 residual Douravita scrubs, WAVESPEED→GEMINI gate fix, easyocr warning suppression, torch SIGILL→subprocess.skip, SMOKE_REUSE_PNG env). 4 commits (4f93f0d + c4a228a + e86eb0e + 7bd913b). Suite 1612 → 1617 (+5 audit) + 3 skipped (1 new gated smoke). Phase 9 ROADMAP §SC#3+#4+#5+#6 ATENDIDOS. Phase 9 (E2E acceptance) totalmente unblocked. Próximo: /gsd-verify-phase 8.7 ou /gsd-plan-phase 9.
 Resume file: None
