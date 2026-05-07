@@ -29,6 +29,7 @@ restam para esta milestone.
 - [x] **Phase 8.1: `iniciar` subcommand + context.md schema + matriz wiring** (INSERTED — gap closure 2026-05-07) - Implement `scripts/validate_spec.py` + `iniciar` executable producing `context.md` + matriz_teste; advance `phase_2_briefing` + `phase_3_matriz`; rethread `context.md` into `build_copy`
 - [x] **Phase 8.2: `validar` + `gerar` wiring + image validation** (INSERTED — gap closure 2026-05-07) - Implement `scripts/validate_image.py` canonical messages, `scripts/validate_banks.py` cross-bank validar, `run_tasks.py` finalize, SKILL.md + E2E regression — LANDED 2026-05-07 (suite 1480, +28 tests across 5 plans)
 - [x] **Phase 8.3: cross-phase trace_id propagation** (INSERTED — gap closure 2026-05-07) - Default orchestrator scripts' `--trace-id` to `pipeline_state.trace_id_root`; E2E grep test walks single trace_id research → copy → design → build → generate → validate — LANDED 2026-05-07 (suite 1508, +28 tests across 3 plans)
+- [ ] **Phase 8.4: embedding model migration** (INSERTED — Phase 9 prep 2026-05-07) - Migrate hardcoded `gemini-embedding-004` (descontinuado pela Google) → `gemini-embedding-001` em libs, schemas, agent prompts e tests; smoke-test contra API real
 - [ ] **Phase 9: End-to-end validation** - Execute success metric: 1 campanha (ômega-3) × 50 conceitos × 4 placements = 200 PNGs validados, custo dentro do hard cap
 
 ## Phase Details
@@ -262,6 +263,20 @@ Plans:
 - [x] 08.3-01-PLAN.md — extract resolve_default(ws, phase) into lib/trace_id.py + refactor run_research_agent.py
 - [x] 08.3-02-PLAN.md — wire 7 orchestrator scripts (build_copy, build_design, build_prompts, run_tasks, validate_image, validate_banks, iniciar) to lib helper
 - [ ] 08.3-03-PLAN.md — SKILL.md auto-propagation doc + tests/orchestration/test_trace_id_e2e.py
+
+### Phase 8.4: embedding model migration (INSERTED 2026-05-07)
+**Goal**: Substituir `gemini-embedding-004` (model descontinuado pela Google API — confirmado 2026-05-07 com smoke-test real) por `gemini-embedding-001` (current production: 3072 dim) em todos os pontos hardcoded do projeto. Smoke-test contra API real provando que o `pesquisar` e `copy` rodam sem 404.
+**Depends on**: Phase 8.3
+**Requirements**: REQ-research-agent (formaliza), REQ-copy-agent (formaliza)
+**Gap Closure**: descoberto durante Phase 9 readiness check — `gemini-embedding-004` retornou 404 na API real
+**Success Criteria** (what must be TRUE):
+  1. `lib/copy_embeddings.py.MODEL_ID = "gemini-embedding-001"`; remoção de qualquer referência hardcoded a `embedding-004`
+  2. Schemas `copy_bank.schema.json`, `copy_candidate.schema.json`, `agent-tools.json` aceitam `gemini-embedding-001` (atualizar `const`)
+  3. Agent prompts (`agents/voice-researcher.md`, `agents/copy-writer.md`) referenciam o modelo novo
+  4. `scripts/run_research_agent.py` (string em prompt do agente) e `scripts/classify_quotes.py` referem o modelo novo
+  5. Tests + fixtures com `gemini-embedding-004` hardcoded migram para `gemini-embedding-001`; suite continua verde
+  6. Smoke-test real: `python -c "from google import genai; client=genai.Client(api_key=os.environ['GEMINI_API_KEY']); r=client.models.embed_content(model='gemini-embedding-001', contents='test'); print(len(r.embeddings[0].values))"` retorna `3072`
+**Plans**: TBD
 
 ### Phase 9: End-to-end validation
 **Goal**: Validar a métrica de sucesso v1 com uma campanha real: 1 campanha (ômega-3, primeira a usar v2 — D-013/D-048) × 50 conceitos × 4 placements = 200 PNGs validados, executada do zero (research → spec → copy → design → validar → gerar) sem intervenção manual fora dos human gates legítimos.
