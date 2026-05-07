@@ -44,6 +44,7 @@ class Format:
     frontmatter: Mapping[str, Any]   # read-only view
     body_md: str
     template: str                    # contents of ```nano-banana-template block
+    template_color_defaults: Mapping[str, str]  # frozen view of frontmatter['template_color_defaults'] or {}
     source_path: Path
 
     def recommended_aspect_ratio(self) -> str:
@@ -103,10 +104,22 @@ def load_format(format_id: str, *, formats_dir: Path) -> Format:
             f"(prompt_builder requires explicit template marker — see Phase 8.7 RC-2)"
         )
     template = match.group(1).strip()
+    # Phase 8.8-02: extract template_color_defaults frontmatter key written by
+    # Plan 08.8-01's refactor_format_hex.py migration. Empty dict for any
+    # non-migrated format (back-compat). Validation of hex shape is deferred
+    # to prompt_builder — format_loader stays neutral so audit tooling can
+    # read the value as-is.
+    tcd_raw = fm.get("template_color_defaults") or {}
+    if not isinstance(tcd_raw, dict):
+        raise FormatParseError(
+            f"{src}: template_color_defaults must be a YAML mapping (got {type(tcd_raw).__name__})"
+        )
+    template_color_defaults = types.MappingProxyType(dict(tcd_raw))
     return Format(
         id=canonical_id,
         frontmatter=types.MappingProxyType(fm),
         body_md=body_clean,
         template=template,
+        template_color_defaults=template_color_defaults,
         source_path=src,
     )
