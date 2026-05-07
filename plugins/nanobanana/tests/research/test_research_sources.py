@@ -249,3 +249,45 @@ def test_module_import_is_side_effect_free(monkeypatch):
     # We simply require import to succeed without exceptions.
     mod = importlib.import_module("lib.research_sources")
     assert mod is not None
+
+
+# ---------------------------------------------------------------------------
+# RATE_USD_PER_UNIT — public export of the per-channel locked rate table
+# (BL-02 closure / Plan 05.1-02 Task 1)
+# ---------------------------------------------------------------------------
+
+
+class TestRatePublicExport:
+    """`RATE_USD_PER_UNIT` is the locked per-channel cost coefficient table.
+
+    It must be a public, frozen mapping so `scripts/research_voice.py` can
+    derive the Apify charge server-side as `RATE_USD_PER_UNIT[channel] ×
+    len(items)`, ignoring whatever the actor reply claims (BL-02).
+    """
+
+    def test_rate_table_exposes_known_channels(self):
+        from lib.research_sources import ACTORS, RATE_USD_PER_UNIT
+
+        # Sample a known calibration anchor (reddit per-post rate).
+        assert RATE_USD_PER_UNIT["reddit"] == Decimal("0.0005")
+        # Every channel in ACTORS must have a rate (server-side derivation
+        # would otherwise KeyError on the affected channel).
+        assert set(RATE_USD_PER_UNIT.keys()) == set(ACTORS.keys())
+
+    def test_rate_table_is_frozen(self):
+        from lib.research_sources import RATE_USD_PER_UNIT
+
+        with pytest.raises(TypeError):
+            RATE_USD_PER_UNIT["reddit"] = Decimal("999")  # type: ignore[index]
+
+    def test_rate_table_is_in_dunder_all(self):
+        from lib import research_sources
+
+        assert "RATE_USD_PER_UNIT" in research_sources.__all__
+
+    def test_private_alias_still_works_for_back_compat(self):
+        """Internal callers may still reference `_RATE_USD_PER_UNIT` until
+        migrated; the alias is preserved."""
+        from lib.research_sources import _RATE_USD_PER_UNIT, RATE_USD_PER_UNIT
+
+        assert _RATE_USD_PER_UNIT is RATE_USD_PER_UNIT
