@@ -56,3 +56,114 @@ def test_format_pixels_for_unknown_ar_raises():
     fmt = load_format("C51", formats_dir=FORMATS_DIR)
     with pytest.raises(KeyError, match="3:2"):
         fmt.pixels_for("3:2")
+
+
+# ---------------------------------------------------------------------------
+# Phase 8.7-01: Format.template extraction (nano-banana-template marker)
+# ---------------------------------------------------------------------------
+#
+# RC-2 of PROMPT-BUILDER-RC.md: format files mix human docs, brand-specific
+# examples ("Exemplo Renderizado Douravita Creatina"), and the operational
+# template the model substitutes. Without an explicit marker, prompt_builder
+# dumps body_md whole and Nano Banana anchors on the example, ignoring the
+# COPY_LOCK / DESIGN_LOCK at the bottom.
+#
+# Solution: each format's "## Prompt Template Nano Banana Pro" base block is
+# tagged with ```nano-banana-template ... ```. format_loader extracts ONLY
+# that block into Format.template. body_md remains intact for back-compat
+# with Phase 7 design callers (writers/readers that walk full markdown).
+
+
+def test_format_template_field_contains_canonical_variables():
+    """F121 template exposes {VARIABLES} the prompt_builder will substitute."""
+    fmt = load_format("F121", formats_dir=FORMATS_DIR)
+    assert isinstance(fmt.template, str)
+    assert "{PRODUCT_NAME}" in fmt.template
+    assert "{ASPECT_RATIO}" in fmt.template
+    assert "{HEADLINE}" in fmt.template
+    assert "{CTA_TEXT}" in fmt.template
+    assert "{NEW_PRICE}" in fmt.template
+
+
+def test_format_template_excludes_brand_specific_example_and_docs():
+    """Test B: F121.template strips brand example + docs sections.
+
+    body_md retains them (back-compat); template is the operational block only.
+    """
+    fmt = load_format("F121", formats_dir=FORMATS_DIR)
+    # Example renderizado lived in body_md before — now extracted to fixture.
+    assert "Creatina Douravita" not in fmt.template
+    assert "R$ 89" not in fmt.template
+    assert "R$ 149" not in fmt.template
+    # Variables table ("## Variáveis") is documentation, not template.
+    assert "## Variáveis" not in fmt.template
+    assert "Obrigatória" not in fmt.template
+
+
+def test_format_template_strips_marker_fence_lines():
+    """Test C: the literal ```nano-banana-template fence is consumed by the parser."""
+    fmt = load_format("F121", formats_dir=FORMATS_DIR)
+    assert "```nano-banana-template" not in fmt.template
+    # Closing fence is also consumed.
+    assert not fmt.template.rstrip().endswith("```")
+
+
+def test_format_load_raises_when_marker_missing(tmp_path):
+    """Test D: a format file with bare ``` (untagged) raises FormatParseError.
+
+    Fail-loud — prompt_builder must never silently fall back to body_md.
+    """
+    bad = tmp_path / "BAD-no-marker.md"
+    bad.write_text(
+        "---\n"
+        "id: BAD\n"
+        "template_version: 2.0\n"
+        "name: Untagged Format\n"
+        "aspect_ratios:\n"
+        "  \"4:5\": { pixels: \"1080x1350\", recommended: true }\n"
+        "---\n"
+        "\n"
+        "# Untagged Format\n"
+        "\n"
+        "## Prompt Template Nano Banana Pro\n"
+        "\n"
+        "```\n"
+        "Create an ad for {PRODUCT_NAME} in {ASPECT_RATIO}.\n"
+        "```\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(FormatParseError, match="nano-banana-template"):
+        load_format("BAD-no-marker", formats_dir=tmp_path)
+
+
+def test_no_brand_contamination_in_templates():
+    """Test E: audit — zero brand-specific strings inside any of the 432 templates.
+
+    body_md may retain creatina mentions in docs (Variáveis table, etc.) — the
+    audit is scoped to the template field only (what the model actually sees).
+    """
+    brand_terms = ("Creatina Douravita", "R$ 89", "R$ 149", "R$ 60")
+    contam = []
+    for md in sorted(FORMATS_DIR.glob("*.md")):
+        format_id = md.stem.split("-", 1)[0]
+        fmt = load_format(format_id, formats_dir=FORMATS_DIR)
+        for term in brand_terms:
+            if term in fmt.template:
+                contam.append((format_id, term))
+    assert not contam, f"brand contamination in templates: {contam[:10]}"
+
+
+def test_format_body_md_preserved_for_backcompat():
+    """Test F: body_md stays intact (Phase 7 design callers still read it)."""
+    fmt = load_format("F121", formats_dir=FORMATS_DIR)
+    assert isinstance(fmt.body_md, str)
+    assert fmt.body_md.startswith("# Price-Drop Flash Card")
+    assert "## Visual DNA" in fmt.body_md
+
+
+def test_f121_template_starts_with_canonical_anchor():
+    """Test G: F121 template begins with the literal opening of its base block."""
+    fmt = load_format("F121", formats_dir=FORMATS_DIR)
+    assert fmt.template.startswith(
+        "Create a high-impact Price-Drop Flash Card ad"
+    )
