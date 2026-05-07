@@ -222,8 +222,8 @@ Plans:
 Plans:
 - [x] 08.1-01-PLAN.md — lib/iniciar.py (renderer + matriz expander + C1–C22 rule helpers, TDD)
 - [x] 08.1-02-PLAN.md — scripts/validate_spec.py (jsonschema + C1–C22 + severity overlay + --verify-evidence)
-- [ ] 08.1-03-PLAN.md — scripts/iniciar.py (CLI entry point + atomic phase_2_briefing+phase_3_matriz transition)
-- [ ] 08.1-04-PLAN.md — lib/orchestration.SUBCOMMANDS["iniciar"].phases_advanced (closes WIRING_GAP-5)
+- [x] 08.1-03-PLAN.md — scripts/iniciar.py (CLI entry point + atomic phase_2_briefing+phase_3_matriz transition)
+- [x] 08.1-04-PLAN.md — lib/orchestration.SUBCOMMANDS["iniciar"].phases_advanced (closes WIRING_GAP-5)
 - [ ] 08.1-05-PLAN.md — scripts/build_copy.py rethread (closes FLOW_GAP-4) + back-compat fallback
 - [ ] 08.1-06-PLAN.md — SKILL.md update + tests/orchestration/test_iniciar_e2e.py
 
