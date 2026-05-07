@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: "Phase 8.2 plan 04 LANDED — SUBCOMMANDS['validar'].phases_advanced=['phase_4_validate'] e SUBCOMMANDS['gerar'].phases_advanced=['phase_5_generate'] declarados em lib/orchestration.py. Pure data-model edit, mirrors 08.1-04 iniciar pattern. Documenta o contrato que 08.2-02 (validate_banks.py) e 08.2-03 (run_tasks._maybe_finalize_generate) já implementam — audit/status/docs tooling agora introspecta sem reverse-engineering CLI. Singular `phase` field preservado (back-compat). 2 unit tests (presence + value + back-compat singular field). Suite 1474 → 1476 (zero regressões). Único commit 27920ed. Próximo: 08.2-05 (SKILL.md update + E2E test_validar_gerar_e2e.py)."
-last_updated: "2026-05-07T16:50:00.000Z"
+stopped_at: "Phase 8.2 LANDED (5/5 plans). Plan 05 fechou ROADMAP §SC#4 e §SC#6: SKILL.md `/generate-ad validar` reescrito em iniciar-style (CLI canônico scripts/validate_banks.py + 4-layer cascade + atomic phase_4_validate); `/generate-ad gerar` step 5 corrigido (scripts/validate.py → scripts/validate_image.py — fecha WIRING_GAP-2 part 2) + step 6 documenta finalize hook phase_5_generate; tests/orchestration/test_validar_gerar_e2e.py (4 E2E tests, 616 lines) cobre validar advance + gerar finalize + validar failure path + full chain (iniciar→validar→finalize com 7 phases completed). Suite 1476 → 1480 (zero regressões). Commits 02cb881 (Task 1 SKILL.md) + 5b8fa4d (Task 2 E2E). Próximo: /gsd-verify-phase 8.2 → /gsd-plan-phase 9 (E2E acceptance — 1 campanha ômega-3, 200 PNGs)."
+last_updated: "2026-05-07T15:59:11.000Z"
 last_activity: 2026-05-07
 progress:
   total_phases: 13
-  completed_phases: 6
-  total_plans: 49
-  completed_plans: 49
+  completed_phases: 7
+  total_plans: 50
+  completed_plans: 50
   percent: 100
 ---
 
@@ -25,12 +25,12 @@ See: .planning/PROJECT.md (updated 2026-04-29)
 
 ## Current Position
 
-Phase: 8.2 of 9 (validar + gerar + image-validation wiring) — IN PROGRESS
-Plan: 08.2-04 LANDED → 08.2-05 next (SKILL.md update + E2E test_validar_gerar_e2e.py)
-Status: 4 of 5 plans landed in 08.2
+Phase: 8.2 of 9 (validar + gerar + image-validation wiring) — LANDED
+Plan: 08.2-05 LANDED → Phase 8.2 complete (5/5)
+Status: All ROADMAP §SC criteria 1-6 mechanically verifiable
 Last activity: 2026-05-07
 
-Progress: [████████░░] 80% of 08.2 (4/5 plans)
+Progress: [██████████] 100% of 08.2 (5/5 plans)
 
 ## Performance Metrics
 
@@ -60,6 +60,7 @@ Progress: [████████░░] 80% of 08.2 (4/5 plans)
 | Phase 08.2 P02 | 12 min | 2 tasks (RED+GREEN) | 2 files |
 | Phase 08.2 P03 | 18 min | 2 tasks (RED+GREEN) | 2 files |
 | Phase 08.2 P04 | 4 min  | 1 task              | 2 files |
+| Phase 08.2 P05 | 12 min | 3 tasks (2 auto + 1 cp) | 2 files |
 
 ## Accumulated Context
 
@@ -84,6 +85,7 @@ Recent operator-locked decisions affecting current work:
 - [Phase 8.2-02]: WIRING_GAP-6 fechado + validar half de WIRING_GAP-1 fechado — `scripts/validate_banks.py` cascateia 3 validators externos (validate_spec, validate_copy_external, validate_design_external) via subprocess + cross-ref check (design_bank.copy_id ∈ copy_bank.id; rejeita revogados). Atomic transition `phase_4_validate.status` para `"completed"` (rc=0) ou `"failed"` (rc≠0) em UMA `PipelineState.transaction(holder_label="validar-orchestrator")`. Sticky `started`, rolling `ended`. EXIT_MISSING (2) para workspace ausente/não-dir; EXIT_RUNTIME (1) reservado para exceções não-tratadas. `--json` stdout shape: `{valid:bool, failures:[{category, reason, ...}]}` com 4 categorias (schema|copy_external|design_external|cross_ref). Suite 1458 → 1468 (10 novos TDD tests). Aviso: 08.2-04 ainda precisa wirar `SUBCOMMANDS["validar"].phases_advanced=["phase_4_validate"]`; 08.2-05 atualiza SKILL.md.
 - [Phase 8.2-03]: WIRING_GAP-1 gerar half fechado + ROADMAP §SC#3 satisfeito — `scripts/run_tasks.py` ganhou `_maybe_finalize_generate(workspace)` que entra em UMA `PipelineState.transaction(holder_label="gerar-orchestrator")` e promove `phase_5_generate.status="completed"` quando TODAS as celulas têm `status in {"image_validated","DONE"}`. Sticky `started`, rolling `ended`. No-op em celulas vazia (evita `all([])` vacuous-truth). No-op se qualquer celula está abaixo de `image_validated` (partial-success-safe — re-runs eventualmente promovem). Hook chamado de `run_tasks(...)` (NÃO só `main()`) APÓS workspace_lock release — direct in-process callers (testes + future skill invokers) também disparam. Falha de mutação swallowed + log_event(phase="foundation", event="pipeline_state_mutation_failed") — Phase 8.1 invariant: state-corruption nunca mascara executor outcome. Schema-correto: `celulas` é DICT keyed by cell_id (não list — plan snippet estava errado, Rule 1 deviation). DONE tratado como ≥image_validated per canonical promotion order. Suite 1468 → 1474 (6 novos TDD tests, zero regressões em 21 existing run_tasks tests). Próximos: 08.2-04 (SUBCOMMANDS wire), 08.2-05 (SKILL.md + E2E).
 - [Phase 8.2-04]: data-model parity para validar+gerar — `lib/orchestration.SUBCOMMANDS["validar"].phases_advanced = ["phase_4_validate"]` e `SUBCOMMANDS["gerar"].phases_advanced = ["phase_5_generate"]` declarados, mirroring 08.1-04 iniciar pattern. Pure data-model edit (+2 lines em SUBCOMMANDS literal); zero mutação em PHASE_ORDER/PHASE_TO_SUBCOMMAND/requires/gate/funções. Documenta no source-of-truth orchestration table o contrato que 08.2-02 (validate_banks.py validar-orchestrator) e 08.2-03 (run_tasks._maybe_finalize_generate gerar-orchestrator) já implementam — audit/status/docs tooling agora introspecta sem reverse-engineering CLI. Singular `phase` field preservado (back-compat preflight/status_table/resume_target). 2 unit tests (presence + exact list value + back-compat singular field) ao lado de `test_iniciar_subcommand_advances_both_phases`. Single commit 27920ed (additive contract — não exigiu RED/GREEN split). Suite 1474 → 1476, zero regressões. ROADMAP Phase 8.2 §SC#5 advanced. Próximo: 08.2-05 (SKILL.md update + tests/orchestration/test_validar_gerar_e2e.py).
+- [Phase 8.2-05]: Phase 8.2 fully landed — SKILL.md `/generate-ad validar` section reescrita em iniciar-style (numbered O-que-faz + canonical CLI `python plugins/nanobanana/skills/generate-ad/scripts/validate_banks.py <ws> [--json] [--trace-id <id>]` + Output JSON shape + Exit codes table); `/generate-ad gerar` step 5 corrigido `scripts/validate.py` → `scripts/validate_image.py` (fecha WIRING_GAP-2 part 2 — naming bug do audit) + step 6 novo documenta `_maybe_finalize_generate` finalize-hook contract para `phase_5_generate`. `tests/orchestration/test_validar_gerar_e2e.py` (4 E2E tests, 616 lines) — Test 1 valida advance phase_4 + flip preflight gerar; Test 2 finalize promove phase_5; Test 3 validar failure mantém gerar bloqueado; Test 4 full chain (iniciar→bootstrap-banks→validar→seed-cells→finalize) termina com 7 phases (research/briefing/matriz/3a/3b/4/5) all completed. Subagentes copy/design stubbed via direct PipelineState transactions (mirrors test_iniciar_e2e.py phase_1_research bootstrap pattern). Suite 1476 → 1480 (zero regressões). Commits 02cb881 (Task 1 SKILL.md) + 5b8fa4d (Task 2 E2E). ROADMAP Phase 8.2 §SC#4 + §SC#6 closed. Phase 9 (E2E acceptance) preflight unblocked.
 
 ### Pending Todos
 
@@ -107,6 +109,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-05-07T16:50:00Z
-Stopped at: Phase 8.2 plan 04 LANDED — `lib/orchestration.SUBCOMMANDS` agora declara `phases_advanced` para validar (`["phase_4_validate"]`) e gerar (`["phase_5_generate"]`), mirroring 08.1-04 iniciar pattern. Pure data-model edit (+2 lines no literal); zero mutação em outras keys/funções. Singular `phase` preservado (back-compat). 2 unit tests asseretivos (presence + value + back-compat). Suite nanobanana 1474 → 1476, zero regressões. Single commit 27920ed. Próximo: 08.2-05 (SKILL.md + tests/orchestration/test_validar_gerar_e2e.py — fecha ROADMAP §SC#6 E2E regression para validar+gerar).
-Resume file: .planning/phases/08.2-validar-gerar-image-validation/08.2-05-PLAN.md
+Last session: 2026-05-07T15:59:11Z
+Stopped at: Phase 8.2 LANDED (5/5 plans). Plan 05 fechou ROADMAP §SC#4 (SKILL.md gerar step 5 → scripts/validate_image.py — WIRING_GAP-2 part 2) + §SC#6 (tests/orchestration/test_validar_gerar_e2e.py com 4 E2E tests cobrindo validar advance + gerar finalize + validar failure + full chain). SKILL.md `/generate-ad validar` rewriten em iniciar-style; `/generate-ad gerar` step 6 novo documenta finalize hook. Suite 1476 → 1480 (+4), zero regressões. 2 commits (02cb881 + 5b8fa4d). Próximo: /gsd-verify-phase 8.2 (executar) → /gsd-plan-phase 9 (E2E acceptance — 1 campanha ômega-3 × 50 conceitos × 4 placements = 200 PNGs validados).
+Resume file: None (Phase 8.2 landed; aguardando verificação + Phase 9 planning)

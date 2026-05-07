@@ -27,7 +27,7 @@ restam para esta milestone.
 - [x] **Phase 8: End-to-end orchestration** - Wire 3 subagents into ORCHESTRATION.md DAG; expose 8 skill subcommands; replace fixtures with real subagent outputs
 - [x] **Phase 5.1: voice-researcher closure & status wiring** (INSERTED — gap closure 2026-05-07) - Resolve 05-REVIEW.md BLOCKERs (BL-01 PII regex, BL-02 Apify cost), produce 05-VERIFICATION.md, wire `phase_1_research=completed` and trace_id_root propagation in research orchestrator
 - [x] **Phase 8.1: `iniciar` subcommand + context.md schema + matriz wiring** (INSERTED — gap closure 2026-05-07) - Implement `scripts/validate_spec.py` + `iniciar` executable producing `context.md` + matriz_teste; advance `phase_2_briefing` + `phase_3_matriz`; rethread `context.md` into `build_copy`
-- [ ] **Phase 8.2: `validar` + `gerar` wiring + image validation** (INSERTED — gap closure 2026-05-07) - Implement `scripts/validate.py` (OCR/AR/histograma); wire `validar` cross-bank validation and `gerar` finalize to advance `phase_4_validate` + `phase_5_generate`
+- [x] **Phase 8.2: `validar` + `gerar` wiring + image validation** (INSERTED — gap closure 2026-05-07) - Implement `scripts/validate_image.py` canonical messages, `scripts/validate_banks.py` cross-bank validar, `run_tasks.py` finalize, SKILL.md + E2E regression — LANDED 2026-05-07 (suite 1480, +28 tests across 5 plans)
 - [ ] **Phase 8.3: cross-phase trace_id propagation** (INSERTED — gap closure 2026-05-07) - Default orchestrator scripts' `--trace-id` to `pipeline_state.trace_id_root`; E2E grep test walks single trace_id research → copy → design → build → generate → validate
 - [ ] **Phase 9: End-to-end validation** - Execute success metric: 1 campanha (ômega-3) × 50 conceitos × 4 placements = 200 PNGs validados, custo dentro do hard cap
 
@@ -241,11 +241,11 @@ Plans:
   6. Testes: `tests/orchestration/test_validar_gerar_e2e.py` exercita o fluxo completo após `iniciar`+`copy`+`design`; suite sem regressões
 **Plans**: 5 plans
 Plans:
-- [ ] 08.2-01-PLAN.md — validate_image.py canonical injection messages (SPELLING ERROR / AR EXPLICIT / COLOR DRIFT)
-- [ ] 08.2-02-PLAN.md — scripts/validate_banks.py (cross-bank + 3 external validators + phase_4_validate transition)
+- [x] 08.2-01-PLAN.md — validate_image.py canonical injection messages (SPELLING ERROR / AR EXPLICIT / COLOR DRIFT) ✅ 2026-05-07
+- [x] 08.2-02-PLAN.md — scripts/validate_banks.py (cross-bank + 3 external validators + phase_4_validate transition) ✅ 2026-05-07 (suite 1468, +10 tests)
 - [x] 08.2-03-PLAN.md — run_tasks.py finalize hook (phase_5_generate when all cells image_validated) ✅ 2026-05-07 (suite 1474, +6 tests)
-- [ ] 08.2-04-PLAN.md — lib/orchestration SUBCOMMANDS phases_advanced for validar+gerar
-- [ ] 08.2-05-PLAN.md — SKILL.md update + tests/orchestration/test_validar_gerar_e2e.py
+- [x] 08.2-04-PLAN.md — lib/orchestration SUBCOMMANDS phases_advanced for validar+gerar ✅ 2026-05-07 (suite 1476, +2 tests)
+- [x] 08.2-05-PLAN.md — SKILL.md update + tests/orchestration/test_validar_gerar_e2e.py ✅ 2026-05-07 (suite 1480, +4 tests)
 
 ### Phase 8.3: cross-phase trace_id propagation (INSERTED 2026-05-07)
 **Goal**: Um único trace_id flui através de research → copy → design → build_prompts → run_tasks → validate, sem operator passar `--trace-id` manualmente. `grep <trace_id> .log/*.jsonl` retorna histórico cronológico end-to-end.
