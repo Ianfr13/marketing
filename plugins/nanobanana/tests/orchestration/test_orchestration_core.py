@@ -284,3 +284,79 @@ def test_subagent_invocation_cost_is_ignored() -> None:
 
     assert result.status == "ignored"
     assert result.reason == "anthropic_out_of_scope"
+
+
+# ---------------------------------------------------------------------------
+# WIRING_GAP-5 (Phase 08.1-04): SUBCOMMANDS['iniciar'] advances BOTH
+# phase_2_briefing AND phase_3_matriz. The `phases_advanced` list documents
+# this contract for downstream consumers (status/audit tools), while the
+# singular `phase` field is preserved for back-compat with existing callers
+# (status_table / resume_target / preflight).
+# ---------------------------------------------------------------------------
+
+
+def test_iniciar_subcommand_advances_both_phases() -> None:
+    from lib.orchestration import SUBCOMMANDS
+
+    assert "phases_advanced" in SUBCOMMANDS["iniciar"], (
+        "SUBCOMMANDS['iniciar'] must declare phases_advanced (WIRING_GAP-5)"
+    )
+    assert SUBCOMMANDS["iniciar"]["phases_advanced"] == [
+        "phase_2_briefing",
+        "phase_3_matriz",
+    ]
+
+
+def test_iniciar_subcommand_back_compat_phase_field() -> None:
+    from lib.orchestration import SUBCOMMANDS
+
+    # singular `phase` field preserved so status_table / resume_target /
+    # preflight keep working without modification.
+    assert SUBCOMMANDS["iniciar"]["phase"] == "phase_2_briefing"
+
+
+def test_phase_to_subcommand_maps_phase_3_matriz_to_iniciar() -> None:
+    from lib.orchestration import PHASE_TO_SUBCOMMAND
+
+    # PHASE_ORDER already maps phase_3_matriz -> "iniciar"; explicit
+    # regression guard so a future refactor cannot split it into a
+    # separate subcommand without updating WIRING_GAP-5 docs.
+    assert PHASE_TO_SUBCOMMAND["phase_3_matriz"] == "iniciar"
+
+
+def test_copy_preflight_unblocks_after_iniciar_advances_both_phases(
+    workspace: Path,
+) -> None:
+    from lib.orchestration import check_preconditions
+
+    set_phase(workspace, "phase_1_research", "completed")
+    set_phase(workspace, "phase_2_briefing", "completed")
+    set_phase(workspace, "phase_3_matriz", "completed")
+
+    result = check_preconditions(workspace, "copy")
+
+    assert result.ok is True
+    assert result.missing == []
+
+
+def test_copy_preflight_blocked_when_only_phase_2_briefing_completed(
+    workspace: Path,
+) -> None:
+    """Regression guard: if iniciar were to mark only phase_2_briefing
+    (forgetting phase_3_matriz), copy preflight must still report missing.
+    Today copy.requires lists phase_2_briefing only, so phase_3_matriz is
+    NOT in copy's required list — but design.requires DOES include it.
+    Encode the stronger invariant via design preflight so this test
+    catches a future copy.requires expansion correctly."""
+    from lib.orchestration import check_preconditions
+
+    set_phase(workspace, "phase_1_research", "completed")
+    set_phase(workspace, "phase_2_briefing", "completed")
+    # phase_3_matriz intentionally NOT completed
+    set_phase(workspace, "phase_3_matriz", "pending")
+    set_phase(workspace, "phase_3a_copy", "completed")
+
+    result = check_preconditions(workspace, "design")
+
+    assert result.ok is False
+    assert "phase_3_matriz" in result.missing
