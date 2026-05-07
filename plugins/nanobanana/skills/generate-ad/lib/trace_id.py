@@ -8,6 +8,7 @@ from __future__ import annotations
 import hashlib
 import re
 from dataclasses import dataclass
+from pathlib import Path
 
 from .conventions import (
     TRACE_ID_RE,
@@ -109,3 +110,73 @@ class TraceID:
 
     def short(self) -> str:
         return hashlib.sha256(str(self).encode("utf-8")).hexdigest()[:8]
+
+
+# ---------------------------------------------------------------------------
+# resolve_default — Phase 8.3 / WIRING_GAP-7 closure
+#
+# Single source of truth for orchestrator-script `--trace-id` defaults.
+# Pattern: argparse default=None → main() calls resolve_default(ws, "<tag>")
+# post-parse. Returns `<trace_id_root>-<phase>` when readable, legacy literal
+# otherwise. Never raises (except on invalid phase tag — programmer error).
+# ---------------------------------------------------------------------------
+
+
+_ALLOWED_PHASES: frozenset[str] = frozenset({
+    "research", "copy", "design", "build",
+    "generate", "validate", "validar", "iniciar",
+})
+
+# Legacy fallback strings — MUST match historical literals so workspaces
+# without `trace_id_root` (legacy or pre-bootstrap) keep their existing
+# log-event trace_id values byte-for-byte.
+_LEGACY_FALLBACK: dict[str, str] = {
+    "research": "research-orchestrator",
+    "copy":     "copy-orchestrator",
+    "design":   "design-orchestrator",
+    "build":    "build-orchestrator",
+    "generate": "gerar-orchestrator",      # run_tasks.py uses Portuguese "gerar"
+    "validate": "validate-orchestrator",
+    "validar":  "validar-orchestrator",    # validate_banks.py:DEFAULT_TRACE_ID
+    "iniciar":  "iniciar-orchestrator",
+}
+
+
+def resolve_default(workspace: Path, phase: str) -> str:
+    """Resolve the default trace_id for an orchestrator script.
+
+    Returns ``f"{trace_id_root}-{phase}"`` when the workspace's
+    ``pipeline_state.json`` is readable and carries a non-empty
+    ``trace_id_root`` string. Otherwise returns the legacy literal
+    ``_LEGACY_FALLBACK[phase]``.
+
+    This function NEVER raises on I/O / state errors — it swallows every
+    exception from :meth:`PipelineState.read` and falls back silently. Callers
+    decide whether to surface the degraded state via audit events
+    (e.g. ``log_event(event="trace_id_default_fallback", ...)``).
+
+    Args:
+        workspace: pathlib.Path pointing to the workspace directory.
+        phase: short tag, MUST be one of ``_ALLOWED_PHASES``.
+
+    Raises:
+        ValueError: if ``phase`` is not one of the canonical short tags
+            (programmer error — caught at script boot time).
+    """
+    if phase not in _ALLOWED_PHASES:
+        raise ValueError(
+            f"unknown phase tag: {phase!r}; "
+            f"expected one of {sorted(_ALLOWED_PHASES)}"
+        )
+    legacy = _LEGACY_FALLBACK[phase]
+    # Local import avoids a hard cycle: pipeline_state.py imports from
+    # conventions.py which trace_id.py also depends on.
+    try:
+        from .pipeline_state import PipelineState  # noqa: WPS433
+        state = PipelineState.read(workspace).data
+    except Exception:  # noqa: BLE001 — corrupt/missing/version-mismatch must not crash
+        return legacy
+    root = state.get("trace_id_root")
+    if not isinstance(root, str) or not root:
+        return legacy
+    return f"{root}-{phase}"

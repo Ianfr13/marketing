@@ -19,7 +19,13 @@ from pathlib import Path
 
 import pytest
 
-from lib.pipeline_state import PipelineState
+import json
+
+from lib.pipeline_state import (
+    PIPELINE_STATE_FILENAME,
+    PipelineState,
+    compute_checksum,
+)
 from lib.trace_id import (
     _ALLOWED_PHASES,
     _LEGACY_FALLBACK,
@@ -37,6 +43,22 @@ def _bootstrap_ws(tmp_path: Path, slug: str = "myslug",
                   day: str = "2026-05-07") -> Path:
     """Bootstrap a real workspace with a populated trace_id_root."""
     return ws_bootstrap(workspace_root=tmp_path / "ws", slug=slug, day=day)
+
+
+def _overwrite_state_raw(ws: Path, mutate) -> None:
+    """Read pipeline_state.json, mutate dict, recompute checksum, write raw.
+
+    Bypasses PipelineState.transaction's schema validation — used to seed
+    states that violate the schema (empty/non-string trace_id_root) so we
+    can verify resolve_default's fallback path catches the resulting
+    PipelineStateCorrupted from the next read.
+    """
+    path = ws / PIPELINE_STATE_FILENAME
+    data = json.loads(path.read_text(encoding="utf-8"))
+    mutate(data)
+    data["_checksum_sha256"] = compute_checksum(data)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2),
+                    encoding="utf-8")
 
 
 # ---------------------------------------------------------------------------
@@ -104,8 +126,10 @@ def test_resolve_default_legacy_fallback_when_state_corrupted(tmp_path: Path):
 def test_resolve_default_legacy_fallback_when_trace_id_root_empty(tmp_path: Path):
     ws = _bootstrap_ws(tmp_path)
 
-    with PipelineState.transaction(ws, holder_label="test") as txn:
-        txn.data["trace_id_root"] = ""
+    # Bypass transaction-level schema validation: empty string violates
+    # `minLength: 1` on trace_id_root. PipelineState.read will raise
+    # PipelineStateCorrupted on the schema check; resolve_default must swallow.
+    _overwrite_state_raw(ws, lambda d: d.update(trace_id_root=""))
 
     assert resolve_default(ws, "research") == "research-orchestrator"
     assert resolve_default(ws, "design") == "design-orchestrator"
@@ -121,8 +145,8 @@ def test_resolve_default_legacy_fallback_when_trace_id_root_not_string(
 ):
     ws = _bootstrap_ws(tmp_path)
 
-    with PipelineState.transaction(ws, holder_label="test") as txn:
-        txn.data["trace_id_root"] = 42  # int instead of str
+    # Same bypass as above — int violates schema `type: string`.
+    _overwrite_state_raw(ws, lambda d: d.update(trace_id_root=42))
 
     assert resolve_default(ws, "research") == "research-orchestrator"
 
