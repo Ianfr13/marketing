@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: "Phase 8.1 plan 06 LANDED — Phase 8.1 fully complete. SKILL.md `iniciar` step prescribes scripts/iniciar.py CLI (with exit codes + atomic dual-phase transition note); `copy` step 1 explicit about FLOW_GAP-4 contract (context.md + matriz_teste.yaml read with legacy fallback). New tests/orchestration/test_iniciar_e2e.py (4 tests, ~1.3s) covers preflight-blocked → iniciar → preflight-passes + operator_decisions rethread + validator-failure-keeps-blocked. Suite 1448 → 1452. All 4 gap-closure greps positive (WIRING_GAP-2 part 1, WIRING_GAP-3, WIRING_GAP-5, FLOW_GAP-4). Phase 8.1 ROADMAP criteria 1–6 satisfied. Phase 9 (end-to-end validation) ready to plan."
-last_updated: "2026-05-07T15:02:50.160Z"
+stopped_at: "Phase 8.2 plan 02 LANDED — scripts/validate_banks.py cascateia 3 validators externos (validate_spec/validate_copy_external/validate_design_external) + cross-ref check + atomic phase_4_validate transition via PipelineState.transaction(holder_label='validar-orchestrator'). WIRING_GAP-6 + validar half de WIRING_GAP-1 fechados. Suite 1458 → 1468 (10 novos tests). Próximos: 08.2-03 (gerar subcommand), 08.2-04 (SUBCOMMANDS wire), 08.2-05 (SKILL.md + E2E)."
+last_updated: "2026-05-07T16:00:00.000Z"
 last_activity: 2026-05-07
 progress:
   total_phases: 13
   completed_phases: 6
-  total_plans: 44
-  completed_plans: 44
-  percent: 100
+  total_plans: 49
+  completed_plans: 47
+  percent: 96
 ---
 
 # Project State
@@ -25,12 +25,12 @@ See: .planning/PROJECT.md (updated 2026-04-29)
 
 ## Current Position
 
-Phase: 8.1 of 9 (iniciar subcommand + context.md schema) — COMPLETE
-Plan: 08.1-06 LANDED (last plan in 08.1) → ready for Phase 9 planning
-Status: Complete (6 of 6 plans landed in 08.1)
+Phase: 8.2 of 9 (validar + gerar + image-validation wiring) — IN PROGRESS
+Plan: 08.2-02 LANDED → 08.2-03 next (gerar subcommand + phase_5_build/run/image)
+Status: 2 of 5 plans landed in 08.2
 Last activity: 2026-05-07
 
-Progress: [██████████] 100% (Phase 8.1 fully landed; Phase 9 next)
+Progress: [████░░░░░░] 40% of 08.2 (2/5 plans)
 
 ## Performance Metrics
 
@@ -57,6 +57,7 @@ Progress: [██████████] 100% (Phase 8.1 fully landed; Phase 9
 
 *Updated after each plan completion*
 | Phase 08.1 P06 | 4 min | 3 tasks | 2 files |
+| Phase 08.2 P02 | 12 min | 2 tasks (RED+GREEN) | 2 files |
 
 ## Accumulated Context
 
@@ -78,6 +79,7 @@ Recent operator-locked decisions affecting current work:
 - [Phase 8.1-04]: WIRING_GAP-5 fechado — `SUBCOMMANDS['iniciar']` agora declara `phases_advanced=['phase_2_briefing','phase_3_matriz']` ao lado do campo singular `phase` (back-compat preservada). Edit data-model puro em `lib/orchestration.py`; nenhuma outra entrada SUBCOMMANDS muda. Documenta no modelo de dados o contrato de avanço duplo já implementado em `scripts/iniciar.py` (08.1-03) para que ferramentas futuras de audit/status/docs possam introspectar sem reverse-engineering do CLI. `PHASE_TO_SUBCOMMAND['phase_3_matriz']` já retornava `'iniciar'` via `PHASE_ORDER`. Test 5 do plano expresso via design preflight (Rule 3 deviation) — `phase_3_matriz` está em `design.requires`, não em `copy.requires`, então `design` é o único subcommand cujo preflight detecta bug de avanço parcial.
 - [Phase 8.1-05]: FLOW_GAP-4 fechado — `scripts/build_copy.py:_load_briefing` agora lê `<ws>/context.md` (decompondo via `scripts.validate_spec.parse_frontmatter`+`parse_body_sections` — single source of truth do 08.1-02) E `<ws>/matriz_teste.yaml` quando ambos existem, expondo `operator_decisions {funil,persona,oferta,big_idea,mecanismo_unico}` ao lado de `cells`. `vocabulario`/`objecoes` continuam vindo de `research/briefing-suggestions.yaml` (research-derived, fora do contrato iniciar). Fallback legacy (sem context.md ou matriz_teste.yaml) emite event `briefing_legacy_fallback` com payload `missing` para audit. `render_cell_briefing` ganhou kwarg opcional `operator_decisions` que prepende seção `## Decisões do Operador (iniciar)` após `## Célula` — copy-writer subagente vê escolhas humanas explicitamente. Back-compat 100% preservada (callers Phase 6/7 sem kwarg → seção ausente). 6 novos TDD tests; suite nanobanana 1448 (1442 + 6). `context.md` deixou de ser artefato write-only.
 - [Phase 08.1]: Phase 8.1 fully landed: SKILL.md iniciar+copy now reference real scripts/iniciar.py + validate_spec.py; tests/orchestration/test_iniciar_e2e.py (4 E2E tests) exercises preflight-blocked → iniciar → preflight-passes + operator_decisions rethread; suite 1448 → 1452 — Closes documentation drift (WIRING_GAP-2/3) and provides ROADMAP success criterion #6 (E2E regression)
+- [Phase 8.2-02]: WIRING_GAP-6 fechado + validar half de WIRING_GAP-1 fechado — `scripts/validate_banks.py` cascateia 3 validators externos (validate_spec, validate_copy_external, validate_design_external) via subprocess + cross-ref check (design_bank.copy_id ∈ copy_bank.id; rejeita revogados). Atomic transition `phase_4_validate.status` para `"completed"` (rc=0) ou `"failed"` (rc≠0) em UMA `PipelineState.transaction(holder_label="validar-orchestrator")`. Sticky `started`, rolling `ended`. EXIT_MISSING (2) para workspace ausente/não-dir; EXIT_RUNTIME (1) reservado para exceções não-tratadas. `--json` stdout shape: `{valid:bool, failures:[{category, reason, ...}]}` com 4 categorias (schema|copy_external|design_external|cross_ref). Suite 1458 → 1468 (10 novos TDD tests). Aviso: 08.2-04 ainda precisa wirar `SUBCOMMANDS["validar"].phases_advanced=["phase_4_validate"]`; 08.2-05 atualiza SKILL.md.
 
 ### Pending Todos
 
@@ -101,6 +103,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-05-07T15:02:26.403Z
-Stopped at: Phase 8.1 plan 06 LANDED — Phase 8.1 fully complete. SKILL.md `iniciar` step now prescribes the canonical CLI invocation (scripts/iniciar.py with --workspace/--slug/--funnel/--persona/--oferta/--placements/--hooks/--frameworks/--formatos/--big-idea + optional --severidade/--verify-evidence/--from-template) including exit codes (0 ok / 1 runtime / 2 missing / 3 validator-failed) and the atomic dual-phase transition note (phase_2_briefing+phase_3_matriz). SKILL.md `copy` step 1 made explicit about FLOW_GAP-4 contract (reads context.md + matriz_teste.yaml; legacy fallback emits briefing_legacy_fallback). New tests/orchestration/test_iniciar_e2e.py (4 tests, ~1.3s) exercises preflight-blocked → iniciar → preflight-passes flow + operator_decisions rethread to build_copy._load_briefing + validator-failure-keeps-blocked invariant. Full nanobanana suite 1448 → 1452 (zero failures). All 4 documented gaps verifiable via grep (WIRING_GAP-2 part 1, WIRING_GAP-3, WIRING_GAP-5, FLOW_GAP-4). ROADMAP success criteria 1–6 satisfied. Phase 9 (end-to-end validation) is now ready to plan.
-Resume file: None
+Last session: 2026-05-07T16:00:00Z
+Stopped at: Phase 8.2 plan 02 LANDED — `scripts/validate_banks.py` (260 LOC) cascateia 3 validators externos + cross-ref check + atomic phase_4_validate transition. WIRING_GAP-6 fechado + validar half de WIRING_GAP-1 fechado. Suite nanobanana 1458 → 1468 (10 novos tests). Próximos: 08.2-03 (gerar subcommand + phase_5_build/run/image), 08.2-04 (wire SUBCOMMANDS validar.phases_advanced), 08.2-05 (SKILL.md update + E2E test).
+Resume file: .planning/phases/08.2-validar-gerar-image-validation/08.2-03-PLAN.md
