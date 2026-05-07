@@ -36,6 +36,14 @@ ALLOWED_FUNNELS: frozenset[str] = frozenset({"tofu", "mofu", "bofu"})
 #: Allowed severity settings for ``defaults.severidade_validacao``.
 ALLOWED_SEVERITIES: frozenset[str] = frozenset({"hard", "warn", "off"})
 
+#: Allowed values for ``defaults.bucket_floor_mode`` (Phase 8.5-05 / BUG-5).
+#: ``strict`` (default, back-compat): each volume bucket needs ≥ 60% × target.
+#: ``proportional``: floor scales with ``min(volume_scraped / target_total, 1.0)``
+#: so small campaigns under target_total (145) hit a smaller floor; large
+#: campaigns clamp back to strict behaviour.
+#: ``off``: skip the bucket check entirely (dev / test only).
+ALLOWED_BUCKET_FLOOR_MODES: frozenset[str] = frozenset({"strict", "proportional", "off"})
+
 #: 5-segment matriz cell-id regex — distinct from the 6-segment ``CELL_ID_RE``
 #: in lib.conventions.py (which targets the downstream pipeline cell id that
 #: includes a sixth ``slug``/``oferta`` segment). The matriz expander emits
@@ -91,7 +99,12 @@ class IniciarInput:
     big_idea: str
     mecanismo_unico: Mapping[str, Any]
     pipeline_version: str = "1.0"
-    defaults: Mapping[str, Any] = field(default_factory=lambda: {"severidade_validacao": "warn"})
+    defaults: Mapping[str, Any] = field(
+        default_factory=lambda: {
+            "severidade_validacao": "warn",
+            "bucket_floor_mode": "strict",  # Phase 8.5-05 — back-compat default
+        }
+    )
     copy_bank_ref: str = "copy_bank.yaml"
     design_bank_ref: str = "design_bank.yaml"
 
@@ -140,6 +153,15 @@ def _validate_payload(payload: IniciarInput) -> None:
             f"defaults.severidade_validacao must be one of {sorted(ALLOWED_SEVERITIES)}, got {severity!r}"
         )
 
+    bucket_mode = (
+        payload.defaults.get("bucket_floor_mode", "strict") if payload.defaults else "strict"
+    )
+    if bucket_mode not in ALLOWED_BUCKET_FLOOR_MODES:
+        raise ValueError(
+            f"defaults.bucket_floor_mode must be one of "
+            f"{sorted(ALLOWED_BUCKET_FLOOR_MODES)}, got {bucket_mode!r}"
+        )
+
     for label, value in (
         ("persona", payload.persona),
         ("oferta", payload.oferta),
@@ -176,6 +198,9 @@ def _format_list(items: Iterable[str]) -> str:
 def _render_extended_body(payload: IniciarInput) -> str:
     """Markdown sections that live OUTSIDE the schema-validated frontmatter."""
     severity = payload.defaults.get("severidade_validacao", "warn") if payload.defaults else "warn"
+    bucket_mode = (
+        payload.defaults.get("bucket_floor_mode", "strict") if payload.defaults else "strict"
+    )
 
     mecanismo_lines: list[str] = []
     for key, value in payload.mecanismo_unico.items():
@@ -197,7 +222,9 @@ def _render_extended_body(payload: IniciarInput) -> str:
         f"## Hooks\n\n{hooks_block}\n\n"
         f"## Frameworks\n\n{frameworks_block}\n\n"
         f"## Formatos Família\n\n{formatos_block}\n\n"
-        f"## Defaults\n\n- **severidade_validacao:** {severity}\n"
+        f"## Defaults\n\n"
+        f"- **severidade_validacao:** {severity}\n"
+        f"- **bucket_floor_mode:** {bucket_mode}\n"
     )
 
 
@@ -557,6 +584,7 @@ RULES: dict[str, RuleFn] = {
 
 
 __all__ = [
+    "ALLOWED_BUCKET_FLOOR_MODES",
     "ALLOWED_FUNNELS",
     "ALLOWED_SEVERITIES",
     "INCOMPATIBLE_HOOK_PLACEMENT",

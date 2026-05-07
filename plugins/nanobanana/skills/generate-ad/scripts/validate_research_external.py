@@ -84,6 +84,10 @@ BUCKET_TARGETS: dict[str, int] = {
 }
 BUCKET_FLOOR_PCT = 0.60
 
+# Phase 8.5-05 / closes BUG-5 + ROADMAP §SC#6.
+ALLOWED_BUCKET_FLOOR_MODES: frozenset[str] = frozenset({"strict", "proportional", "off"})
+DEFAULT_BUCKET_FLOOR_MODE: str = "strict"
+
 # spec §3.7 — Apify+Gemini cost cap per campaign.
 COST_CAP_USD = Decimal("25")
 
@@ -145,26 +149,106 @@ def _check_schema(voz: dict, schema: dict) -> list[Issue]:
     return issues
 
 
-def _check_buckets(voz: dict) -> list[Issue]:
-    """[3] volume_bucket — each bucket ≥ 60% of target."""
+def _check_buckets(voz: dict, *, mode: str = DEFAULT_BUCKET_FLOOR_MODE) -> list[Issue]:
+    """[3] volume_bucket — each bucket ≥ 60% of target.
+
+    Phase 8.5-05 / BUG-5: ``mode`` controls floor calculation.
+
+      - ``strict`` (default, back-compat): floor = ``int(target × 0.60)``.
+      - ``proportional``: floor = ``int(strict_floor × scale)`` where
+        ``scale = min(total_quotes / target_total, 1.0)``. Small campaigns
+        (total < target_total=145) get a smaller floor; large campaigns
+        clamp back to strict.
+      - ``off``: skip the check entirely; emit one ``info`` Issue so the log
+        records the deliberate skip.
+
+    The bucket target_total is the sum of ``BUCKET_TARGETS`` (currently 145).
+    """
+    if mode not in ALLOWED_BUCKET_FLOOR_MODES:
+        # Defensive — main() validates the mode up front, but pure-Python
+        # callers may pass arbitrary strings.
+        raise ValueError(
+            f"_check_buckets: mode must be one of "
+            f"{sorted(ALLOWED_BUCKET_FLOOR_MODES)}, got {mode!r}"
+        )
+
+    if mode == "off":
+        return [
+            Issue(
+                check="volume_bucket",
+                severity="info",
+                message="bucket_floor_mode=off — bucket checks skipped",
+                fixable=False,
+            )
+        ]
+
     counts: dict[str, int] = {b: 0 for b in BUCKET_TARGETS}
     for q in voz.get("quotes_brutas", []) or []:
         sent = q.get("sentimento")
         if sent in counts:
             counts[sent] += 1
+    total = sum(counts.values())
+    target_total = sum(BUCKET_TARGETS.values())  # 145
+
+    if mode == "proportional" and target_total > 0:
+        scale = Decimal(total) / Decimal(target_total)
+        if scale > Decimal("1"):
+            scale = Decimal("1")
+    else:
+        scale = Decimal("1")
+
     issues: list[Issue] = []
     for bucket, target in BUCKET_TARGETS.items():
-        floor = int(target * BUCKET_FLOOR_PCT)
+        strict_floor = int(target * BUCKET_FLOOR_PCT)
+        if mode == "proportional":
+            floor = int(Decimal(strict_floor) * scale)
+        else:
+            floor = strict_floor
         actual = counts[bucket]
         if actual < floor:
+            if mode == "proportional":
+                msg = (
+                    f"bucket '{bucket}': {actual}/{floor} "
+                    f"(mode=proportional, target {target}, scale={scale:.3f})"
+                )
+            else:
+                msg = (
+                    f"bucket '{bucket}': {actual}/{floor} "
+                    f"(target {target}, floor 60%)"
+                )
             issues.append(
                 Issue(
                     check="volume_bucket",
                     severity="fail",
-                    message=f"bucket '{bucket}': {actual}/{floor} (target {target}, floor 60%)",
+                    message=msg,
                 )
             )
     return issues
+
+
+def _resolve_bucket_floor_mode(
+    voz: dict, briefing: dict | None, *, override: str | None = None
+) -> str:
+    """Resolve bucket_floor_mode via the 4-tier precedence chain.
+
+    Order:
+      1. ``override`` (CLI flag — ops escape hatch).
+      2. ``voz.defaults.bucket_floor_mode``.
+      3. ``briefing.defaults.bucket_floor_mode``.
+      4. ``DEFAULT_BUCKET_FLOOR_MODE``.
+
+    Unknown values are NOT auto-corrected — callers expected to validate up
+    front (main() returns EXIT_MISSING when the CLI flag is bad). When voz/
+    briefing carry an unknown mode, fall back to default rather than crash.
+    """
+    if override is not None and override in ALLOWED_BUCKET_FLOOR_MODES:
+        return override
+    voz_d = voz.get("defaults") or {} if isinstance(voz, dict) else {}
+    bri_d = (briefing or {}).get("defaults") or {} if briefing else {}
+    candidate = voz_d.get("bucket_floor_mode") or bri_d.get("bucket_floor_mode")
+    if isinstance(candidate, str) and candidate in ALLOWED_BUCKET_FLOOR_MODES:
+        return candidate
+    return DEFAULT_BUCKET_FLOOR_MODE
 
 
 def _check_lgpd(voz: dict) -> list[Issue]:
@@ -563,6 +647,7 @@ def validate_research_external(
     embed_fn: Callable[[str], list[float]] | None = None,
     relevance_floor_override: Decimal | None = None,
     topic_drift_max_pct_override: Decimal | None = None,
+    bucket_floor_mode_override: str | None = None,
 ) -> tuple[list[Issue], dict]:
     """Re-run the §6 checks against artifacts under <workspace>/research/.
 
@@ -608,8 +693,11 @@ def validate_research_external(
     issues += _check_cache_lookup(voz)
     # [2] custo
     issues += _check_custo(voz)
-    # [3] buckets
-    issues += _check_buckets(voz)
+    # [3] buckets — Phase 8.5-05 mode resolution.
+    bucket_mode = _resolve_bucket_floor_mode(
+        voz, operator_briefing, override=bucket_floor_mode_override
+    )
+    issues += _check_buckets(voz, mode=bucket_mode)
     # [4] persona coverage (warn)
     issues += _check_persona_cover(briefing)
     # [5] concorrencia (warn)
@@ -699,7 +787,22 @@ def main(
                         help="override relevance_floor for topic-drift (Decimal string)")
     parser.add_argument("--topic-drift-max-pct", type=str, default=None,
                         help="override topic_drift_max_pct for topic-drift (Decimal string)")
+    parser.add_argument("--bucket-floor-mode", type=str, default=None,
+                        choices=None,  # validated below for an actionable error
+                        help=("override bucket_floor_mode (strict|proportional|off); "
+                              "Phase 8.5-05 / closes BUG-5 — small campaigns flip to "
+                              "proportional to relax the 60%% floor"))
     args = parser.parse_args(argv)
+
+    # Validate bucket-floor-mode up-front so a typo (e.g. 'strict-ish') exits
+    # EXIT_MISSING before any disk I/O or Gemini client construction.
+    if args.bucket_floor_mode is not None and args.bucket_floor_mode not in ALLOWED_BUCKET_FLOOR_MODES:
+        print(
+            f"--bucket-floor-mode must be one of "
+            f"{sorted(ALLOWED_BUCKET_FLOOR_MODES)}, got {args.bucket_floor_mode!r}",
+            file=sys.stderr,
+        )
+        return EXIT_MISSING
 
     # Build the embed function for topic_drift, unless skipped.
     embed_fn: Callable[[str], list[float]] | None = None
@@ -745,6 +848,7 @@ def main(
             embed_fn=embed_fn,
             relevance_floor_override=floor_override,
             topic_drift_max_pct_override=max_override,
+            bucket_floor_mode_override=args.bucket_floor_mode,
         )
     except FileNotFoundError as e:
         print(f"missing: {e}", file=sys.stderr)
