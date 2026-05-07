@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: "Phase 8.1 plan 05 LANDED — FLOW_GAP-4 closed. scripts/build_copy.py:_load_briefing now reads <ws>/context.md (parsed via scripts.validate_spec.parse_frontmatter+parse_body_sections) AND <ws>/matriz_teste.yaml when both exist, exposing operator_decisions {funil,persona,oferta,big_idea,mecanismo_unico} alongside cells; vocabulario/objecoes still come from research/briefing-suggestions.yaml. Legacy fallback emits briefing_legacy_fallback warning event with missing-file payload. render_cell_briefing accepts optional operator_decisions kwarg → 'Decisões do Operador (iniciar)' section prepended after Célula. _run_bootstrap threads it through. 6 new TDD tests; full nanobanana suite 1448 passed (1442 baseline + 6). iniciar's context.md is no longer a write-only artifact. Next: 08.1-06 (SKILL.md update) — last plan in 08.1."
-last_updated: "2026-05-07T14:52:38Z"
+stopped_at: "Phase 8.1 plan 06 LANDED — Phase 8.1 fully complete. SKILL.md `iniciar` step prescribes scripts/iniciar.py CLI (with exit codes + atomic dual-phase transition note); `copy` step 1 explicit about FLOW_GAP-4 contract (context.md + matriz_teste.yaml read with legacy fallback). New tests/orchestration/test_iniciar_e2e.py (4 tests, ~1.3s) covers preflight-blocked → iniciar → preflight-passes + operator_decisions rethread + validator-failure-keeps-blocked. Suite 1448 → 1452. All 4 gap-closure greps positive (WIRING_GAP-2 part 1, WIRING_GAP-3, WIRING_GAP-5, FLOW_GAP-4). Phase 8.1 ROADMAP criteria 1–6 satisfied. Phase 9 (end-to-end validation) ready to plan."
+last_updated: "2026-05-07T15:02:50.160Z"
 last_activity: 2026-05-07
 progress:
   total_phases: 13
-  completed_phases: 5
+  completed_phases: 6
   total_plans: 44
-  completed_plans: 43
-  percent: 97
+  completed_plans: 44
+  percent: 100
 ---
 
 # Project State
@@ -25,12 +25,12 @@ See: .planning/PROJECT.md (updated 2026-04-29)
 
 ## Current Position
 
-Phase: 8.1 of 9 (iniciar subcommand + context.md schema)
-Plan: 08.1-05 LANDED → 08.1-06 next (SKILL.md update — last plan in 08.1)
-Status: In progress (5 of 6 plans landed in 08.1)
+Phase: 8.1 of 9 (iniciar subcommand + context.md schema) — COMPLETE
+Plan: 08.1-06 LANDED (last plan in 08.1) → ready for Phase 9 planning
+Status: Complete (6 of 6 plans landed in 08.1)
 Last activity: 2026-05-07
 
-Progress: [█████████░] 97% (8.7 of 9 phases landed)
+Progress: [██████████] 100% (Phase 8.1 fully landed; Phase 9 next)
 
 ## Performance Metrics
 
@@ -56,6 +56,7 @@ Progress: [█████████░] 97% (8.7 of 9 phases landed)
 - Trend: New roadmap, no data yet
 
 *Updated after each plan completion*
+| Phase 08.1 P06 | 4 min | 3 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -76,6 +77,7 @@ Recent operator-locked decisions affecting current work:
 - [Phase 8.1-03]: WIRING_GAP-3 fechado — `scripts/iniciar.py` wires CLI flags / `--from-template` YAML → `lib.iniciar.render_context_md` + `expand_matriz` → atomic write of `<ws>/context.md` + `<ws>/matriz_teste.yaml` → subprocess invocation of `scripts/validate_spec.py --json`. Second half de WIRING_GAP-1 fechado — UMA `PipelineState.transaction(holder_label="iniciar-orchestrator")` muta AMBOS `phase_2_briefing` E `phase_3_matriz` para `completed` (atomic, both or neither, sticky `started`, rolling `ended`). Validator EXIT_FAIL marca `phase_2_briefing="failed"` em transação separada; `phase_3_matriz` intacto. Normalização kebab-lower das dimensões matriz é responsabilidade da camada CLI (mantém `lib.iniciar` puro e contract-strict). `log_event` usa `phase="foundation"` (LOG_PHASES é set fechado, sem `iniciar`).
 - [Phase 8.1-04]: WIRING_GAP-5 fechado — `SUBCOMMANDS['iniciar']` agora declara `phases_advanced=['phase_2_briefing','phase_3_matriz']` ao lado do campo singular `phase` (back-compat preservada). Edit data-model puro em `lib/orchestration.py`; nenhuma outra entrada SUBCOMMANDS muda. Documenta no modelo de dados o contrato de avanço duplo já implementado em `scripts/iniciar.py` (08.1-03) para que ferramentas futuras de audit/status/docs possam introspectar sem reverse-engineering do CLI. `PHASE_TO_SUBCOMMAND['phase_3_matriz']` já retornava `'iniciar'` via `PHASE_ORDER`. Test 5 do plano expresso via design preflight (Rule 3 deviation) — `phase_3_matriz` está em `design.requires`, não em `copy.requires`, então `design` é o único subcommand cujo preflight detecta bug de avanço parcial.
 - [Phase 8.1-05]: FLOW_GAP-4 fechado — `scripts/build_copy.py:_load_briefing` agora lê `<ws>/context.md` (decompondo via `scripts.validate_spec.parse_frontmatter`+`parse_body_sections` — single source of truth do 08.1-02) E `<ws>/matriz_teste.yaml` quando ambos existem, expondo `operator_decisions {funil,persona,oferta,big_idea,mecanismo_unico}` ao lado de `cells`. `vocabulario`/`objecoes` continuam vindo de `research/briefing-suggestions.yaml` (research-derived, fora do contrato iniciar). Fallback legacy (sem context.md ou matriz_teste.yaml) emite event `briefing_legacy_fallback` com payload `missing` para audit. `render_cell_briefing` ganhou kwarg opcional `operator_decisions` que prepende seção `## Decisões do Operador (iniciar)` após `## Célula` — copy-writer subagente vê escolhas humanas explicitamente. Back-compat 100% preservada (callers Phase 6/7 sem kwarg → seção ausente). 6 novos TDD tests; suite nanobanana 1448 (1442 + 6). `context.md` deixou de ser artefato write-only.
+- [Phase 08.1]: Phase 8.1 fully landed: SKILL.md iniciar+copy now reference real scripts/iniciar.py + validate_spec.py; tests/orchestration/test_iniciar_e2e.py (4 E2E tests) exercises preflight-blocked → iniciar → preflight-passes + operator_decisions rethread; suite 1448 → 1452 — Closes documentation drift (WIRING_GAP-2/3) and provides ROADMAP success criterion #6 (E2E regression)
 
 ### Pending Todos
 
@@ -99,6 +101,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-05-07T14:52:38Z
-Stopped at: Phase 8.1 plan 05 LANDED — FLOW_GAP-4 closed. scripts/build_copy.py:_load_briefing reads <ws>/context.md (parsed via scripts.validate_spec helpers) AND <ws>/matriz_teste.yaml when both exist; exposes operator_decisions {funil,persona,oferta,big_idea,mecanismo_unico} alongside cells; vocabulario/objecoes still from research/briefing-suggestions.yaml. Legacy fallback emits briefing_legacy_fallback warning event. render_cell_briefing accepts optional operator_decisions kwarg → 'Decisões do Operador (iniciar)' section prepended after Célula. _run_bootstrap threads it through. 6 new TDD tests; suite 1448 (1442 + 6). Back-compat 100% preserved. iniciar's context.md is no longer a write-only artifact — copy-writer briefings now carry the human decisions.
-Resume file: .planning/phases/08.1-iniciar-and-context-schema/08.1-06-PLAN.md
+Last session: 2026-05-07T15:02:26.403Z
+Stopped at: Phase 8.1 plan 06 LANDED — Phase 8.1 fully complete. SKILL.md `iniciar` step now prescribes the canonical CLI invocation (scripts/iniciar.py with --workspace/--slug/--funnel/--persona/--oferta/--placements/--hooks/--frameworks/--formatos/--big-idea + optional --severidade/--verify-evidence/--from-template) including exit codes (0 ok / 1 runtime / 2 missing / 3 validator-failed) and the atomic dual-phase transition note (phase_2_briefing+phase_3_matriz). SKILL.md `copy` step 1 made explicit about FLOW_GAP-4 contract (reads context.md + matriz_teste.yaml; legacy fallback emits briefing_legacy_fallback). New tests/orchestration/test_iniciar_e2e.py (4 tests, ~1.3s) exercises preflight-blocked → iniciar → preflight-passes flow + operator_decisions rethread to build_copy._load_briefing + validator-failure-keeps-blocked invariant. Full nanobanana suite 1448 → 1452 (zero failures). All 4 documented gaps verifiable via grep (WIRING_GAP-2 part 1, WIRING_GAP-3, WIRING_GAP-5, FLOW_GAP-4). ROADMAP success criteria 1–6 satisfied. Phase 9 (end-to-end validation) is now ready to plan.
+Resume file: None

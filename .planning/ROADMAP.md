@@ -225,7 +225,7 @@ Plans:
 - [x] 08.1-03-PLAN.md — scripts/iniciar.py (CLI entry point + atomic phase_2_briefing+phase_3_matriz transition)
 - [x] 08.1-04-PLAN.md — lib/orchestration.SUBCOMMANDS["iniciar"].phases_advanced (closes WIRING_GAP-5)
 - [x] 08.1-05-PLAN.md — scripts/build_copy.py rethread (closes FLOW_GAP-4) + back-compat fallback
-- [ ] 08.1-06-PLAN.md — SKILL.md update + tests/orchestration/test_iniciar_e2e.py
+- [x] 08.1-06-PLAN.md — SKILL.md update + tests/orchestration/test_iniciar_e2e.py
 
 ### Phase 8.2: `validar` + `gerar` wiring + image validation (INSERTED 2026-05-07)
 **Goal**: Operator roda `/generate-ad validar` e `/generate-ad gerar` com fluxo funcional fim-a-fim. `scripts/validate.py` checa cada PNG (OCR PT-BR + AR + histograma); `validar` consolida bancos e marca `phase_4_validate=completed`; `gerar` finalize marca `phase_5_generate=completed`. Preflight do gerar deixa de ser bloqueado.
