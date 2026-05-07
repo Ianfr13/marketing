@@ -6,41 +6,114 @@ category: Info Product
 subcategory: Education & Courses
 industry: education
 ad_type: static
-angles: [tangibilidade, curiosidade, valor-percebido, antecipacao]
-funnel_stages: [tofu, mofu, bofu]
-audience_temp: [cold, warm, hot]
+angles:
+- tangibilidade
+- curiosidade
+- valor-percebido
+- antecipacao
+funnel_stages:
+- tofu
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, conversao-direta-curso, prova-de-valor, launch]
-avoid_for: [produto-fisico, commodity, cold-sem-topico]
-event_tags: [lancamento-curso, black-friday-edu, turma-nova]
-
+best_for:
+- lead-gen
+- conversao-direta-curso
+- prova-de-valor
+- launch
+avoid_for:
+- produto-fisico
+- commodity
+- cold-sem-topico
+event_tags:
+- lancamento-curso
+- black-friday-edu
+- turma-nova
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_square, name: "Taboola Feed Square",    aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "16:9 native — lista de módulos verticalizada não reduz" }
-    - { id: taboola_midarticle,     reason: "Native — curso com preço + CTA destoa de editorial" }
-    - { id: yt_masthead,            reason: "16:9 não acomoda lista de módulos como hero" }
-    - { id: gdn_leaderboard,        reason: "728x90 — módulos ilegíveis" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para estrutura do curso" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — títulos de módulos borram" }
+  - id: taboola_feed_thumbnail
+    reason: 16:9 native — lista de módulos verticalizada não reduz
+  - id: taboola_midarticle
+    reason: Native — curso com preço + CTA destoa de editorial
+  - id: yt_masthead
+    reason: 16:9 não acomoda lista de módulos como hero
+  - id: gdn_leaderboard
+    reason: 728x90 — módulos ilegíveis
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para estrutura do curso
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — títulos de módulos borram
+template_color_defaults:
+  BG_PRIMARY: '#0F172A'
+  BG_SECONDARY: '#1E1B4B'
+  TEXT_MUTED: '#D1D5DB'
+  ACCENT: '#C9A227'
+  TEXT_PRIMARY: '#9CA3AF'
+  BG_PRIMARY_2: '#1E293B'
+  CTA_BG: '#FBBF24'
+  TEXT_MUTED_2: '#9CA3AF'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Course Curriculum / Module Preview
@@ -106,16 +179,16 @@ Anúncio estático que revela a estrutura de módulos de um curso, mentoria ou i
 Create a Course Curriculum Preview ad in {ASPECT_RATIO} aspect ratio for {COURSE_NAME}.
 
 COMPOSITION (horizontal curriculum layout):
-- Background: rich dark gradient from navy #0F172A to deep indigo #1E1B4B, with 2-3 subtle bokeh sparkle points in upper corners, 3% grain texture
-- Top (10-20%): course name "{COURSE_NAME}" in Playfair Display Bold white, and tagline "{COURSE_TAGLINE}" in Inter Regular light gray #D1D5DB below
+- Background: rich dark gradient from {BG_PRIMARY} to {BG_SECONDARY}, with 2-3 subtle bokeh sparkle points in upper corners, 3% grain texture
+- Top (10-20%): course name "{COURSE_NAME}" in Playfair Display Bold white, and tagline "{COURSE_TAGLINE}" in Inter Regular {TEXT_MUTED} below
 - Center (55% height): vertical numbered list of 5 module rows connected by a thin white 30% opacity vertical progress line on the left. Each row contains:
-  - Large module number "{NUMBER}" in Anton ultra-bold gold #C9A227 (40pt size), left-aligned
+ - Large module number "{NUMBER}" in Anton ultra-bold {ACCENT} (40pt size), left-aligned
   - Module title "{MODULE_TITLE}" in Montserrat Bold white 20pt next to the number
-  - Module meta "{MODULE_META}" (e.g., "45 min | 4 aulas") in Roboto Mono 12pt gray #9CA3AF below the title
+ - Module meta "{MODULE_META}" (e.g., "45 min | 4 aulas") in Roboto Mono 12pt {TEXT_PRIMARY} below the title
   - Modules: "{MOD_1_TITLE} | {MOD_1_META}", "{MOD_2_TITLE} | {MOD_2_META}", "{MOD_3_TITLE} | {MOD_3_META}", "{MOD_4_TITLE} | {MOD_4_META}", "{MOD_5_TITLE} | {MOD_5_META}"
-- Bottom-right: small totals card — rectangular dark translucent #1E293B panel with gold text summary "{TOTAL_HOURS} horas • {TOTAL_LESSONS} aulas • {BONUS_COUNT} bônus"
-- Bottom center: rectangular CTA button in gold #FBBF24 with dark navy bold text "{CTA_TEXT}"
-- Below CTA: microcopy "{LEGAL_MICROCOPY}" in 9pt gray #9CA3AF
+- Bottom-right: small totals card — rectangular dark translucent {BG_PRIMARY_2} panel with gold text summary "{TOTAL_HOURS} horas • {TOTAL_LESSONS} aulas • {BONUS_COUNT} bônus"
+- Bottom center: rectangular CTA button in {CTA_BG} with dark navy bold text "{CTA_TEXT}"
+- Below CTA: microcopy "{LEGAL_MICROCOPY}" in 9pt {TEXT_MUTED_2}
 
 STYLE:
 - Premium educational commercial design, conveys structured depth and method

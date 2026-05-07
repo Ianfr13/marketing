@@ -6,40 +6,107 @@ category: App, Mobile & Games
 subcategory: Onboarding & Education
 industry: multi
 ad_type: static
-angles: [educacao, reducao-friccao, clareza, demonstracao]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- educacao
+- reducao-friccao
+- clareza
+- demonstracao
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [ativacao, app-install, onboarding, produto-complexo]
-avoid_for: [hot-audience, bofu-direto, impulse-buy]
-event_tags: [launch, feature-release, onboarding-campaign]
-
+best_for:
+- ativacao
+- app-install
+- onboarding
+- produto-complexo
+avoid_for:
+- hot-audience
+- bofu-direto
+- impulse-buy
+event_tags:
+- launch
+- feature-release
+- onboarding-campaign
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_square, name: "Taboola Native Square",  aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Native Square
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_midarticle,     reason: "Native — steps numerados dentro da imagem parecem CTA forçado" }
-    - { id: yt_masthead,            reason: "16:9 — 3 passos verticais não escalam" }
-    - { id: gdn_leaderboard,        reason: "728x90 — tipografia de steps ilegível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para explicar processo" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res desktop — steps ficam borrados" }
+  - id: taboola_midarticle
+    reason: Native — steps numerados dentro da imagem parecem CTA forçado
+  - id: yt_masthead
+    reason: 16:9 — 3 passos verticais não escalam
+  - id: gdn_leaderboard
+    reason: 728x90 — tipografia de steps ilegível
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para explicar processo
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res desktop — steps ficam borrados
+template_color_defaults:
+  BG_PRIMARY: '#F8F9FA'
+  TEXT_PRIMARY: '#111827'
+  BORDER: '#FFFFFF'
+  BORDER_2: '#E5E7EB'
+  TEXT_PRIMARY_2: '#6B7280'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Tutorial / How-to-Use Card
@@ -102,10 +169,10 @@ Anúncio estático que reduz a fricção de adoção mostrando em 3 passos numer
 Create a clean Tutorial How-to-Use Card ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION:
-- Background: soft off-white #F8F9FA flat, zero noise, minimalist
-- Top-center (10-18%): headline "{HEADLINE}" in dark navy #111827 bold sans-serif, max 2 lines, centered
-- Three step cards stacked vertically with 24px gap between them, each card 100% width of safe area, white #FFFFFF fill with subtle 1px border #E5E7EB and soft drop shadow 90 degrees 8% opacity 16px blur
-  - Card 1: left-side solid circle in {BRAND_COLOR} with bold white "1", center flat vector icon representing "{STEP_1_ICON}", right side step title "{STEP_1_TITLE}" in SemiBold dark navy + one-line description "{STEP_1_DESC}" in regular gray #6B7280
+- Background: {BG_PRIMARY} flat, zero noise, minimalist
+- Top-center (10-18%): headline "{HEADLINE}" in {TEXT_PRIMARY} bold sans-serif, max 2 lines, centered
+- Three step cards stacked vertically with 24px gap between them, each card 100% width of safe area, {BORDER} fill with subtle 1px border {BORDER_2} and soft drop shadow 90 degrees 8% opacity 16px blur
+ - Card 1: left-side solid circle in {BRAND_COLOR} with bold white "1", center flat vector icon representing "{STEP_1_ICON}", right side step title "{STEP_1_TITLE}" in SemiBold dark navy + one-line description "{STEP_1_DESC}" in regular {TEXT_PRIMARY_2}
   - Card 2: same structure with "2", icon "{STEP_2_ICON}", title "{STEP_2_TITLE}", desc "{STEP_2_DESC}"
   - Card 3: same structure with "3", icon "{STEP_3_ICON}", title "{STEP_3_TITLE}", desc "{STEP_3_DESC}"
 - Bottom: rectangular CTA button in {ACCENT_COLOR} solid fill with white bold uppercase text "{CTA_TEXT}", full width minus 48px padding

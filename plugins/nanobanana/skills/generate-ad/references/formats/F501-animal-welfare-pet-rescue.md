@@ -6,42 +6,117 @@ category: Nonprofit & Causes
 subcategory: Animal Welfare & Rescue
 industry: multi
 ad_type: static
-angles: [empathy, rescue, transformation, emotion, community]
-funnel_stages: [tofu, mofu, bofu]
-audience_temp: [cold, warm, hot]
+angles:
+- empathy
+- rescue
+- transformation
+- emotion
+- community
+funnel_stages:
+- tofu
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [donor-acquisition, adoption-drive, brand-awareness, emergency-fund]
-avoid_for: [b2b-enterprise, premium-luxo, flash-sale]
-event_tags: [adopt-a-pet-month, world-animal-day, disaster-response, black-dog-bias]
-
+best_for:
+- donor-acquisition
+- adoption-drive
+- brand-awareness
+- emergency-fund
+avoid_for:
+- b2b-enterprise
+- premium-luxo
+- flash-sale
+event_tags:
+- adopt-a-pet-month
+- world-animal-day
+- disaster-response
+- black-dog-bias
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_square, name: "Taboola Square Native",  aspect: "1:1",  pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Square Native
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native 16:9 — foto de animal precisa de vertical para contato visual" }
-    - { id: taboola_midarticle,     reason: "Native — mid-article exige sobriedade; empatia animal é chamativa" }
-    - { id: yt_masthead,            reason: "16:9 quebra hierarquia do close-up animal" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para nome + foto + CTA" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — insuficiente" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop destrói o close-up emocional" }
+  - id: taboola_feed_thumbnail
+    reason: Native 16:9 — foto de animal precisa de vertical para contato visual
+  - id: taboola_midarticle
+    reason: Native — mid-article exige sobriedade; empatia animal é chamativa
+  - id: yt_masthead
+    reason: 16:9 quebra hierarquia do close-up animal
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para nome + foto + CTA
+  - id: gdn_mobile_banner
+    reason: 320x50 — insuficiente
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop destrói o close-up emocional
+template_color_defaults:
+  BG_PRIMARY: '#F5F1E8'
+  ACCENT: '#2D2A26'
+  ACCENT_2: '#C05621'
+  ACCENT_3: '#3B82F6'
+  CTA_BG: '#2D2A26'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Animal Welfare / Pet Rescue
@@ -105,14 +180,14 @@ Anúncio estático focado em um animal individual resgatado — close-up em alta
 Create an emotional animal-rescue adoption ad in {ASPECT_RATIO} aspect ratio for {CAUSE_NAME} featuring a specific rescued animal named "{ANIMAL_NAME}".
 
 COMPOSITION (horizontal layout):
-- Background: warm off-white #F5F1E8 with subtle 4 percent organic grain, soft matte finish
+- Background: {BG_PRIMARY} with subtle 4 percent organic grain, soft matte finish
 - Left 55 percent: photorealistic close-up portrait of {ANIMAL_DESCRIPTION}, eyes looking directly at camera with gentle expression, soft window light from top-left at 45 degrees highlighting fur texture and eye catchlight, shallow depth of field with the animal sharp and background slightly blurred, soft drop shadow at 40px blur 15 percent opacity
 - Right 40 percent stacked vertically:
-  - Top (8 percent): small-caps tracked kicker "{KICKER}" in warm charcoal #2D2A26 sans-serif
-  - Animal name "{ANIMAL_NAME}" in large editorial serif bold (Fraunces / Lora Bold / Source Serif Bold style) in terracotta #C05621 or affection-blue #3B82F6 (whichever {HIGHLIGHT_COLOR}), 25 percent of image height
+  - Top (8 percent): small-caps tracked kicker "{KICKER}" in warm charcoal {ACCENT} sans-serif
+ - Animal name "{ANIMAL_NAME}" in large editorial serif bold (Fraunces / Lora Bold / Source Serif Bold style) in terracotta {ACCENT_2} or affection-{ACCENT_3} (whichever {HIGHLIGHT_COLOR}), 25 percent of image height
   - Age and species line "{ANIMAL_AGE_SPECIES}" in warm charcoal sans-serif regular smaller
   - Short story "{ANIMAL_STORY}" in warm charcoal sans-serif regular, 2-3 lines, generous line-height
-  - Solid charcoal #2D2A26 rectangular CTA button with cream text "{CTA_TEXT}"
+  - Solid charcoal {CTA_BG} rectangular CTA button with cream text "{CTA_TEXT}"
 - Bottom-right corner: small wordmark logo of "{CAUSE_NAME}" in charcoal
 
 STYLE:

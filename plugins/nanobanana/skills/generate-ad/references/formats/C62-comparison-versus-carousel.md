@@ -6,37 +6,82 @@ category: E-Commerce & DTC
 subcategory: Comparison Carousel
 industry: multi
 ad_type: carousel
-angles: [comparison, differentiation, versus, ancoragem, superiority]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- comparison
+- differentiation
+- versus
+- ancoragem
+- superiority
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, retargeting, diferenciacao-concorrente, consideracao]
-avoid_for: [cold-audience, brand-awareness-puro, premium-luxo]
+best_for:
+- conversao-direta
+- retargeting
+- diferenciacao-concorrente
+- consideracao
+avoid_for:
+- cold-audience
+- brand-awareness-puro
+- premium-luxo
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed, name: "Instagram Feed", aspect: "4:5", pixels: "1080x1350", recommended: true }
-    - { id: fb_feed, name: "Facebook Feed", aspect: "4:5", pixels: "1080x1350" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
   unsupported:
-    - { id: ig_stories,         reason: "Carousel nativo não existe em Stories" }
-    - { id: ig_reels_cover,     reason: "Reels é vídeo" }
-    - { id: fb_stories,         reason: "Idem IG Stories" }
-    - { id: ig_explore,         reason: "Explore prioriza imagem única e Reels" }
-    - { id: fb_marketplace,     reason: "Marketplace aceita apenas imagem única" }
-    - { id: yt_shorts_cover,    reason: "Shorts é vídeo vertical" }
-    - { id: yt_masthead,        reason: "Formato 16:9 wide não comporta sequência" }
-    - { id: taboola_feed_thumbnail, reason: "Native single-image não aceita carousel; native proíbe comparação direta com concorrente" }
-    - { id: gdn_leaderboard,    reason: "Banners estáticos, não suportam swipe" }
-    - { id: gdn_mobile_banner,  reason: "Idem GDN" }
+  - id: ig_stories
+    reason: Carousel nativo não existe em Stories
+  - id: ig_reels_cover
+    reason: Reels é vídeo
+  - id: fb_stories
+    reason: Idem IG Stories
+  - id: ig_explore
+    reason: Explore prioriza imagem única e Reels
+  - id: fb_marketplace
+    reason: Marketplace aceita apenas imagem única
+  - id: yt_shorts_cover
+    reason: Shorts é vídeo vertical
+  - id: yt_masthead
+    reason: Formato 16:9 wide não comporta sequência
+  - id: taboola_feed_thumbnail
+    reason: Native single-image não aceita carousel; native proíbe comparação direta com concorrente
+  - id: gdn_leaderboard
+    reason: Banners estáticos, não suportam swipe
+  - id: gdn_mobile_banner
+    reason: Idem GDN
+template_color_defaults:
+  BG_PRIMARY: '#1A1A2E'
+  ACCENT: '#E94560'
+  TEXT_PRIMARY: '#FCD34D'
 ---
 
 # Comparison / Versus Carousel
@@ -129,11 +174,11 @@ Slide resumo/CTA (7): tabela 2 colunas com todos critérios + CTA + linha final.
 Create slide 1 of {TOTAL_SLIDES} for a Comparison/Versus carousel about {PRODUCT_NAME} in {ASPECT_RATIO} aspect ratio.
 
 COMPOSITION:
-- Full-bleed background: deep navy #1A1A2E with radial gradient 15% lighter in center, 4% grain
-- Top-center label "COMPARAÇÃO HONESTA" Inter Bold uppercase 20pt coral #E94560 letter-spacing +3
+- Full-bleed background: {BG_PRIMARY} with radial gradient 15% lighter in center, 4% grain
+- Top-center label "COMPARAÇÃO HONESTA" Inter Bold uppercase 20pt {ACCENT} letter-spacing +3
 - Main headline "{COVER_HEADLINE}" white Montserrat Bold uppercase 52pt, max 2 lines
 - Center split-screen: left half shows "{PRODUCT_VISUAL}" of branded product with subtle green halo, right half shows generic unbranded equivalent in dimmer lighting
-- Between them: bright circular yellow #FCD34D disk 120px diameter with bold black "VS" text
+- Between them: bright circular {TEXT_PRIMARY} disk 120px diameter with bold black "VS" text
 - Bottom-center: "em {TOTAL_CRITERIA} critérios verificáveis" Inter SemiBold 22pt white 80%
 - Bottom swipe indicator coral arrow "<—" with "deslize" caption
 - Top-right slide counter "1/{TOTAL_SLIDES}" white 60%

@@ -6,39 +6,104 @@ category: B2B & Serviços
 subcategory: Pequeno Empreendedor BR
 industry: multi
 ad_type: static
-angles: [aspiracional, identificacao, autoridade, brasilidade]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- aspiracional
+- identificacao
+- autoridade
+- brasilidade
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, conversao-direta, reposicionamento, nicho-mei]
-avoid_for: [premium-luxo, b2b-enterprise-grande, brand-global]
-event_tags: [dia-do-empreendedor, sebrae-week, lancamento-mei]
-
+best_for:
+- lead-gen
+- conversao-direta
+- reposicionamento
+- nicho-mei
+avoid_for:
+- premium-luxo
+- b2b-enterprise-grande
+- brand-global
+event_tags:
+- dia-do-empreendedor
+- sebrae-week
+- lancamento-mei
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — foto posada de pessoa não parece editorial" }
-    - { id: taboola_midarticle,     reason: "Native — CTA comercial direto reprovado" }
-    - { id: yt_masthead,            reason: "16:9 não enquadra rosto + props do MEI" }
-    - { id: gdn_leaderboard,        reason: "728x90 sem espaço para rosto + headline" }
-    - { id: gdn_mobile_banner,      reason: "320x50 corta todo o contexto MEI" }
-    - { id: fb_right_column,        reason: "Low-res apaga expressão do rosto" }
+  - id: taboola_feed_thumbnail
+    reason: Native — foto posada de pessoa não parece editorial
+  - id: taboola_midarticle
+    reason: Native — CTA comercial direto reprovado
+  - id: yt_masthead
+    reason: 16:9 não enquadra rosto + props do MEI
+  - id: gdn_leaderboard
+    reason: 728x90 sem espaço para rosto + headline
+  - id: gdn_mobile_banner
+    reason: 320x50 corta todo o contexto MEI
+  - id: fb_right_column
+    reason: Low-res apaga expressão do rosto
+template_color_defaults:
+  BG_PRIMARY: '#FAF7F2'
+  TEXT_PRIMARY: '#1A1A2E'
+  BADGE_BG: '#FBBF24'
+  ACCENT: '#10B981'
+  CTA_BG: '#E94560'
+  CTA_TEXT: '#FFFFFF'
+  BADGE_TEXT: '#000000'
 ---
 
 # Empreendedorismo / MEI
@@ -100,11 +165,11 @@ Create an authentic Brazilian MEI entrepreneur ad in {ASPECT_RATIO} aspect ratio
 
 COMPOSITION (horizontal layout):
 - Right 55% of frame: photorealistic portrait of a Brazilian small-business entrepreneur ({ENTREPRENEUR_PROFILE}) smiling naturally in their actual work environment ({WORK_ENVIRONMENT}), warm natural window light from left at 45 degrees, soft bokeh background at f/2.8 aperture feel, authentic candid feel (not staged studio), holding {PROP_ITEM}
-- Left 45% panel: warm off-white #FAF7F2 solid background with subtle 2% paper grain
-- Top of left panel: headline "{HEADLINE_PT}" in navy blue #1A1A2E, Montserrat Bold, 2-3 lines, left-aligned
-- Top-left corner of frame: yellow #FBBF24 badge with black bold text "{BADGE_TEXT}" rotated -5 degrees, small circular or pill shape
-- Middle of left panel: three bullet benefits, each with a small flat line-icon in money-green #10B981 followed by short text in Inter Regular navy
-- Bottom of left panel: coral-pink #E94560 rectangular CTA button with white bold text "{CTA_TEXT}", clean typography only, no icon inside button
+- Left 45% panel: {BG_PRIMARY} solid background with subtle 2% paper grain
+- Top of left panel: headline "{HEADLINE_PT}" in {TEXT_PRIMARY}, Montserrat Bold, 2-3 lines, left-aligned
+- Top-left corner of frame: {BADGE_BG} badge with black bold text "{BADGE_TEXT}" rotated -5 degrees, small circular or pill shape
+- Middle of left panel: three bullet benefits, each with a small flat line-icon in money-{ACCENT} followed by short text in Inter Regular navy
+- Bottom of left panel: {CTA_BG} rectangular CTA button with white bold text "{CTA_TEXT}", clean typography only, no icon inside button
 - Bottom-right corner (over the photo): small {BRAND_NAME} logo in white with subtle drop shadow
 
 STYLE:

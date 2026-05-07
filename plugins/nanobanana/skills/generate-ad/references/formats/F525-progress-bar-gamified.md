@@ -6,41 +6,107 @@ category: Engagement
 subcategory: Gamification
 industry: multi
 ad_type: static
-angles: [gamification, completion, curiosity, status]
-funnel_stages: [tofu, mofu]
-audience_temp: [warm, hot]
+angles:
+- gamification
+- completion
+- curiosity
+- status
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [engajamento, retargeting, reativacao, lead-gen]
-avoid_for: [cold-audience-pura, premium-luxo, b2b-enterprise]
+best_for:
+- engajamento
+- retargeting
+- reativacao
+- lead-gen
+avoid_for:
+- cold-audience-pura
+- premium-luxo
+- b2b-enterprise
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — UI gamificada viola editorial" }
-    - { id: taboola_midarticle,     reason: "Native — CTA de progresso não combina com content passivo" }
-    - { id: yt_masthead,            reason: "Formato 16:9 — progress bar longa perde tensão visual" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para headline + bar + CTA" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — ilegível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — progresso visual perde peso" }
+  - id: taboola_feed_thumbnail
+    reason: Native — UI gamificada viola editorial
+  - id: taboola_midarticle
+    reason: Native — CTA de progresso não combina com content passivo
+  - id: yt_masthead
+    reason: Formato 16:9 — progress bar longa perde tensão visual
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para headline + bar + CTA
+  - id: gdn_mobile_banner
+    reason: 320x50 — ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — progresso visual perde peso
+template_color_defaults:
+  BG_PRIMARY: '#0F172A'
+  BG_SECONDARY: '#1E293B'
+  ACCENT: '#22C55E'
+  BG_PRIMARY_2: '#334155'
+  BG_SECONDARY_2: '#22C55E'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Progress Bar / Gamified
@@ -104,14 +170,14 @@ Anúncio estático que exibe uma barra de progresso (75%, 90%, quase completa) c
 Create a gamified Progress Bar ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: dark gradient from navy #0F172A to slate #1E293B, with 4% noise and scattered small neon green dots at 20% opacity
+- Background: dark gradient from {BG_PRIMARY} to slate {BG_SECONDARY}, with 4% noise and scattered small neon green dots at 20% opacity
 - Top (8-16%): small rounded pill badge with bright neon green background and dark bold text "{BADGE_LABEL}" uppercase
 - Headline (16-28%): "{HEADLINE}" in white Inter Bold uppercase 38pt, max 2 lines
-- Center hero (28-56%): MASSIVE percentage number "{PERCENT}%" in neon green #22C55E Inter Black 120pt, centered, with subtle 8px outer glow
-- Below percentage (56-72%): horizontal progress bar, 80% width of image, 24px tall, dark gray #334155 rounded full background, bright neon green #22C55E gradient fill reaching {PERCENT}% width, soft outer glow on fill
+- Center hero (28-56%): MASSIVE percentage number "{PERCENT}%" in neon {ACCENT} Inter Black 120pt, centered, with subtle 8px outer glow
+- Below percentage (56-72%): horizontal progress bar, 80% width of image, 24px tall, {BG_PRIMARY_2} rounded full background, bright neon {BG_SECONDARY_2} gradient fill reaching {PERCENT}% width, soft outer glow on fill
 - Trophy outline icon 40px in neon green at the end of the fill
 - Microcopy row (72-82%): "{STATUS_LABEL}" in white Inter SemiBold 22pt centered
-- Bottom (85-98%): solid CTA button full-width, pure black #000000 background with white Inter Bold uppercase text "{CTA_TEXT}", 16px rounded corners
+- Bottom (85-98%): solid CTA button full-width, {CTA_BG} background with white Inter Bold uppercase text "{CTA_TEXT}", 16px rounded corners
 
 STYLE:
 - Modern gamified/SaaS/app-UI aesthetic, dark mode

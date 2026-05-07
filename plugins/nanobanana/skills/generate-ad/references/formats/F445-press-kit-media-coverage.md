@@ -6,41 +6,110 @@ category: Social Proof & Authority
 subcategory: PR & Media
 industry: multi
 ad_type: static
-angles: [autoridade, social-proof, endosso-midia, credibilidade]
-funnel_stages: [mofu, bofu]
-audience_temp: [cold, warm]
+angles:
+- autoridade
+- social-proof
+- endosso-midia
+- credibilidade
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [brand-awareness, authority-building, objection-handling, mofu-conversion]
-avoid_for: [impulse-buyers, cold-product, premium-luxo-extremo]
-event_tags: [pr-feature, media-push, milestone]
-
+best_for:
+- brand-awareness
+- authority-building
+- objection-handling
+- mofu-conversion
+avoid_for:
+- impulse-buyers
+- cold-product
+- premium-luxo-extremo
+event_tags:
+- pr-feature
+- media-push
+- milestone
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumb",  aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_midarticle,  name: "Taboola Mid-Article",    aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumb
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_midarticle
+    name: Taboola Mid-Article
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
   unsupported:
-    - { id: gdn_leaderboard,        reason: "728x90 — logos dos veículos ficam ilegíveis" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para logos + citação" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — logos de mídia borram" }
-    - { id: taboola_feed_square,    reason: "1:1 native redunda com feed, baixo ROI" }
+  - id: gdn_leaderboard
+    reason: 728x90 — logos dos veículos ficam ilegíveis
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para logos + citação
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — logos de mídia borram
+  - id: taboola_feed_square
+    reason: 1:1 native redunda com feed, baixo ROI
+template_color_defaults:
+  BG_PRIMARY: '#FFFFFF'
+  BG_SECONDARY: '#F3F4F6'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Press Kit / Media Coverage
@@ -105,7 +174,7 @@ Anúncio estático que expõe uma citação editorial + logos dos veículos de i
 Create an editorial Press Kit / Media Coverage ad in {ASPECT_RATIO} aspect ratio for {BRAND_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: pure white #FFFFFF (or subtle newsprint gray #F3F4F6 if premium tone), completely flat, zero noise, editorial feel
+- Background: {BG_PRIMARY} (or subtle newsprint {BG_SECONDARY} if premium tone), completely flat, zero noise, editorial feel
 - Top-left: oversized decorative opening quotation mark in {BRAND_ACCENT_COLOR}, approximately 200pt size, serif style
 - Center: editorial quote "{QUOTE_TEXT}" in Playfair Display italic black, centered alignment, max 20 words, tight leading, hierarchy clear
 - Just below quote: attribution "— {SOURCE_NAME}, {PUBLICATION_DATE}" in Inter Medium dark gray, normal case

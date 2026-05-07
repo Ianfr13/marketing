@@ -6,41 +6,107 @@ category: Brand & Awareness
 subcategory: Value Proposition
 industry: multi
 ad_type: static
-angles: [autoridade, brand-value, educativo, sempre-verde]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- autoridade
+- brand-value
+- educativo
+- sempre-verde
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [brand-awareness, sempre-rodando, escala-longa, cold-traffic]
-avoid_for: [promo-sazonal, bofu-urgente, liquidacao]
+best_for:
+- brand-awareness
+- sempre-rodando
+- escala-longa
+- cold-traffic
+avoid_for:
+- promo-sazonal
+- bofu-urgente
+- liquidacao
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumb",  aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_feed_square, name: "Taboola Feed Square",    aspect: "1:1",  pixels: "1080x1080" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumb
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
   unsupported:
-    - { id: taboola_midarticle,     reason: "Native mid-article — tom educativo funciona mas layout precisa de mais densidade" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para proposta de valor completa" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — ilegível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — perde sofisticação editorial" }
+  - id: taboola_midarticle
+    reason: Native mid-article — tom educativo funciona mas layout precisa de mais densidade
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para proposta de valor completa
+  - id: gdn_mobile_banner
+    reason: 320x50 — ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — perde sofisticação editorial
+template_color_defaults:
+  BG_PRIMARY: '#F8F5F0'
+  BORDER: '#1F2937'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Evergreen / Timeless Value
@@ -103,8 +169,8 @@ Anúncio estático com proposta de valor atemporal — não depende de oferta, d
 Create an editorial Evergreen brand ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: warm off-white #F8F5F0 with subtle 5% paper linen texture, zero noise banding
-- Top (8-18%): small uppercase label "{BRAND_LABEL}" in Inter Medium 14pt charcoal #1F2937, followed by thin 1px horizontal divider line centered
+- Background: {BG_PRIMARY} with subtle 5% paper linen texture, zero noise banding
+- Top (8-18%): small uppercase label "{BRAND_LABEL}" in Inter Medium 14pt charcoal {BORDER}, followed by thin 1px horizontal divider line centered
 - Headline (18-40%): "{HEADLINE}" in Playfair Display Bold serif 44pt charcoal, max 2 lines, one key word in italic for emphasis, generous 1.2 line-height
 - Hero product (40-72%): photographic editorial shot of {PRODUCT_HERO_VISUAL} with soft natural window lighting from left at 60 degrees, 70% diffused key, shallow depth of field, subtle shadow at 90 degrees 30px blur 12% opacity, composed calmly with breathing room
 - Subcopy row (72-82%): single line "{SUBCOPY}" in Inter Medium 22pt charcoal, centered

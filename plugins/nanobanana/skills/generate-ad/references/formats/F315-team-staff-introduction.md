@@ -6,40 +6,104 @@ category: Local Services
 subcategory: Trust & Brand Humanization
 industry: multi
 ad_type: static
-angles: [humanizacao, confianca, expertise, face-to-name]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- humanizacao
+- confianca
+- expertise
+- face-to-name
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [brand-awareness, trust-building, local-services, clinica-professional]
-avoid_for: [flash-sale, promotional-heavy, e-commerce-puro-preco]
+best_for:
+- brand-awareness
+- trust-building
+- local-services
+- clinica-professional
+avoid_for:
+- flash-sale
+- promotional-heavy
+- e-commerce-puro-preco
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed",        aspect: "1:1",  pixels: "1080x1080" }
-    - { id: taboola_midarticle,    name: "Taboola Mid-article",  aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_midarticle
+    name: Taboola Mid-article
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: yt_masthead,            reason: "16:9 — equipe alinhada horizontal funciona, mas masthead é muito largo" }
-    - { id: gdn_leaderboard,        reason: "728x90 — retratos ficam ilegíveis" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — retratos perdem expressão" }
+  - id: yt_masthead
+    reason: 16:9 — equipe alinhada horizontal funciona, mas masthead é muito largo
+  - id: gdn_leaderboard
+    reason: 728x90 — retratos ficam ilegíveis
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — retratos perdem expressão
+template_color_defaults:
+  BG_PRIMARY: '#F8FAFC'
+  BG_SECONDARY: '#0F4C3A'
+  BG_PRIMARY_2: '#111827'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Team / Staff Introduction
@@ -99,8 +163,8 @@ Anúncio estático que apresenta a equipe do negócio — foto, nome, função/e
 Create a team introduction static ad in {ASPECT_RATIO} aspect ratio for {BUSINESS_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: soft neutral in {BG_COLOR} (default off-white #F8FAFC or deep brand green #0F4C3A), with very subtle paper texture overlay at 5% opacity, no banding
-- Top-center (8-18% height): headline "{HEADLINE}" in bold serif typography (Playfair Display Bold or Fraunces Semibold), max 2 lines, dark gray #111827 if light background or white if dark background
+- Background: soft neutral in {BG_COLOR} (default {BG_PRIMARY} or deep brand {BG_SECONDARY}), with very subtle paper texture overlay at 5% opacity, no banding
+- Top-center (8-18% height): headline "{HEADLINE}" in bold serif typography (Playfair Display Bold or Fraunces Semibold), max 2 lines, {BG_PRIMARY_2} if light background or white if dark background
 - Main middle area (22-72%): grid of {TEAM_SIZE} team member portraits
   For 3 members: horizontal row, each portrait occupies 30% width, separated by 24px gaps
   For 4 members: 2x2 grid, each portrait 45% width, 24px gaps

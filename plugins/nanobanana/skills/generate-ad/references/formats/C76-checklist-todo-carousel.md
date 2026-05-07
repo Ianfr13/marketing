@@ -6,37 +6,86 @@ category: E-Commerce & DTC
 subcategory: Educational Carousel
 industry: multi
 ad_type: carousel
-angles: [educacao, actionable, clareza, promessa-pratica, save-worthy]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- educacao
+- actionable
+- clareza
+- promessa-pratica
+- save-worthy
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, educacao, save-share, brand-awareness, autoridade]
-avoid_for: [flash-sale, premium-luxo-minimalista, bofu-puro]
+best_for:
+- lead-gen
+- educacao
+- save-share
+- brand-awareness
+- autoridade
+avoid_for:
+- flash-sale
+- premium-luxo-minimalista
+- bofu-puro
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical, supported: false }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+    supported: false
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed, name: "Instagram Feed", aspect: "4:5", pixels: "1080x1350", recommended: true }
-    - { id: fb_feed, name: "Facebook Feed", aspect: "4:5", pixels: "1080x1350" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
   unsupported:
-    - { id: ig_stories,         reason: "Carousel nativo não existe em Stories — usar sequência de Stories" }
-    - { id: ig_reels_cover,     reason: "Reels é vídeo — converter em vídeo-checklist" }
-    - { id: fb_stories,         reason: "Idem IG Stories" }
-    - { id: ig_explore,         reason: "Explore prioriza imagem única e Reels" }
-    - { id: fb_marketplace,     reason: "Marketplace aceita apenas imagem única" }
-    - { id: yt_shorts_cover,    reason: "Shorts é vídeo vertical" }
-    - { id: yt_masthead,        reason: "Formato 16:9 wide não comporta sequência" }
-    - { id: taboola_feed_thumbnail, reason: "Native single-image, não aceita carousel" }
-    - { id: gdn_leaderboard,    reason: "Banners estáticos, não suportam swipe" }
-    - { id: gdn_mobile_banner,  reason: "Idem GDN" }
+  - id: ig_stories
+    reason: Carousel nativo não existe em Stories — usar sequência de Stories
+  - id: ig_reels_cover
+    reason: Reels é vídeo — converter em vídeo-checklist
+  - id: fb_stories
+    reason: Idem IG Stories
+  - id: ig_explore
+    reason: Explore prioriza imagem única e Reels
+  - id: fb_marketplace
+    reason: Marketplace aceita apenas imagem única
+  - id: yt_shorts_cover
+    reason: Shorts é vídeo vertical
+  - id: yt_masthead
+    reason: Formato 16:9 wide não comporta sequência
+  - id: taboola_feed_thumbnail
+    reason: Native single-image, não aceita carousel
+  - id: gdn_leaderboard
+    reason: Banners estáticos, não suportam swipe
+  - id: gdn_mobile_banner
+    reason: Idem GDN
+template_color_defaults:
+  BG_PRIMARY: '#FAF7F2'
+  ACCENT: '#E94560'
+  BORDER: '#1A1A2E'
+  BORDER_2: '#E94560'
+  TEXT_PRIMARY: '#374151'
 ---
 
 # Checklist / To-Do Carousel
@@ -122,11 +171,11 @@ Slide CTA (final): todos os 5 itens listados com ✓ verde + headline "PRONTO PR
 Create slide 1 of {TOTAL_SLIDES} for a Checklist/To-Do carousel about {CHECKLIST_TOPIC} in {ASPECT_RATIO} aspect ratio.
 
 COMPOSITION:
-- Full-bleed background: warm off-white #FAF7F2 with subtle horizontal ruled lines at 10% opacity (notebook paper feel) and 3% film grain
-- Top-center label "CHECKLIST" in Inter Bold uppercase 22pt coral #E94560, letter-spacing +3
-- Center hero element: giant empty checkbox 400x400px with thick navy #1A1A2E border 10px, containing a bold coral #E94560 checkmark ✓ slightly oversized and tilted 8 degrees (playful)
+- Full-bleed background: {BG_PRIMARY} with subtle horizontal ruled lines at 10% opacity (notebook paper feel) and 3% film grain
+- Top-center label "CHECKLIST" in Inter Bold uppercase 22pt {ACCENT}, letter-spacing +3
+- Center hero element: giant empty checkbox 400x400px with thick {BORDER} border 10px, containing a bold {BORDER_2} checkmark ✓ slightly oversized and tilted 8 degrees (playful)
 - Below checkbox: main headline "{COVER_HEADLINE}" Montserrat Bold uppercase 52pt navy, max 3 lines, center-aligned
-- Below headline: subheadline "{COVER_SUBHEADLINE}" Inter Regular 22pt graphite #374151, max 2 lines
+- Below headline: subheadline "{COVER_SUBHEADLINE}" Inter Regular 22pt graphite {TEXT_PRIMARY}, max 2 lines
 - Bottom-center: small coral arrow "←" with caption "deslize e marque" Inter Medium 18pt navy 70%
 - Top-right corner: slide counter "1/{TOTAL_SLIDES}" Inter Medium navy 60%
 - Bottom-left: "{BRAND_NAME}" brand mark Inter Regular 16pt navy 70%

@@ -6,42 +6,113 @@ category: Community & Partnerships
 subcategory: Recruitment & Affiliate
 industry: multi
 ad_type: static
-audience_temp: [warm, hot]
-angles: [oportunidade, comunidade, renda-extra, pertencimento]
-funnel_stages: [tofu, mofu]
+audience_temp:
+- warm
+- hot
+angles:
+- oportunidade
+- comunidade
+- renda-extra
+- pertencimento
+funnel_stages:
+- tofu
+- mofu
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, community-building, brand-advocacy, creator-recruitment]
-avoid_for: [conversao-direta, cold-audience, premium-luxo, b2b-enterprise]
-event_tags: [program-launch, recruitment-wave, creator-invite]
-
+best_for:
+- lead-gen
+- community-building
+- brand-advocacy
+- creator-recruitment
+avoid_for:
+- conversao-direta
+- cold-audience
+- premium-luxo
+- b2b-enterprise
+event_tags:
+- program-launch
+- recruitment-wave
+- creator-invite
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — recrutamento agressivo viola tom editorial" }
-    - { id: taboola_feed_square,    reason: "Native — percepção de MLM/pirâmide" }
-    - { id: taboola_midarticle,     reason: "Native — CTA promocional reprova" }
-    - { id: yt_masthead,            reason: "16:9 — formato vertical do creator-group quebra" }
-    - { id: gdn_leaderboard,        reason: "728x90 — grid de creators não cabe" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para benefícios" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — fotos dos embaixadores ficam borradas" }
+  - id: taboola_feed_thumbnail
+    reason: Native — recrutamento agressivo viola tom editorial
+  - id: taboola_feed_square
+    reason: Native — percepção de MLM/pirâmide
+  - id: taboola_midarticle
+    reason: Native — CTA promocional reprova
+  - id: yt_masthead
+    reason: 16:9 — formato vertical do creator-group quebra
+  - id: gdn_leaderboard
+    reason: 728x90 — grid de creators não cabe
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para benefícios
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — fotos dos embaixadores ficam borradas
+template_color_defaults:
+  BG_PRIMARY: '#1E1B4B'
+  BG_SECONDARY: '#312E81'
+  ACCENT: '#FACC15'
+  BADGE_BG: '#F97316'
+  BADGE_TEXT: '#FFFFFF'
+  CTA_BG: '#F97316'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Ambassador / Affiliate Program
@@ -102,12 +173,12 @@ Anúncio estático de recrutamento para programa de embaixadores/afiliados — c
 Create a recruitment ad for an Ambassador / Affiliate Program in {ASPECT_RATIO} aspect ratio for {BRAND_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: rich gradient from deep purple #1E1B4B to indigo #312E81 with subtle 4% grain and faint abstract circular particles, no banding
+- Background: rich gradient from {BG_PRIMARY} to {BG_SECONDARY} with subtle 4% grain and faint abstract circular particles, no banding
 - Top-center: bold headline "{HEADLINE}" in Montserrat Black uppercase white, kerning tight, 2 lines max
 - Center-left (45% width): collage of {CREATOR_COUNT} circular portrait photos of diverse content creators ({CREATOR_DEMOGRAPHIC}), photographed with natural editorial window light, warm tones, each portrait bordered with a 3px {ACCENT_COLOR} ring, portraits slightly overlapping in organic cluster, each creator smiling or active
-- Right (45% width): vertical stack of {BENEFIT_COUNT} benefit rows — each row has a simple flat icon on the left, Inter Bold white label (e.g. "COMISSÃO"), and a large yellow #FACC15 bold value (e.g. "ATÉ 30%")
-- Top-right corner: circular coral #F97316 badge with white bold text "{SLOT_TAG}", rotated -5 degrees
-- Bottom center: solid coral #F97316 rectangular CTA button with white Inter Bold text "{CTA_TEXT}"
+- Right (45% width): vertical stack of {BENEFIT_COUNT} benefit rows — each row has a simple flat icon on the left, Inter Bold white label (e.g. "COMISSÃO"), and a large {ACCENT} bold value (e.g. "ATÉ 30%")
+- Top-right corner: circular {BADGE_BG} badge with {BADGE_TEXT} bold text "{SLOT_TAG}", rotated -5 degrees
+- Bottom center: {CTA_BG} rectangular CTA button with white Inter Bold text "{CTA_TEXT}"
 - Below CTA: thin white 60% opacity micro-copy "{DEADLINE_LINE}"
 
 STYLE:

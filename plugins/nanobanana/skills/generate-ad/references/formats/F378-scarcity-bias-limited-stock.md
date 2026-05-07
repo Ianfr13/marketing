@@ -6,40 +6,108 @@ category: Psychology, Viral & Trends
 subcategory: Cognitive Bias / Scarcity
 industry: multi
 ad_type: static
-angles: [escassez, urgencia, fomo, conversao]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- escassez
+- urgencia
+- fomo
+- conversao
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, flash-sale, retargeting, edicao-limitada]
-avoid_for: [premium-luxo, b2b-enterprise, cold-audience, brand-awareness]
-event_tags: [flash-sale, limited-edition, black-friday, stock-out]
-
+best_for:
+- conversao-direta
+- flash-sale
+- retargeting
+- edicao-limitada
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- cold-audience
+- brand-awareness
+event_tags:
+- flash-sale
+- limited-edition
+- black-friday
+- stock-out
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — linguagem de escassez agressiva viola diretrizes editoriais" }
-    - { id: taboola_midarticle,     reason: "Native — contador de unidades parece retail, não native" }
-    - { id: yt_masthead,            reason: "16:9 wide — counter + contador escassez perdem impacto" }
-    - { id: gdn_leaderboard,        reason: "728x90 — estreito demais para stack escassez + produto" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para contador + CTA" }
-    - { id: fb_right_column,        reason: "Low-res desktop — contador ilegível em miniatura" }
+  - id: taboola_feed_thumbnail
+    reason: Native — linguagem de escassez agressiva viola diretrizes editoriais
+  - id: taboola_midarticle
+    reason: Native — contador de unidades parece retail, não native
+  - id: yt_masthead
+    reason: 16:9 wide — counter + contador escassez perdem impacto
+  - id: gdn_leaderboard
+    reason: 728x90 — estreito demais para stack escassez + produto
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para contador + CTA
+  - id: fb_right_column
+    reason: Low-res desktop — contador ilegível em miniatura
+template_color_defaults:
+  BG_PRIMARY: '#B91C1C'
+  BG_PRIMARY_2: '#FACC15'
+  BADGE_BG: '#EF4444'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Scarcity Bias / Limited Stock
@@ -99,14 +167,14 @@ Anúncio estático que comunica escassez real ou percebida: contador de unidades
 Create a high-impact Scarcity / Limited Stock ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: deep saturated red #B91C1C solid color with 8% film grain texture overlay, no banding, with a subtle diagonal warning stripe pattern in the top-right corner
-- Top strip (10% of image height): bright yellow #FACC15 horizontal banner with bold black uppercase text "{SCARCITY_TAG}" (e.g. EDIÇÃO LIMITADA / ESTOQUE BAIXO), clean Anton typography
+- Background: {BG_PRIMARY} solid color with 8% film grain texture overlay, no banding, with a subtle diagonal warning stripe pattern in the top-right corner
+- Top strip (10% of image height): {BG_PRIMARY_2} horizontal banner with bold black uppercase text "{SCARCITY_TAG}" (e.g. EDIÇÃO LIMITADA / ESTOQUE BAIXO), clean Anton typography
 - Center-left (40% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, studio lighting with hard key light from top-right at 45 degrees, subtle red rim light on opposite side for alert mood, soft specular highlights, drop shadow beneath at 45 degrees with 35% opacity blur, product rotated -8 degrees on Y-axis
 - Center-right: massive stock counter "APENAS {STOCK_COUNT}" in white ultra-bold condensed sans-serif (Anton / Bebas Neue style), the number "{STOCK_COUNT}" occupies 30% of image height, solid flat white
 - Just below counter: smaller white text "UNIDADES RESTANTES" in semibold
-- Top-right corner: circular red badge #EF4444 with bold white text "ÚLTIMAS UNIDADES", rotated -10 degrees, fully contained within safe area
+- Top-right corner: circular red badge {BADGE_BG} with bold white text "ÚLTIMAS UNIDADES", rotated -10 degrees, fully contained within safe area
 - Top-left: headline "{HEADLINE}" in bold white uppercase, max 2 lines, Montserrat Black style, solid flat white
-- Bottom strip (full width): black rectangular CTA button with bold white text "{CTA_TEXT}", clean typography, no icon
+- Bottom strip (full width): {CTA_BG} rectangular CTA button with bold white text "{CTA_TEXT}", clean typography, no icon
 - Optional micro-text above CTA: "{URGENCY_MICROCOPY}" in yellow small caps
 
 STYLE:

@@ -6,41 +6,106 @@ category: Nonprofit & Causes
 subcategory: Recurring Giving & Membership
 industry: multi
 ad_type: static
-angles: [tribe, identidade, recurring, community, belonging]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- tribe
+- identidade
+- recurring
+- community
+- belonging
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, recurring-donor-acquisition, brand-community, brand-awareness]
-avoid_for: [premium-luxo, b2b-enterprise, flash-sale]
-event_tags: [giving-tuesday, membership-drive, movement-launch]
-
+best_for:
+- lead-gen
+- recurring-donor-acquisition
+- brand-community
+- brand-awareness
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- flash-sale
+event_tags:
+- giving-tuesday
+- membership-drive
+- movement-launch
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — apelo tribal não casa com editorial neutro" }
-    - { id: taboola_feed_square,    reason: "Native — movement-brand não performa em contexto de notícia" }
-    - { id: taboola_midarticle,     reason: "Native — mid-article pede sobriedade" }
-    - { id: yt_masthead,            reason: "16:9 quebra stack do convite à tribo" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para benefícios + CTA tribal" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — insuficiente" }
-    - { id: fb_right_column,        reason: "Low-res desktop destrói estética manifesto" }
+  - id: taboola_feed_thumbnail
+    reason: Native — apelo tribal não casa com editorial neutro
+  - id: taboola_feed_square
+    reason: Native — movement-brand não performa em contexto de notícia
+  - id: taboola_midarticle
+    reason: Native — mid-article pede sobriedade
+  - id: yt_masthead
+    reason: 16:9 quebra stack do convite à tribo
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para benefícios + CTA tribal
+  - id: gdn_mobile_banner
+    reason: 320x50 — insuficiente
+  - id: fb_right_column
+    reason: Low-res desktop destrói estética manifesto
+template_color_defaults:
+  BG_PRIMARY: '#0A0A0A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Membership / Join the Movement
@@ -102,7 +167,7 @@ Anúncio estático que transforma doação recorrente em filiação a um movimen
 Create a manifesto-style membership recruitment ad in {ASPECT_RATIO} aspect ratio for the "{MOVEMENT_NAME}" movement by {CAUSE_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: deep manifesto black #0A0A0A with subtle 6 percent cinematic grain, matte finish
+- Background: deep manifesto {BG_PRIMARY} with subtle 6 percent cinematic grain, matte finish
 - Top-center (8 percent): small-caps tracked kicker "{MOVEMENT_KICKER}" in white sans-serif
 - Upper-center (25 percent height): movement name "{MOVEMENT_NAME}" in massive sans-serif display bold (Druk / Anton / Montserrat Black style), solid white, split in 2 lines, dramatic scale
 - Adjacent to the name: circular emblem badge with minimal icon of "{MOVEMENT_SYMBOL}" in highlight color {HIGHLIGHT_COLOR}, thin white outline ring

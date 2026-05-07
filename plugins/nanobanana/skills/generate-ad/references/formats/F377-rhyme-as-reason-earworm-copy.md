@@ -6,39 +6,102 @@ category: Psychology, Viral & Trends
 subcategory: Memorable Copy & Jingle
 industry: multi
 ad_type: static
-angles: [rhyme, earworm, memorability, mnemonic]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- rhyme
+- earworm
+- memorability
+- mnemonic
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [brand-awareness, recall-building, viral-reach, repetition-campaign]
-avoid_for: [b2b-enterprise, premium-luxo, mensagem-seria-medica]
+best_for:
+- brand-awareness
+- recall-building
+- viral-reach
+- repetition-campaign
+avoid_for:
+- b2b-enterprise
+- premium-luxo
+- mensagem-seria-medica
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — rima/jingle não casa com contexto editorial" }
-    - { id: taboola_midarticle,     reason: "Native — tom lúdico destoa do artigo" }
-    - { id: gdn_leaderboard,        reason: "728x90 — rima precisa respiro tipográfico" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — texto em duas linhas não cabe" }
-    - { id: fb_right_column,        reason: "Low-res desktop — tipografia da rima perde ritmo" }
+  - id: taboola_feed_thumbnail
+    reason: Native — rima/jingle não casa com contexto editorial
+  - id: taboola_midarticle
+    reason: Native — tom lúdico destoa do artigo
+  - id: gdn_leaderboard
+    reason: 728x90 — rima precisa respiro tipográfico
+  - id: gdn_mobile_banner
+    reason: 320x50 — texto em duas linhas não cabe
+  - id: fb_right_column
+    reason: Low-res desktop — tipografia da rima perde ritmo
+template_color_defaults:
+  BG_PRIMARY: '#FFE26D'
+  BG_SECONDARY: '#FF8C6B'
+  BG_SECONDARY_2: '#8FD6B4'
+  BORDER: '#1A1A1A'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Rhyme as Reason / Earworm Copy
@@ -97,11 +160,11 @@ Anúncio estático cujo core é uma FRASE que RIMA ou tem ritmo mnemônico — "
 Create a memorable Rhyme-as-Reason earworm ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (poster/zine layout):
-- Background: vibrant but friendly solid color {POSTER_COLOR} (e.g., sun yellow #FFE26D, coral #FF8C6B, or mint #8FD6B4) with 3% grain texture giving DIY zine/poster feel, no gradient, maybe ONE simple geometric shape (circle or triangle) in secondary color {ACCENT_COLOR} at one corner at 70% opacity
+- Background: vibrant but friendly solid color {POSTER_COLOR} (e.g., sun {BG_PRIMARY}, {BG_SECONDARY}, or {BG_SECONDARY_2}) with 3% grain texture giving DIY zine/poster feel, no gradient, maybe ONE simple geometric shape (circle or triangle) in secondary color {ACCENT_COLOR} at one corner at 70% opacity
 - Top 5%: small brand wordmark "{BRAND_WORDMARK}" centered or left-aligned
-- Headline area (10-65%): the rhyming couplet "{RHYME_LINE_1}" / "{RHYME_LINE_2}" in large bold display typography (Playfair Display Black or Anton), grafite #1A1A1A, each line on its own row, the final rhyming words "{RHYME_WORD_1}" and "{RHYME_WORD_2}" get the SAME visual treatment (either both underlined with a marker stroke in {ACCENT_COLOR}, or both with a highlighter rectangle behind them) to visually link the rhyme
+- Headline area (10-65%): the rhyming couplet "{RHYME_LINE_1}" / "{RHYME_LINE_2}" in large bold display typography (Playfair Display Black or Anton), grafite {BORDER}, each line on its own row, the final rhyming words "{RHYME_WORD_1}" and "{RHYME_WORD_2}" get the SAME visual treatment (either both underlined with a marker stroke in {ACCENT_COLOR}, or both with a highlighter rectangle behind them) to visually link the rhyme
 - Side or below (65-80%): small photorealistic product {PRODUCT_HERO_VISUAL} — casual, natural light, not studio-perfect, DIY poster feel
-- Bottom (80-90%): bold black rectangular CTA button with white caps "{CTA_TEXT}" (e.g., "CONHECER", "QUERO")
+- Bottom (80-90%): bold {CTA_BG} rectangular CTA button with white caps "{CTA_TEXT}" (e.g., "CONHECER", "QUERO")
 - Bottom (90-98%): small microcopy "{BRAND_TAGLINE}" (e.g., "Suplemento do jeito certo — {BRAND_NAME}")
 
 STYLE:

@@ -6,40 +6,92 @@ category: Educação & Info Product
 subcategory: Dados & Visualização
 industry: multi
 ad_type: carousel
-angles: [data-driven, authority, educacional, save-worthy]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- data-driven
+- authority
+- educacional
+- save-worthy
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 4
 text_heavy: true
 generation_steps: 1
-best_for: [autoridade, brand-awareness, save-rate, credibilidade]
-avoid_for: [bofu-urgencia, premium-luxo-emocional, ultra-short-attention]
+best_for:
+- autoridade
+- brand-awareness
+- save-rate
+- credibilidade
+avoid_for:
+- bofu-urgencia
+- premium-luxo-emocional
+- ultra-short-attention
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical, supported: false }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+    supported: false
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed, name: "Instagram Feed", aspect: "4:5", pixels: "1080x1350", recommended: true }
-    - { id: fb_feed, name: "Facebook Feed", aspect: "4:5", pixels: "1080x1350" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
   unsupported:
-    - { id: ig_stories, reason: "Carrossel não roda em Stories" }
-    - { id: fb_stories, reason: "Carrossel não roda em Stories" }
-    - { id: ig_reels_cover, reason: "Reels cover é single-frame" }
-    - { id: yt_shorts_cover, reason: "Shorts não suporta multi-card" }
-    - { id: ig_explore, reason: "Explore renderiza slide 1 apenas" }
-    - { id: fb_marketplace, reason: "Marketplace é single-image" }
-    - { id: meta_audience_network, reason: "Audience Network não suporta multi-card" }
-    - { id: taboola_feed_thumbnail, reason: "Native é single-frame" }
-    - { id: taboola_feed_square, reason: "Native é single-frame" }
-    - { id: taboola_midarticle, reason: "Native é single-frame" }
-    - { id: yt_masthead, reason: "16:9 não suporta carrossel" }
-    - { id: gdn_medium_rectangle, reason: "Display é single-frame" }
-    - { id: fb_right_column, reason: "Low-res desktop, single-image" }
+  - id: ig_stories
+    reason: Carrossel não roda em Stories
+  - id: fb_stories
+    reason: Carrossel não roda em Stories
+  - id: ig_reels_cover
+    reason: Reels cover é single-frame
+  - id: yt_shorts_cover
+    reason: Shorts não suporta multi-card
+  - id: ig_explore
+    reason: Explore renderiza slide 1 apenas
+  - id: fb_marketplace
+    reason: Marketplace é single-image
+  - id: meta_audience_network
+    reason: Audience Network não suporta multi-card
+  - id: taboola_feed_thumbnail
+    reason: Native é single-frame
+  - id: taboola_feed_square
+    reason: Native é single-frame
+  - id: taboola_midarticle
+    reason: Native é single-frame
+  - id: yt_masthead
+    reason: 16:9 não suporta carrossel
+  - id: gdn_medium_rectangle
+    reason: Display é single-frame
+  - id: fb_right_column
+    reason: Low-res desktop, single-image
+template_color_defaults:
+  BG_PRIMARY: '#FFFFFF'
+  BG_SECONDARY: '#FAFAFA'
+  TEXT_PRIMARY: '#0F172A'
+  TEXT_PRIMARY_2: '#E94560'
+  TEXT_PRIMARY_3: '#94A3B8'
+  TEXT_PRIMARY_4: '#D4AF37'
+  TEXT_PRIMARY_5: '#E5E7EB'
 ---
 
 # Infographic / Data Visualization
@@ -109,10 +161,10 @@ Create slide {SLIDE_NUMBER} of {TOTAL_SLIDES} in an Infographic Data Carousel ab
 GLOBAL STYLE:
 - Pure 2D flat infographic design — corporate report aesthetic (McKinsey / Deloitte / WHO visual language)
 - Zero photography, zero faux 3D, zero gradients except subtle card shadows
-- Background: pure white #FFFFFF or off-white #FAFAFA
+- Background: {BG_PRIMARY} or {BG_SECONDARY}
 - Data visualizations: bar charts, donut charts, line charts, horizontal bars — flat solid fills, sharp edges, no glow effects
 - Typography: Inter Black for hero stats (180-240pt), Inter Bold for headlines, Inter Regular for body and captions
-- Palette: navy #0F172A for primary text, coral #E94560 as primary data color, gray #94A3B8 for secondary data, gold #D4AF37 for accents, light gray #E5E7EB for grid lines
+- Palette: {TEXT_PRIMARY} for primary text, {TEXT_PRIMARY_2} as primary data color, {TEXT_PRIMARY_3} for secondary data, {TEXT_PRIMARY_4} for accents, {TEXT_PRIMARY_5} for grid lines
 - Card shadows allowed: drop-shadow 8px blur 24px black at 8% opacity for floating cards only
 - Flat-color typography, correct spelling mandatory
 - Output text in {LANGUAGE}

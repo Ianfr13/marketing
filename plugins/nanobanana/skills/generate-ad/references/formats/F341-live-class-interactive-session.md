@@ -6,42 +6,114 @@ category: Educação
 subcategory: EdTech, Courses & Coaching
 industry: education
 ad_type: static
-angles: [urgencia, ao-vivo, interacao-direta, fomo]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- urgencia
+- ao-vivo
+- interacao-direta
+- fomo
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, lead-gen, webinar-signup, launch-event]
-avoid_for: [evergreen-sem-data, produto-fisico, audiencia-fria-ampla]
-event_tags: [launch, live-event, webinar, masterclass, q-and-a]
-
+best_for:
+- conversao-direta
+- lead-gen
+- webinar-signup
+- launch-event
+avoid_for:
+- evergreen-sem-data
+- produto-fisico
+- audiencia-fria-ampla
+event_tags:
+- launch
+- live-event
+- webinar
+- masterclass
+- q-and-a
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — selo AO VIVO parece promoção agressiva" }
-    - { id: taboola_feed_square,    reason: "Native — countdown agressivo viola diretrizes" }
-    - { id: taboola_midarticle,     reason: "Native — tom urgência não cabe em native" }
-    - { id: yt_masthead,            reason: "16:9 — mockup vertical da call não escala" }
-    - { id: gdn_leaderboard,        reason: "728x90 — data/hora + mockup ilegíveis" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — perde impacto do LIVE badge" }
+  - id: taboola_feed_thumbnail
+    reason: Native — selo AO VIVO parece promoção agressiva
+  - id: taboola_feed_square
+    reason: Native — countdown agressivo viola diretrizes
+  - id: taboola_midarticle
+    reason: Native — tom urgência não cabe em native
+  - id: yt_masthead
+    reason: 16:9 — mockup vertical da call não escala
+  - id: gdn_leaderboard
+    reason: 728x90 — data/hora + mockup ilegíveis
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — perde impacto do LIVE badge
+template_color_defaults:
+  BG_PRIMARY: '#991B1B'
+  BG_SECONDARY: '#DC2626'
+  BADGE_BG: '#DC2626'
+  BADGE_TEXT: '#FFFFFF'
+  BG_PRIMARY_2: '#0F172A'
+  ACCENT: '#FFD60A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Live Class / Interactive Session
@@ -105,11 +177,11 @@ Anúncio estático que promove uma aula ao vivo, Q&A ou masterclass — com mock
 Create a high-urgency Live Class / Interactive Session ad in {ASPECT_RATIO} aspect ratio for {COURSE_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: saturated red gradient from #991B1B to #DC2626 with 4% film grain and faint horizontal broadcast-interference lines, high urgency tone
-- Top-left: "AO VIVO" red badge #DC2626 with white bold text, small white pulsing dot to the left, subtle white outer glow
-- Left 45% width: mockup of a video call interface, dark background #0F172A with 5-6 participant tiles in a grid, largest tile top-left showing {INSTRUCTOR_VISUAL} speaking, other tiles showing diverse anonymized attendees, each tile with subtle red glow border, realistic call UI (mute icon, participant count), drop shadow at 45 degrees 40% opacity 32px blur
+- Background: saturated red gradient from {BG_PRIMARY} to {BG_SECONDARY} with 4% film grain and faint horizontal broadcast-interference lines, high urgency tone
+- Top-left: "AO VIVO" red badge {BADGE_BG} with {BADGE_TEXT} bold text, small white pulsing dot to the left, subtle white outer glow
+- Left 45% width: mockup of a video call interface, dark background {BG_PRIMARY_2} with 5-6 participant tiles in a grid, largest tile top-left showing {INSTRUCTOR_VISUAL} speaking, other tiles showing diverse anonymized attendees, each tile with subtle red glow border, realistic call UI (mute icon, participant count), drop shadow at 45 degrees 40% opacity 32px blur
 - Top-right: headline "{AD_HEADLINE}" in white bold uppercase Montserrat Bold, 2-3 lines max
-- Center-right: massive date-time "{LIVE_DATE_TIME}" in yellow #FFD60A, Montserrat Black condensed 72-90pt, dominant visual element
+- Center-right: massive date-time "{LIVE_DATE_TIME}" in {ACCENT}, Montserrat Black condensed 72-90pt, dominant visual element
 - Below date-time: info line "{LIVE_META}" in white Inter SemiBold, for example "90 min • com Q&A ao vivo • grátis pra inscritos"
 - Bottom strip: full-width black #000 rectangular CTA button with white bold uppercase text "{CTA_TEXT}"
 - Bottom-left: small course logo at 8% width

@@ -6,40 +6,102 @@ category: E-Commerce & DTC
 subcategory: Illustrated Scene
 industry: multi
 ad_type: illustrated-scene
-angles: [value-stack, aspirational, bundle, community]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- value-stack
+- aspirational
+- bundle
+- community
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [bundle-offer, community-membership, multi-sku, stack-value]
-avoid_for: [flash-sale-single-sku, hot-urgency]
-event_tags: [launch, bundle-drop]
-
+best_for:
+- bundle-offer
+- community-membership
+- multi-sku
+- stack-value
+avoid_for:
+- flash-sale-single-sku
+- hot-urgency
+event_tags:
+- launch
+- bundle-drop
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — lineup estilo poster é claramente ad" }
-    - { id: taboola_feed_square,    reason: "Native — viola editorial" }
-    - { id: taboola_midarticle,     reason: "Native — não é content" }
-    - { id: gdn_leaderboard,        reason: "728x90 — 4+ personagens ilegíveis" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — perde detalhamento dos papéis" }
+  - id: taboola_feed_thumbnail
+    reason: Native — lineup estilo poster é claramente ad
+  - id: taboola_feed_square
+    reason: Native — viola editorial
+  - id: taboola_midarticle
+    reason: Native — não é content
+  - id: gdn_leaderboard
+    reason: 728x90 — 4+ personagens ilegíveis
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — perde detalhamento dos papéis
+template_color_defaults:
+  BG_PRIMARY: '#0A0A0A'
+  BG_SECONDARY: '#0B1E2A'
+  ACCENT: '#2DD4FF'
+  ACCENT_2: '#FFD60A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Heist Crew / Team Lineup
@@ -105,21 +167,21 @@ CHARACTERS (left to right):
 Each character is rendered with individuality — different hair, different wardrobe, different posture — but unified by art style, lighting, and color grade.
 
 ENVIRONMENT:
-- Near-black smoky atmospheric background #0A0A0A fading to deep navy #0B1E2A
+- Near-black smoky atmospheric background {BG_PRIMARY} fading to {BG_SECONDARY}
 - Subtle haze / fog at ankle level for cinematic depth
 - Thin gold horizontal line beneath the figures connecting them (like a team banner)
 - Minimal environmental detail — the characters ARE the focus
 
 LIGHTING:
 - Warm 3000K key light from upper front (like a spotlight) on each character's face
-- Strong cyan #2DD4FF rim light behind each character outlining their silhouette
+- Strong {ACCENT} rim light behind each character outlining their silhouette
 - Each character has a subtle personal accent color tied to their role: {ROLE_COLOR_NOTES}
 - Volumetric haze catching the rim light
 
 TEXT OVERLAY:
 - Top (12 percent, safe zone): big headline "{HEADLINE}" in white or gold bold uppercase condensed sans-serif, poster-style
 - Below each character (8 percent strip): gold rectangular banner with role name in black bold "{ROLE_N_NAME}" and smaller role benefit "{ROLE_N_BENEFIT}"
-- Bottom center (10 percent): "{SUPPORTING_TEXT}" with bundle price highlighted in yellow #FFD60A
+- Bottom center (10 percent): "{SUPPORTING_TEXT}" with bundle price highlighted in {ACCENT_2}
 - Very bottom: "{CTA_TEXT}" in small Inter SemiBold
 
 STYLE:

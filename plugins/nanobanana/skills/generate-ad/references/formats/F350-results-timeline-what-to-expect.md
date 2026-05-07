@@ -6,42 +6,110 @@ category: EdTech, Courses & Coaching
 subcategory: Expectation Setting & Trust Building
 industry: multi
 ad_type: static
-angles: [transformation, expectativa-realista, prova-processo, confianca]
-funnel_stages: [mofu]
-audience_temp: [cold, warm]
+angles:
+- transformation
+- expectativa-realista
+- prova-processo
+- confianca
+funnel_stages:
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, course-launch, brand-awareness, trust-building]
-avoid_for: [premium-luxo, urgencia-pura, impulso-rapido]
-event_tags: [launch, seasonal, new-year, january-fitness]
-
+best_for:
+- lead-gen
+- course-launch
+- brand-awareness
+- trust-building
+avoid_for:
+- premium-luxo
+- urgencia-pura
+- impulso-rapido
+event_tags:
+- launch
+- seasonal
+- new-year
+- january-fitness
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — timeline de resultado soa promessa, viola native" }
-    - { id: taboola_feed_square,    reason: "Native — formato multi-checkpoint é confuso em thumbnail" }
-    - { id: taboola_midarticle,     reason: "Native — estrutura de promessa temporal quebra fluxo editorial" }
-    - { id: yt_masthead,            reason: "16:9 — timeline vertical perde hierarquia em wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — não cabe 3+ checkpoints temporais" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para timeline" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_marketplace,         reason: "Marketplace não combina com promessa de resultado gradual" }
-    - { id: fb_right_column,        reason: "Low-res — tipografia de timeline fica ilegível" }
+  - id: taboola_feed_thumbnail
+    reason: Native — timeline de resultado soa promessa, viola native
+  - id: taboola_feed_square
+    reason: Native — formato multi-checkpoint é confuso em thumbnail
+  - id: taboola_midarticle
+    reason: Native — estrutura de promessa temporal quebra fluxo editorial
+  - id: yt_masthead
+    reason: 16:9 — timeline vertical perde hierarquia em wide
+  - id: gdn_leaderboard
+    reason: 728x90 — não cabe 3+ checkpoints temporais
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para timeline
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_marketplace
+    reason: Marketplace não combina com promessa de resultado gradual
+  - id: fb_right_column
+    reason: Low-res — tipografia de timeline fica ilegível
+template_color_defaults:
+  BG_PRIMARY: '#F5F1E8'
+  TEXT_PRIMARY: '#0A0A0A'
+  ACCENT: '#064E3B'
+  ACCENT_2: '#10B981'
+  TEXT_PRIMARY_2: '#1F2937'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Results Timeline / What to Expect
@@ -103,15 +171,15 @@ Anúncio estático que mostra uma linha do tempo de resultados progressivos — 
 Create a trust-first Results Timeline ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal timeline layout):
-- Background: soft warm off-white #F5F1E8 with subtle 3% paper grain texture
-- Top 15% area: headline "{HEADLINE}" in bold black #0A0A0A uppercase, Montserrat Bold style, max 2 lines, left-aligned
-- Mid area (30% to 70% of image height): thick horizontal timeline line in deep green #064E3B stretching 80% of image width, ending with a subtle arrowhead
+- Background: soft warm off-{BG_PRIMARY} with subtle 3% paper grain texture
+- Top 15% area: headline "{HEADLINE}" in bold {TEXT_PRIMARY} uppercase, Montserrat Bold style, max 2 lines, left-aligned
+- Mid area (30% to 70% of image height): thick horizontal timeline line in {ACCENT} stretching 80% of image width, ending with a subtle arrowhead
 - On the timeline: {CHECKPOINT_COUNT} evenly-spaced checkpoints, each consisting of:
-  - A solid green #10B981 filled circle (80px diameter) with a small flat white icon inside (lightning bolt / heart / sparkle / check)
-  - Directly above the circle: bold uppercase label "{CHECKPOINT_LABEL}" in Inter Bold #064E3B
-  - Directly below the circle: short result text "{CHECKPOINT_RESULT}" in Inter Regular #1F2937, max 2 lines, 14-16pt
+ - A {ACCENT_2} filled circle (80px diameter) with a small flat white icon inside (lightning bolt / heart / sparkle / check)
+  - Directly above the circle: bold uppercase label "{CHECKPOINT_LABEL}" in Inter Bold {ACCENT}
+  - Directly below the circle: short result text "{CHECKPOINT_RESULT}" in Inter Regular {TEXT_PRIMARY_2}, max 2 lines, 14-16pt
 - Optional product mockup in top-right corner (15% width): {PRODUCT_HERO_VISUAL}, soft studio lighting from top-left 45 degrees, minimal drop shadow
-- Bottom 10%: centered CTA button "{CTA_TEXT}" in solid black #000000 with white bold text, rectangular rounded corners
+- Bottom 10%: centered CTA button "{CTA_TEXT}" in {CTA_BG} with white bold text, rectangular rounded corners
 - Very bottom line: tiny disclaimer "{DISCLAIMER}" in 40% opacity gray
 
 CHECKPOINTS:

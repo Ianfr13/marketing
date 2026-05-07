@@ -6,41 +6,105 @@ category: Launches & Crowdfunding
 subcategory: Creator Seeding & UGC
 industry: multi
 ad_type: static
-angles: [prova-social, ugc, autoridade-creator, descoberta]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- prova-social
+- ugc
+- autoridade-creator
+- descoberta
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: false
 generation_steps: 1
-best_for: [social-proof, brand-awareness, launch, ugc-paid]
-avoid_for: [b2b-enterprise, premium-luxo, flash-sale]
-event_tags: [launch, seeding, pr-unboxing]
-
+best_for:
+- social-proof
+- brand-awareness
+- launch
+- ugc-paid
+avoid_for:
+- b2b-enterprise
+- premium-luxo
+- flash-sale
+event_tags:
+- launch
+- seeding
+- pr-unboxing
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical, recommended: true }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+    recommended: true
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920", recommended: true }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+    recommended: true
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Estética UGC com rosto de creator parece engagement bait em native" }
-    - { id: taboola_feed_square,    reason: "Native — identidade de creator fora do contexto editorial" }
-    - { id: taboola_midarticle,     reason: "Native — unboxing parece publi, viola diretriz native" }
-    - { id: yt_masthead,            reason: "Vertical-first format, wide corta cena" }
-    - { id: gdn_leaderboard,        reason: "728x90 — rosto não lê em banner estreito" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para rosto + produto" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_marketplace,         reason: "Marketplace espera ativo comercial limpo, não UGC" }
+  - id: taboola_feed_thumbnail
+    reason: Estética UGC com rosto de creator parece engagement bait em native
+  - id: taboola_feed_square
+    reason: Native — identidade de creator fora do contexto editorial
+  - id: taboola_midarticle
+    reason: Native — unboxing parece publi, viola diretriz native
+  - id: yt_masthead
+    reason: Vertical-first format, wide corta cena
+  - id: gdn_leaderboard
+    reason: 728x90 — rosto não lê em banner estreito
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para rosto + produto
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_marketplace
+    reason: Marketplace espera ativo comercial limpo, não UGC
+template_color_defaults:
+  BG_PRIMARY: '#F5E9D4'
+  BG_SECONDARY: '#E8D5B7'
 ---
 
 # Influencer Seed / Unboxing by Creator
@@ -100,7 +164,7 @@ COMPOSITION (horizontal layout):
 - Centered: {CREATOR_ARCHETYPE} (describe: {CREATOR_VISUAL_DESC}) in medium close-up from waist up, occupying 65% of frame
 - Creator holds {PRODUCT_NAME} at chest height with both hands, label clearly facing camera, natural slight tilt
 - Creator expression: natural soft smile, direct eye contact with camera, relaxed and genuine (not posed-commercial)
-- Background: authentic-looking home environment — {ENVIRONMENT_DETAIL} (kitchen counter / living room shelf / sunny window nook) with shallow f/2.0 depth of field, warm cream/beige tones (#F5E9D4, #E8D5B7)
+- Background: authentic-looking home environment — {ENVIRONMENT_DETAIL} (kitchen counter / living room shelf / sunny window nook) with shallow f/2.0 depth of field, warm cream/beige tones ({BG_PRIMARY}, {BG_SECONDARY})
 - Lighting: soft natural window light from front-left, gentle face shadow on right, no harsh flash, warm amber rim light on hair
 - Top-left corner: small white @handle label "{CREATOR_HANDLE}" at 80% opacity with subtle drop shadow
 - Bottom 10%: short caption-style text "{CAPTION_TEXT}" in white lowercase Inter Medium with subtle shadow, max 8 words, natural human tone (no marketing language)

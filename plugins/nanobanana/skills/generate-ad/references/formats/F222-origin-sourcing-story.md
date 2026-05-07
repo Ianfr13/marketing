@@ -6,40 +6,107 @@ category: Food & Beverage
 subcategory: Provenance & Storytelling
 industry: food
 ad_type: static
-angles: [storytelling, autenticidade, procedencia, confianca]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- storytelling
+- autenticidade
+- procedencia
+- confianca
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [brand-awareness, posicionamento-premium, storytelling, diferenciacao]
-avoid_for: [bofu-urgente, liquidacao, b2b-enterprise]
-event_tags: [launch, harvest-season, heritage]
-
+best_for:
+- brand-awareness
+- posicionamento-premium
+- storytelling
+- diferenciacao
+avoid_for:
+- bofu-urgente
+- liquidacao
+- b2b-enterprise
+event_tags:
+- launch
+- harvest-season
+- heritage
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed",         aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_midarticle,     name: "Taboola Mid-article",  aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_midarticle
+    name: Taboola Mid-article
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: yt_masthead,            reason: "Texto narrativo longo fica ilegível em placement wide de vídeo" }
-    - { id: gdn_leaderboard,        reason: "728x90 — storytelling não cabe" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — foto de fazenda perde riqueza" }
+  - id: yt_masthead
+    reason: Texto narrativo longo fica ilegível em placement wide de vídeo
+  - id: gdn_leaderboard
+    reason: 728x90 — storytelling não cabe
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — foto de fazenda perde riqueza
+template_color_defaults:
+  BADGE_BG: '#B85C3A'
+  TEXT_PRIMARY: '#F5F0E8'
+  TEXT_PRIMARY_2: '#A87C3A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Origin / Sourcing Story
@@ -105,9 +172,9 @@ Create a cinematic Origin / Sourcing Story ad in {ASPECT_RATIO} aspect ratio for
 COMPOSITION (full-bleed documentary layout):
 - Full-frame background: photorealistic documentary-style photograph of {ORIGIN_SCENE_VISUAL}, captured in golden hour side light from 45 degrees warm 3800K, natural colors desaturated by 10%, warmth +5%, subtle 4% film grain texture overlay, authentic skin tones, shallow depth of field on subject
 - Gradient overlay: vertical gradient from fully transparent at top to 60% black at bottom for text legibility, darkest area occupies bottom 45% of frame
-- Top-right corner: small terracotta #B85C3A rectangular badge with white bold uppercase text "{ORIGIN_BADGE_TEXT}"
-- Bottom area (starting ~55%): narrative headline "{NARRATIVE_HEADLINE}" in Playfair Display italic serif, off-white #F5F0E8, max 2 lines
-- Below headline: thin aged-gold #A87C3A horizontal line, 200px wide
+- Top-right corner: small terracotta {BADGE_BG} rectangular badge with white bold uppercase text "{ORIGIN_BADGE_TEXT}"
+- Bottom area (starting ~55%): narrative headline "{NARRATIVE_HEADLINE}" in Playfair Display italic serif, {TEXT_PRIMARY}, max 2 lines
+- Below headline: thin aged-{TEXT_PRIMARY_2} horizontal line, 200px wide
 - Beneath line: body narrative "{NARRATIVE_BODY}" in Lora regular, off-white, 2-3 short lines
 - Below body: location text "{LOCATION_LABEL}" in Inter Medium uppercase with wide letter-spacing, smaller and aged-gold color
 - Bottom: CTA "{CTA_TEXT}" in Inter SemiBold uppercase with underline, off-white — NOT a button, pure text link style

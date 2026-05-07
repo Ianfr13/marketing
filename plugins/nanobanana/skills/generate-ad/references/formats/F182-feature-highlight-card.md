@@ -6,41 +6,105 @@ category: Mobile Apps & Games
 subcategory: Feature Announcement
 industry: tech
 ad_type: static
-angles: [novidade, feature-release, valor-tangivel, diferencial]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm, hot]
+angles:
+- novidade
+- feature-release
+- valor-tangivel
+- diferencial
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
+- hot
 complexity: 2
 text_heavy: false
 generation_steps: 1
-best_for: [feature-announcement, product-update, activation-reignite, retargeting]
-avoid_for: [brand-awareness-first-touch, premium-luxo, fechamento-urgente]
-event_tags: [feature-release, product-update, beta-rollout]
-
+best_for:
+- feature-announcement
+- product-update
+- activation-reignite
+- retargeting
+avoid_for:
+- brand-awareness-first-touch
+- premium-luxo
+- fechamento-urgente
+event_tags:
+- feature-release
+- product-update
+- beta-rollout
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical, recommended: true }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+    recommended: true
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920", recommended: true }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+    recommended: true
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — screenshot de feature parece promo" }
-    - { id: taboola_feed_square,    reason: "Native — CTA é reprovado" }
-    - { id: taboola_midarticle,     reason: "Native — UI screenshot é ad-like demais" }
-    - { id: yt_masthead,            reason: "Formato 16:9 — UI vertical de app não adapta" }
-    - { id: gdn_leaderboard,        reason: "728x90 — screenshot + CTA ilegível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: gdn_large_mobile,       reason: "320x100 — espaço insuficiente" }
-    - { id: fb_right_column,        reason: "Low-res — UI perde detalhe" }
+  - id: taboola_feed_thumbnail
+    reason: Native — screenshot de feature parece promo
+  - id: taboola_feed_square
+    reason: Native — CTA é reprovado
+  - id: taboola_midarticle
+    reason: Native — UI screenshot é ad-like demais
+  - id: yt_masthead
+    reason: Formato 16:9 — UI vertical de app não adapta
+  - id: gdn_leaderboard
+    reason: 728x90 — screenshot + CTA ilegível
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: gdn_large_mobile
+    reason: 320x100 — espaço insuficiente
+  - id: fb_right_column
+    reason: Low-res — UI perde detalhe
+template_color_defaults:
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Feature Highlight Card

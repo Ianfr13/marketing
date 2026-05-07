@@ -6,39 +6,98 @@ category: E-Commerce & DTC
 subcategory: Meme — Photo Template
 industry: multi
 ad_type: meme-static
-angles: [breaking-announcement, authority, urgency, fomo]
-funnel_stages: [tofu, mofu, bofu]
-audience_temp: [cold, warm, hot]
+angles:
+- breaking-announcement
+- authority
+- urgency
+- fomo
+funnel_stages:
+- tofu
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
+- hot
 complexity: 3
 text_heavy: false
 generation_steps: 2
-best_for: [lancamento, anuncio-oferta, brand-awareness, pattern-interrupt, flash-sale]
-avoid_for: [tom-sobrio, premium-luxo, b2b-enterprise]
-event_tags: [launch, flash-sale, breaking-offer]
-
+best_for:
+- lancamento
+- anuncio-oferta
+- brand-awareness
+- pattern-interrupt
+- flash-sale
+avoid_for:
+- tom-sobrio
+- premium-luxo
+- b2b-enterprise
+event_tags:
+- launch
+- flash-sale
+- breaking-offer
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: horizontal }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,        name: "Instagram Feed",     aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,     name: "Instagram Stories",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_feed,        name: "Facebook Feed",      aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,     name: "Facebook Stories",   aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,     name: "Instagram Explore",  aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_marketplace, name: "Facebook Marketplace", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — imitação de noticiário é reprovada" }
-    - { id: taboola_feed_square,    reason: "Native — parody de mídia editorial quebra regras" }
-    - { id: taboola_midarticle,     reason: "Native — inadequado em contexto jornalístico real" }
-    - { id: fb_right_column,        reason: "Low-res perde legibilidade do ticker" }
-    - { id: gdn_leaderboard,        reason: "728x90 — banner CNN não cabe em banner estreito" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para ticker + headline" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: yt_masthead,            reason: "16:9 — meme é portrait/square-first" }
+  - id: taboola_feed_thumbnail
+    reason: Native — imitação de noticiário é reprovada
+  - id: taboola_feed_square
+    reason: Native — parody de mídia editorial quebra regras
+  - id: taboola_midarticle
+    reason: Native — inadequado em contexto jornalístico real
+  - id: fb_right_column
+    reason: Low-res perde legibilidade do ticker
+  - id: gdn_leaderboard
+    reason: 728x90 — banner CNN não cabe em banner estreito
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para ticker + headline
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: yt_masthead
+    reason: 16:9 — meme é portrait/square-first
+template_color_defaults:
+  BG_PRIMARY: '#C8102E'
+  TEXT_PRIMARY: '#FFD60A'
 ---
 
 # CNN Breaking News (Realistic)
@@ -95,15 +154,15 @@ Meme foto-realista baseado no template "CNN Breaking News" — uma tela de trans
 ```nano-banana-template
 Use the "CNN Breaking News" meme photo template as the base image. Recreate the EXACT visual composition, framing, lighting, and broadcast-style design from the template: a TV news broadcast screenshot with a red "BREAKING NEWS" banner at the top, a headline bar across the lower-middle, and a scrolling ticker at the bottom. Match the polished news-broadcast aesthetic — studio lighting, crisp graphics, red/black/white color grading.
 
-Top banner (red background #C8102E, white text, bold condensed sans-serif uppercase): "BREAKING NEWS"
+Top banner (red background {BG_PRIMARY}, white text, bold condensed sans-serif uppercase): "BREAKING NEWS"
 
 Main scene (center, 12-65% vertical): {SCENE_DESCRIPTION} — can be a generic news anchor at a desk OR a themed visual related to {PRODUCT_NAME}. Keep it slightly blurred studio-style background if anchor is present.
 
 Main headline bar (red or black rectangle, white bold text, Impact-style uppercase, 4-6px black outline on text if on busy background): "{HEADLINE}" — positioned 55-75% vertical, max 10 words, dominant element.
 
-Sub-headline bar (thin black bar, white text or yellow #FFD60A): "{SUBHEADLINE}" — positioned just below headline, max 8 words, optional.
+Sub-headline bar (thin black bar, white text or {TEXT_PRIMARY}): "{SUBHEADLINE}" — positioned just below headline, max 8 words, optional.
 
-Bottom ticker (red #C8102E background, white text, smaller condensed sans-serif, horizontal scroll simulation): "{TICKER_TEXT}" — positioned 85-95% vertical, informational secondary message, max 12 words.
+Bottom ticker ({BG_PRIMARY} background, white text, smaller condensed sans-serif, horizontal scroll simulation): "{TICKER_TEXT}" — positioned 85-95% vertical, informational secondary message, max 12 words.
 
 Top-right corner: small red circular "LIVE" badge OR timestamp in white.
 

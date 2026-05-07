@@ -6,40 +6,105 @@ category: E-Commerce & DTC
 subcategory: Retargeting & Remarketing
 industry: multi
 ad_type: static
-angles: [urgencia-expiracao, recompensa-acumulada, gamificacao, fidelidade]
-funnel_stages: [bofu]
-audience_temp: [warm, hot]
+angles:
+- urgencia-expiracao
+- recompensa-acumulada
+- gamificacao
+- fidelidade
+funnel_stages:
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [resgate-pontos, reativacao-fidelidade, conversao-retargeting, redução-passivo]
-avoid_for: [cold-audience, aquisicao, b2b-enterprise]
-event_tags: [pontos-expirando, aniversario-programa]
-
+best_for:
+- resgate-pontos
+- reativacao-fidelidade
+- conversao-retargeting
+- redução-passivo
+avoid_for:
+- cold-audience
+- aquisicao
+- b2b-enterprise
+event_tags:
+- pontos-expirando
+- aniversario-programa
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — contador de pontos é lido como loyalty retail, não editorial" }
-    - { id: taboola_midarticle,     reason: "Native — parece push de app" }
-    - { id: yt_masthead,            reason: "16:9 — contador + produto não ganham hierarquia em wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para número + produto" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — número de pontos fica ilegível" }
+  - id: taboola_feed_thumbnail
+    reason: Native — contador de pontos é lido como loyalty retail, não editorial
+  - id: taboola_midarticle
+    reason: Native — parece push de app
+  - id: yt_masthead
+    reason: 16:9 — contador + produto não ganham hierarquia em wide
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para número + produto
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — número de pontos fica ilegível
+template_color_defaults:
+  BG_PRIMARY: '#1E1B4B'
+  BG_SECONDARY: '#3B82F6'
+  ACCENT: '#FFFFFF'
+  ACCENT_2: '#22D3EE'
+  ACCENT_3: '#FACC15'
+  ACCENT_4: '#EF4444'
+  CTA_BG: '#FACC15'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Loyalty Points / Rewards Reminder
@@ -101,12 +166,12 @@ Anúncio estático que mostra o saldo de pontos acumulado do cliente + alerta de
 Create a gamified loyalty points reminder ad in {ASPECT_RATIO} aspect ratio.
 
 COMPOSITION (horizontal layout, neon digital dashboard aesthetic):
-- Background: deep purple to blue gradient #1E1B4B to #3B82F6, with 6% film grain, subtle glow bokeh particles at 10% opacity scattered, faint digital grid lines at 5% opacity
-- Top 10-18%: small label "{POINTS_LABEL}" in Inter Bold uppercase tracked, white #FFFFFF
-- Middle-upper 18-48%: massive points counter "{POINTS_BALANCE}" in monospace bold digital style (IBM Plex Mono / Space Mono), neon cyan #22D3EE or neon yellow #FACC15, occupying 30% of image height, slight glow effect around digits
-- Middle 48-60%: expiration alert line "{EXPIRATION_ALERT}" in neon red #EF4444 Inter Bold, accompanied by small clock or hourglass icon, subtle red glow
+- Background: deep purple to blue gradient {BG_PRIMARY} to {BG_SECONDARY}, with 6% film grain, subtle glow bokeh particles at 10% opacity scattered, faint digital grid lines at 5% opacity
+- Top 10-18%: small label "{POINTS_LABEL}" in Inter Bold uppercase tracked, {ACCENT}
+- Middle-upper 18-48%: massive points counter "{POINTS_BALANCE}" in monospace bold digital style (IBM Plex Mono / Space Mono), neon {ACCENT_2} or neon {ACCENT_3}, occupying 30% of image height, slight glow effect around digits
+- Middle 48-60%: expiration alert line "{EXPIRATION_ALERT}" in neon {ACCENT_4} Inter Bold, accompanied by small clock or hourglass icon, subtle red glow
 - Middle-lower 60-80%: photorealistic hero of {PRODUCT_HERO_VISUAL} on the right side (40% width), rim lit with matching neon accent, floating with soft colored drop shadow beneath at 90 degrees 40% opacity 50px blur, small tag nearby reading "{REDEEM_TAG}"
-- Lower 80-92%: rectangular CTA button in neon yellow #FACC15 with solid black bold text "{CTA_TEXT}"
+- Lower 80-92%: rectangular CTA button in neon {CTA_BG} with solid black bold text "{CTA_TEXT}"
 - Bottom 92-100%: thin white text link "{PROGRAM_LINK_TEXT}"
 
 STYLE:

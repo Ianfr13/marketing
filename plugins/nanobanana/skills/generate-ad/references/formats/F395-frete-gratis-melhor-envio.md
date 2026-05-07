@@ -6,40 +6,108 @@ category: Brasil & LATAM
 subcategory: Shipping / Conversion Incentive
 industry: multi
 ad_type: static
-angles: [remocao-de-fricacao, economia, conversao, brasilidade]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- remocao-de-fricacao
+- economia
+- conversao
+- brasilidade
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, carrinho-abandonado, ticket-minimo, ecommerce-nacional]
-avoid_for: [produto-digital, premium-luxo, audiencia-internacional]
-event_tags: [dia-do-frete-gratis, cyber-monday, black-friday]
-
+best_for:
+- conversao-direta
+- carrinho-abandonado
+- ticket-minimo
+- ecommerce-nacional
+avoid_for:
+- produto-digital
+- premium-luxo
+- audiencia-internacional
+event_tags:
+- dia-do-frete-gratis
+- cyber-monday
+- black-friday
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — claim FRETE GRÁTIS agressivo viola editorial" }
-    - { id: taboola_midarticle,     reason: "Native — parece retail puro" }
-    - { id: yt_masthead,            reason: "16:9 — selo circular + produto + caixa não equilibram" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço pro selo grande" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — caixa/pacote não cabem" }
-    - { id: fb_right_column,        reason: "Low-res — texto do frete ilegível" }
+  - id: taboola_feed_thumbnail
+    reason: Native — claim FRETE GRÁTIS agressivo viola editorial
+  - id: taboola_midarticle
+    reason: Native — parece retail puro
+  - id: yt_masthead
+    reason: 16:9 — selo circular + produto + caixa não equilibram
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço pro selo grande
+  - id: gdn_mobile_banner
+    reason: 320x50 — caixa/pacote não cabem
+  - id: fb_right_column
+    reason: Low-res — texto do frete ilegível
+template_color_defaults:
+  BG_PRIMARY: '#1E40AF'
+  BG_SECONDARY: '#3B82F6'
+  ACCENT: '#A16207'
+  BADGE_BG: '#EF4444'
+  BADGE_TEXT: '#10B981'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Frete Grátis / Melhor Envio
@@ -101,12 +169,12 @@ Anúncio estático com selo gigante de FRETE GRÁTIS combinado com ícone de cai
 Create a Free Shipping / Frete Grátis ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: saturated gradient from deep blue #1E40AF to bright blue #3B82F6 with 5% film grain texture, subtle outline illustration of the map of Brazil in very low opacity (10%) centered in the background
-- Center-left (35% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL} placed next to or inside an open kraft-brown cardboard shipping box #A16207, the box has visible tape and a small stylized shipping label on it, studio lighting with hard key light from top-left at 45 degrees, defined edges, soft drop shadow beneath at 45 degrees with 30% opacity blur
-- Top-right corner: massive circular badge in bright red #EF4444 (or green #10B981) with bold white uppercase text "FRETE GRÁTIS" stacked in two lines, rotated -10 degrees, thick white outline ring around the circle, circle occupies 28% of image width
+- Background: saturated gradient from {BG_PRIMARY} to {BG_SECONDARY} with 5% film grain texture, subtle outline illustration of the map of Brazil in very low opacity (10%) centered in the background
+- Center-left (35% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL} placed next to or inside an open kraft-brown cardboard shipping box {ACCENT}, the box has visible tape and a small stylized shipping label on it, studio lighting with hard key light from top-left at 45 degrees, defined edges, soft drop shadow beneath at 45 degrees with 30% opacity blur
+- Top-right corner: massive circular badge in {BADGE_BG} (or {BADGE_TEXT}) with bold white uppercase text "FRETE GRÁTIS" stacked in two lines, rotated -10 degrees, thick white outline ring around the circle, circle occupies 28% of image width
 - Center-right: massive text "PARA TODO O\nBRASIL" or "{FREE_SHIPPING_CONDITION}" in white ultra-bold condensed sans-serif (Anton / Impact style), stacked 2-3 lines, occupying 30% of image height, solid flat white
 - Top-left: headline "{HEADLINE}" in bold white uppercase, Montserrat Black, max 2 lines
-- Bottom center: black rectangular CTA button with bold white text "{CTA_TEXT}" (e.g. COMPRAR COM FRETE GRÁTIS)
+- Bottom center: {CTA_BG} rectangular CTA button with bold white text "{CTA_TEXT}" (e.g. COMPRAR COM FRETE GRÁTIS)
 - Thin bottom strip: small yellow text "Chega em {DELIVERY_DAYS} úteis via {CARRIER}"
 
 STYLE:

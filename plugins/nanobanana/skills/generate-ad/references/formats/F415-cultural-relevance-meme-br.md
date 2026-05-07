@@ -6,39 +6,94 @@ category: Lifestyle & Creator
 subcategory: Cultural Meme (Brasil)
 industry: multi
 ad_type: static
-angles: [humor, identificacao, viralizacao, cultural-relevance]
-funnel_stages: [tofu]
-audience_temp: [cold, warm]
+angles:
+- humor
+- identificacao
+- viralizacao
+- cultural-relevance
+funnel_stages:
+- tofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [brand-awareness, engajamento-organico, reach, rejuvenescimento-marca]
-avoid_for: [premium-luxo, b2b-enterprise, produto-regulado-critico]
-event_tags: [meme-week, trending-week, dia-nao-oficial-br]
-
+best_for:
+- brand-awareness
+- engajamento-organico
+- reach
+- rejuvenescimento-marca
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- produto-regulado-critico
+event_tags:
+- meme-week
+- trending-week
+- dia-nao-oficial-br
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — meme viola código editorial" }
-    - { id: taboola_feed_square,    reason: "Native — humor direto não parece conteúdo" }
-    - { id: taboola_midarticle,     reason: "Native — formato quebra experiência do artigo" }
-    - { id: yt_masthead,            reason: "16:9 descontextualiza a piada visual" }
-    - { id: fb_marketplace,         reason: "Contexto de compra direto não combina com humor" }
-    - { id: gdn_leaderboard,        reason: "728x90 não comporta piada + produto" }
-    - { id: gdn_mobile_banner,      reason: "320x50 mata qualquer setup de meme" }
-    - { id: fb_right_column,        reason: "Low-res desktop apaga punchline visual" }
+  - id: taboola_feed_thumbnail
+    reason: Native — meme viola código editorial
+  - id: taboola_feed_square
+    reason: Native — humor direto não parece conteúdo
+  - id: taboola_midarticle
+    reason: Native — formato quebra experiência do artigo
+  - id: yt_masthead
+    reason: 16:9 descontextualiza a piada visual
+  - id: fb_marketplace
+    reason: Contexto de compra direto não combina com humor
+  - id: gdn_leaderboard
+    reason: 728x90 não comporta piada + produto
+  - id: gdn_mobile_banner
+    reason: 320x50 mata qualquer setup de meme
+  - id: fb_right_column
+    reason: Low-res desktop apaga punchline visual
+template_color_defaults:
+  BG_PRIMARY: '#DCF8C6'
+  BG_SECONDARY: '#FAFAFA'
 ---
 
 # Cultural Relevance / Meme BR
@@ -96,7 +151,7 @@ Anúncio estático que pega um meme brasileiro do momento (ou formato reconhecí
 Create a Brazilian meme-style ad in {ASPECT_RATIO} aspect ratio for {BRAND_NAME}, referencing the meme format "{MEME_REFERENCE}".
 
 COMPOSITION (horizontal layout):
-- Background: {MEME_BACKGROUND_STYLE} (e.g., WhatsApp chat screenshot style with light green #DCF8C6 bubbles on off-white #FAFAFA, OR classic Impact-text meme with solid white background, OR simulated tweet card with black text on white)
+- Background: {MEME_BACKGROUND_STYLE} (e.g., WhatsApp chat screenshot style with {BG_PRIMARY} bubbles on {BG_SECONDARY}, OR classic Impact-text meme with solid white background, OR simulated tweet card with black text on white)
 - Top 60% of frame: the meme setup "{MEME_SETUP_TEXT}" in {MEME_FONT_STYLE}, large readable text, Brazilian Portuguese
 - Bottom 35%: the punchline "{MEME_PUNCHLINE_TEXT}" with the product "{PRODUCT_HERO_VISUAL}" inserted as visual element, rough cut-out style (2px black outline, slight rotation 5 degrees, intentionally DIY aesthetic)
 - Top-right corner: small muted "{BRAND_NAME}" text in gray with tiny "Patrocinado" label beneath

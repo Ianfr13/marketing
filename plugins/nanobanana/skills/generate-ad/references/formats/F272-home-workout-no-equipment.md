@@ -6,41 +6,109 @@ category: Saúde
 subcategory: Home Fitness & Bodyweight
 industry: health
 ad_type: static
-angles: [conveniencia, acessibilidade, sem-desculpa, bodyweight, lar-como-academia]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- conveniencia
+- acessibilidade
+- sem-desculpa
+- bodyweight
+- lar-como-academia
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, app-install, conversao-direta, retargeting-warm]
-avoid_for: [premium-gym-equipment, b2b-enterprise, audiência-já-treina-academia]
-event_tags: [january-reset, new-year, back-to-routine, stay-at-home]
-
+best_for:
+- lead-gen
+- app-install
+- conversao-direta
+- retargeting-warm
+avoid_for:
+- premium-gym-equipment
+- b2b-enterprise
+- audiência-já-treina-academia
+event_tags:
+- january-reset
+- new-year
+- back-to-routine
+- stay-at-home
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_square,  name: "Taboola Feed Square",   aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "16:9 — grid de exercícios vertical não adapta wide" }
-    - { id: taboola_midarticle,     reason: "16:9 — idem" }
-    - { id: yt_masthead,            reason: "16:9 — layout pessoa + 4 poses não cabe em banner wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para grid + texto" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop — pose de exercício perde nitidez" }
+  - id: taboola_feed_thumbnail
+    reason: 16:9 — grid de exercícios vertical não adapta wide
+  - id: taboola_midarticle
+    reason: 16:9 — idem
+  - id: yt_masthead
+    reason: 16:9 — layout pessoa + 4 poses não cabe em banner wide
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para grid + texto
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — pose de exercício perde nitidez
+template_color_defaults:
+  BG_PRIMARY: '#F5F2ED'
+  TEXT_PRIMARY: '#1F2937'
+  CTA_BG: '#F97316'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Home Workout / No Equipment
@@ -100,12 +168,12 @@ Anúncio estático que promete treino em casa sem equipamentos — peso corporal
 Create a relatable home-workout ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: warm off-white home-interior #F5F2ED with subtle hint of living room details in bokeh background (soft sofa outline, indoor plant, warm lamp), natural morning window light
-- Top (15% height): headline "{HEADLINE}" in Inter Bold lowercase, dark charcoal #1F2937, two lines maximum
+- Background: warm off-white home-interior {BG_PRIMARY} with subtle hint of living room details in bokeh background (soft sofa outline, indoor plant, warm lamp), natural morning window light
+- Top (15% height): headline "{HEADLINE}" in Inter Bold lowercase, dark charcoal {TEXT_PRIMARY}, two lines maximum
 - Left-center (50% width): photorealistic image of {HERO_SUBJECT} performing {HERO_EXERCISE} in their living room, natural morning window light from the right at 5500K, relaxed authentic posture, "real person at home" aesthetic, not studio-polished
 - Right-center (40% width): 2×2 grid of small square thumbnail images showing four other bodyweight exercises — "{EXERCISE_1}", "{EXERCISE_2}", "{EXERCISE_3}", "{EXERCISE_4}" — each thumbnail with short uppercase caption label in Inter Medium tracked
 - Center overlay or corner badge: big tabular display number "{SESSION_MINUTES} MIN" in Inter ExtraBold, with secondary label "0 EQUIPAMENTOS" beneath
-- Bottom (15% height): full-width rounded CTA button in coral orange #F97316 with white Inter Bold uppercase text "{CTA_TEXT}"
+- Bottom (15% height): full-width rounded CTA button in {CTA_BG} with white Inter Bold uppercase text "{CTA_TEXT}"
 
 STYLE:
 - Authentic Instagram home-workout aesthetic, real-person-at-home feel

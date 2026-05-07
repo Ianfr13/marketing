@@ -6,42 +6,109 @@ category: Educação
 subcategory: EdTech, Courses & Coaching
 industry: education
 ad_type: static
-angles: [comunidade, pertencimento, diferencial-de-produto, prova-social]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- comunidade
+- pertencimento
+- diferencial-de-produto
+- prova-social
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, objection-handling, retention, trust-building]
-avoid_for: [cold-audience-ampla, produto-fisico-puro, impulse-buy]
-event_tags: [launch, evergreen, cohort-open]
-
+best_for:
+- conversao-direta
+- objection-handling
+- retention
+- trust-building
+avoid_for:
+- cold-audience-ampla
+- produto-fisico-puro
+- impulse-buy
+event_tags:
+- launch
+- evergreen
+- cohort-open
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
-    - { id: taboola_feed_square, name: "Taboola Feed Square",    aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "16:9 — mockup de chat + avatars não acomoda em wide thumb" }
-    - { id: taboola_midarticle,     reason: "16:9 — layout retrato perde hierarquia" }
-    - { id: yt_masthead,            reason: "16:9 — avatars grid não escala" }
-    - { id: gdn_leaderboard,        reason: "728x90 — mockup + participantes ilegíveis" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — avatars e bolhas de fala ilegíveis" }
+  - id: taboola_feed_thumbnail
+    reason: 16:9 — mockup de chat + avatars não acomoda em wide thumb
+  - id: taboola_midarticle
+    reason: 16:9 — layout retrato perde hierarquia
+  - id: yt_masthead
+    reason: 16:9 — avatars grid não escala
+  - id: gdn_leaderboard
+    reason: 728x90 — mockup + participantes ilegíveis
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — avatars e bolhas de fala ilegíveis
+template_color_defaults:
+  CTA_BG: '#FFD60A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Group / Community Access
@@ -113,7 +180,7 @@ COMPOSITION (horizontal layout):
 - Right 58% upper area: horizontal stack of 6 circular member avatars with 5-10px overlap (stack-effect), diverse people 45-65 years old, followed by label "+{REMAINING_MEMBERS} outros" in white Inter SemiBold
 - Right 58% middle: large member counter "{MEMBER_COUNT}" in Montserrat Black condensed 72-90pt white + small label "MEMBROS ATIVOS" below
 - Right 58% lower: 2 benefit bullets "{BENEFIT_1}" and "{BENEFIT_2}" with small yellow check icons, Inter SemiBold 20-24pt white
-- Bottom strip: full-width yellow #FFD60A rectangular CTA button with black bold uppercase text "{CTA_TEXT}"
+- Bottom strip: full-width {CTA_BG} rectangular CTA button with black bold uppercase text "{CTA_TEXT}"
 - Bottom-left: small course logo at 8% width
 
 STYLE:

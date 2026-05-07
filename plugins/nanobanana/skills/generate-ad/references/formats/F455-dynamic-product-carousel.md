@@ -6,42 +6,104 @@ category: E-Commerce & DTC
 subcategory: Retargeting & Recovery
 industry: multi
 ad_type: static
-angles: [retargeting, personalizacao, dinamico, sortimento]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- retargeting
+- personalizacao
+- dinamico
+- sortimento
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [retargeting, dynamic-product-ads, cart-recovery, cross-sell]
-avoid_for: [cold-audience, single-sku, brand-awareness]
-event_tags: [dpa, retargeting-dynamic, catalog-sales]
-
+best_for:
+- retargeting
+- dynamic-product-ads
+- cart-recovery
+- cross-sell
+avoid_for:
+- cold-audience
+- single-sku
+- brand-awareness
+event_tags:
+- dpa
+- retargeting-dynamic
+- catalog-sales
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: ig_reels_cover,        reason: "Cover de Reels estática — DPA é mult-card" }
-    - { id: yt_shorts_cover,       reason: "Short cover single-image — não suporta carousel" }
-    - { id: taboola_feed_thumbnail, reason: "Native — multi-product display reprovado" }
-    - { id: taboola_feed_square,    reason: "Native — UI de catálogo fere tom editorial" }
-    - { id: taboola_midarticle,     reason: "Native — catalog sales não se encaixa" }
-    - { id: yt_masthead,            reason: "16:9 — carrossel vertical quebra em masthead" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para carrossel" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — cards do carrossel ilegíveis" }
+  - id: ig_reels_cover
+    reason: Cover de Reels estática — DPA é mult-card
+  - id: yt_shorts_cover
+    reason: Short cover single-image — não suporta carousel
+  - id: taboola_feed_thumbnail
+    reason: Native — multi-product display reprovado
+  - id: taboola_feed_square
+    reason: Native — UI de catálogo fere tom editorial
+  - id: taboola_midarticle
+    reason: Native — catalog sales não se encaixa
+  - id: yt_masthead
+    reason: 16:9 — carrossel vertical quebra em masthead
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para carrossel
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — cards do carrossel ilegíveis
+template_color_defaults:
+  BG_PRIMARY: '#FFFFFF'
+  TEXT_MUTED: '#9CA3AF'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Dynamic Product Carousel
@@ -104,11 +166,11 @@ Ad card estático que serve como **template/visual de cada slide** do formato DP
 Create a clean Dynamic Product Ad card template in {ASPECT_RATIO} aspect ratio for {BRAND_NAME}.
 
 COMPOSITION (card-style e-commerce layout):
-- Background: pure white #FFFFFF with very subtle 2% grain, no banding, no decorative elements — this is a product card template
+- Background: {BG_PRIMARY} with very subtle 2% grain, no banding, no decorative elements — this is a product card template
 - Top-left corner: small rectangular {TAG_COLOR} badge with white Inter Bold uppercase text "{DYNAMIC_TAG}" (e.g. "20% OFF" / "FRETE GRÁTIS" / "NOVO")
 - Center-upper: photorealistic product shot of {PRODUCT_HERO_VISUAL}, clean consistent e-commerce lighting with soft key light at 45 degrees top-left, subtle drop shadow beneath (20px blur, 15% opacity), product occupying approximately 55-60% of the card, centered and frontal
 - Below product: product name "{PRODUCT_NAME}" in Inter SemiBold black, 2 lines max with truncation ellipsis
-- Just below name: horizontal price row — old price "{CURRENCY_SYMBOL}{OLD_PRICE}" in Inter Medium gray #9CA3AF with diagonal strike-through, followed by new price "{CURRENCY_SYMBOL}{NEW_PRICE}" in Inter Bold black 32pt
+- Just below name: horizontal price row — old price "{CURRENCY_SYMBOL}{OLD_PRICE}" in Inter {TEXT_MUTED} with diagonal strike-through, followed by new price "{CURRENCY_SYMBOL}{NEW_PRICE}" in Inter Bold black 32pt
 - Optional below price: tiny star-rating row "★★★★★ {RATING}" in Inter Medium gray
 - Bottom center: solid black CTA button with white Inter Bold text "{CTA_TEXT}", full-width with 40px side margins
 

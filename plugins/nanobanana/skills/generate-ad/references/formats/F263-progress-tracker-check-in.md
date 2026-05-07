@@ -6,41 +6,111 @@ category: Saúde
 subcategory: Fitness & Wellness Tracking
 industry: health
 ad_type: static
-angles: [accountability, progresso, transformacao, dados-pessoais, habito]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- accountability
+- progresso
+- transformacao
+- dados-pessoais
+- habito
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [app-install, retencao, conversao-direta, engajamento-feature]
-avoid_for: [premium-luxo, b2b-enterprise, cold-audience]
-event_tags: [new-year, back-to-gym, summer-body, january-reset]
-
+best_for:
+- app-install
+- retencao
+- conversao-direta
+- engajamento-feature
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- cold-audience
+event_tags:
+- new-year
+- back-to-gym
+- summer-body
+- january-reset
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — mockup de app parece promocional, viola diretrizes editoriais" }
-    - { id: taboola_feed_square,    reason: "Native — CTA direto em feature de produto não passa como content" }
-    - { id: taboola_midarticle,     reason: "Native — densidade de dados do tracker não funciona em mid-article" }
-    - { id: yt_masthead,            reason: "16:9 — layout vertical do tracker quebra em wide, usar variante F264" }
-    - { id: gdn_leaderboard,        reason: "728x90 — estreito demais para UI mockup + dados" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível ler métricas do tracker" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res desktop — mockup de tela do app perde nitidez" }
+  - id: taboola_feed_thumbnail
+    reason: Native — mockup de app parece promocional, viola diretrizes editoriais
+  - id: taboola_feed_square
+    reason: Native — CTA direto em feature de produto não passa como content
+  - id: taboola_midarticle
+    reason: Native — densidade de dados do tracker não funciona em mid-article
+  - id: yt_masthead
+    reason: 16:9 — layout vertical do tracker quebra em wide, usar variante F264
+  - id: gdn_leaderboard
+    reason: 728x90 — estreito demais para UI mockup + dados
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível ler métricas do tracker
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res desktop — mockup de tela do app perde nitidez
+template_color_defaults:
+  BG_PRIMARY: '#F5F6F8'
+  TEXT_PRIMARY: '#111827'
+  ACCENT: '#10B981'
+  ACCENT_2: '#3B82F6'
+  ACCENT_3: '#FFFFFF'
+  BADGE_TEXT: '#FFFFFF'
+  CTA_BG: '#10B981'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Progress Tracker / Check-In
@@ -102,13 +172,13 @@ Anúncio estático que mostra um mockup de app (ou card de check-in) com métric
 Create a clean progress-tracking fitness app ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: solid off-white #F5F6F8 with very subtle radial gradient lighter at center, no heavy noise
-- Top-left area: headline "{HEADLINE}" in Inter Bold lowercase dark gray #111827, two lines maximum, clean typography
-- Left-center (45% width): photorealistic smartphone mockup tilted -8 degrees on Z-axis, screen showing the {PRODUCT_NAME} tracker interface with a large circular progress ring in bright green #10B981 at 70% completion, streak counter "{STREAK_DAYS} DAYS" below the ring in bold tabular numerals, a thin line chart ascending diagonally in blue #3B82F6
+- Background: {BG_PRIMARY} with very subtle radial gradient lighter at center, no heavy noise
+- Top-left area: headline "{HEADLINE}" in Inter Bold lowercase {TEXT_PRIMARY}, two lines maximum, clean typography
+- Left-center (45% width): photorealistic smartphone mockup tilted -8 degrees on Z-axis, screen showing the {PRODUCT_NAME} tracker interface with a large circular progress ring in {ACCENT} at 70% completion, streak counter "{STREAK_DAYS} DAYS" below the ring in bold tabular numerals, a thin line chart ascending diagonally in {ACCENT_2}
 - Device has soft ambient drop shadow directly beneath at 90 degrees, 40px blur, 15% opacity black, no hard reflections
-- Right-center (40% width): stack of 2 floating metric cards in pure white #FFFFFF with soft shadow, each showing a single big-number metric with small uppercase label — "-{WEIGHT_DELTA}KG" and "{WORKOUTS_COUNT} TREINOS"
-- Top-right of the phone screen: small circular badge rotated -5 degrees in green with white text "DIA {STREAK_DAYS}"
-- Bottom (15% height): full-width rounded-corner CTA button in green #10B981 with white Inter SemiBold text "{CTA_TEXT}"
+- Right-center (40% width): stack of 2 floating metric cards in {ACCENT_3} with soft shadow, each showing a single big-number metric with small uppercase label — "-{WEIGHT_DELTA}KG" and "{WORKOUTS_COUNT} TREINOS"
+- Top-right of the phone screen: small circular badge rotated -5 degrees in green with {BADGE_TEXT} text "DIA {STREAK_DAYS}"
+- Bottom (15% height): full-width rounded-corner CTA button in {CTA_BG} with white Inter SemiBold text "{CTA_TEXT}"
 
 STYLE:
 - Modern SaaS fitness app aesthetic, clean minimalist UI, iOS-style flat design

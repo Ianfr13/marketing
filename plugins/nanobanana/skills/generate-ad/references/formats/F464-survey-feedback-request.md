@@ -6,40 +6,106 @@ category: E-Commerce & DTC
 subcategory: Retargeting & Remarketing
 industry: multi
 ad_type: static
-angles: [voz-cliente, engajamento, relacionamento, prova-melhoria]
-funnel_stages: [bofu, pos-venda]
-audience_temp: [hot]
+angles:
+- voz-cliente
+- engajamento
+- relacionamento
+- prova-melhoria
+funnel_stages:
+- bofu
+- pos-venda
+audience_temp:
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [coleta-reviews, nps, melhoria-produto, engajamento-pos-compra]
-avoid_for: [cold-audience, aquisicao, funil-direto-venda]
-event_tags: [pos-compra, trimestral-nps]
-
+best_for:
+- coleta-reviews
+- nps
+- melhoria-produto
+- engajamento-pos-compra
+avoid_for:
+- cold-audience
+- aquisicao
+- funil-direto-venda
+event_tags:
+- pos-compra
+- trimestral-nps
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumbnail", aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumbnail
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: taboola_midarticle,     reason: "Pesquisa dentro de artigo confunde com conteúdo editorial" }
-    - { id: yt_masthead,            reason: "16:9 de alta visibilidade é caro demais para pesquisa de opinião" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para pergunta + escala" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res — escala/estrelas ficam ilegíveis" }
+  - id: taboola_midarticle
+    reason: Pesquisa dentro de artigo confunde com conteúdo editorial
+  - id: yt_masthead
+    reason: 16:9 de alta visibilidade é caro demais para pesquisa de opinião
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para pergunta + escala
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res — escala/estrelas ficam ilegíveis
+template_color_defaults:
+  BG_PRIMARY: '#FAFAFA'
+  BG_SECONDARY: '#EFF6FF'
+  ACCENT: '#1A1A2E'
+  TEXT_MUTED: '#374151'
+  ACCENT_2: '#FBBF24'
+  CTA_BG: '#2563EB'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Survey / Feedback Request
@@ -101,12 +167,12 @@ Anúncio estático pós-venda que pede feedback em formato de pergunta visual �
 Create a friendly post-purchase feedback request ad in {ASPECT_RATIO} aspect ratio.
 
 COMPOSITION (horizontal layout, conversational tone):
-- Background: warm off-white #FAFAFA or soft pale blue #EFF6FF, with 3% subtle grain, optional faint speech-bubble shapes at 5% opacity in corners
-- Top 10-20%: small label "{LABEL_TEXT}" in Inter Regular uppercase tracked, brand navy #1A1A2E
-- 20-40%: main question "{QUESTION}" in Montserrat Medium, dark gray #374151, left-aligned or centered, max two lines
-- 40-65%: visual scale depending on {SCALE_TYPE} — five large gold #FBBF24 stars evenly spaced, OR NPS 0-10 numbered buttons in a horizontal row, OR five emoji face scale (sad, meh, neutral, happy, love)
+- Background: {BG_PRIMARY} or {BG_SECONDARY}, with 3% subtle grain, optional faint speech-bubble shapes at 5% opacity in corners
+- Top 10-20%: small label "{LABEL_TEXT}" in Inter Regular uppercase tracked, brand {ACCENT}
+- 20-40%: main question "{QUESTION}" in Montserrat Medium, {TEXT_MUTED}, left-aligned or centered, max two lines
+- 40-65%: visual scale depending on {SCALE_TYPE} — five large {ACCENT_2} stars evenly spaced, OR NPS 0-10 numbered buttons in a horizontal row, OR five emoji face scale (sad, meh, neutral, happy, love)
 - 65-78%: supporting subtext "{SUPPORT_TEXT}" in Inter Regular gray and small incentive line "{INCENTIVE_LINE}" highlighted in brand blue
-- 78-90%: rectangular CTA button in brand blue #2563EB with white bold text "{CTA_TEXT}"
+- 78-90%: rectangular CTA button in brand {CTA_BG} with white bold text "{CTA_TEXT}"
 - Bottom 90-100%: tiny gray privacy note "{PRIVACY_NOTE}"
 
 STYLE:

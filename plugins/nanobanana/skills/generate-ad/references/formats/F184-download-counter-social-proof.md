@@ -6,42 +6,110 @@ category: Mobile Apps & Games
 subcategory: Social Proof & Momentum
 industry: tech
 ad_type: static
-angles: [prova-social, escala, fomo, tendencia]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- prova-social
+- escala
+- fomo
+- tendencia
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: false
 generation_steps: 1
-best_for: [app-install, social-proof-broad, authority-transfer, momentum-push]
-avoid_for: [nicho-pequeno-b2b, premium-luxo-exclusive, hot-retargeting-direct]
-event_tags: [milestone-downloads, trending, viral-push, launch-momentum]
-
+best_for:
+- app-install
+- social-proof-broad
+- authority-transfer
+- momentum-push
+avoid_for:
+- nicho-pequeno-b2b
+- premium-luxo-exclusive
+- hot-retargeting-direct
+event_tags:
+- milestone-downloads
+- trending
+- viral-push
+- launch-momentum
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: horizontal }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350" }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080", recommended: true }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
-    - { id: gdn_billboard,       name: "GDN Billboard",          aspect: "16:9", pixels: "970x250" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
+  - id: gdn_billboard
+    name: GDN Billboard
+    aspect: '16:9'
+    pixels: 970x250
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — número grande + app icon é ad-like" }
-    - { id: taboola_feed_square,    reason: "Native — promo editorial rejeitada" }
-    - { id: taboola_midarticle,     reason: "Native — editorial rejeita counter" }
-    - { id: gdn_leaderboard,        reason: "728x90 — número + ícone não cabem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: gdn_large_mobile,       reason: "320x100 — espaço insuficiente" }
-    - { id: fb_right_column,        reason: "Low-res — contador perde pixels" }
+  - id: taboola_feed_thumbnail
+    reason: Native — número grande + app icon é ad-like
+  - id: taboola_feed_square
+    reason: Native — promo editorial rejeitada
+  - id: taboola_midarticle
+    reason: Native — editorial rejeita counter
+  - id: gdn_leaderboard
+    reason: 728x90 — número + ícone não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: gdn_large_mobile
+    reason: 320x100 — espaço insuficiente
+  - id: fb_right_column
+    reason: Low-res — contador perde pixels
+template_color_defaults:
+  ACCENT: '#FFFFFF'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Download Counter / Social Proof
@@ -106,8 +174,8 @@ Create a Download Counter / Social Proof ad in {ASPECT_RATIO} aspect ratio for {
 
 COMPOSITION (counter-dominant layout):
 - Background: smooth duotone gradient from {BG_COLOR_1} to {BG_COLOR_2} at 135 degrees, 3% film grain, no banding
-- Top (8-18%): small uppercase label "{COUNTER_LABEL}" in Inter Medium with +6% tracking, color #FFFFFF 80% opacity, plus tiny app icon placeholder to its left at 48px size
-- Center (20-70%): massive counter "{COUNTER_VALUE}{COUNTER_SUFFIX}" in Inter Display Black ultra-bold at 200pt, color #FFFFFF or linear gradient from {ACCENT_1} to {ACCENT_2} at 135 degrees, tracking -1%, perfectly centered, subtle radial glow behind at 15% opacity in {ACCENT_1}
+- Top (8-18%): small uppercase label "{COUNTER_LABEL}" in Inter Medium with +6% tracking, color {ACCENT} 80% opacity, plus tiny app icon placeholder to its left at 48px size
+- Center (20-70%): massive counter "{COUNTER_VALUE}{COUNTER_SUFFIX}" in Inter Display Black ultra-bold at 200pt, color {ACCENT} or linear gradient from {ACCENT_1} to {ACCENT_2} at 135 degrees, tracking -1%, perfectly centered, subtle radial glow behind at 15% opacity in {ACCENT_1}
 - 72-82%: headline "{HEADLINE}" in Inter Bold 32pt, white, max 7 words, centered
 - 84-92%: solid pill CTA "{CTA_TEXT}" with {CTA_FILL_COLOR} background, bold uppercase white text
 - 93-100%: small availability "{AVAILABILITY}" in white 70% opacity centered

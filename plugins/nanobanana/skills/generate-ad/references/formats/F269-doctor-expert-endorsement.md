@@ -6,41 +6,113 @@ category: Saúde
 subcategory: Authority & Expert Endorsement
 industry: health
 ad_type: static
-angles: [autoridade, credibilidade, confianca, ceticismo-reduzido, social-proof-expert]
-funnel_stages: [mofu, bofu]
-audience_temp: [cold, warm]
+angles:
+- autoridade
+- credibilidade
+- confianca
+- ceticismo-reduzido
+- social-proof-expert
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [trust-building, conversao-direta, retargeting-cold, product-launch]
-avoid_for: [playful-fun, mass-market-low-price, b2b-enterprise]
-event_tags: [wellness-season, product-launch, scientific-breakthrough]
-
+best_for:
+- trust-building
+- conversao-direta
+- retargeting-cold
+- product-launch
+avoid_for:
+- playful-fun
+- mass-market-low-price
+- b2b-enterprise
+event_tags:
+- wellness-season
+- product-launch
+- scientific-breakthrough
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_square,  name: "Taboola Feed Square",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: taboola_midarticle,   name: "Taboola Mid-Article",   aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumbnail", aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_midarticle
+    name: Taboola Mid-Article
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumbnail
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: yt_masthead,         reason: "16:9 suportado em Taboola mas masthead pede hierarquia menos editorial" }
-    - { id: gdn_leaderboard,     reason: "728x90 — rosto + texto + credenciais não cabem" }
-    - { id: gdn_mobile_banner,   reason: "320x50 — credenciais ilegíveis" }
-    - { id: gdn_large_mobile,    reason: "320x100 — idem" }
-    - { id: fb_right_column,     reason: "Low-res desktop — foto do especialista perde nitidez" }
+  - id: yt_masthead
+    reason: 16:9 suportado em Taboola mas masthead pede hierarquia menos editorial
+  - id: gdn_leaderboard
+    reason: 728x90 — rosto + texto + credenciais não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — credenciais ilegíveis
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — foto do especialista perde nitidez
+template_color_defaults:
+  BG_PRIMARY: '#F5F5F7'
+  TEXT_MUTED: '#2563EB'
+  BORDER: '#111827'
+  CTA_BG: '#111827'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Doctor/Expert Endorsement
@@ -104,12 +176,12 @@ Anúncio estático com foto de especialista (médico, nutricionista, fisioterape
 Create an editorial-style expert endorsement ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: clean clinical off-white #F5F5F7 with very subtle texture, professional medical aesthetic
-- Top (18% height): large decorative opening quote mark in muted blue #2563EB at 40% opacity on the left, with beginning of the endorsement quote flowing in serif italic
+- Background: clean clinical {BG_PRIMARY} with very subtle texture, professional medical aesthetic
+- Top (18% height): large decorative opening quote mark in {TEXT_MUTED} at 40% opacity on the left, with beginning of the endorsement quote flowing in serif italic
 - Left-center (50% width): photorealistic waist-up portrait of {EXPERT_PROFILE}, wearing {EXPERT_WARDROBE}, warm professional editorial lighting with key light from top-left at 45 degrees soft box, gentle fill, subtle rim light, sharp focus on eyes, slight bokeh background showing a blurred medical office with bookshelf and framed diploma
-- Right-center (45% width): full endorsement quote "{QUOTE_TEXT}" in Merriweather or Lora serif italic lowercase, 3-5 lines, dark charcoal #111827, generous line-height; below the quote a thin horizontal separator line; below that the expert name "{EXPERT_NAME}" in Inter Bold, and below that the credentials "{EXPERT_CREDENTIALS}" in Inter Medium uppercase letter-spaced tracking wide in blue-gray
+- Right-center (45% width): full endorsement quote "{QUOTE_TEXT}" in Merriweather or Lora serif italic lowercase, 3-5 lines, dark charcoal {BORDER}, generous line-height; below the quote a thin horizontal separator line; below that the expert name "{EXPERT_NAME}" in Inter Bold, and below that the credentials "{EXPERT_CREDENTIALS}" in Inter Medium uppercase letter-spaced tracking wide in blue-gray
 - Top-right corner (optional): small discreet circular logo badge of the affiliated institution at 60% opacity
-- Bottom (15% height): full-width rounded CTA button in dark charcoal #111827 with white Inter SemiBold uppercase text "{CTA_TEXT}"
+- Bottom (15% height): full-width rounded CTA button in dark charcoal {CTA_BG} with white Inter SemiBold uppercase text "{CTA_TEXT}"
 
 STYLE:
 - Editorial medical-journal aesthetic, serious professional credibility

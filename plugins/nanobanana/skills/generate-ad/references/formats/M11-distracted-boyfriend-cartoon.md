@@ -6,39 +6,93 @@ category: Meme & Native Social
 subcategory: FOMO Meme
 industry: multi
 ad_type: meme-static
-angles: [fomo, attention-shift, switch, humor]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- fomo
+- attention-shift
+- switch
+- humor
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [switch-marketing, fomo, engagement, scroll-stop]
-avoid_for: [premium-luxo, b2b-enterprise]
+best_for:
+- switch-marketing
+- fomo
+- engagement
+- scroll-stop
+avoid_for:
+- premium-luxo
+- b2b-enterprise
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: horizontal }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,        name: "Instagram Feed",       aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,     name: "Instagram Stories",    aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover, name: "Instagram Reels Cover",aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,     name: "Instagram Explore",    aspect: "1:1",  pixels: "1080x1080", recommended: true }
-    - { id: fb_feed,        name: "Facebook Feed",        aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,     name: "Facebook Stories",     aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — meme viola editorial" }
-    - { id: taboola_feed_square,    reason: "Native" }
-    - { id: taboola_midarticle,     reason: "Native" }
-    - { id: fb_right_column,        reason: "Low-res — 3 figuras ilegíveis" }
-    - { id: gdn_leaderboard,        reason: "728x90 — 3 figuras não cabem com labels" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: yt_masthead,            reason: "16:9 — labels em cima das cabeças ficam micro" }
+  - id: taboola_feed_thumbnail
+    reason: Native — meme viola editorial
+  - id: taboola_feed_square
+    reason: Native
+  - id: taboola_midarticle
+    reason: Native
+  - id: fb_right_column
+    reason: Low-res — 3 figuras ilegíveis
+  - id: gdn_leaderboard
+    reason: 728x90 — 3 figuras não cabem com labels
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: yt_masthead
+    reason: 16:9 — labels em cima das cabeças ficam micro
+template_color_defaults:
+  BG_PRIMARY: '#B4B4B4'
+  BG_SECONDARY: '#94A3B8'
+  BORDER: '#FFD60A'
 ---
 
 # Distracted Boyfriend (Cartoon)
@@ -94,21 +148,21 @@ Meme estático em formato Distracted Boyfriend ilustrado. Três figuras caminhan
 ### Base (aspect 1:1 e 4:5)
 
 ```nano-banana-template
-Create a cartoon Distracted Boyfriend meme in {ASPECT_RATIO} aspect ratio. Desaturated city street background — flat grey sidewalk #B4B4B4, muted blue-grey buildings #94A3B8, no specific detail, slight depth blur.
+Create a cartoon Distracted Boyfriend meme in {ASPECT_RATIO} aspect ratio. Desaturated city street background — flat grey sidewalk {BG_PRIMARY}, muted blue-grey buildings {BG_SECONDARY}, no specific detail, slight depth blur.
 
 THREE FIGURES walking side by side on the sidewalk (left to right):
 
 LEFT FIGURE (the new interest — your product represented):
 - Cartoon illustration of a woman in a vibrant {NEW_DRESS_COLOR} dress, confident walk, subtle smile, oblivious. Bold black 3px outlines, flat cartoon colors with SATURATED palette (stands out from desaturated background).
-- Above her head: rectangular yellow banner label #FFD60A with 3px black border, containing bold black Arial Black caps text "{LEFT_LABEL}" (max 6 words). This is the product/new option.
+- Above her head: rectangular yellow banner label {BORDER} with 3px black border, containing bold black Arial Black caps text "{LEFT_LABEL}" (max 6 words). This is the product/new option.
 
 CENTER FIGURE (the boyfriend — the customer):
 - Cartoon illustration of a man in a red and blue plaid shirt, blue jeans, turning his head dramatically over his shoulder to look back LEFT at the first woman, fascinated expression, mouth slightly open. His girlfriend is to his RIGHT but he's looking away from her.
-- Above his head: rectangular yellow banner label #FFD60A with 3px black border, containing bold black Arial Black caps text "{CENTER_LABEL}" (max 6 words). This is the customer / audience.
+- Above his head: rectangular yellow banner label {BORDER} with 3px black border, containing bold black Arial Black caps text "{CENTER_LABEL}" (max 6 words). This is the customer / audience.
 
 RIGHT FIGURE (the girlfriend — the competitor/old way):
 - Cartoon illustration of a woman in a white or light blue top, hair tied, looking at the boyfriend with an indignant/offended expression, arms crossed or reaching toward him.
-- Above her head: rectangular yellow banner label #FFD60A with 3px black border, containing bold black Arial Black caps text "{RIGHT_LABEL}" (max 6 words). This is the competitor / old way.
+- Above her head: rectangular yellow banner label {BORDER} with 3px black border, containing bold black Arial Black caps text "{RIGHT_LABEL}" (max 6 words). This is the competitor / old way.
 
 STYLE:
 - Pure cartoon illustration, NOT photorealistic. Bold outlines, flat cartoon colors.

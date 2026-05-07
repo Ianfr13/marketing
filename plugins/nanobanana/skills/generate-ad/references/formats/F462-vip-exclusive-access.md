@@ -6,40 +6,104 @@ category: E-Commerce & DTC
 subcategory: Retargeting & Remarketing
 industry: multi
 ad_type: static
-angles: [exclusividade, status, recompensa-lealdade, acesso-antecipado]
-funnel_stages: [bofu]
-audience_temp: [warm, hot]
+angles:
+- exclusividade
+- status
+- recompensa-lealdade
+- acesso-antecipado
+funnel_stages:
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: false
 generation_steps: 1
-best_for: [fidelizacao, reativacao-premium, pre-lancamento, clientes-recorrentes]
-avoid_for: [cold-audience, liquidacao-massa, funil-aquisicao]
-event_tags: [pre-launch, black-card, early-access]
-
+best_for:
+- fidelizacao
+- reativacao-premium
+- pre-lancamento
+- clientes-recorrentes
+avoid_for:
+- cold-audience
+- liquidacao-massa
+- funil-aquisicao
+event_tags:
+- pre-launch
+- black-card
+- early-access
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — estética premium-exclusiva destoa do feed editorial" }
-    - { id: taboola_midarticle,     reason: "Native — selo VIP é lido como spam" }
-    - { id: yt_masthead,            reason: "16:9 — composição é vertical-first por causa do cartão" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem altura para cartão VIP" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res — detalhes metalizados do cartão se perdem" }
+  - id: taboola_feed_thumbnail
+    reason: Native — estética premium-exclusiva destoa do feed editorial
+  - id: taboola_midarticle
+    reason: Native — selo VIP é lido como spam
+  - id: yt_masthead
+    reason: 16:9 — composição é vertical-first por causa do cartão
+  - id: gdn_leaderboard
+    reason: 728x90 — sem altura para cartão VIP
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res — detalhes metalizados do cartão se perdem
+template_color_defaults:
+  BG_PRIMARY: '#0A0A0A'
+  BG_SECONDARY: '#1F1F1F'
+  TEXT_PRIMARY: '#F5F5F5'
+  TEXT_MUTED: '#9CA3AF'
+  CTA_BG: '#D4AF37'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # VIP / Exclusive Access
@@ -100,12 +164,12 @@ Anúncio estático premium que concede acesso antecipado ou exclusivo a um grupo
 Create a premium VIP exclusive access ad in {ASPECT_RATIO} aspect ratio.
 
 COMPOSITION (horizontal layout, luxury boutique aesthetic):
-- Background: deep charcoal black #0A0A0A with subtle radial gradient to #1F1F1F at center, very fine 2% film grain, subtle radial vignette darker at edges
+- Background: deep charcoal {BG_PRIMARY} with subtle radial gradient to {BG_SECONDARY} at center, very fine 2% film grain, subtle radial vignette darker at edges
 - Top 15%: small circular gold foil emblem reading "{EMBLEM_TEXT}" with thin metallic border, subtle specular shimmer on the gold
-- 15-35%: headline "{HEADLINE}" in large display serif (Didot / Bodoni style), off-white #F5F5F5, wide letter tracking, elegant kerning, centered
+- 15-35%: headline "{HEADLINE}" in large display serif (Didot / Bodoni style), {TEXT_PRIMARY}, wide letter tracking, elegant kerning, centered
 - 35-65%: photorealistic hero of {PRODUCT_HERO_VISUAL} lit with dramatic rim light gold-tinted 135 degrees behind subject, low frontal fill, deep shadows, pristine specular highlights, subject slightly tilted for dynamism, rich drop shadow beneath at 90 degrees 60% opacity 40px blur
-- 65-80%: subheadline "{SUBHEADLINE}" in Inter Regular uppercase wide tracking, platinum gray #9CA3AF
-- 80-92%: rectangular CTA button with thin gold #D4AF37 border, transparent fill, white text "{CTA_TEXT}" in Montserrat Medium uppercase
+- 65-80%: subheadline "{SUBHEADLINE}" in Inter Regular uppercase wide tracking, platinum {TEXT_MUTED}
+- 80-92%: rectangular CTA button with thin {CTA_BG} border, transparent fill, white text "{CTA_TEXT}" in Montserrat Medium uppercase
 - Bottom 92-100%: tiny serif italic gold text "{FOOTER_NOTE}"
 
 STYLE:

@@ -6,42 +6,112 @@ category: Launches & Crowdfunding
 subcategory: Beta & Co-Creation
 industry: multi
 ad_type: static
-angles: [co-criacao, exclusividade, participacao, feedback-loop]
-funnel_stages: [tofu, mofu]
-audience_temp: [warm, hot]
+angles:
+- co-criacao
+- exclusividade
+- participacao
+- feedback-loop
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, community-building, pre-launch, loyalty-activation]
-avoid_for: [cold-audience-impulse, flash-sale, commodity]
-event_tags: [launch, beta, co-creation, closed-test]
-
+best_for:
+- lead-gen
+- community-building
+- pre-launch
+- loyalty-activation
+avoid_for:
+- cold-audience-impulse
+- flash-sale
+- commodity
+event_tags:
+- launch
+- beta
+- co-creation
+- closed-test
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — tag BETA parece promoção de tech startup" }
-    - { id: taboola_feed_square,    reason: "Native — overlay de formulário parece lead-gen" }
-    - { id: taboola_midarticle,     reason: "Native — convite para teste viola diretriz editorial" }
-    - { id: yt_masthead,            reason: "Vertical-first, wide corta o produto + formulário" }
-    - { id: gdn_leaderboard,        reason: "728x90 — tag BETA + produto + CTA não lêem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res perde tag BETA e instruções de inscrição" }
-    - { id: fb_marketplace,         reason: "Marketplace espera ativo comercial concluído, não beta" }
+  - id: taboola_feed_thumbnail
+    reason: Native — tag BETA parece promoção de tech startup
+  - id: taboola_feed_square
+    reason: Native — overlay de formulário parece lead-gen
+  - id: taboola_midarticle
+    reason: Native — convite para teste viola diretriz editorial
+  - id: yt_masthead
+    reason: Vertical-first, wide corta o produto + formulário
+  - id: gdn_leaderboard
+    reason: 728x90 — tag BETA + produto + CTA não lêem
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res perde tag BETA e instruções de inscrição
+  - id: fb_marketplace
+    reason: Marketplace espera ativo comercial concluído, não beta
+template_color_defaults:
+  BG_PRIMARY: '#F9FAFB'
+  BG_SECONDARY: '#0F172A'
+  BG_PRIMARY_2: '#1D4ED8'
+  BG_SECONDARY_2: '#10B981'
+  TEXT_PRIMARY: '#0F172A'
+  TEXT_MUTED: '#9CA3AF'
+  CTA_BG: '#111111'
+  CTA_TEXT: '#1D4ED8'
 ---
 
 # Beta Tester / Product Feedback
@@ -106,15 +176,15 @@ Anúncio estático convidando a audiência a participar de um programa de testes
 Create a lab/tech-aesthetic Beta Tester recruitment ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}, with the visual language of a closed product test invitation.
 
 COMPOSITION (horizontal layout):
-- Background: {BACKGROUND_TONE} (clean off-white #F9FAFB OR deep tech navy #0F172A) with subtle 5% opacity technical grid (thin lines every 40px), 3% film grain
-- Top 8%: thin solid bar in electric blue #1D4ED8 or terminal green #10B981 with "BETA — ACESSO FECHADO" in JetBrains Mono Bold uppercase, white text, letter-spacing +100
+- Background: {BACKGROUND_TONE} (clean {BG_PRIMARY} OR deep tech {BG_SECONDARY}) with subtle 5% opacity technical grid (thin lines every 40px), 3% film grain
+- Top 8%: thin solid bar in electric {BG_PRIMARY_2} or terminal {BG_SECONDARY_2} with "BETA — ACESSO FECHADO" in JetBrains Mono Bold uppercase, white text, letter-spacing +100
 - Left 10-55% width, 15-70% height: photorealistic hero of {PRODUCT_HERO_VISUAL} with clean editorial-technical lighting (45 degrees key from upper-left, soft fill, short precise drop shadow), accompanied by 2-3 thin gray technical callout lines pointing to features, each with tiny DM Mono labels like "{FEATURE_LABEL_1}", "{FEATURE_LABEL_2}"
 - Right 55-90% width, 20-60% height: stacked text block —
-  - Headline "{HEADLINE}" in Inter SemiBold, dark graphite #0F172A or white, inviting tone
+  - Headline "{HEADLINE}" in Inter SemiBold, dark graphite {TEXT_PRIMARY} or white, inviting tone
   - Small subhead "Você ganha:" in DM Mono uppercase
   - Three benefit lines with minimalist check marks: "✓ {BENEFIT_1}", "✓ {BENEFIT_2}", "✓ {BENEFIT_3}"
-- Bottom middle 60-80%: simulated minimalist form visual — two or three thin outlined rectangles labeled "email", "nome", "@instagram" in Inter Regular gray #9CA3AF, representing application fields (not functional, just visual cue)
-- Bottom 8%: solid rectangular CTA button in black #111111 or blue #1D4ED8, white text "{CTA_TEXT}"
+- Bottom middle 60-80%: simulated minimalist form visual — two or three thin outlined rectangles labeled "email", "nome", "@instagram" in Inter Regular {TEXT_MUTED}, representing application fields (not functional, just visual cue)
+- Bottom 8%: solid rectangular CTA button in {CTA_BG} or {CTA_TEXT}, white text "{CTA_TEXT}"
 - Very bottom: tiny mono line "{CANDIDATE_COUNTER}" (e.g. "87 / 500 candidatos inscritos • seleção em 7 dias")
 
 STYLE:

@@ -6,42 +6,117 @@ category: Educação
 subcategory: EdTech, Courses & Coaching
 industry: education
 ad_type: static
-angles: [objection-handling, educativo, quebra-duvida, trust-building]
-funnel_stages: [mofu]
-audience_temp: [warm]
+angles:
+- objection-handling
+- educativo
+- quebra-duvida
+- trust-building
+funnel_stages:
+- mofu
+audience_temp:
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [retargeting, objection-handling, trust-building, lead-nurture]
-avoid_for: [cold-audience, impulse-buy, hard-sell-flash]
-event_tags: [launch, evergreen, cohort-open, reengagement]
-
+best_for:
+- retargeting
+- objection-handling
+- trust-building
+- lead-nurture
+avoid_for:
+- cold-audience
+- impulse-buy
+- hard-sell-flash
+event_tags:
+- launch
+- evergreen
+- cohort-open
+- reengagement
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
-    - { id: taboola_feed_square, name: "Taboola Feed Square",    aspect: "1:1",  pixels: "1080x1080" }
-    - { id: taboola_midarticle,  name: "Taboola Midarticle",     aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_midarticle
+    name: Taboola Midarticle
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "16:9 — FAQ vertical não acomoda em wide thumbnail" }
-    - { id: yt_masthead,            reason: "16:9 — lista de perguntas perde hierarquia em wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — texto longo ilegível em slim" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para Q&A" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — pergunta+resposta ilegíveis" }
+  - id: taboola_feed_thumbnail
+    reason: 16:9 — FAQ vertical não acomoda em wide thumbnail
+  - id: yt_masthead
+    reason: 16:9 — lista de perguntas perde hierarquia em wide
+  - id: gdn_leaderboard
+    reason: 728x90 — texto longo ilegível em slim
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para Q&A
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — pergunta+resposta ilegíveis
+template_color_defaults:
+  BG_PRIMARY: '#F8F9FA'
+  TEXT_PRIMARY: '#1A1A2E'
+  BORDER: '#FFFFFF'
+  BORDER_2: '#E5E7EB'
+  BADGE_BG: '#DBEAFE'
+  BADGE_TEXT: '#D1FAE5'
+  BADGE_TEXT_2: '#475569'
+  CTA_BG: '#E94560'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # FAQ / Common Questions
@@ -102,12 +177,12 @@ Anúncio estático que lista 3 perguntas frequentes (com resposta curta) sobre o
 Create a clean editorial FAQ / Common Questions ad in {ASPECT_RATIO} aspect ratio for {COURSE_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: soft off-white #F8F9FA with 3% film grain, optional faint giant question mark watermark at 5% opacity in the corner
-- Top: headline "{AD_HEADLINE}" in graphite #1A1A2E bold uppercase Montserrat Bold, 2 lines max
-- Center area: 3 stacked white #FFFFFF Q&A cards, each card with rounded corners, thin #E5E7EB border, subtle elevation shadow 0 4px 12px rgba(0,0,0,0.06)
-  - Card structure: small circular light-blue #DBEAFE badge with dark navy "?" icon on the left, followed by question text "{QUESTION_N}" in Inter Bold 24-28pt uppercase graphite, then below the question a small circular light-green #D1FAE5 badge with green "✓" icon and answer text "{ANSWER_N}" in Inter Regular 20-24pt medium gray #475569
+- Background: {BG_PRIMARY} with 3% film grain, optional faint giant question mark watermark at 5% opacity in the corner
+- Top: headline "{AD_HEADLINE}" in graphite {TEXT_PRIMARY} bold uppercase Montserrat Bold, 2 lines max
+- Center area: 3 stacked {BORDER} Q&A cards, each card with rounded corners, thin {BORDER_2} border, subtle elevation shadow 0 4px 12px rgba(0,0,0,0.06)
+ - Card structure: small circular {BADGE_BG} badge with dark navy "?" icon on the left, followed by question text "{QUESTION_N}" in Inter Bold 24-28pt uppercase graphite, then below the question a small circular {BADGE_TEXT} badge with green "✓" icon and answer text "{ANSWER_N}" in Inter Regular 20-24pt {BADGE_TEXT_2}
 - Micro-link below cards: "{MORE_LINK_TEXT}" like "veja todas as dúvidas na landing" in Inter SemiBold small coral
-- Bottom strip: full-width coral #E94560 rectangular CTA button with white bold uppercase text "{CTA_TEXT}"
+- Bottom strip: full-width {CTA_BG} rectangular CTA button with white bold uppercase text "{CTA_TEXT}"
 - Bottom-left: small course logo at 8% width
 
 STYLE:

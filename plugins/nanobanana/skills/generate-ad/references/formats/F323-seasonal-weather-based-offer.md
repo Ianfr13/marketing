@@ -6,41 +6,106 @@ category: E-Commerce & DTC
 subcategory: Contextual Relevance
 industry: multi
 ad_type: static
-angles: [relevancia, contexto, sazonalidade, urgencia-climatica]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- relevancia
+- contexto
+- sazonalidade
+- urgencia-climatica
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, retargeting, seasonal-push, geo-targeted]
-avoid_for: [produto-perene-sem-apelo-climatico, cold-audience-sem-contexto]
-event_tags: [verao, inverno, chuva, calor-extremo, onda-frio, volta-as-aulas]
-
+best_for:
+- conversao-direta
+- retargeting
+- seasonal-push
+- geo-targeted
+avoid_for:
+- produto-perene-sem-apelo-climatico
+- cold-audience-sem-contexto
+event_tags:
+- verao
+- inverno
+- chuva
+- calor-extremo
+- onda-frio
+- volta-as-aulas
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — call-out promocional sazonal viola tom editorial" }
-    - { id: taboola_feed_square,    reason: "Native — CTA na imagem é reprovado" }
-    - { id: taboola_midarticle,     reason: "Native — visual agressivo de sazonalidade destoa de conteúdo" }
-    - { id: yt_masthead,            reason: "16:9 quebra hierarquia vertical do contexto climático" }
-    - { id: gdn_leaderboard,        reason: "728x90 estreito demais para cena climática + oferta" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para contexto visual" }
-    - { id: gdn_large_mobile,       reason: "320x100 — mesma limitação" }
+  - id: taboola_feed_thumbnail
+    reason: Native — call-out promocional sazonal viola tom editorial
+  - id: taboola_feed_square
+    reason: Native — CTA na imagem é reprovado
+  - id: taboola_midarticle
+    reason: Native — visual agressivo de sazonalidade destoa de conteúdo
+  - id: yt_masthead
+    reason: 16:9 quebra hierarquia vertical do contexto climático
+  - id: gdn_leaderboard
+    reason: 728x90 estreito demais para cena climática + oferta
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para contexto visual
+  - id: gdn_large_mobile
+    reason: 320x100 — mesma limitação
+template_color_defaults:
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Seasonal / Weather-Based Offer

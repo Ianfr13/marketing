@@ -6,42 +6,113 @@ category: Educação
 subcategory: EdTech, Courses & Coaching
 industry: education
 ad_type: static
-angles: [empilhamento-valor, oferta-irresistivel, conversao, ancoragem]
-funnel_stages: [bofu]
-audience_temp: [warm, hot]
+angles:
+- empilhamento-valor
+- oferta-irresistivel
+- conversao
+- ancoragem
+funnel_stages:
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, launch, bofu-quente, retargeting]
-avoid_for: [cold-audience, awareness, b2b-enterprise-formal]
-event_tags: [launch, black-friday, cyber-monday, cohort-open, flash-sale]
-
+best_for:
+- conversao-direta
+- launch
+- bofu-quente
+- retargeting
+avoid_for:
+- cold-audience
+- awareness
+- b2b-enterprise-formal
+event_tags:
+- launch
+- black-friday
+- cyber-monday
+- cohort-open
+- flash-sale
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — lista de preços riscados viola diretrizes editoriais" }
-    - { id: taboola_feed_square,    reason: "Native — stacking agressivo parece retail" }
-    - { id: taboola_midarticle,     reason: "Native — formato comercial não combina com ambiente native" }
-    - { id: yt_masthead,            reason: "16:9 — lista vertical de bônus não escala em wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — stack ilegível em slim" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para múltiplos bônus" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — lista de valores ilegível" }
+  - id: taboola_feed_thumbnail
+    reason: Native — lista de preços riscados viola diretrizes editoriais
+  - id: taboola_feed_square
+    reason: Native — stacking agressivo parece retail
+  - id: taboola_midarticle
+    reason: Native — formato comercial não combina com ambiente native
+  - id: yt_masthead
+    reason: 16:9 — lista vertical de bônus não escala em wide
+  - id: gdn_leaderboard
+    reason: 728x90 — stack ilegível em slim
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para múltiplos bônus
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — lista de valores ilegível
+template_color_defaults:
+  BG_PRIMARY: '#1E0A3C'
+  BG_SECONDARY: '#0F172A'
+  TEXT_MUTED: '#9CA3AF'
+  BG_PRIMARY_2: '#D4AF37'
+  TEXT_MUTED_2: '#FFD60A'
+  CTA_BG: '#E94560'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Bonus / Stacked Value
@@ -105,14 +176,14 @@ Anúncio estático que lista todos os bônus inclusos na compra do curso (e-book
 Create a premium Bonus / Stacked Value ad in {ASPECT_RATIO} aspect ratio for {COURSE_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: diagonal gradient from deep purple #1E0A3C to graphite #0F172A with 4% film grain and faint gold confetti particles scattered subtly
+- Background: diagonal gradient from {BG_PRIMARY} to graphite {BG_SECONDARY} with 4% film grain and faint gold confetti particles scattered subtly
 - Top-center: headline "{AD_HEADLINE}" in white bold uppercase Montserrat Bold, 2 lines max
-- Left 55% width: vertical stack of 4 white bonus cards {BONUS_CARDS_DESCRIPTION}, each card with subtle gold-tinted border, rounded corners, small left icon (book, spreadsheet, chat, certificate), bonus name in Inter Bold, individual price struck through in gray #9CA3AF, drop shadow at 45 degrees 20% opacity 16px blur per card
-- Top bonus card has a small gold #D4AF37 "BÔNUS EXCLUSIVO" ribbon
-- Right 45%: anchor value block reading "VALOR TOTAL: {TOTAL_STACKED_VALUE}" in massive yellow #FFD60A Montserrat Black 48-60pt with diagonal strike-through
+- Left 55% width: vertical stack of 4 white bonus cards {BONUS_CARDS_DESCRIPTION}, each card with subtle gold-tinted border, rounded corners, small left icon (book, spreadsheet, chat, certificate), bonus name in Inter Bold, individual price struck through in {TEXT_MUTED}, drop shadow at 45 degrees 20% opacity 16px blur per card
+- Top bonus card has a small {BG_PRIMARY_2} "BÔNUS EXCLUSIVO" ribbon
+- Right 45%: anchor value block reading "VALOR TOTAL: {TOTAL_STACKED_VALUE}" in massive {TEXT_MUTED_2} Montserrat Black 48-60pt with diagonal strike-through
 - Directly below: final price "POR APENAS {FINAL_PRICE}" in white or gold Montserrat Black condensed 72-90pt
 - Top-right corner: circular badge "OFERTA COMPLETA" rotated -8 degrees, gold background with navy text
-- Bottom strip: full-width coral #E94560 rectangular CTA button with white bold uppercase text "{CTA_TEXT}"
+- Bottom strip: full-width {CTA_BG} rectangular CTA button with white bold uppercase text "{CTA_TEXT}"
 - Bottom-left: small course logo at 8% width
 
 STYLE:

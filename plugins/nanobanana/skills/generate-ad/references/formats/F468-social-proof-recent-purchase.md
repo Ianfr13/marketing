@@ -6,40 +6,100 @@ category: E-Commerce & DTC
 subcategory: Retargeting & Remarketing
 industry: multi
 ad_type: static
-angles: [social-proof, fomo, prova-volume, validacao-manada]
-funnel_stages: [mofu, bofu]
-audience_temp: [cold, warm]
+angles:
+- social-proof
+- fomo
+- prova-volume
+- validacao-manada
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [quebrar-ceticismo, validacao-social, conversao-hesitante, retargeting]
-avoid_for: [premium-luxo, nicho-ultra-pequeno, b2b-enterprise]
+best_for:
+- quebrar-ceticismo
+- validacao-social
+- conversao-hesitante
+- retargeting
+avoid_for:
+- premium-luxo
+- nicho-ultra-pequeno
+- b2b-enterprise
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — feed de notificações parece spam em ambiente editorial" }
-    - { id: taboola_midarticle,     reason: "Native — lembra plugin de trustpulse, rejeitado" }
-    - { id: yt_masthead,            reason: "16:9 — stack de notificações precisa de altura" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem altura para múltiplas notificações" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — nomes e cidades ficam ilegíveis" }
+  - id: taboola_feed_thumbnail
+    reason: Native — feed de notificações parece spam em ambiente editorial
+  - id: taboola_midarticle
+    reason: Native — lembra plugin de trustpulse, rejeitado
+  - id: yt_masthead
+    reason: 16:9 — stack de notificações precisa de altura
+  - id: gdn_leaderboard
+    reason: 728x90 — sem altura para múltiplas notificações
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — nomes e cidades ficam ilegíveis
+template_color_defaults:
+  BG_PRIMARY: '#F8F9FA'
+  BADGE_BG: '#1A1A2E'
+  BORDER: '#E5E7EB'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Social Proof / Recent Purchase
@@ -102,9 +162,9 @@ Anúncio estático que simula um feed de notificações de compras reais ("Maria
 Create a social proof recent-purchases feed ad in {ASPECT_RATIO} aspect ratio.
 
 COMPOSITION (horizontal layout, notification feed aesthetic):
-- Background: clean off-white #F8F9FA with 2% subtle grain
-- Top 8-18%: headline "{HEADLINE}" in Inter Bold uppercase, navy #1A1A2E, left-aligned, with small counter chip "{COUNTER_CHIP}" on the right in green pill badge
-- Middle 18-82%: vertical stack of {CARD_COUNT} notification cards, each card is a rounded white rectangle with thin #E5E7EB border, soft drop shadow below at 90 degrees 10% opacity 8px blur
+- Background: clean {BG_PRIMARY} with 2% subtle grain
+- Top 8-18%: headline "{HEADLINE}" in Inter Bold uppercase, {BADGE_BG}, left-aligned, with small counter chip "{COUNTER_CHIP}" on the right in green pill badge
+- Middle 18-82%: vertical stack of {CARD_COUNT} notification cards, each card is a rounded white rectangle with thin {BORDER} border, soft drop shadow below at 90 degrees 10% opacity 8px blur
   - Each card contains: small circular avatar with colored initials on the left, middle column with purchaser name "{BUYER_NAME}" in Inter SemiBold on top line and purchase description "acabou de comprar {PRODUCT_NAME}" in Inter Regular smaller below with city "{BUYER_CITY}", small green verified check icon, rightmost column small product thumbnail of {PRODUCT_HERO_VISUAL}, far right small gray timestamp "{TIMESTAMP}" in Inter Medium
   - Cards separated by small vertical gap (~16px)
 - Lower 82-92%: rectangular black CTA button with white bold text "{CTA_TEXT}"

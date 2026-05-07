@@ -6,38 +6,93 @@ category: E-Commerce & DTC
 subcategory: Retargeting & Lifecycle
 industry: multi
 ad_type: static
-angles: [post-purchase, retention, review-request, loyalty]
-funnel_stages: [bofu]
-audience_temp: [hot]
+angles:
+- post-purchase
+- retention
+- review-request
+- loyalty
+funnel_stages:
+- bofu
+audience_temp:
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [retention, review-generation, cross-sell, loyalty-building]
-avoid_for: [cold-audience, prospecting, premium-luxo]
+best_for:
+- retention
+- review-generation
+- cross-sell
+- loyalty-building
+avoid_for:
+- cold-audience
+- prospecting
+- premium-luxo
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",        aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",     aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_feed,             name: "Facebook Feed",         aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",     aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_messenger_inbox,  name: "Messenger Inbox",       aspect: "1.91:1", pixels: "1200x628" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_messenger_inbox
+    name: Messenger Inbox
+    aspect: 1.91:1
+    pixels: 1200x628
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native editorial — post-purchase card parece brand push, nao native content" }
-    - { id: taboola_midarticle,     reason: "Idem — violates native editorial" }
-    - { id: yt_masthead,            reason: "Formato 16:9 wide nao acomoda hierarquia vertical do card" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaco para copy de agradecimento" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop — perde o tom warm do formato" }
+  - id: taboola_feed_thumbnail
+    reason: Native editorial — post-purchase card parece brand push, nao native content
+  - id: taboola_midarticle
+    reason: Idem — violates native editorial
+  - id: yt_masthead
+    reason: Formato 16:9 wide nao acomoda hierarquia vertical do card
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaco para copy de agradecimento
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — perde o tom warm do formato
+template_color_defaults:
+  BG_PRIMARY: '#FAF5EB'
+  TEXT_PRIMARY: '#1A1A2E'
+  BADGE_BG: '#C9A961'
+  CTA_TEXT: '#FFFFFF'
+  BADGE_TEXT: '#000000'
 ---
 
 # Post-Purchase / Thank You Follow-Up
@@ -93,11 +148,11 @@ Anuncio estatico de agradecimento pos-compra que aparece no feed do cliente 1-7 
 Create a warm, elegant Post-Purchase Thank You follow-up ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal card layout):
-- Background: soft cream #FAF5EB with subtle recycled-paper grain at 3% opacity, editorial calm mood
-- Top area (15% height): handwritten-style serif headline "{GREETING_HEADLINE}" in deep navy #1A1A2E, Playfair Display or Cormorant italic
+- Background: {BG_PRIMARY} with subtle recycled-paper grain at 3% opacity, editorial calm mood
+- Top area (15% height): handwritten-style serif headline "{GREETING_HEADLINE}" in {TEXT_PRIMARY}, Playfair Display or Cormorant italic
 - Center-left (40% width): photorealistic product shot of {PRODUCT_HERO_VISUAL}, three-quarter angle, soft frontal light at 30 degrees, gentle drop shadow beneath at 15% opacity 30px blur, desk-lifestyle mood
 - Center-right: text block with usage tip "{TIP_COPY}" in Inter Regular 18pt, 2-3 short lines, navy text
-- Lower-left: circular badge in gold #C9A961 with white bold text "{BADGE_TEXT}" (e.g., "VIP CLIENT" or "ORDER #{ORDER_NUMBER}")
+- Lower-left: circular badge in {BADGE_BG} with white bold text "{BADGE_TEXT}" (e.g., "VIP CLIENT" or "ORDER #{ORDER_NUMBER}")
 - Lower-right: solid navy rectangular CTA button with white uppercase Montserrat Bold text "{CTA_TEXT}"
 - Upper-right corner: thin decorative botanical line element or small olive branch in sage green, editorial flourish
 

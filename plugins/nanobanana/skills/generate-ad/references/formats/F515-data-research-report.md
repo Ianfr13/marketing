@@ -6,39 +6,107 @@ category: Lead Generation & Interactive
 subcategory: Data-Driven Lead Magnet
 industry: multi
 ad_type: static
-angles: [autoridade, exclusividade, dados, curiosidade, racional]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- autoridade
+- exclusividade
+- dados
+- curiosidade
+- racional
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [lead-magnet, email-capture, b2b-authority, pr-distribution, backlink-bait]
-avoid_for: [bofu-transacional-direto, audiencia-impulso, commodity-baixo-ticket]
-event_tags: [report-launch, q-release, industry-benchmark-season]
-
+best_for:
+- lead-magnet
+- email-capture
+- b2b-authority
+- pr-distribution
+- backlink-bait
+avoid_for:
+- bofu-transacional-direto
+- audiencia-impulso
+- commodity-baixo-ticket
+event_tags:
+- report-launch
+- q-release
+- industry-benchmark-season
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumbnail", aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_midarticle,     name: "Taboola Mid-Article",    aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,            name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumbnail
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_midarticle
+    name: Taboola Mid-Article
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
   unsupported:
-    - { id: ig_reels_cover,         reason: "Reels audience não responde a capa de relatório densa" }
-    - { id: gdn_leaderboard,        reason: "728x90 — relatório + número + CTA não cabe" }
-    - { id: gdn_mobile_banner,      reason: "320x50 inviável para densidade de dados" }
-    - { id: fb_right_column,        reason: "Low-res desktop compromete leitura de estatística grande" }
+  - id: ig_reels_cover
+    reason: Reels audience não responde a capa de relatório densa
+  - id: gdn_leaderboard
+    reason: 728x90 — relatório + número + CTA não cabe
+  - id: gdn_mobile_banner
+    reason: 320x50 inviável para densidade de dados
+  - id: fb_right_column
+    reason: Low-res desktop compromete leitura de estatística grande
+template_color_defaults:
+  BG_PRIMARY: '#0F172A'
+  BG_SECONDARY: '#FAF0D5'
+  BORDER: '#D4AF37'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Data / Research Report
@@ -101,11 +169,11 @@ Anúncio estático que promove um relatório de pesquisa/estudo proprietário co
 Create an authoritative research report teaser static ad in {ASPECT_RATIO} aspect ratio promoting the study "{REPORT_TITLE}".
 
 COMPOSITION (horizontal layout):
-- Background: deep navy #0F172A (or editorial beige #FAF0D5), with a very subtle 3% opacity fine-line or dotted geometric pattern
+- Background: {BG_PRIMARY} (or editorial {BG_SECONDARY}), with a very subtle 3% opacity fine-line or dotted geometric pattern
 - Top (5-12%): small institutional badge "{STUDY_BADGE}" in light cyan or white uppercase (e.g. "ESTUDO DOURAVITA 2026") + brand wordmark
 - Left 55%: gigantic anchor statistic "{ANCHOR_STAT}" in white ultra-bold condensed sans-serif (Inter Black or Bebas Neue style), occupying 55 percent of image height, with "{UNIT_SUFFIX}" (e.g. "%") slightly smaller
 - Below anchor stat: single sentence context line "{CONTEXT_LINE}" in white semibold, 1 to 2 lines
-- Right 40%: 3D rendering of PDF report cover, rotated 12 degrees on Y-axis, white cover with thin gold border #D4AF37, report title "{REPORT_TITLE}" visible on cover in bold serif or sans, subtle drop shadow (20px blur, 15% opacity)
+- Right 40%: 3D rendering of PDF report cover, rotated 12 degrees on Y-axis, white cover with thin gold border {BORDER}, report title "{REPORT_TITLE}" visible on cover in bold serif or sans, subtle drop shadow (20px blur, 15% opacity)
 - Bottom-left (85-92%): rectangular CTA button solid white with dark navy bold uppercase text "{CTA_TEXT}"
 - Bottom-right micro-copy: "{SOURCE_CREDIT}" in white regular small text (e.g. "n=2.847 entrevistados / ABR 2026")
 

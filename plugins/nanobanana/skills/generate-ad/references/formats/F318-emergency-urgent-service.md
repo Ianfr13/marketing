@@ -6,41 +6,108 @@ category: Local Services
 subcategory: 24h & Emergency Response
 industry: multi
 ad_type: static
-angles: [urgencia, disponibilidade-imediata, autoridade-resolucao, 24h]
-funnel_stages: [bofu]
-audience_temp: [hot, warm]
+angles:
+- urgencia
+- disponibilidade-imediata
+- autoridade-resolucao
+- 24h
+funnel_stages:
+- bofu
+audience_temp:
+- hot
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-imediata, click-to-call, whatsapp-hot-lead, geo-targeting]
-avoid_for: [brand-awareness, cold-audience-education, premium-luxo]
-event_tags: [24h, plantao, madrugada]
-
+best_for:
+- conversao-imediata
+- click-to-call
+- whatsapp-hot-lead
+- geo-targeting
+avoid_for:
+- brand-awareness
+- cold-audience-education
+- premium-luxo
+event_tags:
+- 24h
+- plantao
+- madrugada
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — urgência visual viola editorial" }
-    - { id: taboola_feed_square,    reason: "Native — sirene/alerta é red flag" }
-    - { id: taboola_midarticle,     reason: "Native — idem" }
-    - { id: yt_masthead,            reason: "16:9 — hierarquia de plantão perde em wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para telefone + CTA" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — telefone de emergência precisa destaque mobile" }
+  - id: taboola_feed_thumbnail
+    reason: Native — urgência visual viola editorial
+  - id: taboola_feed_square
+    reason: Native — sirene/alerta é red flag
+  - id: taboola_midarticle
+    reason: Native — idem
+  - id: yt_masthead
+    reason: 16:9 — hierarquia de plantão perde em wide
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para telefone + CTA
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — telefone de emergência precisa destaque mobile
+template_color_defaults:
+  BG_PRIMARY: '#DC2626'
+  BG_SECONDARY: '#B91C1C'
+  BG_SECONDARY_2: '#FBBF24'
+  ACCENT: '#FBBF24'
+  BG_PRIMARY_2: '#FBBF24'
+  CTA_BG: '#0A0A0A'
+  BADGE_TEXT: '#FFFFFF'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Emergency / Urgent Service
@@ -104,14 +171,14 @@ Anúncio estático para serviços de emergência 24h: encanador, chaveiro, eletr
 Create an emergency service static ad in {ASPECT_RATIO} aspect ratio for {BUSINESS_NAME}.
 
 COMPOSITION (horizontal urgent layout):
-- Background: bold emergency red #DC2626 with subtle radial darker gradient toward corners #B91C1C, plus thin diagonal hazard stripes in yellow #FBBF24 and black at 15% opacity at top 8% and bottom 8% of frame
-- Top-center (8-18% height): triangular alert icon in yellow #FBBF24 with black exclamation mark, next to uppercase word "{URGENCY_LABEL}" in white Bebas Neue Bold
+- Background: bold emergency {BG_PRIMARY} with subtle radial darker gradient toward corners {BG_SECONDARY}, plus thin diagonal hazard stripes in {BG_SECONDARY_2} and black at 15% opacity at top 8% and bottom 8% of frame
+- Top-center (8-18% height): triangular alert icon in {ACCENT} with black exclamation mark, next to uppercase word "{URGENCY_LABEL}" in white Bebas Neue Bold
 - Upper-middle (20-36%): massive "24H" text in white Bebas Neue ultra-bold uppercase, occupying 25% of image height, slight 3-degree tilt for energy
-- Middle (38-55%): service name "{SERVICE_NAME}" in white Montserrat Bold uppercase on a yellow #FBBF24 horizontal strip with 16px padding
-- Middle-lower (55-72%): large phone number "{PHONE_NUMBER}" in yellow #FBBF24 Space Grotesk Bold tabular, with phone icon on the left, centered in image
+- Middle (38-55%): service name "{SERVICE_NAME}" in white Montserrat Bold uppercase on a {BG_PRIMARY_2} horizontal strip with 16px padding
+- Middle-lower (55-72%): large phone number "{PHONE_NUMBER}" in {ACCENT} Space Grotesk Bold tabular, with phone icon on the left, centered in image
 - 72-82%: response time tagline "{RESPONSE_TIME_LINE}" in white Inter SemiBold uppercase with 1px letter-spacing
-- Bottom center (85-95%): rectangular CTA button with rounded 12px corners, black #0A0A0A fill, white bold uppercase text "{CTA_TEXT}", with phone or WhatsApp icon on left
-- Optional top-right corner: small service area badge "{COVERAGE_BADGE}" in black pill with white text
+- Bottom center (85-95%): rectangular CTA button with rounded 12px corners, {CTA_BG} fill, white bold uppercase text "{CTA_TEXT}", with phone or WhatsApp icon on left
+- Optional top-right corner: small service area badge "{COVERAGE_BADGE}" in black pill with {BADGE_TEXT} text
 
 STYLE:
 - High-impact emergency aesthetic, unmistakable urgency signal

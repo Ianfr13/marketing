@@ -6,41 +6,113 @@ category: Food & Beverage
 subcategory: Health & Functional
 industry: food
 ad_type: static
-angles: [prova-nutricional, autoridade-cientifica, comparacao, feature-spotlight]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- prova-nutricional
+- autoridade-cientifica
+- comparacao
+- feature-spotlight
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [functional-food-conversion, supplement-sale, health-positioning, comparison-ads]
-avoid_for: [indulgence-food, impulso-emocional, cold-audience-brandin]
-event_tags: [verao-corpo, janeiro-saudavel, mes-do-coracao, outubro-rosa]
-
+best_for:
+- functional-food-conversion
+- supplement-sale
+- health-positioning
+- comparison-ads
+avoid_for:
+- indulgence-food
+- impulso-emocional
+- cold-audience-brandin
+event_tags:
+- verao-corpo
+- janeiro-saudavel
+- mes-do-coracao
+- outubro-rosa
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumb",  aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1200x628" }
-    - { id: gdn_medium_rectangle, name: "GDN Medium Rectangle",  aspect: "300x250", pixels: "300x250" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumb
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: gdn_medium_rectangle
+    name: GDN Medium Rectangle
+    aspect: 300x250
+    pixels: 300x250
   unsupported:
-    - { id: gdn_leaderboard,     reason: "728x90 — tabela nutricional ilegível em altura baixa" }
-    - { id: gdn_mobile_banner,   reason: "320x50 — sem espaço para dados nutricionais" }
-    - { id: gdn_large_mobile,    reason: "320x100 — idem" }
-    - { id: fb_right_column,     reason: "Low-res — números da tabela granulados" }
-    - { id: taboola_midarticle,  reason: "Native — claim nutricional específico viola diretrizes editoriais" }
+  - id: gdn_leaderboard
+    reason: 728x90 — tabela nutricional ilegível em altura baixa
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para dados nutricionais
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — números da tabela granulados
+  - id: taboola_midarticle
+    reason: Native — claim nutricional específico viola diretrizes editoriais
+template_color_defaults:
+  BG_PRIMARY: '#FAFAF6'
+  TEXT_PRIMARY: '#1A1A2E'
+  BG_PRIMARY_2: '#10B981'
+  TEXT_PRIMARY_2: '#10B981'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Nutrition Facts / Health Claim Card
@@ -111,16 +183,16 @@ Anúncio estático com tabela nutricional destacada ou claim de saúde baseado e
 Create a clean Nutrition Facts / Health Claim ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: creamy off-white #FAFAF6 with ultra-subtle paper-fiber texture at 6% opacity
-- Top 10-18%: optional headline "{HEADLINE}" in deep navy #1A1A2E, Inter Bold 38pt, max 2 lines
+- Background: creamy {BG_PRIMARY} with ultra-subtle paper-fiber texture at 6% opacity
+- Top 10-18%: optional headline "{HEADLINE}" in {TEXT_PRIMARY}, Inter Bold 38pt, max 2 lines
 - 18-50%: Product hero image — photorealistic {PRODUCT_HERO_VISUAL}, centered or slightly left-biased, clean neutral background, front-lit at 0-15 degrees with soft light, vertical drop shadow beneath at 24px blur 15% opacity
 - Main metrics grid 50-75%: {METRIC_COUNT} metric cards in row or 2x2:
-  - Each card: massive number "{METRIC_N_VALUE}" in emerald #10B981 Inter Black 96pt
+  - Each card: massive number "{METRIC_N_VALUE}" in emerald {BG_PRIMARY_2} Inter Black 96pt
   - Unit suffix (g, %, mg, kcal) in Inter Bold 38pt right-adjacent
   - Small label below "{METRIC_N_LABEL}" in navy Inter SemiBold 22pt uppercase letterspaced
   - Tiny icon accent (check, leaf, flame) above or beside label in emerald
 - 75-85%: validated health claim "{HEALTH_CLAIM}" in Inter Medium 18pt navy, with ANVISA-compliant language
-- CTA 85-92%: full-width button "{CTA_TEXT}" — solid emerald #10B981 pill with white bold text
+- CTA 85-92%: full-width button "{CTA_TEXT}" — solid emerald {TEXT_PRIMARY_2} pill with white bold text
 - Bottom 92-100%: compliance fine-print "{DISCLAIMER}" in 12pt medium gray
 
 STYLE:

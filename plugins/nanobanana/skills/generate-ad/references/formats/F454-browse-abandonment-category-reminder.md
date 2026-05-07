@@ -6,42 +6,110 @@ category: E-Commerce & DTC
 subcategory: Retargeting & Recovery
 industry: multi
 ad_type: static
-angles: [retargeting, descoberta, lembrete-categoria, curadoria]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm]
+angles:
+- retargeting
+- descoberta
+- lembrete-categoria
+- curadoria
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [retargeting, category-recovery, cross-product-discovery, mofu-conversion]
-avoid_for: [cold-audience, single-sku, premium-luxo]
-event_tags: [browse-retargeting, category-push, dynamic]
-
+best_for:
+- retargeting
+- category-recovery
+- cross-product-discovery
+- mofu-conversion
+avoid_for:
+- cold-audience
+- single-sku
+- premium-luxo
+event_tags:
+- browse-retargeting
+- category-push
+- dynamic
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — grid multi-produto parece catálogo" }
-    - { id: taboola_feed_square,    reason: "Native — UI de e-commerce reprovada" }
-    - { id: taboola_midarticle,     reason: "Native — retargeting explícito fere diretriz" }
-    - { id: yt_masthead,            reason: "16:9 — grid de 4-6 produtos ilegível em masthead" }
-    - { id: yt_shorts_cover,        reason: "Grid multi-produto perde legibilidade em 9:16 curto" }
-    - { id: gdn_leaderboard,        reason: "728x90 — grid não cabe" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — produtos do grid ficam borrados" }
+  - id: taboola_feed_thumbnail
+    reason: Native — grid multi-produto parece catálogo
+  - id: taboola_feed_square
+    reason: Native — UI de e-commerce reprovada
+  - id: taboola_midarticle
+    reason: Native — retargeting explícito fere diretriz
+  - id: yt_masthead
+    reason: 16:9 — grid de 4-6 produtos ilegível em masthead
+  - id: yt_shorts_cover
+    reason: Grid multi-produto perde legibilidade em 9:16 curto
+  - id: gdn_leaderboard
+    reason: 728x90 — grid não cabe
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — produtos do grid ficam borrados
+template_color_defaults:
+  BG_PRIMARY: '#FFFFFF'
+  BG_SECONDARY: '#F9FAFB'
+  TEXT_PRIMARY: '#0A2540'
+  BORDER: '#E5E7EB'
+  BADGE_BG: '#FACC15'
+  BADGE_TEXT: '#000000'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Browse Abandonment / Category Reminder
@@ -103,17 +171,17 @@ Anúncio estático para quem navegou uma categoria mas não clicou em produto es
 Create a browse-abandonment category reminder ad in {ASPECT_RATIO} aspect ratio for {BRAND_NAME}'s {CATEGORY_NAME} category.
 
 COMPOSITION (horizontal layout, product-grid curation):
-- Background: clean white #FFFFFF (or soft gray #F9FAFB) with very subtle 2% grain, no banding
-- Top-center: headline "EXPLORE {CATEGORY_HEADLINE}" in Montserrat Bold dark navy #0A2540, uppercase, 2 lines max
+- Background: clean {BG_PRIMARY} (or {BG_SECONDARY}) with very subtle 2% grain, no banding
+- Top-center: headline "EXPLORE {CATEGORY_HEADLINE}" in Montserrat Bold {TEXT_PRIMARY}, uppercase, 2 lines max
 - Just below headline: subheadline "{CURATION_LINE}" in Inter Regular dark gray, centered, e.g. "{PRODUCT_COUNT} escolhidos pra você"
 - Main area: product grid with {GRID_ROWS} rows × {GRID_COLS} columns = {TOTAL_PRODUCTS} cards, each card contains:
   * Photorealistic product shot of one {CATEGORY_PRODUCT_TYPE} against clean white, consistent 45-degree top-left key lighting across all cards, subtle card elevation shadow (18px blur, 12% opacity)
   * Product name "{PRODUCT_LABEL_N}" in Inter Medium black 14pt, 2 lines max, truncated with ellipsis
   * Price "{CURRENCY_SYMBOL}{PRICE_N}" in Inter Bold black 18pt
-  * Thin border #E5E7EB around the card, rounded corners 8px
-- On 1-2 cards (first row): small yellow #FACC15 rectangular top-left badge with black bold text "MAIS VENDIDO"
+  * Thin border {BORDER} around the card, rounded corners 8px
+- On 1-2 cards (first row): small {BADGE_BG} rectangular top-left badge with {BADGE_TEXT} bold text "MAIS VENDIDO"
 - Below grid: micro-copy "e +{REMAINING_COUNT} outros no site" in Inter Regular gray
-- Bottom center: solid black rectangular CTA button with white Inter Bold text "{CTA_TEXT}"
+- Bottom center: solid {CTA_BG} rectangular CTA button with white Inter Bold text "{CTA_TEXT}"
 
 STYLE:
 - Clean e-commerce catalog aesthetic, marketplace / PDP-grid feel

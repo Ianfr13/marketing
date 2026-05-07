@@ -6,39 +6,102 @@ category: B2B, SaaS & Lead Gen
 subcategory: Product Showcase
 industry: tech
 ad_type: static
-angles: [product-first, feature-showcase, aha-moment, clarity]
-funnel_stages: [tofu, mofu, bofu]
-audience_temp: [cold, warm, hot]
+angles:
+- product-first
+- feature-showcase
+- aha-moment
+- clarity
+funnel_stages:
+- tofu
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [saas-demo, feature-launch, trial-signup, awareness]
-avoid_for: [emotional-products, impulse-beauty, commodity]
-event_tags: [product-launch, feature-release]
-
+best_for:
+- saas-demo
+- feature-launch
+- trial-signup
+- awareness
+avoid_for:
+- emotional-products
+- impulse-beauty
+- commodity
+event_tags:
+- product-launch
+- feature-release
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Native",      aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_midarticle,  name: "Taboola Midarticle",     aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Native
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_midarticle
+    name: Taboola Midarticle
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: fb_marketplace,      reason: "Marketplace é ecommerce, não SaaS" }
-    - { id: gdn_leaderboard,     reason: "728x90 — screenshot ilegível" }
-    - { id: gdn_mobile_banner,   reason: "320x50 — inviável" }
-    - { id: gdn_large_mobile,    reason: "320x100 — idem" }
-    - { id: fb_right_column,     reason: "Low-res desktop — UI ilegível" }
+  - id: fb_marketplace
+    reason: Marketplace é ecommerce, não SaaS
+  - id: gdn_leaderboard
+    reason: 728x90 — screenshot ilegível
+  - id: gdn_mobile_banner
+    reason: 320x50 — inviável
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — UI ilegível
+template_color_defaults:
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Product Demo Screenshot Card
@@ -104,7 +167,7 @@ COMPOSITION (horizontal layout):
 - Center (22-78%): realistic 3D mockup of {DEVICE_TYPE} showing the product UI, device rotated 5 degrees on Y-axis for dynamism, elevated with soft drop shadow 0px 40px 80px opacity 30%
   - Inside the device screen: clean software UI with top navigation bar showing "{APP_NAME}", sidebar with 3-4 menu items, main content area featuring "{FEATURE_SHOWCASE}", rendered with realistic typography (Inter Regular), proper spacing, clear hierarchy, and {UI_THEME} theme (light or dark)
 - Callout element: rounded pill-shaped label "{FEATURE_LABEL}" in solid {ACCENT_COLOR} with white bold text, connected to the highlighted UI element via a small curved arrow, positioned floating next to the mockup
-- Bottom (80-90%): pill-shaped CTA button "{CTA_TEXT}" in solid black #000000 with white bold text, centered
+- Bottom (80-90%): pill-shaped CTA button "{CTA_TEXT}" in {CTA_BG} with white bold text, centered
 - Bottom strip (90-98%): micro reassurance "{CREDENTIAL_TEXT}" in Inter Regular 18pt white at 75% opacity
 
 STYLE:

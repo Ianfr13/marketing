@@ -6,40 +6,112 @@ category: Cognitive Triggers & Psychology
 subcategory: Authority & Credentialing
 industry: multi
 ad_type: static
-angles: [autoridade, credibilidade, endosso-especialista, selo-institucional]
-funnel_stages: [mofu, bofu]
-audience_temp: [cold, warm, hot]
+angles:
+- autoridade
+- credibilidade
+- endosso-especialista
+- selo-institucional
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, trust-building, high-ticket, health-finance]
-avoid_for: [cold-cheap-impulso, playful-brands, young-audience]
-event_tags: [launch, credentialing-campaign]
-
+best_for:
+- conversao-direta
+- trust-building
+- high-ticket
+- health-finance
+avoid_for:
+- cold-cheap-impulso
+- playful-brands
+- young-audience
+event_tags:
+- launch
+- credentialing-campaign
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumbnail", aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_midarticle,   name: "Taboola Mid-Article",    aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,          name: "YouTube Masthead",       aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumbnail
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_midarticle
+    name: Taboola Mid-Article
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: gdn_leaderboard,      reason: "728x90 — retrato do especialista + selo não cabem" }
-    - { id: gdn_mobile_banner,    reason: "320x50 — ilegível" }
-    - { id: gdn_large_mobile,     reason: "320x100 — idem" }
-    - { id: fb_marketplace,       reason: "Marketplace é retail — endosso de especialista soa fora de contexto" }
-    - { id: fb_right_column,      reason: "Low-res — rosto + selo ficam embaralhados" }
+  - id: gdn_leaderboard
+    reason: 728x90 — retrato do especialista + selo não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_marketplace
+    reason: Marketplace é retail — endosso de especialista soa fora de contexto
+  - id: fb_right_column
+    reason: Low-res — rosto + selo ficam embaralhados
+template_color_defaults:
+  BG_PRIMARY: '#F5F1E8'
+  BG_SECONDARY: '#FAFAFA'
+  BG_SECONDARY_2: '#1E3A8A'
+  BG_SECONDARY_3: '#D4AF37'
+  BADGE_BG: '#D4AF37'
+  ACCENT: '#111827'
+  TEXT_MUTED: '#4B5563'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#1E3A8A'
 ---
 
 # Authority Halo / Expert Stamp
@@ -105,16 +177,16 @@ Anúncio estático que transfere autoridade de um especialista/instituição par
 Create an authority-endorsement ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}, featuring expert {EXPERT_TYPE} endorsement.
 
 COMPOSITION (horizontal authority layout):
-- Background: solid {BACKGROUND_COLOR} (#F5F1E8 institutional beige OR #FAFAFA editorial white OR #1E3A8A deep navy), with 3% fine noise texture, optional 2 thin decorative gold #D4AF37 lines framing the edges
+- Background: solid {BACKGROUND_COLOR} ({BG_PRIMARY} institutional beige OR {BG_SECONDARY} editorial white OR {BG_SECONDARY_2} deep navy), with 3% fine noise texture, optional 2 thin decorative {BG_SECONDARY_3} lines framing the edges
 - Top 8-12% area (optional): headline "{HEADLINE}" (ex: "APROVADO POR QUEM ENTENDE") in {HEADLINE_COLOR} Montserrat Bold uppercase, centered, 1 line
 - Left 45% of image: professional studio portrait of {EXPERT_DESCRIPTION} (ex: "distinguished 50s Brazilian doctor, white lab coat, stethoscope visible, warm confident expression, looking slightly toward camera"), photographed with soft key light at 45 degrees from opposite side, neutral out-of-focus background at f/4 depth of field, editorial-medical photography aesthetic
-- Overlapping top-right of the portrait: circular gold seal badge #D4AF37 rotated -5 degrees, containing "{SEAL_TEXT}" (ex: "APROVADO POR ESPECIALISTA") in uppercase Inter Bold white text, with ornamental laurel border
+- Overlapping top-right of the portrait: circular gold seal badge {BADGE_BG} rotated -5 degrees, containing "{SEAL_TEXT}" (ex: "APROVADO POR ESPECIALISTA") in uppercase Inter Bold white text, with ornamental laurel border
 - Right 50% of image, vertical stack:
-  - Expert name "{EXPERT_NAME}" in serif bold #111827 (Playfair Display / EB Garamond), prominent size
-  - Below name: credential line "{EXPERT_CREDENTIAL}" (ex: "CRM 12345 · Geriatra · 20 anos de prática") in dark gray #4B5563 Inter Medium letter-spacing
+  - Expert name "{EXPERT_NAME}" in serif bold {ACCENT} (Playfair Display / EB Garamond), prominent size
+ - Below name: credential line "{EXPERT_CREDENTIAL}" (ex: "CRM 12345 · Geriatra · 20 anos de prática") in {TEXT_MUTED} Inter Medium letter-spacing
   - Below credential, a quote enclosed in typographic quotation marks: "{QUOTE_TEXT}" in serif italic or Inter Medium italic, 3-5 lines
   - At bottom-right: small institutional logo mark "{INSTITUTION_LOGO}" (flat vector text "USP", "Harvard Medical", "Mayo Clinic", etc.) in muted gray
-- Bottom 12%: CTA button "{CTA_TEXT}" in solid black #000000 with white bold text OR navy #1E3A8A with white, rectangular rounded corners, full-width or centered
+- Bottom 12%: CTA button "{CTA_TEXT}" in {CTA_BG} with white bold text OR {CTA_TEXT} with white, rectangular rounded corners, full-width or centered
 
 STYLE:
 - Editorial-medical authority feel, warm gravitas, premium trust

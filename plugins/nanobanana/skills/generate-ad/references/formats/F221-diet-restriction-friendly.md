@@ -6,41 +6,108 @@ category: Food & Beverage
 subcategory: Inclusivity & Dietary Positioning
 industry: food
 ad_type: static
-angles: [inclusao, seguranca, lifestyle, diferenciacao]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- inclusao
+- seguranca
+- lifestyle
+- diferenciacao
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [brand-awareness, nicho-dietetico, lead-gen, social-proof]
-avoid_for: [premium-luxo-geral, b2b-enterprise, bofu-urgente]
-event_tags: [launch, seasonal, health-month]
-
+best_for:
+- brand-awareness
+- nicho-dietetico
+- lead-gen
+- social-proof
+avoid_for:
+- premium-luxo-geral
+- b2b-enterprise
+- bofu-urgente
+event_tags:
+- launch
+- seasonal
+- health-month
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — badges dietéticos parecem promocionais" }
-    - { id: taboola_feed_square,    reason: "Native — visual agressivo viola diretriz" }
-    - { id: taboola_midarticle,     reason: "Native — selos de dieta parecem retail packaging" }
-    - { id: yt_masthead,            reason: "16:9 não comporta stack vertical de 4+ badges" }
-    - { id: gdn_leaderboard,        reason: "728x90 — selos ficam ilegíveis" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop — lista de restrições fica pixelada" }
+  - id: taboola_feed_thumbnail
+    reason: Native — badges dietéticos parecem promocionais
+  - id: taboola_feed_square
+    reason: Native — visual agressivo viola diretriz
+  - id: taboola_midarticle
+    reason: Native — selos de dieta parecem retail packaging
+  - id: yt_masthead
+    reason: 16:9 não comporta stack vertical de 4+ badges
+  - id: gdn_leaderboard
+    reason: 728x90 — selos ficam ilegíveis
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — lista de restrições fica pixelada
+template_color_defaults:
+  BG_PRIMARY: '#87A96B'
+  BADGE_BG: '#FFFFFF'
+  BADGE_TEXT: '#10B981'
+  BADGE_TEXT_2: '#064E3B'
+  TEXT_PRIMARY: '#064E3B'
+  CTA_BG: '#10B981'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Diet / Restriction Friendly
@@ -102,12 +169,12 @@ Anúncio estático que posiciona o produto como compatível com restrições ali
 Create a clean wellness-focused Diet / Restriction Friendly ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout with badges):
-- Background: soft olive green #87A96B (or natural beige {BG_COLOR}) with subtle 3-5% recycled paper texture, no banding
+- Background: soft olive {BG_PRIMARY} (or natural beige {BG_COLOR}) with subtle 3-5% recycled paper texture, no banding
 - Center-left (50% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, resting on a rustic plate or natural wooden surface, natural daylight 5500K key light from top-left at 45 degrees with large soft diffuser, bright fill eliminating shadows for clean wellness look, contact shadow at 50 degrees with 20% opacity soft blur, colors natural and unsaturated
-- Right column: vertical stack of 4 circular white #FFFFFF badges with 3px green #10B981 borders, diameter ~120px, each badge contains a minimalist dark green #064E3B icon at center and a small label beneath — badges represent: {BADGE_1}, {BADGE_2}, {BADGE_3}, {BADGE_4}
-- Top-center: headline "{HEADLINE}" in Poppins SemiBold, dark green #064E3B, max 2 lines, lowercase-friendly
+- Right column: vertical stack of 4 circular {BADGE_BG} badges with 3px {BADGE_TEXT} borders, diameter ~120px, each badge contains a minimalist {BADGE_TEXT_2} icon at center and a small label beneath — badges represent: {BADGE_1}, {BADGE_2}, {BADGE_3}, {BADGE_4}
+- Top-center: headline "{HEADLINE}" in Poppins SemiBold, {TEXT_PRIMARY}, max 2 lines, lowercase-friendly
 - Beneath the product: product name "{PRODUCT_NAME}" in Playfair Display serif, dark green
-- Bottom: rectangular CTA button in solid green #10B981 with white bold text "{CTA_TEXT}", rounded corners 12px, clean typography only
+- Bottom: rectangular CTA button in {CTA_BG} with white bold text "{CTA_TEXT}", rounded corners 12px, clean typography only
 - Optional herb/leaf decoration elements in the corners, tiny and subtle
 
 STYLE:

@@ -6,40 +6,109 @@ category: B2B & Services
 subcategory: Prova Social Quantitativa
 industry: multi
 ad_type: static
-angles: [prova-social, autoridade, resultado-real, case, depoimento]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- prova-social
+- autoridade
+- resultado-real
+- case
+- depoimento
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [b2b, servicos-premium, lead-gen, autoridade, retargeting]
-avoid_for: [impulso-puro, cold-audience-baixa-atencao, produtos-commodity]
+best_for:
+- b2b
+- servicos-premium
+- lead-gen
+- autoridade
+- retargeting
+avoid_for:
+- impulso-puro
+- cold-audience-baixa-atencao
+- produtos-commodity
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_square,    name: "Taboola Feed Square",   aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_midarticle,     name: "Taboola Midarticle",    aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_midarticle
+    name: Taboola Midarticle
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: ig_reels_cover,         reason: "Formato racional de case, nao combina com Reels" }
-    - { id: yt_masthead,            reason: "16:9 wide achata os numeros verticalmente" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaco para foto + metricas" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossivel" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — foto e numeros ficam borrados" }
+  - id: ig_reels_cover
+    reason: Formato racional de case, nao combina com Reels
+  - id: yt_masthead
+    reason: 16:9 wide achata os numeros verticalmente
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaco para foto + metricas
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossivel
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — foto e numeros ficam borrados
+template_color_defaults:
+  BG_PRIMARY: '#FAFAFA'
+  TEXT_PRIMARY: '#1E3A8A'
+  BORDER: '#FFFFFF'
+  BORDER_2: '#E5E7EB'
+  TEXT_MUTED: '#6B7280'
+  TEXT_MUTED_2: '#374151'
+  ACCENT: '#059669'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Case Study Snapshot Card
@@ -107,16 +176,16 @@ Anuncio estatico que condensa um case de cliente real em uma imagem: foto do cli
 Create a professional Case Study Snapshot Card ad in {ASPECT_RATIO} aspect ratio featuring {CLIENT_NAME} from {CLIENT_COMPANY}.
 
 COMPOSITION (horizontal layout inside central card):
-- Background: soft off-white #FAFAFA with 3% grain, no banding
-- Optional top 10%: headline "{CASE_HEADLINE}" in Montserrat Bold uppercase dark navy #1E3A8A, max 6 words
-- Central 75% height: white card #FFFFFF with 16px rounded corners, soft drop shadow at 90 degrees 12% opacity 20px blur, subtle 1px border #E5E7EB
+- Background: {BG_PRIMARY} with 3% grain, no banding
+- Optional top 10%: headline "{CASE_HEADLINE}" in Montserrat Bold uppercase {TEXT_PRIMARY}, max 6 words
+- Central 75% height: white card {BORDER} with 16px rounded corners, soft drop shadow at 90 degrees 12% opacity 20px blur, subtle 1px border {BORDER_2}
 - Inside card top: small rounded pill label "CASE {INDUSTRY}" in dark navy letterspaced text, plus placeholder client logo slot on the right
 - Inside card left (30% width): portrait photograph of {CLIENT_NAME}, editorial corporate style, soft studio key light from top-left at 45 degrees, subtle rim light, professional not selfie, rounded 12px corners or circular crop
-- Next to photo (right of photo): client name "{CLIENT_NAME}" in Inter Bold 20pt black, role "{CLIENT_ROLE}, {CLIENT_COMPANY}" in Inter Regular 16pt medium gray #6B7280 below
-- Middle area: pull quote "{QUOTE}" in Playfair Display Italic 22pt or elegant serif italic dark gray #374151, between open-close quotation marks, max 3 lines
+- Next to photo (right of photo): client name "{CLIENT_NAME}" in Inter Bold 20pt black, role "{CLIENT_ROLE}, {CLIENT_COMPANY}" in Inter Regular 16pt {TEXT_MUTED} below
+- Middle area: pull quote "{QUOTE}" in Playfair Display Italic 22pt or elegant serif italic {TEXT_MUTED_2}, between open-close quotation marks, max 3 lines
 - Horizontal divider 1px light gray
-- Bottom of card: three metrics displayed in a row with equal widths, each showing value "{METRIC_N_VALUE}" in Montserrat Black 56pt green #059669 and label "{METRIC_N_LABEL}" in Inter Medium 16pt uppercase letterspaced medium gray underneath
-- Bottom 10%: black #000000 rectangular CTA button with white bold text "{CTA_TEXT}"
+- Bottom of card: three metrics displayed in a row with equal widths, each showing value "{METRIC_N_VALUE}" in Montserrat Black 56pt {ACCENT} and label "{METRIC_N_LABEL}" in Inter Medium 16pt uppercase letterspaced medium gray underneath
+- Bottom 10%: {CTA_BG} rectangular CTA button with white bold text "{CTA_TEXT}"
 
 STYLE:
 - Editorial B2B case study aesthetic, trustworthy and data-driven

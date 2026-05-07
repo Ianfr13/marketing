@@ -6,39 +6,101 @@ category: Psychology, Viral & Trends
 subcategory: Decision Architecture
 industry: multi
 ad_type: static
-angles: [simplification, decision-ease, curation, clarity]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- simplification
+- decision-ease
+- curation
+- clarity
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, reducao-friccao, upsell-simplificado, bundle-clarity]
-avoid_for: [premium-luxo, colecao-ampla, customizacao-alta]
+best_for:
+- conversao-direta
+- reducao-friccao
+- upsell-simplificado
+- bundle-clarity
+avoid_for:
+- premium-luxo
+- colecao-ampla
+- customizacao-alta
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — formato tabular parece comparativo promocional" }
-    - { id: taboola_midarticle,     reason: "Native — opções lado-a-lado viram CTA agressivo" }
-    - { id: yt_masthead,            reason: "16:9 — distorce as 3 colunas" }
-    - { id: gdn_leaderboard,        reason: "728x90 — estreito demais para 3 opções lado-a-lado" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível mostrar opções comparáveis" }
-    - { id: fb_right_column,        reason: "Low-res desktop — texto das opções não lê" }
+  - id: taboola_feed_thumbnail
+    reason: Native — formato tabular parece comparativo promocional
+  - id: taboola_midarticle
+    reason: Native — opções lado-a-lado viram CTA agressivo
+  - id: yt_masthead
+    reason: 16:9 — distorce as 3 colunas
+  - id: gdn_leaderboard
+    reason: 728x90 — estreito demais para 3 opções lado-a-lado
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível mostrar opções comparáveis
+  - id: fb_right_column
+    reason: Low-res desktop — texto das opções não lê
+template_color_defaults:
+  BG_PRIMARY: '#F9F7F2'
+  TEXT_PRIMARY: '#1A1A1A'
+  BG_PRIMARY_2: '#FFFFFF'
+  BG_SECONDARY: '#E5E7EB'
+  CTA_BG: '#000000'
+  TEXT_MUTED: '#6B7280'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Paradox of Choice / Simplify
@@ -97,14 +159,14 @@ Anúncio estático que apresenta APENAS 2 ou 3 opções claras (bom / melhor / m
 Create a calm Paradox of Choice simplification ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME} line.
 
 COMPOSITION (3-card comparison layout):
-- Background: warm off-white #F9F7F2, no texture, no gradient, generous white space
-- Top 12%: consultative headline "{HEADLINE}" centered, black grafite #1A1A1A, modern serif or humanist sans, sentence case not all caps
+- Background: {BG_PRIMARY}, no texture, no gradient, generous white space
+- Top 12%: consultative headline "{HEADLINE}" centered, black grafite {TEXT_PRIMARY}, modern serif or humanist sans, sentence case not all caps
 - Middle 60%: three product cards side by side, equal size, separated by 32px gutters
-  - Each card: white background #FFFFFF, 1px border #E5E7EB, rounded corners 12px, subtle drop shadow 0/4/30px at 15% opacity
+  - Each card: white background {BG_PRIMARY_2}, 1px border {BG_SECONDARY}, rounded corners 12px, subtle drop shadow 0/4/30px at 15% opacity
   - Card interior: photorealistic mini-product image (top 40% of card), goal label "{OPTION_LABEL_N}" in small caps, one benefit line, bold price "{PRICE_N}"
   - The middle card (or {RECOMMENDED_INDEX}) has a 3px accent border {ACCENT_COLOR} and a small pill badge "{RECOMMENDED_BADGE}" sitting above the card
-- Bottom 15%: single black rectangular CTA button with white bold text "{CTA_TEXT}", centered, referring to the recommended card
-- Bottom 5%: microcopy guarantee "{GUARANTEE_MICROCOPY}" in small gray #6B7280
+- Bottom 15%: single {CTA_BG} rectangular CTA button with white bold text "{CTA_TEXT}", centered, referring to the recommended card
+- Bottom 5%: microcopy guarantee "{GUARANTEE_MICROCOPY}" in small {TEXT_MUTED}
 
 STYLE:
 - Editorial, calm, consultive — feels like a curated recommendation, not a hard sell

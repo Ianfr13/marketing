@@ -6,42 +6,113 @@ category: Brasil & LATAM
 subcategory: Segmentação Socioeconômica
 industry: multi
 ad_type: static
-angles: [aspiracao, acessibilidade, mobilidade-social, orgulho-conquista]
-funnel_stages: [tofu, mofu, bofu]
-audience_temp: [cold, warm]
+angles:
+- aspiracao
+- acessibilidade
+- mobilidade-social
+- orgulho-conquista
+funnel_stages:
+- tofu
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, parcelamento, classe-c, volume-nacional]
-avoid_for: [premium-luxo, b2b-enterprise, tom-sofisticado-demais]
-event_tags: [dia-das-maes, natal, dia-dos-pais, 13o-salario]
-
+best_for:
+- conversao-direta
+- parcelamento
+- classe-c
+- volume-nacional
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- tom-sofisticado-demais
+event_tags:
+- dia-das-maes
+- natal
+- dia-dos-pais
+- 13o-salario
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — parcelamento/ancoragem de preço viola editorial" }
-    - { id: taboola_feed_square,    reason: "Native — CTA forte é reprovado" }
-    - { id: taboola_midarticle,     reason: "Native feel incompatível com R$ + parcelas grandes" }
-    - { id: yt_masthead,            reason: "16:9 — parcelamento gigante não ancora em wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — parcelas + produto + CTA não cabem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — insuficiente" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — pixels do preço perdem impacto" }
+  - id: taboola_feed_thumbnail
+    reason: Native — parcelamento/ancoragem de preço viola editorial
+  - id: taboola_feed_square
+    reason: Native — CTA forte é reprovado
+  - id: taboola_midarticle
+    reason: Native feel incompatível com R$ + parcelas grandes
+  - id: yt_masthead
+    reason: 16:9 — parcelamento gigante não ancora em wide
+  - id: gdn_leaderboard
+    reason: 728x90 — parcelas + produto + CTA não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — insuficiente
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — pixels do preço perdem impacto
+template_color_defaults:
+  BG_PRIMARY: '#005DAB'
+  BG_SECONDARY: '#FFC700'
+  HIGHLIGHT_BURST: '#FFD60A'
+  BADGE_BG: '#E63946'
+  CTA_TEXT: '#FFFFFF'
+  BADGE_TEXT: '#000000'
 ---
 
 # Classe C / Aspiracional
@@ -103,12 +174,12 @@ Estático com apelo aspiracional para a classe média brasileira (classe C, rend
 Create an aspirational "Classe C" Brazilian ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME} with installment-payment focus.
 
 COMPOSITION (horizontal layout):
-- Background: vibrant flat blue #005DAB (or yellow #FFC700 alternative) with subtle 8% noise, optional soft-focus domestic Brazilian scene (tiled kitchen, small gym, warm living room) blurred bokeh
+- Background: vibrant flat {BG_PRIMARY} (or {BG_SECONDARY} alternative) with subtle 8% noise, optional soft-focus domestic Brazilian scene (tiled kitchen, small gym, warm living room) blurred bokeh
 - Left (35% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, resting on a believable everyday surface (kitchen counter, wooden bench), warm soft key light from top-left at 45 degrees (3500K warm), medium specular highlight, drop shadow at 45 degrees angle 16px soft blur 28% opacity
-- Right-center: massive installment price block "{INSTALLMENTS}x de {CURRENCY_SYMBOL}{INSTALLMENT_VALUE}" in white ultra-bold condensed sans-serif (Impact / Anton style), occupying 35% of image height, with bright yellow #FFD60A rectangular burst behind it
+- Right-center: massive installment price block "{INSTALLMENTS}x de {CURRENCY_SYMBOL}{INSTALLMENT_VALUE}" in white ultra-bold condensed sans-serif (Impact / Anton style), occupying 35% of image height, with {HIGHLIGHT_BURST} rectangular burst behind it
 - Just below installment block: smaller cash price "ou {CURRENCY_SYMBOL}{CASH_PRICE} à vista" in lighter weight, with thin diagonal strike if there's a discount
 - Top-left: aspirational headline "{HEADLINE}" in white bold uppercase (e.g. "VOCÊ MERECE", "TÁ NA HORA"), Montserrat Bold style, max 2 lines
-- Top-right corner: circular red badge #E63946 with white bold text "{BADGE_TEXT}" (e.g. "SEM JUROS" / "FRETE GRÁTIS"), rotated -8 degrees
+- Top-right corner: circular red badge {BADGE_BG} with white bold text "{BADGE_TEXT}" (e.g. "SEM JUROS" / "FRETE GRÁTIS"), rotated -8 degrees
 - Bottom center: solid red rectangular CTA button with white bold text "{CTA_TEXT}"
 - Bottom-right tiny asterisk: "*{CONDITION_TEXT}" (e.g. "no cartão de crédito") in white Inter Regular
 

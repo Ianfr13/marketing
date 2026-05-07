@@ -6,40 +6,90 @@ category: Lifestyle & Brand
 subcategory: Quote & Inspiracional
 industry: multi
 ad_type: carousel
-angles: [inspiracional, brand-building, save-worthy, share-worthy]
-funnel_stages: [tofu]
-audience_temp: [cold, warm]
+angles:
+- inspiracional
+- brand-building
+- save-worthy
+- share-worthy
+funnel_stages:
+- tofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [brand-awareness, save-rate, share-rate, engajamento]
-avoid_for: [bofu-aggressive, conversao-direta, b2b-tecnico]
+best_for:
+- brand-awareness
+- save-rate
+- share-rate
+- engajamento
+avoid_for:
+- bofu-aggressive
+- conversao-direta
+- b2b-tecnico
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical, supported: false }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+    supported: false
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed, name: "Instagram Feed", aspect: "4:5", pixels: "1080x1350", recommended: true }
-    - { id: fb_feed, name: "Facebook Feed", aspect: "4:5", pixels: "1080x1350" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
   unsupported:
-    - { id: ig_stories, reason: "Carrossel não roda em Stories" }
-    - { id: fb_stories, reason: "Carrossel não roda em Stories" }
-    - { id: ig_reels_cover, reason: "Reels cover é single-frame" }
-    - { id: yt_shorts_cover, reason: "Shorts não suporta multi-card" }
-    - { id: ig_explore, reason: "Explore renderiza slide 1 apenas" }
-    - { id: fb_marketplace, reason: "Marketplace é single-image" }
-    - { id: meta_audience_network, reason: "Audience Network não suporta multi-card" }
-    - { id: taboola_feed_thumbnail, reason: "Native é single-frame" }
-    - { id: taboola_feed_square, reason: "Native é single-frame" }
-    - { id: taboola_midarticle, reason: "Native é single-frame" }
-    - { id: yt_masthead, reason: "16:9 não suporta carrossel" }
-    - { id: gdn_medium_rectangle, reason: "Display é single-frame" }
-    - { id: fb_right_column, reason: "Low-res desktop, single-image" }
+  - id: ig_stories
+    reason: Carrossel não roda em Stories
+  - id: fb_stories
+    reason: Carrossel não roda em Stories
+  - id: ig_reels_cover
+    reason: Reels cover é single-frame
+  - id: yt_shorts_cover
+    reason: Shorts não suporta multi-card
+  - id: ig_explore
+    reason: Explore renderiza slide 1 apenas
+  - id: fb_marketplace
+    reason: Marketplace é single-image
+  - id: meta_audience_network
+    reason: Audience Network não suporta multi-card
+  - id: taboola_feed_thumbnail
+    reason: Native é single-frame
+  - id: taboola_feed_square
+    reason: Native é single-frame
+  - id: taboola_midarticle
+    reason: Native é single-frame
+  - id: yt_masthead
+    reason: 16:9 não suporta carrossel
+  - id: gdn_medium_rectangle
+    reason: Display é single-frame
+  - id: fb_right_column
+    reason: Low-res desktop, single-image
+template_color_defaults:
+  BG_PRIMARY: '#0A0A0A'
+  BG_SECONDARY: '#F5F1E8'
+  TEXT_PRIMARY: '#FFFFFF'
+  TEXT_PRIMARY_2: '#1A1A2E'
+  TEXT_PRIMARY_3: '#D4AF37'
+  TEXT_PRIMARY_4: '#6B7280'
 ---
 
 # Quote Carousel
@@ -100,9 +150,9 @@ Create slide {SLIDE_NUMBER} of {TOTAL_SLIDES} in a Quote Carousel about "{TOPIC}
 
 GLOBAL STYLE:
 - Editorial book-design aesthetic — feels like a published anthology, not an ad
-- Background: solid deep black #0A0A0A with 5% subtle film grain and soft vignette, OR cream #F5F1E8 with paper texture
+- Background: {BG_PRIMARY} with 5% subtle film grain and soft vignette, OR {BG_SECONDARY} with paper texture
 - Typography: Playfair Display Black for oversized quote marks, Playfair Display Italic for the quote text, Montserrat Bold uppercase for attribution
-- Palette: white #FFFFFF quote text on black, or navy #1A1A2E on cream, gold #D4AF37 for quote marks and dividers, graphite #6B7280 for role/title
+- Palette: {TEXT_PRIMARY} quote text on black, or {TEXT_PRIMARY_2} on cream, {TEXT_PRIMARY_3} for quote marks and dividers, graphite {TEXT_PRIMARY_4} for role/title
 - Flat-color typography, correct spelling mandatory, no drop shadows on text
 - Output text in {LANGUAGE}
 

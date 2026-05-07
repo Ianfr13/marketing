@@ -6,42 +6,109 @@ category: Retargeting & Remarketing
 subcategory: Personalized Suggestion
 industry: multi
 ad_type: static
-angles: [personalizacao, recomendacao, relevancia, curadoria]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- personalizacao
+- recomendacao
+- relevancia
+- curadoria
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [cross-sell, upsell, retargeting-comportamental, lifecycle-email]
-avoid_for: [cold-audience, b2b-enterprise, brand-awareness]
-event_tags: [retargeting, personalization, lifecycle]
-
+best_for:
+- cross-sell
+- upsell
+- retargeting-comportamental
+- lifecycle-email
+avoid_for:
+- cold-audience
+- b2b-enterprise
+- brand-awareness
+event_tags:
+- retargeting
+- personalization
+- lifecycle
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — personalização explícita viola tom editorial" }
-    - { id: taboola_feed_square,    reason: "Native — CTA no criativo é reprovado" }
-    - { id: taboola_midarticle,     reason: "Native — recomendação direta quebra leitura" }
-    - { id: yt_masthead,            reason: "16:9 não comporta a dupla produto-você" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para hierarquia personalizada" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — estreito" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: yt_shorts_cover,        reason: "Personalização exige leitura textual > 2s, Shorts cover é visto em 0.5s" }
-    - { id: fb_right_column,        reason: "Low-res — perde texto personalizado" }
+  - id: taboola_feed_thumbnail
+    reason: Native — personalização explícita viola tom editorial
+  - id: taboola_feed_square
+    reason: Native — CTA no criativo é reprovado
+  - id: taboola_midarticle
+    reason: Native — recomendação direta quebra leitura
+  - id: yt_masthead
+    reason: 16:9 não comporta a dupla produto-você
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para hierarquia personalizada
+  - id: gdn_mobile_banner
+    reason: 320x50 — estreito
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: yt_shorts_cover
+    reason: Personalização exige leitura textual > 2s, Shorts cover é visto em 0.5s
+  - id: fb_right_column
+    reason: Low-res — perde texto personalizado
+template_color_defaults:
+  BG_PRIMARY: '#FAFAFA'
+  ACCENT: '#6B7280'
+  ACCENT_2: '#8B5CF6'
+  TEXT_PRIMARY: '#111827'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Personalized Recommendation
@@ -103,13 +170,13 @@ Anúncio estático que apresenta uma recomendação de produto como "pra você" 
 Create a Personalized Recommendation ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: soft off-white #FAFAFA with subtle 3% film grain and gentle soft vignette, no banding
-- Top-left: small italic script or semibold uppercase micro-text "Selecionado pra você" in medium gray #6B7280, just above a bolder label
-- Below micro-text: uppercase label "{PERSONA_TAG}" in Inter SemiBold with wide letter tracking, saturated purple #8B5CF6 color
+- Background: {BG_PRIMARY} with subtle 3% film grain and gentle soft vignette, no banding
+- Top-left: small italic script or semibold uppercase micro-text "Selecionado pra você" in {ACCENT}, just above a bolder label
+- Below micro-text: uppercase label "{PERSONA_TAG}" in Inter SemiBold with wide letter tracking, {ACCENT_2} color
 - Left-center (42% width): photorealistic editorial shot of {PRODUCT_HERO_VISUAL}, soft key light from top-left 45 degrees, subtle specular highlights, drop shadow at 45 degrees 20px blur 20% opacity, curated boutique mood
-- Right-center: headline "{HEADLINE}" in elegant Playfair Display Italic or Montserrat Bold depending on tone, dark #111827, 1-2 lines, plus subheadline "{SUBHEADLINE}" in Inter Regular medium gray explaining the recommendation reason
+- Right-center: headline "{HEADLINE}" in elegant Playfair Display Italic or Montserrat Bold depending on tone, {TEXT_PRIMARY}, 1-2 lines, plus subheadline "{SUBHEADLINE}" in Inter Regular medium gray explaining the recommendation reason
 - Small line below subheadline: social proof micro "{SOCIAL_PROOF_TEXT}" in small Inter Regular gray
-- Bottom center: rectangular CTA button in solid black #000000 or brand color with white Inter SemiBold text "{CTA_TEXT}", clean typography only, no icons inside button
+- Bottom center: rectangular CTA button in {CTA_BG} or brand color with white Inter SemiBold text "{CTA_TEXT}", clean typography only, no icons inside button
 - Optional: small price tag "{PRICE_TAG}" adjacent to CTA
 
 STYLE:

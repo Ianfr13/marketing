@@ -6,39 +6,99 @@ category: Lifestyle
 subcategory: Brand & Mood
 industry: multi
 ad_type: static
-angles: [emocao, contagio-emocional, brand-awareness, conexao]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- emocao
+- contagio-emocional
+- brand-awareness
+- conexao
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [brand-awareness, engajamento, conexao-emocional, social-proof]
-avoid_for: [premium-luxo, b2b-enterprise, cold-hard-sell]
+best_for:
+- brand-awareness
+- engajamento
+- conexao-emocional
+- social-proof
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- cold-hard-sell
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,               name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,            name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,        name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,            name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,               name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,            name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,        name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network",  aspect: "1:1",  pixels: "1080x1080" }
-    - { id: taboola_feed_square,   name: "Taboola Square",         aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Square
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: yt_masthead,           reason: "Formato portrait-first — corta narrativa facial" }
-    - { id: gdn_leaderboard,       reason: "728x90 — rosto humano perde legibilidade emocional" }
-    - { id: gdn_mobile_banner,     reason: "320x50 — emoção exige resolução de rosto" }
-    - { id: gdn_large_mobile,      reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,       reason: "Thumbnail pequeno mata microexpressão" }
+  - id: yt_masthead
+    reason: Formato portrait-first — corta narrativa facial
+  - id: gdn_leaderboard
+    reason: 728x90 — rosto humano perde legibilidade emocional
+  - id: gdn_mobile_banner
+    reason: 320x50 — emoção exige resolução de rosto
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Thumbnail pequeno mata microexpressão
+template_color_defaults:
+  BG_PRIMARY: '#FFE5B4'
+  BG_SECONDARY: '#FFB88C'
+  TEXT_PRIMARY: '#1A1A2E'
 ---
 
 # Emotional Contagion / Mood Transfer
@@ -96,8 +156,8 @@ Create an emotionally authentic lifestyle ad in {ASPECT_RATIO} aspect ratio show
 
 COMPOSITION (horizontal layout):
 - Main subject: photorealistic portrait of {SUBJECT_DESCRIPTION} occupying 55% of frame on left-center, expressing {EMOTION_TYPE} authentically (micro-smile with crinkled eyes, genuine laugh mid-motion, soft tearful relief, quiet contentment), natural skin texture preserved with visible pores, catchlight in eyes mandatory
-- Background: warm golden-hour lighting with bokeh at f/2.0, soft gradient from #FFE5B4 to #FFB88C, 4% film grain overlay for photographic warmth
-- Right-center or bottom-right: headline "{HEADLINE}" in elegant serif (Playfair Display style), dark color #1A1A2E, max 2 lines, generous negative space around it
+- Background: warm golden-hour lighting with bokeh at f/2.0, soft gradient from {BG_PRIMARY} to {BG_SECONDARY}, 4% film grain overlay for photographic warmth
+- Right-center or bottom-right: headline "{HEADLINE}" in elegant serif (Playfair Display style), dark color {TEXT_PRIMARY}, max 2 lines, generous negative space around it
 - Bottom-right corner: subtle brand mark "{BRAND_NAME}" in clean sans-serif, 6% of width, solid flat color
 - Optional product cue: {PRODUCT_HERO_VISUAL} placed small in lower frame, never competing with the face
 

@@ -6,42 +6,109 @@ category: E-Commerce & DTC
 subcategory: Retargeting & Recovery
 industry: multi
 ad_type: static
-angles: [retargeting, lembrete, fomo, conveniencia]
-funnel_stages: [bofu]
-audience_temp: [hot]
+angles:
+- retargeting
+- lembrete
+- fomo
+- conveniencia
+funnel_stages:
+- bofu
+audience_temp:
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, cart-recovery, retargeting, ltv-expansion]
-avoid_for: [cold-audience, brand-awareness, premium-luxo, tofu]
-event_tags: [cart-abandonment, retargeting, dynamic]
-
+best_for:
+- conversao-direta
+- cart-recovery
+- retargeting
+- ltv-expansion
+avoid_for:
+- cold-audience
+- brand-awareness
+- premium-luxo
+- tofu
+event_tags:
+- cart-abandonment
+- retargeting
+- dynamic
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — visual de carrinho viola tom editorial" }
-    - { id: taboola_feed_square,    reason: "Native — UI de e-commerce reprovado" }
-    - { id: taboola_midarticle,     reason: "Native — retargeting explícito fere diretriz" }
-    - { id: yt_masthead,            reason: "16:9 — hero do carrinho não cabe no wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para produto + UI de carrinho" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — tag de carrinho borra" }
+  - id: taboola_feed_thumbnail
+    reason: Native — visual de carrinho viola tom editorial
+  - id: taboola_feed_square
+    reason: Native — UI de e-commerce reprovado
+  - id: taboola_midarticle
+    reason: Native — retargeting explícito fere diretriz
+  - id: yt_masthead
+    reason: 16:9 — hero do carrinho não cabe no wide
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para produto + UI de carrinho
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — tag de carrinho borra
+template_color_defaults:
+  BG_PRIMARY: '#F3F4F6'
+  BADGE_BG: '#3B82F6'
+  TEXT_MUTED: '#9CA3AF'
+  CTA_BG: '#10B981'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Abandoned Cart / Item Reminder
@@ -105,13 +172,13 @@ Anúncio estático de retargeting para quem deixou item no carrinho — mockup d
 Create a retargeting / cart-abandonment reminder ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout, e-commerce PDP style):
-- Background: light gray #F3F4F6 with very subtle 2% grain, clean e-commerce app feel, no banding
-- Top-left: small shopping cart icon (flat black, minimalist) beside a blue #3B82F6 pill-shaped tag with white Inter Medium uppercase text "NO SEU CARRINHO"
+- Background: {BG_PRIMARY} with very subtle 2% grain, clean e-commerce app feel, no banding
+- Top-left: small shopping cart icon (flat black, minimalist) beside a {BADGE_BG} pill-shaped tag with white Inter Medium uppercase text "NO SEU CARRINHO"
 - Left-center (40% width): photorealistic product shot of {PRODUCT_HERO_VISUAL}, clean marketplace-style lighting with soft key light at 45 degrees top-left and subtle drop shadow (20px blur, 15% opacity), product level and frontal
-- Right-center: stacked text block — line 1 "{PRODUCT_NAME}" in Inter SemiBold black 2 lines max, line 2 old price "{CURRENCY_SYMBOL}{OLD_PRICE}" in gray #9CA3AF with diagonal strike-through, line 3 new price "{CURRENCY_SYMBOL}{NEW_PRICE}" in Inter Black very large solid black
+- Right-center: stacked text block — line 1 "{PRODUCT_NAME}" in Inter SemiBold black 2 lines max, line 2 old price "{CURRENCY_SYMBOL}{OLD_PRICE}" in {TEXT_MUTED} with diagonal strike-through, line 3 new price "{CURRENCY_SYMBOL}{NEW_PRICE}" in Inter Black very large solid black
 - Top-right corner: small rectangular {BRAND_ACCENT_COLOR} badge with white bold Inter text "{INCENTIVE_TAG}" (e.g. "FRETE GRÁTIS" or "10% OFF")
 - Horizontal thin divider line 1px gray
-- Bottom center: solid green #10B981 rectangular CTA button with white Inter Bold text "{CTA_TEXT}"
+- Bottom center: {CTA_BG} rectangular CTA button with white Inter Bold text "{CTA_TEXT}"
 - Just below CTA: micro-copy "{STOCK_URGENCY}" in gray Inter Regular 14pt, centered
 
 STYLE:

@@ -6,41 +6,105 @@ category: E-Commerce & DTC
 subcategory: Promo & Pricing
 industry: multi
 ad_type: static
-angles: [ancoragem-preco, conversao, comparacao, valor-percebido]
-funnel_stages: [bofu]
-audience_temp: [warm, hot]
+angles:
+- ancoragem-preco
+- conversao
+- comparacao
+- valor-percebido
+funnel_stages:
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, retargeting, premium-discount, value-framing]
-avoid_for: [cold-audience, brand-pure, luxo-aspiracional]
-event_tags: [black-friday, cyber-monday, launch-discount]
-
+best_for:
+- conversao-direta
+- retargeting
+- premium-discount
+- value-framing
+avoid_for:
+- cold-audience
+- brand-pure
+- luxo-aspiracional
+event_tags:
+- black-friday
+- cyber-monday
+- launch-discount
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,               name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,            name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,        name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,            name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,               name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,            name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,        name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network",  aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — preço ancorado agressivo viola diretrizes" }
-    - { id: taboola_feed_square,    reason: "Native — idem" }
-    - { id: taboola_midarticle,     reason: "Native — idem" }
-    - { id: yt_masthead,            reason: "Wide não ancora preço vertical" }
-    - { id: gdn_leaderboard,        reason: "728x90 — 2 preços + produto não cabem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Resolução baixa mata ancoragem numérica" }
+  - id: taboola_feed_thumbnail
+    reason: Native — preço ancorado agressivo viola diretrizes
+  - id: taboola_feed_square
+    reason: Native — idem
+  - id: taboola_midarticle
+    reason: Native — idem
+  - id: yt_masthead
+    reason: Wide não ancora preço vertical
+  - id: gdn_leaderboard
+    reason: 728x90 — 2 preços + produto não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Resolução baixa mata ancoragem numérica
+template_color_defaults:
+  BG_PRIMARY: '#F8F8F5'
+  TEXT_MUTED: '#8B8B8B'
+  ACCENT: '#D4AF37'
+  ACCENT_2: '#0A0A0A'
+  TEXT_PRIMARY: '#0A0A0A'
 ---
 
 # Anchoring / High-to-Low Price
@@ -102,13 +166,13 @@ Anúncio estático que apresenta um preço alto de referência (âncora) seguido
 Create a premium high-to-low price anchoring ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: clean off-white #F8F8F5, flat solid, optional 3% paper texture
+- Background: clean {BG_PRIMARY}, flat solid, optional 3% paper texture
 - Left (35% width): photorealistic product hero of {PRODUCT_HERO_VISUAL}, soft 3-point studio lighting, diffused shadows, short drop shadow blur 15px 30% opacity, editorial catalog aesthetic
 - Right column: vertical price stack
-  - Top: small label "De" in Inter Regular 20pt, above a large anchor price "{CURRENCY_SYMBOL}{ANCHOR_PRICE}" in classic serif (Bodoni/Playfair) 60pt, medium gray #8B8B8B, with single clean diagonal strike-through line
-  - Middle: thin horizontal gold line #D4AF37, 2px, 60% of column width
-  - Bottom: small label "Por" in Inter Regular 20pt, above massive real price "{CURRENCY_SYMBOL}{REAL_PRICE}" in modern sans-serif black (Neue Haas Grotesk / Inter Black) 110pt, solid black #0A0A0A
-- Top-left or footer: headline "{HEADLINE}" in Inter SemiBold 32pt, single line, black #0A0A0A
+ - Top: small label "De" in Inter Regular 20pt, above a large anchor price "{CURRENCY_SYMBOL}{ANCHOR_PRICE}" in classic serif (Bodoni/Playfair) 60pt, {TEXT_MUTED}, with single clean diagonal strike-through line
+  - Middle: thin horizontal gold line {ACCENT}, 2px, 60% of column width
+ - Bottom: small label "Por" in Inter Regular 20pt, above massive real price "{CURRENCY_SYMBOL}{REAL_PRICE}" in modern sans-serif black (Neue Haas Grotesk / Inter Black) 110pt, {ACCENT_2}
+- Top-left or footer: headline "{HEADLINE}" in Inter SemiBold 32pt, single line, {TEXT_PRIMARY}
 - Bottom-right: brand mark "{BRAND_NAME}" small 6% width
 
 STYLE:

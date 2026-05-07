@@ -6,42 +6,113 @@ category: EdTech, Courses & Coaching
 subcategory: Price Structuring & Financing
 industry: education
 ad_type: static
-angles: [ancoragem-preco, acessibilidade, conversao, objeção-preco]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- ancoragem-preco
+- acessibilidade
+- conversao
+- objeção-preco
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, objecao-preco, high-ticket, retargeting]
-avoid_for: [premium-luxo, b2b-enterprise, cold-audience]
-event_tags: [back-to-school, launch, year-end]
-
+best_for:
+- conversao-direta
+- objecao-preco
+- high-ticket
+- retargeting
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- cold-audience
+event_tags:
+- back-to-school
+- launch
+- year-end
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — card de parcelamento é agressivo demais para editorial" }
-    - { id: taboola_feed_square,    reason: "Native — preço parcelado parece retail, viola native content" }
-    - { id: taboola_midarticle,     reason: "Native — hierarquia de valor quebra fluxo de leitura" }
-    - { id: yt_masthead,            reason: "16:9 — parcela gigante perde ancoragem em wide, preferir F125" }
-    - { id: gdn_leaderboard,        reason: "728x90 — não cabe valor de parcela + total + CTA" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para número do parcelamento" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res — preço parcelado fica ilegível" }
+  - id: taboola_feed_thumbnail
+    reason: Native — card de parcelamento é agressivo demais para editorial
+  - id: taboola_feed_square
+    reason: Native — preço parcelado parece retail, viola native content
+  - id: taboola_midarticle
+    reason: Native — hierarquia de valor quebra fluxo de leitura
+  - id: yt_masthead
+    reason: 16:9 — parcela gigante perde ancoragem em wide, preferir F125
+  - id: gdn_leaderboard
+    reason: 728x90 — não cabe valor de parcela + total + CTA
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para número do parcelamento
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res — preço parcelado fica ilegível
+template_color_defaults:
+  BG_PRIMARY: '#0B1120'
+  BG_SECONDARY: '#F5F1E8'
+  ACCENT: '#FACC15'
+  ACCENT_2: '#10B981'
+  TEXT_MUTED: '#9CA3AF'
+  BADGE_TEXT: '#000000'
+  CTA_BG: '#10B981'
+  CTA_TEXT: '#FACC15'
 ---
 
 # Payment Plan / Parcelamento
@@ -100,13 +171,13 @@ Anúncio estático que transforma ticket alto em mensalidade pequena — valor d
 Create a clean high-trust Payment Plan ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}, a {PRODUCT_CATEGORY}.
 
 COMPOSITION (horizontal layout):
-- Background: solid {BACKGROUND_COLOR} (#0B1120 deep navy OR #F5F1E8 institutional cream), with subtle 3% noise texture, thin diagonal accent lines in a 10% lighter tone
+- Background: solid {BACKGROUND_COLOR} ({BG_PRIMARY} deep navy OR {BG_SECONDARY} institutional cream), with subtle 3% noise texture, thin diagonal accent lines in a 10% lighter tone
 - Top 15% area: headline "{HEADLINE}" in {HEADLINE_COLOR} bold uppercase, Montserrat SemiBold style, max 2 lines
 - Left 35% width: polished mockup of {PRODUCT_HERO_VISUAL} (modern laptop or smartphone showing course dashboard screen), studio lighting from top-left at 45 degrees, soft specular highlights, drop shadow beneath at 30 degrees with 20% opacity
-- Right-center: massive price block — small "{INSTALLMENTS}x" label in bright yellow #FACC15, then large "{CURRENCY_SYMBOL}{INSTALLMENT_VALUE}" in ultra-bold white or green #10B981 occupying 30% of image height, solid flat typography
-- Just below installment price: thin line "{FULL_PRICE_LABEL} {CURRENCY_SYMBOL}{FULL_PRICE}" in medium gray #9CA3AF, 35% smaller
-- Top-right corner: small pill badge "{INTEREST_BADGE}" (SEM JUROS / NO INTEREST) in yellow with black text
-- Bottom center: CTA button "{CTA_TEXT}" in green #10B981 or yellow #FACC15 background with black bold text, rectangular with rounded corners
+- Right-center: massive price block — small "{INSTALLMENTS}x" label in {ACCENT}, then large "{CURRENCY_SYMBOL}{INSTALLMENT_VALUE}" in ultra-bold white or {ACCENT_2} occupying 30% of image height, solid flat typography
+- Just below installment price: thin line "{FULL_PRICE_LABEL} {CURRENCY_SYMBOL}{FULL_PRICE}" in {TEXT_MUTED}, 35% smaller
+- Top-right corner: small pill badge "{INTEREST_BADGE}" (SEM JUROS / NO INTEREST) in yellow with {BADGE_TEXT} text
+- Bottom center: CTA button "{CTA_TEXT}" in {CTA_BG} or {CTA_TEXT} background with black bold text, rectangular with rounded corners
 - Safe zone bottom: tiny compliance text "{COMPLIANCE_LINE}" in 10% opacity
 
 STYLE:

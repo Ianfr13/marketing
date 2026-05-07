@@ -6,40 +6,103 @@ category: E-Commerce & DTC
 subcategory: Retargeting & Remarketing
 industry: multi
 ad_type: static
-angles: [lembrete-sutil, baixa-pressao, marca-presente, top-of-mind]
-funnel_stages: [mofu]
-audience_temp: [warm]
+angles:
+- lembrete-sutil
+- baixa-pressao
+- marca-presente
+- top-of-mind
+funnel_stages:
+- mofu
+audience_temp:
+- warm
 complexity: 1
 text_heavy: false
 generation_steps: 1
-best_for: [carrinho-abandonado-early, audiencia-hesitante, brand-presence, consideracao]
-avoid_for: [conversao-agressiva, flash-sale, cold-audience]
+best_for:
+- carrinho-abandonado-early
+- audiencia-hesitante
+- brand-presence
+- consideracao
+avoid_for:
+- conversao-agressiva
+- flash-sale
+- cold-audience
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumbnail", aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_midarticle,   name: "Taboola Mid-article",   aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumbnail
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_midarticle
+    name: Taboola Mid-article
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: yt_masthead,            reason: "16:9 de alto impacto é caro para formato low-pressure" }
-    - { id: gdn_leaderboard,        reason: "728x90 — tom gentil exige espaço para respirar" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para produto + frase curta" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — tom clean pixeliza no tamanho pequeno" }
+  - id: yt_masthead
+    reason: 16:9 de alto impacto é caro para formato low-pressure
+  - id: gdn_leaderboard
+    reason: 728x90 — tom gentil exige espaço para respirar
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para produto + frase curta
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — tom clean pixeliza no tamanho pequeno
+template_color_defaults:
+  BG_PRIMARY: '#FAFAF5'
+  BG_SECONDARY: '#E8EFE3'
+  TEXT_PRIMARY: '#374151'
+  TEXT_MUTED: '#9CA3AF'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Nudge / Gentle Reminder
@@ -98,10 +161,10 @@ Anúncio estático minimalista que apenas lembra da existência do produto, sem 
 Create a low-pressure gentle reminder ad in {ASPECT_RATIO} aspect ratio.
 
 COMPOSITION (horizontal layout, editorial minimalism):
-- Background: warm off-white #FAFAF5 or soft sage green #E8EFE3 with 2% organic grain texture, optional subtle botanical element (leaf, branch) or pastel circle at 30% opacity in one corner
-- Top 15-35%: conversational headline "{HEADLINE}" in humanist serif (Charter / Inter Display), graphite gray #374151, left-aligned or centered, relaxed line-height, max 5 words
+- Background: {BG_PRIMARY} or soft sage {BG_SECONDARY} with 2% organic grain texture, optional subtle botanical element (leaf, branch) or pastel circle at 30% opacity in one corner
+- Top 15-35%: conversational headline "{HEADLINE}" in humanist serif (Charter / Inter Display), graphite {TEXT_PRIMARY}, left-aligned or centered, relaxed line-height, max 5 words
 - Middle 35-75%: photorealistic hero of {PRODUCT_HERO_VISUAL} centered with generous whitespace around it, natural diffused window light from left, no hard specular, soft shadow beneath at 90 degrees 10% opacity 30px blur, subtle and organic
-- Lower 75-85%: short support line "{SUPPORT_LINE}" in Inter Regular light gray #9CA3AF, single line
+- Lower 75-85%: short support line "{SUPPORT_LINE}" in Inter Regular {TEXT_MUTED}, single line
 - Lower 85-95%: discreet CTA "{CTA_TEXT}" as small underlined text link or thin outlined button
 - Bottom 95-100%: small brand serif "{BRAND_NAME}"
 

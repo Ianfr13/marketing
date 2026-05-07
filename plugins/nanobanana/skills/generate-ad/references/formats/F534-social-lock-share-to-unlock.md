@@ -6,42 +6,113 @@ category: Viral & Engagement
 subcategory: Referral / Gated Content
 industry: multi
 ad_type: static
-angles: [viral, fomo, social-proof, curiosity, reciprocity]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- viral
+- fomo
+- social-proof
+- curiosity
+- reciprocity
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [viral-loop, referral, lead-gen, discount-unlock, community-building]
-avoid_for: [premium-luxo, b2b-enterprise, bofu-direct-sale]
-event_tags: [launch, seasonal]
-
+best_for:
+- viral-loop
+- referral
+- lead-gen
+- discount-unlock
+- community-building
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- bofu-direct-sale
+event_tags:
+- launch
+- seasonal
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — CTA de compartilhamento é transacional demais" }
-    - { id: taboola_feed_square,    reason: "Native — cadeado e 'unlock' viola editorial native" }
-    - { id: taboola_midarticle,     reason: "Native — estética viral quebra o contexto editorial" }
-    - { id: yt_masthead,            reason: "16:9 quebra a hierarquia do cadeado central" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para cadeado + recompensa + CTA" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível comunicar o unlock" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res desktop — micro-copy da recompensa ilegível" }
+  - id: taboola_feed_thumbnail
+    reason: Native — CTA de compartilhamento é transacional demais
+  - id: taboola_feed_square
+    reason: Native — cadeado e 'unlock' viola editorial native
+  - id: taboola_midarticle
+    reason: Native — estética viral quebra o contexto editorial
+  - id: yt_masthead
+    reason: 16:9 quebra a hierarquia do cadeado central
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para cadeado + recompensa + CTA
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível comunicar o unlock
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res desktop — micro-copy da recompensa ilegível
+template_color_defaults:
+  BG_PRIMARY: '#7C3AED'
+  BG_SECONDARY: '#EC4899'
+  ACCENT: '#FBBF24'
+  TEXT_PRIMARY: '#FDE047'
+  BADGE_BG: '#EF4444'
+  ACCENT_2: '#7C3AED'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Social Lock / Share to Unlock
@@ -104,14 +175,14 @@ Anúncio estático que mostra uma recompensa (desconto, conteúdo, acesso) parci
 Create a high-energy Social Lock share-to-unlock ad in {ASPECT_RATIO} aspect ratio for {BRAND_OR_OFFER}.
 
 COMPOSITION (horizontal layout):
-- Background: saturated gradient from deep purple #7C3AED to hot pink #EC4899, with 6% film grain texture overlay, no banding, faint diagonal confetti pattern at 8 percent opacity
-- Center: large 3D-style padlock icon in polished gold #FBBF24 with subtle white specular highlights, rotated -10 degrees on Z-axis, occupying 45 percent of image height, soft drop shadow at 45 degrees 30px blur 40 percent opacity
+- Background: saturated gradient from {BG_PRIMARY} to hot {BG_SECONDARY}, with 6% film grain texture overlay, no banding, faint diagonal confetti pattern at 8 percent opacity
+- Center: large 3D-style padlock icon in polished {ACCENT} with subtle white specular highlights, rotated -10 degrees on Z-axis, occupying 45 percent of image height, soft drop shadow at 45 degrees 30px blur 40 percent opacity
 - Behind the padlock: diffuse golden glow ring at 30 percent opacity 60px blur
-- Surrounding the padlock, partially obscured by it: the reward text "{REWARD_TEXT}" in ultra-bold condensed sans-serif (Impact / Anton style) in bright yellow #FDE047, portions hidden behind the padlock body as if locked, solid flat color typography
+- Surrounding the padlock, partially obscured by it: the reward text "{REWARD_TEXT}" in ultra-bold condensed sans-serif (Impact / Anton style) in {TEXT_PRIMARY}, portions hidden behind the padlock body as if locked, solid flat color typography
 - Top-left area (30% width): headline "{HEADLINE}" in white bold uppercase, Montserrat Bold style, max 2 lines, solid flat white
-- Top-right corner: small rectangular badge with "LOCKED" in bold white on red #EF4444 background, rotated -8 degrees
+- Top-right corner: small rectangular badge with "LOCKED" in bold white on {BADGE_BG} background, rotated -8 degrees
 - Below the padlock: micro-copy "{UNLOCK_INSTRUCTION}" in white Inter Medium 18pt, centered
-- Bottom-center: CTA rectangular button in solid white fill with purple #7C3AED bold text "{CTA_TEXT}", rounded corners 12px, with a generic share-arrow icon to the left of the text — do not use any specific social platform logo
+- Bottom-center: CTA rectangular button in solid white fill with {ACCENT_2} bold text "{CTA_TEXT}", rounded corners 12px, with a generic share-arrow icon to the left of the text — do not use any specific social platform logo
 - Scattered confetti particles bursting from the padlock keyhole, in gold and white, small sizes, implying the lock is about to break
 - Optional: thin key silhouette floating near the padlock in soft gold
 

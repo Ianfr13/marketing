@@ -6,41 +6,104 @@ category: E-Commerce & DTC
 subcategory: Conversion & Persuasion
 industry: multi
 ad_type: static
-angles: [objecao, quebra-objecao, conversao, confianca]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- objecao
+- quebra-objecao
+- conversao
+- confianca
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, retargeting, objection-handling, high-ticket]
-avoid_for: [cold-audience-amplo, brand-awareness, luxo-puro]
+best_for:
+- conversao-direta
+- retargeting
+- objection-handling
+- high-ticket
+avoid_for:
+- cold-audience-amplo
+- brand-awareness
+- luxo-puro
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,               name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,            name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,        name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,            name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,               name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,            name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,        name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network",  aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — texto denso não casa com editorial" }
-    - { id: taboola_feed_square,    reason: "Native — idem" }
-    - { id: taboola_midarticle,     reason: "Native — idem" }
-    - { id: yt_masthead,            reason: "Wide exige headline menor, reformatar como F443" }
-    - { id: gdn_leaderboard,        reason: "728x90 — objeção + resposta não cabem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Thumbnail mata a leitura do texto" }
+  - id: taboola_feed_thumbnail
+    reason: Native — texto denso não casa com editorial
+  - id: taboola_feed_square
+    reason: Native — idem
+  - id: taboola_midarticle
+    reason: Native — idem
+  - id: yt_masthead
+    reason: Wide exige headline menor, reformatar como F443
+  - id: gdn_leaderboard
+    reason: 728x90 — objeção + resposta não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Thumbnail mata a leitura do texto
+template_color_defaults:
+  BG_PRIMARY: '#F8F8F5'
+  TEXT_PRIMARY: '#D1D5DB'
+  TEXT_PRIMARY_2: '#404040'
+  TEXT_PRIMARY_3: '#0F766E'
+  TEXT_PRIMARY_4: '#FFFFFF'
+  TEXT_PRIMARY_5: '#0A0A0A'
 ---
 
 # Counter-Argument / Address Objection
@@ -99,11 +162,11 @@ Anúncio estático que enuncia literalmente a objeção do público ("É muito c
 Create a conversational objection-handling ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal dialogue layout):
-- Background: off-white #F8F8F5 with 4% subtle paper texture, flat
-- Top-left area (45% width, 40% height): gray speech bubble #D1D5DB with tail pointing down-left, containing objection text "{OBJECTION_TEXT}" in serif italic (Canela Italic style) dark gray #404040 28pt, with large opening quotation marks
-- Center-right area (50% width, 45% height): colored speech bubble in {BRAND_COLOR} (default teal #0F766E) with tail pointing up-right, containing response text "{RESPONSE_TEXT}" in sans-serif medium (Inter Medium) white #FFFFFF 32pt
+- Background: {BG_PRIMARY} with 4% subtle paper texture, flat
+- Top-left area (45% width, 40% height): gray speech bubble {TEXT_PRIMARY} with tail pointing down-left, containing objection text "{OBJECTION_TEXT}" in serif italic (Canela Italic style) {TEXT_PRIMARY_2} 28pt, with large opening quotation marks
+- Center-right area (50% width, 45% height): colored speech bubble in {BRAND_COLOR} (default {TEXT_PRIMARY_3}) with tail pointing up-right, containing response text "{RESPONSE_TEXT}" in sans-serif medium (Inter Medium) {TEXT_PRIMARY_4} 32pt
 - Right edge (20% width): small photorealistic product hero of {PRODUCT_HERO_VISUAL}, soft 2-point studio lighting, drop shadow blur 10px 25% opacity
-- Bottom strip: single-line headline "{HEADLINE}" in Inter Bold 36pt dark color #0A0A0A, plus brand mark "{BRAND_NAME}" on far right
+- Bottom strip: single-line headline "{HEADLINE}" in Inter Bold 36pt dark color {TEXT_PRIMARY_5}, plus brand mark "{BRAND_NAME}" on far right
 
 STYLE:
 - Editorial conversation / advice-column aesthetic, Kinfolk / Cereal magazine reference

@@ -6,40 +6,104 @@ category: Brasil & LATAM
 subcategory: Influencer Marketing / UGC-Like
 industry: multi
 ad_type: static
-angles: [prova-social, autoridade-informal, identificacao, brasilidade]
-funnel_stages: [tofu, mofu, bofu]
-audience_temp: [cold, warm, hot]
+angles:
+- prova-social
+- autoridade-informal
+- identificacao
+- brasilidade
+funnel_stages:
+- tofu
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [social-proof, cold-audience, descoberta-produto, storytelling-pessoal]
-avoid_for: [b2b-enterprise, audiencia-cetica-de-influencer, nicho-regulado-estrito]
+best_for:
+- social-proof
+- cold-audience
+- descoberta-produto
+- storytelling-pessoal
+avoid_for:
+- b2b-enterprise
+- audiencia-cetica-de-influencer
+- nicho-regulado-estrito
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical, recommended: true }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+    recommended: true
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920", recommended: true }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+    recommended: true
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — look UGC + influencer quebra diretriz editorial" }
-    - { id: taboola_midarticle,     reason: "Native — endorsement não é content" }
-    - { id: yt_masthead,            reason: "16:9 — formato de selfie/vertical não serve" }
-    - { id: gdn_leaderboard,        reason: "728x90 — rosto humano não aparece legível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível" }
-    - { id: fb_right_column,        reason: "Low-res — rosto fica granulado" }
+  - id: taboola_feed_thumbnail
+    reason: Native — look UGC + influencer quebra diretriz editorial
+  - id: taboola_midarticle
+    reason: Native — endorsement não é content
+  - id: yt_masthead
+    reason: 16:9 — formato de selfie/vertical não serve
+  - id: gdn_leaderboard
+    reason: 728x90 — rosto humano não aparece legível
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível
+  - id: fb_right_column
+    reason: Low-res — rosto fica granulado
+template_color_defaults:
+  CTA_BG: '#E1306C'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Influencer BR / Digital Creator
@@ -105,7 +169,7 @@ COMPOSITION (creator portrait layout):
 - Below handle: small text "Patrocinado" or "#publi" in white semi-transparent, signifies sponsored content
 - Center-bottom area: bold quote overlay "{CREATOR_QUOTE}" (e.g. "Faço uso há 3 meses e já sinto diferença no treino") in white Inter Black or Helvetica Neue Bold with 4px black stroke outline (meme/UGC style), 3-4 lines, occupies 35% of image height
 - Optional small emoji decoration in corner: "❤️" or "🔥" or "✨"
-- Bottom-right corner: pill-shaped CTA button in Instagram magenta #E1306C with white bold text "{CTA_TEXT}" (e.g. QUERO TAMBÉM)
+- Bottom-right corner: pill-shaped CTA button in Instagram {CTA_BG} with white bold text "{CTA_TEXT}" (e.g. QUERO TAMBÉM)
 - NO studio artificial polish — must feel like an authentic phone-taken photo with overlay
 
 STYLE:

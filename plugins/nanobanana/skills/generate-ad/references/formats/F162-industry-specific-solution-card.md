@@ -6,39 +6,98 @@ category: B2B, SaaS & Lead Gen
 subcategory: Vertical & Niche Targeting
 industry: multi
 ad_type: static
-angles: [relevance, niche-targeting, authority, pain-specific]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- relevance
+- niche-targeting
+- authority
+- pain-specific
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, niche-retargeting, vertical-campaigns, account-based]
-avoid_for: [mass-awareness, commodity-broad, flash-sale]
+best_for:
+- lead-gen
+- niche-retargeting
+- vertical-campaigns
+- account-based
+avoid_for:
+- mass-awareness
+- commodity-broad
+- flash-sale
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Native",      aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_midarticle,  name: "Taboola Midarticle",     aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Native
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_midarticle
+    name: Taboola Midarticle
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: yt_masthead,         reason: "16:9 wide — ilustração setorial perde densidade" }
-    - { id: gdn_leaderboard,     reason: "728x90 — ícones + texto + benefícios não cabem" }
-    - { id: gdn_mobile_banner,   reason: "320x50 — inviável" }
-    - { id: gdn_large_mobile,    reason: "320x100 — idem" }
-    - { id: fb_right_column,     reason: "Low-res desktop — detalhes setoriais ilegíveis" }
+  - id: yt_masthead
+    reason: 16:9 wide — ilustração setorial perde densidade
+  - id: gdn_leaderboard
+    reason: 728x90 — ícones + texto + benefícios não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — inviável
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — detalhes setoriais ilegíveis
+template_color_defaults:
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Industry-Specific Solution Card
@@ -108,7 +167,7 @@ COMPOSITION (horizontal layout):
 - Right 40%: large flat-design illustration of {INDUSTRY_ICON_DESCRIPTION}, isometric style, mono-color in {ACCENT_COLOR} or white, soft drop shadow 0px 8px 20px opacity 15%, no photographic lighting
 - Center-left (50-75%): list of three benefit bullets, each with a small industry-specific icon in {ACCENT_COLOR} and text in white Inter Regular 20pt: "{BENEFIT_1}", "{BENEFIT_2}", "{BENEFIT_3}"
 - Bottom-left (80-90%): credential micro-text "{CREDENTIAL_TEXT}" in white Inter Regular 18pt at 85% opacity
-- Bottom-right (80-95%): pill-shaped CTA button "{CTA_TEXT}" in solid black #000000 with white bold text, rounded corners
+- Bottom-right (80-95%): pill-shaped CTA button "{CTA_TEXT}" in {CTA_BG} with white bold text, rounded corners
 
 STYLE:
 - B2B vertical-focused aesthetic, competent and specialized

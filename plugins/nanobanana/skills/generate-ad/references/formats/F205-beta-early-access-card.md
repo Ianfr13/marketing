@@ -6,42 +6,112 @@ category: SaaS & Apps
 subcategory: Launch & Acquisition
 industry: tech
 ad_type: static
-angles: [exclusividade, fomo, curiosidade, insider, pioneirismo]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- exclusividade
+- fomo
+- curiosidade
+- insider
+- pioneirismo
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [waitlist-signup, product-launch, community-building, early-adopter-acquisition]
-avoid_for: [produto-maduro-estavel, bofu-conversao-imediata, premium-luxo]
-event_tags: [product-launch, beta-open, waitlist-drop, private-alpha]
-
+best_for:
+- waitlist-signup
+- product-launch
+- community-building
+- early-adopter-acquisition
+avoid_for:
+- produto-maduro-estavel
+- bofu-conversao-imediata
+- premium-luxo
+event_tags:
+- product-launch
+- beta-open
+- waitlist-drop
+- private-alpha
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1200x628" }
-    - { id: gdn_medium_rectangle, name: "GDN Medium Rectangle",  aspect: "300x250", pixels: "300x250" }
-    - { id: gdn_large_rectangle,  name: "GDN Large Rectangle",    aspect: "336x280", pixels: "336x280" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: gdn_medium_rectangle
+    name: GDN Medium Rectangle
+    aspect: 300x250
+    pixels: 300x250
+  - id: gdn_large_rectangle
+    name: GDN Large Rectangle
+    aspect: 336x280
+    pixels: 336x280
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — selo 'BETA' com urgência viola tom editorial" }
-    - { id: taboola_midarticle,  reason: "Native — idem" }
-    - { id: fb_marketplace,      reason: "Marketplace é BOFU de produto disponível — BETA confunde" }
-    - { id: gdn_leaderboard,     reason: "728x90 — selo + counter + CTA não cabem" }
-    - { id: gdn_mobile_banner,   reason: "320x50 — formato estreito demais" }
-    - { id: gdn_large_mobile,    reason: "320x100 — idem" }
-    - { id: fb_right_column,     reason: "Low-res — selo BETA perde destaque" }
+  - id: taboola_feed_thumbnail
+    reason: Native — selo 'BETA' com urgência viola tom editorial
+  - id: taboola_midarticle
+    reason: Native — idem
+  - id: fb_marketplace
+    reason: Marketplace é BOFU de produto disponível — BETA confunde
+  - id: gdn_leaderboard
+    reason: 728x90 — selo + counter + CTA não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — formato estreito demais
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — selo BETA perde destaque
+template_color_defaults:
+  BG_PRIMARY: '#000000'
+  BG_SECONDARY: '#1E1B4B'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Beta / Early Access Card
@@ -107,7 +177,7 @@ Anúncio estático para construir waitlist ou acesso antecipado — selo "BETA" 
 Create a premium, tech-forward Beta / Early Access ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: pure black #000000 or deep indigo #1E1B4B with subtle 4% digital noise and fine 0.08 opacity dot-grid pattern
+- Background: {BG_PRIMARY} or {BG_SECONDARY} with subtle 4% digital noise and fine 0.08 opacity dot-grid pattern
 - Top 8-15%: rectangular BETA badge — monospace label "{BETA_LABEL}" (BETA / EARLY ACCESS / PRIVATE ALPHA) in {ACCENT_COLOR} with 2px matching border, outer glow 16px at 40% opacity, letterspacing expanded 0.2em, centered or top-left
 - 15-35%: Headline "{HEADLINE}" in white Inter Bold or Space Grotesk Bold 52pt, max 2 lines, high contrast
 - Middle 35-55%: visual hero — {HERO_VISUAL_DESCRIPTION} (abstract 3D render, product mockup, or geometric art) centered, with subtle glow matching the accent color

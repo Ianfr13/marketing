@@ -6,42 +6,119 @@ category: Nonprofit & Social Impact
 subcategory: Transparency / Accountability
 industry: multi
 ad_type: static
-angles: [transparencia, confianca, prestacao-de-contas, credibilidade]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- transparencia
+- confianca
+- prestacao-de-contas
+- credibilidade
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [trust-building, donor-retention, pre-donation-conversion, accountability]
-avoid_for: [cold-audience, quick-impulse, ecom-transacional, humor-playful]
-event_tags: [annual-report, transparency-week, accountability-month]
-
+best_for:
+- trust-building
+- donor-retention
+- pre-donation-conversion
+- accountability
+avoid_for:
+- cold-audience
+- quick-impulse
+- ecom-transacional
+- humor-playful
+event_tags:
+- annual-report
+- transparency-week
+- accountability-month
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumbnail", aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_feed_square, name: "Taboola Feed Square",    aspect: "1:1",  pixels: "1080x1080" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumbnail
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
   unsupported:
-    - { id: taboola_midarticle,     reason: "Native — gráfico financeiro quebra leitura mid-article" }
-    - { id: gdn_leaderboard,        reason: "728x90 — donut chart não cabe" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço pra breakdown" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: yt_shorts_cover,        reason: "Exige leitura > 3s do gráfico" }
-    - { id: fb_right_column,        reason: "Low-res — legenda do gráfico pixela" }
+  - id: taboola_midarticle
+    reason: Native — gráfico financeiro quebra leitura mid-article
+  - id: gdn_leaderboard
+    reason: 728x90 — donut chart não cabe
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço pra breakdown
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: yt_shorts_cover
+    reason: Exige leitura > 3s do gráfico
+  - id: fb_right_column
+    reason: Low-res — legenda do gráfico pixela
+template_color_defaults:
+  BG_PRIMARY: '#F8F9FA'
+  BG_SECONDARY: '#FFFFFF'
+  ACCENT: '#6B7280'
+  TEXT_PRIMARY: '#111827'
+  BORDER: '#059669'
+  BORDER_2: '#6B7280'
+  BORDER_3: '#F59E0B'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Transparency / Where Money Goes
@@ -103,13 +180,13 @@ Anúncio estático que mostra para onde cada real doado é direcionado — donut
 Create a Transparency / Where Money Goes accountability ad in {ASPECT_RATIO} aspect ratio for {ORGANIZATION_NAME}.
 
 COMPOSITION (horizontal report-style layout):
-- Background: clean off-white #F8F9FA or pure white #FFFFFF with subtle 2% film grain and optional 3% paper-grid texture for audited-document feel, no banding
-- Top area (8-15%): small uppercase micro-label "RELATÓRIO DE TRANSPARÊNCIA {YEAR}" in Inter SemiBold medium gray #6B7280 with wide letter tracking
-- Just below label: headline "{HEADLINE}" in bold Montserrat dark #111827, 1-2 lines
-- Left-center (40% width): large donut chart with 3-4 segments — segment 1 programs in green #059669 ({PROGRAMS_PERCENT}%), segment 2 management in gray #6B7280 ({MANAGEMENT_PERCENT}%), segment 3 fundraising in amber #F59E0B ({FUNDRAISING_PERCENT}%), optional segment 4, flat color fills with thin 2px stroke separating segments, center of donut shows total annual figure "{TOTAL_RAISED}" in Montserrat Black dark
+- Background: clean {BG_PRIMARY} or {BG_SECONDARY} with subtle 2% film grain and optional 3% paper-grid texture for audited-document feel, no banding
+- Top area (8-15%): small uppercase micro-label "RELATÓRIO DE TRANSPARÊNCIA {YEAR}" in Inter SemiBold {ACCENT} with wide letter tracking
+- Just below label: headline "{HEADLINE}" in bold Montserrat {TEXT_PRIMARY}, 1-2 lines
+- Left-center (40% width): large donut chart with 3-4 segments — segment 1 programs in {BORDER} ({PROGRAMS_PERCENT}%), segment 2 management in {BORDER_2} ({MANAGEMENT_PERCENT}%), segment 3 fundraising in {BORDER_3} ({FUNDRAISING_PERCENT}%), optional segment 4, flat color fills with thin 2px stroke separating segments, center of donut shows total annual figure "{TOTAL_RAISED}" in Montserrat Black dark
 - Right-center: legend block with 3-4 rows, each row has a small colored square matching chart segment + label "{LABEL}" + percent + absolute value in "R$ X mil/mi" format, Inter SemiBold
 - Below chart and legend (78-85%): source line "Auditado por {AUDITOR_NAME}" in small italic gray Inter Regular
-- Bottom (85-95%): rectangular CTA button in solid black #000000 with white Inter SemiBold text "{CTA_TEXT}", clean typography only, no icons inside button
+- Bottom (85-95%): rectangular CTA button in {CTA_BG} with white Inter SemiBold text "{CTA_TEXT}", clean typography only, no icons inside button
 - Tiny footer: "{ORGANIZATION_NAME} — CNPJ {CNPJ}" in small gray Inter Regular
 
 STYLE:

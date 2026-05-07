@@ -6,42 +6,113 @@ category: Nonprofit & Social Impact
 subcategory: Fundraising Campaign
 industry: multi
 ad_type: static
-angles: [meta, progresso, prova-social, mobilizacao]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- meta
+- progresso
+- prova-social
+- mobilizacao
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [campaign-fundraising, crowdfunding, giving-tuesday, year-end-drive]
-avoid_for: [cold-audience-primeira-visita, ecom-transacional, b2b-enterprise]
-event_tags: [giving-tuesday, year-end-campaign, crowdfunding-push]
-
+best_for:
+- campaign-fundraising
+- crowdfunding
+- giving-tuesday
+- year-end-drive
+avoid_for:
+- cold-audience-primeira-visita
+- ecom-transacional
+- b2b-enterprise
+event_tags:
+- giving-tuesday
+- year-end-campaign
+- crowdfunding-push
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — barra de progresso vira promocional e viola editorial" }
-    - { id: taboola_feed_square,    reason: "Native — CTA de doação no criativo é reprovado" }
-    - { id: taboola_midarticle,     reason: "Native — interrompe leitura editorial" }
-    - { id: gdn_leaderboard,        reason: "728x90 — barra de progresso não respira" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — estreito demais" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: yt_shorts_cover,        reason: "Exige leitura da cifra e da barra — 0.5s do Shorts não basta" }
-    - { id: fb_right_column,        reason: "Low-res — números pixelam" }
+  - id: taboola_feed_thumbnail
+    reason: Native — barra de progresso vira promocional e viola editorial
+  - id: taboola_feed_square
+    reason: Native — CTA de doação no criativo é reprovado
+  - id: taboola_midarticle
+    reason: Native — interrompe leitura editorial
+  - id: gdn_leaderboard
+    reason: 728x90 — barra de progresso não respira
+  - id: gdn_mobile_banner
+    reason: 320x50 — estreito demais
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: yt_shorts_cover
+    reason: Exige leitura da cifra e da barra — 0.5s do Shorts não basta
+  - id: fb_right_column
+    reason: Low-res — números pixelam
+template_color_defaults:
+  BG_PRIMARY: '#059669'
+  BG_SECONDARY: '#1E40AF'
+  BG_SECONDARY_2: '#7C3AED'
+  ACCENT: '#FFFFFF'
+  BORDER: '#FFFFFF'
+  BORDER_2: '#FBBF24'
+  CTA_BG: '#FBBF24'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Fundraising Goal / Progress Bar
@@ -105,13 +176,13 @@ Anúncio estático que mostra o progresso de uma campanha de captação — barr
 Create a Fundraising Goal / Progress Bar campaign ad in {ASPECT_RATIO} aspect ratio for {ORGANIZATION_NAME}.
 
 COMPOSITION (horizontal-stacked layout):
-- Background: solid saturated {CAUSE_COLOR} (forest green #059669, royal blue #1E40AF, or purple #7C3AED) with subtle 3% film grain, optional 15% opacity blurred context photo of the program behind, no banding
+- Background: solid saturated {CAUSE_COLOR} (forest {BG_PRIMARY}, royal {BG_SECONDARY}, or {BG_SECONDARY_2}) with subtle 3% film grain, optional 15% opacity blurred context photo of the program behind, no banding
 - Top area (8-15%): small uppercase label "{CAMPAIGN_NAME}" in Inter SemiBold white with wide letter tracking
 - Below label (15-25%): short headline "{HEADLINE}" in Montserrat Bold uppercase white, 1 line
-- Center-upper (25-48%): huge raised-amount figure "{CURRENCY_SYMBOL}{RAISED_AMOUNT}" in Montserrat Black monospace, solid flat white #FFFFFF, centered, with smaller "de {CURRENCY_SYMBOL}{GOAL_AMOUNT}" line directly below in Inter SemiBold at approximately half the size
-- Center-middle (50-62%): horizontal progress bar occupying 90% of image width, rounded ends, track in white #FFFFFF at 20% opacity, filled portion in vivid saturated yellow #FBBF24 covering {PROGRESS_PERCENT}% from left, with thin 2px white stroke around entire bar
+- Center-upper (25-48%): huge raised-amount figure "{CURRENCY_SYMBOL}{RAISED_AMOUNT}" in Montserrat Black monospace, solid flat {ACCENT}, centered, with smaller "de {CURRENCY_SYMBOL}{GOAL_AMOUNT}" line directly below in Inter SemiBold at approximately half the size
+- Center-middle (50-62%): horizontal progress bar occupying 90% of image width, rounded ends, track in {BORDER} at 20% opacity, filled portion in {BORDER_2} covering {PROGRESS_PERCENT}% from left, with thin 2px white stroke around entire bar
 - Below bar (63-75%): social-proof line "{DAYS_LEFT} dias restantes — {DONORS_COUNT} pessoas já doaram" in Inter Regular 18-22pt white
-- Bottom (78-92%): full-width rectangular CTA button in solid saturated yellow #FBBF24 with bold dark text "{CTA_TEXT}" in Inter SemiBold, clean typography only, no icons inside button
+- Bottom (78-92%): full-width rectangular CTA button in {CTA_BG} with bold dark text "{CTA_TEXT}" in Inter SemiBold, clean typography only, no icons inside button
 - Tiny footer: "{ORGANIZATION_NAME}" in small white at 80% opacity
 
 STYLE:

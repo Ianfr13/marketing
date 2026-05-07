@@ -6,41 +6,113 @@ category: Nonprofit & Causes
 subcategory: Gift & Honor Giving
 industry: multi
 ad_type: static
-angles: [presente, gifting, honor, occasion, emotion]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- presente
+- gifting
+- honor
+- occasion
+- emotion
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, donor-retention, emotional-connection, seasonal-gifting]
-avoid_for: [cold-audience, flash-sale, commodity-retail, b2b-enterprise]
-event_tags: [mothers-day, fathers-day, christmas, birthday-gifting, end-of-year]
-
+best_for:
+- lead-gen
+- donor-retention
+- emotional-connection
+- seasonal-gifting
+avoid_for:
+- cold-audience
+- flash-sale
+- commodity-retail
+- b2b-enterprise
+event_tags:
+- mothers-day
+- fathers-day
+- christmas
+- birthday-gifting
+- end-of-year
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_square, name: "Taboola Square Native",  aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Square Native
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — tom emotivo de gift-card não casa com editorial" }
-    - { id: taboola_midarticle,     reason: "Native — mid-article exige sobriedade" }
-    - { id: yt_masthead,            reason: "16:9 quebra hierarquia do cartão de presente vertical" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para mensagem + cartão" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — insuficiente" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop destrói a emoção do formato" }
+  - id: taboola_feed_thumbnail
+    reason: Native — tom emotivo de gift-card não casa com editorial
+  - id: taboola_midarticle
+    reason: Native — mid-article exige sobriedade
+  - id: yt_masthead
+    reason: 16:9 quebra hierarquia do cartão de presente vertical
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para mensagem + cartão
+  - id: gdn_mobile_banner
+    reason: 320x50 — insuficiente
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop destrói a emoção do formato
+template_color_defaults:
+  BG_PRIMARY: '#F5E6E0'
+  ACCENT: '#8B1E3F'
+  TEXT_PRIMARY: '#7C3635'
+  ACCENT_2: '#C9A961'
+  CTA_BG: '#8B1E3F'
+  CTA_TEXT: '#FDF6E3'
 ---
 
 # Gift Donation / In Honor
@@ -105,13 +177,13 @@ Anúncio estático que apresenta a doação como "presente em honra de" — o do
 Create an elegant "gift donation in honor" nonprofit ad in {ASPECT_RATIO} aspect ratio for {CAUSE_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: warm rose nude #F5E6E0 with subtle 5 percent paper texture grain, soft matte finish
+- Background: warm rose nude {BG_PRIMARY} with subtle 5 percent paper texture grain, soft matte finish
 - Optional delicate watercolor botanical petals or a fine burgundy silk ribbon curl in one corner, desaturated
-- Top-center (8 percent): small-caps kicker "{KICKER}" in burgundy #8B1E3F sans-serif tracked
-- Upper area (18 percent): headline "{HEADLINE}" in elegant calligraphic serif (Cormorant Italic / Playfair Display Italic style) in dark terracotta #7C3635, 2 lines centered
-- Center (45 percent height): photographic shot of a pure white premium gift card tilted at 25 degree angle, wrapped with a slim burgundy #8B1E3F satin ribbon tied in a small elegant knot. On the card face, handwritten script text reads "Em honra de {HONOREE_NAME}" in gold #C9A961 script (Allura style), with a small cause emblem icon printed at the top of the card. Soft drop shadow under the card at 30 degrees, 30px blur, 20 percent opacity, natural window light from top-left at 30 degrees
+- Top-center (8 percent): small-caps kicker "{KICKER}" in burgundy {ACCENT} sans-serif tracked
+- Upper area (18 percent): headline "{HEADLINE}" in elegant calligraphic serif (Cormorant Italic / Playfair Display Italic style) in dark terracotta {TEXT_PRIMARY}, 2 lines centered
+- Center (45 percent height): photographic shot of a pure white premium gift card tilted at 25 degree angle, wrapped with a slim burgundy {ACCENT} satin ribbon tied in a small elegant knot. On the card face, handwritten script text reads "Em honra de {HONOREE_NAME}" in {ACCENT_2} script (Allura style), with a small cause emblem icon printed at the top of the card. Soft drop shadow under the card at 30 degrees, 30px blur, 20 percent opacity, natural window light from top-left at 30 degrees
 - Below card (12 percent): subheadline "{SUBHEADLINE}" in regular serif dark terracotta, 1-2 lines centered
-- Bottom (12 percent): solid burgundy #8B1E3F rectangular CTA button with cream #FDF6E3 bold text "{CTA_TEXT}"
+- Bottom (12 percent): solid burgundy {CTA_BG} rectangular CTA button with {CTA_TEXT} bold text "{CTA_TEXT}"
 - Bottom-right corner: small cream wordmark logo of "{CAUSE_NAME}"
 
 STYLE:

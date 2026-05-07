@@ -6,40 +6,108 @@ category: App, Mobile & Games
 subcategory: Seasonal & Live Ops
 industry: tech
 ad_type: static
-angles: [sazonalidade, novidade-temporaria, fomo-evento, tematico]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- sazonalidade
+- novidade-temporaria
+- fomo-evento
+- tematico
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [reativacao, live-ops-push, event-launch, retargeting-jogadores]
-avoid_for: [cold-audience, brand-building-fora-de-data]
-event_tags: [halloween, christmas, easter, anniversary, world-cup, olympics, valentines, black-friday]
-
+best_for:
+- reativacao
+- live-ops-push
+- event-launch
+- retargeting-jogadores
+avoid_for:
+- cold-audience
+- brand-building-fora-de-data
+event_tags:
+- halloween
+- christmas
+- easter
+- anniversary
+- world-cup
+- olympics
+- valentines
+- black-friday
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — temática sazonal agressiva não é editorial" }
-    - { id: taboola_midarticle,     reason: "Idem" }
-    - { id: gdn_leaderboard,        reason: "728x90 — tema + hero + CTA não escalam" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para atmosfera sazonal" }
-    - { id: fb_right_column,        reason: "Low-res — detalhes temáticos se perdem" }
+  - id: taboola_feed_thumbnail
+    reason: Native — temática sazonal agressiva não é editorial
+  - id: taboola_midarticle
+    reason: Idem
+  - id: gdn_leaderboard
+    reason: 728x90 — tema + hero + CTA não escalam
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para atmosfera sazonal
+  - id: fb_right_column
+    reason: Low-res — detalhes temáticos se perdem
+template_color_defaults:
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Seasonal/Event Update Card

@@ -6,41 +6,112 @@ category: SaaS & Services
 subcategory: Lead Generation
 industry: multi
 ad_type: static
-angles: [risco-zero, trial, demo, lead-gen, conversao]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- risco-zero
+- trial
+- demo
+- lead-gen
+- conversao
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, saas, servicos, assinaturas, demo-agendada]
-avoid_for: [compra-unica-fisica, tofu-frio, impulso-consumo]
-event_tags: [launch, product-update]
-
+best_for:
+- lead-gen
+- saas
+- servicos
+- assinaturas
+- demo-agendada
+avoid_for:
+- compra-unica-fisica
+- tofu-frio
+- impulso-consumo
+event_tags:
+- launch
+- product-update
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — CTA direto 'teste gratis' viola editorial" }
-    - { id: taboola_feed_square,    reason: "Native — trial offer e reprovado como native" }
-    - { id: taboola_midarticle,     reason: "Native — tom de lead-gen agressivo inadequado" }
-    - { id: yt_masthead,            reason: "16:9 achata hierarquia do CTA" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaco para beneficios + CTA" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossivel" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — CTA perde impacto" }
+  - id: taboola_feed_thumbnail
+    reason: Native — CTA direto 'teste gratis' viola editorial
+  - id: taboola_feed_square
+    reason: Native — trial offer e reprovado como native
+  - id: taboola_midarticle
+    reason: Native — tom de lead-gen agressivo inadequado
+  - id: yt_masthead
+    reason: 16:9 achata hierarquia do CTA
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaco para beneficios + CTA
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossivel
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — CTA perde impacto
+template_color_defaults:
+  BG_PRIMARY: '#4F46E5'
+  BG_SECONDARY: '#06B6D4'
+  BG_PRIMARY_2: '#FFFFFF'
+  BADGE_BG: '#FBBF24'
+  BADGE_TEXT: '#000000'
+  BG_PRIMARY_3: '#1F2937'
+  ACCENT: '#10B981'
+  TEXT_MUTED: '#6B7280'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FBBF24'
 ---
 
 # Free Trial / Demo CTA Card
@@ -104,15 +175,15 @@ Anuncio estatico centrado em uma oferta de teste gratuito ou demo com risco zero
 Create a high-conversion Free Trial / Demo CTA Card ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (centered floating card on gradient):
-- Background: bold gradient from deep purple-indigo #4F46E5 to cyan #06B6D4, with subtle 5% grain, optional soft blurred geometric decoration shapes at low opacity
+- Background: bold gradient from {BG_PRIMARY} to {BG_SECONDARY}, with subtle 5% grain, optional soft blurred geometric decoration shapes at low opacity
 - Top 12%: Headline "{HEADLINE_TRIAL}" centered in Montserrat Bold uppercase white, max 6 words, high contrast
-- Center (75% width): floating white card #FFFFFF with 20px rounded corners, soft drop shadow at 90 degrees 35% opacity 40px blur
-- Inside card top-right: yellow #FBBF24 pill badge with black bold text "GRATIS", rotated -8 degrees, subtle soft shadow
-- Inside card center: massive number "{TRIAL_DAYS}" in Montserrat Black 96pt black #1F2937, centered, dominant element
+- Center (75% width): floating white card {BG_PRIMARY_2} with 20px rounded corners, soft drop shadow at 90 degrees 35% opacity 40px blur
+- Inside card top-right: {BADGE_BG} pill badge with {BADGE_TEXT} bold text "GRATIS", rotated -8 degrees, subtle soft shadow
+- Inside card center: massive number "{TRIAL_DAYS}" in Montserrat Black 96pt {BG_PRIMARY_3}, centered, dominant element
 - Below number: text "DIAS {TRIAL_TYPE}" in Montserrat Black 28pt medium-weight black, centered
-- Middle: 3 benefit rows each with green #10B981 checkmark icon and benefit text in Inter Medium 20pt dark gray, left-aligned with consistent padding
-- Below benefits: disclaimer line "{NO_CREDIT_CARD_TEXT}" in Inter SemiBold 16pt medium gray #6B7280, centered, with small lock or shield icon on left
-- Inside card bottom: full-width rectangular CTA button in black #000000 with white bold text "{CTA_TEXT}", or yellow #FBBF24 with black text for extra punch
+- Middle: 3 benefit rows each with {ACCENT} checkmark icon and benefit text in Inter Medium 20pt dark gray, left-aligned with consistent padding
+- Below benefits: disclaimer line "{NO_CREDIT_CARD_TEXT}" in Inter SemiBold 16pt {TEXT_MUTED}, centered, with small lock or shield icon on left
+- Inside card bottom: full-width rectangular CTA button in {CTA_BG} with white bold text "{CTA_TEXT}", or {CTA_TEXT} with black text for extra punch
 
 STYLE:
 - High-conversion SaaS landing page aesthetic translated to ad

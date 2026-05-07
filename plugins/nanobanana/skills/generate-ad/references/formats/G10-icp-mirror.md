@@ -6,38 +6,102 @@ category: DTC Creative
 subcategory: Connection-Based
 industry: multi
 ad_type: dtc-creative
-angles: [connection-identity, this-is-for-me, demographic-specific, scroll-stop]
-funnel_stages: [tofu, mofu, bofu]
-audience_temp: [cold, warm, hot]
+angles:
+- connection-identity
+- this-is-for-me
+- demographic-specific
+- scroll-stop
+funnel_stages:
+- tofu
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
+- hot
 complexity: 4
 text_heavy: false
 generation_steps: 1
-best_for: [audience-specific-targeting, connection-driver, niche-icp, ig_feed, fb_feed]
-avoid_for: [mass-market-awareness, price-driven, generic-positioning]
-event_tags: [persona-specific-launch, retargeting-by-segment, community-push]
-
+best_for:
+- audience-specific-targeting
+- connection-driver
+- niche-icp
+- ig_feed
+- fb_feed
+avoid_for:
+- mass-market-awareness
+- price-driven
+- generic-positioning
+event_tags:
+- persona-specific-launch
+- retargeting-by-segment
+- community-push
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: centered, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: vertical, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical-full-body }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: centered
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: vertical
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical-full-body
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: yt_masthead,            reason: "16:9 — ICP mirror precisa intimidade vertical/quadrada" }
-    - { id: gdn_leaderboard,        reason: "728x90 — persona + contexto não cabe em banner" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível renderizar persona reconhecível" }
-    - { id: taboola_feed_thumbnail, reason: "Native — specificidade de persona pode ser misclassified" }
-    - { id: fb_right_column,        reason: "Low-res — nuance de demographic perde" }
+  - id: yt_masthead
+    reason: 16:9 — ICP mirror precisa intimidade vertical/quadrada
+  - id: gdn_leaderboard
+    reason: 728x90 — persona + contexto não cabe em banner
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível renderizar persona reconhecível
+  - id: taboola_feed_thumbnail
+    reason: Native — specificidade de persona pode ser misclassified
+  - id: fb_right_column
+    reason: Low-res — nuance de demographic perde
+template_color_defaults:
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # ICP Mirror

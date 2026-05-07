@@ -6,42 +6,111 @@ category: Launches & Crowdfunding
 subcategory: Brand Collab & Co-Creation
 industry: multi
 ad_type: static
-angles: [colab, co-branding, transferencia-autoridade, edicao-especial]
-funnel_stages: [tofu, mofu]
-audience_temp: [warm, hot]
+angles:
+- colab
+- co-branding
+- transferencia-autoridade
+- edicao-especial
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [launch, brand-awareness, cross-audience, collector-edition]
-avoid_for: [flash-sale, cold-impulse-puro, commodity]
-event_tags: [launch, collab, co-branding, special-edition]
-
+best_for:
+- launch
+- brand-awareness
+- cross-audience
+- collector-edition
+avoid_for:
+- flash-sale
+- cold-impulse-puro
+- commodity
+event_tags:
+- launch
+- collab
+- co-branding
+- special-edition
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — colab com co-branding viola diretriz editorial" }
-    - { id: taboola_feed_square,    reason: "Native — logos duplos parecem promoção comercial" }
-    - { id: taboola_midarticle,     reason: "Native — colab fora de contexto editorial" }
-    - { id: gdn_leaderboard,        reason: "728x90 — dois logos + produto + tag não lêem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res perde os dois logos em clareza" }
+  - id: taboola_feed_thumbnail
+    reason: Native — colab com co-branding viola diretriz editorial
+  - id: taboola_feed_square
+    reason: Native — logos duplos parecem promoção comercial
+  - id: taboola_midarticle
+    reason: Native — colab fora de contexto editorial
+  - id: gdn_leaderboard
+    reason: 728x90 — dois logos + produto + tag não lêem
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res perde os dois logos em clareza
+template_color_defaults:
+  BG_PRIMARY: '#F5F5F0'
+  BG_SECONDARY: '#0D0D0D'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Collaboration / Co-Create
@@ -104,7 +173,7 @@ Anúncio estático apresentando colaboração entre a marca principal e um parce
 Create a premium Collaboration / Co-Create launch ad in {ASPECT_RATIO} aspect ratio for the special edition "{COLLAB_EDITION_NAME}" — a collaboration between {BRAND_A_NAME} and {BRAND_B_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: {BACKGROUND_TONE} (neutral off-white #F5F5F0 OR elegant black #0D0D0D OR subtle vertical gradient blending the two brand palettes) with 3% grain, optional thin vertical center line suggesting symbolic union
+- Background: {BACKGROUND_TONE} ({BG_PRIMARY} OR elegant {BG_SECONDARY} OR subtle vertical gradient blending the two brand palettes) with 3% grain, optional thin vertical center line suggesting symbolic union
 - Top 8%: thin centered bar with "COLLAB" in DM Mono Bold uppercase letter-spacing +300, color based on background contrast
 - Upper 10-25%: horizontal line of logos — {BRAND_A_LOGO_DESC} on the left, large serif italic "×" in the center (Didot or Playfair Italic style, occupying ~8% of image width), {BRAND_B_LOGO_DESC} on the right. Logos balanced in visual weight, neither dominates.
 - Center 28-70%: photorealistic hero of {COLLAB_PRODUCT_VISUAL} with hybrid branding visible on label, editorial lighting 30 degrees upper-left, balanced illumination not favoring either brand, drop shadow at 30 degrees 20% opacity 40px blur

@@ -6,40 +6,107 @@ category: Educação
 subcategory: EdTech, Courses & Coaching
 industry: education
 ad_type: static
-angles: [autoridade, credibilidade, humanizacao, prova-social]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- autoridade
+- credibilidade
+- humanizacao
+- prova-social
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, conversao-direta, brand-awareness, trust-building]
-avoid_for: [premium-luxo, produto-fisico-puro, hard-sell-flash]
-event_tags: [launch, cohort-open, evergreen]
-
+best_for:
+- lead-gen
+- conversao-direta
+- brand-awareness
+- trust-building
+avoid_for:
+- premium-luxo
+- produto-fisico-puro
+- hard-sell-flash
+event_tags:
+- launch
+- cohort-open
+- evergreen
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — retrato com credenciais parece advertorial, mas wide 16:9 não acomoda layout" }
-    - { id: yt_masthead,            reason: "16:9 — hierarquia retrato+bio perde impacto em wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — rosto fica minúsculo" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para bio + CTA" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop — rosto e credenciais ilegíveis" }
+  - id: taboola_feed_thumbnail
+    reason: Native — retrato com credenciais parece advertorial, mas wide 16:9 não acomoda layout
+  - id: yt_masthead
+    reason: 16:9 — hierarquia retrato+bio perde impacto em wide
+  - id: gdn_leaderboard
+    reason: 728x90 — rosto fica minúsculo
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para bio + CTA
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — rosto e credenciais ilegíveis
+template_color_defaults:
+  BG_PRIMARY: '#1A1A2E'
+  BADGE_BG: '#10B981'
+  BADGE_TEXT: '#D4AF37'
+  ACCENT: '#FFD60A'
+  CTA_BG: '#E94560'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Instructor / Teacher Spotlight
@@ -101,13 +168,13 @@ Anúncio estático que humaniza o curso colocando o rosto do instrutor no centro
 Create a professional Instructor Spotlight ad in {ASPECT_RATIO} aspect ratio for {COURSE_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: solid deep navy blue #1A1A2E with subtle 4% film grain, no banding, optional faint thin geometric line in top-right corner
+- Background: solid deep navy {BG_PRIMARY} with subtle 4% film grain, no banding, optional faint thin geometric line in top-right corner
 - Left 45% width: photorealistic editorial portrait of {INSTRUCTOR_VISUAL}, bust-up framing, eye-line slightly to the right toward the credentials, soft-box key light from top-left at 45 degrees, gentle fill light from right at 30% opacity, skin in natural tones, background bokeh behind the person, drop shadow at 45 degrees with 25% opacity and 40px blur
 - Top-right: instructor name "{INSTRUCTOR_NAME}" in bold uppercase white, Montserrat Bold style, max 2 lines
-- Above the name: small colored pill tag "{INSTRUCTOR_TAG}" in vibrant green #10B981 or gold #D4AF37 with white text
+- Above the name: small colored pill tag "{INSTRUCTOR_TAG}" in vibrant {BADGE_BG} or {BADGE_TEXT} with white text
 - Center-right: vertical list of 3 credentials "{CREDENTIAL_1}", "{CREDENTIAL_2}", "{CREDENTIAL_3}" each prefixed with a minimalist white check icon, Inter SemiBold 24-28pt white text
-- Bottom-right: hero number "{HERO_STAT}" in massive Montserrat Black condensed yellow #FFD60A, for example "12 ANOS DE EXPERIÊNCIA" or "8.000 ALUNOS"
-- Base bottom strip: full-width coral #E94560 rectangular CTA button with white uppercase text "{CTA_TEXT}"
+- Bottom-right: hero number "{HERO_STAT}" in massive Montserrat Black condensed {ACCENT}, for example "12 ANOS DE EXPERIÊNCIA" or "8.000 ALUNOS"
+- Base bottom strip: full-width {CTA_BG} rectangular CTA button with white uppercase text "{CTA_TEXT}"
 - Bottom-left corner: small course logo at 8% width
 
 STYLE:

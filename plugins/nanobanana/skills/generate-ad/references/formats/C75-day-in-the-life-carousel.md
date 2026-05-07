@@ -6,37 +6,85 @@ category: E-Commerce & DTC
 subcategory: Lifestyle Carousel
 industry: multi
 ad_type: carousel
-angles: [identificacao, rotina, lifestyle, storytelling, use-case]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- identificacao
+- rotina
+- lifestyle
+- storytelling
+- use-case
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [brand-awareness, conexao-emocional, educacao-uso, retargeting, lifestyle]
-avoid_for: [flash-sale, bofu-puro, b2b-enterprise]
+best_for:
+- brand-awareness
+- conexao-emocional
+- educacao-uso
+- retargeting
+- lifestyle
+avoid_for:
+- flash-sale
+- bofu-puro
+- b2b-enterprise
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical, supported: false }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+    supported: false
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed, name: "Instagram Feed", aspect: "4:5", pixels: "1080x1350", recommended: true }
-    - { id: fb_feed, name: "Facebook Feed", aspect: "4:5", pixels: "1080x1350" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
   unsupported:
-    - { id: ig_stories,         reason: "Carousel nativo não existe em Stories — usar sequência de Stories" }
-    - { id: ig_reels_cover,     reason: "Reels é vídeo — converter em vídeo-rotina" }
-    - { id: fb_stories,         reason: "Idem IG Stories" }
-    - { id: ig_explore,         reason: "Explore prioriza imagem única e Reels" }
-    - { id: fb_marketplace,     reason: "Marketplace aceita apenas imagem única" }
-    - { id: yt_shorts_cover,    reason: "Shorts é vídeo vertical" }
-    - { id: yt_masthead,        reason: "Formato 16:9 wide não comporta sequência" }
-    - { id: taboola_feed_thumbnail, reason: "Native single-image, não aceita carousel" }
-    - { id: gdn_leaderboard,    reason: "Banners estáticos, não suportam swipe" }
-    - { id: gdn_mobile_banner,  reason: "Idem GDN" }
+  - id: ig_stories
+    reason: Carousel nativo não existe em Stories — usar sequência de Stories
+  - id: ig_reels_cover
+    reason: Reels é vídeo — converter em vídeo-rotina
+  - id: fb_stories
+    reason: Idem IG Stories
+  - id: ig_explore
+    reason: Explore prioriza imagem única e Reels
+  - id: fb_marketplace
+    reason: Marketplace aceita apenas imagem única
+  - id: yt_shorts_cover
+    reason: Shorts é vídeo vertical
+  - id: yt_masthead
+    reason: Formato 16:9 wide não comporta sequência
+  - id: taboola_feed_thumbnail
+    reason: Native single-image, não aceita carousel
+  - id: gdn_leaderboard
+    reason: Banners estáticos, não suportam swipe
+  - id: gdn_mobile_banner
+    reason: Idem GDN
+template_color_defaults:
+  BG_PRIMARY: '#F5EFE6'
+  ACCENT: '#E94560'
+  TEXT_PRIMARY: '#1A1A2E'
+  TEXT_MUTED: '#6B6258'
 ---
 
 # A Day in the Life Carousel
@@ -120,10 +168,10 @@ Create slide 1 of {TOTAL_SLIDES} for a "Day in the Life" lifestyle carousel abou
 
 COMPOSITION:
 - Left half (45% width): medium portrait of "{CHARACTER_DESCRIPTION}" in natural morning light near a window, soft shadows, warm color grading, documentary lifestyle feel, no direct camera stare (gaze slightly off-camera)
-- Right half (55% width): warm cream background #F5EFE6 with subtle 3% film grain
-- Small label top-right "UM DIA COM {BRAND_SHORT}" in Inter Bold uppercase 20pt coral #E94560, letter-spacing +3
-- Main headline "{COVER_HEADLINE}" Playfair Display Bold 52pt navy #1A1A2E, max 3 lines, left-aligned below label
-- Subheadline "{COVER_SUBHEADLINE}" Inter Regular 22pt warm gray #6B6258, max 2 lines
+- Right half (55% width): warm cream background {BG_PRIMARY} with subtle 3% film grain
+- Small label top-right "UM DIA COM {BRAND_SHORT}" in Inter Bold uppercase 20pt {ACCENT}, letter-spacing +3
+- Main headline "{COVER_HEADLINE}" Playfair Display Bold 52pt {TEXT_PRIMARY}, max 3 lines, left-aligned below label
+- Subheadline "{COVER_SUBHEADLINE}" Inter Regular 22pt {TEXT_MUTED}, max 2 lines
 - Bottom-right: small coral arrow "←" with caption "deslize" Inter Medium 18pt
 - Top-right corner: slide counter "1/{TOTAL_SLIDES}" Inter Medium navy 60% opacity
 - Bottom-left: "{BRAND_NAME}" brand mark Inter Regular 16pt navy 70% opacity

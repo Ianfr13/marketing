@@ -6,39 +6,99 @@ category: App, Mobile & Games
 subcategory: Friction Removal & Onboarding
 industry: tech
 ad_type: static
-angles: [friccao-zero, conveniencia, onboarding-rapido, conversao-instalacao]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- friccao-zero
+- conveniencia
+- onboarding-rapido
+- conversao-instalacao
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: false
 generation_steps: 1
-best_for: [app-install, cadastro-rapido, conversao-lead, cold-to-install]
-avoid_for: [premium-luxo, b2b-enterprise, privacy-first-audience]
-event_tags: [launch, onboarding-campaign, signup-push]
-
+best_for:
+- app-install
+- cadastro-rapido
+- conversao-lead
+- cold-to-install
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- privacy-first-audience
+event_tags:
+- launch
+- onboarding-campaign
+- signup-push
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — logos de terceiros Google/Apple podem violar guidelines" }
-    - { id: taboola_midarticle,     reason: "Idem" }
-    - { id: yt_masthead,            reason: "16:9 — stack de botões de login vertical não funciona wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para 3 botões sociais + headline" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: fb_right_column,        reason: "Low-res — logos pequenos ilegíveis" }
-    - { id: fb_marketplace,         reason: "Contexto não casa com onboarding de app" }
+  - id: taboola_feed_thumbnail
+    reason: Native — logos de terceiros Google/Apple podem violar guidelines
+  - id: taboola_midarticle
+    reason: Idem
+  - id: yt_masthead
+    reason: 16:9 — stack de botões de login vertical não funciona wide
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para 3 botões sociais + headline
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: fb_right_column
+    reason: Low-res — logos pequenos ilegíveis
+  - id: fb_marketplace
+    reason: Contexto não casa com onboarding de app
+template_color_defaults:
+  BG_PRIMARY: '#F8F9FA'
+  TEXT_PRIMARY: '#111827'
+  ACCENT: '#1877F2'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Social Login / Easy Onboarding
@@ -96,8 +156,8 @@ Anúncio estático que mostra a tela de login social do app (Google / Apple / Fa
 Create a clean Social Login Easy Onboarding ad in {ASPECT_RATIO} aspect ratio for {APP_NAME}.
 
 COMPOSITION:
-- Background: soft off-white #F8F9FA with subtle {BRAND_COLOR} tint at 10% opacity, optional two large soft-blurred circles in {BRAND_COLOR} at 8% opacity for gentle depth
-- Top-center (10-20%): headline "{HEADLINE}" in dark navy #111827 Montserrat Bold, max 2 lines, centered
+- Background: {BG_PRIMARY} with subtle {BRAND_COLOR} tint at 10% opacity, optional two large soft-blurred circles in {BRAND_COLOR} at 8% opacity for gentle depth
+- Top-center (10-20%): headline "{HEADLINE}" in {TEXT_PRIMARY} Montserrat Bold, max 2 lines, centered
 - Center-right or center (depending on aspect): photorealistic 3D mockup of modern smartphone, rotated 8 degrees on Y-axis, showing the app login screen:
   - App logo "{APP_LOGO_DESCRIPTION}" at top of mockup screen
   - Welcome text "{WELCOME_TEXT}" below logo, small
@@ -113,7 +173,7 @@ COMPOSITION:
 STYLE:
 - Clean friction-free aesthetic, trust-first
 - Mockup is the hero, everything else supporting
-- Social buttons follow OFFICIAL brand colors (Apple black, Google white/multicolor logo, Facebook blue #1877F2)
+- Social buttons follow OFFICIAL brand colors (Apple black, Google white/multicolor logo, Facebook {ACCENT})
 - All text elements use solid flat colors with correct spelling mandatory
 - Mobile-first legibility
 - Output text in {LANGUAGE}

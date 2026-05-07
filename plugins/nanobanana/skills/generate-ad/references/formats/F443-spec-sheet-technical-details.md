@@ -6,42 +6,114 @@ category: E-Commerce & DTC
 subcategory: Informational & Educational
 industry: multi
 ad_type: static
-angles: [autoridade, tecnico, comparacao, especificacao]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- autoridade
+- tecnico
+- comparacao
+- especificacao
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, comprador-informado, b2b-light, diferenciacao-tecnica, reducao-objecao]
-avoid_for: [cold-audience, impulse-buyers, brand-awareness, kids-products]
-event_tags: [launch, spec-comparison, category-expansion]
-
+best_for:
+- conversao-direta
+- comprador-informado
+- b2b-light
+- diferenciacao-tecnica
+- reducao-objecao
+avoid_for:
+- cold-audience
+- impulse-buyers
+- brand-awareness
+- kids-products
+event_tags:
+- launch
+- spec-comparison
+- category-expansion
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_midarticle,  name: "Taboola Mid-Article",    aspect: "16:9", pixels: "1200x628" }
-    - { id: gdn_large_rectangle, name: "GDN Large Rectangle",    aspect: "1.2:1", pixels: "336x280" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_midarticle
+    name: Taboola Mid-Article
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: gdn_large_rectangle
+    name: GDN Large Rectangle
+    aspect: 1.2:1
+    pixels: 336x280
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — especificação técnica quebra o tom editorial" }
-    - { id: taboola_feed_square,    reason: "Native — layout técnico lê como catálogo B2B" }
-    - { id: yt_masthead,            reason: "16:9 wide — spec-sheet denso perde legibilidade em masthead" }
-    - { id: gdn_leaderboard,        reason: "728x90 — não cabe tabela de specs" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para dados" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res — números pequenos ficam ilegíveis" }
+  - id: taboola_feed_thumbnail
+    reason: Native — especificação técnica quebra o tom editorial
+  - id: taboola_feed_square
+    reason: Native — layout técnico lê como catálogo B2B
+  - id: yt_masthead
+    reason: 16:9 wide — spec-sheet denso perde legibilidade em masthead
+  - id: gdn_leaderboard
+    reason: 728x90 — não cabe tabela de specs
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para dados
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res — números pequenos ficam ilegíveis
+template_color_defaults:
+  BG_PRIMARY: '#F8F9FA'
+  TEXT_PRIMARY: '#1A1A2E'
+  BADGE_BG: '#00D4FF'
+  CTA_BG: '#0052FF'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Spec Sheet / Technical Details
@@ -105,13 +177,13 @@ Anúncio estático que expõe as especificações técnicas do produto como se f
 Create a technical spec-sheet ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal datasheet layout):
-- Background: clean off-white #F8F9FA with a very subtle technical grid pattern (0.5px lines every 60px, 5% opacity), no banding
-- Top-center: headline "{PRODUCT_NAME} | {PRODUCT_CATEGORY_TAG}" in Inter Bold dark navy #1A1A2E
+- Background: clean {BG_PRIMARY} with a very subtle technical grid pattern (0.5px lines every 60px, 5% opacity), no banding
+- Top-center: headline "{PRODUCT_NAME} | {PRODUCT_CATEGORY_TAG}" in Inter Bold {TEXT_PRIMARY}
 - Left 45%: photorealistic orthographic-style hero of {PRODUCT_HERO_VISUAL}, shot frontally with hard key light from 45 degrees top-left, crisp shadows beneath (12px blur, 40% opacity, 30-degree angle), specular highlights marked, product perfectly level on Y axis
 - Thin 1px dark-gray lead lines extending from specific points on the product to labels on the right side (blueprint/technical callout style)
 - Right 55%: structured spec grid with {SPEC_COUNT} rows, each row has: small monochrome icon on the left, IBM Plex Mono label in medium gray "{SPEC_LABEL}" stacked above Inter Bold navy value "{SPEC_VALUE}"
-- Top-right corner: rectangular cyan #00D4FF badge with dark navy bold text "{FEATURE_TAG}", sharp corners
-- Bottom center: solid blue #0052FF rectangular CTA button with white Inter Bold text "{CTA_TEXT}"
+- Top-right corner: rectangular {BADGE_BG} badge with dark navy bold text "{FEATURE_TAG}", sharp corners
+- Bottom center: {CTA_BG} rectangular CTA button with white Inter Bold text "{CTA_TEXT}"
 - Bottom-right: tiny monospace disclaimer "{TECHNICAL_NOTE}" in IBM Plex Mono 10pt gray 60% opacity
 
 STYLE:

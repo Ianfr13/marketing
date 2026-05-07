@@ -6,40 +6,105 @@ category: Local Services
 subcategory: Lead Gen — Service Business
 industry: multi
 ad_type: static
-angles: [zero-risco, lead-gen, autoridade-profissional, first-step]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- zero-risco
+- lead-gen
+- autoridade-profissional
+- first-step
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, agendamento, reform-home-services, health-consultation]
-avoid_for: [e-commerce-dtc, hot-audience-ready-to-buy, brand-awareness-puro]
+best_for:
+- lead-gen
+- agendamento
+- reform-home-services
+- health-consultation
+avoid_for:
+- e-commerce-dtc
+- hot-audience-ready-to-buy
+- brand-awareness-puro
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed",        aspect: "1:1",  pixels: "1080x1080" }
-    - { id: taboola_feed_square,    name: "Taboola Feed Square", aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: yt_masthead,            reason: "16:9 — hierarquia de oferta vertical quebra" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para checklist + CTA" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — texto de benefícios perde leitura" }
+  - id: yt_masthead
+    reason: 16:9 — hierarquia de oferta vertical quebra
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para checklist + CTA
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — texto de benefícios perde leitura
+template_color_defaults:
+  BG_PRIMARY: '#065F46'
+  BG_SECONDARY: '#10B981'
+  ACCENT: '#FBBF24'
+  CTA_BG: '#DC2626'
+  CTA_TEXT: '#F59E0B'
 ---
 
 # Free Quote / Free Consultation
@@ -103,13 +168,13 @@ Anúncio estático de geração de lead via oferta de orçamento ou consulta gra
 Create a free consultation lead-gen static ad in {ASPECT_RATIO} aspect ratio for {BUSINESS_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: solid or gradient fill in {BRAND_COLOR} (default deep green #065F46 to brighter green #10B981) with 4% film grain and subtle semi-transparent circles at 10% opacity for depth, no banding
+- Background: solid or gradient fill in {BRAND_COLOR} (default {BG_PRIMARY} to brighter {BG_SECONDARY}) with 4% film grain and subtle semi-transparent circles at 10% opacity for depth, no banding
 - Top-center (10-20% height): headline "{SERVICE_HEADLINE}" in white Montserrat Bold uppercase, 1-2 lines, solid flat white
-- Middle-upper (22-45%): massive word "GRÁTIS" (or "FREE") in yellow #FBBF24 Bebas Neue ultra-bold uppercase, occupying 30% of image height, centered, slight 4-degree rotation for energy
+- Middle-upper (22-45%): massive word "GRÁTIS" (or "FREE") in {ACCENT} Bebas Neue ultra-bold uppercase, occupying 30% of image height, centered, slight 4-degree rotation for energy
 - Middle-lower (45-70%): vertical list of {BENEFIT_COUNT} benefits, each with a solid white check circle icon containing a green check mark, and text "{BENEFIT_LINE_N}" in white Inter Medium, left-aligned, consistent spacing
 - Right side (optional 50-80%): professional portrait of {PROFESSIONAL_DESCRIPTION} in soft front lighting with subtle rim light, cropped at shoulder, drop shadow at 45 degrees blur 25px 25% opacity, corporate warm aesthetic
 - Lower area (72-82%): tagline strip "{REASSURANCE_LINE}" in white Inter Regular uppercase with 1px letter-spacing, on semi-transparent black strip
-- Bottom center (85-95%): large rectangular CTA button with rounded 12px corners, {CTA_COLOR} fill (red #DC2626 or orange #F59E0B for pop), white bold uppercase text "{CTA_TEXT}"
+- Bottom center (85-95%): large rectangular CTA button with rounded 12px corners, {CTA_COLOR} fill ({CTA_BG} or {CTA_TEXT} for pop), white bold uppercase text "{CTA_TEXT}"
 - Top-right corner: small pill badge with text "{SOCIAL_PROOF_BADGE}" in white on semi-transparent dark
 
 STYLE:

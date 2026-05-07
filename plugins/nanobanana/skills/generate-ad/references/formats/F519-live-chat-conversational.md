@@ -6,41 +6,116 @@ category: Lead Generation & Interactive
 subcategory: Conversational Entry (WhatsApp / Chat / Messenger)
 industry: multi
 ad_type: static
-angles: [baixa-fricao, conversa-1-a-1, intimidade, personalizacao, qualificacao-natural]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- baixa-fricao
+- conversa-1-a-1
+- intimidade
+- personalizacao
+- qualificacao-natural
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [whatsapp-lead, click-to-message, high-ticket-consultative, service-booking, click-to-ws]
-avoid_for: [ecom-auto-service-barato, audiencia-anti-chat, b2b-enterprise-formal]
-event_tags: [launch-whatsapp, click-to-ws-campaign, black-friday-ws, seasonal-service]
-
+best_for:
+- whatsapp-lead
+- click-to-message
+- high-ticket-consultative
+- service-booking
+- click-to-ws
+avoid_for:
+- ecom-auto-service-barato
+- audiencia-anti-chat
+- b2b-enterprise-formal
+event_tags:
+- launch-whatsapp
+- click-to-ws-campaign
+- black-friday-ws
+- seasonal-service
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical, recommended: true }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+    recommended: true
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350" }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920", recommended: true }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_messenger_inbox,  name: "Facebook Messenger Inbox", aspect: "1.91:1", pixels: "1200x628" }
-    - { id: fb_messenger_stories, name: "Messenger Stories",     aspect: "9:16", pixels: "1080x1920" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+    recommended: true
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_messenger_inbox
+    name: Facebook Messenger Inbox
+    aspect: 1.91:1
+    pixels: 1200x628
+  - id: fb_messenger_stories
+    name: Messenger Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — UI de chat soa invasivo em leitor editorial" }
-    - { id: taboola_midarticle,     reason: "Native — formato fora do contexto" }
-    - { id: yt_masthead,            reason: "Formato 16:9 incompatível com chat vertical" }
-    - { id: gdn_leaderboard,        reason: "728x90 — chat bubbles não cabem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 inviável" }
-    - { id: fb_right_column,        reason: "Low-res desktop descaracteriza WhatsApp UI" }
+  - id: taboola_feed_thumbnail
+    reason: Native — UI de chat soa invasivo em leitor editorial
+  - id: taboola_midarticle
+    reason: Native — formato fora do contexto
+  - id: yt_masthead
+    reason: Formato 16:9 incompatível com chat vertical
+  - id: gdn_leaderboard
+    reason: 728x90 — chat bubbles não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 inviável
+  - id: fb_right_column
+    reason: Low-res desktop descaracteriza WhatsApp UI
+template_color_defaults:
+  BG_PRIMARY: '#075E54'
+  ACCENT: '#25D366'
+  BG_PRIMARY_2: '#E7F3EE'
+  TEXT_PRIMARY: '#FFFFFF'
+  ACCENT_2: '#DCF8C6'
+  CTA_BG: '#25D366'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Live Chat / Conversational
@@ -105,18 +180,18 @@ Anúncio estático que simula uma conversa real em WhatsApp/Messenger — balõe
 Create a realistic WhatsApp-style chat interface mockup static ad in {ASPECT_RATIO} aspect ratio for the "{BRAND_OR_SERVICE}" customer conversation.
 
 COMPOSITION (horizontal layout):
-- Top (0-10%): WhatsApp-style header bar in solid dark green #075E54, containing:
+- Top (0-10%): WhatsApp-style header bar in {BG_PRIMARY}, containing:
   - Left: back arrow icon in white
   - Circular avatar photo of "{AGENT_AVATAR_DESCRIPTION}" (friendly professional, warm expression, neutral background)
-  - Next to avatar: agent name "{AGENT_NAME}" in white semibold, with "online" label in bright green #25D366 beneath in small italic
+ - Next to avatar: agent name "{AGENT_NAME}" in white semibold, with "online" label in {ACCENT} beneath in small italic
   - Right: call and menu icons in white outline
-- Middle (10-80%): chat conversation area with WhatsApp-default wallpaper pattern (faint doodle marks on light green-gray #E7F3EE background), containing stacked chat bubbles:
-  - Bubble 1 (incoming, left-aligned): white #FFFFFF with small pointer-tail, containing "{MESSAGE_1_AGENT}" in dark text, timestamp "{TIME_1}" in tiny gray below right corner
-  - Bubble 2 (outgoing, right-aligned): light green WhatsApp #DCF8C6 with tail, containing "{MESSAGE_2_USER}" with double-check marks in light blue, timestamp
+- Middle (10-80%): chat conversation area with WhatsApp-default wallpaper pattern (faint doodle marks on {BG_PRIMARY_2} background), containing stacked chat bubbles:
+ - Bubble 1 (incoming, left-aligned): {TEXT_PRIMARY} with small pointer-tail, containing "{MESSAGE_1_AGENT}" in dark text, timestamp "{TIME_1}" in tiny gray below right corner
+  - Bubble 2 (outgoing, right-aligned): light green WhatsApp {ACCENT_2} with tail, containing "{MESSAGE_2_USER}" with double-check marks in light blue, timestamp
   - Bubble 3 (incoming): white with pointer, "{MESSAGE_3_AGENT}" text, timestamp
   - Bubble 4 (incoming, latest, with typing animation): small white bubble with three animated dots OR direct question "{MESSAGE_4_AGENT_QUESTION}"
 - Lower area (82-88%): small pill badge "Tempo medio de resposta: {RESPONSE_TIME}" centered
-- Bottom (88-98%): full-width rectangular CTA button solid WhatsApp green #25D366 with white bold uppercase text "{CTA_TEXT}" and small white WhatsApp icon on the left
+- Bottom (88-98%): full-width rectangular CTA button solid WhatsApp {CTA_BG} with white bold uppercase text "{CTA_TEXT}" and small white WhatsApp icon on the left
 
 STYLE:
 - Pixel-perfect WhatsApp mobile interface aesthetic

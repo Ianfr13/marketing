@@ -6,39 +6,106 @@ category: Lead Generation & Interactive
 subcategory: Qualification & Self-Diagnosis
 industry: multi
 ad_type: static
-angles: [curiosidade, auto-descoberta, personalizacao, qualificacao, gamificacao]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- curiosidade
+- auto-descoberta
+- personalizacao
+- qualificacao
+- gamificacao
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, email-capture, audience-segmentation, low-cpl, retargeting-seed]
-avoid_for: [bofu-transacional-direto, b2b-enterprise, audiencia-premium-impaciente]
-event_tags: [lead-gen-sprint, launch, product-market-fit-research]
-
+best_for:
+- lead-gen
+- email-capture
+- audience-segmentation
+- low-cpl
+- retargeting-seed
+avoid_for:
+- bofu-transacional-direto
+- b2b-enterprise
+- audiencia-premium-impaciente
+event_tags:
+- lead-gen-sprint
+- launch
+- product-market-fit-research
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native feed — quiz pode soar como clickbait editorial" }
-    - { id: taboola_midarticle,     reason: "Native — reprovado como padrão enganoso" }
-    - { id: yt_masthead,            reason: "Formato 16:9 perde a estética de interface mobile" }
-    - { id: gdn_leaderboard,        reason: "728x90 insuficiente para mockup de quiz" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para opções A/B/C/D" }
-    - { id: fb_right_column,        reason: "Low-res desktop compromete detalhe da UI simulada" }
+  - id: taboola_feed_thumbnail
+    reason: Native feed — quiz pode soar como clickbait editorial
+  - id: taboola_midarticle
+    reason: Native — reprovado como padrão enganoso
+  - id: yt_masthead
+    reason: Formato 16:9 perde a estética de interface mobile
+  - id: gdn_leaderboard
+    reason: 728x90 insuficiente para mockup de quiz
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para opções A/B/C/D
+  - id: fb_right_column
+    reason: Low-res desktop compromete detalhe da UI simulada
+template_color_defaults:
+  BG_PRIMARY: '#6D28D9'
+  BG_SECONDARY: '#3B82F6'
+  ACCENT: '#22C55E'
+  ACCENT_2: '#FFFFFF'
+  TEXT_PRIMARY: '#1F2937'
+  CTA_BG: '#FACC15'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Quiz / Assessment Interativo
@@ -101,14 +168,14 @@ Anúncio estático que simula a interface de um quiz de descoberta/diagnóstico 
 Create a mobile-first interactive quiz UI mockup static ad in {ASPECT_RATIO} aspect ratio for the quiz titled "{QUIZ_TITLE}".
 
 COMPOSITION (horizontal layout):
-- Background: smooth gradient from deep purple #6D28D9 at top to bright blue #3B82F6 at bottom, subtle 2% digital noise texture
-- Top (5-12%): thin horizontal progress bar in vibrant green #22C55E filled to {PROGRESS_PERCENT} percent over white track, with small label "{PROGRESS_LABEL}" in white semibold above
+- Background: smooth gradient from {BG_PRIMARY} at top to {BG_SECONDARY} at bottom, subtle 2% digital noise texture
+- Top (5-12%): thin horizontal progress bar in vibrant {ACCENT} filled to {PROGRESS_PERCENT} percent over white track, with small label "{PROGRESS_LABEL}" in white semibold above
 - Upper-middle (15-40%): dominant question text "{QUESTION}" in white bold rounded sans-serif (Nunito Bold style), 1 to 2 lines, centered
-- Middle (40-80%): stack of {NUM_OPTIONS} answer cards, each a solid white #FFFFFF rectangle with soft drop shadow (4px blur, 12% opacity), rounded corners 16px, containing:
+- Middle (40-80%): stack of {NUM_OPTIONS} answer cards, each a {ACCENT_2} rectangle with soft drop shadow (4px blur, 12% opacity), rounded corners 16px, containing:
   - Left: small emoji or flat icon representing the option
-  - Center-left: option text in dark gray #1F2937 medium weight
+ - Center-left: option text in {TEXT_PRIMARY} medium weight
   - Right: thin circular outline checkmark indicator in light gray
-- Bottom (85-95%): floating rectangular CTA button solid yellow #FACC15 with black bold uppercase text "{CTA_TEXT}"
+- Bottom (85-95%): floating rectangular CTA button {CTA_BG} with black bold uppercase text "{CTA_TEXT}"
 - Top-right corner: small brand logo or wordmark
 - Bottom micro-copy: "{MICROCOPY_BOTTOM}" in white regular small text (e.g. "Leva 30 segundos / gratis")
 

@@ -6,41 +6,106 @@ category: Lead Generation
 subcategory: Interactive Tool
 industry: multi
 ad_type: static
-angles: [curiosity, free-tool, lead-gen, gamification]
-funnel_stages: [tofu]
-audience_temp: [cold, warm]
+angles:
+- curiosity
+- free-tool
+- lead-gen
+- gamification
+funnel_stages:
+- tofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, topo-de-funil, viralidade, brand-awareness]
-avoid_for: [bofu-direto, premium-luxo, retargeting-quente]
+best_for:
+- lead-gen
+- topo-de-funil
+- viralidade
+- brand-awareness
+avoid_for:
+- bofu-direto
+- premium-luxo
+- retargeting-quente
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — tool interativa é lead-gen puro, viola editorial" }
-    - { id: taboola_midarticle,     reason: "Native — CTA forte é reprovado" }
-    - { id: yt_masthead,            reason: "Formato 16:9 — UI de gerador não escala wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para output visual" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — ilegível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — UI perde detalhe" }
+  - id: taboola_feed_thumbnail
+    reason: Native — tool interativa é lead-gen puro, viola editorial
+  - id: taboola_midarticle
+    reason: Native — CTA forte é reprovado
+  - id: yt_masthead
+    reason: Formato 16:9 — UI de gerador não escala wide
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para output visual
+  - id: gdn_mobile_banner
+    reason: 320x50 — ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — UI perde detalhe
+template_color_defaults:
+  BG_PRIMARY: '#6366F1'
+  BG_SECONDARY: '#3B82F6'
+  BG_SECONDARY_2: '#8B5CF6'
+  BORDER: '#F1F5F9'
+  ACCENT: '#FACC15'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Generator / Name-Logo-Idea
@@ -103,15 +168,15 @@ Anúncio estático que simula uma ferramenta geradora gratuita (gerador de nome,
 Create a Free Generator Tool ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME} / {GENERATOR_TYPE}.
 
 COMPOSITION (horizontal layout):
-- Background: vibrant gradient from indigo #6366F1 to blue #3B82F6, subtle 6% noise texture, one large soft blurred purple circle #8B5CF6 at 40% opacity in top-right corner as decoration
+- Background: vibrant gradient from {BG_PRIMARY} to {BG_SECONDARY}, subtle 6% noise texture, one large soft blurred purple circle {BG_SECONDARY_2} at 40% opacity in top-right corner as decoration
 - Top (8-18%): small white rounded pill badge with sparkle icon and text "{BADGE_LABEL}" in Inter Bold uppercase 14pt
 - Headline (18-30%): "{HEADLINE}" in white Inter Display Bold 42pt, max 2 lines, centered
 - Center (32-82%): white UI-style card panel with 20px rounded corners, soft shadow at 40px blur 20% opacity purple tint, containing:
-  - Row 1: small navy label "{INPUT_LABEL_1}:" next to light-gray #F1F5F9 pill slot with dashed 2px indigo border showing placeholder "{INPUT_EXAMPLE_1}" in italic gray
+ - Row 1: small navy label "{INPUT_LABEL_1}:" next to {BORDER} pill slot with dashed 2px indigo border showing placeholder "{INPUT_EXAMPLE_1}" in italic gray
   - Row 2: small navy label "{INPUT_LABEL_2}:" next to same-style pill with "{INPUT_EXAMPLE_2}"
-  - Row 3 (hero): label "{OUTPUT_LABEL}:" then massive generated output "{OUTPUT_EXAMPLE}" in Archivo Black 48pt inside a bright yellow #FACC15 highlight bar, with sparkle icon next to it
+ - Row 3 (hero): label "{OUTPUT_LABEL}:" then massive generated output "{OUTPUT_EXAMPLE}" in Archivo Black 48pt inside a {ACCENT} highlight bar, with sparkle icon next to it
 - Below card (82-88%): microcopy "{MICROCOPY}" in white Inter Medium 20pt centered
-- Bottom (88-98%): solid CTA button, black #000000 with white bold text "{CTA_TEXT}", 16px rounded corners, full-width minus 60px margins
+- Bottom (88-98%): solid CTA button, {CTA_BG} with white bold text "{CTA_TEXT}", 16px rounded corners, full-width minus 60px margins
 
 STYLE:
 - Modern SaaS / AI-tool aesthetic, vibrant but clean

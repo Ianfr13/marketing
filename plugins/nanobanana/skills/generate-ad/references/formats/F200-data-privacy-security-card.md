@@ -6,41 +6,114 @@ category: SaaS & Apps
 subcategory: Trust & Security
 industry: tech
 ad_type: static
-angles: [confianca, seguranca, autoridade, objection-handling]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- confianca
+- seguranca
+- autoridade
+- objection-handling
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, trust-building, enterprise-signup, objection-killer]
-avoid_for: [cold-audience-entretenimento, premium-luxo-fashion, kids-apps]
-event_tags: [lgpd-awareness, gdpr-update, data-privacy-day]
-
+best_for:
+- conversao-direta
+- trust-building
+- enterprise-signup
+- objection-killer
+avoid_for:
+- cold-audience-entretenimento
+- premium-luxo-fashion
+- kids-apps
+event_tags:
+- lgpd-awareness
+- gdpr-update
+- data-privacy-day
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumb",  aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_midarticle,  name: "Taboola Mid-Article",    aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1200x628" }
-    - { id: gdn_medium_rectangle, name: "GDN Medium Rectangle",  aspect: "300x250", pixels: "300x250" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumb
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_midarticle
+    name: Taboola Mid-Article
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: gdn_medium_rectangle
+    name: GDN Medium Rectangle
+    aspect: 300x250
+    pixels: 300x250
   unsupported:
-    - { id: gdn_leaderboard,     reason: "728x90 — não comporta hierarquia de selo + copy + CTA" }
-    - { id: gdn_mobile_banner,   reason: "320x50 — selo ilegível em altura <100px" }
-    - { id: gdn_large_mobile,    reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,     reason: "Low-res — símbolos de segurança perdem nitidez" }
+  - id: gdn_leaderboard
+    reason: 728x90 — não comporta hierarquia de selo + copy + CTA
+  - id: gdn_mobile_banner
+    reason: 320x50 — selo ilegível em altura <100px
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res — símbolos de segurança perdem nitidez
+template_color_defaults:
+  BG_PRIMARY: '#0A1128'
+  BG_SECONDARY: '#1A1A2E'
+  TEXT_MUTED: '#CBD5E1'
+  ACCENT: '#10B981'
+  CTA_TEXT: '#10B981'
 ---
 
 # Data Privacy / Security Card
@@ -106,13 +179,13 @@ Anúncio estático que transforma as medidas de privacidade e segurança do app 
 Create a high-trust Data Privacy and Security ad card in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: deep navy gradient from #0A1128 to #1A1A2E, subtle 6% film grain, faint hexagonal wireframe pattern overlay at 0.15 opacity for tech aesthetic
+- Background: deep navy gradient from {BG_PRIMARY} to {BG_SECONDARY}, subtle 6% film grain, faint hexagonal wireframe pattern overlay at 0.15 opacity for tech aesthetic
 - Top 15-20%: Headline "{HEADLINE}" in white Inter Bold uppercase, max 2 lines, centered or left-aligned per PRODUCT_STYLE
-- Subheadline right below: "{SUBHEADLINE}" in light gray #CBD5E1, Inter Regular
-- Center (35-55% of frame): large 3D-rendered shield or padlock icon, brushed metal finish with emerald #10B981 inner glow, rim light from top-left at 30 degrees, drop shadow at 45 degrees 32px blur 40% opacity
+- Subheadline right below: "{SUBHEADLINE}" in {TEXT_MUTED}, Inter Regular
+- Center (35-55% of frame): large 3D-rendered shield or padlock icon, brushed metal finish with emerald {ACCENT} inner glow, rim light from top-left at 30 degrees, drop shadow at 45 degrees 32px blur 40% opacity
 - Trust badges row (55-70%): 3 to 4 rectangular or circular badges aligned horizontally with icons and short labels "{BADGES_LIST}", monochrome white line-art icons on dark background, uniform sizing
 - Benefit list (70-85%): 3 bullet points with small emerald check icons, each bullet "{BULLET_N}" in white Inter Medium 20pt
-- Bottom 85-95%: CTA button "{CTA_TEXT}" — solid white pill button with deep navy text, or emerald #10B981 with white text per PRODUCT_STYLE
+- Bottom 85-95%: CTA button "{CTA_TEXT}" — solid white pill button with deep navy text, or emerald {CTA_TEXT} with white text per PRODUCT_STYLE
 - Fine micro-copy "{COMPLIANCE_NOTE}" in 14pt light gray at bottom edge (optional)
 
 STYLE:

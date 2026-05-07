@@ -6,40 +6,111 @@ category: Food & Beverage
 subcategory: Retail Expansion / Local Awareness
 industry: food
 ad_type: static
-angles: [novidade, local-awareness, expansao, comunidade]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- novidade
+- local-awareness
+- expansao
+- comunidade
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [brand-awareness, local-awareness, trafego-loja, inauguracao]
-avoid_for: [e-commerce-only, b2b-enterprise, bofu-urgente-nacional]
-event_tags: [grand-opening, expansion, anniversary, relocation]
-
+best_for:
+- brand-awareness
+- local-awareness
+- trafego-loja
+- inauguracao
+avoid_for:
+- e-commerce-only
+- b2b-enterprise
+- bofu-urgente-nacional
+event_tags:
+- grand-opening
+- expansion
+- anniversary
+- relocation
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed",         aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_midarticle,     name: "Taboola Mid-article",  aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_midarticle
+    name: Taboola Mid-article
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: yt_masthead,            reason: "Anúncio local geotargeted não escala para masthead nacional" }
-    - { id: gdn_leaderboard,        reason: "728x90 — endereço + fachada ilegíveis" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop — fachada da loja pixelada" }
+  - id: yt_masthead
+    reason: Anúncio local geotargeted não escala para masthead nacional
+  - id: gdn_leaderboard
+    reason: 728x90 — endereço + fachada ilegíveis
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — fachada da loja pixelada
+template_color_defaults:
+  BG_PRIMARY: '#F5F0E8'
+  TEXT_PRIMARY: '#E63946'
+  TEXT_PRIMARY_2: '#1A1A2E'
+  ACCENT: '#C9A961'
+  ACCENT_2: '#E63946'
+  CTA_BG: '#0A0A0A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # New Location / Expansion Card
@@ -106,14 +177,14 @@ Anúncio estático anunciando abertura de nova unidade física com foto da facha
 Create a welcoming New Location / Expansion Card ad in {ASPECT_RATIO} aspect ratio for {BRAND_NAME}.
 
 COMPOSITION (storefront reveal layout):
-- Background: warm off-white #F5F0E8 with subtle paper texture, no banding
-- Top-right corner: diagonal red #E63946 banner rotated 25 degrees with white bold uppercase text "{NEW_BADGE}" in Montserrat Black
-- Top-center (10-22%): headline "{HEADLINE}" in Poppins SemiBold, dark charcoal #1A1A2E, max 2 lines
+- Background: {BG_PRIMARY} with subtle paper texture, no banding
+- Top-right corner: diagonal {TEXT_PRIMARY} banner rotated 25 degrees with white bold uppercase text "{NEW_BADGE}" in Montserrat Black
+- Top-center (10-22%): headline "{HEADLINE}" in Poppins SemiBold, dark charcoal {TEXT_PRIMARY_2}, max 2 lines
 - Center (22-62%): photorealistic storefront photograph of {STOREFRONT_VISUAL}, captured in golden hour with warm 3800K natural side light, inviting atmosphere, framed with 30px off-white border (polaroid effect), soft natural ground shadow beneath the frame
-- Right side (62-78% vertical band): massive opening date "{OPENING_DATE}" in Anton condensed, aged gold #C9A961 or brand accent, prefix text "ABERTURA" in smaller caps
+- Right side (62-78% vertical band): massive opening date "{OPENING_DATE}" in Anton condensed, aged {ACCENT} or brand accent, prefix text "ABERTURA" in smaller caps
 - Left side (62-78%): address "{STORE_ADDRESS}" in Playfair Display serif regular dark charcoal, hours "{STORE_HOURS}" in Inter Medium beneath
-- Bottom area (78-92%): stylized minimalist map of the neighborhood with clean vector streets in light gray, large red #E63946 pin marking the new location, smaller brand logo pin at center
-- Bottom strip (92-98%): full-width rectangular CTA button in solid black #0A0A0A with white bold text "{CTA_TEXT}"
+- Bottom area (78-92%): stylized minimalist map of the neighborhood with clean vector streets in light gray, large {ACCENT_2} pin marking the new location, smaller brand logo pin at center
+- Bottom strip (92-98%): full-width rectangular CTA button in {CTA_BG} with white bold text "{CTA_TEXT}"
 
 STYLE:
 - Warm, neighborhood-welcoming aesthetic — a invitation, not a hard-sell

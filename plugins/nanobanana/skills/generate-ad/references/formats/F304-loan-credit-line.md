@@ -6,36 +6,92 @@ category: Finance
 subcategory: Credit & Loans
 industry: finance
 ad_type: static
-angles: [acessibilidade, rapidez, conveniencia, taxa-baixa]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- acessibilidade
+- rapidez
+- conveniencia
+- taxa-baixa
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, lead-gen, retargeting]
-avoid_for: [premium-luxo, conservative-audience]
-event_tags: [tax-season, end-of-month, holiday-season]
-
+best_for:
+- conversao-direta
+- lead-gen
+- retargeting
+avoid_for:
+- premium-luxo
+- conservative-audience
+event_tags:
+- tax-season
+- end-of-month
+- holiday-season
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — empréstimo com taxa chamativa viola diretriz" }
-    - { id: taboola_midarticle,     reason: "Native — similar" }
-    - { id: yt_masthead,            reason: "Crédito em 16:9 exige fine print que Masthead não comporta" }
-    - { id: gdn_mobile_banner,      reason: "320x50 sem espaço para CET obrigatório" }
+  - id: taboola_feed_thumbnail
+    reason: Native — empréstimo com taxa chamativa viola diretriz
+  - id: taboola_midarticle
+    reason: Native — similar
+  - id: yt_masthead
+    reason: Crédito em 16:9 exige fine print que Masthead não comporta
+  - id: gdn_mobile_banner
+    reason: 320x50 sem espaço para CET obrigatório
+template_color_defaults:
+  BG_PRIMARY: '#6D28D9'
+  BG_SECONDARY: '#8B5CF6'
+  ACCENT: '#FFD60A'
+  BG_PRIMARY_2: '#E94560'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Loan / Credit Line
@@ -83,12 +139,12 @@ Anúncio estático de empréstimo ou linha de crédito com valor e taxa destacad
 Create a personal loan / credit line ad in {ASPECT_RATIO} aspect ratio for {LENDER_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: vibrant fintech purple gradient from #6D28D9 to #8B5CF6, subtle monetary symbol pattern at 4% opacity, 3% film grain
+- Background: vibrant fintech purple gradient from {BG_PRIMARY} to {BG_SECONDARY}, subtle monetary symbol pattern at 4% opacity, 3% film grain
 - Top-left: headline "{HEADLINE}" in white Montserrat Bold uppercase, 2 lines
 - Center-left: massive loan amount "ATÉ {CURRENCY_SYMBOL}{LOAN_AMOUNT}" in white Anton-style bold, occupies 35% height
-- Center-right: interest rate "{INTEREST_RATE}% a.m." in bright yellow #FFD60A highlighted rectangle, bold numerals
+- Center-right: interest rate "{INTEREST_RATE}% a.m." in {ACCENT} highlighted rectangle, bold numerals
 - Middle horizontal band: 3 flat icons (calendar for prazo, stack of bills for parcelas, lightning for speed) with labels: "{INSTALLMENTS}x", "{LOAN_TERM} meses", "em {APPROVAL_TIME}"
-- Bottom strip: CTA full-width coral pink #E94560 button with white bold text "{CTA_TEXT}"
+- Bottom strip: CTA full-width {BG_PRIMARY_2} button with white bold text "{CTA_TEXT}"
 - Just under CTA: small white line "CET: {CET_VALUE}% a.a. - {LENDER_NAME} - BACEN autorizado"
 
 STYLE:

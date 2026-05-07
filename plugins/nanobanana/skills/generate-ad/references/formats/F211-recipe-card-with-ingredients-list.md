@@ -6,38 +6,97 @@ category: Food & Beverage
 subcategory: Content-Driven Product Ads
 industry: food
 ad_type: static
-angles: [utilidade, curiosidade, engajamento, save-bait]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- utilidade
+- curiosidade
+- engajamento
+- save-bait
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [engajamento, save-bait, brand-awareness, follower-growth]
-avoid_for: [premium-luxo, b2b-enterprise, flash-sale]
-event_tags: [seasonal, holiday-cooking]
-
+best_for:
+- engajamento
+- save-bait
+- brand-awareness
+- follower-growth
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- flash-sale
+event_tags:
+- seasonal
+- holiday-cooking
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Texto denso de ingredientes ilegível em thumb native" }
-    - { id: yt_masthead,            reason: "Card vertical não ancora em 16:9" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para lista de ingredientes" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — texto ilegível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop — texto de receita vira poeira" }
+  - id: taboola_feed_thumbnail
+    reason: Texto denso de ingredientes ilegível em thumb native
+  - id: yt_masthead
+    reason: Card vertical não ancora em 16:9
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para lista de ingredientes
+  - id: gdn_mobile_banner
+    reason: 320x50 — texto ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — texto de receita vira poeira
+template_color_defaults:
+  BG_PRIMARY: '#FAF3E0'
+  TEXT_PRIMARY: '#3E2723'
+  ACCENT: '#2B2B2B'
+  ACCENT_2: '#6B8E23'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Recipe Card with Ingredients List
@@ -95,10 +154,10 @@ Anúncio estático que apresenta uma receita completa: foto apetitosa do prato f
 Create an editorial Recipe Card ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: warm cream off-white paper texture #FAF3E0 with subtle 8% grain, light kraft fibers visible
+- Background: warm cream off-white paper texture {BG_PRIMARY} with subtle 8% grain, light kraft fibers visible
 - Top 55% of frame: appetizing top-down food photography of the finished dish {RECIPE_VISUAL}, natural window light from 45 degrees left, soft diffused shadows at 15% opacity, authentic home-cooking aesthetic, slight 4 degree rotation
-- Overlaid ribbon at very top: recipe title "{RECIPE_NAME}" in deep coffee-brown #3E2723 editorial serif font (Playfair Display Bold), maximum 2 lines, 60pt
-- Right-lower column: ingredients list in dark charcoal #2B2B2B, Inter Regular 24pt, each line starts with a small olive-green bullet #6B8E23, showing 5 to 7 ingredients with tabular quantities
+- Overlaid ribbon at very top: recipe title "{RECIPE_NAME}" in deep coffee-brown {TEXT_PRIMARY} editorial serif font (Playfair Display Bold), maximum 2 lines, 60pt
+- Right-lower column: ingredients list in dark charcoal {ACCENT}, Inter Regular 24pt, each line starts with a small olive-green bullet {ACCENT_2}, showing 5 to 7 ingredients with tabular quantities
 - Ingredients list headline "INGREDIENTES" in uppercase small caps olive-green
 - Hero product placement: {PRODUCT_HERO_VISUAL} shown as "hero ingredient" at the top of the ingredient list, natural lighting, no filter
 - Bottom strip: small tag "Rende {SERVINGS} porções · {TIME} min" in olive-green

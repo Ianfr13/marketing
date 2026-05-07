@@ -6,37 +6,86 @@ category: E-Commerce & DTC
 subcategory: Planning Carousel
 industry: multi
 ad_type: carousel
-angles: [planejamento, transformacao, jornada, autoridade, clareza]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- planejamento
+- transformacao
+- jornada
+- autoridade
+- clareza
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, brand-authority, educacao, engajamento, save-share]
-avoid_for: [flash-sale, bofu-duro, liquidacao, premium-silencioso]
-event_tags: [inicio-ano, volta-aulas, nova-fase]
-
+best_for:
+- lead-gen
+- brand-authority
+- educacao
+- engajamento
+- save-share
+avoid_for:
+- flash-sale
+- bofu-duro
+- liquidacao
+- premium-silencioso
+event_tags:
+- inicio-ano
+- volta-aulas
+- nova-fase
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed, name: "Instagram Feed", aspect: "4:5", pixels: "1080x1350", recommended: true }
-    - { id: fb_feed, name: "Facebook Feed", aspect: "4:5", pixels: "1080x1350" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
   unsupported:
-    - { id: ig_stories,         reason: "Carousel nativo não existe em Stories" }
-    - { id: ig_reels_cover,     reason: "Reels é vídeo" }
-    - { id: fb_stories,         reason: "Idem IG Stories" }
-    - { id: ig_explore,         reason: "Explore prioriza imagem única" }
-    - { id: fb_marketplace,     reason: "Marketplace aceita apenas imagem única" }
-    - { id: yt_shorts_cover,    reason: "Shorts é vídeo vertical" }
-    - { id: yt_masthead,        reason: "Formato 16:9 não comporta sequência" }
-    - { id: taboola_feed_thumbnail, reason: "Native single-image" }
-    - { id: gdn_leaderboard,    reason: "Banners estáticos" }
-    - { id: gdn_mobile_banner,  reason: "Idem GDN" }
+  - id: ig_stories
+    reason: Carousel nativo não existe em Stories
+  - id: ig_reels_cover
+    reason: Reels é vídeo
+  - id: fb_stories
+    reason: Idem IG Stories
+  - id: ig_explore
+    reason: Explore prioriza imagem única
+  - id: fb_marketplace
+    reason: Marketplace aceita apenas imagem única
+  - id: yt_shorts_cover
+    reason: Shorts é vídeo vertical
+  - id: yt_masthead
+    reason: Formato 16:9 não comporta sequência
+  - id: taboola_feed_thumbnail
+    reason: Native single-image
+  - id: gdn_leaderboard
+    reason: Banners estáticos
+  - id: gdn_mobile_banner
+    reason: Idem GDN
+template_color_defaults:
+  BG_PRIMARY: '#1A1A2E'
+  ACCENT: '#E94560'
 ---
 
 # Roadmap / Timeline Carousel
@@ -120,11 +169,11 @@ Slide CTA (7): marcador "DIA 0" gigante coral + CTA + social proof.
 Create slide 1 of {TOTAL_SLIDES} for a Roadmap/Timeline carousel about {OUTCOME} in {ASPECT_RATIO} aspect ratio.
 
 COMPOSITION:
-- Full-bleed background: deep navy #1A1A2E with 4% grain and subtle 1% grid overlay
-- Top label "ROADMAP" in coral #E94560 Inter Bold uppercase 26pt letter-spacing +3
+- Full-bleed background: {BG_PRIMARY} with 4% grain and subtle 1% grid overlay
+- Top label "ROADMAP" in {ACCENT} Inter Bold uppercase 26pt letter-spacing +3
 - Below label: headline "{COVER_HEADLINE}" in white Montserrat Bold 54pt max 3 lines
 - Below headline: subtitle "{COVER_SUBTITLE}" in white Inter Regular 24pt 80% opacity max 2 lines
-- Center-lower: horizontal timeline graphic, white 3px solid line with 5 milestone circles evenly spaced, each circle 60px diameter coral #E94560 filled with white numeric "{MILESTONE_LABEL_SHORT}" inside (e.g., "7d", "30d", "90d", "180d"), first circle enlarged 80px for "HOJE"
+- Center-lower: horizontal timeline graphic, white 3px solid line with 5 milestone circles evenly spaced, each circle 60px diameter {ACCENT} filled with white numeric "{MILESTONE_LABEL_SHORT}" inside (e.g., "7d", "30d", "90d", "180d"), first circle enlarged 80px for "HOJE"
 - Below timeline: caption "{TOTAL_TIMEFRAME}" in white Inter SemiBold 22pt letter-spacing +2
 - Bottom-center: small arrow ">" with caption "vê cada fase" Inter Medium 18pt white 80%
 - Top-right: counter "1/{TOTAL_SLIDES}" white 60%

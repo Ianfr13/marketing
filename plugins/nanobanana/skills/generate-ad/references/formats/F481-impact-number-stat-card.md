@@ -6,40 +6,110 @@ category: Nonprofit & Social Impact
 subcategory: Impact Communication
 industry: multi
 ad_type: static
-angles: [autoridade, prova-numerica, impacto, credibilidade]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- autoridade
+- prova-numerica
+- impacto
+- credibilidade
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [brand-awareness, lead-gen, social-proof, nonprofit-credibility]
-avoid_for: [conversao-direta-ecom, b2b-enterprise-tecnico, humor-playful]
-event_tags: [annual-report, impact-campaign, awareness-month]
-
+best_for:
+- brand-awareness
+- lead-gen
+- social-proof
+- nonprofit-credibility
+avoid_for:
+- conversao-direta-ecom
+- b2b-enterprise-tecnico
+- humor-playful
+event_tags:
+- annual-report
+- impact-campaign
+- awareness-month
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumbnail", aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_feed_square, name: "Taboola Feed Square",    aspect: "1:1",  pixels: "1080x1080" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumbnail
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
   unsupported:
-    - { id: gdn_mobile_banner,      reason: "320x50 — número grande não cabe" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: gdn_leaderboard,        reason: "728x90 — cifra perde impacto em estreito" }
-    - { id: fb_right_column,        reason: "Low-res — número grande pixela" }
+  - id: gdn_mobile_banner
+    reason: 320x50 — número grande não cabe
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: gdn_leaderboard
+    reason: 728x90 — cifra perde impacto em estreito
+  - id: fb_right_column
+    reason: Low-res — número grande pixela
+template_color_defaults:
+  BG_PRIMARY: '#1E3A8A'
+  BG_SECONDARY: '#047857'
+  ACCENT: '#FFFFFF'
+  CTA_BG: '#FBBF24'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Impact Number / Stat Card
@@ -99,11 +169,11 @@ Anúncio estático centrado em UM número grande que comunica impacto — "127 m
 Create an Impact Number / Stat Card poster in {ASPECT_RATIO} aspect ratio for {ORGANIZATION_NAME}.
 
 COMPOSITION (centered vertical stack):
-- Background: solid saturated {CAUSE_COLOR} (deep blue #1E3A8A, forest green #047857, or brand cause color) with subtle 2% film grain overlay and optional 3% institutional paper texture, no banding
-- Top (8-15%): small uppercase micro-label "{SOURCE_LABEL}" in Inter SemiBold with wide letter tracking, white #FFFFFF or off-white
-- Center (30-75%): enormous impact number "{IMPACT_NUMBER}" in Montserrat Black condensed ultra-bold typography, solid flat white #FFFFFF, occupying approximately 55% of image height, perfectly centered horizontally, no shadow on number, crisp edges
+- Background: solid saturated {CAUSE_COLOR} ({BG_PRIMARY}, forest {BG_SECONDARY}, or brand cause color) with subtle 2% film grain overlay and optional 3% institutional paper texture, no banding
+- Top (8-15%): small uppercase micro-label "{SOURCE_LABEL}" in Inter SemiBold with wide letter tracking, {ACCENT} or off-white
+- Center (30-75%): enormous impact number "{IMPACT_NUMBER}" in Montserrat Black condensed ultra-bold typography, solid flat {ACCENT}, occupying approximately 55% of image height, perfectly centered horizontally, no shadow on number, crisp edges
 - Below number (75-85%): explanatory caption "{IMPACT_CAPTION}" in Inter Regular 18-22pt, white, max 2 lines, describing what the number represents
-- Bottom (85-95%): rectangular CTA bar or button in saturated yellow #FBBF24 with dark text "{CTA_TEXT}" in Inter SemiBold, or simple underlined call-to-action text in white
+- Bottom (85-95%): rectangular CTA bar or button in {CTA_BG} with dark text "{CTA_TEXT}" in Inter SemiBold, or simple underlined call-to-action text in white
 - Tiny footer: "{ORGANIZATION_NAME} — {YEAR}" in small Inter Regular white at 70% opacity
 
 STYLE:

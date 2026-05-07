@@ -6,42 +6,114 @@ category: Educação
 subcategory: EdTech, Courses & Coaching
 industry: education
 ad_type: static
-angles: [ancoragem, roi, comparison, valor-percebido]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- ancoragem
+- roi
+- comparison
+- valor-percebido
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, objection-handling, retargeting, high-ticket]
-avoid_for: [impulse-buy, cold-audience-ampla, b2c-baixo-ticket]
-event_tags: [launch, evergreen, cohort-open]
-
+best_for:
+- conversao-direta
+- objection-handling
+- retargeting
+- high-ticket
+avoid_for:
+- impulse-buy
+- cold-audience-ampla
+- b2c-baixo-ticket
+event_tags:
+- launch
+- evergreen
+- cohort-open
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
-    - { id: taboola_feed_square, name: "Taboola Feed Square",    aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "16:9 — split vertical não acomoda em wide" }
-    - { id: taboola_midarticle,     reason: "16:9 — perde comparação lado-a-lado" }
-    - { id: yt_masthead,            reason: "16:9 — two-column price layout perde hierarquia" }
-    - { id: gdn_leaderboard,        reason: "728x90 — preços lado-a-lado ilegíveis" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — comparação perde leitura" }
+  - id: taboola_feed_thumbnail
+    reason: 16:9 — split vertical não acomoda em wide
+  - id: taboola_midarticle
+    reason: 16:9 — perde comparação lado-a-lado
+  - id: yt_masthead
+    reason: 16:9 — two-column price layout perde hierarquia
+  - id: gdn_leaderboard
+    reason: 728x90 — preços lado-a-lado ilegíveis
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — comparação perde leitura
+template_color_defaults:
+  BG_PRIMARY: '#0F172A'
+  BORDER: '#D4AF37'
+  BG_PRIMARY_2: '#1E293B'
+  BG_PRIMARY_3: '#059669'
+  BG_SECONDARY: '#10B981'
+  CTA_BG: '#E94560'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Price vs. Value Comparison
@@ -107,13 +179,13 @@ Anúncio estático com layout dividido em duas colunas: de um lado o PREÇO do c
 Create a premium Price vs. Value Comparison ad in {ASPECT_RATIO} aspect ratio for {COURSE_NAME}.
 
 COMPOSITION (horizontal split layout):
-- Background: deep navy #0F172A with 4% grain, no banding
+- Background: {BG_PRIMARY} with 4% grain, no banding
 - Top center: headline "{AD_HEADLINE}" in white bold uppercase Montserrat Bold, 2 lines max
-- Main area split into two equal-width vertical columns separated by a thin gold #D4AF37 vertical divider with a small gold "=" or "→" icon at the center
-- Left column background: dark graphite #1E293B with subtle internal gradient, content: small uppercase label "{LEFT_LABEL}" like "VOCÊ INVESTE" in white Inter SemiBold 22-28pt, large price "{PRICE_VALUE}" in white Montserrat Black condensed 100-140pt dominating, below it small sub-line "{PRICE_SUBTEXT}" like "ou 12x sem juros", optional faint coin/banknote icon in the background at 10% opacity
-- Right column background: emerald gradient from #059669 to #10B981 with subtle internal texture, content: small uppercase label "{RIGHT_LABEL}" like "VOCÊ GANHA" in white Inter SemiBold 22-28pt, large value "{VALUE_AMOUNT}" in white Montserrat Black condensed 100-140pt, below it description "{VALUE_DESCRIPTION}" like "em autonomia aos 65+" in Inter Medium 20-26pt, optional faint chart/heart/clock icon in background at 10% opacity
+- Main area split into two equal-width vertical columns separated by a thin {BORDER} vertical divider with a small gold "=" or "→" icon at the center
+- Left column background: dark graphite {BG_PRIMARY_2} with subtle internal gradient, content: small uppercase label "{LEFT_LABEL}" like "VOCÊ INVESTE" in white Inter SemiBold 22-28pt, large price "{PRICE_VALUE}" in white Montserrat Black condensed 100-140pt dominating, below it small sub-line "{PRICE_SUBTEXT}" like "ou 12x sem juros", optional faint coin/banknote icon in the background at 10% opacity
+- Right column background: emerald gradient from {BG_PRIMARY_3} to {BG_SECONDARY} with subtle internal texture, content: small uppercase label "{RIGHT_LABEL}" like "VOCÊ GANHA" in white Inter SemiBold 22-28pt, large value "{VALUE_AMOUNT}" in white Montserrat Black condensed 100-140pt, below it description "{VALUE_DESCRIPTION}" like "em autonomia aos 65+" in Inter Medium 20-26pt, optional faint chart/heart/clock icon in background at 10% opacity
 - Below both columns: small micro-proof line "{PROOF_LINE}" in gray Inter Regular
-- Bottom strip: full-width coral #E94560 rectangular CTA button with white bold uppercase text "{CTA_TEXT}"
+- Bottom strip: full-width {CTA_BG} rectangular CTA button with white bold uppercase text "{CTA_TEXT}"
 - Bottom-left: small course logo at 8% width
 
 STYLE:

@@ -6,39 +6,106 @@ category: Product Launch
 subcategory: Tiered Pre-Launch Pricing
 industry: multi
 ad_type: static
-angles: [urgencia, ancoragem-preco, escassez-quantidade, recompensa-velocidade]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- urgencia
+- ancoragem-preco
+- escassez-quantidade
+- recompensa-velocidade
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, pre-lancamento, lista-vip-aquecimento, early-revenue]
-avoid_for: [premium-luxo-sem-desconto, brand-awareness, cold-audience]
-event_tags: [pre-launch, super-early-bird, early-access-pricing, tier-drop]
-
+best_for:
+- conversao-direta
+- pre-lancamento
+- lista-vip-aquecimento
+- early-revenue
+avoid_for:
+- premium-luxo-sem-desconto
+- brand-awareness
+- cold-audience
+event_tags:
+- pre-launch
+- super-early-bird
+- early-access-pricing
+- tier-drop
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — tabela de tiers é promo, não editorial" }
-    - { id: taboola_midarticle,     reason: "Native — preços agressivos reprovados" }
-    - { id: yt_masthead,            reason: "16:9 não acomoda 3 tiers lado a lado legíveis" }
-    - { id: gdn_leaderboard,        reason: "728x90 não comporta comparativo de tiers" }
-    - { id: gdn_mobile_banner,      reason: "320x50 sem espaço para preços + vagas" }
-    - { id: fb_right_column,        reason: "Low-res apaga a hierarquia de preços" }
+  - id: taboola_feed_thumbnail
+    reason: Native — tabela de tiers é promo, não editorial
+  - id: taboola_midarticle
+    reason: Native — preços agressivos reprovados
+  - id: yt_masthead
+    reason: 16:9 não acomoda 3 tiers lado a lado legíveis
+  - id: gdn_leaderboard
+    reason: 728x90 não comporta comparativo de tiers
+  - id: gdn_mobile_banner
+    reason: 320x50 sem espaço para preços + vagas
+  - id: fb_right_column
+    reason: Low-res apaga a hierarquia de preços
+template_color_defaults:
+  BG_PRIMARY: '#FAF7F2'
+  TEXT_PRIMARY: '#0A0A0A'
+  TEXT_PRIMARY_2: '#6B7280'
+  TEXT_MUTED: '#E5E7EB'
+  TEXT_MUTED_2: '#DC2626'
+  BADGE_BG: '#10B981'
+  CTA_BG: '#0A0A0A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Early Bird / Super Early Bird
@@ -100,14 +167,14 @@ Anúncio estático que apresenta 3 tiers escalonados de preço — Super Early B
 Create a three-tier early-bird pricing ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME} by {BRAND_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: warm cream #FAF7F2 with 2% subtle grain, very faint dot pattern at 2% opacity
-- Top 15%: headline "{HEADLINE_PT}" in navy blue #0A0A0A, Montserrat Bold 2 lines, centered
-- Below headline (17-22%): subheadline "{SUBHEADLINE_PT}" in medium gray #6B7280, Inter SemiBold, centered
+- Background: {BG_PRIMARY} with 2% subtle grain, very faint dot pattern at 2% opacity
+- Top 15%: headline "{HEADLINE_PT}" in {TEXT_PRIMARY}, Montserrat Bold 2 lines, centered
+- Below headline (17-22%): subheadline "{SUBHEADLINE_PT}" in {TEXT_PRIMARY_2}, Inter SemiBold, centered
 - Center (25-78%): three tier cards laid out horizontally with 24px gaps:
-   * LEFT CARD (Super Early Bird - SOLD OUT): slightly gray background #E5E7EB, tier name "{TIER1_NAME}" in Montserrat Bold uppercase, price "{CURRENCY_SYMBOL}{TIER1_PRICE}" with diagonal strike-through line, "ESGOTADO" stamp in red #DC2626 rotated -8 degrees overlaid, slightly smaller scale than middle card
-   * MIDDLE CARD (Early Bird - ACTIVE): bright white background with 3px green #10B981 border, soft elevation shadow, 15% larger than side cards, tier name "{TIER2_NAME}", large price "{CURRENCY_SYMBOL}{TIER2_PRICE}" in Montserrat Black, below price "{TIER2_SPOTS_LEFT} VAGAS RESTANTES" in green pill badge
+ * LEFT CARD (Super Early Bird - SOLD OUT): slightly gray background {TEXT_MUTED}, tier name "{TIER1_NAME}" in Montserrat Bold uppercase, price "{CURRENCY_SYMBOL}{TIER1_PRICE}" with diagonal strike-through line, "ESGOTADO" stamp in {TEXT_MUTED_2} rotated -8 degrees overlaid, slightly smaller scale than middle card
+ * MIDDLE CARD (Early Bird - ACTIVE): bright white background with 3px {BADGE_BG} border, soft elevation shadow, 15% larger than side cards, tier name "{TIER2_NAME}", large price "{CURRENCY_SYMBOL}{TIER2_PRICE}" in Montserrat Black, below price "{TIER2_SPOTS_LEFT} VAGAS RESTANTES" in green pill badge
    * RIGHT CARD (Full Price - FUTURE): white background with dashed gray border, tier name "{TIER3_NAME}", price "{CURRENCY_SYMBOL}{TIER3_PRICE}" in gray Montserrat Bold, label "A PARTIR DE {TIER3_START_DATE}" in small gray text beneath
-- Below cards (80-90%): solid rectangular CTA button filled with black #0A0A0A, white bold text "{CTA_TEXT}" in Montserrat Bold uppercase, centered, button occupies 70% width
+- Below cards (80-90%): solid rectangular CTA button filled with {CTA_BG}, white bold text "{CTA_TEXT}" in Montserrat Bold uppercase, centered, button occupies 70% width
 - Optional below CTA: thin timer strip showing time remaining in active tier
 - Top-right corner: small {BRAND_NAME} logo in navy
 

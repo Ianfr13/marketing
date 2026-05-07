@@ -6,42 +6,114 @@ category: E-Commerce & DTC
 subcategory: Urgency & Scarcity
 industry: multi
 ad_type: static
-angles: [urgencia, fomo, deadline, ultima-chance]
-funnel_stages: [bofu]
-audience_temp: [warm, hot]
+angles:
+- urgencia
+- fomo
+- deadline
+- ultima-chance
+funnel_stages:
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, retargeting-final, deadline-closing, inventory-clear]
-avoid_for: [cold-audience, brand-awareness, premium-luxo-extremo, evergreen]
-event_tags: [last-day, closing-sale, final-hours, countdown]
-
+best_for:
+- conversao-direta
+- retargeting-final
+- deadline-closing
+- inventory-clear
+avoid_for:
+- cold-audience
+- brand-awareness
+- premium-luxo-extremo
+- evergreen
+event_tags:
+- last-day
+- closing-sale
+- final-hours
+- countdown
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — urgência extrema viola diretriz editorial" }
-    - { id: taboola_feed_square,    reason: "Native — countdown reprovado como retail agressivo" }
-    - { id: taboola_midarticle,     reason: "Native — formato grita demais" }
-    - { id: yt_masthead,            reason: "16:9 — hierarquia vertical de timer + preço quebra" }
-    - { id: gdn_leaderboard,        reason: "728x90 — countdown + produto não cabe" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — timer pequeno ilegível" }
+  - id: taboola_feed_thumbnail
+    reason: Native — urgência extrema viola diretriz editorial
+  - id: taboola_feed_square
+    reason: Native — countdown reprovado como retail agressivo
+  - id: taboola_midarticle
+    reason: Native — formato grita demais
+  - id: yt_masthead
+    reason: 16:9 — hierarquia vertical de timer + preço quebra
+  - id: gdn_leaderboard
+    reason: 728x90 — countdown + produto não cabe
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — timer pequeno ilegível
+template_color_defaults:
+  BG_PRIMARY: '#0A0A0A'
+  BG_SECONDARY: '#991B1B'
+  BADGE_BG: '#DC2626'
+  ACCENT: '#FACC15'
+  ACCENT_2: '#EF4444'
+  BADGE_TEXT: '#FFFFFF'
+  CTA_BG: '#FACC15'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Last Chance / Expiring Offer
@@ -104,13 +176,13 @@ Anúncio estático de deadline terminal — countdown timer (ou hora final) gran
 Create a dramatic Last-Chance / Expiring-Offer ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout, high-urgency):
-- Background: deep black #0A0A0A with subtle radial gradient glow from deep red #991B1B at the center fading to black, plus 5% film grain texture, no banding, with faint diagonal streak light patterns
-- Top-center: solid red #DC2626 rectangular tag with white Montserrat Black uppercase text "ÚLTIMA CHANCE", kerning tight, 2-3 degree tilt
-- Center: massive countdown timer display "{COUNTDOWN_TIME}" in monospace Druk / Roboto Mono style, rendered in bright yellow #FACC15 (or red #EF4444), 88pt size, dominant visual element, with small labels "HORAS : MINUTOS : SEGUNDOS" underneath in Inter Medium white
+- Background: {BG_PRIMARY} with subtle radial gradient glow from {BG_SECONDARY} at the center fading to black, plus 5% film grain texture, no banding, with faint diagonal streak light patterns
+- Top-center: {BADGE_BG} rectangular tag with white Montserrat Black uppercase text "ÚLTIMA CHANCE", kerning tight, 2-3 degree tilt
+- Center: massive countdown timer display "{COUNTDOWN_TIME}" in monospace Druk / Roboto Mono style, rendered in {ACCENT} (or {ACCENT_2}), 88pt size, dominant visual element, with small labels "HORAS : MINUTOS : SEGUNDOS" underneath in Inter Medium white
 - Lower-left (30% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, dramatic hard key light at 45 degrees top, 40% opacity hard shadow (15px blur), subtle red rim light on product edges for alert feel
-- Lower-right: yellow #FACC15 price "{CURRENCY_SYMBOL}{NEW_PRICE}" in Inter Black 64pt, with tiny white label "preço de hoje" above it
-- Top-right corner: circular red #DC2626 badge with white bold text "{DEADLINE_TAG}" (e.g. "TERMINA HOJE"), rotated -5 degrees
-- Bottom center: solid yellow #FACC15 rectangular CTA button with black Inter Bold text "{CTA_TEXT}"
+- Lower-right: {ACCENT} price "{CURRENCY_SYMBOL}{NEW_PRICE}" in Inter Black 64pt, with tiny white label "preço de hoje" above it
+- Top-right corner: circular {BADGE_BG} badge with {BADGE_TEXT} bold text "{DEADLINE_TAG}" (e.g. "TERMINA HOJE"), rotated -5 degrees
+- Bottom center: {CTA_BG} rectangular CTA button with black Inter Bold text "{CTA_TEXT}"
 - Below CTA: small white 70% opacity micro-copy "{POST_DEADLINE_PRICE_LINE}" (e.g. "depois volta a {CURRENCY_SYMBOL}{ORIGINAL_PRICE}")
 
 STYLE:

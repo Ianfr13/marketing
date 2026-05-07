@@ -6,39 +6,101 @@ category: Psychology, Viral & Trends
 subcategory: Progress & Momentum
 industry: multi
 ad_type: static
-angles: [endowed-progress, head-start, free-boost, loyalty-seed]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- endowed-progress
+- head-start
+- free-boost
+- loyalty-seed
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, loyalty-program, onboarding, first-purchase]
-avoid_for: [retargeting-bofu, venda-direta-alta-ticket, cold-super-frio]
+best_for:
+- lead-gen
+- loyalty-program
+- onboarding
+- first-purchase
+avoid_for:
+- retargeting-bofu
+- venda-direta-alta-ticket
+- cold-super-frio
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — UI de progresso parece captura de app" }
-    - { id: taboola_midarticle,     reason: "Native — contexto de onboarding não casa com editorial" }
-    - { id: yt_masthead,            reason: "16:9 — layout vertical-first" }
-    - { id: gdn_leaderboard,        reason: "728x90 — barra de progresso + prêmio + CTA não cabem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — pequeno demais" }
-    - { id: fb_right_column,        reason: "Low-res desktop — UI de progresso não lê" }
+  - id: taboola_feed_thumbnail
+    reason: Native — UI de progresso parece captura de app
+  - id: taboola_midarticle
+    reason: Native — contexto de onboarding não casa com editorial
+  - id: yt_masthead
+    reason: 16:9 — layout vertical-first
+  - id: gdn_leaderboard
+    reason: 728x90 — barra de progresso + prêmio + CTA não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — pequeno demais
+  - id: fb_right_column
+    reason: Low-res desktop — UI de progresso não lê
+template_color_defaults:
+  BG_PRIMARY: '#FAF6F0'
+  BADGE_BG: '#E8C547'
+  BADGE_TEXT: '#10B981'
+  TEXT_PRIMARY: '#1E3A5F'
+  TEXT_PRIMARY_2: '#2A2A2A'
+  ACCENT: '#E5E7EB'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Endowed Progress / Head Start
@@ -102,10 +164,10 @@ Anúncio estático que entrega progresso "de graça" para começar — "você j�
 Create a friendly Endowed Progress / Head Start ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (head-start card layout):
-- Background: soft off-white #FAF6F0, 1% subtle paper grain, very calm, maybe 5 tiny gold confetti dots scattered in top corners at 10% opacity to hint at "gift"
-- Top 10%: small all-caps celebratory tag "{GIFT_TAG}" (e.g., "VOCÊ GANHOU", "HEAD START GRÁTIS") in gold #E8C547 or green #10B981 with a small present/gift icon
-- Headline (12-28%): friendly headline "{HEADLINE}" (e.g., "Já começamos por você") in navy #1E3A5F or grafite #2A2A2A, sentence case, centered
-- Center (30-60%): a visual progress card — 10 equal segments/stamps/stars arranged in a horizontal row, the first {HEAD_START_COUNT} stamps are filled with the accent color {ACCENT_COLOR} (gold or green) and a small check mark inside each, the remaining stamps are gray #E5E7EB empty circles. Beside the card, a small product thumbnail {PRODUCT_HERO_VISUAL} representing the prize
+- Background: {BG_PRIMARY}, 1% subtle paper grain, very calm, maybe 5 tiny gold confetti dots scattered in top corners at 10% opacity to hint at "gift"
+- Top 10%: small all-caps celebratory tag "{GIFT_TAG}" (e.g., "VOCÊ GANHOU", "HEAD START GRÁTIS") in {BADGE_BG} or {BADGE_TEXT} with a small present/gift icon
+- Headline (12-28%): friendly headline "{HEADLINE}" (e.g., "Já começamos por você") in {TEXT_PRIMARY} or grafite {TEXT_PRIMARY_2}, sentence case, centered
+- Center (30-60%): a visual progress card — 10 equal segments/stamps/stars arranged in a horizontal row, the first {HEAD_START_COUNT} stamps are filled with the accent color {ACCENT_COLOR} (gold or green) and a small check mark inside each, the remaining stamps are {ACCENT} empty circles. Beside the card, a small product thumbnail {PRODUCT_HERO_VISUAL} representing the prize
 - Textual progress (60-70%): "{PROGRESS_TEXT}" (e.g., "2 de 10 carimbos já seus") in Inter Bold grafite
 - Prize context (70-80%): "{PRIZE_CONTEXT}" (e.g., "Complete e ganhe Kit Rotina grátis") in smaller Inter Regular
 - CTA (80-92%): solid rectangular button in accent color with white bold caps "{CTA_TEXT}" (e.g., "ATIVAR MEU CARTÃO"), rounded corners 8px

@@ -6,41 +6,107 @@ category: Saúde
 subcategory: Community & Accountability
 industry: health
 ad_type: static
-angles: [comunidade, pertencimento, accountability, grupo-fechado, identidade-social]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- comunidade
+- pertencimento
+- accountability
+- grupo-fechado
+- identidade-social
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, community-enrollment, retention, brand-loyalty]
-avoid_for: [bofu-hard-sale, solo-product-no-community, b2b-enterprise]
-event_tags: [new-year, challenge-start, community-launch, january-reset]
-
+best_for:
+- lead-gen
+- community-enrollment
+- retention
+- brand-loyalty
+avoid_for:
+- bofu-hard-sale
+- solo-product-no-community
+- b2b-enterprise
+event_tags:
+- new-year
+- challenge-start
+- community-launch
+- january-reset
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — grid de avatares + CTA parece promo, não content" }
-    - { id: taboola_feed_square,    reason: "Native — convite a grupo fechado não se encaixa editorial" }
-    - { id: taboola_midarticle,     reason: "Native — idem" }
-    - { id: yt_masthead,            reason: "16:9 — mockup de grupo WhatsApp vertical não adapta wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — grid de avatares + CTA ilegível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop — avatares perdem nitidez" }
+  - id: taboola_feed_thumbnail
+    reason: Native — grid de avatares + CTA parece promo, não content
+  - id: taboola_feed_square
+    reason: Native — convite a grupo fechado não se encaixa editorial
+  - id: taboola_midarticle
+    reason: Native — idem
+  - id: yt_masthead
+    reason: 16:9 — mockup de grupo WhatsApp vertical não adapta wide
+  - id: gdn_leaderboard
+    reason: 728x90 — grid de avatares + CTA ilegível
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — avatares perdem nitidez
+template_color_defaults:
+  BG_PRIMARY: '#D1FAE5'
+  TEXT_PRIMARY: '#111827'
+  CTA_BG: '#25D366'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Community / Accountability Group
@@ -102,13 +168,13 @@ Anúncio estático que promove entrada em um grupo de accountability (WhatsApp, 
 Create a warm community-enrollment ad in {ASPECT_RATIO} aspect ratio for {COMMUNITY_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: soft mint green #D1FAE5 with very subtle dotted pattern at 3% opacity, warm friendly vibe
-- Top (15% height): headline "{HEADLINE}" in Inter Bold lowercase, dark charcoal #111827, two lines maximum
+- Background: {BG_PRIMARY} with very subtle dotted pattern at 3% opacity, warm friendly vibe
+- Top (15% height): headline "{HEADLINE}" in Inter Bold lowercase, dark charcoal {TEXT_PRIMARY}, two lines maximum
 - Center (60% width): grid of 9-12 circular avatar photos arranged 3×3 or 4×3, each avatar showing a different real-looking {MEMBER_DEMOGRAPHIC} person with natural selfie lighting, diverse ages ({AGE_RANGE}) and genders, soft drop shadow behind each avatar circle, one central avatar slightly larger than the others
 - Overlay floating card beside the central avatar (rounded corners, white background with soft shadow): quote "{MEMBER_QUOTE}" in Inter italic lowercase, followed by member name and age "{MEMBER_NAME}, {MEMBER_AGE}" in Inter SemiBold
 - Below the avatar grid: tabular number and text "+ {PARTICIPANT_COUNT} membros ativos" in Inter Bold dark charcoal
 - Top-right corner: small chat-bubble decorative element in accent green at 30% opacity
-- Bottom (15% height): full-width rounded CTA button in WhatsApp green #25D366 with white Inter Bold uppercase text "{CTA_TEXT}"
+- Bottom (15% height): full-width rounded CTA button in WhatsApp {CTA_BG} with white Inter Bold uppercase text "{CTA_TEXT}"
 
 STYLE:
 - Warm social community aesthetic, inviting friendly vibe

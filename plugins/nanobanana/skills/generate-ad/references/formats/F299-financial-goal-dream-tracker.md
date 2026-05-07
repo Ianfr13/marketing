@@ -6,36 +6,93 @@ category: Finance
 subcategory: Personal Finance & Goals
 industry: finance
 ad_type: static
-angles: [aspiracao, progresso, visualizacao, metas]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- aspiracao
+- progresso
+- visualizacao
+- metas
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: false
 generation_steps: 1
-best_for: [lead-gen, app-install, brand-awareness]
-avoid_for: [premium-luxo, b2b-enterprise]
-event_tags: [new-year, tax-season]
-
+best_for:
+- lead-gen
+- app-install
+- brand-awareness
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+event_tags:
+- new-year
+- tax-season
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed",        aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: yt_masthead,            reason: "Formato portrait-first, hierarquia quebra em wide" }
-    - { id: gdn_mobile_banner,      reason: "320x50 sem espaço para progress bar + ícone-sonho" }
-    - { id: gdn_large_mobile,       reason: "320x100 idem" }
+  - id: yt_masthead
+    reason: Formato portrait-first, hierarquia quebra em wide
+  - id: gdn_mobile_banner
+    reason: 320x50 sem espaço para progress bar + ícone-sonho
+  - id: gdn_large_mobile
+    reason: 320x100 idem
+template_color_defaults:
+  BG_PRIMARY: '#0EA5E9'
+  BG_SECONDARY: '#8B5CF6'
+  ACCENT: '#FFD60A'
+  ACCENT_2: '#22C55E'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Financial Goal / Dream Tracker
@@ -92,10 +149,10 @@ Anúncio estático que visualiza o sonho financeiro (viagem, casa, carro) com ba
 Create an aspirational personal-finance goal tracker ad in {ASPECT_RATIO} aspect ratio for {APP_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: smooth gradient from teal #0EA5E9 to violet #8B5CF6 with 3% film grain, subtle circular pattern at 3% opacity
+- Background: smooth gradient from {BG_PRIMARY} to {BG_SECONDARY} with 3% film grain, subtle circular pattern at 3% opacity
 - Top-center: headline "{HEADLINE}" in white Montserrat Bold uppercase, 2 lines, max 6 words
 - Center-left (40% width): flat-design colorful illustration of {DREAM_ICON} (e.g. airplane, house, car, Eiffel Tower), playful style, bold outlines, saturated fill colors
-- Center-right: horizontal progress bar 70% filled with yellow #FFD60A or green #22C55E gradient, soft glow beneath, percentage label "{PROGRESS_PERCENT}%" in bold white above the bar
+- Center-right: horizontal progress bar 70% filled with {ACCENT} or {ACCENT_2} gradient, soft glow beneath, percentage label "{PROGRESS_PERCENT}%" in bold white above the bar
 - Just above progress bar: two-line text "R$ {CURRENT_VALUE} / R$ {TARGET_VALUE}" in white Inter Medium, current in larger weight
 - Bottom strip (20% height): full-width black CTA button with white bold text "{CTA_TEXT}"
 - Below CTA small label: "{APP_NAME}"

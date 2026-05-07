@@ -6,39 +6,100 @@ category: Product Launch
 subcategory: Pre-Launch Lead Capture
 industry: multi
 ad_type: static
-angles: [exclusividade, escassez, fomo, pertencimento]
-funnel_stages: [tofu, mofu]
-audience_temp: [warm, hot]
+angles:
+- exclusividade
+- escassez
+- fomo
+- pertencimento
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [lead-capture, pre-lancamento, beta-testing, lista-vip]
-avoid_for: [bofu-comoditizado, bottom-urgency-agressivo]
-event_tags: [beta-launch, waitlist-open, early-access-week]
-
+best_for:
+- lead-capture
+- pre-lancamento
+- beta-testing
+- lista-vip
+avoid_for:
+- bofu-comoditizado
+- bottom-urgency-agressivo
+event_tags:
+- beta-launch
+- waitlist-open
+- early-access-week
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — lista VIP é CTA direto, reprovado" }
-    - { id: taboola_midarticle,     reason: "Native — hierarquia promocional quebra editorial" }
-    - { id: yt_masthead,            reason: "16:9 não acomoda contador + CTA verticais" }
-    - { id: gdn_leaderboard,        reason: "728x90 não comporta contador + lista" }
-    - { id: gdn_mobile_banner,      reason: "320x50 sem espaço para posição na fila" }
-    - { id: fb_right_column,        reason: "Low-res apaga o contador de vagas" }
+  - id: taboola_feed_thumbnail
+    reason: Native — lista VIP é CTA direto, reprovado
+  - id: taboola_midarticle
+    reason: Native — hierarquia promocional quebra editorial
+  - id: yt_masthead
+    reason: 16:9 não acomoda contador + CTA verticais
+  - id: gdn_leaderboard
+    reason: 728x90 não comporta contador + lista
+  - id: gdn_mobile_banner
+    reason: 320x50 sem espaço para posição na fila
+  - id: fb_right_column
+    reason: Low-res apaga o contador de vagas
+template_color_defaults:
+  BG_PRIMARY: '#1E1B4B'
+  BG_SECONDARY: '#312E81'
+  TEXT_PRIMARY: '#FFFFFF'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Waitlist / Early Access
@@ -100,9 +161,9 @@ Anúncio estático para captura de lista de espera — benefício exclusivo (des
 Create a premium waitlist / early-access ad in {ASPECT_RATIO} aspect ratio for {BRAND_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: smooth diagonal gradient from deep indigo #1E1B4B (top-left) to rich purple #312E81 (bottom-right), no visible grain, clean premium feel
+- Background: smooth diagonal gradient from {BG_PRIMARY} (top-left) to {BG_SECONDARY} (bottom-right), no visible grain, clean premium feel
 - Top 15%: label "{ACCESS_LABEL}" (e.g., "LISTA VIP" / "EARLY ACCESS") in golden {ACCENT_COLOR}, Inter SemiBold uppercase with wide letter-spacing, centered
-- Upper-center (20-35%): headline "{HEADLINE_PT}" in pure white #FFFFFF, Montserrat Bold, 2-3 lines, centered, bold scale
+- Upper-center (20-35%): headline "{HEADLINE_PT}" in {TEXT_PRIMARY}, Montserrat Bold, 2-3 lines, centered, bold scale
 - Center (40-55%): elevated counter card with subtle dark background, soft white inner glow, displaying "{COUNTER_DISPLAY}" (e.g., "+2.847 JÁ NA FILA" or "RESTAM 153 VAGAS") in Montserrat Black white, massive numerals
 - Lower-middle (60-75%): three benefit bullets stacked, each with small {ACCENT_COLOR} flat icon + short white text in Inter SemiBold
 - Bottom (80-92%): solid rectangular CTA button filled with golden {ACCENT_COLOR}, navy text "{CTA_TEXT}" in Montserrat Bold uppercase, soft glow shadow beneath (40px blur, 30% opacity)

@@ -6,41 +6,112 @@ category: Saúde
 subcategory: Wearables & Biometric Tech
 industry: health
 ad_type: static
-angles: [tecnologia, dados-biometricos, feature-showcase, quantified-self]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- tecnologia
+- dados-biometricos
+- feature-showcase
+- quantified-self
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, feature-launch, retargeting-warm, app-install]
-avoid_for: [cold-audience, brand-awareness-puro, premium-fashion]
-event_tags: [new-year, back-to-gym, tech-launch, black-friday]
-
+best_for:
+- conversao-direta
+- feature-launch
+- retargeting-warm
+- app-install
+avoid_for:
+- cold-audience
+- brand-awareness-puro
+- premium-fashion
+event_tags:
+- new-year
+- back-to-gym
+- tech-launch
+- black-friday
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumbnail", aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_feed_square,  name: "Taboola Feed Square",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumbnail
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: taboola_midarticle,  reason: "16:9 suportado em masthead mas mid-article pede tom editorial, não product" }
-    - { id: gdn_leaderboard,     reason: "728x90 — display de métricas do tracker não cabe" }
-    - { id: gdn_mobile_banner,   reason: "320x50 — sem espaço para device + dados" }
-    - { id: gdn_large_mobile,    reason: "320x100 — idem" }
-    - { id: fb_right_column,     reason: "Low-res desktop — UI do wearable fica ilegível" }
+  - id: taboola_midarticle
+    reason: 16:9 suportado em masthead mas mid-article pede tom editorial, não product
+  - id: gdn_leaderboard
+    reason: 728x90 — display de métricas do tracker não cabe
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para device + dados
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — UI do wearable fica ilegível
+template_color_defaults:
+  BG_PRIMARY: '#0A0A0B'
+  BG_SECONDARY: '#1C1C1E'
+  TEXT_PRIMARY: '#FFFFFF'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Wearable / Tracker Feature
@@ -106,8 +177,8 @@ Anúncio estático que destaca uma feature específica de um wearable (heart rat
 Create a premium tech wearable feature-showcase ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: dark graphite gradient from #0A0A0B at edges to #1C1C1E at center, subtle reflection of device screen visible on the implied ground plane, no heavy noise
-- Top (15% height): headline "{HEADLINE}" in SF Pro Display or Inter Display Bold lowercase, pure white #FFFFFF, two lines maximum
+- Background: dark graphite gradient from {BG_PRIMARY} at edges to {BG_SECONDARY} at center, subtle reflection of device screen visible on the implied ground plane, no heavy noise
+- Top (15% height): headline "{HEADLINE}" in SF Pro Display or Inter Display Bold lowercase, {TEXT_PRIMARY}, two lines maximum
 - Center (60% width): photorealistic studio hero shot of {DEVICE_HERO_VISUAL}, shown at 3/4 angle, active screen clearly displaying {PRIMARY_METRIC_VALUE} and {PRIMARY_METRIC_LABEL}, key light 45 degrees top-left, fill light opposite at 30% intensity, rim light behind, realistic screen glow backlit, drop shadow at 90 degrees 60px blur 35% opacity with slight perspective tilt
 - Three thin white callout lines at 60% opacity emerging from different points of the device, each ending at a short label: "{CALLOUT_1_LABEL}: {CALLOUT_1_VALUE}", "{CALLOUT_2_LABEL}: {CALLOUT_2_VALUE}", "{CALLOUT_3_LABEL}: {CALLOUT_3_VALUE}", labels in Inter Medium uppercase tracking wide
 - Top-right corner: small pill-shaped badge with "{FEATURE_BADGE}" in caps, white text on dark translucent background

@@ -6,35 +6,87 @@ category: Local Services
 subcategory: Reputation & Reviews
 industry: multi
 ad_type: static
-angles: [social-proof, autoridade, confianca, reviews]
-funnel_stages: [mofu, bofu]
-audience_temp: [cold, warm]
+angles:
+- social-proof
+- autoridade
+- confianca
+- reviews
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, lead-gen, trust-building]
-avoid_for: [hype-audience, premium-luxo-abstrato]
+best_for:
+- conversao-direta
+- lead-gen
+- trust-building
+avoid_for:
+- hype-audience
+- premium-luxo-abstrato
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed",        aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: yt_masthead,            reason: "Formato portrait-first não escala em wide" }
-    - { id: gdn_mobile_banner,      reason: "320x50 ilegível para estrelas + review" }
+  - id: yt_masthead
+    reason: Formato portrait-first não escala em wide
+  - id: gdn_mobile_banner
+    reason: 320x50 ilegível para estrelas + review
+template_color_defaults:
+  BG_PRIMARY: '#FFFFFF'
+  TEXT_MUTED: '#FBBC04'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Google Reviews / Rating Showcase
@@ -81,8 +133,8 @@ Anúncio estático que mostra rating Google (5 estrelas, X avaliações) + revie
 Create a Google Reviews social-proof ad in {ASPECT_RATIO} aspect ratio for {BUSINESS_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: clean white #FFFFFF with 2% noise texture
-- Top band (20% height): white card with light shadow, containing official Google G logo on left, rating "{RATING}" in black bold Inter Black numerals, 5 yellow #FBBC04 star icons, small text "{REVIEW_COUNT} avaliações" beside it
+- Background: clean {BG_PRIMARY} with 2% noise texture
+- Top band (20% height): white card with light shadow, containing official Google G logo on left, rating "{RATING}" in black bold Inter Black numerals, 5 {TEXT_MUTED} star icons, small text "{REVIEW_COUNT} avaliações" beside it
 - Center band (50% height): large quote "{REVIEW_QUOTE}" in Georgia Italic serif 28pt, dark charcoal color, centered with decorative opening and closing quote marks in light gray
 - Below quote: small circular avatar (photorealistic friendly face), reviewer name "{REVIEWER_NAME}" in Inter SemiBold + date "{REVIEW_DATE}" in gray + small location pin icon with "{LOCATION}"
 - Bottom band (20% height): headline "{HEADLINE}" in Montserrat Bold 32pt + CTA button in brand color with white text "{CTA_TEXT}"

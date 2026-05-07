@@ -6,38 +6,97 @@ category: Nonprofit & Causes
 subcategory: Child Welfare & Education
 industry: multi
 ad_type: static
-angles: [empatia, protecao, doacao, causa-social]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- empatia
+- protecao
+- doacao
+- causa-social
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [captacao-doacoes, awareness-causa, engajamento-emocional, recorrencia-mensal]
-avoid_for: [conversao-ecommerce, premium-luxo, b2b-enterprise]
-event_tags: [dia-das-criancas, back-to-school, unicef-campaigns, year-end-giving]
-
+best_for:
+- captacao-doacoes
+- awareness-causa
+- engajamento-emocional
+- recorrencia-mensal
+avoid_for:
+- conversao-ecommerce
+- premium-luxo
+- b2b-enterprise
+event_tags:
+- dia-das-criancas
+- back-to-school
+- unicef-campaigns
+- year-end-giving
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumbnail", aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumbnail
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: meta_audience_network, reason: "Fraude por clique alta em placements de causa — exclusão manual recomendada" }
-    - { id: fb_right_column,     reason: "Low-res desktop — rosto infantil perde nitidez, perde impacto emocional" }
-    - { id: gdn_leaderboard,     reason: "728x90 — sem espaço para retrato + CTA de doação" }
-    - { id: gdn_mobile_banner,   reason: "320x50 — insuficiente para formato emocional" }
-    - { id: gdn_large_mobile,    reason: "320x100 — idem mobile banner" }
-    - { id: yt_masthead,         reason: "Formato 16:9 quebra composição portrait-first" }
+  - id: meta_audience_network
+    reason: Fraude por clique alta em placements de causa — exclusão manual recomendada
+  - id: fb_right_column
+    reason: Low-res desktop — rosto infantil perde nitidez, perde impacto emocional
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para retrato + CTA de doação
+  - id: gdn_mobile_banner
+    reason: 320x50 — insuficiente para formato emocional
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: yt_masthead
+    reason: Formato 16:9 quebra composição portrait-first
+template_color_defaults:
+  BG_PRIMARY: '#E8D5B7'
+  CTA_BG: '#F4B942'
+  CTA_TEXT: '#3E2C1C'
 ---
 
 # Youth / Kid-Focused Appeal
@@ -96,11 +155,11 @@ Create a documentary-style donation appeal ad in {ASPECT_RATIO} aspect ratio for
 
 COMPOSITION (portrait-led layout):
 - Photorealistic close-up portrait of a {CHILD_AGE}-year-old {CHILD_DESCRIPTION} child, looking directly into the camera with a calm, honest expression, natural catchlights in the eyes, Rembrandt-style soft window light from 30 degrees upper-left, subtle triangle of light on the opposite cheek, preserved skin texture, no heavy retouching, 35mm film aesthetic with 3% grain overlay
-- Background: softly blurred {BACKGROUND_SETTING} at f/2.8 shallow depth, warm earthy tone #E8D5B7 desaturated by 10%, subtle vignette darkening the four corners to 20% black to focus gaze on the face
+- Background: softly blurred {BACKGROUND_SETTING} at f/2.8 shallow depth, warm earthy tone {BG_PRIMARY} desaturated by 10%, subtle vignette darkening the four corners to 20% black to focus gaze on the face
 - Portrait occupies 60 to 70 percent of the frame, cropped as medium close-up from chest up
 - Lower 30 percent: semi-transparent black overlay gradient fading upward, containing the headline "{HEADLINE}" in white serif typography (Lora Bold style), maximum two lines, warm and human tone
 - Below headline: single line in lighter weight reading "{CHILD_NAME}, {CHILD_AGE} anos, {CHILD_LOCATION}"
-- Bottom of frame: gold-yellow #F4B942 rectangular CTA button with bold uppercase text "{CTA_TEXT}" in deep brown #3E2C1C typography, clean flat color only
+- Bottom of frame: {CTA_BG} rectangular CTA button with bold uppercase text "{CTA_TEXT}" in deep brown {CTA_TEXT} typography, clean flat color only
 
 STYLE:
 - Documentary photography aesthetic, editorial polish, no stock-photo feel

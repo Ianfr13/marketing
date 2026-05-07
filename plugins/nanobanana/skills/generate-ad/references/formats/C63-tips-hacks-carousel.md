@@ -6,37 +6,82 @@ category: E-Commerce & DTC
 subcategory: Educational Carousel
 industry: multi
 ad_type: carousel
-angles: [educacao, valor-gratuito, curiosidade, autoridade, utilidade]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- educacao
+- valor-gratuito
+- curiosidade
+- autoridade
+- utilidade
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [brand-awareness, engajamento, lead-gen, educacao, save-share]
-avoid_for: [premium-luxo-silencioso, flash-sale, bofu-puro]
+best_for:
+- brand-awareness
+- engajamento
+- lead-gen
+- educacao
+- save-share
+avoid_for:
+- premium-luxo-silencioso
+- flash-sale
+- bofu-puro
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed, name: "Instagram Feed", aspect: "4:5", pixels: "1080x1350", recommended: true }
-    - { id: fb_feed, name: "Facebook Feed", aspect: "4:5", pixels: "1080x1350" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
   unsupported:
-    - { id: ig_stories,         reason: "Carousel nativo não existe em Stories — converter em sequência de Stories" }
-    - { id: ig_reels_cover,     reason: "Reels é vídeo — converter em vídeo vertical" }
-    - { id: fb_stories,         reason: "Idem IG Stories" }
-    - { id: ig_explore,         reason: "Explore prioriza imagem única e Reels" }
-    - { id: fb_marketplace,     reason: "Marketplace aceita apenas imagem única" }
-    - { id: yt_shorts_cover,    reason: "Shorts é vídeo vertical" }
-    - { id: yt_masthead,        reason: "Formato 16:9 wide não comporta sequência" }
-    - { id: taboola_feed_thumbnail, reason: "Native single-image, não aceita carousel" }
-    - { id: gdn_leaderboard,    reason: "Banners estáticos, não suportam swipe" }
-    - { id: gdn_mobile_banner,  reason: "Idem GDN" }
+  - id: ig_stories
+    reason: Carousel nativo não existe em Stories — converter em sequência de Stories
+  - id: ig_reels_cover
+    reason: Reels é vídeo — converter em vídeo vertical
+  - id: fb_stories
+    reason: Idem IG Stories
+  - id: ig_explore
+    reason: Explore prioriza imagem única e Reels
+  - id: fb_marketplace
+    reason: Marketplace aceita apenas imagem única
+  - id: yt_shorts_cover
+    reason: Shorts é vídeo vertical
+  - id: yt_masthead
+    reason: Formato 16:9 wide não comporta sequência
+  - id: taboola_feed_thumbnail
+    reason: Native single-image, não aceita carousel
+  - id: gdn_leaderboard
+    reason: Banners estáticos, não suportam swipe
+  - id: gdn_mobile_banner
+    reason: Idem GDN
+template_color_defaults:
+  BG_PRIMARY: '#1A1A2E'
+  ACCENT: '#E94560'
 ---
 
 # Tips / Hacks Carousel
@@ -115,8 +160,8 @@ Slide CTA: produto em foto à esquerda, bridge + CTA retangular coral à direita
 Create slide 1 of {TOTAL_SLIDES} for a Tips/Hacks carousel about {TOPIC} in {ASPECT_RATIO} aspect ratio.
 
 COMPOSITION:
-- Full-bleed background: deep navy #1A1A2E with subtle 4% film grain and faint notebook-line texture 3% opacity
-- Top-center label "{TOTAL_HACKS} HACKS" in Montserrat Black 120pt coral #E94560, letter-spacing +1
+- Full-bleed background: {BG_PRIMARY} with subtle 4% film grain and faint notebook-line texture 3% opacity
+- Top-center label "{TOTAL_HACKS} HACKS" in Montserrat Black 120pt {ACCENT}, letter-spacing +1
 - Below label: main headline "{COVER_HEADLINE}" in white Montserrat Bold 52pt max 3 lines, flat solid white
 - Below headline: subtitle "{COVER_SUBTITLE}" in Inter Regular 24pt white 75% opacity, max 2 lines
 - Center-bottom: hand-drawn editorial icon "{HERO_ICON}" coral outline flat illustration, 20% frame height

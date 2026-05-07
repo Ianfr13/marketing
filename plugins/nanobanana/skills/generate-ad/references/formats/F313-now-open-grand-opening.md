@@ -6,39 +6,102 @@ category: Local Services
 subcategory: Local Retail & Service Launch
 industry: multi
 ad_type: static
-angles: [novidade, curiosidade-local, oferta-inauguracao, buzz-bairro]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- novidade
+- curiosidade-local
+- oferta-inauguracao
+- buzz-bairro
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [foot-traffic, geo-targeting, brand-awareness-local, first-visit-offer]
-avoid_for: [e-commerce-nacional, cold-audience-online-only, b2b-enterprise]
-event_tags: [grand-opening, inauguracao, launch-week]
-
+best_for:
+- foot-traffic
+- geo-targeting
+- brand-awareness-local
+- first-visit-offer
+avoid_for:
+- e-commerce-nacional
+- cold-audience-online-only
+- b2b-enterprise
+event_tags:
+- grand-opening
+- inauguracao
+- launch-week
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed",        aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: yt_masthead,            reason: "16:9 — banner wide não capta contexto local/geo" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para fachada + data + CTA" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — fachada perde detalhe" }
+  - id: yt_masthead
+    reason: 16:9 — banner wide não capta contexto local/geo
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para fachada + data + CTA
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — fachada perde detalhe
+template_color_defaults:
+  BORDER: '#DC2626'
+  ACCENT: '#FBBF24'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Now Open / Grand Opening
@@ -104,9 +167,9 @@ Create a grand opening announcement static ad in {ASPECT_RATIO} aspect ratio for
 
 COMPOSITION (horizontal layout):
 - Background: warm celebratory gradient or {BRAND_PRIMARY_COLOR} solid fill with subtle confetti pattern at 8% opacity in 4-5 coordinated colors, no banding
-- Top area (10-22%): diagonal banner strip rotated -8 degrees in bold red #DC2626 with white thick border, containing text "{OPENING_BADGE}" in white Bebas Neue uppercase extra-bold
+- Top area (10-22%): diagonal banner strip rotated -8 degrees in bold {BORDER} with white thick border, containing text "{OPENING_BADGE}" in white Bebas Neue uppercase extra-bold
 - Center (25-60% height): stylized illustration or photo of the storefront facade, signage visible with brand name "{BUSINESS_NAME}", clean front-on composition, warm golden hour lighting with soft shadows at 45 degrees, premium commercial photography aesthetic
-- Mid-lower (62-74%): opening date "{OPENING_DATE}" in massive yellow #FBBF24 Montserrat Black uppercase, tabular numbers, slight drop shadow for legibility
+- Mid-lower (62-74%): opening date "{OPENING_DATE}" in massive {ACCENT} Montserrat Black uppercase, tabular numbers, slight drop shadow for legibility
 - 74-84%: offer line "{OPENING_OFFER}" in white bold uppercase on semi-transparent black strip
 - 84-90%: full address "{ADDRESS}" in white Inter Medium, readable mobile size
 - Bottom center (90-96%): rectangular CTA button with rounded 12px corners, {CTA_COLOR} fill, white bold uppercase text "{CTA_TEXT}"

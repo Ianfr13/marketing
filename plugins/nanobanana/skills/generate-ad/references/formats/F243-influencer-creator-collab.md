@@ -6,42 +6,104 @@ category: E-Commerce & DTC
 subcategory: Creator Partnerships
 industry: multi
 ad_type: static
-angles: [social-proof, authority, parasocial-trust, launch]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- social-proof
+- authority
+- parasocial-trust
+- launch
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [creator-launch, brand-awareness, community-activation, niche-penetration]
-avoid_for: [b2b-enterprise, ultra-premium-silent-brands, mass-mainstream]
-event_tags: [creator-launch, collab-drop, content-partnership]
-
+best_for:
+- creator-launch
+- brand-awareness
+- community-activation
+- niche-penetration
+avoid_for:
+- b2b-enterprise
+- ultra-premium-silent-brands
+- mass-mainstream
+event_tags:
+- creator-launch
+- collab-drop
+- content-partnership
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Foto de pessoa com branding viola Taboola native" }
-    - { id: taboola_feed_square,    reason: "Idem" }
-    - { id: taboola_midarticle,     reason: "Idem" }
-    - { id: yt_masthead,            reason: "16:9 não encaixa retrato vertical do creator" }
-    - { id: fb_marketplace,         reason: "Marketplace é transacional puro, não partnerships" }
-    - { id: fb_right_column,        reason: "Low-res destrói rosto do creator" }
-    - { id: gdn_leaderboard,        reason: "728x90 — retrato + produto + texto impossível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
+  - id: taboola_feed_thumbnail
+    reason: Foto de pessoa com branding viola Taboola native
+  - id: taboola_feed_square
+    reason: Idem
+  - id: taboola_midarticle
+    reason: Idem
+  - id: yt_masthead
+    reason: 16:9 não encaixa retrato vertical do creator
+  - id: fb_marketplace
+    reason: Marketplace é transacional puro, não partnerships
+  - id: fb_right_column
+    reason: Low-res destrói rosto do creator
+  - id: gdn_leaderboard
+    reason: 728x90 — retrato + produto + texto impossível
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+template_color_defaults:
+  TEXT_MUTED: '#6B6B6B'
 ---
 
 # Influencer / Creator Collab
@@ -110,7 +172,7 @@ COMPOSITION (horizontal creator + text layout):
 - Right half (50% width): text block aligned with creator's gaze level:
   - Top: small tag "COLAB" or "EM PARCERIA COM" in Montserrat Black caps 14pt, {ACCENT_HEX}
   - Large: "@{CREATOR_HANDLE}" in Inter Bold 48pt, {TEXT_COLOR}
-  - Below handle: creator's full name "{CREATOR_FULL_NAME}" in Inter Regular 18pt, gray #6B6B6B
+ - Below handle: creator's full name "{CREATOR_FULL_NAME}" in Inter Regular 18pt, {TEXT_MUTED}
   - Thin horizontal separator line 1px {ACCENT_HEX}
   - Pull quote: "{CREATOR_QUOTE}" in Cormorant Italic 26pt, {TEXT_COLOR}, 2 lines max, with open and close quote marks
   - Optional: handwritten-style signature of creator below quote, {ACCENT_HEX}

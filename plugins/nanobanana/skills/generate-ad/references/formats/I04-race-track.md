@@ -6,41 +6,108 @@ category: E-Commerce & DTC
 subcategory: Illustrated Scene
 industry: multi
 ad_type: illustrated-scene
-angles: [fomo, comparison, speed, leverage]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- fomo
+- comparison
+- speed
+- leverage
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [brand-awareness, lead-gen, fomo, launch]
-avoid_for: [premium-silencio, luxury-minimal, hot-audience-retarget]
-event_tags: [launch, seasonal-fitness]
-
+best_for:
+- brand-awareness
+- lead-gen
+- fomo
+- launch
+avoid_for:
+- premium-silencio
+- luxury-minimal
+- hot-audience-retarget
+event_tags:
+- launch
+- seasonal-fitness
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — cena competitiva viola editorial" }
-    - { id: taboola_feed_square,    reason: "Native — ilustração ad" }
-    - { id: taboola_midarticle,     reason: "Native — não é content" }
-    - { id: gdn_leaderboard,        reason: "728x90 — veículos ficam minúsculos" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — ilegível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — perde gap dramático" }
+  - id: taboola_feed_thumbnail
+    reason: Native — cena competitiva viola editorial
+  - id: taboola_feed_square
+    reason: Native — ilustração ad
+  - id: taboola_midarticle
+    reason: Native — não é content
+  - id: gdn_leaderboard
+    reason: 728x90 — veículos ficam minúsculos
+  - id: gdn_mobile_banner
+    reason: 320x50 — ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — perde gap dramático
+template_color_defaults:
+  TEXT_PRIMARY: '#1E3A8A'
+  TEXT_PRIMARY_2: '#0A0A0A'
+  TEXT_MUTED: '#6B7280'
+  ACCENT: '#FF4444'
+  ACCENT_2: '#C9A84C'
+  ACCENT_3: '#2DD4FF'
 ---
 
 # Race Track
@@ -95,16 +162,16 @@ Cena ilustrada cinematográfica de uma pista de corrida vista lateralmente: à f
 ```nano-banana-template
 Create a cinematic illustrated race-scene ad in {ASPECT_RATIO} aspect ratio, bold graphic novel painterly style with dynamic motion.
 
-SCENE: A wide race track at dusk under deep blue sky #1E3A8A fading to near-black #0A0A0A.
+SCENE: A wide race track at dusk under deep blue sky {TEXT_PRIMARY} fading to near-{TEXT_PRIMARY_2}.
 
 FOREGROUND (left side, close to camera) — "YOU without {PRODUCT_NAME}":
-- A single figure ({CHARACTER_DESCRIPTION}) pedaling a plain desaturated gray bicycle #6B7280, seen from 3/4 rear angle
+- A single figure ({CHARACTER_DESCRIPTION}) pedaling a plain desaturated gray bicycle {TEXT_MUTED}, seen from 3/4 rear angle
 - Rider looks slightly tired, head down, slow posture
 - The bike casts a long still shadow — NO motion blur on this figure (they are slow)
-- Small blinking red lights #FF4444 on the back of the bike
+- Small blinking red lights {ACCENT} on the back of the bike
 
 BACKGROUND (center and right, pulling away) — "EVERYONE with {PRODUCT_NAME}":
-- A Formula-1 race car in shining gold #C9A84C with cyan-blue #2DD4FF exhaust flame, 30 meters ahead
+- A Formula-1 race car in shining {ACCENT_2} with {ACCENT_3} exhaust flame, 30 meters ahead
 - A helicopter lifting off just past the F1 car, same gold-and-cyan palette
 - A rocket ship blasting off in the far distance with a blazing trail of fire — vanishing point near the horizon
 - Each vehicle is labeled subtly on its side: "{FAST_LABEL}" in gold sans-serif

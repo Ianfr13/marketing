@@ -6,38 +6,101 @@ category: DTC Creative
 subcategory: Visual World
 industry: multi
 ad_type: dtc-creative
-angles: [curiosity-wonder, scroll-stop, scale-play, pov-unusual]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- curiosity-wonder
+- scroll-stop
+- scale-play
+- pov-unusual
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 4
 text_heavy: false
 generation_steps: 1
-best_for: [scroll-stop, brand-awareness, ig_feed, ig_explore, shareable-creative]
-avoid_for: [bofu-urgency, flash-sale, b2b-enterprise, educational-trust]
-event_tags: [product-launch, brand-campaign, category-redefine]
-
+best_for:
+- scroll-stop
+- brand-awareness
+- ig_feed
+- ig_explore
+- shareable-creative
+avoid_for:
+- bofu-urgency
+- flash-sale
+- b2b-enterprise
+- educational-trust
+event_tags:
+- product-launch
+- brand-campaign
+- category-redefine
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: centered, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: vertical, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical-pov }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: centered
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: vertical
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical-pov
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: yt_masthead,            reason: "16:9 — perspectiva impossível precisa verticalidade ou quadrado" }
-    - { id: gdn_leaderboard,        reason: "728x90 — escala dramática ilegível em banner" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para render POV" }
-    - { id: taboola_feed_thumbnail, reason: "Native — efeito visual dramático viola tom editorial" }
-    - { id: fb_right_column,        reason: "Low-res — POV perde renderização crítica" }
+  - id: yt_masthead
+    reason: 16:9 — perspectiva impossível precisa verticalidade ou quadrado
+  - id: gdn_leaderboard
+    reason: 728x90 — escala dramática ilegível em banner
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para render POV
+  - id: taboola_feed_thumbnail
+    reason: Native — efeito visual dramático viola tom editorial
+  - id: fb_right_column
+    reason: Low-res — POV perde renderização crítica
+template_color_defaults:
+  TEXT_PRIMARY: '#FFFFFF'
 ---
 
 # Impossible Perspective
@@ -115,7 +178,7 @@ COMPOSITION ({ASPECT_RATIO}):
 - Background: saturated monochromatic {BG_COLOR_NAME} ({BG_HEX}), completely solid or extremely simple — the angle is the hero, backdrop must NOT distract
 - Main subject: {PRODUCT_HERO_VISUAL} shot with the {POV_TYPE} angle
 - {SCALE_ELEMENT_CLAUSE}
-- Top 10%: headline "{HEADLINE}" in white bold sans-serif (Futura Extra Bold), 8% image height, solid flat white #FFFFFF, positioned to not overlap the focal point of the POV
+- Top 10%: headline "{HEADLINE}" in white bold sans-serif (Futura Extra Bold), 8% image height, solid flat {TEXT_PRIMARY}, positioned to not overlap the focal point of the POV
 - Bottom 5-6%: small micro-text "{SUBHEAD}" or logo
 
 LIGHTING (must match POV logic):

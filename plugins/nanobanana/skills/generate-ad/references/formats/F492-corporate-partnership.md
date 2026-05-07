@@ -6,40 +6,113 @@ category: Nonprofit & Causes
 subcategory: B2B Partnership & Sponsorship
 industry: multi
 ad_type: static
-angles: [authority, credibility, b2b, partnership, social-proof]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- authority
+- credibility
+- b2b
+- partnership
+- social-proof
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, b2b-outreach, brand-credibility, partnership-acquisition]
-avoid_for: [cold-audience, flash-sale, impulse-buy, consumer-retail]
-event_tags: [csr-month, esg-launch, annual-report, partnership-summit]
-
+best_for:
+- lead-gen
+- b2b-outreach
+- brand-credibility
+- partnership-acquisition
+avoid_for:
+- cold-audience
+- flash-sale
+- impulse-buy
+- consumer-retail
+event_tags:
+- csr-month
+- esg-launch
+- annual-report
+- partnership-summit
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Thumbnail",   aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_feed_square, name: "Taboola Square Native",  aspect: "1:1",  pixels: "1080x1080" }
-    - { id: taboola_midarticle,  name: "Taboola Mid-Article",    aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
-    - { id: gdn_billboard,       name: "GDN Billboard",          aspect: "16:9", pixels: "970x250" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Thumbnail
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_feed_square
+    name: Taboola Square Native
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_midarticle
+    name: Taboola Mid-Article
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
+  - id: gdn_billboard
+    name: GDN Billboard
+    aspect: '16:9'
+    pixels: 970x250
   unsupported:
-    - { id: ig_stories,             reason: "Formato B2B corporativo perde credibilidade em 9:16 stories" }
-    - { id: fb_stories,             reason: "Stories são consumer-first, partnership é B2B" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para logo duplo + mensagem" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res desktop perde a paridade dos logos" }
+  - id: ig_stories
+    reason: Formato B2B corporativo perde credibilidade em 9:16 stories
+  - id: fb_stories
+    reason: Stories são consumer-first, partnership é B2B
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para logo duplo + mensagem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res desktop perde a paridade dos logos
+template_color_defaults:
+  BG_PRIMARY: '#FFFFFF'
+  ACCENT: '#0F2C4A'
+  ACCENT_2: '#D4A84B'
+  TEXT_PRIMARY: '#0F2C4A'
+  TEXT_PRIMARY_2: '#D4A84B'
+  CTA_BG: '#0F2C4A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Corporate Partnership
@@ -107,13 +180,13 @@ Anúncio estático que celebra parceria entre uma causa e uma marca corporativa 
 Create a corporate-partnership co-branded nonprofit ad in {ASPECT_RATIO} aspect ratio announcing the alliance between {CAUSE_NAME} and {CORPORATE_PARTNER}.
 
 COMPOSITION (horizontal layout):
-- Background: clean solid white #FFFFFF with subtle 3 percent corporate noise texture to avoid banding
-- Top-center area (10 percent): small-caps kicker "{PARTNERSHIP_INTRO}" in navy #0F2C4A tracked-out sans-serif
-- Upper-center (25 percent height): two co-branded logos side by side — left logo {CAUSE_LOGO_DESC}, right logo {PARTNER_LOGO_DESC}, with a thin muted gold #D4A84B multiplication symbol "x" between them, perfectly aligned, equal visual weight
-- Middle (30 percent): headline "{HEADLINE}" in bold corporate sans-serif (Inter Bold style) navy #0F2C4A, 3 lines max, centered
-- Below headline: massive impact number "{IMPACT_NUMBER}" in ultra-bold condensed sans-serif (Anton style) muted gold #D4A84B, followed by unit label "{IMPACT_UNIT}" in smaller navy sans-serif regular
+- Background: clean {BG_PRIMARY} with subtle 3 percent corporate noise texture to avoid banding
+- Top-center area (10 percent): small-caps kicker "{PARTNERSHIP_INTRO}" in {ACCENT} tracked-out sans-serif
+- Upper-center (25 percent height): two co-branded logos side by side — left logo {CAUSE_LOGO_DESC}, right logo {PARTNER_LOGO_DESC}, with a thin {ACCENT_2} multiplication symbol "x" between them, perfectly aligned, equal visual weight
+- Middle (30 percent): headline "{HEADLINE}" in bold corporate sans-serif (Inter Bold style) {TEXT_PRIMARY}, 3 lines max, centered
+- Below headline: massive impact number "{IMPACT_NUMBER}" in ultra-bold condensed sans-serif (Anton style) {TEXT_PRIMARY_2}, followed by unit label "{IMPACT_UNIT}" in smaller navy sans-serif regular
 - Top-right corner: small ESG/CSR seal "{ESG_SEAL}" with minimal geometric icon
-- Bottom-center: rectangular CTA button solid navy #0F2C4A with white text "{CTA_TEXT}"
+- Bottom-center: rectangular CTA button {CTA_BG} with white text "{CTA_TEXT}"
 
 STYLE:
 - Institutional, annual-report polish, credible B2B tone

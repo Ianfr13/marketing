@@ -6,42 +6,113 @@ category: SaaS & Apps
 subcategory: Family & Safety
 industry: tech
 ad_type: static
-angles: [confianca-familia, seguranca-infantil, autoridade-parental, objection-handling]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- confianca-familia
+- seguranca-infantil
+- autoridade-parental
+- objection-handling
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [family-subscription, parental-lead-gen, safety-positioning]
-avoid_for: [cold-audience-entretenimento, b2b-enterprise, produto-single-user]
-event_tags: [volta-as-aulas, dia-das-criancas, internet-safety-month]
-
+best_for:
+- family-subscription
+- parental-lead-gen
+- safety-positioning
+avoid_for:
+- cold-audience-entretenimento
+- b2b-enterprise
+- produto-single-user
+event_tags:
+- volta-as-aulas
+- dia-das-criancas
+- internet-safety-month
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: gdn_medium_rectangle, name: "GDN Medium Rectangle",  aspect: "300x250", pixels: "300x250" }
-    - { id: gdn_large_rectangle,  name: "GDN Large Rectangle",    aspect: "336x280", pixels: "336x280" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: gdn_medium_rectangle
+    name: GDN Medium Rectangle
+    aspect: 300x250
+    pixels: 300x250
+  - id: gdn_large_rectangle
+    name: GDN Large Rectangle
+    aspect: 336x280
+    pixels: 336x280
   unsupported:
-    - { id: yt_masthead,         reason: "16:9 não acomoda hierarquia vertical de 'pai + filho + escudo'" }
-    - { id: taboola_feed_thumbnail, reason: "Native — tema parental control pode acionar filtro editorial" }
-    - { id: taboola_midarticle,  reason: "Native — idem" }
-    - { id: gdn_leaderboard,     reason: "728x90 — rostos de família ilegíveis em altura baixa" }
-    - { id: gdn_mobile_banner,   reason: "320x50 — sem espaço para escudo + copy" }
-    - { id: gdn_large_mobile,    reason: "320x100 — idem" }
-    - { id: fb_right_column,     reason: "Low-res — expressões do rosto da criança ficam granuladas" }
+  - id: yt_masthead
+    reason: 16:9 não acomoda hierarquia vertical de 'pai + filho + escudo'
+  - id: taboola_feed_thumbnail
+    reason: Native — tema parental control pode acionar filtro editorial
+  - id: taboola_midarticle
+    reason: Native — idem
+  - id: gdn_leaderboard
+    reason: 728x90 — rostos de família ilegíveis em altura baixa
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para escudo + copy
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — expressões do rosto da criança ficam granuladas
+template_color_defaults:
+  BG_PRIMARY: '#DBEAFE'
+  BG_SECONDARY: '#BFDBFE'
+  TEXT_PRIMARY: '#1A1A2E'
+  ACCENT: '#2563EB'
+  TEXT_PRIMARY_2: '#2563EB'
+  TEXT_PRIMARY_3: '#F59E0B'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Parental Control / Family Card
@@ -101,15 +172,15 @@ Anúncio estático que comunica funcionalidades de controle parental e seguranç
 Create a warm, trustworthy Parental Control / Family Safety ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: soft light-blue gradient from #DBEAFE to #BFDBFE, with faint decorative illustrations (tiny star, balloon, heart icons) dispersed at 10% opacity
-- Top 10-18%: Headline "{HEADLINE}" in deep navy #1A1A2E, Inter Bold or Nunito Bold rounded, max 2 lines, centered or left-aligned
-- Main scene 18-55%: warm illustrated or photographic scene of {FAMILY_SCENE_DESCRIPTION}, parent and child together, natural soft lighting front-on, diffused shadows, smiling faces (calm not anxious), translucent blue protective shield shape #2563EB at 40% opacity overlaying the scene gently
+- Background: soft light-blue gradient from {BG_PRIMARY} to {BG_SECONDARY}, with faint decorative illustrations (tiny star, balloon, heart icons) dispersed at 10% opacity
+- Top 10-18%: Headline "{HEADLINE}" in {TEXT_PRIMARY}, Inter Bold or Nunito Bold rounded, max 2 lines, centered or left-aligned
+- Main scene 18-55%: warm illustrated or photographic scene of {FAMILY_SCENE_DESCRIPTION}, parent and child together, natural soft lighting front-on, diffused shadows, smiling faces (calm not anxious), translucent blue protective shield shape {ACCENT} at 40% opacity overlaying the scene gently
 - Feature cards section 55-78%: 3 or 4 white rounded cards (20px radius) in a row or 2x2 grid, each with:
   - Small colored icon (top — blue, green, orange, or pink)
   - Feature label "{FEATURE_N}" in Inter SemiBold 22pt dark navy
   - One-line sub-description "{FEATURE_N_DESC}" in medium gray 16pt
   - Soft drop shadow at 45 degrees, 16px blur, 12% opacity
-- CTA 78-88%: full-width button "{CTA_TEXT}" — solid blue #2563EB or amber #F59E0B pill with white bold text
+- CTA 78-88%: full-width button "{CTA_TEXT}" — {TEXT_PRIMARY_2} or {TEXT_PRIMARY_3} pill with white bold text
 - Bottom 88-100%: tiny social proof "{SOCIAL_PROOF}" in 14pt medium gray
 
 STYLE:

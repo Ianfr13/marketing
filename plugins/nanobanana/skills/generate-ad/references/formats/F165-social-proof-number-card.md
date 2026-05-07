@@ -6,39 +6,106 @@ category: E-Commerce & DTC
 subcategory: Social Proof & Milestones
 industry: multi
 ad_type: static
-angles: [social-proof, authority, bandwagon, trust-building]
-funnel_stages: [tofu, mofu, bofu]
-audience_temp: [cold, warm, hot]
+angles:
+- social-proof
+- authority
+- bandwagon
+- trust-building
+funnel_stages:
+- tofu
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [awareness, retargeting, conversao-direta, milestone-marketing]
-avoid_for: [niche-ultra-segmentado, lançamento-sem-historico]
-event_tags: [anniversary, milestone, launch-celebration]
-
+best_for:
+- awareness
+- retargeting
+- conversao-direta
+- milestone-marketing
+avoid_for:
+- niche-ultra-segmentado
+- lançamento-sem-historico
+event_tags:
+- anniversary
+- milestone
+- launch-celebration
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Native",      aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_midarticle,  name: "Taboola Midarticle",     aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Native
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_midarticle
+    name: Taboola Midarticle
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: gdn_leaderboard,     reason: "728x90 — número gigante perde impacto em wide estreito" }
-    - { id: gdn_mobile_banner,   reason: "320x50 — inviável" }
-    - { id: gdn_large_mobile,    reason: "320x100 — idem" }
-    - { id: fb_right_column,     reason: "Low-res desktop — número perde hierarquia" }
+  - id: gdn_leaderboard
+    reason: 728x90 — número gigante perde impacto em wide estreito
+  - id: gdn_mobile_banner
+    reason: 320x50 — inviável
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — número perde hierarquia
+template_color_defaults:
+  BG_PRIMARY: '#FBBF24'
+  ACCENT: '#FBBF24'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Social Proof Number Card
@@ -101,12 +168,12 @@ Anúncio estático onde o elemento central é um único número gigante represen
 Create a celebratory Social Proof Number Card in {ASPECT_RATIO} aspect ratio for {BRAND_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: radial gradient from bright {BG_COLOR_1} at center to deeper {BG_COLOR_2} at edges, with small geometric confetti (circles, triangles, lines) in golden #FBBF24 at 35% opacity scattered across, subtle 3% noise, no banding
+- Background: radial gradient from bright {BG_COLOR_1} at center to deeper {BG_COLOR_2} at edges, with small geometric confetti (circles, triangles, lines) in golden {BG_PRIMARY} at 35% opacity scattered across, subtle 3% noise, no banding
 - Top-center (8-18%): contextual headline "{CONTEXT_LABEL}" in Inter SemiBold uppercase 24pt with wide letter-spacing, white color, centered
 - Absolute center (18-65%): giant hero number "{HERO_NUMBER}" in Montserrat Black ultra-bold condensed, solid {NUMBER_COLOR}, occupying 50% of image height, flat typography with subtle glow (text-shadow 0px 0px 30px number-color at 40% opacity) for depth, centered
 - Below number (65-75%): suffix/unit description "{NUMBER_SUFFIX}" in Montserrat Bold 32pt white, centered, max 2 lines
-- Below suffix (75-85%): row of 6 small circular avatar placeholders in light skin tones varied, slightly overlapping, OR five golden solid star icons #FBBF24
-- Bottom (85-95%): pill-shaped CTA button "{CTA_TEXT}" in solid black #000000 with white bold text, centered
+- Below suffix (75-85%): row of 6 small circular avatar placeholders in light skin tones varied, slightly overlapping, OR five golden solid star icons {ACCENT}
+- Bottom (85-95%): pill-shaped CTA button "{CTA_TEXT}" in {CTA_BG} with white bold text, centered
 - Bottom strip (95-100%): reinforcement line "{REINFORCE_TEXT}" in Inter Regular 18pt white at 80% opacity
 
 STYLE:

@@ -6,41 +6,103 @@ category: E-Commerce & DTC
 subcategory: Trust & Conversion
 industry: multi
 ad_type: dtc-creative
-angles: [social-proof, trust-fomo, conversion, crowd-effect]
-funnel_stages: [bofu]
-audience_temp: [warm, hot]
+angles:
+- social-proof
+- trust-fomo
+- conversion
+- crowd-effect
+funnel_stages:
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 4
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, retargeting, objecao-de-confianca, bofu]
-avoid_for: [cold-audience, brand-awareness, premium-ultra-luxo]
+best_for:
+- conversao-direta
+- retargeting
+- objecao-de-confianca
+- bofu
+avoid_for:
+- cold-audience
+- brand-awareness
+- premium-ultra-luxo
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: grid }
-  "4:5":  { pixels: "1080x1350", layout: grid, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: stacked }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: grid
+  '4:5':
+    pixels: 1080x1350
+    layout: grid
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: stacked
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — ad format com reviews agregadas parece retail" }
-    - { id: taboola_feed_square,    reason: "Native — estrelas + CTA reprovado em placements editoriais" }
-    - { id: taboola_midarticle,     reason: "Native — densidade de texto quebra mimetismo editorial" }
-    - { id: yt_masthead,            reason: "16:9 — grid de reviews não ancora em wide, usar G14" }
-    - { id: gdn_leaderboard,        reason: "728x90 — texto de review ilegível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para múltiplos cards" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res — cards de review ficam borrados" }
+  - id: taboola_feed_thumbnail
+    reason: Native — ad format com reviews agregadas parece retail
+  - id: taboola_feed_square
+    reason: Native — estrelas + CTA reprovado em placements editoriais
+  - id: taboola_midarticle
+    reason: Native — densidade de texto quebra mimetismo editorial
+  - id: yt_masthead
+    reason: 16:9 — grid de reviews não ancora em wide, usar G14
+  - id: gdn_leaderboard
+    reason: 728x90 — texto de review ilegível
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para múltiplos cards
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res — cards de review ficam borrados
+template_color_defaults:
+  BG_PRIMARY: '#F7F5F1'
+  TEXT_PRIMARY: '#1A1A1A'
+  ACCENT: '#FFFFFF'
+  BG_PRIMARY_2: '#FFB800'
+  CTA_BG: '#0A0A0A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Social Proof Wall
@@ -100,17 +162,17 @@ Anúncio estático BOFU que apresenta uma parede de reviews, estrelas e quotes r
 Create a premium editorial-style Social Proof Wall ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (grid layout):
-- Background: off-white paper texture #F7F5F1 with subtle 3% film grain, editorial magazine feel, no gradient
-- Top 15% area: bold uppercase headline "{HEADLINE}" in Montserrat Black style, solid flat charcoal #1A1A1A, max 2 lines, left-aligned with generous margin
+- Background: off-white paper texture {BG_PRIMARY} with subtle 3% film grain, editorial magazine feel, no gradient
+- Top 15% area: bold uppercase headline "{HEADLINE}" in Montserrat Black style, solid flat charcoal {TEXT_PRIMARY}, max 2 lines, left-aligned with generous margin
 - Middle 60% area: grid of {REVIEW_COUNT} review cards (2x2 or 2x3 arrangement), each card is:
-  * White rounded rectangle #FFFFFF with soft drop shadow from top (90 degrees, 16px blur, 8% black opacity)
-  * Top of card: row of 5 golden stars #FFB800, hard-edged flat icons, consistent size
+  * White rounded rectangle {ACCENT} with soft drop shadow from top (90 degrees, 16px blur, 8% black opacity)
+  * Top of card: row of 5 golden stars {BG_PRIMARY_2}, hard-edged flat icons, consistent size
   * Middle of card: review quote in serif humanist font (Lora Medium style), charcoal text, 2-3 short lines, real-customer voice
   * Bottom-left of card: 40px circular avatar photo of a diverse customer {CUSTOMER_PERSONA}, bright natural studio portrait
   * Bottom-right of card: customer first name + last initial in Inter Medium, small "verified customer" badge with subtle green checkmark
 - One of the cards is a HERO card (double-width), featuring a longer quote with the {HERO_QUOTE} in larger serif text, plus a real photo of the product {PRODUCT_HERO_VISUAL} subtly placed in the corner of that card
 - Bottom 10-15% area: aggregate metrics row in one line: "{RATING}★ · {TOTAL_REVIEWS} {REVIEW_LABEL} · {RECOMMEND_PERCENT}% {RECOMMEND_LABEL}" in Inter SemiBold, charcoal, centered
-- Bottom edge: black rectangular CTA button #0A0A0A with white bold uppercase text "{CTA_TEXT}", no icon inside, clean corners
+- Bottom edge: black rectangular CTA button {CTA_BG} with white bold uppercase text "{CTA_TEXT}", no icon inside, clean corners
 
 STYLE:
 - Editorial polish, like a curated testimonial page from a premium brand website

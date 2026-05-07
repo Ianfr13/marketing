@@ -6,41 +6,110 @@ category: E-Commerce & DTC
 subcategory: Aumento de Ticket
 industry: multi
 ad_type: static
-angles: [cross-sell, upsell, bundle, complementar, ticket-medio]
-funnel_stages: [bofu]
-audience_temp: [hot]
+angles:
+- cross-sell
+- upsell
+- bundle
+- complementar
+- ticket-medio
+funnel_stages:
+- bofu
+audience_temp:
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [aumento-ticket-medio, retargeting-compradores, post-purchase, bundle-sales]
-avoid_for: [cold-audience, tofu, brand-awareness]
-event_tags: [post-purchase-windows, black-friday, kit-seasons]
-
+best_for:
+- aumento-ticket-medio
+- retargeting-compradores
+- post-purchase
+- bundle-sales
+avoid_for:
+- cold-audience
+- tofu
+- brand-awareness
+event_tags:
+- post-purchase-windows
+- black-friday
+- kit-seasons
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — bundle com preco violates editorial policy" }
-    - { id: taboola_feed_square,    reason: "Native — CTA de upsell e reprovado como native" }
-    - { id: taboola_midarticle,     reason: "Native — combo de produtos parece promo retail" }
-    - { id: yt_masthead,            reason: "16:9 — dois produtos em wide perdem hierarquia" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaco para dois produtos + preco" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossivel" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — detalhes dos produtos somem" }
+  - id: taboola_feed_thumbnail
+    reason: Native — bundle com preco violates editorial policy
+  - id: taboola_feed_square
+    reason: Native — CTA de upsell e reprovado como native
+  - id: taboola_midarticle
+    reason: Native — combo de produtos parece promo retail
+  - id: yt_masthead
+    reason: 16:9 — dois produtos em wide perdem hierarquia
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaco para dois produtos + preco
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossivel
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — detalhes dos produtos somem
+template_color_defaults:
+  BG_PRIMARY: '#EEF2FF'
+  BG_SECONDARY: '#FFFFFF'
+  TEXT_PRIMARY: '#1E3A8A'
+  TEXT_MUTED: '#6B7280'
+  ACCENT: '#F97316'
+  TEXT_MUTED_2: '#FDE68A'
+  BADGE_BG: '#84CC16'
+  BADGE_TEXT: '#FFFFFF'
+  CTA_BG: '#1E3A8A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Cross-Sell / Complementary Product
@@ -104,17 +173,17 @@ Anuncio estatico que apresenta o produto principal com um complementar ao lado e
 Create a high-conversion Cross-Sell Bundle Card ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_A_NAME} plus {PRODUCT_B_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: soft gradient from pale blue #EEF2FF to white #FFFFFF, with subtle 3% grain, no banding
-- Top 12%: Headline "{HEADLINE_BUNDLE}" centered in Montserrat Bold uppercase, dark blue #1E3A8A, maximum 7 words
+- Background: soft gradient from {BG_PRIMARY} to {BG_SECONDARY}, with subtle 3% grain, no banding
+- Top 12%: Headline "{HEADLINE_BUNDLE}" centered in Montserrat Bold uppercase, {TEXT_PRIMARY}, maximum 7 words
 - Left 35% area: hero shot of {PRODUCT_A_HERO_VISUAL}, studio key light from top-left at 45 degrees, drop shadow at 45 degrees 22% opacity 18px blur
-- Below left product: individual price "{CURRENCY_SYMBOL}{PRICE_A}" in medium gray #6B7280, Montserrat SemiBold 26pt
-- Central area: large orange "+" symbol in Montserrat Black 80pt #F97316, rotated -5 degrees, subtle warm glow
+- Below left product: individual price "{CURRENCY_SYMBOL}{PRICE_A}" in {TEXT_MUTED}, Montserrat SemiBold 26pt
+- Central area: large orange "+" symbol in Montserrat Black 80pt {ACCENT}, rotated -5 degrees, subtle warm glow
 - Right 35% area: hero shot of {PRODUCT_B_HERO_VISUAL}, identical lighting treatment to product A
 - Below right product: individual price "{CURRENCY_SYMBOL}{PRICE_B}" same style
 - Middle-low: smaller "=" symbol in dark gray
-- Bottom area: combined price block on soft white card with rounded corners, showing struck-through "{CURRENCY_SYMBOL}{SUM_INDIVIDUAL}" and below it the kit price "{CURRENCY_SYMBOL}{BUNDLE_PRICE}" in Montserrat Black 42pt black with yellow #FDE68A highlight rectangle behind
-- Savings badge next to bundle price: green #84CC16 pill with white text "VOCE ECONOMIZA {CURRENCY_SYMBOL}{SAVINGS}"
-- Bottom 10%: dark blue #1E3A8A rectangular CTA button with white bold text "{CTA_TEXT}"
+- Bottom area: combined price block on soft white card with rounded corners, showing struck-through "{CURRENCY_SYMBOL}{SUM_INDIVIDUAL}" and below it the kit price "{CURRENCY_SYMBOL}{BUNDLE_PRICE}" in Montserrat Black 42pt black with {TEXT_MUTED_2} highlight rectangle behind
+- Savings badge next to bundle price: {BADGE_BG} pill with {BADGE_TEXT} text "VOCE ECONOMIZA {CURRENCY_SYMBOL}{SAVINGS}"
+- Bottom 10%: {CTA_BG} rectangular CTA button with white bold text "{CTA_TEXT}"
 
 STYLE:
 - Clean commercial design, high contrast for mobile thumbnail

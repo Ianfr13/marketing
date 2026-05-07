@@ -6,40 +6,115 @@ category: Lead Generation & Interactive
 subcategory: Personalized Value Calculation
 industry: multi
 ad_type: static
-angles: [personalizacao, prova-numerica, economia-potencial, racional, qualificacao]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- personalizacao
+- prova-numerica
+- economia-potencial
+- racional
+- qualificacao
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen-qualificado, saas-demo, b2b-mid-funnel, value-justification, retargeting]
-avoid_for: [audiencia-emocional-pura, produto-baixo-ticket, impulso-tofu]
-event_tags: [fim-de-trimestre, planejamento-fiscal, launch-saas, pricing-page]
-
+best_for:
+- lead-gen-qualificado
+- saas-demo
+- b2b-mid-funnel
+- value-justification
+- retargeting
+avoid_for:
+- audiencia-emocional-pura
+- produto-baixo-ticket
+- impulso-tofu
+event_tags:
+- fim-de-trimestre
+- planejamento-fiscal
+- launch-saas
+- pricing-page
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumbnail", aspect: "16:9", pixels: "1200x628" }
-    - { id: gdn_billboard,       name: "GDN Billboard",          aspect: "16:9", pixels: "970x250" }
-    - { id: gdn_half_page,       name: "GDN Half Page",          aspect: "1:2",  pixels: "300x600" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumbnail
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: gdn_billboard
+    name: GDN Billboard
+    aspect: '16:9'
+    pixels: 970x250
+  - id: gdn_half_page
+    name: GDN Half Page
+    aspect: '1:2'
+    pixels: 300x600
   unsupported:
-    - { id: taboola_midarticle,     reason: "Native — UI de calculadora não convence como editorial" }
-    - { id: gdn_leaderboard,        reason: "728x90 — UI de inputs não cabe" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — inviável" }
-    - { id: fb_right_column,        reason: "Low-res desktop compromete leitura dos números" }
+  - id: taboola_midarticle
+    reason: Native — UI de calculadora não convence como editorial
+  - id: gdn_leaderboard
+    reason: 728x90 — UI de inputs não cabe
+  - id: gdn_mobile_banner
+    reason: 320x50 — inviável
+  - id: fb_right_column
+    reason: Low-res desktop compromete leitura dos números
+template_color_defaults:
+  BG_PRIMARY: '#F3F4F6'
+  TEXT_PRIMARY: '#111827'
+  BORDER: '#E5E7EB'
+  ACCENT: '#10B981'
+  BADGE_TEXT: '#FFFFFF'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Calculator / ROI Tool
@@ -102,15 +177,15 @@ Anúncio estático que simula uma calculadora/planilha interativa — inputs pre
 Create a clean SaaS-style ROI calculator mockup static ad in {ASPECT_RATIO} aspect ratio for "{PRODUCT_OR_SERVICE}".
 
 COMPOSITION (horizontal layout):
-- Background: very light gray #F3F4F6 with optional subtle 2% dotted grid pattern (spreadsheet aesthetic)
-- Top (5-15%): headline "{HEADLINE}" in dark gray #111827 bold sans-serif (Inter Bold), 1 to 2 lines, left-aligned
-- Left column (20-70% height, 30% width): mini form with 3 stacked input cards, each a white rectangle with 1px light gray border #E5E7EB, 8px rounded corners, containing:
+- Background: very {BG_PRIMARY} with optional subtle 2% dotted grid pattern (spreadsheet aesthetic)
+- Top (5-15%): headline "{HEADLINE}" in {TEXT_PRIMARY} bold sans-serif (Inter Bold), 1 to 2 lines, left-aligned
+- Left column (20-70% height, 30% width): mini form with 3 stacked input cards, each a white rectangle with 1px light gray border {BORDER}, 8px rounded corners, containing:
   - Label in small gray text "{INPUT_LABEL_1}" / "{INPUT_LABEL_2}" / "{INPUT_LABEL_3}"
   - Pre-filled value in dark bold text "{INPUT_VALUE_1}" / "{INPUT_VALUE_2}" / "{INPUT_VALUE_3}"
 - Middle divider: thin arrow or equals sign "=" in mid gray connecting form to result
-- Right column (20-70% height, 55% width): gigantic result number "{RESULT_VALUE}" in vibrant green #10B981, tabular sans-serif bold (Inter Tabular Bold or JetBrains Mono Bold style), occupying 40 percent of image height
-- Below result: solid green rounded pill badge with white bold text "{RESULT_LABEL}" (e.g. "Economia estimada / ano")
-- Bottom (80-92%): rectangular CTA button solid black #000000 with white bold uppercase text "{CTA_TEXT}"
+- Right column (20-70% height, 55% width): gigantic result number "{RESULT_VALUE}" in vibrant {ACCENT}, tabular sans-serif bold (Inter Tabular Bold or JetBrains Mono Bold style), occupying 40 percent of image height
+- Below result: solid green rounded pill badge with {BADGE_TEXT} bold text "{RESULT_LABEL}" (e.g. "Economia estimada / ano")
+- Bottom (80-92%): rectangular CTA button {CTA_BG} with white bold uppercase text "{CTA_TEXT}"
 - Bottom-left: small logo and micro-copy "{MICROCOPY}" in regular 12pt gray
 
 STYLE:

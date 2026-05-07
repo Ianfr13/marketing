@@ -6,37 +6,83 @@ category: E-Commerce & DTC
 subcategory: Educational Carousel
 industry: multi
 ad_type: carousel
-angles: [educacao, valor-gratuito, utilidade, demonstracao, autoridade]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- educacao
+- valor-gratuito
+- utilidade
+- demonstracao
+- autoridade
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [brand-awareness, save-share, lead-gen, engajamento, produto-centrado]
-avoid_for: [flash-sale, bofu-duro, liquidacao]
+best_for:
+- brand-awareness
+- save-share
+- lead-gen
+- engajamento
+- produto-centrado
+avoid_for:
+- flash-sale
+- bofu-duro
+- liquidacao
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed, name: "Instagram Feed", aspect: "4:5", pixels: "1080x1350", recommended: true }
-    - { id: fb_feed, name: "Facebook Feed", aspect: "4:5", pixels: "1080x1350" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
   unsupported:
-    - { id: ig_stories,         reason: "Carousel nativo não existe em Stories" }
-    - { id: ig_reels_cover,     reason: "Reels é vídeo" }
-    - { id: fb_stories,         reason: "Idem IG Stories" }
-    - { id: ig_explore,         reason: "Explore prioriza imagem única" }
-    - { id: fb_marketplace,     reason: "Marketplace aceita apenas imagem única" }
-    - { id: yt_shorts_cover,    reason: "Shorts é vídeo vertical" }
-    - { id: yt_masthead,        reason: "Formato 16:9 não comporta sequência" }
-    - { id: taboola_feed_thumbnail, reason: "Native single-image" }
-    - { id: gdn_leaderboard,    reason: "Banners estáticos" }
-    - { id: gdn_mobile_banner,  reason: "Idem GDN" }
+  - id: ig_stories
+    reason: Carousel nativo não existe em Stories
+  - id: ig_reels_cover
+    reason: Reels é vídeo
+  - id: fb_stories
+    reason: Idem IG Stories
+  - id: ig_explore
+    reason: Explore prioriza imagem única
+  - id: fb_marketplace
+    reason: Marketplace aceita apenas imagem única
+  - id: yt_shorts_cover
+    reason: Shorts é vídeo vertical
+  - id: yt_masthead
+    reason: Formato 16:9 não comporta sequência
+  - id: taboola_feed_thumbnail
+    reason: Native single-image
+  - id: gdn_leaderboard
+    reason: Banners estáticos
+  - id: gdn_mobile_banner
+    reason: Idem GDN
+template_color_defaults:
+  BG_PRIMARY: '#FDF9F0'
+  ACCENT: '#C17A4D'
+  ACCENT_2: '#2C2C2C'
 ---
 
 # Recipe / Formula Carousel
@@ -119,10 +165,10 @@ Slide CTA (7): produto (creatina) em foto editorial + headline + CTA.
 Create slide 1 of {TOTAL_SLIDES} for a Recipe/Formula carousel in {ASPECT_RATIO} aspect ratio.
 
 COMPOSITION:
-- Full-bleed background: warm paper #FDF9F0 with 4% grain and 3% vintage paper texture
+- Full-bleed background: warm paper {BG_PRIMARY} with 4% grain and 3% vintage paper texture
 - Top 55% height: top-down hero photo "{HERO_DISH_PHOTO}" of the finished recipe on a natural surface (light wood or light marble), warm overhead natural light with soft shadows at 45 degrees 14px blur 22% opacity, photographed in editorial cookbook style (not food-blog), subtle steam or condensation if applicable, no hands in frame
-- Below photo: copper label "RECEITA DA CASA" in Inter Bold uppercase 20pt copper #C17A4D letter-spacing +3
-- Below label: recipe name "{RECIPE_NAME}" in Playfair Display Bold Italic 56pt charcoal #2C2C2C, max 3 lines
+- Below photo: copper label "RECEITA DA CASA" in Inter Bold uppercase 20pt copper {ACCENT} letter-spacing +3
+- Below label: recipe name "{RECIPE_NAME}" in Playfair Display Bold Italic 56pt charcoal {ACCENT_2}, max 3 lines
 - Metadata strip below name: "{SERVINGS} porção • {TIME_MINUTES} min • {DIFFICULTY}" in Inter SemiBold 22pt charcoal 80%, with thin copper dividers between items
 - Bottom-center: small copper arrow ">" with caption "veja a receita" Inter Medium 18pt charcoal 70%
 - Top-right: counter "1/{TOTAL_SLIDES}" Inter Medium charcoal 60%

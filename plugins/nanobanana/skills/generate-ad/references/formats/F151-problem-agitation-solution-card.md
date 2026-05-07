@@ -6,41 +6,111 @@ category: E-Commerce & DTC
 subcategory: Copy Framework Visual
 industry: multi
 ad_type: static
-angles: [dor, agitacao, solucao, framework-copy, conversao]
-funnel_stages: [tofu, mofu, bofu]
-audience_temp: [cold, warm]
+angles:
+- dor
+- agitacao
+- solucao
+- framework-copy
+- conversao
+funnel_stages:
+- tofu
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [direct-response, cold-audience, lead-gen, vsl-aquecimento]
-avoid_for: [premium-luxo, brand-awareness-institucional, produtos-sem-dor-clara]
+best_for:
+- direct-response
+- cold-audience
+- lead-gen
+- vsl-aquecimento
+avoid_for:
+- premium-luxo
+- brand-awareness-institucional
+- produtos-sem-dor-clara
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — texto de dor agitada viola editorial" }
-    - { id: taboola_feed_square,    reason: "Native — tom PAS e agressivo para native" }
-    - { id: taboola_midarticle,     reason: "Native — framework direct-response e inadequado" }
-    - { id: yt_masthead,            reason: "16:9 achata a narrativa em tres blocos verticais" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaco para tres blocos de texto" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossivel" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — texto de tres blocos vira borrao" }
+  - id: taboola_feed_thumbnail
+    reason: Native — texto de dor agitada viola editorial
+  - id: taboola_feed_square
+    reason: Native — tom PAS e agressivo para native
+  - id: taboola_midarticle
+    reason: Native — framework direct-response e inadequado
+  - id: yt_masthead
+    reason: 16:9 achata a narrativa em tres blocos verticais
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaco para tres blocos de texto
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossivel
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — texto de tres blocos vira borrao
+template_color_defaults:
+  BG_PRIMARY: '#F8F9FA'
+  TEXT_PRIMARY: '#1F2937'
+  ACCENT: '#F3F4F6'
+  ACCENT_2: '#6B7280'
+  ACCENT_3: '#FEE2E2'
+  ACCENT_4: '#DC2626'
+  ACCENT_5: '#D1FAE5'
+  ACCENT_6: '#10B981'
+  ACCENT_7: '#065F46'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Problem-Agitation-Solution (PAS) Card
@@ -99,12 +169,12 @@ Anuncio estatico estruturado no framework PAS classico: um bloco apresenta a dor
 Create a Problem-Agitation-Solution copywriting framework ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (three vertical blocks):
-- Background: clean off-white #F8F9FA with 3% grain, no banding
-- Top 10%: Headline "{HEADLINE_PAS}" centered in Montserrat Bold uppercase dark navy #1F2937, max 8 words across 1-2 lines
-- Block 1 PROBLEM (30% height): light gray #F3F4F6 rounded card with 12px corners, minimal line-art icon on left (broken object or worried face), label "PROBLEMA" in Montserrat Black 18pt letterspaced gray #6B7280, body text "{PROBLEM_TEXT}" in Inter Medium 22pt dark gray, line-height 1.4, max 3 lines
-- Block 2 AGITATION (25% height): pale rose #FEE2E2 rounded card with same rounded corners, icon in red #DC2626 line-art (ascending problem or anxiety), label "E AINDA" in Montserrat Black 18pt letterspaced red #DC2626, body text "{AGITATION_TEXT}" in Inter Medium 22pt darker red-brown, max 2 lines
-- Block 3 SOLUTION (35% height): mint green #D1FAE5 rounded card, icon in green #10B981 (checkmark or solution symbol), label "A SOLUCAO" in Montserrat Black 18pt letterspaced dark green #065F46, body text "{SOLUTION_TEXT}" in Inter Medium 22pt dark green-black, max 3 lines, plus a small hero shot of {PRODUCT_HERO_VISUAL} on the right side with soft studio lighting from top-left at 45 degrees, subtle drop shadow
-- Bottom 10%: black rectangular CTA button with white bold text "{CTA_TEXT}", full width minus padding
+- Background: clean {BG_PRIMARY} with 3% grain, no banding
+- Top 10%: Headline "{HEADLINE_PAS}" centered in Montserrat Bold uppercase {TEXT_PRIMARY}, max 8 words across 1-2 lines
+- Block 1 PROBLEM (30% height): {ACCENT} rounded card with 12px corners, minimal line-art icon on left (broken object or worried face), label "PROBLEMA" in Montserrat Black 18pt letterspaced {ACCENT_2}, body text "{PROBLEM_TEXT}" in Inter Medium 22pt dark gray, line-height 1.4, max 3 lines
+- Block 2 AGITATION (25% height): pale rose {ACCENT_3} rounded card with same rounded corners, icon in {ACCENT_4} line-art (ascending problem or anxiety), label "E AINDA" in Montserrat Black 18pt letterspaced {ACCENT_4}, body text "{AGITATION_TEXT}" in Inter Medium 22pt darker red-brown, max 2 lines
+- Block 3 SOLUTION (35% height): {ACCENT_5} rounded card, icon in {ACCENT_6} (checkmark or solution symbol), label "A SOLUCAO" in Montserrat Black 18pt letterspaced {ACCENT_7}, body text "{SOLUTION_TEXT}" in Inter Medium 22pt dark green-black, max 3 lines, plus a small hero shot of {PRODUCT_HERO_VISUAL} on the right side with soft studio lighting from top-left at 45 degrees, subtle drop shadow
+- Bottom 10%: {CTA_BG} rectangular CTA button with white bold text "{CTA_TEXT}", full width minus padding
 
 STYLE:
 - Editorial infographic design, copy-forward not visual-forward

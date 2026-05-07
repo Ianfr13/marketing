@@ -6,40 +6,88 @@ category: Educação & Info Product
 subcategory: Perguntas Frequentes
 industry: multi
 ad_type: carousel
-angles: [objection-crushing, educacional, authority, conversao]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- objection-crushing
+- educacional
+- authority
+- conversao
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, objection-handling, retargeting, consideration]
-avoid_for: [cold-audience, brand-awareness-pura]
+best_for:
+- conversao-direta
+- objection-handling
+- retargeting
+- consideration
+avoid_for:
+- cold-audience
+- brand-awareness-pura
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical, supported: false }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+    supported: false
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed, name: "Instagram Feed", aspect: "4:5", pixels: "1080x1350", recommended: true }
-    - { id: fb_feed, name: "Facebook Feed", aspect: "4:5", pixels: "1080x1350" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
   unsupported:
-    - { id: ig_stories, reason: "Carrossel não roda em Stories" }
-    - { id: fb_stories, reason: "Carrossel não roda em Stories" }
-    - { id: ig_reels_cover, reason: "Reels cover é single-frame" }
-    - { id: yt_shorts_cover, reason: "Shorts não suporta multi-card" }
-    - { id: ig_explore, reason: "Explore renderiza slide 1 apenas" }
-    - { id: fb_marketplace, reason: "Marketplace é single-image" }
-    - { id: meta_audience_network, reason: "Audience Network não suporta multi-card" }
-    - { id: taboola_feed_thumbnail, reason: "Native é single-frame" }
-    - { id: taboola_feed_square, reason: "Native é single-frame" }
-    - { id: taboola_midarticle, reason: "Native é single-frame" }
-    - { id: yt_masthead, reason: "16:9 não suporta carrossel" }
-    - { id: gdn_medium_rectangle, reason: "Display é single-frame" }
-    - { id: fb_right_column, reason: "Low-res desktop, single-image" }
+  - id: ig_stories
+    reason: Carrossel não roda em Stories
+  - id: fb_stories
+    reason: Carrossel não roda em Stories
+  - id: ig_reels_cover
+    reason: Reels cover é single-frame
+  - id: yt_shorts_cover
+    reason: Shorts não suporta multi-card
+  - id: ig_explore
+    reason: Explore renderiza slide 1 apenas
+  - id: fb_marketplace
+    reason: Marketplace é single-image
+  - id: meta_audience_network
+    reason: Audience Network não suporta multi-card
+  - id: taboola_feed_thumbnail
+    reason: Native é single-frame
+  - id: taboola_feed_square
+    reason: Native é single-frame
+  - id: taboola_midarticle
+    reason: Native é single-frame
+  - id: yt_masthead
+    reason: 16:9 não suporta carrossel
+  - id: gdn_medium_rectangle
+    reason: Display é single-frame
+  - id: fb_right_column
+    reason: Low-res desktop, single-image
+template_color_defaults:
+  BG_PRIMARY: '#FAFAFA'
+  TEXT_PRIMARY: '#1A1A2E'
+  TEXT_PRIMARY_2: '#E94560'
+  TEXT_PRIMARY_3: '#10B981'
 ---
 
 # FAQ / Q&A Carousel
@@ -105,9 +153,9 @@ Create slide {SLIDE_NUMBER} of {TOTAL_SLIDES} in an FAQ Carousel for {PRODUCT_NA
 
 GLOBAL STYLE:
 - Editorial FAQ page aesthetic — Medium article / Notion doc feel
-- Background: off-white #FAFAFA with subtle 3% paper grain, no photography except on CTA slide
+- Background: {BG_PRIMARY} with subtle 3% paper grain, no photography except on CTA slide
 - Typography: Montserrat ExtraBold for questions (uppercase), Inter Regular for answers (mixed case), Inter Bold for tags
-- Palette: navy #1A1A2E for primary text, coral #E94560 for Q circles and highlights, green #10B981 optional for affirmative answers
+- Palette: {TEXT_PRIMARY} for primary text, {TEXT_PRIMARY_2} for Q circles and highlights, {TEXT_PRIMARY_3} optional for affirmative answers
 - Circular badges: 60px circles with single bold letter "Q" (coral background, white letter) or "A" (navy background, white letter)
 - Flat-color typography, correct spelling mandatory, no text drop-shadows
 - Output text in {LANGUAGE}

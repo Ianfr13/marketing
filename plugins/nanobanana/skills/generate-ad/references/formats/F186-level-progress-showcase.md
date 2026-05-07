@@ -6,41 +6,111 @@ category: Mobile Apps & Games
 subcategory: Progress & Achievement Hook
 industry: tech
 ad_type: static
-angles: [progresso, achievement, dopamina, pertencimento]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- progresso
+- achievement
+- dopamina
+- pertencimento
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [retention-push, reengagement, achievement-flex, re-install]
-avoid_for: [cold-audience-broad, first-touch-awareness, premium-luxo]
-event_tags: [seasonal-event, level-up, tournament, reengage-dormant]
-
+best_for:
+- retention-push
+- reengagement
+- achievement-flex
+- re-install
+avoid_for:
+- cold-audience-broad
+- first-touch-awareness
+- premium-luxo
+event_tags:
+- seasonal-event
+- level-up
+- tournament
+- reengage-dormant
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: horizontal }
-  "9:16": { pixels: "1080x1920", layout: vertical, recommended: true }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+    recommended: true
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350" }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920", recommended: true }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080", recommended: true }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+    recommended: true
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — UI de progresso parece game-ad" }
-    - { id: taboola_feed_square,    reason: "Native — CTA reprovado" }
-    - { id: taboola_midarticle,     reason: "Native — UI gaming rejeitada" }
-    - { id: yt_masthead,            reason: "Formato 16:9 — progress bar vertical quebra" }
-    - { id: gdn_leaderboard,        reason: "728x90 — UI ilegível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: gdn_large_mobile,       reason: "320x100 — espaço insuficiente" }
-    - { id: fb_right_column,        reason: "Low-res — detalhes de UI perdem" }
+  - id: taboola_feed_thumbnail
+    reason: Native — UI de progresso parece game-ad
+  - id: taboola_feed_square
+    reason: Native — CTA reprovado
+  - id: taboola_midarticle
+    reason: Native — UI gaming rejeitada
+  - id: yt_masthead
+    reason: Formato 16:9 — progress bar vertical quebra
+  - id: gdn_leaderboard
+    reason: 728x90 — UI ilegível
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: gdn_large_mobile
+    reason: 320x100 — espaço insuficiente
+  - id: fb_right_column
+    reason: Low-res — detalhes de UI perdem
+template_color_defaults:
+  BG_PRIMARY: '#0F172A'
+  ACCENT: '#94A3B8'
+  ACCENT_2: '#D4AF37'
+  ACCENT_3: '#1E293B'
+  ACCENT_4: '#1E40AF'
+  ACCENT_5: '#00D9FF'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Level / Progress Showcase
@@ -107,11 +177,11 @@ Anúncio estático que mostra a "tela de progresso" do app — XP bar, nível at
 Create a Level / Progress Showcase ad in {ASPECT_RATIO} aspect ratio for {APP_NAME}, reactivating users with their progress.
 
 COMPOSITION (progress-hero layout):
-- Background: dark navy #0F172A solid with mesh particle texture at 10% opacity, subtle radial gradient brighter at center, 3% film grain, no banding
-- Top (5-18%): circular avatar placeholder (120px) centered with soft glow, below it small label "{PROGRESS_LABEL}" in Inter Medium uppercase tracking +6%, color #94A3B8
-- Center (20-50%): massive level number "{LEVEL_NUMBER}" in Inter Display Black 180pt, metallic gold #D4AF37 color with subtle specular highlight top-left, perfectly centered, gold soft glow radial behind at 20% opacity
-- 52-62%: horizontal XP progress bar full-width minus 15% padding, rounded ends 20px radius, dark track #1E293B fill behind, filled portion from left to 67% width using linear gradient from #1E40AF to #00D9FF with 12px blur soft glow
-- 62-68%: XP counter "{XP_CURRENT} / {XP_NEXT} XP" in Orbitron or JetBrains Mono style monospace 18pt, cyan #00D9FF, centered
+- Background: {BG_PRIMARY} solid with mesh particle texture at 10% opacity, subtle radial gradient brighter at center, 3% film grain, no banding
+- Top (5-18%): circular avatar placeholder (120px) centered with soft glow, below it small label "{PROGRESS_LABEL}" in Inter Medium uppercase tracking +6%, color {ACCENT}
+- Center (20-50%): massive level number "{LEVEL_NUMBER}" in Inter Display Black 180pt, metallic {ACCENT_2} color with subtle specular highlight top-left, perfectly centered, gold soft glow radial behind at 20% opacity
+- 52-62%: horizontal XP progress bar full-width minus 15% padding, rounded ends 20px radius, dark track {ACCENT_3} fill behind, filled portion from left to 67% width using linear gradient from {ACCENT_4} to {ACCENT_5} with 12px blur soft glow
+- 62-68%: XP counter "{XP_CURRENT} / {XP_NEXT} XP" in Orbitron or JetBrains Mono style monospace 18pt, {ACCENT_5}, centered
 - 70-82%: row of {BADGE_COUNT} achievement badges, each 80px, metallic gold/silver shading, circular medals with tiny icon in center (trophy, star, medal, flame), centered horizontally, 16px gap between badges
 - 84-92%: solid CTA pill "{CTA_TEXT}" in {CTA_COLOR} with white bold uppercase text, centered
 - 93-100%: small headline "{HEADLINE}" in Inter Medium 18pt, white 80% opacity, centered

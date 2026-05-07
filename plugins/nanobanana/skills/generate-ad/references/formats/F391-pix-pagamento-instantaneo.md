@@ -6,40 +6,110 @@ category: Brasil & LATAM
 subcategory: Payment / Conversion Trust
 industry: multi
 ad_type: static
-angles: [conveniencia, conversao, trust, brasilidade]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- conveniencia
+- conversao
+- trust
+- brasilidade
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, checkout-optimization, ticket-baixo-medio, mobile-first]
-avoid_for: [audiencia-nao-brasileira, produtos-acima-de-5k, assinatura-recorrente]
+best_for:
+- conversao-direta
+- checkout-optimization
+- ticket-baixo-medio
+- mobile-first
+avoid_for:
+- audiencia-nao-brasileira
+- produtos-acima-de-5k
+- assinatura-recorrente
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — logo do PIX em destaque viola look editorial" }
-    - { id: taboola_midarticle,     reason: "Native — parece retail, não content" }
-    - { id: yt_masthead,            reason: "16:9 wide — PIX + produto não ocupam bem o formato largo" }
-    - { id: gdn_leaderboard,        reason: "728x90 — logo PIX + CTA + produto não cabem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço mesmo que para desconto" }
-    - { id: fb_right_column,        reason: "Low-res — logo PIX ilegível em miniatura" }
+  - id: taboola_feed_thumbnail
+    reason: Native — logo do PIX em destaque viola look editorial
+  - id: taboola_midarticle
+    reason: Native — parece retail, não content
+  - id: yt_masthead
+    reason: 16:9 wide — PIX + produto não ocupam bem o formato largo
+  - id: gdn_leaderboard
+    reason: 728x90 — logo PIX + CTA + produto não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço mesmo que para desconto
+  - id: fb_right_column
+    reason: Low-res — logo PIX ilegível em miniatura
+template_color_defaults:
+  BG_PRIMARY: '#00C4B4'
+  BG_SECONDARY: '#32BCAD'
+  BG_SECONDARY_2: '#FFFFFF'
+  BG_PRIMARY_2: '#32BCAD'
+  BG_SECONDARY_3: '#0F172A'
+  TEXT_MUTED: '#9CA3AF'
+  HIGHLIGHT_BURST: '#111111'
+  HIGHLIGHT_BURST_2: '#FFD60A'
+  CTA_BG: '#000000'
+  TEXT_MUTED_2: '#32BCAD'
+  ACCENT: '#32BCAD'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # PIX Pagamento Instantâneo
@@ -100,20 +170,20 @@ Anúncio estático que destaca o pagamento via PIX como principal conveniência:
 Create a PIX Payment ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: soft cyan-to-teal gradient from #00C4B4 to #32BCAD with subtle 4% film grain, or flat white #FFFFFF (depending on BACKGROUND_STYLE), banking-app aesthetic
-- Top strip (12% of image height): clean white horizontal banner containing the official PIX logo on the left (cyan #32BCAD square with stylized white arrows forming the PIX mark) and bold text "PAGUE COM PIX" in dark navy #0F172A on the right, Inter Bold style
+- Background: soft cyan-to-teal gradient from {BG_PRIMARY} to {BG_SECONDARY} with subtle 4% film grain, or flat {BG_SECONDARY_2} (depending on BACKGROUND_STYLE), banking-app aesthetic
+- Top strip (12% of image height): clean white horizontal banner containing the official PIX logo on the left ({BG_PRIMARY_2} square with stylized white arrows forming the PIX mark) and bold text "PAGUE COM PIX" in {BG_SECONDARY_3} on the right, Inter Bold style
 - Center-left (40% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft studio lighting from top-left at 45 degrees, clean specular highlights, drop shadow beneath at 45 degrees with 20% opacity blur, product straight on
-- Center-right: large regular price "{CURRENCY_SYMBOL}{REGULAR_PRICE}" in medium gray #9CA3AF with diagonal strike-through, smaller size
-- Right below: massive PIX price "{CURRENCY_SYMBOL}{PIX_PRICE}" in ultra-bold condensed sans-serif (Anton style), solid black #111111, occupying 28% of image height, with bright yellow #FFD60A small rectangular burst behind containing the word "NO PIX" in black bold
+- Center-right: large regular price "{CURRENCY_SYMBOL}{REGULAR_PRICE}" in {TEXT_MUTED} with diagonal strike-through, smaller size
+- Right below: massive PIX price "{CURRENCY_SYMBOL}{PIX_PRICE}" in ultra-bold condensed sans-serif (Anton style), {HIGHLIGHT_BURST}, occupying 28% of image height, with {HIGHLIGHT_BURST_2} small rectangular burst behind containing the word "NO PIX" in black bold
 - Top-left: headline "{HEADLINE}" in bold dark navy uppercase, Montserrat Bold, max 2 lines
-- Bottom center: black rectangular CTA button with bold white text "{CTA_TEXT}" (e.g. COMPRAR COM PIX)
-- Thin bottom strip with cyan #32BCAD small text: "Aprovação em segundos • Sem taxas • Sem cartão"
+- Bottom center: {CTA_BG} rectangular CTA button with bold white text "{CTA_TEXT}" (e.g. COMPRAR COM PIX)
+- Thin bottom strip with {TEXT_MUTED_2} small text: "Aprovação em segundos • Sem taxas • Sem cartão"
 
 STYLE:
 - Clean banking-trust aesthetic, high contrast, mobile-first legibility
 - All text elements use solid flat colors with correct spelling mandatory
 - Only the product has photographic lighting — all UI elements are flat
-- PIX logotype must be rendered in its official proportions and cyan color #32BCAD
+- PIX logotype must be rendered in its official proportions and cyan color {ACCENT}
 - Premium but approachable, feels safe and fast
 - Output text in {LANGUAGE}
 

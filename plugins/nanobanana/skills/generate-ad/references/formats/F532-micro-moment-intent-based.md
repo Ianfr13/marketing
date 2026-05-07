@@ -6,41 +6,107 @@ category: Lead Generation
 subcategory: Intent Capture
 industry: multi
 ad_type: static
-angles: [intent-based, micro-moment, contextual, pergunta-direta]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- intent-based
+- micro-moment
+- contextual
+- pergunta-direta
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [intent-capture, search-like, demanda-latente, question-hooks]
-avoid_for: [premium-luxo, brand-awareness-puro, bofu-urgente]
+best_for:
+- intent-capture
+- search-like
+- demanda-latente
+- question-hooks
+avoid_for:
+- premium-luxo
+- brand-awareness-puro
+- bofu-urgente
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — UI de busca simulada viola editorial" }
-    - { id: taboola_midarticle,     reason: "Native — CTA pós-busca não encaixa em content passivo" }
-    - { id: yt_masthead,            reason: "Formato 16:9 — simulação de SERP otimizada para vertical mobile" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para search bar + resposta" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — ilegível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — UI de busca perde legibilidade" }
+  - id: taboola_feed_thumbnail
+    reason: Native — UI de busca simulada viola editorial
+  - id: taboola_midarticle
+    reason: Native — CTA pós-busca não encaixa em content passivo
+  - id: yt_masthead
+    reason: Formato 16:9 — simulação de SERP otimizada para vertical mobile
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para search bar + resposta
+  - id: gdn_mobile_banner
+    reason: 320x50 — ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — UI de busca perde legibilidade
+template_color_defaults:
+  BG_PRIMARY: '#FFFFFF'
+  BG_SECONDARY: '#F3F4F6'
+  BORDER: '#E5E7EB'
+  BORDER_2: '#0F172A'
+  BG_PRIMARY_2: '#22C55E'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Micro-Moment / Intent-Based
@@ -102,14 +168,14 @@ Anúncio estático que captura um micro-momento de intenção — simula a barra
 Create a Micro-Moment / Search Intent ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: clean white #FFFFFF or very light #F3F4F6, with subtle 2% noise texture
+- Background: clean {BG_PRIMARY} or very {BG_SECONDARY}, with subtle 2% noise texture
 - Top (6-12%): small uppercase label "{SEARCH_LABEL}" in navy Inter Bold 14pt alongside small outlined magnifying glass icon 20px
-- Search bar (12-24%): full-width white rounded rectangle with 2px light gray border #E5E7EB and soft shadow at 90 degrees 16px blur 8% opacity, containing the search query "{SEARCH_QUERY}" in Inter Regular 28pt navy #0F172A, with a blinking cursor "|" at the end
+- Search bar (12-24%): full-width white rounded rectangle with 2px light gray border {BORDER} and soft shadow at 90 degrees 16px blur 8% opacity, containing the search query "{SEARCH_QUERY}" in Inter Regular 28pt {BORDER_2}, with a blinking cursor "|" at the end
 - Thin 1px divider line at ~27%
 - Headline (28-40%): "{HEADLINE}" in navy Inter Bold uppercase 36pt, max 2 lines, centered
-- Answer card (40-80%): white card with 20px rounded corners, soft shadow at 90 degrees 20px blur 10% opacity, containing on the left a photographic shot of {PRODUCT_HERO_VISUAL} with clean studio lighting, and on the right 3 bullet points "{BULLET_1}", "{BULLET_2}", "{BULLET_3}" in Inter Medium 22pt navy with small green #22C55E checkmarks
+- Answer card (40-80%): white card with 20px rounded corners, soft shadow at 90 degrees 20px blur 10% opacity, containing on the left a photographic shot of {PRODUCT_HERO_VISUAL} with clean studio lighting, and on the right 3 bullet points "{BULLET_1}", "{BULLET_2}", "{BULLET_3}" in Inter Medium 22pt navy with small {BG_PRIMARY_2} checkmarks
 - Small "verified" badge or star rating at the bottom of the card
-- CTA (82-94%): solid rectangular CTA full-width, black #000000 with white bold uppercase text "{CTA_TEXT}", 16px rounded corners
+- CTA (82-94%): solid rectangular CTA full-width, {CTA_BG} with white bold uppercase text "{CTA_TEXT}", 16px rounded corners
 - Bottom (94-98%): microcopy "{TRUST_MICROCOPY}" in small navy Inter Medium 14pt
 
 STYLE:

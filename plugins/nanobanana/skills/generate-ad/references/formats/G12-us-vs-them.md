@@ -6,38 +6,102 @@ category: DTC Creative
 subcategory: Connection-Based
 industry: multi
 ad_type: dtc-creative
-angles: [comparison-connection, differentiation, positioning, scroll-stop]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- comparison-connection
+- differentiation
+- positioning
+- scroll-stop
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 4
 text_heavy: true
 generation_steps: 1
-best_for: [category-disruption, competitive-differentiation, conversion, ig_feed, fb_feed]
-avoid_for: [cold-audience-brand-new, premium-luxury, regulated-named-competitor]
-event_tags: [category-disruption, positioning-push, post-review-attack]
-
+best_for:
+- category-disruption
+- competitive-differentiation
+- conversion
+- ig_feed
+- fb_feed
+avoid_for:
+- cold-audience-brand-new
+- premium-luxury
+- regulated-named-competitor
+event_tags:
+- category-disruption
+- positioning-push
+- post-review-attack
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: split-vertical, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: split-horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: stacked-vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: split-vertical
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: split-horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: stacked-vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: yt_masthead,            reason: "16:9 — split comparison em wide vira banner, perde impacto" }
-    - { id: gdn_leaderboard,        reason: "728x90 — 2 colunas + produto + texto impossível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — split impossível no espaço" }
-    - { id: taboola_feed_thumbnail, reason: "Native — comparativo pode ser flagged como ataque" }
-    - { id: fb_right_column,        reason: "Low-res — detalhe de comparação perde" }
+  - id: yt_masthead
+    reason: 16:9 — split comparison em wide vira banner, perde impacto
+  - id: gdn_leaderboard
+    reason: 728x90 — 2 colunas + produto + texto impossível
+  - id: gdn_mobile_banner
+    reason: 320x50 — split impossível no espaço
+  - id: taboola_feed_thumbnail
+    reason: Native — comparativo pode ser flagged como ataque
+  - id: fb_right_column
+    reason: Low-res — detalhe de comparação perde
+template_color_defaults:
+  ACCENT: '#E63946'
+  ACCENT_2: '#10B981'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Us vs Them
@@ -114,13 +178,13 @@ COMPOSITION ({ASPECT_RATIO}):
   - Header at top: "{THEM_HEADER}" in bold caps sans-serif, {THEM_TEXT_COLOR}, 6% image height
   - Generic product photo: {THEM_PRODUCT_DESCRIPTOR} — shot with flat fluorescent-feel lighting, washed out, uninspired framing
   - 4-6 bulleted drawbacks: {THEM_BULLETS}
-  - Each bullet preceded by a red X icon (#E63946)
+  - Each bullet preceded by a red X icon ({ACCENT})
 - US SIDE ({US_PANEL_POSITION}):
   - Background: saturated warm {US_BG_COLOR} ({US_BG_HEX}) — feels modern, confident, premium
   - Header at top: "{US_HEADER}" in bold caps sans-serif, {US_TEXT_COLOR}, 6% image height
   - Real product photo: {PRODUCT_HERO_VISUAL} shot with editorial lighting, rim light separating from background, crisp and confident
   - 4-6 bulleted strengths: {US_BULLETS}
-  - Each bullet preceded by a green checkmark (#10B981)
+  - Each bullet preceded by a green checkmark ({ACCENT_2})
 - Optional headline above the split: "{HEADLINE_OVERALL}" in white or black bold sans-serif, spans full width, 7% image height
 - Bottom CTA: "{CTA_TEXT}" in a solid colored pill spanning bottom edge
 
@@ -145,7 +209,7 @@ REFERENCE IMAGE 1 (must follow if provided): This is the ACTUAL {BRAND_NAME} pro
 COLOR DISCIPLINE:
 - THEM side: dessaturated, cool, muted — max 3 unique colors
 - US side: saturated, warm, branded — max 4 unique colors
-- Icons: red #E63946 for X, green #10B981 for checkmark — ONLY on icons, not elsewhere
+- Icons: {ACCENT} for X, {ACCENT_2} for checkmark — ONLY on icons, not elsewhere
 - Product colors: true to packaging on US side, generic-muted on THEM side
 
 ANTI-GENERIC DIRECTIVE:

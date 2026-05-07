@@ -6,39 +6,98 @@ category: Psychology, Viral & Trends
 subcategory: Exclusivity & Restriction
 industry: multi
 ad_type: static
-angles: [reactance, exclusivity, forbidden, invitation-only]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- reactance
+- exclusivity
+- forbidden
+- invitation-only
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [premium-launch, waitlist, members-only, scarcity-legit]
-avoid_for: [cold-traffic-puro, commodity, bolsa-baixa-renda]
-event_tags: [launch, members-only]
-
+best_for:
+- premium-launch
+- waitlist
+- members-only
+- scarcity-legit
+avoid_for:
+- cold-traffic-puro
+- commodity
+- bolsa-baixa-renda
+event_tags:
+- launch
+- members-only
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — exclusividade viola padrão editorial democrático" }
-    - { id: taboola_midarticle,     reason: "Native — tom restritivo não casa com contexto" }
-    - { id: fb_marketplace,         reason: "Marketplace é democrático — exclusividade não ressoa" }
-    - { id: yt_masthead,            reason: "16:9 não suportado — visual restritivo precisa de enquadramento fechado" }
-    - { id: gdn_leaderboard,        reason: "728x90 — restrição precisa de peso visual vertical" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível estabelecer exclusividade" }
-    - { id: fb_right_column,        reason: "Low-res desktop — detalhe premium se perde" }
+  - id: taboola_feed_thumbnail
+    reason: Native — exclusividade viola padrão editorial democrático
+  - id: taboola_midarticle
+    reason: Native — tom restritivo não casa com contexto
+  - id: fb_marketplace
+    reason: Marketplace é democrático — exclusividade não ressoa
+  - id: yt_masthead
+    reason: 16:9 não suportado — visual restritivo precisa de enquadramento fechado
+  - id: gdn_leaderboard
+    reason: 728x90 — restrição precisa de peso visual vertical
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível estabelecer exclusividade
+  - id: fb_right_column
+    reason: Low-res desktop — detalhe premium se perde
+template_color_defaults:
+  BG_PRIMARY: '#0A0A0A'
+  ACCENT: '#C9A568'
+  TEXT_PRIMARY: '#F5F5F0'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Reactance / Forbidden Fruit
@@ -101,10 +160,10 @@ Anúncio estático que SINALIZA restrição ou exclusividade — "não para todo
 Create a premium Reactance / Forbidden Fruit ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (exclusive vault layout):
-- Background: deep black #0A0A0A with 3% film grain and subtle radial vignette (center slightly brighter)
-- Thin 1-2px gold #C9A568 line frame inset 40px from all edges
+- Background: {BG_PRIMARY} with 3% film grain and subtle radial vignette (center slightly brighter)
+- Thin 1-2px {ACCENT} line frame inset 40px from all edges
 - Top center (8-14%): small caps restriction tag "{RESTRICTION_TAG}" (e.g., "PRIVADO", "APENAS 100 CONVITES", "NÃO DISPONÍVEL AO PÚBLICO") in gold, tracking wide
-- Headline area (15-45%): large serif headline "{EXCLUSIVE_HEADLINE}" in warm white #F5F5F0 or gold, Playfair Display or Didot family, 2-3 lines, tracking generous, the restriction keyword "{KEY_WORD}" in heavier weight or gold
+- Headline area (15-45%): large serif headline "{EXCLUSIVE_HEADLINE}" in {TEXT_PRIMARY} or gold, Playfair Display or Didot family, 2-3 lines, tracking generous, the restriction keyword "{KEY_WORD}" in heavier weight or gold
 - Middle-right (45-75%): photorealistic hero shot of {PRODUCT_HERO_VISUAL} with 80-degree side light creating dramatic raking shadow, specular highlight along one edge, long soft drop shadow behind, product feels like a jewelry still life
 - Middle-left (45-75%): italic serif subhead "{SUBHEAD_ITALIC}" — adds context but stays mysterious
 - Bottom (80-90%): outlined CTA rectangle with 1px gold border and gold serif caps text "{CTA_TEXT}" (e.g., "SOLICITAR CONVITE", "ENTRAR NA LISTA")

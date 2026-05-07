@@ -6,40 +6,90 @@ category: E-Commerce & DTC
 subcategory: Product Details
 industry: multi
 ad_type: carousel
-angles: [product-focus, authority, conversao, feature-benefit]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- product-focus
+- authority
+- conversao
+- feature-benefit
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, consideration, retargeting, upsell]
-avoid_for: [cold-audience, brand-awareness-pura, b2b-enterprise]
+best_for:
+- conversao-direta
+- consideration
+- retargeting
+- upsell
+avoid_for:
+- cold-audience
+- brand-awareness-pura
+- b2b-enterprise
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical, supported: false }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+    supported: false
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed, name: "Instagram Feed", aspect: "4:5", pixels: "1080x1350", recommended: true }
-    - { id: fb_feed, name: "Facebook Feed", aspect: "4:5", pixels: "1080x1350" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
   unsupported:
-    - { id: ig_stories, reason: "Carrossel não roda em Stories" }
-    - { id: fb_stories, reason: "Carrossel não roda em Stories" }
-    - { id: ig_reels_cover, reason: "Reels cover é single-frame" }
-    - { id: yt_shorts_cover, reason: "Shorts não suporta multi-card" }
-    - { id: ig_explore, reason: "Explore renderiza slide 1 apenas" }
-    - { id: fb_marketplace, reason: "Marketplace é single-image" }
-    - { id: meta_audience_network, reason: "Audience Network não suporta multi-card" }
-    - { id: taboola_feed_thumbnail, reason: "Native é single-frame" }
-    - { id: taboola_feed_square, reason: "Native é single-frame" }
-    - { id: taboola_midarticle, reason: "Native é single-frame" }
-    - { id: yt_masthead, reason: "16:9 não suporta carrossel" }
-    - { id: gdn_medium_rectangle, reason: "Display é single-frame" }
-    - { id: fb_right_column, reason: "Low-res desktop, single-image" }
+  - id: ig_stories
+    reason: Carrossel não roda em Stories
+  - id: fb_stories
+    reason: Carrossel não roda em Stories
+  - id: ig_reels_cover
+    reason: Reels cover é single-frame
+  - id: yt_shorts_cover
+    reason: Shorts não suporta multi-card
+  - id: ig_explore
+    reason: Explore renderiza slide 1 apenas
+  - id: fb_marketplace
+    reason: Marketplace é single-image
+  - id: meta_audience_network
+    reason: Audience Network não suporta multi-card
+  - id: taboola_feed_thumbnail
+    reason: Native é single-frame
+  - id: taboola_feed_square
+    reason: Native é single-frame
+  - id: taboola_midarticle
+    reason: Native é single-frame
+  - id: yt_masthead
+    reason: 16:9 não suporta carrossel
+  - id: gdn_medium_rectangle
+    reason: Display é single-frame
+  - id: fb_right_column
+    reason: Low-res desktop, single-image
+template_color_defaults:
+  BG_PRIMARY: '#FAFAFA'
+  BG_SECONDARY: '#F5F1E8'
+  ACCENT: '#1A1A2E'
+  CTA_TEXT: '#E94560'
+  CTA_TEXT_2: '#D4AF37'
 ---
 
 # Product Feature Breakdown
@@ -107,10 +157,10 @@ Create slide {SLIDE_NUMBER} of {TOTAL_SLIDES} in a Product Feature Breakdown Car
 
 GLOBAL STYLE:
 - Editorial product photography — Monocle / Gentlewoman aesthetic, premium DTC feel
-- Background: solid off-white #FAFAFA or cream #F5F1E8 with subtle 3% paper grain
+- Background: {BG_PRIMARY} or {BG_SECONDARY} with subtle 3% paper grain
 - Photography: studio macro lighting, soft diffused key from top-left at 45 degrees, subtle rim light, shallow depth of field, every close-up sharp on one detail only
 - Typography: Montserrat ExtraBold for feature headlines, Inter Bold for tags, Inter Medium italic for benefit lines, SF Mono or JetBrains Mono for technical specs
-- Palette: navy #1A1A2E for primary text, coral #E94560 for accent highlights and CTA, gold #D4AF37 for premium markers, gray for technical mono text
+- Palette: {ACCENT} for primary text, {CTA_TEXT} for accent highlights and CTA, {CTA_TEXT_2} for premium markers, gray for technical mono text
 - Callout leader lines: thin 2px navy with small dot at detail point
 - Flat-color typography, correct spelling mandatory
 - Output text in {LANGUAGE}

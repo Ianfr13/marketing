@@ -6,38 +6,98 @@ category: B2B, SaaS & Lead Gen
 subcategory: Lead Magnets & Tools
 industry: multi
 ad_type: static
-angles: [lead-magnet, utilidade, curiosidade, self-service]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- lead-magnet
+- utilidade
+- curiosidade
+- self-service
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, list-building, email-capture, pixel-warming]
-avoid_for: [venda-direta, flash-sale, bofu-puro]
+best_for:
+- lead-gen
+- list-building
+- email-capture
+- pixel-warming
+avoid_for:
+- venda-direta
+- flash-sale
+- bofu-puro
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Native",      aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_midarticle,  name: "Taboola Midarticle",     aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Native
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_midarticle
+    name: Taboola Midarticle
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: gdn_leaderboard,     reason: "728x90 — mockup de UI da calculadora ilegível" }
-    - { id: gdn_mobile_banner,   reason: "320x50 — sem espaço para mostrar screen" }
-    - { id: gdn_large_mobile,    reason: "320x100 — idem" }
-    - { id: fb_right_column,     reason: "Low-res desktop — inputs da calculadora não legíveis" }
+  - id: gdn_leaderboard
+    reason: 728x90 — mockup de UI da calculadora ilegível
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para mostrar screen
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — inputs da calculadora não legíveis
+template_color_defaults:
+  TEXT_PRIMARY: '#FFFFFF'
+  BG_PRIMARY: '#FFFFFF'
+  BG_PRIMARY_2: '#F3F4F6'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Free Tool / Calculator Ad
@@ -102,10 +162,10 @@ Create a high-energy Free Tool Calculator Ad in {ASPECT_RATIO} aspect ratio for 
 
 COMPOSITION (horizontal layout):
 - Background: smooth gradient from {BG_COLOR_1} to {BG_COLOR_2}, with abstract geometric shapes (circles and blobs) in white at 15% opacity, 3% noise texture
-- Top-center (5-25% vertical): headline "{HEADLINE}" in Montserrat Black uppercase, bright white #FFFFFF with no shadow, max 2 lines, centered
+- Top-center (5-25% vertical): headline "{HEADLINE}" in Montserrat Black uppercase, {TEXT_PRIMARY} with no shadow, max 2 lines, centered
 - Just below headline: subheadline "{SUBHEADLINE}" in Inter Regular 22pt white at 90% opacity, single line
-- Center (25-75% vertical): floating realistic UI mockup of web/mobile calculator, white card #FFFFFF with 16px rounded corners, elevated with soft drop shadow 0px 30px 50px rgba(0,0,0,0.25), rotated 3 degrees for dynamism
-  - Mockup content: app header "{TOOL_NAME}" in dark navy Inter SemiBold, two input fields with labels "{INPUT_1_LABEL}" and "{INPUT_2_LABEL}" (each with a placeholder value like "65" or "45") in light gray #F3F4F6 boxes, bright solid-color button "{CALC_BUTTON_LABEL}" in {ACCENT_COLOR}, and below the button a result preview card showing large number "{RESULT_PREVIEW}" in {HIGHLIGHT_COLOR} bold
+- Center (25-75% vertical): floating realistic UI mockup of web/mobile calculator, white card {BG_PRIMARY} with 16px rounded corners, elevated with soft drop shadow 0px 30px 50px rgba(0,0,0,0.25), rotated 3 degrees for dynamism
+ - Mockup content: app header "{TOOL_NAME}" in dark navy Inter SemiBold, two input fields with labels "{INPUT_1_LABEL}" and "{INPUT_2_LABEL}" (each with a placeholder value like "65" or "45") in {BG_PRIMARY_2} boxes, bright solid-color button "{CALC_BUTTON_LABEL}" in {ACCENT_COLOR}, and below the button a result preview card showing large number "{RESULT_PREVIEW}" in {HIGHLIGHT_COLOR} bold
 - Bottom (75-90%): large pill-shaped CTA button "{CTA_TEXT}" in solid {CTA_COLOR} with white bold text, centered, width 70% of image
 - Bottom strip (90-100%): reassurance text "{GUARANTEE_TEXT}" in Inter Regular 18pt white at 80% opacity
 

@@ -6,42 +6,112 @@ category: Nonprofit & Social Impact
 subcategory: Matching Campaign
 industry: multi
 ad_type: static
-angles: [multiplicador, urgencia, oportunidade, matching]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- multiplicador
+- urgencia
+- oportunidade
+- matching
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [giving-tuesday, year-end-giving, urgency-fundraising, corporate-match]
-avoid_for: [cold-audience, ecom-transacional, b2b-enterprise-tecnico]
-event_tags: [giving-tuesday, year-end, matching-campaign, limited-time]
-
+best_for:
+- giving-tuesday
+- year-end-giving
+- urgency-fundraising
+- corporate-match
+avoid_for:
+- cold-audience
+- ecom-transacional
+- b2b-enterprise-tecnico
+event_tags:
+- giving-tuesday
+- year-end
+- matching-campaign
+- limited-time
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — visual de multiplicador é promocional, viola editorial" }
-    - { id: taboola_feed_square,    reason: "Native — CTA agressivo no criativo é reprovado" }
-    - { id: taboola_midarticle,     reason: "Native — urgência de matching não combina com leitura" }
-    - { id: yt_masthead,            reason: "16:9 não comporta fórmula vertical 1+1=2" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço pra matching + CTA" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — estreito" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — matching math pixela" }
+  - id: taboola_feed_thumbnail
+    reason: Native — visual de multiplicador é promocional, viola editorial
+  - id: taboola_feed_square
+    reason: Native — CTA agressivo no criativo é reprovado
+  - id: taboola_midarticle
+    reason: Native — urgência de matching não combina com leitura
+  - id: yt_masthead
+    reason: 16:9 não comporta fórmula vertical 1+1=2
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço pra matching + CTA
+  - id: gdn_mobile_banner
+    reason: 320x50 — estreito
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — matching math pixela
+template_color_defaults:
+  BG_PRIMARY: '#7C3AED'
+  BG_SECONDARY: '#DC2626'
+  BG_SECONDARY_2: '#1D4ED8'
+  ACCENT: '#FBBF24'
+  CTA_BG: '#FBBF24'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Matching Gift / Double Your Impact
@@ -102,12 +172,12 @@ Anúncio estático que anuncia campanha de matching — toda doação é dobrada
 Create a Matching Gift / Double Your Impact ad in {ASPECT_RATIO} aspect ratio for {ORGANIZATION_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: solid saturated {CAUSE_COLOR} (royal purple #7C3AED, deep red #DC2626, or royal blue #1D4ED8) with subtle 3% film grain, optional 5% opacity faded "×2" giant symbol behind the formula, no banding
+- Background: solid saturated {CAUSE_COLOR} (royal {BG_PRIMARY}, {BG_SECONDARY}, or royal {BG_SECONDARY_2}) with subtle 3% film grain, optional 5% opacity faded "×2" giant symbol behind the formula, no banding
 - Top banner (8-15%): narrow white rectangle or yellow accent bar with bold dark text "MATCHING ATIVO ATÉ {DEADLINE}", uppercase, Inter SemiBold
-- Left-center (50% width): large visual formula "{CURRENCY_SYMBOL}{YOUR_AMOUNT} → {CURRENCY_SYMBOL}{MATCHED_AMOUNT}" in Montserrat Black monospace numerals, saturated yellow #FBBF24 numbers, bright white arrow or multiplication symbol in the middle, occupying ~40% of image height
+- Left-center (50% width): large visual formula "{CURRENCY_SYMBOL}{YOUR_AMOUNT} → {CURRENCY_SYMBOL}{MATCHED_AMOUNT}" in Montserrat Black monospace numerals, {ACCENT} numbers, bright white arrow or multiplication symbol in the middle, occupying ~40% of image height
 - Right-center: headline "{HEADLINE}" in white bold Montserrat 1-2 lines + sponsor attribution "Patrocinado por {SPONSOR_NAME}" in smaller Inter SemiBold white
 - Below center: explanatory line "Cada real vira dois até {DEADLINE}" in Inter Regular white 18-22pt
-- Bottom center: full-width rectangular CTA button in solid yellow #FBBF24 with bold dark text "{CTA_TEXT}" in Inter SemiBold, clean typography only, no icons inside button
+- Bottom center: full-width rectangular CTA button in {CTA_BG} with bold dark text "{CTA_TEXT}" in Inter SemiBold, clean typography only, no icons inside button
 - Tiny footer: organization logo text + "em parceria com {SPONSOR_NAME}" in small white at 80% opacity
 
 STYLE:

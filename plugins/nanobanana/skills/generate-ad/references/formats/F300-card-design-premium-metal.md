@@ -6,36 +6,89 @@ category: Finance
 subcategory: Credit Cards & Premium Banking
 industry: finance
 ad_type: static
-angles: [status, premium, aspiracional, exclusividade]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- status
+- premium
+- aspiracional
+- exclusividade
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [conversao-direta, brand-awareness, premium-acquisition]
-avoid_for: [b2b-enterprise, cold-mass-market]
-event_tags: [launch, tier-upgrade]
-
+best_for:
+- conversao-direta
+- brand-awareness
+- premium-acquisition
+avoid_for:
+- b2b-enterprise
+- cold-mass-market
+event_tags:
+- launch
+- tier-upgrade
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — card premium não combina com estética native" }
-    - { id: gdn_mobile_banner,      reason: "320x50 destrói detalhe metálico do cartão" }
-    - { id: gdn_large_mobile,       reason: "320x100 idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop perde reflexos metálicos" }
+  - id: taboola_feed_thumbnail
+    reason: Native — card premium não combina com estética native
+  - id: gdn_mobile_banner
+    reason: 320x50 destrói detalhe metálico do cartão
+  - id: gdn_large_mobile
+    reason: 320x100 idem
+  - id: fb_right_column
+    reason: Low-res desktop perde reflexos metálicos
+template_color_defaults:
+  BG_PRIMARY: '#0A0A0A'
+  TEXT_PRIMARY: '#D4AF37'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Card Design / Premium Metal
@@ -92,14 +145,14 @@ Anúncio estático que apresenta cartão de crédito premium (metal, black) como
 Create a premium luxury credit card product ad in {ASPECT_RATIO} aspect ratio for {CARD_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: pure deep black #0A0A0A with subtle charcoal gradient on edges, dark linen texture at 3% opacity, single soft volumetric light haze in top-right corner
+- Background: {BG_PRIMARY} with subtle charcoal gradient on edges, dark linen texture at 3% opacity, single soft volumetric light haze in top-right corner
 - Center: photorealistic render of a premium metal credit card in {CARD_COLOR} finish (brushed metal, matte black, or rose gold), rotated 20 degrees tilted up-right in near-isometric perspective, card occupies 55% of image width
 - Card surface: hard specular highlight from top-right 30 degrees creating anisotropic brushed-metal reflection, subtle embossed bank logo and chip visible, minimal flat typography on card face
 - Rim light on card left edge separating from background
 - Drop shadow: long elongated shadow at 20 degree angle beneath card, 40px blur, 40% opacity
 - Top-center: headline "{HEADLINE}" in white Playfair Display serif, 1-2 lines, max 4 words, elegant restraint
 - Below card: tagline "{TAGLINE}" in white Inter Light italic, centered, single line
-- Bottom: CTA as thin gold #D4AF37 outlined rectangle with gold text "{CTA_TEXT}", not a solid button
+- Bottom: CTA as thin {TEXT_PRIMARY} outlined rectangle with gold text "{CTA_TEXT}", not a solid button
 
 STYLE:
 - Luxury fashion magazine aesthetic, restrained and premium, zero emoji, no bright colors

@@ -6,39 +6,105 @@ category: Saúde
 subcategory: Mental Health & Therapy Apps
 industry: health
 ad_type: static
-angles: [acolhimento, prova-social, acessibilidade, desestigmatizacao]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- acolhimento
+- prova-social
+- acessibilidade
+- desestigmatizacao
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: false
 generation_steps: 1
-best_for: [lead-gen, app-install, trial-signup, brand-awareness]
-avoid_for: [premium-luxo, b2b-enterprise, hard-sell-bofu]
-event_tags: [mental-health-month, janeiro-branco, setembro-amarelo]
-
+best_for:
+- lead-gen
+- app-install
+- trial-signup
+- brand-awareness
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- hard-sell-bofu
+event_tags:
+- mental-health-month
+- janeiro-branco
+- setembro-amarelo
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed",        aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: yt_masthead,            reason: "Formato 16:9 wide — hierarquia vertical do app mockup quebra" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para mockup + headline empático" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível comunicar tom de acolhimento" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res desktop — mockup do app fica ilegível" }
+  - id: yt_masthead
+    reason: Formato 16:9 wide — hierarquia vertical do app mockup quebra
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para mockup + headline empático
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível comunicar tom de acolhimento
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res desktop — mockup do app fica ilegível
+template_color_defaults:
+  BG_PRIMARY: '#A8C9B1'
+  BG_SECONDARY: '#F5F1E8'
+  TEXT_PRIMARY: '#2D4A3E'
+  TEXT_PRIMARY_2: '#6B7280'
+  CTA_BG: '#E8917C'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Mental Health / Therapy App
@@ -98,12 +164,12 @@ Anúncio estático para app de terapia online, saúde mental ou counseling — m
 Create a calming, human-centered Mental Health Therapy App ad in {ASPECT_RATIO} aspect ratio for {APP_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: soft gradient from sage green #A8C9B1 to warm cream #F5F1E8, with subtle 3% paper-grain texture overlay, organic and calming mood
+- Background: soft gradient from sage {BG_PRIMARY} to {BG_SECONDARY}, with subtle 3% paper-grain texture overlay, organic and calming mood
 - Right 45% of frame: photorealistic smartphone mockup (modern phone, rounded corners, no visible brand) held vertically, displaying the app interface — clean UI with a {UI_SCREEN_TYPE} screen (conversation thread with therapist, appointment calendar, or mood tracker), white background UI with sage green accents, readable type
-- Left 50% of frame: headline "{HEADLINE}" in humanist serif typography (DM Serif Display / Fraunces style), forest green #2D4A3E, 2-3 lines max, occupying top 40% of left column
-- Below headline: subheadline "{SUBHEADLINE}" in light sans-serif (Inter Regular), stone gray #6B7280, 2 lines
+- Left 50% of frame: headline "{HEADLINE}" in humanist serif typography (DM Serif Display / Fraunces style), forest {TEXT_PRIMARY}, 2-3 lines max, occupying top 40% of left column
+- Below headline: subheadline "{SUBHEADLINE}" in light sans-serif (Inter Regular), stone {TEXT_PRIMARY_2}, 2 lines
 - Middle-lower left: row of trust badges — "{TRUST_BADGE_1}", "{TRUST_BADGE_2}", "{TRUST_BADGE_3}" in small pill-shaped containers with soft borders
-- Bottom-left: rounded pill CTA button in warm coral #E8917C, white bold text "{CTA_TEXT}"
+- Bottom-left: rounded pill CTA button in {CTA_BG}, white bold text "{CTA_TEXT}"
 - Decorative organic elements: 1-2 soft abstract leaf or circle shapes in background corners, low opacity
 
 STYLE:

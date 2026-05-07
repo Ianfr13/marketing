@@ -6,41 +6,101 @@ category: E-Commerce & DTC
 subcategory: Transformation & Proof
 industry: health
 ad_type: static
-angles: [transformacao, prova-visual, contraste, resultado]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- transformacao
+- prova-visual
+- contraste
+- resultado
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [conversao-direta, prova-visual, retargeting, transformation]
-avoid_for: [b2b-enterprise, luxo-puro, cold-audience]
+best_for:
+- conversao-direta
+- prova-visual
+- retargeting
+- transformation
+avoid_for:
+- b2b-enterprise
+- luxo-puro
+- cold-audience
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,               name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,            name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,        name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,            name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,               name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,            name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,        name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network",  aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — before/after em saúde viola regra editorial" }
-    - { id: taboola_feed_square,    reason: "Native — idem" }
-    - { id: taboola_midarticle,     reason: "Native — idem" }
-    - { id: yt_masthead,            reason: "Wide dilui comparação vertical" }
-    - { id: gdn_leaderboard,        reason: "728x90 — 2 fotos + texto ilegíveis" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Thumbnail mata detalhe da transformação" }
+  - id: taboola_feed_thumbnail
+    reason: Native — before/after em saúde viola regra editorial
+  - id: taboola_feed_square
+    reason: Native — idem
+  - id: taboola_midarticle
+    reason: Native — idem
+  - id: yt_masthead
+    reason: Wide dilui comparação vertical
+  - id: gdn_leaderboard
+    reason: 728x90 — 2 fotos + texto ilegíveis
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Thumbnail mata detalhe da transformação
+template_color_defaults:
+  TEXT_MUTED: '#6B7280'
+  ACCENT: '#F7B500'
+  ACCENT_2: '#10B981'
 ---
 
 # Contrast Effect / Before vs. After Extreme
@@ -102,8 +162,8 @@ Create a before/after contrast ad in {ASPECT_RATIO} aspect ratio showing the tra
 
 COMPOSITION (horizontal split 50/50):
 - Vertical split down the center with a clean white 4px divider line
-- Left half "ANTES": same subject shot from same angle, shown in {BEFORE_STATE} — tired posture, dull eyes, flat cool fluorescent lighting temperature 5600K, desaturated palette dominant gray #6B7280, zero warmth, mood heavy
-- Right half "DEPOIS": same subject same clothing same angle, shown in {AFTER_STATE} — energized posture, bright eyes with catchlight, warm golden hour light temperature 3200K, saturated palette with dominant gold #F7B500 and vital green #10B981
+- Left half "ANTES": same subject shot from same angle, shown in {BEFORE_STATE} — tired posture, dull eyes, flat cool fluorescent lighting temperature 5600K, desaturated palette dominant {TEXT_MUTED}, zero warmth, mood heavy
+- Right half "DEPOIS": same subject same clothing same angle, shown in {AFTER_STATE} — energized posture, bright eyes with catchlight, warm golden hour light temperature 3200K, saturated palette with dominant {ACCENT} and vital {ACCENT_2}
 - Top corners: uppercase labels "ANTES" (left) and "DEPOIS" (right) in Oswald/Bebas condensed bold white 28pt
 - Bottom strip: black bar 120px tall with centered white headline "{HEADLINE}" in Inter Bold 44pt uppercase — includes {DURATION} reference
 - Bottom-right corner (within black strip): brand mark "{BRAND_NAME}" 5% width

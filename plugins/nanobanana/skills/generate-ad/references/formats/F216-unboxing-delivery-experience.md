@@ -6,41 +6,108 @@ category: E-Commerce & DTC
 subcategory: Unboxing & Post-Purchase
 industry: multi
 ad_type: static
-angles: [experiencia-sensorial, premium-feel, surprise-delight, social-proof]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- experiencia-sensorial
+- premium-feel
+- surprise-delight
+- social-proof
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [premium-conversion, gift-positioning, retargeting, brand-story]
-avoid_for: [commodity-low-margin, flash-sale-pura, b2b-enterprise]
-event_tags: [natal, dia-dos-namorados, dia-das-maes, black-friday-premium, holiday-gifting]
-
+best_for:
+- premium-conversion
+- gift-positioning
+- retargeting
+- brand-story
+avoid_for:
+- commodity-low-margin
+- flash-sale-pura
+- b2b-enterprise
+event_tags:
+- natal
+- dia-dos-namorados
+- dia-das-maes
+- black-friday-premium
+- holiday-gifting
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumb",  aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumb
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: taboola_midarticle,  reason: "Native — estética de unboxing é muito promocional para mid-article" }
-    - { id: gdn_leaderboard,     reason: "728x90 — cena de unboxing não cabe em altura baixa" }
-    - { id: gdn_mobile_banner,   reason: "320x50 — sem espaço" }
-    - { id: gdn_large_mobile,    reason: "320x100 — idem" }
-    - { id: gdn_medium_rectangle, reason: "300x250 — detalhes da experiência se perdem" }
-    - { id: fb_right_column,     reason: "Low-res — texturas da embalagem ilegíveis" }
+  - id: taboola_midarticle
+    reason: Native — estética de unboxing é muito promocional para mid-article
+  - id: gdn_leaderboard
+    reason: 728x90 — cena de unboxing não cabe em altura baixa
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: gdn_medium_rectangle
+    reason: 300x250 — detalhes da experiência se perdem
+  - id: fb_right_column
+    reason: Low-res — texturas da embalagem ilegíveis
+template_color_defaults:
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Unboxing / Delivery Experience

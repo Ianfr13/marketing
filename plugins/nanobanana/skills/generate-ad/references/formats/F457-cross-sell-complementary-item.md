@@ -6,42 +6,109 @@ category: E-Commerce & DTC
 subcategory: Retargeting & Upsell
 industry: multi
 ad_type: static
-angles: [cross-sell, aov-expansion, complemento, kit]
-funnel_stages: [bofu]
-audience_temp: [hot]
+angles:
+- cross-sell
+- aov-expansion
+- complemento
+- kit
+funnel_stages:
+- bofu
+audience_temp:
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [aov-expansion, cross-sell-pos-compra, retargeting-customer, ltv-growth]
-avoid_for: [cold-audience, first-time-buyer, tofu, brand-awareness]
-event_tags: [post-purchase, companion-product, add-on]
-
+best_for:
+- aov-expansion
+- cross-sell-pos-compra
+- retargeting-customer
+- ltv-growth
+avoid_for:
+- cold-audience
+- first-time-buyer
+- tofu
+- brand-awareness
+event_tags:
+- post-purchase
+- companion-product
+- add-on
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — lógica de cross-sell fere tom editorial" }
-    - { id: taboola_feed_square,    reason: "Native — UI de 'combina com' é retail" }
-    - { id: taboola_midarticle,     reason: "Native — promoção agressiva não se encaixa" }
-    - { id: yt_masthead,            reason: "16:9 — dupla de produtos + sinal '+' quebra em wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — 2 produtos não cabem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — produtos pequenos ficam ilegíveis" }
+  - id: taboola_feed_thumbnail
+    reason: Native — lógica de cross-sell fere tom editorial
+  - id: taboola_feed_square
+    reason: Native — UI de 'combina com' é retail
+  - id: taboola_midarticle
+    reason: Native — promoção agressiva não se encaixa
+  - id: yt_masthead
+    reason: 16:9 — dupla de produtos + sinal '+' quebra em wide
+  - id: gdn_leaderboard
+    reason: 728x90 — 2 produtos não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — produtos pequenos ficam ilegíveis
+template_color_defaults:
+  BG_PRIMARY: '#FAF9F6'
+  BADGE_BG: '#3B82F6'
+  ACCENT: '#10B981'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Cross-Sell / Complementary Item
@@ -106,14 +173,14 @@ Anúncio estático para clientes que já compraram o produto A — mostra o prod
 Create a cross-sell / complementary product ad in {ASPECT_RATIO} aspect ratio for {BRAND_NAME}, pairing {PRODUCT_A_NAME} with {PRODUCT_B_NAME}.
 
 COMPOSITION (horizontal layout, pairing composition):
-- Background: warm cream #FAF9F6 with very subtle 2% grain, no banding, faint decorative dotted line connecting the two products
+- Background: {BG_PRIMARY} with very subtle 2% grain, no banding, faint decorative dotted line connecting the two products
 - Top-center: headline "COMBINA COM SEU {PRODUCT_A_NAME}" in Inter Bold dark gray uppercase, 2 lines max
-- Just below headline: small blue #3B82F6 pill tag with white uppercase text "CLIENTES QUE TÊM {PRODUCT_A_NAME} AMARAM"
+- Just below headline: small {BADGE_BG} pill tag with white uppercase text "CLIENTES QUE TÊM {PRODUCT_A_NAME} AMARAM"
 - Center-left (35% width): photorealistic product shot of {PRODUCT_A_VISUAL}, uniform studio lighting at 45 degrees top-left, soft shadow (22px blur, 15% opacity), small label below "seu {PRODUCT_A_NAME}" in Inter Medium gray
-- Center: large green #10B981 plus sign "+" at 120pt size, centered between the two products
+- Center: large {ACCENT} plus sign "+" at 120pt size, centered between the two products
 - Center-right (35% width): photorealistic product shot of {PRODUCT_B_VISUAL}, SAME lighting direction and shadow style as Product A, small label below "{PRODUCT_B_NAME}" in Inter SemiBold black (the new product being sold)
 - Below products: equals-sign result row — "= {CURRENCY_SYMBOL}{BUNDLE_PRICE}" in Inter Black 48pt, with small green tag "VOCÊ ECONOMIZA {CURRENCY_SYMBOL}{SAVINGS_AMOUNT}"
-- Bottom center: solid black rectangular CTA button with white Inter Bold text "{CTA_TEXT}"
+- Bottom center: solid {CTA_BG} rectangular CTA button with white Inter Bold text "{CTA_TEXT}"
 
 STYLE:
 - Clean premium pairing aesthetic, editorial catalog feel

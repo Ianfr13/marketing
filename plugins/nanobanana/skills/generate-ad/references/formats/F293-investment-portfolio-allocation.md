@@ -6,39 +6,109 @@ category: Finance
 subcategory: Investimento — Alocação & Portfólio
 industry: finance
 ad_type: static
-angles: [diversificacao, autoridade, planejamento, controle]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- diversificacao
+- autoridade
+- planejamento
+- controle
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, captacao-assessoria, migracao-corretora, retargeting-premium]
-avoid_for: [cold-audience-sem-literacy, b2b-enterprise, cliente-nao-bancarizado]
-event_tags: [fim-de-ano-ir, bull-run, bear-market-hedge]
-
+best_for:
+- lead-gen
+- captacao-assessoria
+- migracao-corretora
+- retargeting-premium
+avoid_for:
+- cold-audience-sem-literacy
+- b2b-enterprise
+- cliente-nao-bancarizado
+event_tags:
+- fim-de-ano-ir
+- bull-run
+- bear-market-hedge
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_masthead,            name: "YouTube Masthead",    aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed",        aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: fb_marketplace,         reason: "Marketplace inadequado para produto financeiro complexo" }
-    - { id: gdn_leaderboard,        reason: "728x90 — gráfico de pizza ilegível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — alocação impossível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop — perde legibilidade dos %" }
+  - id: fb_marketplace
+    reason: Marketplace inadequado para produto financeiro complexo
+  - id: gdn_leaderboard
+    reason: 728x90 — gráfico de pizza ilegível
+  - id: gdn_mobile_banner
+    reason: 320x50 — alocação impossível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — perde legibilidade dos %
+template_color_defaults:
+  BG_PRIMARY: '#FAF3E8'
+  TEXT_PRIMARY: '#1A1A1A'
+  ACCENT: '#1E3A8A'
+  ACCENT_2: '#2F9E6B'
+  TEXT_PRIMARY_2: '#E0B14F'
+  ACCENT_3: '#6B3FA0'
+  ACCENT_4: '#F7931A'
+  TEXT_PRIMARY_3: '#9CA3AF'
+  TEXT_MUTED: '#6B7280'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Investment Portfolio / Allocation
@@ -107,22 +177,22 @@ Anúncio estático com gráfico de pizza ou donut de alocação de portfólio (e
 Create an editorial Investment Portfolio Allocation ad in {ASPECT_RATIO} aspect ratio for {FIRM_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: warm cream #FAF3E8 with 2% film grain, optional very low opacity 4% column grid suggesting editorial magazine, no banding
-- Top-left (0-20%): headline "{HEADLINE}" in editorial serif (Söhne Breit / Tiempos Headline), graphite #1A1A1A, 2 lines, plus small subheadline "{SUBHEADLINE}" in Inter Regular warm gray below
+- Background: {BG_PRIMARY} with 2% film grain, optional very low opacity 4% column grid suggesting editorial magazine, no banding
+- Top-left (0-20%): headline "{HEADLINE}" in editorial serif (Söhne Breit / Tiempos Headline), graphite {TEXT_PRIMARY}, 2 lines, plus small subheadline "{SUBHEADLINE}" in Inter Regular warm gray below
 - Center-left (20-85%, 45% width): large donut chart with 5 to 6 distinct slices in canonical financial colors:
-  - Renda Fixa slice: navy #1E3A8A with "{ALLOC_1_PERCENT}%" white bold inside
-  - Ações slice: forest green #2F9E6B with "{ALLOC_2_PERCENT}%" white bold inside
-  - Multimercado slice: amber #E0B14F with "{ALLOC_3_PERCENT}%" dark text inside
-  - Internacional/ETF slice: purple #6B3FA0 with "{ALLOC_4_PERCENT}%" white bold inside
-  - Cripto slice: Bitcoin orange #F7931A with "{ALLOC_5_PERCENT}%" white bold inside
-  - Caixa slice (optional): gray #9CA3AF with "{ALLOC_6_PERCENT}%" dark text inside
+ - Renda Fixa slice: {ACCENT} with "{ALLOC_1_PERCENT}%" white bold inside
+ - Ações slice: forest {ACCENT_2} with "{ALLOC_2_PERCENT}%" white bold inside
+ - Multimercado slice: {TEXT_PRIMARY_2} with "{ALLOC_3_PERCENT}%" dark text inside
+ - Internacional/ETF slice: {ACCENT_3} with "{ALLOC_4_PERCENT}%" white bold inside
+ - Cripto slice: Bitcoin {ACCENT_4} with "{ALLOC_5_PERCENT}%" white bold inside
+ - Caixa slice (optional): {TEXT_PRIMARY_3} with "{ALLOC_6_PERCENT}%" dark text inside
 - Center of donut: portfolio label "{PORTFOLIO_LABEL}" in Inter Bold centered (e.g. "Moderado")
 - Right 45% of frame: vertical legend with colored square swatch + asset class name + % per line:
   - "{ALLOC_1_LABEL} — {ALLOC_1_PERCENT}%"
   - "{ALLOC_2_LABEL} — {ALLOC_2_PERCENT}%"
   - etc. for all slices, each in Inter SemiBold graphite
 - Bottom-right: rounded pill CTA button in black with white bold text "{CTA_TEXT}"
-- Bottom-left: tiny disclaimer "{DISCLAIMER_LINE}" in gray #6B7280 small type
+- Bottom-left: tiny disclaimer "{DISCLAIMER_LINE}" in {TEXT_MUTED} small type
 
 STYLE:
 - Editorial financial magazine aesthetic — Bloomberg / Exame / Valor visual language

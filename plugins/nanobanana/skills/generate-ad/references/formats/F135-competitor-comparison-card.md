@@ -6,41 +6,109 @@ category: E-Commerce & DTC
 subcategory: Comparativos & Prova
 industry: multi
 ad_type: static
-angles: [comparison, autoridade, vantagem-competitiva, conversao]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- comparison
+- autoridade
+- vantagem-competitiva
+- conversao
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, retargeting, mid-funnel, prova-social]
-avoid_for: [premium-luxo, cold-audience, brand-awareness-institucional]
+best_for:
+- conversao-direta
+- retargeting
+- mid-funnel
+- prova-social
+avoid_for:
+- premium-luxo
+- cold-audience
+- brand-awareness-institucional
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — comparação direta viola política editorial" }
-    - { id: taboola_feed_square,    reason: "Native — tom competitivo é reprovado" }
-    - { id: taboola_midarticle,     reason: "Native — comparação é interpretada como ad agressivo" }
-    - { id: yt_masthead,            reason: "16:9 wide não comporta a tabela lado-a-lado" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para duas colunas legíveis" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível comparar dois produtos" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop — tabelas viram borrão ilegível" }
+  - id: taboola_feed_thumbnail
+    reason: Native — comparação direta viola política editorial
+  - id: taboola_feed_square
+    reason: Native — tom competitivo é reprovado
+  - id: taboola_midarticle
+    reason: Native — comparação é interpretada como ad agressivo
+  - id: yt_masthead
+    reason: 16:9 wide não comporta a tabela lado-a-lado
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para duas colunas legíveis
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível comparar dois produtos
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — tabelas viram borrão ilegível
+template_color_defaults:
+  BG_PRIMARY: '#F8F9FA'
+  TEXT_PRIMARY: '#1A1A2E'
+  BORDER: '#E5E7EB'
+  BG_PRIMARY_2: '#D1FAE5'
+  BG_SECONDARY: '#065F46'
+  BG_PRIMARY_3: '#F3F4F6'
+  BG_SECONDARY_2: '#6B7280'
+  ACCENT: '#10B981'
+  ACCENT_2: '#9CA3AF'
+  CTA_BG: '#E94560'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Competitor Comparison Card
@@ -99,13 +167,13 @@ Anúncio estático que coloca o produto da marca lado a lado com um concorrente 
 Create a professional side-by-side Competitor Comparison Card ad in {ASPECT_RATIO} aspect ratio for {BRAND_NAME}.
 
 COMPOSITION (horizontal split layout):
-- Background: clean off-white #F8F9FA with very subtle 3% grain, no banding
-- Top 12%: Headline "{HEADLINE_COMPARISON}" centered in Montserrat Bold uppercase, dark navy #1A1A2E, maximum 8 words across 1-2 lines
-- Central vertical divider line, 2px, light gray #E5E7EB, full height
-- Left column (50% width): pale mint background #D1FAE5 with rounded corners, label "{BRAND_NAME}" at top in SemiBold 28pt dark green #065F46, hero shot of {BRAND_PRODUCT_VISUAL} centered, soft studio key light from top-left at 45 degrees, drop shadow beneath at 45 degrees with 20% opacity and 15px blur
-- Right column (50% width): neutral gray background #F3F4F6 with rounded corners, label "{COMPETITOR_LABEL}" at top in SemiBold 28pt gray #6B7280, generic silhouetted product placeholder, desaturated, flatter lighting
-- Middle section (below products): 4 to 6 horizontal comparison rows, each row showing a criterion label "{CRITERIA_1}" through "{CRITERIA_6}" centered across both columns, with a green checkmark icon #10B981 on the brand side and a gray X icon #9CA3AF on the competitor side
-- Bottom 10%: rectangular CTA button in red-pink #E94560 with white bold text "{CTA_TEXT}", clean typography only
+- Background: clean {BG_PRIMARY} with very subtle 3% grain, no banding
+- Top 12%: Headline "{HEADLINE_COMPARISON}" centered in Montserrat Bold uppercase, {TEXT_PRIMARY}, maximum 8 words across 1-2 lines
+- Central vertical divider line, 2px, {BORDER}, full height
+- Left column (50% width): pale mint background {BG_PRIMARY_2} with rounded corners, label "{BRAND_NAME}" at top in SemiBold 28pt {BG_SECONDARY}, hero shot of {BRAND_PRODUCT_VISUAL} centered, soft studio key light from top-left at 45 degrees, drop shadow beneath at 45 degrees with 20% opacity and 15px blur
+- Right column (50% width): neutral gray background {BG_PRIMARY_3} with rounded corners, label "{COMPETITOR_LABEL}" at top in SemiBold 28pt {BG_SECONDARY_2}, generic silhouetted product placeholder, desaturated, flatter lighting
+- Middle section (below products): 4 to 6 horizontal comparison rows, each row showing a criterion label "{CRITERIA_1}" through "{CRITERIA_6}" centered across both columns, with a green checkmark icon {ACCENT} on the brand side and a gray X icon {ACCENT_2} on the competitor side
+- Bottom 10%: rectangular CTA button in {CTA_BG} with white bold text "{CTA_TEXT}", clean typography only
 
 STYLE:
 - Clean editorial infographic design, high legibility at thumbnail scale

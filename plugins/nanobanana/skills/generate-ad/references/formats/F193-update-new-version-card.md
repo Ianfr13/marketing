@@ -6,39 +6,96 @@ category: App, Mobile & Games
 subcategory: Product Update & Re-engagement
 industry: tech
 ad_type: static
-angles: [novidade, reativacao, progresso-produto, feature-launch]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- novidade
+- reativacao
+- progresso-produto
+- feature-launch
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [reativacao, feature-awareness, retargeting-instalados, lancamento]
-avoid_for: [cold-audience-nunca-ouviu, b2b-enterprise-conservador]
-event_tags: [version-release, feature-launch, changelog-push]
-
+best_for:
+- reativacao
+- feature-awareness
+- retargeting-instalados
+- lancamento
+avoid_for:
+- cold-audience-nunca-ouviu
+- b2b-enterprise-conservador
+event_tags:
+- version-release
+- feature-launch
+- changelog-push
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — changelog técnico não é contexto editorial" }
-    - { id: taboola_midarticle,     reason: "Idem" }
-    - { id: yt_masthead,            reason: "16:9 — bullet list de features não escala wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para features" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: fb_right_column,        reason: "Low-res — version number e features ilegíveis" }
-    - { id: fb_marketplace,         reason: "Marketplace é shopping, update tech não fit" }
+  - id: taboola_feed_thumbnail
+    reason: Native — changelog técnico não é contexto editorial
+  - id: taboola_midarticle
+    reason: Idem
+  - id: yt_masthead
+    reason: 16:9 — bullet list de features não escala wide
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para features
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: fb_right_column
+    reason: Low-res — version number e features ilegíveis
+  - id: fb_marketplace
+    reason: Marketplace é shopping, update tech não fit
+template_color_defaults:
+  CTA_TEXT: '#FFFFFF'
+  BADGE_TEXT: '#000000'
 ---
 
 # Update / New Version Card

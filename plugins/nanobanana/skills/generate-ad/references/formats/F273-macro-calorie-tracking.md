@@ -6,41 +6,110 @@ category: Saúde
 subcategory: Nutrition Tracking
 industry: health
 ad_type: static
-angles: [dados-nutricionais, precisao, objetivo-especifico, gamificacao, quantified-self]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- dados-nutricionais
+- precisao
+- objetivo-especifico
+- gamificacao
+- quantified-self
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [app-install, conversao-direta, retargeting-warm, feature-launch]
-avoid_for: [cold-audience, anti-tracking-audience, audiência-distúrbio-alimentar]
-event_tags: [new-year, summer-body, cutting-season]
-
+best_for:
+- app-install
+- conversao-direta
+- retargeting-warm
+- feature-launch
+avoid_for:
+- cold-audience
+- anti-tracking-audience
+- audiência-distúrbio-alimentar
+event_tags:
+- new-year
+- summer-body
+- cutting-season
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — mockup de app + dashboard de macros parece promo" }
-    - { id: taboola_feed_square,    reason: "Native — CTA de app install viola editorial" }
-    - { id: taboola_midarticle,     reason: "Native — dashboard de app não passa como content" }
-    - { id: yt_masthead,            reason: "16:9 — UI mobile vertical não adapta em wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — gráfico de macros ilegível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop — UI de tracker perde detalhe" }
+  - id: taboola_feed_thumbnail
+    reason: Native — mockup de app + dashboard de macros parece promo
+  - id: taboola_feed_square
+    reason: Native — CTA de app install viola editorial
+  - id: taboola_midarticle
+    reason: Native — dashboard de app não passa como content
+  - id: yt_masthead
+    reason: 16:9 — UI mobile vertical não adapta em wide
+  - id: gdn_leaderboard
+    reason: 728x90 — gráfico de macros ilegível
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — UI de tracker perde detalhe
+template_color_defaults:
+  BG_PRIMARY: '#FAFAFA'
+  TEXT_PRIMARY: '#111827'
+  ACCENT: '#EC4899'
+  ACCENT_2: '#F59E0B'
+  ACCENT_3: '#3B82F6'
+  BADGE_TEXT: '#FFFFFF'
+  CTA_BG: '#111827'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Macro / Calorie Tracking
@@ -102,13 +171,13 @@ Anúncio estático que mostra UI de tracker de macros/calorias — donut chart d
 Create a modern macro-tracking app ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: clean off-white #FAFAFA with very subtle curve-line graphic at 4% opacity bottom-right, tech aesthetic
-- Top (15% height): headline "{HEADLINE}" in Inter Bold lowercase, dark charcoal #111827, two lines maximum
-- Left-center (50% width): photorealistic smartphone mockup tilted -6 degrees, screen showing the {PRODUCT_NAME} app dashboard with a prominent donut chart divided in three segments — pink #EC4899 for protein, yellow #F59E0B for carbs, blue #3B82F6 for fat — with center label "{CALORIES_CONSUMED} / {CALORIES_TARGET} kcal" in Inter Bold tabular, below the donut a small meal list with thumbnail food icons
+- Background: clean {BG_PRIMARY} with very subtle curve-line graphic at 4% opacity bottom-right, tech aesthetic
+- Top (15% height): headline "{HEADLINE}" in Inter Bold lowercase, dark charcoal {TEXT_PRIMARY}, two lines maximum
+- Left-center (50% width): photorealistic smartphone mockup tilted -6 degrees, screen showing the {PRODUCT_NAME} app dashboard with a prominent donut chart divided in three segments — {ACCENT} for protein, {ACCENT_2} for carbs, {ACCENT_3} for fat — with center label "{CALORIES_CONSUMED} / {CALORIES_TARGET} kcal" in Inter Bold tabular, below the donut a small meal list with thumbnail food icons
 - Device has soft ambient studio light, drop shadow at 90 degrees 40px blur 20% opacity
 - Right-center (40% width): a small photorealistic food-plate photograph ({FOOD_PLATE}) on the left, an arrow "→" in the middle, and a macros card on the right showing estimated values — "P {PROTEIN_G}g · C {CARBS_G}g · G {FAT_G}g", illustrating the AI-photo-to-macros flow
-- Top-right corner: small pill badge with white text "{FEATURE_BADGE}" on dark background
-- Bottom (15% height): full-width rounded CTA button in dark charcoal #111827 with white Inter Bold uppercase text "{CTA_TEXT}"
+- Top-right corner: small pill badge with {BADGE_TEXT} text "{FEATURE_BADGE}" on dark background
+- Bottom (15% height): full-width rounded CTA button in dark charcoal {CTA_BG} with white Inter Bold uppercase text "{CTA_TEXT}"
 
 STYLE:
 - Modern SaaS fitness app aesthetic, clean tech minimalism

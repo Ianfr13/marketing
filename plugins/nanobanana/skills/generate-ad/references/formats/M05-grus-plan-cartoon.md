@@ -6,39 +6,91 @@ category: Meme & Native Social
 subcategory: Pain-Avoidance Meme
 industry: multi
 ad_type: meme-static
-angles: [pain-avoidance, setup-reveal, humor]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- pain-avoidance
+- setup-reveal
+- humor
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [engagement, story-hook, call-out, brand-awareness]
-avoid_for: [premium-luxo, b2b-enterprise, 16:9-media-buys]
+best_for:
+- engagement
+- story-hook
+- call-out
+- brand-awareness
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- 16:9-media-buys
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: horizontal }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,        name: "Instagram Feed",       aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,     name: "Instagram Stories",    aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover, name: "Instagram Reels Cover",aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,     name: "Instagram Explore",    aspect: "1:1",  pixels: "1080x1080", recommended: true }
-    - { id: fb_feed,        name: "Facebook Feed",        aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,     name: "Facebook Stories",     aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — meme viola editorial" }
-    - { id: taboola_feed_square,    reason: "Native" }
-    - { id: taboola_midarticle,     reason: "Native" }
-    - { id: fb_right_column,        reason: "Low-res — 4 painéis ilegíveis" }
-    - { id: gdn_leaderboard,        reason: "728x90 — não cabem 4 painéis" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: yt_masthead,            reason: "16:9 — 4 painéis quadrados não adaptam" }
+  - id: taboola_feed_thumbnail
+    reason: Native — meme viola editorial
+  - id: taboola_feed_square
+    reason: Native
+  - id: taboola_midarticle
+    reason: Native
+  - id: fb_right_column
+    reason: Low-res — 4 painéis ilegíveis
+  - id: gdn_leaderboard
+    reason: 728x90 — não cabem 4 painéis
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: yt_masthead
+    reason: 16:9 — 4 painéis quadrados não adaptam
+template_color_defaults:
+  BG_PRIMARY: '#1E2347'
 ---
 
 # Gru's Plan (Cartoon)
@@ -95,7 +147,7 @@ Meme estático em 4 painéis, formato Gru's Plan ilustrado. Gru apresenta plano 
 ### Base (aspect 1:1 e 4:5)
 
 ```nano-banana-template
-Create a cartoon Gru's Plan 4-panel meme in {ASPECT_RATIO} aspect ratio. 2x2 grid of equal-sized panels separated by 4px black borders. Each panel on a flat dark navy #1E2347 stage background.
+Create a cartoon Gru's Plan 4-panel meme in {ASPECT_RATIO} aspect ratio. 2x2 grid of equal-sized panels separated by 4px black borders. Each panel on a flat {BG_PRIMARY} stage background.
 
 PANEL 1 (TOP-LEFT): Cartoon bald man with long narrow head (Gru-style generic villain-in-suit character), wearing a black coat and grey scarf, standing on the left 35% of panel, presenting with confident gesture. On the right 65%: white whiteboard/flipchart with bold uppercase black marker-style text "{STEP_1_TEXT}" (max 7 words). Warm expression on character.
 

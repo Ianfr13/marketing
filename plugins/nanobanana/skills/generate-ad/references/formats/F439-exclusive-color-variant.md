@@ -6,41 +6,109 @@ category: Launches & Crowdfunding
 subcategory: Variant & Limited Edition
 industry: multi
 ad_type: static
-angles: [exclusividade, colecionavel, novidade, variacao-limitada]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- exclusividade
+- colecionavel
+- novidade
+- variacao-limitada
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: false
 generation_steps: 1
-best_for: [launch-variante, cross-sell-base, collector-edition, seasonal]
-avoid_for: [cold-audience-commodity, flash-sale, b2b-enterprise]
-event_tags: [launch, limited-edition, color-drop, seasonal-variant]
-
+best_for:
+- launch-variante
+- cross-sell-base
+- collector-edition
+- seasonal
+avoid_for:
+- cold-audience-commodity
+- flash-sale
+- b2b-enterprise
+event_tags:
+- launch
+- limited-edition
+- color-drop
+- seasonal-variant
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — promo de variante colorida viola diretriz editorial" }
-    - { id: taboola_feed_square,    reason: "Native — tag EXCLUSIVE parece promo agressiva" }
-    - { id: taboola_midarticle,     reason: "Native — lançamento de cor/variante fora de contexto editorial" }
-    - { id: gdn_leaderboard,        reason: "728x90 — produto colorido não lê em banner estreito" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
+  - id: taboola_feed_thumbnail
+    reason: Native — promo de variante colorida viola diretriz editorial
+  - id: taboola_feed_square
+    reason: Native — tag EXCLUSIVE parece promo agressiva
+  - id: taboola_midarticle
+    reason: Native — lançamento de cor/variante fora de contexto editorial
+  - id: gdn_leaderboard
+    reason: 728x90 — produto colorido não lê em banner estreito
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+template_color_defaults:
+  BG_PRIMARY: '#F5F5F0'
+  ACCENT: '#0A0A0A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Exclusive Color / Variant
@@ -102,10 +170,10 @@ Anúncio estático lançando uma nova cor, sabor ou variante limitada do produto
 Create an editorial Exclusive Variant launch ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME} — new {VARIANT_TYPE} "{VARIANT_NAME}", with the visual language of a premium fragrance or fashion campaign.
 
 COMPOSITION (horizontal layout):
-- Background: {BACKGROUND_TONE} — either off-white neutral #F5F5F0 OR a monochromatic tone analogous to the variant color {ANALOGOUS_TONE} (30% lighter/more saturated), with subtle 3% grain
+- Background: {BACKGROUND_TONE} — either {BG_PRIMARY} OR a monochromatic tone analogous to the variant color {ANALOGOUS_TONE} (30% lighter/more saturated), with subtle 3% grain
 - Top 8%: thin centered bar — "EDIÇÃO LIMITADA" or "EXCLUSIVE" in DM Mono Bold uppercase letter-spacing +250, white on black OR black on white, contrasting with background
 - Center 15-70%: photorealistic hero of {PRODUCT_HERO_VISUAL} in the new {VARIANT_COLOR_HEX} finish/flavor, occupying 50% of image width, centered or slightly off-center, soft key light from upper-left at 30 degrees, subtle rim light in variant color on right edge, editorial campaign quality, drop shadow at 30 degrees 18% opacity 40px blur
-- Below product 70-80%: variant name "{VARIANT_NAME}" in Playfair Display Italic SemiBold OR Inter Black, color depends on contrast (dark graphite #0A0A0A on light BG or white on dark BG), large centered
+- Below product 70-80%: variant name "{VARIANT_NAME}" in Playfair Display Italic SemiBold OR Inter Black, color depends on contrast (dark graphite {ACCENT} on light BG or white on dark BG), large centered
 - Bottom-middle 80-90%: horizontal strip showing the full variant line-up — 3-5 small product icons in a row, each in its variant color with a tiny DM Mono label below. The new "{VARIANT_NAME}" one is highlighted with a thin dark circle or outline
 - Very bottom 90-95%: small micro-info line "{LIMITED_INFO}" (e.g. "apenas 1.000 unidades · {LAUNCH_PERIOD}") in DM Mono Medium gray
 - Bottom 5%: subtle rectangular CTA button, thin outline only (not filled), "{CTA_TEXT}" in Inter SemiBold uppercase

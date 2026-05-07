@@ -6,37 +6,82 @@ category: E-Commerce & DTC
 subcategory: Educational Carousel
 industry: multi
 ad_type: carousel
-angles: [educacao, pain-awareness, autoridade, diferenciacao, correcao]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- educacao
+- pain-awareness
+- autoridade
+- diferenciacao
+- correcao
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [brand-authority, save-share, lead-gen, educacao, engajamento]
-avoid_for: [flash-sale, premium-luxo-silencioso, bofu-duro-puro]
+best_for:
+- brand-authority
+- save-share
+- lead-gen
+- educacao
+- engajamento
+avoid_for:
+- flash-sale
+- premium-luxo-silencioso
+- bofu-duro-puro
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed, name: "Instagram Feed", aspect: "4:5", pixels: "1080x1350", recommended: true }
-    - { id: fb_feed, name: "Facebook Feed", aspect: "4:5", pixels: "1080x1350" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
   unsupported:
-    - { id: ig_stories,         reason: "Carousel nativo não existe em Stories" }
-    - { id: ig_reels_cover,     reason: "Reels é vídeo" }
-    - { id: fb_stories,         reason: "Idem IG Stories" }
-    - { id: ig_explore,         reason: "Explore prioriza imagem única" }
-    - { id: fb_marketplace,     reason: "Marketplace aceita apenas imagem única" }
-    - { id: yt_shorts_cover,    reason: "Shorts é vídeo vertical" }
-    - { id: yt_masthead,        reason: "Formato 16:9 não comporta sequência" }
-    - { id: taboola_feed_thumbnail, reason: "Native single-image" }
-    - { id: gdn_leaderboard,    reason: "Banners estáticos" }
-    - { id: gdn_mobile_banner,  reason: "Idem GDN" }
+  - id: ig_stories
+    reason: Carousel nativo não existe em Stories
+  - id: ig_reels_cover
+    reason: Reels é vídeo
+  - id: fb_stories
+    reason: Idem IG Stories
+  - id: ig_explore
+    reason: Explore prioriza imagem única
+  - id: fb_marketplace
+    reason: Marketplace aceita apenas imagem única
+  - id: yt_shorts_cover
+    reason: Shorts é vídeo vertical
+  - id: yt_masthead
+    reason: Formato 16:9 não comporta sequência
+  - id: taboola_feed_thumbnail
+    reason: Native single-image
+  - id: gdn_leaderboard
+    reason: Banners estáticos
+  - id: gdn_mobile_banner
+    reason: Idem GDN
+template_color_defaults:
+  BG_PRIMARY: '#2C2C2C'
+  ACCENT: '#E94560'
 ---
 
 # Common Mistakes / Errors
@@ -117,10 +162,10 @@ Slide CTA (7): resumo + produto/guia à direita + CTA verde.
 Create slide 1 of {TOTAL_SLIDES} for a Common Mistakes carousel about {TOPIC} in {ASPECT_RATIO} aspect ratio.
 
 COMPOSITION:
-- Full-bleed background: warm charcoal #2C2C2C with 5% grain and subtle red vignette on edges
-- Top-center label "CUIDADO" in coral #E94560 Inter Bold uppercase 24pt letter-spacing +3
+- Full-bleed background: warm charcoal {BG_PRIMARY} with 5% grain and subtle red vignette on edges
+- Top-center label "CUIDADO" in {ACCENT} Inter Bold uppercase 24pt letter-spacing +3
 - Below label: headline "{COVER_HEADLINE}" in white Montserrat Black 56pt max 3 lines
-- Center: massive hand-drawn style red "X" stamp "{TOTAL_ERRORS}" in Montserrat Black 200pt coral #E94560 with subtle texture imperfect edges, slight 4-degree rotation — the number doubles as dramatic visual
+- Center: massive hand-drawn style red "X" stamp "{TOTAL_ERRORS}" in Montserrat Black 200pt {ACCENT} with subtle texture imperfect edges, slight 4-degree rotation — the number doubles as dramatic visual
 - Below X: subtitle "{COVER_SUBTITLE}" in white Inter Regular 24pt 80% max 2 lines
 - Bottom-center: coral arrow ">" with caption "corrige antes de perder resultado" Inter Medium 18pt white 80%
 - Top-right: counter "1/{TOTAL_SLIDES}" white 60%

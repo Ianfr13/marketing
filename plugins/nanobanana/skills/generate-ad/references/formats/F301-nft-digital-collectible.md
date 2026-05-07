@@ -6,37 +6,92 @@ category: Finance
 subcategory: Crypto & Web3
 industry: finance
 ad_type: static
-angles: [novidade, colecionismo, hype, exclusividade]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- novidade
+- colecionismo
+- hype
+- exclusividade
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [brand-awareness, lead-gen, community-build]
-avoid_for: [conservative-audience, b2b-enterprise, senior-55+]
-event_tags: [drop, launch, mint-week]
-
+best_for:
+- brand-awareness
+- lead-gen
+- community-build
+avoid_for:
+- conservative-audience
+- b2b-enterprise
+- senior-55+
+event_tags:
+- drop
+- launch
+- mint-week
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — crypto/NFT viola diretriz editorial Taboola" }
-    - { id: taboola_midarticle,     reason: "Native — Taboola bane promoções crypto" }
-    - { id: yt_masthead,            reason: "Meta pode reprovar por categoria crypto sensível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 não renderiza arte do NFT" }
-    - { id: gdn_large_mobile,       reason: "320x100 idem" }
-    - { id: fb_right_column,        reason: "Crypto tem baixa taxa de aprovação em right column" }
+  - id: taboola_feed_thumbnail
+    reason: Native — crypto/NFT viola diretriz editorial Taboola
+  - id: taboola_midarticle
+    reason: Native — Taboola bane promoções crypto
+  - id: yt_masthead
+    reason: Meta pode reprovar por categoria crypto sensível
+  - id: gdn_mobile_banner
+    reason: 320x50 não renderiza arte do NFT
+  - id: gdn_large_mobile
+    reason: 320x100 idem
+  - id: fb_right_column
+    reason: Crypto tem baixa taxa de aprovação em right column
+template_color_defaults:
+  BG_PRIMARY: '#8B5CF6'
+  BG_SECONDARY: '#EC4899'
+  CTA_BG: '#06B6D4'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # NFT / Digital Collectible
@@ -91,13 +146,13 @@ Anúncio estático para drop de NFT / colecionável digital. Arte do token como 
 Create an NFT drop announcement ad in {ASPECT_RATIO} aspect ratio for {COLLECTION_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: deep web3 gradient from violet #8B5CF6 to magenta #EC4899 with subtle streaks of light, 5% noise, faint 1px grid pattern at 8% opacity
+- Background: deep web3 gradient from {BG_PRIMARY} to {BG_SECONDARY} with subtle streaks of light, 5% noise, faint 1px grid pattern at 8% opacity
 - Center: square card 60% of image width displaying the NFT artwork "{ARTWORK_DESCRIPTION}", surrounded by iridescent holographic border (rainbow gradient 3px stroke) with soft multi-color glow at 60px blur 40% opacity behind card
 - Top-left corner: token number "#{TOKEN_NUMBER}/{TOTAL_SUPPLY}" in white JetBrains Mono monospace bold
 - Top-right corner: small verified badge with collection name "{COLLECTION_NAME}"
 - Just below card: headline "{HEADLINE}" in white Space Grotesk Bold uppercase
 - Sub-headline below: tagline "{TAGLINE}" in lighter weight
-- Bottom strip: CTA button in bright cyan #06B6D4 with white text "{CTA_TEXT}", below it small tag "{BLOCKCHAIN_TAG}"
+- Bottom strip: CTA button in {CTA_BG} with white text "{CTA_TEXT}", below it small tag "{BLOCKCHAIN_TAG}"
 - Subtle digital dust particles / bokeh around the artwork
 
 STYLE:

@@ -6,42 +6,113 @@ category: Fintech, Crypto & Invest
 subcategory: Lead Gen & Onboarding
 industry: finance
 ad_type: static
-angles: [curiosidade, lead-gen, gamificacao, diagnostico-gratis]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- curiosidade
+- lead-gen
+- gamificacao
+- diagnostico-gratis
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, onboarding, app-install, curiosidade-gap]
-avoid_for: [premium-luxo, b2b-enterprise, hot-audience-final-check]
+best_for:
+- lead-gen
+- onboarding
+- app-install
+- curiosidade-gap
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- hot-audience-final-check
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — score é dado sensível, precisa contexto" }
-    - { id: taboola_feed_square,    reason: "Native — medidor de score viola estética editorial" }
-    - { id: taboola_midarticle,     reason: "Native — número grande parece clickbait" }
-    - { id: yt_masthead,            reason: "16:9 — gauge radial quebra em wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para medidor + CTA" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — gauge perde nitidez" }
+  - id: taboola_feed_thumbnail
+    reason: Native — score é dado sensível, precisa contexto
+  - id: taboola_feed_square
+    reason: Native — medidor de score viola estética editorial
+  - id: taboola_midarticle
+    reason: Native — número grande parece clickbait
+  - id: yt_masthead
+    reason: 16:9 — gauge radial quebra em wide
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para medidor + CTA
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — gauge perde nitidez
+template_color_defaults:
+  BG_PRIMARY: '#0B1026'
+  BG_SECONDARY: '#1E293B'
+  BG_PRIMARY_2: '#10B981'
+  BG_SECONDARY_2: '#F59E0B'
+  BG_SECONDARY_3: '#EF4444'
+  BG_SECONDARY_4: '#374151'
+  BADGE_BG: '#10B981'
+  BADGE_TEXT: '#FFFFFF'
+  TEXT_MUTED: '#D1D5DB'
+  BADGE_BG_2: '#FBBF24'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Credit Score / Financial Health
@@ -104,15 +175,15 @@ Anúncio estático que oferece consulta gratuita de score de crédito ou score d
 Create a fintech credit score ad in {ASPECT_RATIO} aspect ratio for {BRAND_NAME}.
 
 COMPOSITION (horizontal UI-first layout):
-- Background: deep navy gradient from #0B1026 to #1E293B with 3% film grain and subtle 1px horizontal line pattern at 8% opacity, no banding
+- Background: deep navy gradient from {BG_PRIMARY} to {BG_SECONDARY} with 3% film grain and subtle 1px horizontal line pattern at 8% opacity, no banding
 - Top-center (10-20% height): headline "{HEADLINE}" in white bold uppercase Inter Bold, max 2 lines, solid flat white
-- Center (25-70% height): large semi-circular radial gauge meter, 270 degrees arc, rendered clean and flat with gradient from green #10B981 (left) through yellow #F59E0B (middle) to red #EF4444 (right), arc thickness 30px, background arc in dark gray #374151, indicator needle positioned at {SCORE_POSITION_PERCENT}% of arc pointing toward the number
+- Center (25-70% height): large semi-circular radial gauge meter, 270 degrees arc, rendered clean and flat with gradient from {BG_PRIMARY_2} (left) through {BG_SECONDARY_2} (middle) to {BG_SECONDARY_3} (right), arc thickness 30px, background arc in {BG_SECONDARY_4}, indicator needle positioned at {SCORE_POSITION_PERCENT}% of arc pointing toward the number
 - Inside the gauge: massive score number "{SCORE_EXAMPLE}" in white Space Grotesk Bold, occupying 25% of image height, tabular digits
 - Below the number inside the gauge: uppercase label "{SCORE_LABEL}" in white Inter Medium with 2px letter-spacing
-- Small pill badge to the right of the number: "{SCORE_RATING}" in green background #10B981 with white text ("BOM", "ÓTIMO", "ALTO")
-- Below the gauge (72-82%): supporting line "{BENEFIT_LINE}" in light gray #D1D5DB Inter Regular
+- Small pill badge to the right of the number: "{SCORE_RATING}" in green background {BADGE_BG} with {BADGE_TEXT} text ("BOM", "ÓTIMO", "ALTO")
+- Below the gauge (72-82%): supporting line "{BENEFIT_LINE}" in {TEXT_MUTED} Inter Regular
 - Bottom center (82-92%): rectangular CTA button with rounded 12px corners, {CTA_COLOR} fill, white bold uppercase text "{CTA_TEXT}", clean typography only
-- Top-right corner: circular yellow #FBBF24 badge rotated -8 degrees, black bold text "100% GRÁTIS"
+- Top-right corner: circular {BADGE_BG_2} badge rotated -8 degrees, black bold text "100% GRÁTIS"
 
 STYLE:
 - Modern fintech dashboard aesthetic, Nubank/C6/PicPay inspired

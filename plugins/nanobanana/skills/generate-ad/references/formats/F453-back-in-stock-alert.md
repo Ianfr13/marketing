@@ -6,42 +6,112 @@ category: E-Commerce & DTC
 subcategory: Retargeting & Recovery
 industry: multi
 ad_type: static
-angles: [retargeting, escassez, volta-do-estoque, urgencia]
-funnel_stages: [bofu]
-audience_temp: [warm, hot]
+angles:
+- retargeting
+- escassez
+- volta-do-estoque
+- urgencia
+funnel_stages:
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, retargeting, waitlist-recovery, viral-product]
-avoid_for: [cold-audience, brand-awareness, premium-luxo, evergreen-product]
-event_tags: [restock, waitlist, viral-sku]
-
+best_for:
+- conversao-direta
+- retargeting
+- waitlist-recovery
+- viral-product
+avoid_for:
+- cold-audience
+- brand-awareness
+- premium-luxo
+- evergreen-product
+event_tags:
+- restock
+- waitlist
+- viral-sku
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — alerta de estoque reprovado como retail" }
-    - { id: taboola_feed_square,    reason: "Native — UI de restock fere tom editorial" }
-    - { id: taboola_midarticle,     reason: "Native — urgência comercial não combina" }
-    - { id: yt_masthead,            reason: "16:9 — hero vertical do produto não encaixa em wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para tag + produto + CTA" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — emoji/alerta ficam borrados" }
+  - id: taboola_feed_thumbnail
+    reason: Native — alerta de estoque reprovado como retail
+  - id: taboola_feed_square
+    reason: Native — UI de restock fere tom editorial
+  - id: taboola_midarticle
+    reason: Native — urgência comercial não combina
+  - id: yt_masthead
+    reason: 16:9 — hero vertical do produto não encaixa em wide
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para tag + produto + CTA
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — emoji/alerta ficam borrados
+template_color_defaults:
+  BG_PRIMARY: '#D1FAE5'
+  BADGE_BG: '#10B981'
+  BADGE_BG_2: '#F97316'
+  BADGE_TEXT: '#FFFFFF'
+  BG_PRIMARY_2: '#F97316'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Back in Stock Alert
@@ -105,15 +175,15 @@ Anúncio estático que comunica "voltou ao estoque" para audiência que se cadas
 Create a "Back in Stock" retargeting ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: soft mint green #D1FAE5 with very subtle 3% grain and a large faint green circular spotlight glow behind the product area, no banding
-- Top-center: rectangular green #10B981 solid tag with white Montserrat Black uppercase text "DE VOLTA AO ESTOQUE", kerning wide, minor rotation -3 degrees
+- Background: {BG_PRIMARY} with very subtle 3% grain and a large faint green circular spotlight glow behind the product area, no banding
+- Top-center: rectangular {BADGE_BG} solid tag with white Montserrat Black uppercase text "DE VOLTA AO ESTOQUE", kerning wide, minor rotation -3 degrees
 - Center-left (42% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft studio lighting with key light at 45 degrees top-left, subtle specular highlight, gentle drop shadow beneath (25px blur, 15% opacity), product appears celebrated / returning
 - Right center vertical stack:
   * Product name "{PRODUCT_NAME}" in Inter SemiBold black, 2 lines max
   * Price "{CURRENCY_SYMBOL}{PRICE}" in Inter Bold black large 54pt
-- Top-right corner: circular orange #F97316 badge with white bold text "{STOCK_COUNT}" (e.g. "APENAS 30 UNIDADES"), rotated -8 degrees
-- Below price: rectangular orange #F97316 bar with white Inter Bold uppercase text "{URGENCY_LINE}" (e.g. "ANTES QUE ESGOTE DE NOVO")
-- Bottom center: solid black rectangular CTA button with white Inter Bold text "{CTA_TEXT}"
+- Top-right corner: circular {BADGE_BG_2} badge with {BADGE_TEXT} bold text "{STOCK_COUNT}" (e.g. "APENAS 30 UNIDADES"), rotated -8 degrees
+- Below price: rectangular {BG_PRIMARY_2} bar with white Inter Bold uppercase text "{URGENCY_LINE}" (e.g. "ANTES QUE ESGOTE DE NOVO")
+- Bottom center: solid {CTA_BG} rectangular CTA button with white Inter Bold text "{CTA_TEXT}"
 - Below CTA: small gray Inter Regular micro-copy "{WAITLIST_NOTE}" (e.g. "+2.400 pessoas estavam esperando")
 
 STYLE:

@@ -6,39 +6,100 @@ category: B2B, SaaS & Lead Gen
 subcategory: Events & Moments
 industry: multi
 ad_type: static
-angles: [authority, social-proof, event-fomo, brand-presence]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- authority
+- social-proof
+- event-fomo
+- brand-presence
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [brand-awareness, post-event-followup, thought-leadership, community]
-avoid_for: [flash-sale, cold-conversion, impulse-ecommerce]
-event_tags: [trade-show, conference, summit, launch-event]
-
+best_for:
+- brand-awareness
+- post-event-followup
+- thought-leadership
+- community
+avoid_for:
+- flash-sale
+- cold-conversion
+- impulse-ecommerce
+event_tags:
+- trade-show
+- conference
+- summit
+- launch-event
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Native",      aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_midarticle,  name: "Taboola Midarticle",     aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Native
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_midarticle
+    name: Taboola Midarticle
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: fb_marketplace,      reason: "Marketplace é consumer-ecommerce, não B2B events" }
-    - { id: meta_audience_network, reason: "Formato complexo, baixa qualidade em AN" }
-    - { id: gdn_leaderboard,     reason: "728x90 — foto do evento + stats perde detalhe" }
-    - { id: gdn_mobile_banner,   reason: "320x50 — inviável" }
-    - { id: gdn_large_mobile,    reason: "320x100 — idem" }
-    - { id: fb_right_column,     reason: "Low-res desktop — números e foto ilegíveis" }
+  - id: fb_marketplace
+    reason: Marketplace é consumer-ecommerce, não B2B events
+  - id: meta_audience_network
+    reason: Formato complexo, baixa qualidade em AN
+  - id: gdn_leaderboard
+    reason: 728x90 — foto do evento + stats perde detalhe
+  - id: gdn_mobile_banner
+    reason: 320x50 — inviável
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — números e foto ilegíveis
+template_color_defaults:
+  CTA_BG: '#FFFFFF'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Event / Trade Show Recap
@@ -110,7 +171,7 @@ COMPOSITION (horizontal layout, photo-led):
   - Box 1: large number "{METRIC_1_NUMBER}" in Montserrat Black 52pt {ACCENT_COLOR}, label "{METRIC_1_LABEL}" in Inter Regular 18pt white below
   - Box 2: "{METRIC_2_NUMBER}" in {ACCENT_COLOR}, "{METRIC_2_LABEL}" below
   - Box 3: "{METRIC_3_NUMBER}" in {ACCENT_COLOR}, "{METRIC_3_LABEL}" below
-- Bottom (80-92%): pill-shaped CTA button "{CTA_TEXT}" in solid white #FFFFFF with black bold text, 60% width centered
+- Bottom (80-92%): pill-shaped CTA button "{CTA_TEXT}" in {CTA_BG} with black bold text, 60% width centered
 - Bottom strip (92-98%): event date "{EVENT_DATE}" in Inter Regular 18pt white at 80% opacity, centered
 
 STYLE:

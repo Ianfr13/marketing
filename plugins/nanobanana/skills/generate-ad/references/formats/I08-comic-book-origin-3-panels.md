@@ -6,40 +6,101 @@ category: E-Commerce & DTC
 subcategory: Illustrated Scene
 industry: multi
 ad_type: illustrated-scene
-angles: [transformation, curiosity, origin-story, narrative]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- transformation
+- curiosity
+- origin-story
+- narrative
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [brand-awareness, storytelling, transformation, course-community]
-avoid_for: [flash-sale, minimal-luxury, cold-audience-fast-scan]
+best_for:
+- brand-awareness
+- storytelling
+- transformation
+- course-community
+avoid_for:
+- flash-sale
+- minimal-luxury
+- cold-audience-fast-scan
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: horizontal }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350" }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080", recommended: true }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — formato HQ viola editorial" }
-    - { id: taboola_feed_square,    reason: "Native — claramente ad" }
-    - { id: taboola_midarticle,     reason: "Native — não é content" }
-    - { id: gdn_leaderboard,        reason: "728x90 — 3 painéis ilegíveis" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — perde legibilidade dos painéis" }
+  - id: taboola_feed_thumbnail
+    reason: Native — formato HQ viola editorial
+  - id: taboola_feed_square
+    reason: Native — claramente ad
+  - id: taboola_midarticle
+    reason: Native — não é content
+  - id: gdn_leaderboard
+    reason: 728x90 — 3 painéis ilegíveis
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — perde legibilidade dos painéis
+template_color_defaults:
+  ACCENT: '#4A5568'
+  ACCENT_2: '#7B1818'
+  BG_PRIMARY: '#FFD60A'
+  ACCENT_3: '#C9A84C'
+  BG_PRIMARY_2: '#0A0A0A'
 ---
 
 # Comic Book Origin (3 Panels)
@@ -101,14 +162,14 @@ Three horizontal panels side by side, each 32 percent width, thick black 8 px bo
 
 PANEL 1 (left) — THE STRUGGLE:
 - Same character ({CHARACTER_DESCRIPTION}) in pain state {PANEL_1_SCENE_DESCRIPTION}
-- Cool desaturated palette: gray-blue #4A5568, red-blood accent #7B1818
+- Cool desaturated palette: {ACCENT}, red-blood accent {ACCENT_2}
 - Heavy dramatic shadows, tight close-up or medium shot
 - Caption scroll at top of panel in white-on-black rectangular box: "{PANEL_1_CAPTION}"
 - Mood: frustrated, exhausted, defeated
 
 PANEL 2 (middle) — THE DISCOVERY:
 - Same character encountering/discovering {PRODUCT_NAME}, product {PRODUCT_HERO_VISUAL} glowing in the character's hand or floating nearby
-- Explosive yellow-gold lightning-bolt background #FFD60A with radiating speed lines, halftone dots behind the character
+- Explosive yellow-gold lightning-bolt background {BG_PRIMARY} with radiating speed lines, halftone dots behind the character
 - Character's expression shifts — eyes wide, mouth slightly open, moment of realization
 - Caption scroll at top: "{PANEL_2_CAPTION}"
 - Mood: eureka, electric, turning point
@@ -116,13 +177,13 @@ PANEL 2 (middle) — THE DISCOVERY:
 
 PANEL 3 (right) — THE TRANSFORMATION:
 - Same character now fully empowered {PANEL_3_SCENE_DESCRIPTION}
-- Warm saturated palette: gold #C9A84C and rich orange, warm rim light
+- Warm saturated palette: {ACCENT_3} and rich orange, warm rim light
 - Confident posture, genuine smile, heroic framing
 - Caption scroll at top: "{PANEL_3_CAPTION}"
 - Mood: victory, confidence, transformation complete
 
 OVERALL:
-- Near-black outer background #0A0A0A beyond the panel borders
+- Near-black outer background {BG_PRIMARY_2} beyond the panel borders
 - All three panels show the SAME character clearly — same face, same gender, same hair, same body type
 - Halftone dot patterns in shadows for authentic comic texture
 - Visible inking lines, strong black outlines

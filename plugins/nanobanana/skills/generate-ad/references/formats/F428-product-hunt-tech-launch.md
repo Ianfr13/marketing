@@ -6,39 +6,102 @@ category: SaaS & Tech
 subcategory: Tech Launch Day
 industry: tech
 ad_type: static
-angles: [launch, validacao-tech, upvote, community-tech]
-funnel_stages: [tofu, mofu]
-audience_temp: [warm]
+angles:
+- launch
+- validacao-tech
+- upvote
+- community-tech
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [launch-day, community-mobilization, tech-awareness, upvote-drive]
-avoid_for: [audiencia-cold-nao-tech, produto-fisico-tradicional, b2c-saude]
-event_tags: [product-hunt-launch, indie-launch, tech-drop]
-
+best_for:
+- launch-day
+- community-mobilization
+- tech-awareness
+- upvote-drive
+avoid_for:
+- audiencia-cold-nao-tech
+- produto-fisico-tradicional
+- b2c-saude
+event_tags:
+- product-hunt-launch
+- indie-launch
+- tech-drop
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed",        aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: taboola_midarticle,     reason: "Native — CTA de upvote não parece editorial" }
-    - { id: fb_marketplace,         reason: "Marketplace é produto físico, tech launch descoordenado" }
-    - { id: gdn_leaderboard,        reason: "728x90 não comporta kitty mascot + metrics" }
-    - { id: gdn_mobile_banner,      reason: "320x50 sem espaço pra upvote arrow + nome" }
-    - { id: fb_right_column,        reason: "Low-res apaga o visual Product Hunt" }
+  - id: taboola_midarticle
+    reason: Native — CTA de upvote não parece editorial
+  - id: fb_marketplace
+    reason: Marketplace é produto físico, tech launch descoordenado
+  - id: gdn_leaderboard
+    reason: 728x90 não comporta kitty mascot + metrics
+  - id: gdn_mobile_banner
+    reason: 320x50 sem espaço pra upvote arrow + nome
+  - id: fb_right_column
+    reason: Low-res apaga o visual Product Hunt
+template_color_defaults:
+  BG_PRIMARY: '#FAFAFA'
+  ACCENT: '#DA552F'
+  CTA_BG: '#0A0A0A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Product Hunt / Tech Launch
@@ -104,13 +167,13 @@ Anúncio estático estilizado como "card do Product Hunt" — seta de upvote gra
 Create a Product Hunt launch day card-style ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME} by {BRAND_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: off-white #FAFAFA with 1% subtle grain and very faint grid pattern at 3% opacity
+- Background: {BG_PRIMARY} with 1% subtle grain and very faint grid pattern at 3% opacity
 - Top 12%: golden gradient badge "#1 PRODUCT OF THE DAY" in Inter SemiBold white text, rotated -3 degrees, with small trophy icon placeholder, centered
 - Center-upper (18-55%): Product Hunt style card — white background with 1px light gray border, soft drop shadow (24px blur 12% opacity), containing:
-   * LEFT 25%: large orange #DA552F triangular upvote arrow pointing up (clean geometric, no gradient), with bold upvote count "{UPVOTE_COUNT}" in Inter Bold 48pt below the arrow
+ * LEFT 25%: large {ACCENT} triangular upvote arrow pointing up (clean geometric, no gradient), with bold upvote count "{UPVOTE_COUNT}" in Inter Bold 48pt below the arrow
    * RIGHT 75%: product name "{PRODUCT_NAME}" in Inter Bold 40pt black, tagline "{TAGLINE}" in Inter Regular 20pt medium gray beneath, and at bottom "by {CREATOR_NAME}" with a small circular avatar placeholder
 - Center-lower (58-75%): three simulated upvoter rows stacked — each with small circular avatar, name "{COMMENTER_1/2/3}", and short celebratory text "{COMMENT_1/2/3}" (e.g., "🎉 Long-time waiter. Congrats!")
-- Lower (80-90%): solid rectangular CTA button filled with black #0A0A0A, white Inter Bold uppercase text "{CTA_TEXT}", centered
+- Lower (80-90%): solid rectangular CTA button filled with {CTA_BG}, white Inter Bold uppercase text "{CTA_TEXT}", centered
 - Bottom-right: small Product Hunt logo text "PRODUCT HUNT" in gray Inter SemiBold (actual logo added in post-processing)
 
 STYLE:

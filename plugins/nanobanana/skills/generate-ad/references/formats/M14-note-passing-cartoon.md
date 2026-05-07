@@ -6,37 +6,87 @@ category: Memes & Social
 subcategory: Cartoon Meme
 industry: multi
 ad_type: meme-static
-angles: [in-group-sharing, secret-tip, insider-knowledge, peer-recommendation]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- in-group-sharing
+- secret-tip
+- insider-knowledge
+- peer-recommendation
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [word-of-mouth-framing, insider-tip-positioning, community-angle, curiosity-hook]
-avoid_for: [enterprise-formal, luxury-high-end, direct-sale-bofu]
+best_for:
+- word-of-mouth-framing
+- insider-tip-positioning
+- community-angle
+- curiosity-hook
+avoid_for:
+- enterprise-formal
+- luxury-high-end
+- direct-sale-bofu
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: single-scene, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: single-scene }
-  "9:16": { pixels: "1080x1920", layout: single-scene }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: single-scene
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: single-scene
+  '9:16':
+    pixels: 1080x1920
+    layout: single-scene
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,    name: "Instagram Feed",    aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories, name: "Instagram Stories", aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_feed,    name: "Facebook Feed",     aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories, name: "Facebook Stories",  aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — cena escolar/meme viola diretrizes editoriais" }
-    - { id: taboola_feed_square,    reason: "Native — formato reconhecível como comercial" }
-    - { id: taboola_midarticle,     reason: "Native — humor visual quebra mimetismo editorial" }
-    - { id: fb_right_column,        reason: "Low-res — cena de 2 pessoas + nota ilegíveis" }
-    - { id: gdn_leaderboard,        reason: "728x90 — cena ilegível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — ilegível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — ilegível" }
-    - { id: yt_masthead,            reason: "16:9 — meme cartoon não ancora em wide" }
+  - id: taboola_feed_thumbnail
+    reason: Native — cena escolar/meme viola diretrizes editoriais
+  - id: taboola_feed_square
+    reason: Native — formato reconhecível como comercial
+  - id: taboola_midarticle
+    reason: Native — humor visual quebra mimetismo editorial
+  - id: fb_right_column
+    reason: Low-res — cena de 2 pessoas + nota ilegíveis
+  - id: gdn_leaderboard
+    reason: 728x90 — cena ilegível
+  - id: gdn_mobile_banner
+    reason: 320x50 — ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — ilegível
+  - id: yt_masthead
+    reason: 16:9 — meme cartoon não ancora em wide
+template_color_defaults:
+  BG_PRIMARY: '#D4B88A'
+  BG_SECONDARY: '#F5F2E8'
+  BORDER: '#0A0A0A'
+  ACCENT: '#FDF6DC'
+  BORDER_2: '#FFD60A'
 ---
 
 # Note Passing (Cartoon)
@@ -95,15 +145,15 @@ Versão ilustrada do meme "Note Passing" — dois personagens (tipicamente em ce
 Create a bold cartoon-illustrated Note Passing meme ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (single scene, illustrated):
-- Background: a light wooden school-desk surface #D4B88A with subtle grain texture, viewed from a slightly top-down angle, OR a grid notebook paper texture #F5F2E8 with faint blue grid lines — pick {BACKGROUND_STYLE}
-- Two cartoon characters on the sides of the frame, drawn in bold-outline illustrated style (thick black #0A0A0A outlines, flat saturated fills, cell-shaded), taking up about 40% of the frame combined:
+- Background: a light wooden school-desk surface {BG_PRIMARY} with subtle grain texture, viewed from a slightly top-down angle, OR a grid notebook paper texture {BG_SECONDARY} with faint blue grid lines — pick {BACKGROUND_STYLE}
+- Two cartoon characters on the sides of the frame, drawn in bold-outline illustrated style (thick {BORDER} outlines, flat saturated fills, cell-shaded), taking up about 40% of the frame combined:
   * Left character: {CHARACTER_A_DESCRIPTION}, leaning slightly, one arm extended passing a folded note across the desk, wearing a warm knowing smile, looking toward the right character
   * Right character: {CHARACTER_B_DESCRIPTION}, receiving or already holding the note, eyes wide with curiosity, small excited smile
-- Center of frame, occupying about 25-30% of the image: the note itself, drawn as a piece of slightly-yellowed cream paper #FDF6DC with soft bent corners and a subtle drop shadow, partially unfolded so the content is clearly readable, held between the two hands OR mid-transfer between them
+- Center of frame, occupying about 25-30% of the image: the note itself, drawn as a piece of slightly-yellowed cream paper {ACCENT} with soft bent corners and a subtle drop shadow, partially unfolded so the content is clearly readable, held between the two hands OR mid-transfer between them
 - On the note, handwritten in a casual child-like or notebook cursive font (Caveat / Patrick Hand style), in black ink, the following text:
   * Top line: "PSIU, {FRIEND_NAME}!" (informal greeting)
   * Main line: "{NOTE_MAIN_TEXT}" (the recommendation/secret, maximum 8 words)
-  * The product name "{PRODUCT_HIGHLIGHT}" is highlighted with a bright yellow #FFD60A marker/highlighter stroke underneath it, as if someone marked it with a highlighter pen
+ * The product name "{PRODUCT_HIGHLIGHT}" is highlighted with a {BORDER_2} marker/highlighter stroke underneath it, as if someone marked it with a highlighter pen
 - Optional top 10% area: headline "{HEADLINE}" in white Impact-style bold font with thick black outline, centered, max 6 words, uppercase
 - Bottom strip 5-8%: small brand tag "{BRAND_NAME}" in clean bold sans-serif, subtle brand color accent
 

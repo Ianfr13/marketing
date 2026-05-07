@@ -6,40 +6,112 @@ category: Local Services
 subcategory: Presence & Reach
 industry: multi
 ad_type: static
-audience_temp: [cold, warm]
-angles: [alcance, conveniencia, credibilidade, ubiquidade]
-funnel_stages: [tofu, mofu]
+audience_temp:
+- cold
+- warm
+angles:
+- alcance
+- conveniencia
+- credibilidade
+- ubiquidade
+funnel_stages:
+- tofu
+- mofu
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [brand-awareness, local-lead-gen, proximidade, credibilidade-escala]
-avoid_for: [dtc-puro-online, premium-boutique-unica]
-event_tags: [inauguracao, expansao, nova-unidade]
-
+best_for:
+- brand-awareness
+- local-lead-gen
+- proximidade
+- credibilidade-escala
+avoid_for:
+- dtc-puro-online
+- premium-boutique-unica
+event_tags:
+- inauguracao
+- expansao
+- nova-unidade
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumb",  aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_feed_square, name: "Taboola Feed Square",    aspect: "1:1",  pixels: "1080x1080" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1200x628" }
-    - { id: gdn_billboard,       name: "GDN Billboard",          aspect: "16:9", pixels: "970x250" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumb
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: gdn_billboard
+    name: GDN Billboard
+    aspect: '16:9'
+    pixels: 970x250
   unsupported:
-    - { id: gdn_leaderboard,    reason: "728x90 — mapa + pins não reduzem" }
-    - { id: gdn_mobile_banner,  reason: "320x50 — sem espaço para mapa" }
-    - { id: gdn_large_mobile,   reason: "320x100 — idem" }
-    - { id: fb_right_column,    reason: "Low-res — pins do mapa borram" }
+  - id: gdn_leaderboard
+    reason: 728x90 — mapa + pins não reduzem
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para mapa
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — pins do mapa borram
+template_color_defaults:
+  BG_PRIMARY: '#F8F9FA'
+  TEXT_PRIMARY: '#1A1A2E'
+  TEXT_PRIMARY_2: '#C9A227'
+  TEXT_MUTED: '#D1D5DB'
+  TEXT_MUTED_2: '#9CA3AF'
+  ACCENT: '#DC2626'
+  TEXT_MUTED_3: '#6B7280'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Multi-Location / Franchise Card
@@ -103,13 +175,13 @@ Anúncio estático que exibe mapa estilizado com pins das múltiplas unidades, n
 Create a Multi-Location Franchise Card ad in {ASPECT_RATIO} aspect ratio for {BRAND_NAME}.
 
 COMPOSITION (horizontal map-centric layout):
-- Background: off-white #F8F9FA solid with 3% grain
-- Top 20% area: headline "{HEADLINE}" in navy #1A1A2E Montserrat Black uppercase with massive unit count "{UNIT_COUNT}" in Anton ultra-bold gold #C9A227 highlighted inline, centered
-- Center (60% height): stylized flat-vector map of {GEO_REGION} with clean pale gray street lines #D1D5DB and darker gray region outlines #9CA3AF, scattered red location pins #DC2626 each with tiny shadow at 135 degrees 8px blur 20% opacity, pin density clustering around "{MAJOR_CITIES}"
-- Top-right corner: optional chip "{EXPANSION_TAG}" in gold #C9A227 pill with navy text
+- Background: {BG_PRIMARY} solid with 3% grain
+- Top 20% area: headline "{HEADLINE}" in {TEXT_PRIMARY} Montserrat Black uppercase with massive unit count "{UNIT_COUNT}" in Anton ultra-bold {TEXT_PRIMARY_2} highlighted inline, centered
+- Center (60% height): stylized flat-vector map of {GEO_REGION} with clean pale gray street lines {TEXT_MUTED} and darker gray region outlines {TEXT_MUTED_2}, scattered red location pins {ACCENT} each with tiny shadow at 135 degrees 8px blur 20% opacity, pin density clustering around "{MAJOR_CITIES}"
+- Top-right corner: optional chip "{EXPANSION_TAG}" in {TEXT_PRIMARY_2} pill with navy text
 - Bottom 20%: horizontal grid of 6 city name labels "{CITIES_LIST}" in Inter SemiBold navy small caps
-- Bottom CTA: rectangular button in navy #1A1A2E with white bold text "{CTA_TEXT}"
-- Below CTA: microcopy "{MICROCOPY}" in 10pt gray #6B7280
+- Bottom CTA: rectangular button in {TEXT_PRIMARY} with white bold text "{CTA_TEXT}"
+- Below CTA: microcopy "{MICROCOPY}" in 10pt {TEXT_MUTED_3}
 
 STYLE:
 - Institutional clean commercial design, conveys operational scale and local reach

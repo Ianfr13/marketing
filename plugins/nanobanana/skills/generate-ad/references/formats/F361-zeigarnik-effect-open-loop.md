@@ -6,40 +6,107 @@ category: Cognitive Triggers & Psychology
 subcategory: Curiosity & Incompletion
 industry: multi
 ad_type: static
-angles: [curiosidade, open-loop, cliffhanger, engajamento]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- curiosidade
+- open-loop
+- cliffhanger
+- engajamento
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [engajamento, lead-gen, cold-audience, story-hook]
-avoid_for: [conversao-direta-bofu, urgencia-pura, premium-luxo]
-event_tags: [launch, story-campaign]
-
+best_for:
+- engajamento
+- lead-gen
+- cold-audience
+- story-hook
+avoid_for:
+- conversao-direta-bofu
+- urgencia-pura
+- premium-luxo
+event_tags:
+- launch
+- story-campaign
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumbnail", aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_midarticle,   name: "Taboola Mid-Article",    aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumbnail
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_midarticle
+    name: Taboola Mid-Article
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: yt_masthead,            reason: "16:9 wide — cliffhanger vertical não aproveita" }
-    - { id: gdn_leaderboard,        reason: "728x90 — frase interrompida ilegível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — ilegível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — texto longo embaralha" }
-    - { id: fb_marketplace,         reason: "Marketplace é retail, cliffhanger soa fora de lugar" }
+  - id: yt_masthead
+    reason: 16:9 wide — cliffhanger vertical não aproveita
+  - id: gdn_leaderboard
+    reason: 728x90 — frase interrompida ilegível
+  - id: gdn_mobile_banner
+    reason: 320x50 — ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — texto longo embaralha
+  - id: fb_marketplace
+    reason: Marketplace é retail, cliffhanger soa fora de lugar
+template_color_defaults:
+  BG_PRIMARY: '#0A0A0A'
+  BG_SECONDARY: '#DC2626'
+  ACCENT: '#FACC15'
+  TEXT_PRIMARY: '#FFFFFF'
+  TEXT_MUTED: '#9CA3AF'
+  CTA_BG: '#10B981'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Zeigarnik Effect / Open Loop
@@ -95,12 +162,12 @@ Anúncio estático que apresenta uma frase, pergunta ou história propositalment
 Create a curiosity-gap Open Loop ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal typography-dominant layout):
-- Background: solid {BACKGROUND_COLOR} (#0A0A0A charcoal black OR #DC2626 saturated red), with 3% fine noise texture and subtle 15% vignette darkening on edges
-- Top 8-12% area: small uppercase label "{LABEL_TEXT}" (ex: "LEIA ISSO:", "VERDADE INCONVENIENTE:", "NINGUÉM FALA:") in bright yellow #FACC15 Inter Bold, letter-spacing wide
-- Center 55-65% image height: large interrupted sentence "{OPEN_LOOP_TEXT}" in white #FFFFFF, serif editorial bold (Playfair Display Bold) OR Montserrat Black depending on {TYPOGRAPHY_STYLE}, text left-aligned, breaks across 3-5 lines
-- The very ending of the sentence cuts off mid-thought with "..." in bright yellow #FACC15, same typography as the sentence
-- Below the main text: small subheadline "{SUBHEADLINE}" in medium gray #9CA3AF Inter Medium italic, single line
-- Bottom 12-15%: CTA button "{CTA_TEXT}" in solid green #10B981 or white #FFFFFF with black text, bold uppercase, rectangular rounded corners
+- Background: solid {BACKGROUND_COLOR} ({BG_PRIMARY} charcoal black OR {BG_SECONDARY} saturated red), with 3% fine noise texture and subtle 15% vignette darkening on edges
+- Top 8-12% area: small uppercase label "{LABEL_TEXT}" (ex: "LEIA ISSO:", "VERDADE INCONVENIENTE:", "NINGUÉM FALA:") in {ACCENT} Inter Bold, letter-spacing wide
+- Center 55-65% image height: large interrupted sentence "{OPEN_LOOP_TEXT}" in {TEXT_PRIMARY}, serif editorial bold (Playfair Display Bold) OR Montserrat Black depending on {TYPOGRAPHY_STYLE}, text left-aligned, breaks across 3-5 lines
+- The very ending of the sentence cuts off mid-thought with "..." in {ACCENT}, same typography as the sentence
+- Below the main text: small subheadline "{SUBHEADLINE}" in {TEXT_MUTED} Inter Medium italic, single line
+- Bottom 12-15%: CTA button "{CTA_TEXT}" in {CTA_BG} or {CTA_TEXT} with black text, bold uppercase, rectangular rounded corners
 - Directly below CTA: micro-text "{MICRO_CTA}" (ex: "leva 2 min") in 60% opacity white
 
 STYLE:

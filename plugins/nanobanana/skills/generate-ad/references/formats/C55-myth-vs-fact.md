@@ -6,40 +6,92 @@ category: Educação & Info Product
 subcategory: Mito vs Verdade
 industry: multi
 ad_type: carousel
-angles: [mito-verdade, educacional, authority, polarizacao]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- mito-verdade
+- educacional
+- authority
+- polarizacao
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [brand-awareness, save-rate, autoridade, posicionamento]
-avoid_for: [bofu-urgencia, premium-luxo, conversao-imediata]
+best_for:
+- brand-awareness
+- save-rate
+- autoridade
+- posicionamento
+avoid_for:
+- bofu-urgencia
+- premium-luxo
+- conversao-imediata
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical, supported: false }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+    supported: false
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed, name: "Instagram Feed", aspect: "4:5", pixels: "1080x1350", recommended: true }
-    - { id: fb_feed, name: "Facebook Feed", aspect: "4:5", pixels: "1080x1350" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
   unsupported:
-    - { id: ig_stories, reason: "Carrossel não roda em Stories" }
-    - { id: fb_stories, reason: "Carrossel não roda em Stories" }
-    - { id: ig_reels_cover, reason: "Reels cover é single-frame" }
-    - { id: yt_shorts_cover, reason: "Shorts não suporta multi-card" }
-    - { id: ig_explore, reason: "Explore renderiza slide 1 apenas" }
-    - { id: fb_marketplace, reason: "Marketplace é single-image" }
-    - { id: meta_audience_network, reason: "Audience Network não suporta multi-card" }
-    - { id: taboola_feed_thumbnail, reason: "Native é single-frame" }
-    - { id: taboola_feed_square, reason: "Native é single-frame" }
-    - { id: taboola_midarticle, reason: "Native é single-frame" }
-    - { id: yt_masthead, reason: "16:9 não suporta carrossel" }
-    - { id: gdn_medium_rectangle, reason: "Display é single-frame" }
-    - { id: fb_right_column, reason: "Low-res desktop, single-image" }
+  - id: ig_stories
+    reason: Carrossel não roda em Stories
+  - id: fb_stories
+    reason: Carrossel não roda em Stories
+  - id: ig_reels_cover
+    reason: Reels cover é single-frame
+  - id: yt_shorts_cover
+    reason: Shorts não suporta multi-card
+  - id: ig_explore
+    reason: Explore renderiza slide 1 apenas
+  - id: fb_marketplace
+    reason: Marketplace é single-image
+  - id: meta_audience_network
+    reason: Audience Network não suporta multi-card
+  - id: taboola_feed_thumbnail
+    reason: Native é single-frame
+  - id: taboola_feed_square
+    reason: Native é single-frame
+  - id: taboola_midarticle
+    reason: Native é single-frame
+  - id: yt_masthead
+    reason: 16:9 não suporta carrossel
+  - id: gdn_medium_rectangle
+    reason: Display é single-frame
+  - id: fb_right_column
+    reason: Low-res desktop, single-image
+template_color_defaults:
+  BG_PRIMARY: '#8B0000'
+  BG_SECONDARY: '#0F4027'
+  BG_SECONDARY_2: '#F5F1E8'
+  TEXT_PRIMARY: '#FFFFFF'
+  TEXT_PRIMARY_2: '#1A1A2E'
+  BADGE_BG: '#DC2626'
+  BADGE_TEXT: '#10B981'
 ---
 
 # Myth vs. Fact
@@ -108,11 +160,11 @@ Create slide {SLIDE_NUMBER} of {TOTAL_SLIDES} in a Myth vs Fact Carousel about "
 
 GLOBAL STYLE:
 - Flat graphic design, no photography except product slide — pure typography-driven layout
-- Background colors: solid deep red #8B0000 for MYTH slides, solid deep green #0F4027 for FACT slides, cream #F5F1E8 for hook and CTA slides
+- Background colors: {BG_PRIMARY} for MYTH slides, {BG_SECONDARY} for FACT slides, {BG_SECONDARY_2} for hook and CTA slides
 - Subtle 3% film grain on all solid backgrounds, no banding
 - Typography: Montserrat Black for tags and headlines, Inter Regular for explanation body
-- Typography color: white #FFFFFF on colored backgrounds, navy #1A1A2E on cream backgrounds
-- Tag pills: white rounded pills with bold red #DC2626 or green #10B981 text
+- Typography color: {TEXT_PRIMARY} on colored backgrounds, {TEXT_PRIMARY_2} on cream backgrounds
+- Tag pills: white rounded pills with bold {BADGE_BG} or {BADGE_TEXT} text
 - Decorative giant X (red) or check (green) glyph at 40% opacity behind main text, serving as watermark layer
 - Flat-color typography, correct spelling mandatory, zero drop-shadows on type
 - Output text in {LANGUAGE}

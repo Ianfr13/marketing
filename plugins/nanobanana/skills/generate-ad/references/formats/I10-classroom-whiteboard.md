@@ -6,40 +6,99 @@ category: E-Commerce & DTC
 subcategory: Illustrated Scene
 industry: multi
 ad_type: illustrated-scene
-angles: [authority, education, framework, curiosity]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- authority
+- education
+- framework
+- curiosity
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, education-product, authority-building, course-webinar]
-avoid_for: [flash-sale, impulse-buy, hot-price-offer]
+best_for:
+- lead-gen
+- education-product
+- authority-building
+- course-webinar
+avoid_for:
+- flash-sale
+- impulse-buy
+- hot-price-offer
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — ilustração com texto é claramente ad" }
-    - { id: taboola_feed_square,    reason: "Native — viola editorial" }
-    - { id: taboola_midarticle,     reason: "Native — formato ad" }
-    - { id: gdn_leaderboard,        reason: "728x90 — whiteboard ilegível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — perde legibilidade" }
+  - id: taboola_feed_thumbnail
+    reason: Native — ilustração com texto é claramente ad
+  - id: taboola_feed_square
+    reason: Native — viola editorial
+  - id: taboola_midarticle
+    reason: Native — formato ad
+  - id: gdn_leaderboard
+    reason: 728x90 — whiteboard ilegível
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — perde legibilidade
+template_color_defaults:
+  ACCENT: '#1F3A2E'
+  ACCENT_2: '#F5F2E8'
+  BG_PRIMARY: '#0A0A0A'
 ---
 
 # Classroom / Whiteboard
@@ -96,7 +155,7 @@ Cena ilustrada de um personagem confiante apresentando num whiteboard ou chalkbo
 Create an illustrated classroom/whiteboard ad creative in {ASPECT_RATIO} aspect ratio. Bold editorial painterly style, premium commercial illustration quality.
 
 SCENE:
-A confident teacher/expert character ({CHARACTER_DESCRIPTION}) stands to the left side, mid-gesture, pointing to a large {BOARD_TYPE} (dark green chalkboard #1F3A2E OR off-white whiteboard #F5F2E8 — pick based on {BOARD_TYPE_CHOICE}) that occupies roughly 60 percent of the horizontal space in the center-right of the frame.
+A confident teacher/expert character ({CHARACTER_DESCRIPTION}) stands to the left side, mid-gesture, pointing to a large {BOARD_TYPE} (dark green chalkboard {ACCENT} OR off-white whiteboard {ACCENT_2} — pick based on {BOARD_TYPE_CHOICE}) that occupies roughly 60 percent of the horizontal space in the center-right of the frame.
 
 THE BOARD CONTENT:
 The board displays a clear visual framework titled "{FRAMEWORK_TITLE}" at the top in large handwritten bold letters.
@@ -116,7 +175,7 @@ THE TEACHER:
 - Product {PRODUCT_HERO_VISUAL} visible on a nearby desk or in the character's other hand as a subtle reference to "the tool that proves this framework"
 
 ENVIRONMENT:
-- Near-black ambient background #0A0A0A with soft warm spotlight on the board and character
+- Near-black ambient background {BG_PRIMARY} with soft warm spotlight on the board and character
 - Subtle reflection on a dark polished floor
 - Small classroom-like details: stack of notebooks on the desk, a plant, a vintage desk lamp — just enough to feel like a real teaching space
 

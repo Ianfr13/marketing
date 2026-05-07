@@ -6,39 +6,99 @@ category: Lifestyle
 subcategory: Brand & Storytelling
 industry: multi
 ad_type: static
-angles: [narrativa, historia, transformacao, conexao]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- narrativa
+- historia
+- transformacao
+- conexao
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [brand-awareness, storytelling, connection, founder-led]
-avoid_for: [bofu-direto, flash-sale, b2b-tech]
+best_for:
+- brand-awareness
+- storytelling
+- connection
+- founder-led
+avoid_for:
+- bofu-direto
+- flash-sale
+- b2b-tech
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,               name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,            name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,        name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,            name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,               name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,            name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: meta_audience_network, name: "Meta Audience Network",  aspect: "1:1",  pixels: "1080x1080" }
-    - { id: taboola_feed_square,   name: "Taboola Square",         aspect: "1:1",  pixels: "1080x1080" }
-    - { id: taboola_midarticle,    name: "Taboola Midarticle",     aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Square
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_midarticle
+    name: Taboola Midarticle
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: yt_masthead,           reason: "Wide pode ser usado, mas formato é portrait-first" }
-    - { id: gdn_leaderboard,       reason: "728x90 — narrativa não cabe" }
-    - { id: gdn_mobile_banner,     reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,      reason: "320x100 — idem" }
-    - { id: fb_right_column,       reason: "Thumbnail mata a leitura" }
+  - id: yt_masthead
+    reason: Wide pode ser usado, mas formato é portrait-first
+  - id: gdn_leaderboard
+    reason: 728x90 — narrativa não cabe
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Thumbnail mata a leitura
+template_color_defaults:
+  BG_PRIMARY: '#F5F1E8'
+  TEXT_PRIMARY: '#2C2620'
+  ACCENT: '#40342B'
 ---
 
 # Story-Driven / Narrative Arc
@@ -88,9 +148,9 @@ Create an editorial story-driven ad in {ASPECT_RATIO} aspect ratio featuring {PR
 
 COMPOSITION (portrait + narrative column):
 - Left 60% width: photorealistic portrait of {PROTAGONIST_DESCRIPTION} in {STORY_SETTING} — natural window light or golden hour, catchlight in eyes, soft diffused shadows blur 25px 25% opacity, Kodak Portra 400 color palette, documentary editorial
-- Right 40% width: text column on clean cream background #F5F1E8
-  - Top: serif headline "{STORY_HEADLINE}" in Canela/Playfair 40pt, dark brown #2C2620, max 2 lines
-  - Middle: body story "{STORY_BODY}" in Inter Regular 22pt brown #40342B, 4-5 lines, generous line-height
+- Right 40% width: text column on clean cream background {BG_PRIMARY}
+  - Top: serif headline "{STORY_HEADLINE}" in Canela/Playfair 40pt, dark brown {TEXT_PRIMARY}, max 2 lines
+  - Middle: body story "{STORY_BODY}" in Inter Regular 22pt brown {ACCENT}, 4-5 lines, generous line-height
   - Bottom: credit line "— {PROTAGONIST_CREDIT}" in italic 18pt gray
 - Bottom-right corner: brand mark "{BRAND_NAME}" 5% width, muted tone
 - Optional: {PRODUCT_HERO_VISUAL} as subtle incidental element in protagonist's hand or scene, never hero

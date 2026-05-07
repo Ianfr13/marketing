@@ -6,41 +6,110 @@ category: App, Mobile & Games
 subcategory: Engagement & Retention
 industry: tech
 ad_type: static
-angles: [habito, engajamento, gamificacao, progresso, consistencia]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- habito
+- engajamento
+- gamificacao
+- progresso
+- consistencia
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [app-install, retention, re-engagement, habit-building, daily-active-users]
-avoid_for: [premium-luxo, b2b-enterprise, cold-audience, one-shot-purchase]
-event_tags: [new-year, january-goals, back-to-school]
-
+best_for:
+- app-install
+- retention
+- re-engagement
+- habit-building
+- daily-active-users
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- cold-audience
+- one-shot-purchase
+event_tags:
+- new-year
+- january-goals
+- back-to-school
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — UI de app com badges de streak não passa como editorial" }
-    - { id: taboola_midarticle,     reason: "Native — formato muito promocional de app" }
-    - { id: yt_masthead,            reason: "Formato 16:9 — mockup do app perde verticalidade nativa" }
-    - { id: gdn_leaderboard,        reason: "728x90 — mockup do phone fica irreconhecível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para streak counter + UI" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res desktop — chama de fogo e números perdem legibilidade" }
+  - id: taboola_feed_thumbnail
+    reason: Native — UI de app com badges de streak não passa como editorial
+  - id: taboola_midarticle
+    reason: Native — formato muito promocional de app
+  - id: yt_masthead
+    reason: Formato 16:9 — mockup do app perde verticalidade nativa
+  - id: gdn_leaderboard
+    reason: 728x90 — mockup do phone fica irreconhecível
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para streak counter + UI
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res desktop — chama de fogo e números perdem legibilidade
+template_color_defaults:
+  ACCENT: '#FFD60A'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
+  BADGE_TEXT: '#000000'
 ---
 
 # Daily Streak / Habit Card
@@ -104,10 +173,10 @@ Create a vibrant Daily Streak habit ad in {ASPECT_RATIO} aspect ratio for {APP_N
 COMPOSITION (horizontal layout):
 - Background: saturated gradient from {BG_COLOR_1} to {BG_COLOR_2}, subtle 3% film grain, small sparkle particles scattered at 8% opacity
 - Left-center (40% width): photorealistic smartphone mockup floating at 8 degree rotation, modern bezel-less phone, soft key light from top-left at 30 degrees, drop shadow below phone at 60 degrees with 20% opacity and 40px blur
-- Inside phone screen: clean white app UI showing big orange flame icon at top with yellow #FFD60A glow, massive black streak number "{STREAK_NUMBER}" centered in ultra-bold sans-serif (Inter Black style) occupying 40% of screen height, label "{STREAK_LABEL}" below in gray uppercase bold, small progress bar near bottom filled {PROGRESS_PERCENT}%
+- Inside phone screen: clean white app UI showing big orange flame icon at top with {ACCENT} glow, massive black streak number "{STREAK_NUMBER}" centered in ultra-bold sans-serif (Inter Black style) occupying 40% of screen height, label "{STREAK_LABEL}" below in gray uppercase bold, small progress bar near bottom filled {PROGRESS_PERCENT}%
 - Right-top: headline "{HEADLINE}" in white bold uppercase, max 2 lines, Montserrat Bold
 - Below headline: golden pill badge reading "{BADGE_TEXT}" with subtle gold gradient and tiny crown or star symbol
-- Bottom-right: black rectangular CTA button with white bold text "{CTA_TEXT}", clean typography only
+- Bottom-right: {CTA_BG} rectangular CTA button with white bold text "{CTA_TEXT}", clean typography only
 - Around the phone: 6-8 small confetti particles in yellow, white and coral colors, low opacity
 
 STYLE:

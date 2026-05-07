@@ -6,39 +6,106 @@ category: Psychology, Viral & Trends
 subcategory: Foot-in-the-Door
 industry: multi
 ad_type: static
-angles: [micro-commitment, lead-gen, low-friction, foot-in-the-door]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- micro-commitment
+- lead-gen
+- low-friction
+- foot-in-the-door
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, trial-offer, quiz-cta, first-touch-cold]
-avoid_for: [bofu-conversao-imediata, high-ticket-direct, retargeting-quente]
+best_for:
+- lead-gen
+- trial-offer
+- quiz-cta
+- first-touch-cold
+avoid_for:
+- bofu-conversao-imediata
+- high-ticket-direct
+- retargeting-quente
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumb",  aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_midarticle,   name: "Taboola Mid-Article",   aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumb
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_midarticle
+    name: Taboola Mid-Article
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: yt_masthead,         reason: "16:9 funciona mas headline ficaria muito pequena em masthead" }
-    - { id: gdn_leaderboard,     reason: "728x90 — texto de pergunta não lê" }
-    - { id: gdn_mobile_banner,   reason: "320x50 — pergunta + CTA não cabem" }
-    - { id: fb_right_column,     reason: "Low-res desktop — micro-commitment quebra" }
+  - id: yt_masthead
+    reason: 16:9 funciona mas headline ficaria muito pequena em masthead
+  - id: gdn_leaderboard
+    reason: 728x90 — texto de pergunta não lê
+  - id: gdn_mobile_banner
+    reason: 320x50 — pergunta + CTA não cabem
+  - id: fb_right_column
+    reason: Low-res desktop — micro-commitment quebra
+template_color_defaults:
+  BG_PRIMARY: '#FAF6F0'
+  ACCENT: '#F57B51'
+  TEXT_PRIMARY: '#1E3A5F'
+  BORDER: '#FFFFFF'
+  BORDER_2: '#D1D5DB'
+  TEXT_PRIMARY_2: '#F57B51'
+  TEXT_MUTED: '#6B7280'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Commitment / Small Ask First
@@ -98,12 +165,12 @@ Anúncio estático que pede ALGO PEQUENO antes da venda — uma resposta a pergu
 Create a friendly low-threat Commitment / Small Ask ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (quiz-card approachable layout):
-- Background: warm off-white #FAF6F0 solid color, 2% subtle paper texture, very calm, no gradient, no dramatic elements
-- Top 10%: small brand mark and tiny all-caps microcopy "{TEASER_MICROCOPY}" (e.g., "1 PERGUNTA RÁPIDA") in soft coral #F57B51
-- Headline area (15-40%): friendly serif question "{QUESTION}" in navy #1E3A5F, sentence case, ending with question mark, large but not overpowering
-- Options area (40-78%): 2 or 3 horizontal answer cards stacked, each card white #FFFFFF with 1px border #D1D5DB, rounded corners 12px, padding generous, each card contains: a small line-art icon on the left, answer text "{OPTION_N}" centered, a small radio/check indicator on the right
-- CTA (78-90%): rounded rectangle button with coral fill #F57B51, bold white text "{CTA_TEXT}" (e.g., "CONTINUAR" or "VER RESULTADO"), 16px corner radius
-- Bottom 10%: gray #6B7280 microcopy "{REASSURANCE_MICROCOPY}" (e.g., "Resultado em 30 segundos — sem compra obrigatória")
+- Background: {BG_PRIMARY} solid color, 2% subtle paper texture, very calm, no gradient, no dramatic elements
+- Top 10%: small brand mark and tiny all-caps microcopy "{TEASER_MICROCOPY}" (e.g., "1 PERGUNTA RÁPIDA") in {ACCENT}
+- Headline area (15-40%): friendly serif question "{QUESTION}" in {TEXT_PRIMARY}, sentence case, ending with question mark, large but not overpowering
+- Options area (40-78%): 2 or 3 horizontal answer cards stacked, each card {BORDER} with 1px border {BORDER_2}, rounded corners 12px, padding generous, each card contains: a small line-art icon on the left, answer text "{OPTION_N}" centered, a small radio/check indicator on the right
+- CTA (78-90%): rounded rectangle button with coral fill {TEXT_PRIMARY_2}, bold white text "{CTA_TEXT}" (e.g., "CONTINUAR" or "VER RESULTADO"), 16px corner radius
+- Bottom 10%: {TEXT_MUTED} microcopy "{REASSURANCE_MICROCOPY}" (e.g., "Resultado em 30 segundos — sem compra obrigatória")
 
 STYLE:
 - Inviting, approachable, editorial — feels like a low-stakes magazine quiz

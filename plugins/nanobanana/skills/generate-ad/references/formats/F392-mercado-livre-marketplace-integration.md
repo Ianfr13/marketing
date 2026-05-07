@@ -6,40 +6,108 @@ category: Brasil & LATAM
 subcategory: Marketplace / Retail Integration
 industry: multi
 ad_type: static
-angles: [trust-marketplace, conveniencia, prova-social, brasilidade]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- trust-marketplace
+- conveniencia
+- prova-social
+- brasilidade
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, audiencia-marketplace, trust-lowering, frete-rapido]
-avoid_for: [marca-premium-dtc-exclusiva, b2b-enterprise, assinatura-recorrente]
-event_tags: [mercado-livre-full, cyber-monday-ml, dia-do-consumidor]
-
+best_for:
+- conversao-direta
+- audiencia-marketplace
+- trust-lowering
+- frete-rapido
+avoid_for:
+- marca-premium-dtc-exclusiva
+- b2b-enterprise
+- assinatura-recorrente
+event_tags:
+- mercado-livre-full
+- cyber-monday-ml
+- dia-do-consumidor
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — logo de marketplace de terceiro quebra editorial" }
-    - { id: taboola_midarticle,     reason: "Native — ad parece retail puro" }
-    - { id: yt_masthead,            reason: "16:9 — layout não mantém hierarquia marketplace" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para logo ML + produto + trust" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — não comporta logo do ML" }
-    - { id: fb_right_column,        reason: "Low-res — selo Mercado Líder ilegível" }
+  - id: taboola_feed_thumbnail
+    reason: Native — logo de marketplace de terceiro quebra editorial
+  - id: taboola_midarticle
+    reason: Native — ad parece retail puro
+  - id: yt_masthead
+    reason: 16:9 — layout não mantém hierarquia marketplace
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para logo ML + produto + trust
+  - id: gdn_mobile_banner
+    reason: 320x50 — não comporta logo do ML
+  - id: fb_right_column
+    reason: Low-res — selo Mercado Líder ilegível
+template_color_defaults:
+  BG_PRIMARY: '#FFE600'
+  BADGE_BG: '#FF7733'
+  ACCENT: '#3483FA'
+  BADGE_BG_2: '#00A650'
+  BADGE_TEXT: '#FFFFFF'
+  CTA_BG: '#3483FA'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Mercado Livre / Marketplace Integration
@@ -101,15 +169,15 @@ Anúncio estático que promove a disponibilidade do produto no Mercado Livre, de
 Create a Mercado Livre marketplace ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: solid Mercado Livre yellow #FFE600 with 3% film grain for texture, no banding
-- Top strip (10% of image height): white horizontal banner containing the Mercado Livre logo on the left (stylized handshake icon in yellow and navy) and an orange/red badge "MERCADO LÍDER" #FF7733 on the right, clean Inter Bold typography
+- Background: solid Mercado Livre {BG_PRIMARY} with 3% film grain for texture, no banding
+- Top strip (10% of image height): white horizontal banner containing the Mercado Livre logo on the left (stylized handshake icon in yellow and navy) and an orange/red badge "MERCADO LÍDER" {BADGE_BG} on the right, clean Inter Bold typography
 - Center-left (40% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft studio lighting from top-left at 45 degrees, minimal specular highlights, soft drop shadow beneath at 45 degrees with 15% opacity blur, product straight on
 - Upper-right (above price): gold star rating "★★★★★ {RATING}" in orange/gold color followed by gray text "({REVIEW_COUNT} avaliações)", Inter Regular
-- Center-right: massive price "{CURRENCY_SYMBOL}{PRICE}" in ultra-bold condensed sans-serif (Anton / Inter Black), solid navy #3483FA, occupying 28% of image height
+- Center-right: massive price "{CURRENCY_SYMBOL}{PRICE}" in ultra-bold condensed sans-serif (Anton / Inter Black), {ACCENT}, occupying 28% of image height
 - Below price: smaller text "{INSTALLMENT_TEXT}" (e.g. "em 12x R$ 10,58 sem juros") in dark navy Inter SemiBold
-- Top-right corner: green rectangular badge "FRETE FULL" #00A650 with white bold text, angled slightly, signifying fast shipping
+- Top-right corner: {BADGE_BG} rectangular badge "FRETE FULL" {BADGE_BG_2} with {BADGE_TEXT} bold text, angled slightly, signifying fast shipping
 - Top-left: headline "{HEADLINE}" in bold navy uppercase, Proxima Nova Bold style, max 2 lines, solid flat color
-- Bottom center: blue rectangular CTA button #3483FA with white bold text "{CTA_TEXT}" (e.g. COMPRAR NO MERCADO LIVRE)
+- Bottom center: blue rectangular CTA button {CTA_BG} with white bold text "{CTA_TEXT}" (e.g. COMPRAR NO MERCADO LIVRE)
 - Thin bottom strip: small dark navy text "Compra Garantida • Chega em {SHIPPING_DAYS}"
 
 STYLE:

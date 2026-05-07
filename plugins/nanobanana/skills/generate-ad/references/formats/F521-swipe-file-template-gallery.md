@@ -6,40 +6,99 @@ category: Info Product
 subcategory: Lead Magnet & Resource Library
 industry: multi
 ad_type: static
-angles: [resource-offer, lead-magnet, curiosity, authority]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- resource-offer
+- lead-magnet
+- curiosity
+- authority
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, newsletter-growth, list-building, community-building]
-avoid_for: [premium-luxo, direct-sale-bofu, cold-bofu]
+best_for:
+- lead-gen
+- newsletter-growth
+- list-building
+- community-building
+avoid_for:
+- premium-luxo
+- direct-sale-bofu
+- cold-bofu
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — mosaico de templates parece UI de app, viola padrão editorial" }
-    - { id: taboola_midarticle,     reason: "Native — grid denso não encaixa no fluxo de artigo" }
-    - { id: yt_masthead,            reason: "16:9 — grid vertical perde hierarquia em wide" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — miniaturas ilegíveis" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: gdn_leaderboard,        reason: "728x90 — grid não renderiza em banner horizontal" }
-    - { id: fb_right_column,        reason: "Low-res desktop — perde detalhe das thumbnails" }
+  - id: taboola_feed_thumbnail
+    reason: Native — mosaico de templates parece UI de app, viola padrão editorial
+  - id: taboola_midarticle
+    reason: Native — grid denso não encaixa no fluxo de artigo
+  - id: yt_masthead
+    reason: 16:9 — grid vertical perde hierarquia em wide
+  - id: gdn_mobile_banner
+    reason: 320x50 — miniaturas ilegíveis
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: gdn_leaderboard
+    reason: 728x90 — grid não renderiza em banner horizontal
+  - id: fb_right_column
+    reason: Low-res desktop — perde detalhe das thumbnails
+template_color_defaults:
+  BG_PRIMARY: '#1A1A2E'
+  TEXT_PRIMARY: '#E94560'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Swipe File / Template Gallery
@@ -97,8 +156,8 @@ Create a clean "Swipe File Gallery" lead-magnet ad in {ASPECT_RATIO} aspect rati
 
 COMPOSITION (horizontal layout):
 - Background: solid {BG_COLOR} with subtle 3% film grain texture, no banding
-- Top 15%: centered headline "{HEADLINE}" in Montserrat Bold uppercase, dark navy #1A1A2E on light background or white on dark background, max 2 lines
-- Top-right corner of the headline row: large numeric count "{TEMPLATE_COUNT}" in ultra-bold condensed sans (Anton/Bebas Neue style) in accent color #E94560, followed by small label "{TEMPLATE_LABEL}"
+- Top 15%: centered headline "{HEADLINE}" in Montserrat Bold uppercase, {BG_PRIMARY} on light background or white on dark background, max 2 lines
+- Top-right corner of the headline row: large numeric count "{TEMPLATE_COUNT}" in ultra-bold condensed sans (Anton/Bebas Neue style) in accent color {TEXT_PRIMARY}, followed by small label "{TEMPLATE_LABEL}"
 - Middle area (15% to 75% of the canvas): mosaic grid of {TEMPLATE_COUNT_VISUAL} mock template thumbnails arranged as a 4-column x 3-row matrix (or 3x3 if fewer), each thumbnail is a flat 2D mockup card with rounded 12px corners, soft drop shadow at 90 degrees 16px blur 12% black opacity
 - Each thumbnail slightly rotated between -3 and +3 degrees for a casually-scattered "swipe file" feel
 - Thumbnails depict diverse {TEMPLATE_CATEGORY} layouts: covers with headlines, charts, typographic posters, product cards — all in coherent brand palette

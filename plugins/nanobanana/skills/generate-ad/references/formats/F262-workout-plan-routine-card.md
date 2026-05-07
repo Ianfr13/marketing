@@ -6,41 +6,110 @@ category: E-Commerce & DTC
 subcategory: Health, Fitness & Wellness — Plan & Routine
 industry: health
 ad_type: static
-angles: [plano-pronto, lead-magnet, utilidade, save-worthy, pt-no-bolso]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- plano-pronto
+- lead-magnet
+- utilidade
+- save-worthy
+- pt-no-bolso
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, save-rate, brand-building, email-capture, primeira-compra]
-avoid_for: [bofu-agressivo, liquidacao-preco, b2b-enterprise]
-event_tags: [ano-novo, desafio-30-dias, volta-academia, summer-body]
-
+best_for:
+- lead-gen
+- save-rate
+- brand-building
+- email-capture
+- primeira-compra
+avoid_for:
+- bofu-agressivo
+- liquidacao-preco
+- b2b-enterprise
+event_tags:
+- ano-novo
+- desafio-30-dias
+- volta-academia
+- summer-body
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: routine-grid }
-  "4:5":  { pixels: "1080x1350", layout: routine-grid, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical-week-stack }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: routine-grid
+  '4:5':
+    pixels: 1080x1350
+    layout: routine-grid
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical-week-stack
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_square, name: "Taboola Feed Square",    aspect: "1:1",  pixels: "1080x1080" }
-    - { id: taboola_midarticle,  name: "Taboola Mid-Article",    aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_midarticle
+    name: Taboola Mid-Article
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "16:9 thumbnail — grid de 7 dias não cabe" }
-    - { id: yt_masthead,            reason: "Wide — tabela vertical quebra" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para tabela" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — texto denso ilegível" }
+  - id: taboola_feed_thumbnail
+    reason: 16:9 thumbnail — grid de 7 dias não cabe
+  - id: yt_masthead
+    reason: Wide — tabela vertical quebra
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para tabela
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — texto denso ilegível
+template_color_defaults:
+  BG_PRIMARY: '#E5E7EB'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Workout Plan / Routine Card
@@ -102,7 +171,7 @@ Anúncio estático que apresenta um plano de treino pronto em formato de card/ta
 Create a Workout Plan / Routine Card ad in {ASPECT_RATIO} aspect ratio for {PROGRAM_NAME}.
 
 COMPOSITION (routine-grid info-card):
-- Background: {BACKGROUND_COLOR} solid with very subtle 8px light grid lines overlay in #E5E7EB at 20% opacity (feels like a planner page)
+- Background: {BACKGROUND_COLOR} solid with very subtle 8px light grid lines overlay in {BG_PRIMARY} at 20% opacity (feels like a planner page)
 - Top-left or top-center: program title "{PROGRAM_TITLE}" in uppercase condensed sans-serif bold (Anton / Oswald style), color {TEXT_COLOR}
 - Just below title: subtitle "{SUBTITLE}" in lighter sans-serif, color medium gray
 - Main stage: 3-column table structure for "{DAY_1_LABEL}", "{DAY_2_LABEL}", "{DAY_3_LABEL}"

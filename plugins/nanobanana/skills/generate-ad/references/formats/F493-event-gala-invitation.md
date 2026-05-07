@@ -6,41 +6,110 @@ category: Nonprofit & Causes
 subcategory: Fundraising Events & Galas
 industry: multi
 ad_type: static
-angles: [evento, escassez, exclusividade, aspirational, social-proof]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- evento
+- escassez
+- exclusividade
+- aspirational
+- social-proof
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [ticket-sales, lead-gen, donor-retention, brand-awareness]
-avoid_for: [cold-audience, commodity-retail, impulse-buy]
-event_tags: [gala-season, year-end-fundraiser, anniversary-event, black-tie]
-
+best_for:
+- ticket-sales
+- lead-gen
+- donor-retention
+- brand-awareness
+avoid_for:
+- cold-audience
+- commodity-retail
+- impulse-buy
+event_tags:
+- gala-season
+- year-end-fundraiser
+- anniversary-event
+- black-tie
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: vertical-card }
-  "4:5":  { pixels: "1080x1350", layout: vertical-card, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: vertical-card
+  '4:5':
+    pixels: 1080x1350
+    layout: vertical-card
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — convite black-tie viola visual editorial" }
-    - { id: taboola_feed_square,    reason: "Native — aspecto aspirational não casa com artigos informativos" }
-    - { id: taboola_midarticle,     reason: "Native — mid-article exige humildade visual" }
-    - { id: yt_masthead,            reason: "16:9 quebra hierarquia do convite vertical" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para data + local + CTA" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — insuficiente para convite" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop destrói a estética black-tie" }
+  - id: taboola_feed_thumbnail
+    reason: Native — convite black-tie viola visual editorial
+  - id: taboola_feed_square
+    reason: Native — aspecto aspirational não casa com artigos informativos
+  - id: taboola_midarticle
+    reason: Native — mid-article exige humildade visual
+  - id: yt_masthead
+    reason: 16:9 quebra hierarquia do convite vertical
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para data + local + CTA
+  - id: gdn_mobile_banner
+    reason: 320x50 — insuficiente para convite
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop destrói a estética black-tie
+template_color_defaults:
+  BG_PRIMARY: '#0A0A0A'
+  BORDER: '#D4A84B'
+  ACCENT: '#EDD7B7'
+  TEXT_PRIMARY: '#EDD7B7'
+  ACCENT_2: '#D4A84B'
+  CTA_BG: '#D4A84B'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Event / Gala Invitation
@@ -105,15 +174,15 @@ Convite estático para evento filantrópico — jantar beneficente, gala, leilã
 Create an elegant black-tie gala invitation nonprofit ad in {ASPECT_RATIO} aspect ratio for the event "{EVENT_NAME}" hosted by {CAUSE_NAME}.
 
 COMPOSITION (vertical card layout):
-- Background: deep black #0A0A0A with subtle 4 percent cinematic film grain, premium matte finish
-- Optional thin gold #D4A84B rectangular frame border with minimal art-deco ornaments at each corner, inset 40px from edges
-- Top center (10 percent): small-caps tracked kicker "{INVITATION_KICKER}" in champagne #EDD7B7 sans-serif
-- Upper-center (30 percent height): event name "{EVENT_NAME}" in massive serif display typography (Bodoni Black / Playfair Display Black style) in champagne #EDD7B7, centered, tight leading, dramatic scale
+- Background: {BG_PRIMARY} with subtle 4 percent cinematic film grain, premium matte finish
+- Optional thin {BORDER} rectangular frame border with minimal art-deco ornaments at each corner, inset 40px from edges
+- Top center (10 percent): small-caps tracked kicker "{INVITATION_KICKER}" in champagne {ACCENT} sans-serif
+- Upper-center (30 percent height): event name "{EVENT_NAME}" in massive serif display typography (Bodoni Black / Playfair Display Black style) in champagne {TEXT_PRIMARY}, centered, tight leading, dramatic scale
 - Just below name: edition label "{EVENT_EDITION}" in italic serif regular champagne, small scale
-- Middle divider: single horizontal hairline in gold #D4A84B, 60 percent width, centered
-- Center-lower: date "{EVENT_DATE}" in geometric sans-serif (Futura Light style) large, gold #D4A84B
+- Middle divider: single horizontal hairline in {BORDER}, 60 percent width, centered
+- Center-lower: date "{EVENT_DATE}" in geometric sans-serif (Futura Light style) large, {ACCENT_2}
 - Below date: location "{EVENT_LOCATION}" in serif regular champagne, single line centered
-- Bottom (15 percent): rectangular outline CTA button with gold #D4A84B border and champagne text "{CTA_TEXT}"
+- Bottom (15 percent): rectangular outline CTA button with {CTA_BG} border and champagne text "{CTA_TEXT}"
 - Bottom-center (5 percent): small wordmark logo of "{CAUSE_NAME}" in understated champagne
 
 STYLE:

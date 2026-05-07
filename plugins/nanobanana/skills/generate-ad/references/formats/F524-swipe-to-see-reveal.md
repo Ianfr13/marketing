@@ -6,41 +6,104 @@ category: Engagement
 subcategory: Curiosity Gap
 industry: multi
 ad_type: static
-angles: [curiosity, reveal, engagement, tease]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- curiosity
+- reveal
+- engagement
+- tease
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [engajamento, cliques, awareness, curiosity-driven]
-avoid_for: [bofu-direto, premium-luxo, b2b-enterprise]
+best_for:
+- engajamento
+- cliques
+- awareness
+- curiosity-driven
+avoid_for:
+- bofu-direto
+- premium-luxo
+- b2b-enterprise
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical, recommended: true }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+    recommended: true
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920", recommended: true }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+    recommended: true
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — estética de reveal/tease viola editorial" }
-    - { id: taboola_midarticle,     reason: "Native — CTA gestual não traduz em content passivo" }
-    - { id: yt_masthead,            reason: "Formato 16:9 — reveal de metade não escala" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para split reveal" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — ilegível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — reveal perde impacto" }
+  - id: taboola_feed_thumbnail
+    reason: Native — estética de reveal/tease viola editorial
+  - id: taboola_midarticle
+    reason: Native — CTA gestual não traduz em content passivo
+  - id: yt_masthead
+    reason: Formato 16:9 — reveal de metade não escala
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para split reveal
+  - id: gdn_mobile_banner
+    reason: 320x50 — ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — reveal perde impacto
+template_color_defaults:
+  ACCENT: '#0F172A'
+  BORDER: '#FDE047'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Swipe-to-See / Reveal
@@ -101,8 +164,8 @@ Create a Swipe-to-See Reveal ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME
 
 COMPOSITION (horizontal 50/50 reveal, vertical divider):
 - Left side (0-50% width): fully photographic image of {REVEAL_CONTENT} with natural lighting, sharp focus, editorial polish
-- Right side (50-100% width): same content but heavily blurred with gaussian 40px + dark navy #0F172A overlay at 70% opacity, with subtle texture
-- Vertical divider line at 50% width: 4px thick bright neon yellow #FDE047 with 4px outer glow
+- Right side (50-100% width): same content but heavily blurred with gaussian 40px + {ACCENT} overlay at 70% opacity, with subtle texture
+- Vertical divider line at 50% width: 4px thick bright neon {BORDER} with 4px outer glow
 - Overlay on right side (centered): large lock icon or eye-closed emoji 120px, white with soft shadow
 - Right side below icon: vertical text "ARRASTE >>" in Inter Bold 28pt neon yellow, with chevron arrows pointing right
 - Top area (10-20%): headline "{HEADLINE}" spanning full width in white Inter Black uppercase 38pt, with soft dark background strip for legibility

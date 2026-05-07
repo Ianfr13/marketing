@@ -6,41 +6,101 @@ category: E-Commerce & DTC
 subcategory: Illustrated Scene
 industry: multi
 ad_type: illustrated-scene
-angles: [pain-point, aspirational, fomo, leverage]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- pain-point
+- aspirational
+- fomo
+- leverage
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [brand-awareness, lead-gen, bundle-offer, community]
-avoid_for: [flash-sale, single-sku-basic, premium-luxury-minimal]
+best_for:
+- brand-awareness
+- lead-gen
+- bundle-offer
+- community
+avoid_for:
+- flash-sale
+- single-sku-basic
+- premium-luxury-minimal
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — cena de batalha não é editorial" }
-    - { id: taboola_feed_square,    reason: "Native — ilustração forte parece ad, não content" }
-    - { id: taboola_midarticle,     reason: "Native — viola formato editorial" }
-    - { id: yt_masthead,            reason: "16:9 — o contraste de escala depende de composição 4:5 ou 9:16" }
-    - { id: gdn_leaderboard,        reason: "728x90 — impossível ler o exército em estreito" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — detalhamento ilegível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res — perde detalhamento do exército" }
+  - id: taboola_feed_thumbnail
+    reason: Native — cena de batalha não é editorial
+  - id: taboola_feed_square
+    reason: Native — ilustração forte parece ad, não content
+  - id: taboola_midarticle
+    reason: Native — viola formato editorial
+  - id: yt_masthead
+    reason: 16:9 — o contraste de escala depende de composição 4:5 ou 9:16
+  - id: gdn_leaderboard
+    reason: 728x90 — impossível ler o exército em estreito
+  - id: gdn_mobile_banner
+    reason: 320x50 — detalhamento ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res — perde detalhamento do exército
+template_color_defaults:
+  TEXT_MUTED: '#0A0A0A'
+  ACCENT: '#C9A84C'
+  ACCENT_2: '#2DD4FF'
 ---
 
 # Solo Fighter vs Army
@@ -99,7 +159,7 @@ Create a cinematic illustrated ad creative in {ASPECT_RATIO} aspect ratio, bold 
 SPLIT-SCREEN SCENE (50/50 vertical split with subtle glowing divider line in the center):
 
 LEFT HALF — "The old way, alone":
-- Near-black environment #0A0A0A with cold desaturated gray-blue ambient
+- Near-black environment {TEXT_MUTED} with cold desaturated gray-blue ambient
 - One exhausted figure ({CHARACTER_DESCRIPTION}) standing slightly hunched in the foreground, fatigued posture, dark circles under eyes visible even in illustration
 - Surrounding the figure: a chaotic swarm of small menacing entities representing the pain point — flying papers, small monsters, tangled wires, glowing red notification bubbles, clock icons — crowding in from all sides
 - Harsh cold blue-gray top-down lighting, long hard shadows, color temperature 5500K
@@ -108,7 +168,7 @@ LEFT HALF — "The old way, alone":
 RIGHT HALF — "With {PRODUCT_NAME}":
 - Same figure, now standing tall in confident heroic posture, relaxed shoulders, subtle smile
 - Behind the figure: an ARMY of 15 to 20 helpers in organized formation receding into depth — can be {ARMY_TYPE} (soldiers, robots, glowing agents, knights)
-- Warm golden lighting from above #C9A84C with visible god-rays, cyan rim light #2DD4FF outlining the helpers
+- Warm golden lighting from above {ACCENT} with visible god-rays, cyan rim {ACCENT_2} outlining the helpers
 - Product {PRODUCT_HERO_VISUAL} glowing in the figure's hand or floating beside them as the source of the army
 - The scale contrast must be DRAMATIC — left side one vs many tasks, right side one commanding many
 
@@ -117,7 +177,7 @@ DIVIDER:
 
 TEXT OVERLAY:
 - Top (12 percent of image height, safe zone): headline "{HEADLINE}" in white bold uppercase condensed sans-serif, with black gradient fade behind so text stays legible
-- Bottom strip (12 percent): left label "{LEFT_LABEL}" in desaturated white, right label "{RIGHT_LABEL}" in gold #C9A84C. Center: "{SUPPORTING_TEXT}" in smaller Inter SemiBold white
+- Bottom strip (12 percent): left label "{LEFT_LABEL}" in desaturated white, right label "{RIGHT_LABEL}" in {ACCENT}. Center: "{SUPPORTING_TEXT}" in smaller Inter SemiBold white
 
 STYLE:
 - Bold graphic novel / epic illustration, painterly brush textures visible

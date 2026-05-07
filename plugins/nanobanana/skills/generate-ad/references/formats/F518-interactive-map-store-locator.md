@@ -6,40 +6,114 @@ category: Lead Generation & Interactive
 subcategory: Geolocated Discovery
 industry: multi
 ad_type: static
-angles: [proximidade-fisica, conveniencia, cobertura, ancoragem-local, prova-de-escala]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- proximidade-fisica
+- conveniencia
+- cobertura
+- ancoragem-local
+- prova-de-escala
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [retail-local, multilocation, health-clinic-network, franchise-discovery, event-wayfinding]
-avoid_for: [d2c-online-only, audiencia-global, saas-remoto]
-event_tags: [launch-local, franchise-expansion, store-opening, grand-opening-week]
-
+best_for:
+- retail-local
+- multilocation
+- health-clinic-network
+- franchise-discovery
+- event-wayfinding
+avoid_for:
+- d2c-online-only
+- audiencia-global
+- saas-remoto
+event_tags:
+- launch-local
+- franchise-expansion
+- store-opening
+- grand-opening-week
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumbnail", aspect: "16:9", pixels: "1200x628" }
-    - { id: gdn_billboard,       name: "GDN Billboard",          aspect: "16:9", pixels: "970x250" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumbnail
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: gdn_billboard
+    name: GDN Billboard
+    aspect: '16:9'
+    pixels: 970x250
   unsupported:
-    - { id: taboola_midarticle,     reason: "Native — mapa pode parecer ad confuso sem contexto geo" }
-    - { id: yt_masthead,            reason: "Wide 16:9 perde densidade de pins" }
-    - { id: gdn_leaderboard,        reason: "728x90 — mapa + pins + CTA não cabe" }
-    - { id: gdn_mobile_banner,      reason: "320x50 inviável" }
-    - { id: fb_right_column,        reason: "Low-res desktop quebra detalhe dos pins" }
+  - id: taboola_midarticle
+    reason: Native — mapa pode parecer ad confuso sem contexto geo
+  - id: yt_masthead
+    reason: Wide 16:9 perde densidade de pins
+  - id: gdn_leaderboard
+    reason: 728x90 — mapa + pins + CTA não cabe
+  - id: gdn_mobile_banner
+    reason: 320x50 inviável
+  - id: fb_right_column
+    reason: Low-res desktop quebra detalhe dos pins
+template_color_defaults:
+  BG_PRIMARY: '#DDE6ED'
+  BG_SECONDARY: '#E4EFE1'
+  BG_SECONDARY_2: '#9CA3AF'
+  ACCENT: '#EF4444'
+  ACCENT_2: '#C9A961'
+  TEXT_PRIMARY: '#111827'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Interactive Map / Store Locator
@@ -101,12 +175,12 @@ Anúncio estático que mostra um mapa estilizado com pins de localizações (loj
 Create a stylized interactive map store-locator static ad in {ASPECT_RATIO} aspect ratio for "{BRAND_OR_NETWORK_NAME}".
 
 COMPOSITION (horizontal layout):
-- Background: flat illustrated map of {MAP_REGION} (e.g. "greater Sao Paulo" or "Brazilian southeast region") in Mapbox-style soft palette — pale blue-gray water #DDE6ED, light green land #E4EFE1, mid gray streets #9CA3AF, thin hairlines, no photographic satellite textures
-- Scattered across the map: {NUM_GENERIC_PINS} generic location pins in vibrant red #EF4444, teardrop shape, small size, with tiny white numbers or dots inside
-- One highlighted featured pin: larger pin in "{BRAND_ACCENT_COLOR}" (e.g. gold #C9A961) with concentric pulse glow around it (3 expanding circles at decreasing opacity 40%, 25%, 10%) suggesting active location, labeled "{FEATURED_PIN_LABEL}" on a small white callout card with soft shadow
-- Top (5-15%): headline "{HEADLINE}" in dark gray #111827 bold sans-serif, 1 to 2 lines
+- Background: flat illustrated map of {MAP_REGION} (e.g. "greater Sao Paulo" or "Brazilian southeast region") in Mapbox-style soft palette — pale blue-gray water {BG_PRIMARY}, light green land {BG_SECONDARY}, mid gray streets {BG_SECONDARY_2}, thin hairlines, no photographic satellite textures
+- Scattered across the map: {NUM_GENERIC_PINS} generic location pins in vibrant {ACCENT}, teardrop shape, small size, with tiny white numbers or dots inside
+- One highlighted featured pin: larger pin in "{BRAND_ACCENT_COLOR}" (e.g. {ACCENT_2}) with concentric pulse glow around it (3 expanding circles at decreasing opacity 40%, 25%, 10%) suggesting active location, labeled "{FEATURED_PIN_LABEL}" on a small white callout card with soft shadow
+- Top (5-15%): headline "{HEADLINE}" in {TEXT_PRIMARY} bold sans-serif, 1 to 2 lines
 - Floating info card (bottom-left or bottom-right, 30% width): white rectangle with 12px rounded corners and soft shadow, containing "{STORE_COUNT}" in large bold (e.g. "47") + label "{COUNT_LABEL}" (e.g. "unidades em 12 cidades")
-- Bottom (82-92%): rectangular CTA button solid black #000000 with white bold uppercase text "{CTA_TEXT}"
+- Bottom (82-92%): rectangular CTA button {CTA_BG} with white bold uppercase text "{CTA_TEXT}"
 - Top-right: small brand logo
 
 STYLE:

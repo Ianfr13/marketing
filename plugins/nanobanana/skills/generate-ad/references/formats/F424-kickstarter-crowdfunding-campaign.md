@@ -6,39 +6,104 @@ category: Product Launch
 subcategory: Crowdfunding
 industry: multi
 ad_type: static
-angles: [validacao, comunidade, early-backer, recompensa]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- validacao
+- comunidade
+- early-backer
+- recompensa
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, pre-venda, community-building, validacao-mercado]
-avoid_for: [bofu-commoditizado, audiencia-cold, produto-regulado-pesado]
-event_tags: [crowdfunding-launch, kickstarter-live, pre-order-day]
-
+best_for:
+- lead-gen
+- pre-venda
+- community-building
+- validacao-mercado
+avoid_for:
+- bofu-commoditizado
+- audiencia-cold
+- produto-regulado-pesado
+event_tags:
+- crowdfunding-launch
+- kickstarter-live
+- pre-order-day
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — progress bar parece promoção, reprovado" }
-    - { id: taboola_midarticle,     reason: "Native — hierarquia crowdfunding quebra editorial" }
-    - { id: yt_masthead,            reason: "16:9 não acomoda bar + tiers + backers" }
-    - { id: gdn_leaderboard,        reason: "728x90 não comporta progress bar legível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 sem espaço para recompensa + meta" }
-    - { id: fb_right_column,        reason: "Low-res apaga a barra de progresso" }
+  - id: taboola_feed_thumbnail
+    reason: Native — progress bar parece promoção, reprovado
+  - id: taboola_midarticle
+    reason: Native — hierarquia crowdfunding quebra editorial
+  - id: yt_masthead
+    reason: 16:9 não acomoda bar + tiers + backers
+  - id: gdn_leaderboard
+    reason: 728x90 não comporta progress bar legível
+  - id: gdn_mobile_banner
+    reason: 320x50 sem espaço para recompensa + meta
+  - id: fb_right_column
+    reason: Low-res apaga a barra de progresso
+template_color_defaults:
+  BG_PRIMARY: '#05CE78'
+  BG_SECONDARY: '#0A0A0A'
+  BG_PRIMARY_2: '#374151'
+  BG_SECONDARY_2: '#10B981'
+  BADGE_BG: '#0A0A0A'
+  CTA_BG: '#0A0A0A'
+  CTA_TEXT: '#10B981'
 ---
 
 # Kickstarter / Crowdfunding Campaign
@@ -102,13 +167,13 @@ Anúncio estático que comunica campanha de financiamento coletivo — barra de 
 Create a crowdfunding campaign ad in {ASPECT_RATIO} aspect ratio for {PROJECT_NAME} by {BRAND_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: vibrant crowdfunding green #05CE78 with 3% grain texture (or black #0A0A0A if {BG_MODE} is "dark"), subtle dot pattern at 2% opacity
+- Background: vibrant crowdfunding {BG_PRIMARY} with 3% grain texture (or {BG_SECONDARY} if {BG_MODE} is "dark"), subtle dot pattern at 2% opacity
 - Top 12%: project name "{PROJECT_NAME}" in pure white Montserrat Bold uppercase, centered, small scale
 - Upper-center (20-40%): MASSIVE percentage "{GOAL_PERCENT}%" in white Montserrat Black, occupies 20% of image height, with small label "DA META ATINGIDA" in Inter SemiBold to the right
-- Just below percentage: horizontal progress bar 80% wide, track in gray #374151, fill in success green #10B981 filling to {GOAL_PERCENT}%, rounded ends, subtle inner shadow
+- Just below percentage: horizontal progress bar 80% wide, track in {BG_PRIMARY_2}, fill in success {BG_SECONDARY_2} filling to {GOAL_PERCENT}%, rounded ends, subtle inner shadow
 - Below progress bar (42-55%): three metric columns separated by thin white dividers: "{BACKERS_COUNT} BACKERS" | "{CURRENCY_SYMBOL}{AMOUNT_RAISED} ARRECADADO" | "{DAYS_LEFT} DIAS RESTANTES", all in white Montserrat Bold with small Inter label beneath
-- Middle-lower (60-80%): rewarded tier card with white background and soft shadow, containing: small thumbnail of {PRODUCT_HERO_VISUAL} on left, "VOCÊ RECEBE" badge top, tier description "{REWARD_DESCRIPTION}" in navy #0A0A0A Inter SemiBold on right
-- Bottom 12%: solid rectangular CTA button filled with pure black #0A0A0A (if green background) or green #10B981 (if dark background), white bold text "{CTA_TEXT}" Montserrat Bold uppercase
+- Middle-lower (60-80%): rewarded tier card with white background and soft shadow, containing: small thumbnail of {PRODUCT_HERO_VISUAL} on left, "VOCÊ RECEBE" badge top, tier description "{REWARD_DESCRIPTION}" in {BADGE_BG} Inter SemiBold on right
+- Bottom 12%: solid rectangular CTA button filled with {CTA_BG} (if green background) or {CTA_TEXT} (if dark background), white bold text "{CTA_TEXT}" Montserrat Bold uppercase
 - Top-right corner: small {PLATFORM_LOGO_TEXT} (e.g., "KICKSTARTER" or "CATARSE") logo text in white
 
 STYLE:

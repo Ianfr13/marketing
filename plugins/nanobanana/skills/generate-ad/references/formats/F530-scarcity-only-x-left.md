@@ -6,41 +6,110 @@ category: E-Commerce & DTC
 subcategory: Urgency & Scarcity
 industry: multi
 ad_type: static
-angles: [escassez-estoque, urgencia, conversao, fomo]
-funnel_stages: [bofu]
-audience_temp: [warm, hot]
+angles:
+- escassez-estoque
+- urgencia
+- conversao
+- fomo
+funnel_stages:
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, edicao-limitada, ultimas-unidades, retargeting]
-avoid_for: [cold-audience, premium-luxo, sempre-verde]
-event_tags: [limited-edition, low-stock, last-units, exclusivo]
-
+best_for:
+- conversao-direta
+- edicao-limitada
+- ultimas-unidades
+- retargeting
+avoid_for:
+- cold-audience
+- premium-luxo
+- sempre-verde
+event_tags:
+- limited-edition
+- low-stock
+- last-units
+- exclusivo
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — escassez agressiva viola editorial" }
-    - { id: taboola_midarticle,     reason: "Native — selo de unidades restantes reprovado" }
-    - { id: yt_masthead,            reason: "Formato 16:9 — ticker de estoque otimizado para feed" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para contador + produto" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — ilegível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — selo de escassez perde legibilidade" }
+  - id: taboola_feed_thumbnail
+    reason: Native — escassez agressiva viola editorial
+  - id: taboola_midarticle
+    reason: Native — selo de unidades restantes reprovado
+  - id: yt_masthead
+    reason: Formato 16:9 — ticker de estoque otimizado para feed
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para contador + produto
+  - id: gdn_mobile_banner
+    reason: 320x50 — ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — selo de escassez perde legibilidade
+template_color_defaults:
+  BG_PRIMARY: '#0F172A'
+  BADGE_BG: '#EF4444'
+  BG_PRIMARY_2: '#EF4444'
+  BG_SECONDARY: '#F59E0B'
+  BG_SECONDARY_2: '#334155'
+  CTA_BG: '#FDE047'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Scarcity / Only X Left
@@ -101,12 +170,12 @@ Anúncio estático com contador de estoque visível — "Só 12 unidades", "Últ
 Create a Scarcity / Only X Left ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: deep navy #0F172A with 4% noise texture, subtle horizontal ticker-style lines at 2% white opacity along the bottom
-- Top (6-14%): small red #EF4444 rounded pill badge with white bold uppercase text "{STOCK_WARNING_LABEL}"
-- Hero counter block (14-44%): left side shows MASSIVE number "{STOCK_COUNT}" in alarm red #EF4444 or amber #F59E0B Archivo Black 160pt, with small uppercase label "{STOCK_LABEL}" in white Inter SemiBold 20pt above it; right side shows a horizontal stock progress bar 500px wide 24px tall, rounded, dark gray #334155 background with same-accent color fill at {STOCK_PERCENT}% width, optional small warning icon ⚠
+- Background: {BG_PRIMARY} with 4% noise texture, subtle horizontal ticker-style lines at 2% white opacity along the bottom
+- Top (6-14%): small {BADGE_BG} rounded pill badge with white bold uppercase text "{STOCK_WARNING_LABEL}"
+- Hero counter block (14-44%): left side shows MASSIVE number "{STOCK_COUNT}" in alarm {BG_PRIMARY_2} or {BG_SECONDARY} Archivo Black 160pt, with small uppercase label "{STOCK_LABEL}" in white Inter SemiBold 20pt above it; right side shows a horizontal stock progress bar 500px wide 24px tall, rounded, {BG_SECONDARY_2} background with same-accent color fill at {STOCK_PERCENT}% width, optional small warning icon ⚠
 - Headline (44-56%): "{HEADLINE}" in white Montserrat Black uppercase 36pt, max 2 lines
 - Product hero (56-82%): photographic shot of {PRODUCT_HERO_VISUAL} positioned center-right with a soft radial spotlight behind (white gradient 20% to transparent), hard key light from top-left at 45 degrees, drop shadow 90 degrees 20px blur 40% opacity
-- CTA (84-94%): solid rectangular CTA full-width, bright yellow #FDE047 with black bold uppercase text "{CTA_TEXT}", 16px rounded corners
+- CTA (84-94%): solid rectangular CTA full-width, {CTA_BG} with black bold uppercase text "{CTA_TEXT}", 16px rounded corners
 - Bottom (94-98%): microcopy "{NO_RESTOCK_NOTE}" in small white Inter Medium 14pt centered
 
 STYLE:

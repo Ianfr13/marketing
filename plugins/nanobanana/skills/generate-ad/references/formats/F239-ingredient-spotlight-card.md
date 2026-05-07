@@ -6,42 +6,113 @@ category: E-Commerce & DTC
 subcategory: Product Education & Authority
 industry: health
 ad_type: static
-angles: [authority, education, clean-label, transparency]
-funnel_stages: [mofu]
-audience_temp: [warm, hot]
+angles:
+- authority
+- education
+- clean-label
+- transparency
+funnel_stages:
+- mofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [brand-authority, clean-label-positioning, educated-buyers, supplement-differentiation]
-avoid_for: [pure-discount, cold-mass-traffic, impulse-buyers]
-event_tags: [launch, clean-label-month, reformulation]
-
+best_for:
+- brand-authority
+- clean-label-positioning
+- educated-buyers
+- supplement-differentiation
+avoid_for:
+- pure-discount
+- cold-mass-traffic
+- impulse-buyers
+event_tags:
+- launch
+- clean-label-month
+- reformulation
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumbnail", aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_feed_square, name: "Taboola Feed Square",    aspect: "1:1",  pixels: "1080x1080" }
-    - { id: taboola_midarticle,  name: "Taboola Mid-Article",    aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumbnail
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_midarticle
+    name: Taboola Mid-Article
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: gdn_leaderboard,        reason: "728x90 — informação técnica ilegível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para ingrediente + benefício" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res destrói tipografia científica" }
+  - id: gdn_leaderboard
+    reason: 728x90 — informação técnica ilegível
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para ingrediente + benefício
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res destrói tipografia científica
+template_color_defaults:
+  TEXT_MUTED: '#6B6B6B'
 ---
 
 # Ingredient Spotlight Card
@@ -112,7 +183,7 @@ COMPOSITION (horizontal scientific-editorial layout):
 - Right half (50% width): ingredient info card:
   - Top: tiny mono label "INGREDIENTE ESTRELA" ({SPOTLIGHT_LABEL_EN}) in {ACCENT_HEX}
   - Hero name: "{INGREDIENT_NAME}" in Playfair Display Bold 60pt, {TEXT_COLOR}
-  - Sub-name italic: "{INGREDIENT_SCIENTIFIC}" in Cormorant Italic 24pt, gray #6B6B6B
+ - Sub-name italic: "{INGREDIENT_SCIENTIFIC}" in Cormorant Italic 24pt, {TEXT_MUTED}
   - Dose block: "{DOSE_AMOUNT}" in IBM Plex Mono Bold 48pt, {ACCENT_HEX}, with label "por dose" ("per serving") below in mono 14pt
   - Three benefit bullets: "• {BENEFIT_1}" / "• {BENEFIT_2}" / "• {BENEFIT_3}" in Inter Medium 18pt, {TEXT_COLOR}, short (max 6 words each)
   - Origin footer: "{ORIGIN_CERTIFICATION}" small mono 14pt, gray

@@ -6,40 +6,106 @@ category: E-Commerce & DTC
 subcategory: Retention & Community
 industry: multi
 ad_type: static
-angles: [pertencimento, exclusividade, beneficio-recorrente, retention]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- pertencimento
+- exclusividade
+- beneficio-recorrente
+- retention
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [retention, ltv, recompra, community-building, cross-sell]
-avoid_for: [cold-audience-sem-compra, impulse-one-off]
-event_tags: [lancamento-club, aniversario-marca, recompra]
-
+best_for:
+- retention
+- ltv
+- recompra
+- community-building
+- cross-sell
+avoid_for:
+- cold-audience-sem-compra
+- impulse-one-off
+event_tags:
+- lancamento-club
+- aniversario-marca
+- recompra
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_square, name: "Taboola Feed Square",    aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — cartão premium + call-out promocional viola tom editorial" }
-    - { id: taboola_midarticle,     reason: "Native — visual de membership destoa de conteúdo" }
-    - { id: yt_masthead,            reason: "16:9 não acomoda cartão + lista de benefícios como hero" }
-    - { id: gdn_leaderboard,        reason: "728x90 — cartão não reduz com legibilidade" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para benefícios" }
-    - { id: gdn_large_mobile,       reason: "320x100 — mesma limitação" }
-    - { id: fb_right_column,        reason: "Low-res desktop — textura premium do cartão perde impacto" }
+  - id: taboola_feed_thumbnail
+    reason: Native — cartão premium + call-out promocional viola tom editorial
+  - id: taboola_midarticle
+    reason: Native — visual de membership destoa de conteúdo
+  - id: yt_masthead
+    reason: 16:9 não acomoda cartão + lista de benefícios como hero
+  - id: gdn_leaderboard
+    reason: 728x90 — cartão não reduz com legibilidade
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para benefícios
+  - id: gdn_large_mobile
+    reason: 320x100 — mesma limitação
+  - id: fb_right_column
+    reason: Low-res desktop — textura premium do cartão perde impacto
+template_color_defaults:
+  BG_PRIMARY: '#0F172A'
+  BG_SECONDARY: '#1E293B'
+  ACCENT: '#E5E7EB'
+  ACCENT_2: '#C9A227'
+  CTA_BG: '#C9A227'
+  TEXT_MUTED: '#9CA3AF'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Membership / Loyalty Program
@@ -99,12 +165,12 @@ Anúncio estático centrado em um "cartão de membro" virtual que representa ben
 Create a Membership Loyalty Program ad in {ASPECT_RATIO} aspect ratio for {PROGRAM_NAME}.
 
 COMPOSITION (horizontal premium layout):
-- Background: deep premium gradient from navy #0F172A to charcoal #1E293B with 3% grain and soft golden bokeh lights in upper corners
-- Top area (10% height): program name "{PROGRAM_NAME}" in Playfair Display Bold white uppercase with letter-spacing, and tagline "{PROGRAM_TAGLINE}" in Inter Regular below in #E5E7EB 60% opacity
-- Center-left (60% width): hero membership card — rectangular credit-card-sized, metallic gold #C9A227 surface with darker edge traced, embossed program logo top-left, engraved member name "{MEMBER_NAME}" bottom-left in Inter Medium, card number "{CARD_NUMBER}" below in Roboto Mono, tier label "{TIER_NAME}" top-right in small caps, specular highlight on top-left edge simulating metallic reflection, card rotated 10 degrees on Y-axis for dynamism, drop shadow at 135 degrees 25px blur 40% opacity
+- Background: deep premium gradient from {BG_PRIMARY} to charcoal {BG_SECONDARY} with 3% grain and soft golden bokeh lights in upper corners
+- Top area (10% height): program name "{PROGRAM_NAME}" in Playfair Display Bold white uppercase with letter-spacing, and tagline "{PROGRAM_TAGLINE}" in Inter Regular below in {ACCENT} 60% opacity
+- Center-left (60% width): hero membership card — rectangular credit-card-sized, metallic {ACCENT_2} surface with darker edge traced, embossed program logo top-left, engraved member name "{MEMBER_NAME}" bottom-left in Inter Medium, card number "{CARD_NUMBER}" below in Roboto Mono, tier label "{TIER_NAME}" top-right in small caps, specular highlight on top-left edge simulating metallic reflection, card rotated 10 degrees on Y-axis for dynamism, drop shadow at 135 degrees 25px blur 40% opacity
 - Center-right: vertical list of 4 benefit rows each with minimal line icon and text: "{BENEFIT_1}", "{BENEFIT_2}", "{BENEFIT_3}", "{BENEFIT_4}", icons white, text Montserrat SemiBold white
-- Bottom center: rectangular CTA button in gold #C9A227 with dark navy bold text "{CTA_TEXT}"
-- Below CTA: microcopy "{LEGAL_MICROCOPY}" in 9pt #9CA3AF
+- Bottom center: rectangular CTA button in {CTA_BG} with dark navy bold text "{CTA_TEXT}"
+- Below CTA: microcopy "{LEGAL_MICROCOPY}" in 9pt {TEXT_MUTED}
 
 STYLE:
 - Premium exclusive commercial design, club atmosphere, quiet luxury

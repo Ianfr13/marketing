@@ -6,41 +6,105 @@ category: SaaS & Lead Gen
 subcategory: Asset Library & Content Marketing
 industry: tech
 ad_type: static
-angles: [atalho, ready-made, curiosidade, produtividade]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- atalho
+- ready-made
+- curiosidade
+- produtividade
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: false
 generation_steps: 1
-best_for: [lead-gen, trial-signup, content-discovery, top-funnel]
-avoid_for: [bottom-funnel-retargeting, premium-luxo, hot-audience-hard-sell]
-event_tags: [template-release, content-drop, seasonal-bundle]
-
+best_for:
+- lead-gen
+- trial-signup
+- content-discovery
+- top-funnel
+avoid_for:
+- bottom-funnel-retargeting
+- premium-luxo
+- hot-audience-hard-sell
+event_tags:
+- template-release
+- content-drop
+- seasonal-bundle
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — grid de thumbnails parece promo, não editorial" }
-    - { id: taboola_feed_square,    reason: "Native — CTA de botão na imagem é reprovado" }
-    - { id: taboola_midarticle,     reason: "Native — grid visual é ad-like demais" }
-    - { id: yt_masthead,            reason: "Formato 16:9 — grid vertical 3x2 não adapta" }
-    - { id: gdn_leaderboard,        reason: "728x90 — thumbnails ilegíveis" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para grid" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res — thumbnails perdem legibilidade" }
+  - id: taboola_feed_thumbnail
+    reason: Native — grid de thumbnails parece promo, não editorial
+  - id: taboola_feed_square
+    reason: Native — CTA de botão na imagem é reprovado
+  - id: taboola_midarticle
+    reason: Native — grid visual é ad-like demais
+  - id: yt_masthead
+    reason: Formato 16:9 — grid vertical 3x2 não adapta
+  - id: gdn_leaderboard
+    reason: 728x90 — thumbnails ilegíveis
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para grid
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res — thumbnails perdem legibilidade
+template_color_defaults:
+  BG_PRIMARY: '#F8F9FA'
+  TEXT_PRIMARY: '#1A1A2E'
+  BG_PRIMARY_2: '#FFFFFF'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Template Gallery Card
@@ -99,9 +163,9 @@ Anúncio estático que mostra uma grade de templates/ativos prontos — geralmen
 Create a clean Template Gallery Card ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}, showcasing a library of {TEMPLATE_TYPE} templates.
 
 COMPOSITION (grid-dominant layout):
-- Background: off-white #F8F9FA with 2% film grain, soft radial gradient lighter at center
-- Top (8-16%): headline "{HEADLINE}" in Inter Bold #1A1A2E, max 8 words, left-aligned with a small colored pill "{CATEGORY_CHIP}" next to it in {ACCENT_COLOR}
-- Middle band (18-75%): 3x2 grid of 6 template thumbnails, each card is a white #FFFFFF rounded rectangle (20px radius) with soft floating drop shadow at 90 degrees, 16% opacity, 16px blur. Each thumbnail shows a distinct mini-preview:
+- Background: {BG_PRIMARY} with 2% film grain, soft radial gradient lighter at center
+- Top (8-16%): headline "{HEADLINE}" in Inter Bold {TEXT_PRIMARY}, max 8 words, left-aligned with a small colored pill "{CATEGORY_CHIP}" next to it in {ACCENT_COLOR}
+- Middle band (18-75%): 3x2 grid of 6 template thumbnails, each card is a {BG_PRIMARY_2} rounded rectangle (20px radius) with soft floating drop shadow at 90 degrees, 16% opacity, 16px blur. Each thumbnail shows a distinct mini-preview:
   - Thumb 1: {THUMB_1_DESC}
   - Thumb 2: {THUMB_2_DESC}
   - Thumb 3: {THUMB_3_DESC}

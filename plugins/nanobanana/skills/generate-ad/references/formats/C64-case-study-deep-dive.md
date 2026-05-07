@@ -6,37 +6,82 @@ category: E-Commerce & DTC
 subcategory: Proof Carousel
 industry: multi
 ad_type: carousel
-angles: [prova-social, transformacao, autoridade, resultado, credibilidade]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- prova-social
+- transformacao
+- autoridade
+- resultado
+- credibilidade
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, lead-gen, brand-authority, social-proof, retargeting]
-avoid_for: [cold-awareness-amplo, premium-luxo-minimalista, flash-sale]
+best_for:
+- conversao-direta
+- lead-gen
+- brand-authority
+- social-proof
+- retargeting
+avoid_for:
+- cold-awareness-amplo
+- premium-luxo-minimalista
+- flash-sale
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed, name: "Instagram Feed", aspect: "4:5", pixels: "1080x1350", recommended: true }
-    - { id: fb_feed, name: "Facebook Feed", aspect: "4:5", pixels: "1080x1350" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
   unsupported:
-    - { id: ig_stories,         reason: "Carousel nativo não existe em Stories — usar sequência de Stories" }
-    - { id: ig_reels_cover,     reason: "Reels é vídeo — converter em vídeo depoimento" }
-    - { id: fb_stories,         reason: "Idem IG Stories" }
-    - { id: ig_explore,         reason: "Explore prioriza imagem única e Reels" }
-    - { id: fb_marketplace,     reason: "Marketplace aceita apenas imagem única" }
-    - { id: yt_shorts_cover,    reason: "Shorts é vídeo vertical" }
-    - { id: yt_masthead,        reason: "Formato 16:9 wide não comporta sequência" }
-    - { id: taboola_feed_thumbnail, reason: "Native single-image, não aceita carousel" }
-    - { id: gdn_leaderboard,    reason: "Banners estáticos, não suportam swipe" }
-    - { id: gdn_mobile_banner,  reason: "Idem GDN" }
+  - id: ig_stories
+    reason: Carousel nativo não existe em Stories — usar sequência de Stories
+  - id: ig_reels_cover
+    reason: Reels é vídeo — converter em vídeo depoimento
+  - id: fb_stories
+    reason: Idem IG Stories
+  - id: ig_explore
+    reason: Explore prioriza imagem única e Reels
+  - id: fb_marketplace
+    reason: Marketplace aceita apenas imagem única
+  - id: yt_shorts_cover
+    reason: Shorts é vídeo vertical
+  - id: yt_masthead
+    reason: Formato 16:9 wide não comporta sequência
+  - id: taboola_feed_thumbnail
+    reason: Native single-image, não aceita carousel
+  - id: gdn_leaderboard
+    reason: Banners estáticos, não suportam swipe
+  - id: gdn_mobile_banner
+    reason: Idem GDN
+template_color_defaults:
+  BG_PRIMARY: '#1A1A2E'
+  ACCENT: '#10B981'
 ---
 
 # Case Study Deep-Dive
@@ -120,9 +165,9 @@ Slide CTA (8): quote em aspas serif centro, foto cliente menor bottom-left, CTA 
 Create slide 1 of {TOTAL_SLIDES} for a Case Study Deep-Dive carousel in {ASPECT_RATIO} aspect ratio.
 
 COMPOSITION:
-- Full-bleed background: deep navy #1A1A2E with 4% film grain, subtle radial gradient from left
+- Full-bleed background: {BG_PRIMARY} with 4% film grain, subtle radial gradient from left
 - Left half (50% width): documentary editorial portrait of "{CLIENT_VISUAL_DESCRIPTION}", natural window light from 45 degrees top-left, soft shadow modeling, honest non-stock expression, slight navy color grade to blend with background
-- Right half (50% width): top label "ESTUDO DE CASO" in green #10B981 Inter Bold uppercase 22pt letter-spacing +3
+- Right half (50% width): top label "ESTUDO DE CASO" in {ACCENT} Inter Bold uppercase 22pt letter-spacing +3
 - Below label: client name "{CLIENT_NAME}" in white Playfair Display Bold 72pt
 - Below name: "{CLIENT_AGE} anos, {CLIENT_CITY}" in white Inter Regular 26pt 85% opacity
 - Mid-right: tagline "{CAPE_TAGLINE}" in white Inter SemiBold 30pt max 3 lines

@@ -6,41 +6,107 @@ category: SaaS & Services
 subcategory: Transformacao de Processo
 industry: multi
 ad_type: static
-angles: [transformacao, eficiencia, before-after, automacao, produtividade]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- transformacao
+- eficiencia
+- before-after
+- automacao
+- produtividade
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [saas, automacao, produtividade, consultoria, servicos-eficiencia]
-avoid_for: [compra-impulso-fisica, produto-sem-processo, cold-audience]
+best_for:
+- saas
+- automacao
+- produtividade
+- consultoria
+- servicos-eficiencia
+avoid_for:
+- compra-impulso-fisica
+- produto-sem-processo
+- cold-audience
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: ig_reels_cover,         reason: "Layout racional de workflow nao combina com Reels" }
-    - { id: taboola_feed_thumbnail, reason: "Native — fluxograma violates editorial" }
-    - { id: taboola_feed_square,    reason: "Native — densidade de workflow excessiva" }
-    - { id: taboola_midarticle,     reason: "Native — before/after tecnico e reprovado" }
-    - { id: yt_masthead,            reason: "16:9 quebra hierarquia de dois fluxos lado a lado" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaco para workflow" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossivel" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — passos do fluxo ilegiveis" }
+  - id: ig_reels_cover
+    reason: Layout racional de workflow nao combina com Reels
+  - id: taboola_feed_thumbnail
+    reason: Native — fluxograma violates editorial
+  - id: taboola_feed_square
+    reason: Native — densidade de workflow excessiva
+  - id: taboola_midarticle
+    reason: Native — before/after tecnico e reprovado
+  - id: yt_masthead
+    reason: 16:9 quebra hierarquia de dois fluxos lado a lado
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaco para workflow
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossivel
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — passos do fluxo ilegiveis
+template_color_defaults:
+  BG_PRIMARY: '#F8F9FA'
+  BG_PRIMARY_2: '#FEE2E2'
+  BG_SECONDARY: '#DC2626'
+  TEXT_PRIMARY: '#EF4444'
+  BG_PRIMARY_3: '#D1FAE5'
+  BG_SECONDARY_2: '#065F46'
+  TEXT_PRIMARY_2: '#10B981'
+  CTA_BG: '#1E3A8A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Before/After Workflow
@@ -105,17 +171,17 @@ Anuncio estatico que mostra dois fluxogramas lado a lado: processo antigo (lento
 Create a clean Before/After Workflow Comparison ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}, process-infographic style.
 
 COMPOSITION (two-column flowchart):
-- Background: clean off-white #F8F9FA with 3% grain, no banding
+- Background: clean {BG_PRIMARY} with 3% grain, no banding
 - Top 10%: Headline "{HEADLINE_WORKFLOW}" centered in Montserrat Bold uppercase black, max 8 words
-- Left column (45% width): pale rose #FEE2E2 soft background area with 16px rounded corners, top label "ANTES" in Montserrat Black 24pt letterspaced red #DC2626
-- Inside left column: {BEFORE_STEPS_COUNT} stacked process boxes, each in red/orange #EF4444 with white Inter SemiBold 16pt text describing each step "{BEFORE_STEP_N}", small numbered circle on each box showing step number, connected by dashed gray arrows between boxes indicating friction
+- Left column (45% width): pale rose {BG_PRIMARY_2} soft background area with 16px rounded corners, top label "ANTES" in Montserrat Black 24pt letterspaced {BG_SECONDARY}
+- Inside left column: {BEFORE_STEPS_COUNT} stacked process boxes, each in red/{TEXT_PRIMARY} with white Inter SemiBold 16pt text describing each step "{BEFORE_STEP_N}", small numbered circle on each box showing step number, connected by dashed gray arrows between boxes indicating friction
 - Bottom of left column: red metric "{BEFORE_METRIC}" in Montserrat Black 32pt (e.g., "45 min", "8 horas")
 - Vertical gap or 2px gray divider between columns
-- Right column (45% width): pale mint #D1FAE5 soft background with 16px rounded corners, top label "DEPOIS" in Montserrat Black 24pt letterspaced dark green #065F46
-- Inside right column: {AFTER_STEPS_COUNT} stacked process boxes (fewer than before), each in green #10B981 with white text, connected by solid green arrows indicating fluidity
+- Right column (45% width): {BG_PRIMARY_3} soft background with 16px rounded corners, top label "DEPOIS" in Montserrat Black 24pt letterspaced {BG_SECONDARY_2}
+- Inside right column: {AFTER_STEPS_COUNT} stacked process boxes (fewer than before), each in {TEXT_PRIMARY_2} with white text, connected by solid green arrows indicating fluidity
 - Bottom of right column: green metric "{AFTER_METRIC}" in Montserrat Black 32pt
 - Between or below columns: aggregate savings metric "{SAVINGS_METRIC}" (e.g., "-75% DE TEMPO") in large Montserrat Black 48pt dark green, centered, optional small icon
-- Bottom 10%: dark blue #1E3A8A rectangular CTA button with white bold text "{CTA_TEXT}"
+- Bottom 10%: {CTA_BG} rectangular CTA button with white bold text "{CTA_TEXT}"
 
 STYLE:
 - Clean process-infographic design, SaaS/B2B aesthetic

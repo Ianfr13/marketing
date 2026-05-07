@@ -6,38 +6,103 @@ category: DTC Creative
 subcategory: Curiosity-Based
 industry: multi
 ad_type: dtc-creative
-angles: [curiosity, open-loop, click-driver, scroll-stop]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- curiosity
+- open-loop
+- click-driver
+- scroll-stop
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 4
 text_heavy: true
 generation_steps: 1
-best_for: [cold-traffic, click-through, curiosity-driven, ig_feed, fb_feed]
-avoid_for: [bofu-urgency, flash-sale, warm-retargeting, premium-luxury]
-event_tags: [content-push, landing-page-test, category-education]
-
+best_for:
+- cold-traffic
+- click-through
+- curiosity-driven
+- ig_feed
+- fb_feed
+avoid_for:
+- bofu-urgency
+- flash-sale
+- warm-retargeting
+- premium-luxury
+event_tags:
+- content-push
+- landing-page-test
+- category-education
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: text-dominant, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: vertical, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical-stack }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: text-dominant
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: vertical
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical-stack
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: yt_masthead,            reason: "16:9 — texto dominante em wide vira outdoor, perde intimidade" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para headline-enigma + produto" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — curiosity gap precisa respiro visual" }
-    - { id: taboola_feed_thumbnail, reason: "Native — claim provocativo pode ser flagged como clickbait" }
-    - { id: fb_right_column,        reason: "Low-res — headline perde legibilidade" }
+  - id: yt_masthead
+    reason: 16:9 — texto dominante em wide vira outdoor, perde intimidade
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para headline-enigma + produto
+  - id: gdn_mobile_banner
+    reason: 320x50 — curiosity gap precisa respiro visual
+  - id: taboola_feed_thumbnail
+    reason: Native — claim provocativo pode ser flagged como clickbait
+  - id: fb_right_column
+    reason: Low-res — headline perde legibilidade
+template_color_defaults:
+  ACCENT: '#E63946'
+  ACCENT_2: '#FFD60A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Curiosity Gap Hook
@@ -107,7 +172,7 @@ COMPOSITION ({ASPECT_RATIO}):
 - Bottom edge: clear CTA "{CTA_TEXT}" in contrasting color pill/bar — the "close the loop" button
 
 HIGHLIGHT TREATMENTS (choose per `HIGHLIGHT_TYPE`):
-- "circled": hand-drawn imperfect circle around the key word in accent red #E63946 or yellow #FFD60A, slightly off-center, rough marker texture
+- "circled": hand-drawn imperfect circle around the key word in accent {ACCENT} or {ACCENT_2}, slightly off-center, rough marker texture
 - "underlined": wavy hand-drawn underline in accent color beneath the key word
 - "color-swap": the key word rendered in accent color while rest is base color
 - "crossed-out": strike-through on a word with replacement word above (for myth-busting headlines)

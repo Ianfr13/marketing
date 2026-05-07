@@ -6,42 +6,112 @@ category: Educação
 subcategory: EdTech, Courses & Coaching
 industry: education
 ad_type: static
-angles: [escassez, fomo, urgencia, limite-real]
-funnel_stages: [bofu]
-audience_temp: [warm, hot]
+angles:
+- escassez
+- fomo
+- urgencia
+- limite-real
+funnel_stages:
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, bofu-quente, launch-close, retargeting]
-avoid_for: [evergreen-ilimitado, cold-audience, tofu-awareness]
-event_tags: [launch, cohort-close, limited-seats, last-call]
-
+best_for:
+- conversao-direta
+- bofu-quente
+- launch-close
+- retargeting
+avoid_for:
+- evergreen-ilimitado
+- cold-audience
+- tofu-awareness
+event_tags:
+- launch
+- cohort-close
+- limited-seats
+- last-call
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — contador de vagas agressivo viola diretrizes editoriais" }
-    - { id: taboola_feed_square,    reason: "Native — escassez hard não combina com native" }
-    - { id: taboola_midarticle,     reason: "Native — X vagas parece retail promocional" }
-    - { id: yt_masthead,            reason: "16:9 — barra de progresso vertical perde impacto" }
-    - { id: gdn_leaderboard,        reason: "728x90 — número + barra ilegíveis em slim" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — número de vagas ilegível" }
+  - id: taboola_feed_thumbnail
+    reason: Native — contador de vagas agressivo viola diretrizes editoriais
+  - id: taboola_feed_square
+    reason: Native — escassez hard não combina com native
+  - id: taboola_midarticle
+    reason: Native — X vagas parece retail promocional
+  - id: yt_masthead
+    reason: 16:9 — barra de progresso vertical perde impacto
+  - id: gdn_leaderboard
+    reason: 728x90 — número + barra ilegíveis em slim
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — número de vagas ilegível
+template_color_defaults:
+  BG_PRIMARY: '#0F172A'
+  BG_SECONDARY: '#DC2626'
+  ACCENT: '#FFD60A'
+  ACCENT_2: '#DC2626'
+  ACCENT_3: '#334155'
+  CTA_BG: '#FFD60A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Limited Spots / Scarcity
@@ -106,14 +176,14 @@ Anúncio estático centrado em contagem de vagas restantes + barra de progresso 
 Create a high-urgency Limited Spots / Scarcity ad in {ASPECT_RATIO} aspect ratio for {COURSE_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: deep black #0F172A with 5% film grain, subtle diagonal alert stripes in corners, faint silhouette of stadium seats or avatar grid at 8% opacity behind, small pulsing red #DC2626 dot in the top-left corner
+- Background: {BG_PRIMARY} with 5% film grain, subtle diagonal alert stripes in corners, faint silhouette of stadium seats or avatar grid at 8% opacity behind, small pulsing {BG_SECONDARY} dot in the top-left corner
 - Top: headline "{AD_HEADLINE}" in white bold uppercase Montserrat Bold, 2 lines max
-- Center-left: huge vagas counter "{SPOTS_REMAINING}" in yellow #FFD60A Montserrat Black condensed 140-180pt with hard black offset shadow for carved effect, below it "VAGAS RESTANTES" label in white Inter SemiBold 24pt uppercase
-- Center-right: thick horizontal progress bar, filled portion "{FILLED_PERCENT}%" in hot red #DC2626 with subtle red glow around filled area, empty portion in dark gray #334155, rounded ends
+- Center-left: huge vagas counter "{SPOTS_REMAINING}" in {ACCENT} Montserrat Black condensed 140-180pt with hard black offset shadow for carved effect, below it "VAGAS RESTANTES" label in white Inter SemiBold 24pt uppercase
+- Center-right: thick horizontal progress bar, filled portion "{FILLED_PERCENT}%" in hot {ACCENT_2} with subtle red glow around filled area, empty portion in {ACCENT_3}, rounded ends
 - Below progress bar: text "{FILLED_PERCENT}% PREENCHIDAS DE {TOTAL_SPOTS} VAGAS" in Inter Bold white 28-32pt
 - Small sub-info line below: "{SCARCITY_PROOF}" like "turma anterior esgotou em 48h" in Inter Regular smaller white
 - Small yellow warning triangle icon + "{LIMIT_REASON}" like "limite por suporte ativo no grupo" in Inter Medium yellow
-- Bottom strip: full-width yellow #FFD60A rectangular CTA button with black bold uppercase text "{CTA_TEXT}"
+- Bottom strip: full-width {CTA_BG} rectangular CTA button with black bold uppercase text "{CTA_TEXT}"
 - Bottom-left: small course logo at 8% width
 
 STYLE:

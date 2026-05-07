@@ -6,41 +6,111 @@ category: Nonprofit & Causes
 subcategory: Climate & Environment
 industry: multi
 ad_type: static
-angles: [urgency, future, climate, authority, generational-responsibility]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- urgency
+- future
+- climate
+- authority
+- generational-responsibility
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [brand-awareness, lead-gen, petition-signup, donor-acquisition]
-avoid_for: [flash-sale, premium-luxo, greenwashing-sensitive-brand]
-event_tags: [earth-day, cop-summit, amazon-fires-response, world-environment-day]
-
+best_for:
+- brand-awareness
+- lead-gen
+- petition-signup
+- donor-acquisition
+avoid_for:
+- flash-sale
+- premium-luxo
+- greenwashing-sensitive-brand
+event_tags:
+- earth-day
+- cop-summit
+- amazon-fires-response
+- world-environment-day
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Thumbnail",   aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Thumbnail
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
   unsupported:
-    - { id: taboola_feed_square,    reason: "Native — urgência climática violenta demais para square native editorial" }
-    - { id: taboola_midarticle,     reason: "Native — mid-article pede sobriedade" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para imagem impactante" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — insuficiente" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop perde impacto da fotografia ambiental" }
+  - id: taboola_feed_square
+    reason: Native — urgência climática violenta demais para square native editorial
+  - id: taboola_midarticle
+    reason: Native — mid-article pede sobriedade
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para imagem impactante
+  - id: gdn_mobile_banner
+    reason: 320x50 — insuficiente
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop perde impacto da fotografia ambiental
+template_color_defaults:
+  ACCENT: '#86EFAC'
+  ACCENT_2: '#FB923C'
+  CTA_BG: '#16A34A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Climate / Environment Action
@@ -115,10 +185,10 @@ COMPOSITION (horizontal layout):
 - Background: cinematic full-frame nature photograph of {NATURE_SCENE}, shot in golden hour or blue hour with deep saturation plus 10 percent, wide depth of field showing epic scale, photojournalism quality
 - Dark gradient overlay starting from bottom at 60 percent black opacity fading upward to clear, concentrated on bottom 60 percent of frame
 - Top-left corner (8 percent): small-caps kicker "{KICKER}" in white sans-serif tracked
-- Middle-lower (22 percent height): massive statistic "{STAT_NUMBER}" in ultra-bold condensed sans-serif (Anton / Barlow Condensed style) in activist green #86EFAC or alert orange #FB923C (whichever {HIGHLIGHT_COLOR}), left-aligned
+- Middle-lower (22 percent height): massive statistic "{STAT_NUMBER}" in ultra-bold condensed sans-serif (Anton / Barlow Condensed style) in activist {ACCENT} or alert {ACCENT_2} (whichever {HIGHLIGHT_COLOR}), left-aligned
 - Below statistic: explanatory headline "{HEADLINE}" in bold editorial sans-serif (Inter Bold style) solid white, 2 lines max, left-aligned
 - Below headline: scientific source citation "{SOURCE}" in italic white sans-serif small scale
-- Bottom-left (10 percent): rectangular solid activist green #16A34A CTA button with white bold text "{CTA_TEXT}"
+- Bottom-left (10 percent): rectangular solid activist {CTA_BG} CTA button with white bold text "{CTA_TEXT}"
 - Bottom-right corner: small white wordmark logo of "{CAUSE_NAME}"
 
 STYLE:

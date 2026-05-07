@@ -6,41 +6,111 @@ category: Brasil & LATAM
 subcategory: Geo-Targeting Regional
 industry: multi
 ad_type: static
-angles: [geo-targeting, identificacao-local, relevancia-regional, prova-local]
-funnel_stages: [tofu, mofu, bofu]
-audience_temp: [cold, warm]
+angles:
+- geo-targeting
+- identificacao-local
+- relevancia-regional
+- prova-local
+funnel_stages:
+- tofu
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [geo-campanha, sp-rj-targeting, performance-regional, pertencimento]
-avoid_for: [campanha-nacional-genérica, audiencia-fora-sudeste, premium-nacional]
-event_tags: [aniversario-sp, carnaval-rj, festa-junina-mg]
-
+best_for:
+- geo-campanha
+- sp-rj-targeting
+- performance-regional
+- pertencimento
+avoid_for:
+- campanha-nacional-genérica
+- audiencia-fora-sudeste
+- premium-nacional
+event_tags:
+- aniversario-sp
+- carnaval-rj
+- festa-junina-mg
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumb",   aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumb
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: taboola_feed_square,    reason: "Formato 1:1 Taboola — skyline precisa wide" }
-    - { id: taboola_midarticle,     reason: "CTA de produto quebra native feel" }
-    - { id: gdn_leaderboard,        reason: "728x90 — estreito demais para skyline + copy" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para elemento regional" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res — elemento regional (skyline) some" }
+  - id: taboola_feed_square
+    reason: Formato 1:1 Taboola — skyline precisa wide
+  - id: taboola_midarticle
+    reason: CTA de produto quebra native feel
+  - id: gdn_leaderboard
+    reason: 728x90 — estreito demais para skyline + copy
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para elemento regional
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res — elemento regional (skyline) some
+template_color_defaults:
+  BG_PRIMARY: '#0B1F3A'
+  BADGE_BG: '#E63946'
+  BADGE_TEXT: '#FFFFFF'
+  CTA_BG: '#FFD60A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Regiao Sudeste / SP-RJ Focus
@@ -100,11 +170,11 @@ Anúncio estático com geo-targeting explícito para o Sudeste (São Paulo, Rio 
 Create a geo-targeted Southeast-Brazil ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME} focused on {CITY_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: deep night-blue #0B1F3A with subtle 10% noise, lower third shows silhouette skyline of {CITY_LANDMARK} (Avenida Paulista buildings for São Paulo / Pão de Açúcar + Corcovado for Rio / Praça da Liberdade for BH), low contrast dark silhouette with small glowing urban lights in warm yellow
+- Background: deep night-{BG_PRIMARY} with subtle 10% noise, lower third shows silhouette skyline of {CITY_LANDMARK} (Avenida Paulista buildings for São Paulo / Pão de Açúcar + Corcovado for Rio / Praça da Liberdade for BH), low contrast dark silhouette with small glowing urban lights in warm yellow
 - Left-center (40% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, standing on skyline silhouette base, hard key light from top-left at 45 degrees, specular highlight on surface, drop shadow at 45 degrees angle 18px soft blur 35% opacity
-- Top-left corner: circular red badge #E63946 with white bold text "EXCLUSIVO {CITY_ABBREV}" rotated -8 degrees
+- Top-left corner: circular red badge {BADGE_BG} with {BADGE_TEXT} bold text "EXCLUSIVO {CITY_ABBREV}" rotated -8 degrees
 - Top-right: headline "{CITY_NAME}," on line one and "{HEADLINE_LINE_2}" on line two in white ultra-bold condensed uppercase sans-serif (Anton / Impact style), city name at maximum size, second line smaller
-- Bottom center: solid yellow #FFD60A rectangular CTA button with black bold text "{CTA_TEXT}"
+- Bottom center: {CTA_BG} rectangular CTA button with black bold text "{CTA_TEXT}"
 - Bottom-left micro-text: "{LOCAL_PROOF}" (e.g. "+ de 2.500 clientes em São Paulo") in white Inter SemiBold
 
 STYLE:

@@ -6,41 +6,112 @@ category: Saúde
 subcategory: Yoga & Mobility
 industry: health
 ad_type: static
-angles: [mobilidade, bem-estar, pratica-diaria, pertencimento-global, integracao-mente-corpo]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- mobilidade
+- bem-estar
+- pratica-diaria
+- pertencimento-global
+- integracao-mente-corpo
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [app-install, lead-gen, brand-awareness, retargeting-warm]
-avoid_for: [hard-sell-bofu, urgência-agressiva, b2b-enterprise]
-event_tags: [wellness-month, yoga-day, back-to-routine, detox]
-
+best_for:
+- app-install
+- lead-gen
+- brand-awareness
+- retargeting-warm
+avoid_for:
+- hard-sell-bofu
+- urgência-agressiva
+- b2b-enterprise
+event_tags:
+- wellness-month
+- yoga-day
+- back-to-routine
+- detox
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_square,  name: "Taboola Feed Square",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: taboola_midarticle,   name: "Taboola Mid-Article",   aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumbnail", aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_midarticle
+    name: Taboola Mid-Article
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumbnail
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: yt_masthead,         reason: "16:9 suportado em Taboola, masthead pede hierarquia mais promocional" }
-    - { id: gdn_leaderboard,     reason: "728x90 — pose de yoga + texto calmo ilegível" }
-    - { id: gdn_mobile_banner,   reason: "320x50 — sem espaço pra pose + headline" }
-    - { id: gdn_large_mobile,    reason: "320x100 — idem" }
-    - { id: fb_right_column,     reason: "Low-res desktop — paleta pastel perde nuance" }
+  - id: yt_masthead
+    reason: 16:9 suportado em Taboola, masthead pede hierarquia mais promocional
+  - id: gdn_leaderboard
+    reason: 728x90 — pose de yoga + texto calmo ilegível
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço pra pose + headline
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — paleta pastel perde nuance
+template_color_defaults:
+  BG_PRIMARY: '#FED7AA'
+  TEXT_PRIMARY: '#1C1917'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Yoga / Flexibility Flow
@@ -103,9 +174,9 @@ Anúncio estático sereno com pessoa em pose de yoga ou alongamento, paleta terr
 Create a serene editorial yoga practice ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: warm terracotta-cream wash #FED7AA with very subtle linen texture at 2% opacity, generous whitespace
+- Background: warm terracotta-cream wash {BG_PRIMARY} with very subtle linen texture at 2% opacity, generous whitespace
 - Top-left corner: single small minimalist decorative element — a mandala line-drawing or a single botanical leaf in muted terracotta
-- Left-center (45% width): headline "{HEADLINE}" in Cormorant Garamond italic serif lowercase, warm dark charcoal #1C1917, three lines maximum, loose line-height, editorial feel
+- Left-center (45% width): headline "{HEADLINE}" in Cormorant Garamond italic serif lowercase, warm dark charcoal {TEXT_PRIMARY}, three lines maximum, loose line-height, editorial feel
 - Right-center (45% width): photorealistic full-body image of {HERO_SUBJECT} performing {YOGA_POSE} on a neutral yoga mat, warm golden-hour natural light from the right at 5000K with gentle haze, soft side rays, subtle gold tones on skin and wardrobe, editorial yoga-magazine aesthetic
 - Optional small uppercase label below the photo: "{PRACTICE_LABEL}" in Inter Medium tracked, muted terracotta
 - No promotional badge, no discount elements, no urgency language

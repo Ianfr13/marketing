@@ -6,40 +6,103 @@ category: Lead Generation & Performance
 subcategory: Form Optimization / Lead Magnet
 industry: multi
 ad_type: static
-angles: [lead-gen, friction-reduction, curiosity, personalization]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- lead-gen
+- friction-reduction
+- curiosity
+- personalization
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, quiz-funnel, low-friction-optin, diagnostic-offer]
-avoid_for: [bofu-direct-sale, premium-luxo, brand-awareness]
+best_for:
+- lead-gen
+- quiz-funnel
+- low-friction-optin
+- diagnostic-offer
+avoid_for:
+- bofu-direct-sale
+- premium-luxo
+- brand-awareness
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — mock de formulário aparenta landing page, viola editorial" }
-    - { id: taboola_midarticle,     reason: "Native — CTA de step form é transacional demais" }
-    - { id: yt_masthead,            reason: "16:9 quebra a escada vertical de steps" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para ilustrar progresso multi-step" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível comunicar escada de perguntas" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res desktop — perde o micro-texto das etapas" }
+  - id: taboola_feed_thumbnail
+    reason: Native — mock de formulário aparenta landing page, viola editorial
+  - id: taboola_midarticle
+    reason: Native — CTA de step form é transacional demais
+  - id: yt_masthead
+    reason: 16:9 quebra a escada vertical de steps
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para ilustrar progresso multi-step
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível comunicar escada de perguntas
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res desktop — perde o micro-texto das etapas
+template_color_defaults:
+  BG_PRIMARY: '#F8F9FA'
+  BG_SECONDARY: '#EEF4FF'
+  TEXT_PRIMARY: '#111827'
+  ACCENT: '#2563EB'
+  BORDER: '#E5E7EB'
+  BG_PRIMARY_2: '#6B7280'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Progressive Profiling / Step Form
@@ -100,15 +163,15 @@ Anúncio estático que simula um formulário quebrado em micro-etapas — uma pe
 Create a clean lead-generation ad mockup in {ASPECT_RATIO} aspect ratio showing a progressive-profiling step form for {BRAND_OR_OFFER}.
 
 COMPOSITION (horizontal layout):
-- Background: soft off-white #F8F9FA with a subtle cool-tint gradient toward pale blue #EEF4FF in the lower-right, with 3% micro-noise to prevent banding
-- Top-left area (25% width, 40% height): headline "{HEADLINE}" in bold dark graphite #111827, Inter Bold or Montserrat Bold, max 2 lines, uppercase or sentence case per {TONE}
+- Background: {BG_PRIMARY} with a subtle cool-tint gradient toward {BG_SECONDARY} in the lower-right, with 3% micro-noise to prevent banding
+- Top-left area (25% width, 40% height): headline "{HEADLINE}" in bold dark graphite {TEXT_PRIMARY}, Inter Bold or Montserrat Bold, max 2 lines, uppercase or sentence case per {TONE}
 - Center-right (60% width): floating white card mockup representing a single-step form, rounded corners 20px, soft drop shadow at 0 8 24 rgba black 15 percent
-- Inside the card, top: thin progress bar 50 percent filled in vivid blue #2563EB, rounded pill ends, with step label "Etapa {CURRENT_STEP} de {TOTAL_STEPS}" in medium gray Inter Medium 16pt above it
+- Inside the card, top: thin progress bar 50 percent filled in {ACCENT}, rounded pill ends, with step label "Etapa {CURRENT_STEP} de {TOTAL_STEPS}" in medium gray Inter Medium 16pt above it
 - Inside the card, middle: short question text "{QUESTION_TEXT}" in dark graphite, Inter SemiBold 30pt, exactly one line or two lines max
-- Inside the card, lower: 2 to 4 pill-shaped option buttons stacked or in a 2x2 grid, each with light gray border #E5E7EB, white fill, option text "{OPTION_LABELS}" in Inter Medium, fully readable
+- Inside the card, lower: 2 to 4 pill-shaped option buttons stacked or in a 2x2 grid, each with light gray border {BORDER}, white fill, option text "{OPTION_LABELS}" in Inter Medium, fully readable
 - Small pointer or finger tap indicator hovering over the recommended option, subtle glow ring
-- Below the card: micro-copy "Leva menos de 1 minuto — sem email obrigatório" in gray #6B7280 Inter Regular 14pt
-- Bottom-center: CTA rectangular button in solid vivid blue #2563EB with white bold text "{CTA_TEXT}", rounded corners 12px, clean typography only, no icon inside
+- Below the card: micro-copy "Leva menos de 1 minuto — sem email obrigatório" in {BG_PRIMARY_2} Inter Regular 14pt
+- Bottom-center: CTA rectangular button in {ACCENT} with white bold text "{CTA_TEXT}", rounded corners 12px, clean typography only, no icon inside
 - No mobile phone bezel around the card — it is a pure floating UI mock
 
 STYLE:

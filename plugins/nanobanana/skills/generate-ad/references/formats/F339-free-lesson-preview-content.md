@@ -6,42 +6,116 @@ category: Educação
 subcategory: EdTech, Courses & Coaching
 industry: education
 ad_type: static
-audience_temp: [cold, warm]
-angles: [lead-magnet, try-before-buy, curiosidade, valor-gratuito]
-funnel_stages: [tofu, mofu]
+audience_temp:
+- cold
+- warm
+angles:
+- lead-magnet
+- try-before-buy
+- curiosidade
+- valor-gratuito
+funnel_stages:
+- tofu
+- mofu
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, tofu-cold, list-building, webinar-signup]
-avoid_for: [bofu-urgencia-flash, premium-ticket-alto, hard-sell]
-event_tags: [launch, evergreen, webinar, mini-class]
-
+best_for:
+- lead-gen
+- tofu-cold
+- list-building
+- webinar-signup
+avoid_for:
+- bofu-urgencia-flash
+- premium-ticket-alto
+- hard-sell
+event_tags:
+- launch
+- evergreen
+- webinar
+- mini-class
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
-    - { id: taboola_feed_square, name: "Taboola Feed Square",    aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "16:9 — mockup de video + texto não acomoda em wide" }
-    - { id: taboola_midarticle,     reason: "16:9 — perde hierarquia do play button" }
-    - { id: yt_masthead,            reason: "16:9 — layout retrato não escala" }
-    - { id: gdn_leaderboard,        reason: "728x90 — play button + headline não cabem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — thumbnail + CTA ilegíveis" }
+  - id: taboola_feed_thumbnail
+    reason: 16:9 — mockup de video + texto não acomoda em wide
+  - id: taboola_midarticle
+    reason: 16:9 — perde hierarquia do play button
+  - id: yt_masthead
+    reason: 16:9 — layout retrato não escala
+  - id: gdn_leaderboard
+    reason: 728x90 — play button + headline não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — thumbnail + CTA ilegíveis
+template_color_defaults:
+  BG_PRIMARY: '#1A1A2E'
+  BG_SECONDARY: '#0F172A'
+  BG_PRIMARY_2: '#FFFFFF'
+  ACCENT: '#FF0000'
+  BADGE_BG: '#FFD60A'
+  BADGE_TEXT: '#000000'
+  CTA_BG: '#E94560'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Free Lesson / Preview Content
@@ -104,13 +178,13 @@ Anúncio estático com mockup de uma aula ou capítulo gratuito — thumbnail de
 Create a Free Lesson Preview ad in {ASPECT_RATIO} aspect ratio for {COURSE_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: diagonal gradient from deep navy #1A1A2E to graphite #0F172A with 4% film grain, subtle thin geometric lines in corners for depth
-- Right 55% width: floating mockup card of {LESSON_MOCKUP_VISUAL} shown inside a laptop or browser video player frame, white card background #FFFFFF, drop shadow at 45 degrees 35% opacity 32px blur, card rotated -4 degrees on Z-axis
-- Dead center of the mockup: large round solid red #FF0000 play button (20% of card width) with white triangle play icon, soft 8px orange glow behind
-- Top-left corner of the mockup card: circular yellow #FFD60A badge with black bold text "{FREE_BADGE_TEXT}", rotated -8 degrees
+- Background: diagonal gradient from {BG_PRIMARY} to graphite {BG_SECONDARY} with 4% film grain, subtle thin geometric lines in corners for depth
+- Right 55% width: floating mockup card of {LESSON_MOCKUP_VISUAL} shown inside a laptop or browser video player frame, white card background {BG_PRIMARY_2}, drop shadow at 45 degrees 35% opacity 32px blur, card rotated -4 degrees on Z-axis
+- Dead center of the mockup: large round {ACCENT} play button (20% of card width) with white triangle play icon, soft 8px orange glow behind
+- Top-left corner of the mockup card: circular {BADGE_BG} badge with {BADGE_TEXT} bold text "{FREE_BADGE_TEXT}", rotated -8 degrees
 - Left 45%: headline "{LESSON_HEADLINE}" in white bold uppercase, Montserrat Bold 44-56pt, 2-3 lines max
 - Below headline: sub-info line "{LESSON_META}" in Inter SemiBold white, smaller, for example "18 min • acesso imediato • sem cadastro longo"
-- Bottom strip: full-width coral #E94560 rectangular CTA button with white uppercase text "{CTA_TEXT}"
+- Bottom strip: full-width {CTA_BG} rectangular CTA button with white uppercase text "{CTA_TEXT}"
 - Bottom-left: small course logo at 8% width
 
 STYLE:

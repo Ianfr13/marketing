@@ -6,40 +6,100 @@ category: E-Commerce & DTC
 subcategory: Retargeting & Remarketing
 industry: multi
 ad_type: static
-angles: [indicacao, win-win, prova-social, recompensa-mutua]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- indicacao
+- win-win
+- prova-social
+- recompensa-mutua
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [programa-indicacao, ltv-expansion, boca-a-boca-pago, cliente-embaixador]
-avoid_for: [cold-audience, b2b-enterprise, premium-luxo]
-event_tags: [referral-program, mga]
-
+best_for:
+- programa-indicacao
+- ltv-expansion
+- boca-a-boca-pago
+- cliente-embaixador
+avoid_for:
+- cold-audience
+- b2b-enterprise
+- premium-luxo
+event_tags:
+- referral-program
+- mga
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — conteúdo transacional (programa de indicação) não é editorial" }
-    - { id: taboola_midarticle,     reason: "Native — ilustração amigável lida como spam" }
-    - { id: yt_masthead,            reason: "16:9 — a ilustração de duas pessoas precisa de altura" }
-    - { id: gdn_leaderboard,        reason: "728x90 — duas figuras + recompensa não cabem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para narrativa dupla" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res — texto de recompensa fica ilegível" }
+  - id: taboola_feed_thumbnail
+    reason: Native — conteúdo transacional (programa de indicação) não é editorial
+  - id: taboola_midarticle
+    reason: Native — ilustração amigável lida como spam
+  - id: yt_masthead
+    reason: 16:9 — a ilustração de duas pessoas precisa de altura
+  - id: gdn_leaderboard
+    reason: 728x90 — duas figuras + recompensa não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para narrativa dupla
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res — texto de recompensa fica ilegível
+template_color_defaults:
+  TEXT_PRIMARY: '#1A1A2E'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Referral Reminder / Indique
@@ -101,7 +161,7 @@ Create a friendly referral program reminder ad in {ASPECT_RATIO} aspect ratio.
 
 COMPOSITION (horizontal layout, two-block win-win):
 - Background: soft pastel gradient {BACKGROUND_PALETTE} with 4% subtle grain texture, optional decorative wavy lines connecting the two reward blocks
-- Top 10-25%: headline "{HEADLINE}" in Montserrat ExtraBold uppercase, navy #1A1A2E, centered, max two lines
+- Top 10-25%: headline "{HEADLINE}" in Montserrat ExtraBold uppercase, {TEXT_PRIMARY}, centered, max two lines
 - Middle 25-70%: two reward blocks side by side separated by thin divider or curvy arrow
   - Left block: colored panel {YOU_COLOR} rounded corners, label "VOCÊ GANHA" in Inter Medium uppercase small, large bold value "{YOU_REWARD}" in Inter Black white, small icon above (coin, gift, star)
   - Right block: colored panel {FRIEND_COLOR} rounded corners, label "SEU AMIGO GANHA" in Inter Medium uppercase small, large bold value "{FRIEND_REWARD}" in Inter Black white, small icon above (heart, gift, waving hand)

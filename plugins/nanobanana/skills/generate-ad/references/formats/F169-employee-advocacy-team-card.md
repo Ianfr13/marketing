@@ -6,38 +6,97 @@ category: B2B, SaaS & Lead Gen
 subcategory: Brand & Culture
 industry: multi
 ad_type: static
-angles: [humanize-brand, culture, authenticity, behind-the-scenes]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- humanize-brand
+- culture
+- authenticity
+- behind-the-scenes
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [brand-awareness, trust-building, employer-branding, community]
-avoid_for: [flash-sale, bofu-transactional, performance-hard]
+best_for:
+- brand-awareness
+- trust-building
+- employer-branding
+- community
+avoid_for:
+- flash-sale
+- bofu-transactional
+- performance-hard
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Native",      aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_midarticle,  name: "Taboola Midarticle",     aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Native
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_midarticle
+    name: Taboola Midarticle
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: gdn_leaderboard,     reason: "728x90 — retratos perdem detalhe" }
-    - { id: gdn_mobile_banner,   reason: "320x50 — inviável" }
-    - { id: gdn_large_mobile,    reason: "320x100 — idem" }
-    - { id: fb_right_column,     reason: "Low-res desktop — retratos ilegíveis" }
+  - id: gdn_leaderboard
+    reason: 728x90 — retratos perdem detalhe
+  - id: gdn_mobile_banner
+    reason: 320x50 — inviável
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — retratos ilegíveis
+template_color_defaults:
+  TEXT_MUTED: '#0F172A'
+  TEXT_PRIMARY: '#6B7280'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Employee Advocacy / Team Card
@@ -103,8 +162,8 @@ COMPOSITION (horizontal layout):
 - Right 55%: natural editorial portrait of {EMPLOYEE_DESCRIPTION}, half-body composition, soft warm natural lighting from window at 45 degrees, gentle fill light on shadow side, authentic non-retouched skin tones, genuine warm expression (slight smile or thoughtful), blurred office/laboratory context in background, photojournalistic style
 - Left 45%:
   - Top (5-18%): pill-shaped label "{TEAM_LABEL}" in Inter SemiBold uppercase 18pt with wide letter-spacing, dark text on transparent
-  - Center (20-65%): quote "{QUOTE_OR_TAGLINE}" in serif italic (Georgia style) 36pt dark navy #0F172A, left-aligned, max 4 lines
-  - Below quote (70-80%): employee name "{EMPLOYEE_NAME}" in Montserrat SemiBold 24pt, job title "{EMPLOYEE_ROLE}" in Inter Regular 18pt gray #6B7280 on next line
+ - Center (20-65%): quote "{QUOTE_OR_TAGLINE}" in serif italic (Georgia style) 36pt {TEXT_MUTED}, left-aligned, max 4 lines
+ - Below quote (70-80%): employee name "{EMPLOYEE_NAME}" in Montserrat SemiBold 24pt, job title "{EMPLOYEE_ROLE}" in Inter Regular 18pt {TEXT_PRIMARY} on next line
   - Bottom (85-95%): pill-shaped CTA button "{CTA_TEXT}" in solid {CTA_COLOR} with white bold text
 - Small brand logo bottom-right corner
 

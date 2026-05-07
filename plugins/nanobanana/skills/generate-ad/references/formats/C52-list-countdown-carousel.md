@@ -6,40 +6,89 @@ category: Educação & Info Product
 subcategory: Listicle & Countdown
 industry: multi
 ad_type: carousel
-angles: [listicle, curiosity, save-worthy, authority]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- listicle
+- curiosity
+- save-worthy
+- authority
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [brand-awareness, save-rate, engajamento, autoridade]
-avoid_for: [premium-luxo, bofu-aggressive, ultra-short-attention]
+best_for:
+- brand-awareness
+- save-rate
+- engajamento
+- autoridade
+avoid_for:
+- premium-luxo
+- bofu-aggressive
+- ultra-short-attention
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical, supported: false }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+    supported: false
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed, name: "Instagram Feed", aspect: "4:5", pixels: "1080x1350", recommended: true }
-    - { id: fb_feed, name: "Facebook Feed", aspect: "4:5", pixels: "1080x1350" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
   unsupported:
-    - { id: ig_stories, reason: "Carrossel nativo não roda em Stories" }
-    - { id: fb_stories, reason: "Carrossel nativo não roda em Stories" }
-    - { id: ig_reels_cover, reason: "Reels cover é single-frame" }
-    - { id: yt_shorts_cover, reason: "Shorts não suporta multi-card" }
-    - { id: ig_explore, reason: "Explore renderiza apenas slide 1 — countdown perde punchline" }
-    - { id: fb_marketplace, reason: "Marketplace é single-image" }
-    - { id: meta_audience_network, reason: "Audience Network não suporta multi-card" }
-    - { id: taboola_feed_thumbnail, reason: "Native é single-frame" }
-    - { id: taboola_feed_square, reason: "Native é single-frame" }
-    - { id: taboola_midarticle, reason: "Native é single-frame" }
-    - { id: yt_masthead, reason: "16:9 não suporta carrossel" }
-    - { id: gdn_medium_rectangle, reason: "Display é single-frame" }
-    - { id: fb_right_column, reason: "Low-res desktop, single-image" }
+  - id: ig_stories
+    reason: Carrossel nativo não roda em Stories
+  - id: fb_stories
+    reason: Carrossel nativo não roda em Stories
+  - id: ig_reels_cover
+    reason: Reels cover é single-frame
+  - id: yt_shorts_cover
+    reason: Shorts não suporta multi-card
+  - id: ig_explore
+    reason: Explore renderiza apenas slide 1 — countdown perde punchline
+  - id: fb_marketplace
+    reason: Marketplace é single-image
+  - id: meta_audience_network
+    reason: Audience Network não suporta multi-card
+  - id: taboola_feed_thumbnail
+    reason: Native é single-frame
+  - id: taboola_feed_square
+    reason: Native é single-frame
+  - id: taboola_midarticle
+    reason: Native é single-frame
+  - id: yt_masthead
+    reason: 16:9 não suporta carrossel
+  - id: gdn_medium_rectangle
+    reason: Display é single-frame
+  - id: fb_right_column
+    reason: Low-res desktop, single-image
+template_color_defaults:
+  BG_PRIMARY: '#0A0A0A'
+  TEXT_PRIMARY: '#FFFFFF'
+  TEXT_PRIMARY_2: '#FFD60A'
+  TEXT_PRIMARY_3: '#D1D5DB'
 ---
 
 # List / Countdown Carousel
@@ -106,9 +155,9 @@ Total recomendado: 5-7 slides (top 3, top 5 ou top 7). Não exceder top 10 — d
 Create slide {SLIDE_NUMBER} of {TOTAL_SLIDES} in a Top-{LIST_SIZE} Countdown Carousel about "{LIST_TOPIC}", aspect ratio {ASPECT_RATIO}.
 
 GLOBAL STYLE:
-- Background: near-black #0A0A0A with subtle 4% film grain and soft radial vignette, no banding
+- Background: near-{BG_PRIMARY} with subtle 4% film grain and soft radial vignette, no banding
 - Typography family: Anton or Bebas Neue for rank numerals, Montserrat ExtraBold for headlines, Inter for body
-- Palette: white #FFFFFF for primary text, bright yellow #FFD60A for rank numerals and accents, light gray #D1D5DB for body
+- Palette: {TEXT_PRIMARY} for primary text, {TEXT_PRIMARY_2} for rank numerals and accents, {TEXT_PRIMARY_3} for body
 - Photographic style when item appears: low-key editorial lighting, key light from 45 degrees lateral, subtle rim light, pronounced drop shadow at 45 degrees with 45% opacity
 - All flat-color typography, correct spelling mandatory
 - Output text in {LANGUAGE}

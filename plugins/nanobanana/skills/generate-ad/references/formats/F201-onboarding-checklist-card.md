@@ -6,43 +6,113 @@ category: SaaS & Apps
 subcategory: Activation & Onboarding
 industry: tech
 ad_type: static
-authorize:
-angles: [simplicidade, clareza, reducao-friccao, quick-win]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+authorize: null
+angles:
+- simplicidade
+- clareza
+- reducao-friccao
+- quick-win
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [signup-conversion, lead-gen, app-install, free-trial-activation]
-avoid_for: [premium-luxo, b2b-enterprise-complex, bofu-hot]
-event_tags: [product-launch, free-trial-push, seasonal-activation]
-
+best_for:
+- signup-conversion
+- lead-gen
+- app-install
+- free-trial-activation
+avoid_for:
+- premium-luxo
+- b2b-enterprise-complex
+- bofu-hot
+event_tags:
+- product-launch
+- free-trial-push
+- seasonal-activation
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: gdn_medium_rectangle, name: "GDN Medium Rectangle",  aspect: "300x250", pixels: "300x250" }
-    - { id: gdn_large_rectangle,  name: "GDN Large Rectangle",    aspect: "336x280", pixels: "336x280" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: gdn_medium_rectangle
+    name: GDN Medium Rectangle
+    aspect: 300x250
+    pixels: 300x250
+  - id: gdn_large_rectangle
+    name: GDN Large Rectangle
+    aspect: 336x280
+    pixels: 336x280
   unsupported:
-    - { id: yt_masthead,          reason: "16:9 wide não acomoda stack vertical de checklist" }
-    - { id: taboola_feed_thumbnail, reason: "Native 1200x628 — formato quebra em wide" }
-    - { id: taboola_midarticle,   reason: "Native — checklist parece tutorial, não conteúdo editorial" }
-    - { id: gdn_leaderboard,      reason: "728x90 — itens do checklist ilegíveis" }
-    - { id: gdn_mobile_banner,    reason: "320x50 — sem espaço para 3+ itens" }
-    - { id: gdn_large_mobile,     reason: "320x100 — idem" }
-    - { id: fb_right_column,      reason: "Low-res desktop — checkmarks perdem nitidez" }
+  - id: yt_masthead
+    reason: 16:9 wide não acomoda stack vertical de checklist
+  - id: taboola_feed_thumbnail
+    reason: Native 1200x628 — formato quebra em wide
+  - id: taboola_midarticle
+    reason: Native — checklist parece tutorial, não conteúdo editorial
+  - id: gdn_leaderboard
+    reason: 728x90 — itens do checklist ilegíveis
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para 3+ itens
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — checkmarks perdem nitidez
+template_color_defaults:
+  BG_PRIMARY: '#F8F9FA'
+  TEXT_PRIMARY: '#1A1A2E'
+  ACCENT: '#10B981'
+  CTA_BG: '#2563EB'
+  CTA_TEXT: '#10B981'
 ---
 
 # Onboarding Checklist Card
@@ -105,16 +175,16 @@ Anúncio estático que visualiza o processo de ativação do app ou serviço com
 Create a clean Onboarding Checklist ad card in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: off-white #F8F9FA with very subtle dot pattern at 5% opacity
-- Top 12-20%: Headline "{HEADLINE}" in dark navy #1A1A2E, Inter Bold, max 2 lines, left-aligned or centered per PRODUCT_STYLE
+- Background: {BG_PRIMARY} with very subtle dot pattern at 5% opacity
+- Top 12-20%: Headline "{HEADLINE}" in {TEXT_PRIMARY}, Inter Bold, max 2 lines, left-aligned or centered per PRODUCT_STYLE
 - Right below headline: small progress indicator text "{STEP_COUNT} passos simples" in medium gray
 - Main area 30-80%: vertical stack of {STEP_COUNT} white rounded cards (24px border radius), each card:
-  - Left side: large circular emerald #10B981 filled checkmark, 60px diameter, white check icon inside
+  - Left side: large circular emerald {ACCENT} filled checkmark, 60px diameter, white check icon inside
   - Right side: bold step title "{STEP_N_TITLE}" in dark navy, 26pt Inter SemiBold
   - Below title: one-line description "{STEP_N_DESC}" in medium gray 18pt
   - Soft drop shadow beneath each card: 90-degree vertical, 16px blur, 12% black opacity
   - Consistent spacing 24px between cards
-- Bottom 80-92%: CTA button "{CTA_TEXT}" — solid blue #2563EB or emerald #10B981 with white bold text, pill shape, full width, drop shadow 24px blur 20% opacity
+- Bottom 80-92%: CTA button "{CTA_TEXT}" — {CTA_BG} or emerald {CTA_TEXT} with white bold text, pill shape, full width, drop shadow 24px blur 20% opacity
 - Very bottom fine-print: social proof micro-copy "{SOCIAL_PROOF}" in 14pt medium gray
 
 STYLE:

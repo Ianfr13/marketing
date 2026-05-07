@@ -6,41 +6,114 @@ category: E-Commerce & DTC
 subcategory: Health & Beauty — Evidence-Based
 industry: health
 ad_type: static
-angles: [autoridade, credibilidade, evidencia, ciencia, aprovacao-especialista]
-funnel_stages: [mofu, bofu]
-audience_temp: [cold, warm, hot]
+angles:
+- autoridade
+- credibilidade
+- evidencia
+- ciencia
+- aprovacao-especialista
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, objecao-quebra, categoria-saude, audiencia-cetica, retargeting]
-avoid_for: [audiencia-puramente-aspiracional, eventos-promocionais, playful-brands]
-event_tags: [lancamento-estudo, dermatologist-day, evidence-based]
-
+best_for:
+- conversao-direta
+- objecao-quebra
+- categoria-saude
+- audiencia-cetica
+- retargeting
+avoid_for:
+- audiencia-puramente-aspiracional
+- eventos-promocionais
+- playful-brands
+event_tags:
+- lancamento-estudo
+- dermatologist-day
+- evidence-based
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: data-centric }
-  "4:5":  { pixels: "1080x1350", layout: data-centric, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: stat-stack }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: data-centric
+  '4:5':
+    pixels: 1080x1350
+    layout: data-centric
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: stat-stack
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumbnail", aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_feed_square, name: "Taboola Feed Square",    aspect: "1:1",  pixels: "1080x1080" }
-    - { id: taboola_midarticle,  name: "Taboola Mid-Article",    aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumbnail
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_midarticle
+    name: Taboola Mid-Article
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: yt_masthead,            reason: "16:9 wide — stat-stack vertical não traduz" }
-    - { id: gdn_leaderboard,        reason: "728x90 — texto denso ilegível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — números e texto clinical ilegíveis" }
+  - id: yt_masthead
+    reason: 16:9 wide — stat-stack vertical não traduz
+  - id: gdn_leaderboard
+    reason: 728x90 — texto denso ilegível
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — números e texto clinical ilegíveis
+template_color_defaults:
+  BG_PRIMARY: '#E5E7EB'
+  TEXT_PRIMARY: '#1A1A1A'
+  BORDER: '#D1D5DB'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Science-Backed / Clinical Study
@@ -105,11 +178,11 @@ Anúncio estático com citação de dado clínico (% de eficácia, tempo de estu
 Create a Science-Backed Clinical Study ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (data-centric clean layout):
-- Background: clinical clean {BACKGROUND_COLOR} solid color, optional extremely subtle grid overlay (1px lines every 100px in #E5E7EB)
+- Background: clinical clean {BACKGROUND_COLOR} solid color, optional extremely subtle grid overlay (1px lines every 100px in {BG_PRIMARY})
 - Top-left or top-center: small uppercase monospace tag "ESTUDO CLÍNICO" in blue {ACCENT_COLOR}
 - Main stage: giant statistic number "{STAT_NUMBER}{STAT_UNIT}" centered or slightly left, in serif typography (Freight Big / GT Super style) bold, color {ACCENT_COLOR}, occupying 35-40% of canvas height
-- Below number: qualifying text "{STAT_QUALIFIER}" in Inter SemiBold, charcoal #1A1A1A, 2 lines max
-- Horizontal thin divider line 1px light gray #D1D5DB
+- Below number: qualifying text "{STAT_QUALIFIER}" in Inter SemiBold, charcoal {TEXT_PRIMARY}, 2 lines max
+- Horizontal thin divider line 1px {BORDER}
 - Below divider: study details line "{STUDY_DETAILS}" in monospace Inter regular, small, spaced with dots (example: "n=248 · estudo randomizado duplo-cego · 90 dias")
 - Right side or bottom-right: photorealistic small {PRODUCT_HERO_VISUAL} shot clinically (soft frontal light, no dramatic shadow, as if in a product datasheet)
 - Bottom: citation "{SOURCE_CITATION}" in very small italic serif (example: "Journal of Nutrition, 2024 · DOI: 10.XXXX/XX")

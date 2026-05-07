@@ -6,40 +6,106 @@ category: App, Mobile & Games
 subcategory: Exclusivity & Scarcity
 industry: multi
 ad_type: static
-angles: [exclusividade, fomo, drop-limitado, acesso-restrito]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- exclusividade
+- fomo
+- drop-limitado
+- acesso-restrito
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [lancamento, collab-drop, member-only, colecionismo]
-avoid_for: [cold-audience, b2b-basic, public-mass-market]
-event_tags: [launch, drop, collab, anniversary, vip-release]
-
+best_for:
+- lancamento
+- collab-drop
+- member-only
+- colecionismo
+avoid_for:
+- cold-audience
+- b2b-basic
+- public-mass-market
+event_tags:
+- launch
+- drop
+- collab
+- anniversary
+- vip-release
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — linguagem de drop/exclusividade destoa editorial" }
-    - { id: taboola_midarticle,     reason: "Idem" }
-    - { id: yt_masthead,            reason: "16:9 — composição vertical hero + scarcity tag não escala" }
-    - { id: gdn_leaderboard,        reason: "728x90 — drop visual + exclusivity tag não cabem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para hero" }
-    - { id: fb_right_column,        reason: "Low-res — detalhe do drop fica borrado" }
+  - id: taboola_feed_thumbnail
+    reason: Native — linguagem de drop/exclusividade destoa editorial
+  - id: taboola_midarticle
+    reason: Idem
+  - id: yt_masthead
+    reason: 16:9 — composição vertical hero + scarcity tag não escala
+  - id: gdn_leaderboard
+    reason: 728x90 — drop visual + exclusivity tag não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para hero
+  - id: fb_right_column
+    reason: Low-res — detalhe do drop fica borrado
+template_color_defaults:
+  BG_PRIMARY: '#0A0A0A'
+  BG_SECONDARY: '#18181B'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Exclusive Content / Drop Card
@@ -101,7 +167,7 @@ Anúncio estático com estética de "drop" — produto/conteúdo hero sobre fund
 Create a cinematic Exclusive Content Drop Card ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION:
-- Background: near-black gradient from #0A0A0A top to #18181B bottom, 10% film grain, dramatic radial spotlight glow behind hero at 35% opacity in {ACCENT_COLOR}, 5-8 suspended dust or vapor particles in {ACCENT_COLOR} at 15% opacity floating in upper third
+- Background: near-black gradient from {BG_PRIMARY} top to {BG_SECONDARY} bottom, 10% film grain, dramatic radial spotlight glow behind hero at 35% opacity in {ACCENT_COLOR}, 5-8 suspended dust or vapor particles in {ACCENT_COLOR} at 15% opacity floating in upper third
 - Top-center (8-18%): tag "{DROP_TAG}" in large display font "{TAG_FONT_STYLE}" uppercase, {ACCENT_COLOR} fill with subtle letter-spacing, optional horizontal divider lines flanking
 - Center (18-65%): photorealistic hero render of "{HERO_DESCRIPTION}", lit by single top-center spotlight from 0 degrees with fast fall-off, deep shadows on sides, {ACCENT_COLOR} rim light from behind at 40% intensity, dramatic drop shadow beneath at 90 degrees 70% opacity 50px blur, premium cinematic staging
 - Below hero (65-72%): product/drop name "{HEADLINE}" in white Montserrat ExtraBold uppercase, max 2 lines centered

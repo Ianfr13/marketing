@@ -6,41 +6,104 @@ category: SaaS & Lead Gen
 subcategory: Competitive Conquest
 industry: multi
 ad_type: static
-angles: [comparacao, switching-incentive, comparacao-concorrente, risk-reversal]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- comparacao
+- switching-incentive
+- comparacao-concorrente
+- risk-reversal
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conquest-campaign, competitive-switching, churn-competitor, upgrade-path]
-avoid_for: [cold-audience-broad, brand-awareness-soft, premium-luxo]
-event_tags: [migration-offer, switch-deal, competitive-push]
-
+best_for:
+- conquest-campaign
+- competitive-switching
+- churn-competitor
+- upgrade-path
+avoid_for:
+- cold-audience-broad
+- brand-awareness-soft
+- premium-luxo
+event_tags:
+- migration-offer
+- switch-deal
+- competitive-push
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — comparação explícita viola editorial" }
-    - { id: taboola_feed_square,    reason: "Native — CTA agressivo reprovado" }
-    - { id: taboola_midarticle,     reason: "Native — tom competitivo é ad-like" }
-    - { id: yt_masthead,            reason: "Formato 16:9 quebra comparação split" }
-    - { id: gdn_leaderboard,        reason: "728x90 — comparação não cabe" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para 2 colunas" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res — comparação perde legibilidade" }
+  - id: taboola_feed_thumbnail
+    reason: Native — comparação explícita viola editorial
+  - id: taboola_feed_square
+    reason: Native — CTA agressivo reprovado
+  - id: taboola_midarticle
+    reason: Native — tom competitivo é ad-like
+  - id: yt_masthead
+    reason: Formato 16:9 quebra comparação split
+  - id: gdn_leaderboard
+    reason: 728x90 — comparação não cabe
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para 2 colunas
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res — comparação perde legibilidade
+template_color_defaults:
+  ACCENT: '#64748B'
+  TEXT_PRIMARY: '#FFD60A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Migration / Switching Offer
@@ -109,7 +172,7 @@ COMPOSITION (split-comparison layout):
   - Right half: {AFTER_BG_COLOR} (vibrant brand color) with 3% film grain
 - Top band spanning both halves (6-18%): headline "{HEADLINE}" in Inter Bold, max 8 words, color adapts per half (dark on left, white on right), centered
 - Left column (22-72%):
-  - Label "ANTES" in Inter Bold uppercase tracking +6%, color #64748B
+  - Label "ANTES" in Inter Bold uppercase tracking +6%, color {ACCENT}
   - Competitor brand label or "{COMPETITOR_NAME_OR_GENERIC}" in Inter Medium 24pt
   - Three pain bullets with ✗ icons in muted gray, one per line:
     - "{BEFORE_PAIN_1}"
@@ -122,7 +185,7 @@ COMPOSITION (split-comparison layout):
     - "{AFTER_GAIN_1}"
     - "{AFTER_GAIN_2}"
     - "{AFTER_GAIN_3}"
-- Middle band (76-84%): bright yellow #FFD60A pill spanning 70% width centered, black bold text "{MIGRATION_OFFER}", 16px padding
+- Middle band (76-84%): {TEXT_PRIMARY} pill spanning 70% width centered, black bold text "{MIGRATION_OFFER}", 16px padding
 - Bottom band (86-93%): solid black pill CTA "{CTA_TEXT}" centered, white bold text
 - Very bottom (94-100%): small risk reversal text "{RISK_REVERSAL}" centered
 

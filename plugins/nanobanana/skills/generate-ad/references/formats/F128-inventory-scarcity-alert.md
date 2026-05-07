@@ -6,42 +6,115 @@ category: E-Commerce & DTC
 subcategory: Urgency & Scarcity
 industry: multi
 ad_type: static
-angles: [escassez, urgencia, fomo, conversao, ultimo-estoque]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- escassez
+- urgencia
+- fomo
+- conversao
+- ultimo-estoque
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, retargeting, flash-sale, end-of-stock]
-avoid_for: [premium-luxo, cold-audience, brand-awareness]
-event_tags: [last-chance, flash-sale, liquidation, end-of-stock]
-
+best_for:
+- conversao-direta
+- retargeting
+- flash-sale
+- end-of-stock
+avoid_for:
+- premium-luxo
+- cold-audience
+- brand-awareness
+event_tags:
+- last-chance
+- flash-sale
+- liquidation
+- end-of-stock
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — alerta agressivo de escassez viola diretrizes editoriais" }
-    - { id: taboola_feed_square,    reason: "Native — urgência extrema reprovada" }
-    - { id: taboola_midarticle,     reason: "Native — tom de alarme fora do contexto editorial" }
-    - { id: yt_masthead,            reason: "16:9 — barra de estoque vertical não traduz para wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem altura para alerta + produto + estoque" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — alerta de estoque ilegível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res desktop — barra de estoque perde legibilidade" }
+  - id: taboola_feed_thumbnail
+    reason: Native — alerta agressivo de escassez viola diretrizes editoriais
+  - id: taboola_feed_square
+    reason: Native — urgência extrema reprovada
+  - id: taboola_midarticle
+    reason: Native — tom de alarme fora do contexto editorial
+  - id: yt_masthead
+    reason: 16:9 — barra de estoque vertical não traduz para wide
+  - id: gdn_leaderboard
+    reason: 728x90 — sem altura para alerta + produto + estoque
+  - id: gdn_mobile_banner
+    reason: 320x50 — alerta de estoque ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res desktop — barra de estoque perde legibilidade
+template_color_defaults:
+  BG_PRIMARY: '#DC2626'
+  BG_SECONDARY: '#991B1B'
+  TEXT_MUTED: '#EF4444'
+  TEXT_MUTED_2: '#FED7AA'
+  BADGE_BG: '#FACC15'
+  BADGE_TEXT: '#000000'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Inventory Scarcity Alert
@@ -105,15 +178,15 @@ Anúncio estático que mostra contagem regressiva de estoque (ex.: "Apenas 17 un
 Create a high-urgency Inventory Scarcity Alert ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: diagonal gradient from deep alert red #DC2626 at top to darker red #991B1B at bottom, with 5% film grain overlay and soft vignette at corners for alarm mood
+- Background: diagonal gradient from deep alert {BG_PRIMARY} at top to darker {BG_SECONDARY} at bottom, with 5% film grain overlay and soft vignette at corners for alarm mood
 - Top center: bold uppercase headline "{HEADLINE}" in white, Montserrat Bold, 2 lines maximum
 - Left side (35% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, hard studio lighting with key light from top-left at 45 degrees for dramatic contrast, subtle specular highlight, drop shadow beneath at 45 degrees 35% opacity 20px blur
 - Right side: massive number "{UNITS_LEFT}" in ultra-bold Montserrat Black white, occupying 35% of image height, slight text-shadow for depth
 - Directly below the number: uppercase label "UNIDADES RESTANTES" in Inter SemiBold white
-- Below the label: horizontal inventory bar full-width, 20px height, rounded corners, filled {SOLD_PERCENT}% from left with bright alert red #EF4444 (the sold portion), remaining filled with light peach #FED7AA (the available portion). Small text above the transition line
+- Below the label: horizontal inventory bar full-width, 20px height, rounded corners, filled {SOLD_PERCENT}% from left with bright alert {TEXT_MUTED} (the sold portion), remaining filled with light peach {TEXT_MUTED_2} (the available portion). Small text above the transition line
 - Small white text below bar: "{SOLD_PERCENT}% já vendido"
-- Top-right corner: triangular warning badge in yellow #FACC15 with black bold text "ESTOQUE BAIXO", rotated -12 degrees
-- Bottom center: solid black rectangular CTA button with yellow bold uppercase text "{CTA_TEXT}", clean typography only
+- Top-right corner: triangular warning badge in {BADGE_BG} with {BADGE_TEXT} bold text "ESTOQUE BAIXO", rotated -12 degrees
+- Bottom center: solid {CTA_BG} rectangular CTA button with yellow bold uppercase text "{CTA_TEXT}", clean typography only
 - Optional small timestamp bottom corner: "{TIMESTAMP_MICRO}" in tiny white text (e.g., "atualizado agora")
 
 STYLE:

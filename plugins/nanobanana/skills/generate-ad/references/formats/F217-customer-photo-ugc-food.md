@@ -6,42 +6,110 @@ category: Food & Beverage
 subcategory: Social Proof & UGC
 industry: food
 ad_type: static
-angles: [prova-social, autenticidade, relatable, community]
-funnel_stages: [mofu, bofu]
-audience_temp: [cold, warm, hot]
+angles:
+- prova-social
+- autenticidade
+- relatable
+- community
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
+- hot
 complexity: 2
 text_heavy: false
 generation_steps: 1
-best_for: [social-proof-conversion, community-building, cold-audience-warm-up, retargeting]
-avoid_for: [enterprise-b2b, premium-luxo-aspirational, formatos-editoriais-puros]
-event_tags: [aniversario-marca, campanha-repost, mes-do-cliente, review-push]
-
+best_for:
+- social-proof-conversion
+- community-building
+- cold-audience-warm-up
+- retargeting
+avoid_for:
+- enterprise-b2b
+- premium-luxo-aspirational
+- formatos-editoriais-puros
+event_tags:
+- aniversario-marca
+- campanha-repost
+- mes-do-cliente
+- review-push
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: gdn_medium_rectangle, name: "GDN Medium Rectangle",  aspect: "300x250", pixels: "300x250" }
-    - { id: gdn_large_rectangle,  name: "GDN Large Rectangle",    aspect: "336x280", pixels: "336x280" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: gdn_medium_rectangle
+    name: GDN Medium Rectangle
+    aspect: 300x250
+    pixels: 300x250
+  - id: gdn_large_rectangle
+    name: GDN Large Rectangle
+    aspect: 336x280
+    pixels: 336x280
   unsupported:
-    - { id: yt_masthead,         reason: "16:9 wide não combina com estética vertical UGC de celular" }
-    - { id: taboola_feed_thumbnail, reason: "Native — UGC parece ad demais pra tom editorial" }
-    - { id: taboola_midarticle,  reason: "Native — idem" }
-    - { id: gdn_leaderboard,     reason: "728x90 — foto + depoimento não cabem" }
-    - { id: gdn_mobile_banner,   reason: "320x50 — sem espaço" }
-    - { id: gdn_large_mobile,    reason: "320x100 — idem" }
-    - { id: fb_right_column,     reason: "Low-res — foto UGC já tem baixa qualidade, low-res piora" }
+  - id: yt_masthead
+    reason: 16:9 wide não combina com estética vertical UGC de celular
+  - id: taboola_feed_thumbnail
+    reason: Native — UGC parece ad demais pra tom editorial
+  - id: taboola_midarticle
+    reason: Native — idem
+  - id: gdn_leaderboard
+    reason: 728x90 — foto + depoimento não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — foto UGC já tem baixa qualidade, low-res piora
+template_color_defaults:
+  TEXT_MUTED: '#FBBF24'
 ---
 
 # Customer Photo / UGC Food
@@ -118,7 +186,7 @@ OVERLAY ELEMENTS (authentic social repost style):
   - Inside bubble: "{TESTIMONIAL_QUOTE}" in handwritten-style font (Caveat or Patrick Hand) 32pt, OR in iMessage-style SF Pro Regular 22pt
   - Below quote: "— {CUSTOMER_NAME} (@{CUSTOMER_HANDLE})" in smaller sans-serif 16pt
 - Subtle repost label: small top-corner tag "POST DE CLIENTE" or "@{CUSTOMER_HANDLE}" in brand accent color, 14pt
-- Optional: 5-star emoji rating row beneath testimonial in yellow #FBBF24
+- Optional: 5-star emoji rating row beneath testimonial in {TEXT_MUTED}
 
 STYLE:
 - Feels like an authentic Instagram repost — NOT a polished ad

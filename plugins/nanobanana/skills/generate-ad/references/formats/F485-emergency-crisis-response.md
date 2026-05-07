@@ -6,42 +6,110 @@ category: Nonprofit & Social Impact
 subcategory: Emergency Appeal
 industry: multi
 ad_type: static
-angles: [urgencia-real, crise, resposta-imediata, solidariedade]
-funnel_stages: [mofu, bofu]
-audience_temp: [cold, warm, hot]
+angles:
+- urgencia-real
+- crise
+- resposta-imediata
+- solidariedade
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [disaster-relief, crisis-fundraising, rapid-response, emergency-appeal]
-avoid_for: [lifecycle-regular, humor-playful, luxury-brand-ecom]
-event_tags: [natural-disaster, humanitarian-crisis, emergency-response]
-
+best_for:
+- disaster-relief
+- crisis-fundraising
+- rapid-response
+- emergency-appeal
+avoid_for:
+- lifecycle-regular
+- humor-playful
+- luxury-brand-ecom
+event_tags:
+- natural-disaster
+- humanitarian-crisis
+- emergency-response
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — imagem de crise não se adequa a leitura editorial" }
-    - { id: taboola_feed_square,    reason: "Native — emergência explícita viola editorial" }
-    - { id: taboola_midarticle,     reason: "Native — crise interrompe leitura indevidamente" }
-    - { id: gdn_leaderboard,        reason: "728x90 — visual de crise não cabe" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — estreito demais" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: yt_shorts_cover,        reason: "Emergência exige leitura de contexto > 2s" }
-    - { id: fb_right_column,        reason: "Low-res — tom sério requer alta-def" }
+  - id: taboola_feed_thumbnail
+    reason: Native — imagem de crise não se adequa a leitura editorial
+  - id: taboola_feed_square
+    reason: Native — emergência explícita viola editorial
+  - id: taboola_midarticle
+    reason: Native — crise interrompe leitura indevidamente
+  - id: gdn_leaderboard
+    reason: 728x90 — visual de crise não cabe
+  - id: gdn_mobile_banner
+    reason: 320x50 — estreito demais
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: yt_shorts_cover
+    reason: Emergência exige leitura de contexto > 2s
+  - id: fb_right_column
+    reason: Low-res — tom sério requer alta-def
+template_color_defaults:
+  BG_PRIMARY: '#DC2626'
+  BG_PRIMARY_2: '#0A0A0A'
+  CTA_BG: '#FBBF24'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Emergency / Crisis Response
@@ -101,11 +169,11 @@ Anúncio estático de resposta rápida a crise humanitária — enchente, terrem
 Create an Emergency / Crisis Response humanitarian ad in {ASPECT_RATIO} aspect ratio for {ORGANIZATION_NAME}.
 
 COMPOSITION (horizontal layout):
-- Top banner (8-12%): full-width saturated red #DC2626 bar with uppercase white bold text "EMERGÊNCIA — {LOCATION}" in Montserrat Black condensed, slight grain texture
+- Top banner (8-12%): full-width {BG_PRIMARY} bar with uppercase white bold text "EMERGÊNCIA — {LOCATION}" in Montserrat Black condensed, slight grain texture
 - Central hero (12-65%): documentary photograph of {CRISIS_VISUAL}, desaturated by approximately 20% for gravity, natural lighting preserved, authentic non-staged composition, dignified portrayal of affected area or aid-in-progress, respectful framing that avoids close-up identifiable suffering
-- Below photo (65-75%): headline "{HEADLINE}" in bold white Montserrat on dark #0A0A0A background strip, 1-2 lines, uppercase or sentence case
+- Below photo (65-75%): headline "{HEADLINE}" in bold white Montserrat on {BG_PRIMARY_2} background strip, 1-2 lines, uppercase or sentence case
 - 75-85%: subheadline "{CONTEXT_LINE}" in white Inter Regular 18-22pt giving concrete crisis stats with timestamp
-- Bottom (85-95%): full-width rectangular CTA button in saturated yellow #FBBF24 with bold dark text "{CTA_TEXT}" in Inter SemiBold, clean typography only, no icons inside button
+- Bottom (85-95%): full-width rectangular CTA button in {CTA_BG} with bold dark text "{CTA_TEXT}" in Inter SemiBold, clean typography only, no icons inside button
 - Tiny footer: "{ORGANIZATION_NAME} — resposta em curso" in small white at 80% opacity
 
 STYLE:

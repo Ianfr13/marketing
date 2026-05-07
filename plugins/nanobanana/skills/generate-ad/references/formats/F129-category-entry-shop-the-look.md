@@ -6,42 +6,112 @@ category: E-Commerce & DTC
 subcategory: Discovery & Browsing
 industry: multi
 ad_type: static
-angles: [discovery, cross-sell, lifestyle, aspiracional, shop-complete]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- discovery
+- cross-sell
+- lifestyle
+- aspiracional
+- shop-complete
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [brand-awareness, discovery, cross-sell, lifestyle-marketing, aov-booster]
-avoid_for: [b2b-enterprise, single-sku-only, hot-retargeting]
-event_tags: [launch, seasonal, lookbook, category-expansion]
-
+best_for:
+- brand-awareness
+- discovery
+- cross-sell
+- lifestyle-marketing
+- aov-booster
+avoid_for:
+- b2b-enterprise
+- single-sku-only
+- hot-retargeting
+event_tags:
+- launch
+- seasonal
+- lookbook
+- category-expansion
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
-    - { id: taboola_feed_square, name: "Taboola Feed Square",    aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — formato editorial de lookbook pode funcionar, mas CTR historicamente baixo em thumbs pequenos" }
-    - { id: taboola_midarticle,     reason: "Native — múltiplos produtos com tags não traduzem bem no contexto editorial" }
-    - { id: yt_masthead,            reason: "16:9 — layout aspiracional de lifestyle não funciona bem em banner wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — múltiplos produtos ilegíveis" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para cenário + produtos" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res desktop — tags de produto perdem legibilidade" }
+  - id: taboola_feed_thumbnail
+    reason: Native — formato editorial de lookbook pode funcionar, mas CTR historicamente baixo em thumbs pequenos
+  - id: taboola_midarticle
+    reason: Native — múltiplos produtos com tags não traduzem bem no contexto editorial
+  - id: yt_masthead
+    reason: 16:9 — layout aspiracional de lifestyle não funciona bem em banner wide
+  - id: gdn_leaderboard
+    reason: 728x90 — múltiplos produtos ilegíveis
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para cenário + produtos
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res desktop — tags de produto perdem legibilidade
+template_color_defaults:
+  CTA_BG: '#0A0A0A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Category Entry / Shop the Look
@@ -110,7 +180,7 @@ COMPOSITION (horizontal layout):
 - Over each product: a small clean numbered tag — white circle with thin black 1.5px border containing a bold black number from 1 to {PRODUCT_COUNT}, 36px diameter, subtle drop shadow for legibility, positioned at upper-right corner of each product
 - Top of frame: editorial headline "{HEADLINE}" in elegant serif typography (Playfair Display style) dark, 2 lines maximum
 - Just below headline: supporting subheadline "{SUBHEADLINE}" in Inter Regular medium gray
-- Bottom of frame: rectangular CTA button solid black #0A0A0A with white uppercase bold text "{CTA_TEXT}"
+- Bottom of frame: rectangular CTA button {CTA_BG} with white uppercase bold text "{CTA_TEXT}"
 - Optional legend band near bottom: small text listing "1. {PRODUCT_1_NAME}  2. {PRODUCT_2_NAME}  3. {PRODUCT_3_NAME}..." in Inter Medium tiny
 
 STYLE:

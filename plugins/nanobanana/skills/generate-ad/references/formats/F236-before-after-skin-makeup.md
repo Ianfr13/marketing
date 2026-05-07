@@ -6,42 +6,109 @@ category: Beauty & Personal Care
 subcategory: Transformation & Results
 industry: health
 ad_type: static
-angles: [transformation, social-proof, results, authority]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- transformation
+- social-proof
+- results
+- authority
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [conversao-direta, results-proof, skincare, makeup, retargeting]
-avoid_for: [cold-audience-strict-platforms, b2b, premium-luxo-subtle]
-event_tags: [launch, seasonal-skin, spring-refresh]
-
+best_for:
+- conversao-direta
+- results-proof
+- skincare
+- makeup
+- retargeting
+avoid_for:
+- cold-audience-strict-platforms
+- b2b
+- premium-luxo-subtle
+event_tags:
+- launch
+- seasonal-skin
+- spring-refresh
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Before/after cosmético viola diretrizes native — claims de transformação" }
-    - { id: taboola_feed_square,    reason: "Idem — Taboola rejeita antes/depois" }
-    - { id: taboola_midarticle,     reason: "Idem — native content restrito" }
-    - { id: yt_masthead,            reason: "16:9 — split vertical não traduz" }
-    - { id: fb_marketplace,         reason: "Marketplace desaprova claims estéticos" }
-    - { id: fb_right_column,        reason: "Low-res destrói detalhes de pele" }
-    - { id: gdn_leaderboard,        reason: "728x90 — split vira dois retratos espremidos" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para split" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
+  - id: taboola_feed_thumbnail
+    reason: Before/after cosmético viola diretrizes native — claims de transformação
+  - id: taboola_feed_square
+    reason: Idem — Taboola rejeita antes/depois
+  - id: taboola_midarticle
+    reason: Idem — native content restrito
+  - id: yt_masthead
+    reason: 16:9 — split vertical não traduz
+  - id: fb_marketplace
+    reason: Marketplace desaprova claims estéticos
+  - id: fb_right_column
+    reason: Low-res destrói detalhes de pele
+  - id: gdn_leaderboard
+    reason: 728x90 — split vira dois retratos espremidos
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para split
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+template_color_defaults:
+  BG_PRIMARY: '#F4E8D4'
+  BORDER: '#FFFFFF'
+  ACCENT: '#8B8B8B'
+  BADGE_BG: '#1A1A1A'
+  TEXT_PRIMARY: '#2A2A2A'
 ---
 
 # Before/After Skin/Makeup
@@ -103,14 +170,14 @@ Anúncio estático de comparação visual antes/depois do uso do produto — spl
 Create a photorealistic before/after beauty comparison static ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (vertical split lado-a-lado):
-- Background: neutral warm beige #F4E8D4 photographic backdrop with subtle 3% grain, identical on both halves
-- Vertical split down the middle with thin 2px white #FFFFFF divider line
+- Background: {BG_PRIMARY} photographic backdrop with subtle 3% grain, identical on both halves
+- Vertical split down the middle with thin 2px {BORDER} divider line
 - LEFT HALF (before state): photorealistic portrait of {MODEL_DESCRIPTION} shown with {BEFORE_CONDITION} — natural skin texture visible, pores present, {BEFORE_SKIN_NOTE}, no makeup or minimal, neutral expression, key light from 30 degrees frontal soft-box
 - RIGHT HALF (after state): SAME model, SAME lighting, SAME camera distance, SAME angle, SAME framing — but now showing {AFTER_CONDITION} — {AFTER_SKIN_NOTE}, subtle glow, slightly brighter tone (+5 brightness max), still natural texture
-- Top-left of left half: pill label "ANTES" ({BEFORE_LABEL_EN}) small gray #8B8B8B rounded rectangle with white text Inter SemiBold caps
+- Top-left of left half: pill label "ANTES" ({BEFORE_LABEL_EN}) small {ACCENT} rounded rectangle with white text Inter SemiBold caps
 - Top-right of right half: pill label "DEPOIS" ({AFTER_LABEL_EN}) in brand color {BRAND_ACCENT_HEX} rounded rectangle with white text
-- Dead center overlapping the divider: small duration tag "{DURATION_TAG}" white text on black #1A1A1A rounded pill
-- Bottom center: headline "{RESULT_HEADLINE}" in elegant serif Cormorant Light, charcoal #2A2A2A, 1 line
+- Dead center overlapping the divider: small duration tag "{DURATION_TAG}" white text on {BADGE_BG} rounded pill
+- Bottom center: headline "{RESULT_HEADLINE}" in elegant serif Cormorant Light, charcoal {TEXT_PRIMARY}, 1 line
 - Bottom-right corner: small product miniature {PRODUCT_HERO_VISUAL}, 10% of image width, soft shadow
 - Bottom-left: small brand wordmark same charcoal
 

@@ -6,39 +6,104 @@ category: Lead Generation & Interactive
 subcategory: AR Experience & Virtual Try-On
 industry: multi
 ad_type: static
-angles: [experiencia, reducao-de-incerteza, novidade-tech, personalizacao, sensorial]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- experiencia
+- reducao-de-incerteza
+- novidade-tech
+- personalizacao
+- sensorial
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [ecom-beauty, ecom-eyewear, ecom-furniture, ecom-apparel, high-consideration]
-avoid_for: [audiencia-55-plus-tech-averse, produto-commodity, b2b]
-event_tags: [launch-ar, tech-campaign, beauty-week, back-to-school]
-
+best_for:
+- ecom-beauty
+- ecom-eyewear
+- ecom-furniture
+- ecom-apparel
+- high-consideration
+avoid_for:
+- audiencia-55-plus-tech-averse
+- produto-commodity
+- b2b
+event_tags:
+- launch-ar
+- tech-campaign
+- beauty-week
+- back-to-school
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical, recommended: true }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+    recommended: true
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350" }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920", recommended: true }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+    recommended: true
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — estética selfie AR não performa como editorial" }
-    - { id: taboola_midarticle,     reason: "Native — formato AR fora do contexto" }
-    - { id: yt_masthead,            reason: "Formato 16:9 incompatível com selfie vertical" }
-    - { id: gdn_leaderboard,        reason: "728x90 — face humana + UI não cabe" }
-    - { id: gdn_mobile_banner,      reason: "320x50 inviável" }
-    - { id: fb_right_column,        reason: "Low-res desktop destrói detalhe de try-on" }
+  - id: taboola_feed_thumbnail
+    reason: Native — estética selfie AR não performa como editorial
+  - id: taboola_midarticle
+    reason: Native — formato AR fora do contexto
+  - id: yt_masthead
+    reason: Formato 16:9 incompatível com selfie vertical
+  - id: gdn_leaderboard
+    reason: 728x90 — face humana + UI não cabe
+  - id: gdn_mobile_banner
+    reason: 320x50 inviável
+  - id: fb_right_column
+    reason: Low-res desktop destrói detalhe de try-on
+template_color_defaults:
+  ACCENT: '#A3E635'
+  BG_PRIMARY: '#FFFFFF'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Augmented Reality / Try-On
@@ -101,12 +166,12 @@ Create an Augmented Reality try-on interface static ad in {ASPECT_RATIO} aspect 
 
 COMPOSITION (horizontal layout):
 - Full-frame background: photorealistic scene of "{AR_SCENE_DESCRIPTION}" (e.g. a person's face in a bathroom mirror, or a living room) in natural ambient lighting, subtle depth-of-field blur in surrounding areas
-- Virtual product overlay: "{VIRTUAL_PRODUCT_RENDER}" rendered on top of the scene with soft glow edge (8px blur, warm yellow-green #A3E635 at 30% opacity), photorealistic integration but slightly "AR-enhanced" feel
+- Virtual product overlay: "{VIRTUAL_PRODUCT_RENDER}" rendered on top of the scene with soft glow edge (8px blur, {ACCENT} at 30% opacity), photorealistic integration but slightly "AR-enhanced" feel
 - Faint tracking dots pattern around the product area (small white dots in loose grid)
 - Central subtle reticle: thin white circle outline with small crosshair, not dominant
 - Top-left corner: small rounded badge solid black with white "AR" text, plus optional camera-swap icon
 - Top-right corner: brand logo or wordmark in white
-- Bottom (75-92%): floating white #FFFFFF rounded panel (16px corners) containing:
+- Bottom (75-92%): floating {BG_PRIMARY} rounded panel (16px corners) containing:
   - Left: small thumbnail of product
   - Center: "{PRODUCT_NAME}" in bold + price "{PRICE}" tabular below
   - Right: row of 3 small color/variant swatches

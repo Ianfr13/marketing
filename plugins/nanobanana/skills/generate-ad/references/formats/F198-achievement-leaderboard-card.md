@@ -7,39 +7,100 @@ subcategory: Gamification & Status
 invocation_note: Achievement card for gamified apps
 industry: tech
 ad_type: static
-angles: [status, competicao, gamificacao, conquista, ranking]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- status
+- competicao
+- gamificacao
+- conquista
+- ranking
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [reativacao, engajamento, community-building, retencao]
-avoid_for: [premium-luxo, b2b-enterprise-serio]
-event_tags: [season-end, leaderboard-reset, anniversary]
-
+best_for:
+- reativacao
+- engajamento
+- community-building
+- retencao
+avoid_for:
+- premium-luxo
+- b2b-enterprise-serio
+event_tags:
+- season-end
+- leaderboard-reset
+- anniversary
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — gamificação visual agressiva viola diretrizes" }
-    - { id: taboola_midarticle,     reason: "Idem" }
-    - { id: yt_masthead,            reason: "16:9 — ranking list vertical não escala wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — medalha + ranking não cabem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: fb_right_column,        reason: "Low-res — nomes de usuário e posições ilegíveis" }
-    - { id: fb_marketplace,         reason: "Shopping context não fit com gamificação" }
+  - id: taboola_feed_thumbnail
+    reason: Native — gamificação visual agressiva viola diretrizes
+  - id: taboola_midarticle
+    reason: Idem
+  - id: yt_masthead
+    reason: 16:9 — ranking list vertical não escala wide
+  - id: gdn_leaderboard
+    reason: 728x90 — medalha + ranking não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: fb_right_column
+    reason: Low-res — nomes de usuário e posições ilegíveis
+  - id: fb_marketplace
+    reason: Shopping context não fit com gamificação
+template_color_defaults:
+  BADGE_BG: '#FFD60A'
+  BG_PRIMARY: '#FFD60A'
+  BG_SECONDARY: '#C0C0C0'
+  BG_SECONDARY_2: '#CD7F32'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Achievement / Leaderboard Card
@@ -104,10 +165,10 @@ Create a premium Achievement Leaderboard Card ad in {ASPECT_RATIO} aspect ratio 
 COMPOSITION:
 - Background: deep gradient from {BG_TOP} to {BG_BOTTOM}, 8% film grain, radial spotlight glow at 30% opacity behind the trophy/medal, optional subtle confetti particles scattered 10% opacity
 - Top-center (10-20%): headline "{HEADLINE}" in white Montserrat ExtraBold uppercase, max 2 lines, centered
-- Upper-center: photorealistic 3D render of "{TROPHY_DESCRIPTION}" (trophy, medal, or badge), gold metallic material #FFD60A with specular reflections, key light from top-left 45 degrees, radial gold glow 40% opacity around it, drop shadow beneath 90 degrees 40% opacity 40px blur
+- Upper-center: photorealistic 3D render of "{TROPHY_DESCRIPTION}" (trophy, medal, or badge), gold metallic material {BADGE_BG} with specular reflections, key light from top-left 45 degrees, radial gold glow 40% opacity around it, drop shadow beneath 90 degrees 40% opacity 40px blur
 - Just below trophy: achievement label "{ACHIEVEMENT_LABEL}" in gold {GOLD_COLOR} ExtraBold uppercase wide tracking, single line
 - Lower section: leaderboard list of 5 rows, each row translucent white bar with 15% opacity, containing:
-  - Position number (1st with gold #FFD60A background, 2nd silver #C0C0C0, 3rd bronze #CD7F32, 4th-5th white)
+ - Position number (1st with {BG_PRIMARY} background, 2nd {BG_SECONDARY}, 3rd {BG_SECONDARY_2}, 4th-5th white)
   - User avatar circle (small)
   - Username "{USERNAME_N}" in white SemiBold
   - Points "{POINTS_N}" aligned right in white Bold tabular

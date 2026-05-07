@@ -6,42 +6,118 @@ category: E-Commerce & DTC
 subcategory: Social Proof
 industry: multi
 ad_type: static
-angles: [prova-social, ugc, testimonial, authenticity, peer-validation]
-funnel_stages: [tofu, mofu, bofu]
-audience_temp: [cold, warm, hot]
+angles:
+- prova-social
+- ugc
+- testimonial
+- authenticity
+- peer-validation
+funnel_stages:
+- tofu
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [brand-awareness, conversao-direta, social-proof, retargeting, launch]
-avoid_for: [b2b-enterprise, ultra-premium-luxo, zero-reviews]
-event_tags: [launch, anniversary, milestone]
-
+best_for:
+- brand-awareness
+- conversao-direta
+- social-proof
+- retargeting
+- launch
+avoid_for:
+- b2b-enterprise
+- ultra-premium-luxo
+- zero-reviews
+event_tags:
+- launch
+- anniversary
+- milestone
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — collage de screenshots parece visual editorial de redes sociais, fora do formato native" }
-    - { id: taboola_feed_square,    reason: "Native — texto de testimonial denso reprova CTR editorial" }
-    - { id: taboola_midarticle,     reason: "Native — visual de UGC se confunde com post orgânico" }
-    - { id: yt_masthead,            reason: "16:9 — collage vertical não se adapta a wide, screenshots ficam pequenos" }
-    - { id: gdn_leaderboard,        reason: "728x90 — screenshots ilegíveis em banner estreito" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — texto de review impossível de ler" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res desktop — perde a textura 'social' dos screenshots" }
+  - id: taboola_feed_thumbnail
+    reason: Native — collage de screenshots parece visual editorial de redes sociais, fora do formato native
+  - id: taboola_feed_square
+    reason: Native — texto de testimonial denso reprova CTR editorial
+  - id: taboola_midarticle
+    reason: Native — visual de UGC se confunde com post orgânico
+  - id: yt_masthead
+    reason: 16:9 — collage vertical não se adapta a wide, screenshots ficam pequenos
+  - id: gdn_leaderboard
+    reason: 728x90 — screenshots ilegíveis em banner estreito
+  - id: gdn_mobile_banner
+    reason: 320x50 — texto de review impossível de ler
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res desktop — perde a textura 'social' dos screenshots
+template_color_defaults:
+  BG_PRIMARY: '#FAFAF7'
+  BG_PRIMARY_2: '#25D366'
+  BG_PRIMARY_3: '#DCF8C6'
+  ACCENT: '#EE4D2D'
+  ACCENT_2: '#1DA1F2'
+  ACCENT_3: '#FEF08A'
+  TEXT_PRIMARY: '#FFB800'
+  BADGE_TEXT: '#FFFFFF'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # UGC Screenshot Collage
@@ -103,20 +179,20 @@ Anúncio estático composto por múltiplos screenshots reais (ou simulados) de m
 Create an authentic UGC Screenshot Collage ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: off-white paper texture #FAFAF7 with 5% subtle noise grain for handmade collage feel
+- Background: off-white paper texture {BG_PRIMARY} with 5% subtle noise grain for handmade collage feel
 - Scattered across the frame: {SCREENSHOT_COUNT} realistic screenshot cards overlapping each other with slight rotation between -3 and +3 degrees each:
-  1. WhatsApp chat screenshot: green header #25D366, green chat bubble #DCF8C6 containing short customer message "{TESTIMONIAL_1}", timestamp, profile name "{REVIEWER_1}"
+  1. WhatsApp chat screenshot: green header {BG_PRIMARY_2}, green chat bubble {BG_PRIMARY_3} containing short customer message "{TESTIMONIAL_1}", timestamp, profile name "{REVIEWER_1}"
   2. Instagram comment screenshot: gradient avatar circle, username "@{HANDLE_2}", comment text "{TESTIMONIAL_2}", small heart icon
-  3. Shopee/Mercado Livre review card: orange accent #EE4D2D, 5 gold stars ★★★★★, reviewer name "{REVIEWER_3}", review text "{TESTIMONIAL_3}"
-  4. Twitter/X post screenshot: white card, bold name "{REVIEWER_4}" with blue verified checkmark #1DA1F2, handle @{HANDLE_4}, tweet text "{TESTIMONIAL_4}"
+  3. Shopee/Mercado Livre review card: orange accent {ACCENT}, 5 gold stars ★★★★★, reviewer name "{REVIEWER_3}", review text "{TESTIMONIAL_3}"
+  4. Twitter/X post screenshot: white card, bold name "{REVIEWER_4}" with blue verified checkmark {ACCENT_2}, handle @{HANDLE_4}, tweet text "{TESTIMONIAL_4}"
   5. Another WhatsApp or SMS screenshot with short text "{TESTIMONIAL_5}"
 - Each screenshot card has subtle drop shadow at 45 degrees 12px blur 15% opacity, giving the feel of paper cutouts
-- Small highlighter-yellow strokes #FEF08A underline the strongest phrases in a couple of the screenshots
+- Small highlighter-yellow strokes {ACCENT_3} underline the strongest phrases in a couple of the screenshots
 - Center of the frame: bold uppercase headline "{HEADLINE}" in Montserrat Black dark, 2 lines max, placed over a clean white rectangle or strip of masking-tape graphic so it stays readable above the collage
-- Near the headline: floating 5-star cluster in gold #FFB800
+- Near the headline: floating 5-star cluster in {TEXT_PRIMARY}
 - Just below headline: subheadline "{SUBHEADLINE}" in Inter SemiBold medium gray
 - Bottom center: solid black CTA button with white uppercase bold text "{CTA_TEXT}", clean rounded rectangle
-- Optional top-right corner: small circular badge "{REVIEW_COUNT_BADGE}" in black with white text
+- Optional top-right corner: small circular badge "{REVIEW_COUNT_BADGE}" in black with {BADGE_TEXT} text
 
 STYLE:
 - Authentic handmade collage feel, as if screenshots were printed and taped onto paper

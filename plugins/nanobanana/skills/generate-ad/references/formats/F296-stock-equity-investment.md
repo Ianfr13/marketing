@@ -6,42 +6,111 @@ category: Fintech, Crypto & Invest
 subcategory: Brokerage & Investing
 industry: finance
 ad_type: static
-angles: [oportunidade, democratizacao, autoridade-grafico, low-entry]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- oportunidade
+- democratizacao
+- autoridade-grafico
+- low-entry
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [app-install, lead-gen, conversao-abertura-conta, onboarding]
-avoid_for: [hot-audience-reativacao, premium-hnw, b2b-enterprise]
-event_tags: [ipo-lancamento, pre-earnings, volatilidade-mercado]
-
+best_for:
+- app-install
+- lead-gen
+- conversao-abertura-conta
+- onboarding
+avoid_for:
+- hot-audience-reativacao
+- premium-hnw
+- b2b-enterprise
+event_tags:
+- ipo-lancamento
+- pre-earnings
+- volatilidade-mercado
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — tickers e gráficos violam editorial" }
-    - { id: taboola_feed_square,    reason: "Native — promessa de retorno é red flag" }
-    - { id: taboola_midarticle,     reason: "Native — ativo financeiro exige contexto regulatório" }
-    - { id: yt_masthead,            reason: "16:9 — gráfico de linha perde impacto quando horizontalizado" }
-    - { id: gdn_leaderboard,        reason: "728x90 — impossível acomodar gráfico + ticker + CTA" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — tickers viram ilegíveis" }
+  - id: taboola_feed_thumbnail
+    reason: Native — tickers e gráficos violam editorial
+  - id: taboola_feed_square
+    reason: Native — promessa de retorno é red flag
+  - id: taboola_midarticle
+    reason: Native — ativo financeiro exige contexto regulatório
+  - id: yt_masthead
+    reason: 16:9 — gráfico de linha perde impacto quando horizontalizado
+  - id: gdn_leaderboard
+    reason: 728x90 — impossível acomodar gráfico + ticker + CTA
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — tickers viram ilegíveis
+template_color_defaults:
+  BG_PRIMARY: '#0A0A0F'
+  ACCENT: '#22C55E'
+  CTA_BG: '#10B981'
+  BADGE_BG: '#FBBF24'
+  BADGE_TEXT: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Stock/Equity Investment
@@ -106,14 +175,14 @@ Anúncio estático que promove abertura de conta em corretora ou compra da prime
 Create a stock investment ad in {ASPECT_RATIO} aspect ratio for {BROKERAGE_NAME}.
 
 COMPOSITION (horizontal UI-first layout):
-- Background: deep black #0A0A0F with subtle Bloomberg-style grid pattern of 1px dark gray lines at 15% opacity spaced every 40px, plus faint green glow emanating from the chart area
+- Background: {BG_PRIMARY} with subtle Bloomberg-style grid pattern of 1px dark gray lines at 15% opacity spaced every 40px, plus faint green glow emanating from the chart area
 - Top-left (10-22% from top): ticker symbol "{TICKER}" in white JetBrains Mono Bold large, with smaller company name "{COMPANY_NAME}" underneath in white Inter Regular
-- Top-right (10-22% from top): performance indicator "+{PERFORMANCE_PERCENT}%" in bright green #22C55E with upward triangle arrow icon, and period label "({PERIOD})" in smaller gray text
-- Center (28-62% height): stylized ascending line chart in bright green #22C55E with soft glow halo around the line, line thickness 4px, with 2-3 key data points marked with small circles, horizontal axis implied, minimal gridlines
+- Top-right (10-22% from top): performance indicator "+{PERFORMANCE_PERCENT}%" in {ACCENT} with upward triangle arrow icon, and period label "({PERIOD})" in smaller gray text
+- Center (28-62% height): stylized ascending line chart in {ACCENT} with soft glow halo around the line, line thickness 4px, with 2-3 key data points marked with small circles, horizontal axis implied, minimal gridlines
 - Below chart (64-74%): current price "{CURRENCY_SYMBOL}{CURRENT_PRICE}" in white Space Grotesk Bold large, tabular digits
 - Middle-bottom (75-85%): headline "{HEADLINE}" in white Montserrat Bold uppercase, max 2 lines
-- Bottom center (87-95%): rectangular CTA button rounded 12px, green #10B981 fill, white bold uppercase text "{CTA_TEXT}"
-- Top-left pill badge (above ticker): "{ZERO_FEE_BADGE}" in yellow #FBBF24 with black text, small
+- Bottom center (87-95%): rectangular CTA button rounded 12px, {CTA_BG} fill, white bold uppercase text "{CTA_TEXT}"
+- Top-left pill badge (above ticker): "{ZERO_FEE_BADGE}" in {BADGE_BG} with {BADGE_TEXT} text, small
 
 STYLE:
 - Bloomberg terminal aesthetic meets modern mobile brokerage (XP/Rico/Nubank Invest)

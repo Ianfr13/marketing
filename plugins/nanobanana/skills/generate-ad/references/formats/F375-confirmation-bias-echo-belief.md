@@ -6,39 +6,100 @@ category: Psychology, Viral & Trends
 subcategory: Belief Reinforcement
 industry: multi
 ad_type: static
-angles: [confirmation-bias, echo-belief, tribal-signaling, identity-affirmation]
-funnel_stages: [tofu, mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- confirmation-bias
+- echo-belief
+- tribal-signaling
+- identity-affirmation
+funnel_stages:
+- tofu
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [nurture, community-building, tribal-identity, niche-targeting]
-avoid_for: [cold-traffic-generico, mass-market, brand-safety-sensitive]
+best_for:
+- nurture
+- community-building
+- tribal-identity
+- niche-targeting
+avoid_for:
+- cold-traffic-generico
+- mass-market
+- brand-safety-sensitive
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — tom de pertencimento tribal pode soar divisivo" }
-    - { id: taboola_midarticle,     reason: "Native — afirmação de crença não casa com editorial" }
-    - { id: yt_masthead,            reason: "16:9 — formato requer enquadramento vertical de depoimento" }
-    - { id: gdn_leaderboard,        reason: "728x90 — crença precisa espaço para desenvolvimento" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — pequeno demais para articular crença" }
-    - { id: fb_right_column,        reason: "Low-res desktop — tipografia afirmativa não lê" }
+  - id: taboola_feed_thumbnail
+    reason: Native — tom de pertencimento tribal pode soar divisivo
+  - id: taboola_midarticle
+    reason: Native — afirmação de crença não casa com editorial
+  - id: yt_masthead
+    reason: 16:9 — formato requer enquadramento vertical de depoimento
+  - id: gdn_leaderboard
+    reason: 728x90 — crença precisa espaço para desenvolvimento
+  - id: gdn_mobile_banner
+    reason: 320x50 — pequeno demais para articular crença
+  - id: fb_right_column
+    reason: Low-res desktop — tipografia afirmativa não lê
+template_color_defaults:
+  BG_PRIMARY: '#0A0A0A'
+  BG_SECONDARY: '#0F1B2D'
+  BG_SECONDARY_2: '#F4EFE6'
+  BG_SECONDARY_3: '#FAF0F0'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Confirmation Bias / Echo Belief
@@ -99,7 +160,7 @@ Anúncio estático que ECOA uma crença que a audiência já tem — "você sabe
 Create a tribal Confirmation Bias / Echo Belief ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME} aimed at {TRIBE_AUDIENCE}.
 
 COMPOSITION (declarative belief layout):
-- Background: signature palette for the tribe — {TRIBE_BACKGROUND_COLOR} (e.g., deep black #0A0A0A for serious-fitness, navy #0F1B2D for biohackers, warm cream #F4EFE6 for longevity-55+, off-white with rose accent #FAF0F0 for premium-moms), with 2% texture typical of the tribe (grain for editorial, grid for biohacker, soft paper for longevity)
+- Background: signature palette for the tribe — {TRIBE_BACKGROUND_COLOR} (e.g., {BG_PRIMARY} for serious-fitness, {BG_SECONDARY} for biohackers, {BG_SECONDARY_2} for longevity-55+, off-white with rose accent {BG_SECONDARY_3} for premium-moms), with 2% texture typical of the tribe (grain for editorial, grid for biohacker, soft paper for longevity)
 - Top 10%: opening element — an oversized quotation mark in a secondary color, or a tribe-specific small icon
 - Headline area (12-65%): declarative belief "{BELIEF_HEADLINE}" in heavy typography (sans-serif bold or display serif depending on tribe), partial caps, 2-4 lines, color with strong contrast, one key word "{KEY_AFFIRMATION}" in tribe-highlight color {HIGHLIGHT_COLOR}
 - Below headline (65-75%): attribution line "{ATTRIBUTION}" (e.g., "— quem treina sério sabe", "— {BRAND_NAME}, feito pra isso") in smaller italic or light weight

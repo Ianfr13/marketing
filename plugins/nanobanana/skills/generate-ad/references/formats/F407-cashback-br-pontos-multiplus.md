@@ -6,42 +6,113 @@ category: Brasil & LATAM
 subcategory: Recompensa & Loyalty
 industry: multi
 ad_type: static
-angles: [recompensa, valor-agregado, fidelizacao, economia-retornavel]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- recompensa
+- valor-agregado
+- fidelizacao
+- economia-retornavel
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, recompra, loyalty, ticket-médio-alto]
-avoid_for: [ticket-baixo, cold-audience, premium-luxo-sem-programa]
-event_tags: [black-friday, cyber-monday, dia-do-consumidor, aniversario-loja]
-
+best_for:
+- conversao-direta
+- recompra
+- loyalty
+- ticket-médio-alto
+avoid_for:
+- ticket-baixo
+- cold-audience
+- premium-luxo-sem-programa
+event_tags:
+- black-friday
+- cyber-monday
+- dia-do-consumidor
+- aniversario-loja
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — cashback badge viola editorial" }
-    - { id: taboola_feed_square,    reason: "Native — ressalta retail" }
-    - { id: taboola_midarticle,     reason: "Incompatível com native feel" }
-    - { id: yt_masthead,            reason: "16:9 — cashback stamp perde impacto em wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — stamp + produto + CTA não cabem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — insuficiente" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — números de cashback ilegíveis" }
+  - id: taboola_feed_thumbnail
+    reason: Native — cashback badge viola editorial
+  - id: taboola_feed_square
+    reason: Native — ressalta retail
+  - id: taboola_midarticle
+    reason: Incompatível com native feel
+  - id: yt_masthead
+    reason: 16:9 — cashback stamp perde impacto em wide
+  - id: gdn_leaderboard
+    reason: 728x90 — stamp + produto + CTA não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — insuficiente
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — números de cashback ilegíveis
+template_color_defaults:
+  BG_PRIMARY: '#5A1A8A'
+  BG_SECONDARY: '#9D4EDD'
+  BG_SECONDARY_2: '#006B3C'
+  BG_SECONDARY_3: '#00C46A'
+  ACCENT: '#FFD60A'
+  CTA_BG: '#FFFFFF'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Cashback BR / Pontos Multiplus
@@ -101,13 +172,13 @@ Estático que destaca recompensa financeira do programa de cashback ou pontos (L
 Create a cashback-rewards ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME} featuring the {PROGRAM_NAME} loyalty program.
 
 COMPOSITION (horizontal layout):
-- Background: radial gradient from deep {PROGRAM_COLOR_DARK} at edges to brighter {PROGRAM_COLOR_LIGHT} at center (e.g. dark purple #5A1A8A to light purple #9D4EDD for Esfera, dark green #006B3C to light green #00C46A for Livelo), subtle 6% noise texture, faint concentric circles in low opacity white suggesting points/coins floating
+- Background: radial gradient from deep {PROGRAM_COLOR_DARK} at edges to brighter {PROGRAM_COLOR_LIGHT} at center (e.g. {BG_PRIMARY} to {BG_SECONDARY} for Esfera, {BG_SECONDARY_2} to {BG_SECONDARY_3} for Livelo), subtle 6% noise texture, faint concentric circles in low opacity white suggesting points/coins floating
 - Left-center (35% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL} resting on an elevated minimalist platform, soft key light from top-left at 45 degrees, polished specular highlight, drop shadow at 45 degrees angle 18px soft blur 30% opacity
-- Center-right: massive cashback value "{CURRENCY_SYMBOL}{CASHBACK_VALUE}" in yellow #FFD60A ultra-bold condensed sans-serif (Impact / Anton), occupying 35% of image height, solid flat yellow
+- Center-right: massive cashback value "{CURRENCY_SYMBOL}{CASHBACK_VALUE}" in {ACCENT} ultra-bold condensed sans-serif (Impact / Anton), occupying 35% of image height, solid flat yellow
 - Just below cashback value: white bold text "DE VOLTA" or "CASHBACK" in Montserrat Bold uppercase
 - Top strip: horizontal band with {PROGRAM_NAME} logo and accompanying text "{HEADLINE_PROGRAM}" (e.g. "GANHE DE VOLTA COM ESFERA")
 - Top-left corner: circular yellow badge with purple bold text "ATÉ {PERCENT_BACK}% CASHBACK" rotated -8 degrees
-- Bottom center: solid white rectangular CTA button with dark purple/green bold text "{CTA_TEXT}" (color matches program)
+- Bottom center: solid {CTA_BG} rectangular CTA button with dark purple/green bold text "{CTA_TEXT}" (color matches program)
 - Bottom-right tiny text: "*{RULES_TEXT}" in white Inter Regular
 
 STYLE:

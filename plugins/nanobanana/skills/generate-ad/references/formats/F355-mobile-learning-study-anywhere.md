@@ -6,42 +6,107 @@ category: EdTech, Courses & Coaching
 subcategory: Convenience & Accessibility
 industry: education
 ad_type: static
-angles: [conveniencia, flexibilidade, acessibilidade, mobile-first]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- conveniencia
+- flexibilidade
+- acessibilidade
+- mobile-first
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, objecao-tempo, retargeting, app-install]
-avoid_for: [premium-luxo, brand-awareness-puro, cold-audience]
-event_tags: [back-to-school, commute-season, launch]
-
+best_for:
+- conversao-direta
+- objecao-tempo
+- retargeting
+- app-install
+avoid_for:
+- premium-luxo
+- brand-awareness-puro
+- cold-audience
+event_tags:
+- back-to-school
+- commute-season
+- launch
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical, recommended: true }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+    recommended: true
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350" }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920", recommended: true }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+    recommended: true
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — mockup de celular agressivo não combina com editorial" }
-    - { id: taboola_feed_square,    reason: "Native — mockup de app parece retail/app ad" }
-    - { id: taboola_midarticle,     reason: "Native — viola native content" }
-    - { id: yt_masthead,            reason: "16:9 — mockup vertical de celular desperdiça wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — mockup de celular não cabe + texto" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — ilegível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_marketplace,         reason: "Marketplace é retail — curso mobile é off-topic" }
-    - { id: fb_right_column,        reason: "Low-res — tela do app fica borrada" }
+  - id: taboola_feed_thumbnail
+    reason: Native — mockup de celular agressivo não combina com editorial
+  - id: taboola_feed_square
+    reason: Native — mockup de app parece retail/app ad
+  - id: taboola_midarticle
+    reason: Native — viola native content
+  - id: yt_masthead
+    reason: 16:9 — mockup vertical de celular desperdiça wide
+  - id: gdn_leaderboard
+    reason: 728x90 — mockup de celular não cabe + texto
+  - id: gdn_mobile_banner
+    reason: 320x50 — ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_marketplace
+    reason: Marketplace é retail — curso mobile é off-topic
+  - id: fb_right_column
+    reason: Low-res — tela do app fica borrada
+template_color_defaults:
+  TEXT_PRIMARY: '#FFFFFF'
+  CTA_BG: '#FACC15'
+  CTA_TEXT: '#F97316'
 ---
 
 # Mobile Learning / Study Anywhere
@@ -105,10 +170,10 @@ COMPOSITION (horizontal lifestyle scene):
 - Background: photorealistic lifestyle scene — {SCENE_DESCRIPTION} (ex: "person sitting on park bench in golden hour light holding a smartphone, warm bokeh background with trees and soft sunlight"), shot with f/2.8 shallow depth of field, 5% warm photographic grain, natural soft lighting
 - Hand prominently holding a modern smartphone centered-right in the frame (40% width), phone screen fully visible and legible, matte black phone frame
 - Phone screen displays a clean course app UI: top bar with course title "{COURSE_TITLE}" in {BRAND_COLOR}, thumbnail of a video lesson with play button, progress bar showing "{PROGRESS}", next lesson tile below with "{LESSON_TITLE}"
-- Top-left 25% of image: headline "{HEADLINE}" in white #FFFFFF Montserrat Bold uppercase with subtle 2px dark text shadow for legibility, max 2 lines
+- Top-left 25% of image: headline "{HEADLINE}" in {TEXT_PRIMARY} Montserrat Bold uppercase with subtle 2px dark text shadow for legibility, max 2 lines
 - Below headline: subheadline "{SUBHEADLINE}" in white Inter Medium single line
 - Optional: 3 small horizontal benefit pills with flat icons + micro-text "{BENEFIT_1}", "{BENEFIT_2}", "{BENEFIT_3}" placed lower-left
-- Bottom 10%: CTA button "{CTA_TEXT}" in solid {CTA_COLOR} (#FACC15 yellow or #F97316 orange) with black bold text, rectangular rounded corners, centered or left-aligned
+- Bottom 10%: CTA button "{CTA_TEXT}" in solid {CTA_COLOR} ({CTA_BG} yellow or {CTA_TEXT} orange) with black bold text, rectangular rounded corners, centered or left-aligned
 
 STYLE:
 - Natural lifestyle photography, documentary/editorial look

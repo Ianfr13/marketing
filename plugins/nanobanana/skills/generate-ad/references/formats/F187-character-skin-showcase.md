@@ -6,39 +6,101 @@ category: App, Mobile & Games
 subcategory: Cosmetic & Character Drops
 industry: tech
 ad_type: static
-angles: [colecionismo, fomo, identidade, rarity]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- colecionismo
+- fomo
+- identidade
+- rarity
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [conversao-direta, engajamento, in-app-purchase, retargeting-gamer]
-avoid_for: [premium-luxo, b2b-enterprise, cold-audience-nao-gamer]
-event_tags: [season-launch, battle-pass, limited-drop, anniversary]
-
+best_for:
+- conversao-direta
+- engajamento
+- in-app-purchase
+- retargeting-gamer
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- cold-audience-nao-gamer
+event_tags:
+- season-launch
+- battle-pass
+- limited-drop
+- anniversary
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — cosmético gamer viola tom editorial" }
-    - { id: taboola_midarticle,     reason: "Native — VFX saturado destoa do contexto editorial" }
-    - { id: yt_masthead,            reason: "16:9 não comporta hero character vertical em escala" }
-    - { id: gdn_leaderboard,        reason: "728x90 — character perde detalhe de skin em tira fina" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para hero + rarity tag" }
-    - { id: fb_right_column,        reason: "Low-res — detalhe de skin não fica legível" }
+  - id: taboola_feed_thumbnail
+    reason: Native — cosmético gamer viola tom editorial
+  - id: taboola_midarticle
+    reason: Native — VFX saturado destoa do contexto editorial
+  - id: yt_masthead
+    reason: 16:9 não comporta hero character vertical em escala
+  - id: gdn_leaderboard
+    reason: 728x90 — character perde detalhe de skin em tira fina
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para hero + rarity tag
+  - id: fb_right_column
+    reason: Low-res — detalhe de skin não fica legível
+template_color_defaults:
+  BG_PRIMARY: '#1A1A2E'
+  BG_SECONDARY: '#16213E'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Character/Skin Showcase
@@ -98,7 +160,7 @@ Anúncio estático focado em personagem, skin ou item cosmético de mobile game/
 Create a high-impact Character/Skin Showcase ad in {ASPECT_RATIO} aspect ratio for mobile game "{GAME_NAME}" featuring the character skin "{SKIN_NAME}".
 
 COMPOSITION:
-- Background: dark saturated radial gradient from deep navy #1A1A2E outer to #16213E inner, subtle 8% film grain, floating soft bokeh particles in {RARITY_COLOR} at 25% opacity, radial light beam behind character suggesting reveal moment
+- Background: dark saturated radial gradient from {BG_PRIMARY} outer to {BG_SECONDARY} inner, subtle 8% film grain, floating soft bokeh particles in {RARITY_COLOR} at 25% opacity, radial light beam behind character suggesting reveal moment
 - Center: full-body hero render of {CHARACTER_DESCRIPTION} in iconic action pose, occupying 65% of image height, high-fidelity stylized game art, cel-shaded or semi-realistic consistent with {ART_STYLE}, facing camera at slight angle
 - Character lighting: rim light from behind in {RARITY_COLOR} glowing 3px edge emissive, soft frontal fill light at 30% intensity, drop shadow directly below character at 90 degrees with 30% opacity soft blur
 - Top-left: rectangular rarity chip "{RARITY_TAG}" in {RARITY_COLOR} solid fill with white ultra-bold uppercase text, small rounded corners

@@ -6,37 +6,84 @@ category: Memes & Social
 subcategory: Realistic Meme
 industry: multi
 ad_type: meme-static
-angles: [denial-pain, chaos-acceptance, pain-point-exposure, self-recognition]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- denial-pain
+- chaos-acceptance
+- pain-point-exposure
+- self-recognition
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 2
-best_for: [pain-point-call-out, relatability-hook, awareness-generation, problem-framing]
-avoid_for: [luxury-aspiration, b2b-enterprise, positive-upbeat-brands]
+best_for:
+- pain-point-call-out
+- relatability-hook
+- awareness-generation
+- problem-framing
+avoid_for:
+- luxury-aspiration
+- b2b-enterprise
+- positive-upbeat-brands
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: single-scene, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: single-scene }
-  "9:16": { pixels: "1080x1920", layout: single-scene-vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: single-scene
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: single-scene
+  '9:16':
+    pixels: 1080x1920
+    layout: single-scene-vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,    name: "Instagram Feed",    aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories, name: "Instagram Stories", aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_feed,    name: "Facebook Feed",     aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories, name: "Facebook Stories",  aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — meme viola diretrizes editoriais" }
-    - { id: taboola_feed_square,    reason: "Native — formato reconhecível como comercial" }
-    - { id: taboola_midarticle,     reason: "Native — meme não mimetiza editorial" }
-    - { id: fb_right_column,        reason: "Low-res — cachorro + chamas + balão ilegíveis" }
-    - { id: gdn_leaderboard,        reason: "728x90 — cena ilegível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — ilegível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — ilegível" }
-    - { id: yt_masthead,            reason: "16:9 — cena meme não ancora em wide" }
+  - id: taboola_feed_thumbnail
+    reason: Native — meme viola diretrizes editoriais
+  - id: taboola_feed_square
+    reason: Native — formato reconhecível como comercial
+  - id: taboola_midarticle
+    reason: Native — meme não mimetiza editorial
+  - id: fb_right_column
+    reason: Low-res — cachorro + chamas + balão ilegíveis
+  - id: gdn_leaderboard
+    reason: 728x90 — cena ilegível
+  - id: gdn_mobile_banner
+    reason: 320x50 — ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — ilegível
+  - id: yt_masthead
+    reason: 16:9 — cena meme não ancora em wide
+template_color_defaults:
+  BG_PRIMARY: '#FF6B35'
+  BG_SECONDARY: '#E63946'
 ---
 
 # This Is Fine (Realistic)
@@ -97,7 +144,7 @@ Use the provided This Is Fine meme photo template as the base image. Recreate th
 
 COMPOSITION (single scene, preserve template):
 - Preserve the original scene: a brown cartoon-realistic dog sitting calmly at a small table, holding or near a coffee cup, wearing a green bowler hat, surrounded by active orange and red flames on the walls, ceiling, and floor of a small indoor room
-- Background: vibrant flames in orange #FF6B35 and red #E63946 gradient, walls and furniture visibly burning, subtle smoke curls
+- Background: vibrant flames in {BG_PRIMARY} and {BG_SECONDARY} gradient, walls and furniture visibly burning, subtle smoke curls
 - Add a white speech bubble emerging from the dog's mouth (classic cartoon bubble with tail pointing to dog, thick black outline), containing the text "{SPEECH_BUBBLE_TEXT}" in bold black Impact-style or comic-style font, centered inside the bubble, maximum 8 words, correctly spelled
 - Optional: large bold label overlaid on the flames or the wall above the dog, "{CHAOS_LABEL}" in white Impact-style bold font with thick black outline (4-6px), uppercase, max 6 words, readable, representing the real problem being ignored
 

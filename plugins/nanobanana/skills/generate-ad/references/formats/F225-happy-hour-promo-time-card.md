@@ -6,41 +6,111 @@ category: Food & Beverage
 subcategory: Time-Window Promo
 industry: food
 ad_type: static
-angles: [urgencia, conveniencia, promo-temporal, lifestyle]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- urgencia
+- conveniencia
+- promo-temporal
+- lifestyle
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, happy-hour, promo-janela, local-services]
-avoid_for: [premium-luxo, cold-audience, b2b-enterprise, brand-awareness]
-event_tags: [weekday-happy-hour, weekend-brunch, late-night, flash-window]
-
+best_for:
+- conversao-direta
+- happy-hour
+- promo-janela
+- local-services
+avoid_for:
+- premium-luxo
+- cold-audience
+- b2b-enterprise
+- brand-awareness
+event_tags:
+- weekday-happy-hour
+- weekend-brunch
+- late-night
+- flash-window
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — promo temporal é promocional, viola tom editorial" }
-    - { id: taboola_feed_square,    reason: "Native — janela de horário é CTA, reprovado" }
-    - { id: taboola_midarticle,     reason: "Native — parece retail" }
-    - { id: yt_masthead,            reason: "16:9 dilui hierarquia de horário dominante" }
-    - { id: gdn_leaderboard,        reason: "728x90 — horário + drink ilegíveis" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop — perde impacto de horário pixelado" }
+  - id: taboola_feed_thumbnail
+    reason: Native — promo temporal é promocional, viola tom editorial
+  - id: taboola_feed_square
+    reason: Native — janela de horário é CTA, reprovado
+  - id: taboola_midarticle
+    reason: Native — parece retail
+  - id: yt_masthead
+    reason: 16:9 dilui hierarquia de horário dominante
+  - id: gdn_leaderboard
+    reason: 728x90 — horário + drink ilegíveis
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — perde impacto de horário pixelado
+template_color_defaults:
+  BG_PRIMARY: '#FF1493'
+  BG_SECONDARY: '#7C3AED'
+  BG_SECONDARY_2: '#0A0A0A'
+  ACCENT: '#FFD60A'
+  TEXT_MUTED: '#9CA3AF'
+  ACCENT_2: '#E94560'
+  CTA_BG: '#0A0A0A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Happy Hour / Promo Time Card
@@ -104,12 +174,12 @@ Anúncio estático com janela de horário gigante como protagonista (ex: "17H à
 Create a high-energy Happy Hour / Promo Time Card ad in {ASPECT_RATIO} aspect ratio for {VENUE_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: saturated gradient from hot pink #FF1493 to electric purple #7C3AED (or solid black #0A0A0A for {BG_STYLE}), subtle bokeh circles at 5% opacity simulating out-of-focus bar lights
+- Background: saturated gradient from hot {BG_PRIMARY} to electric {BG_SECONDARY} (or {BG_SECONDARY_2} for {BG_STYLE}), subtle bokeh circles at 5% opacity simulating out-of-focus bar lights
 - Top (8-20%): headline "{HEADLINE}" in Montserrat Black uppercase with 0.1em letter-spacing, white, centered
-- Center-upper (20-45%): MASSIVE time-window "{TIME_WINDOW}" in Anton condensed or Druk Wide ultra-bold, neon yellow #FFD60A or white, occupying 80% of width, treated as the absolute hero element
-- Center-middle (45-70%): Left side (40% width) photorealistic hero of {DRINK_VISUAL} with dramatic neon rim light in pink/cyan along edges, warm 3200K interior lighting, visible condensation on glass, contact shadow 60 degrees 40% opacity with slight purple tint; Right side (45% width) promotional price "{CURRENCY_SYMBOL}{PROMO_PRICE}" in Anton condensed large white/yellow, with "{CURRENCY_SYMBOL}{REGULAR_PRICE}" in smaller gray #9CA3AF above with diagonal strike-through
-- Lower area (70-85%): horizontal row of 7 circles representing days of the week, active days "{ACTIVE_DAYS}" filled in coral #E94560 with white day abbreviation letter inside, inactive days as thin white 40% opacity outlined circles
-- Bottom strip (85-95%): full-width rectangular CTA button in solid black #0A0A0A with white bold text "{CTA_TEXT}"
+- Center-upper (20-45%): MASSIVE time-window "{TIME_WINDOW}" in Anton condensed or Druk Wide ultra-bold, neon {ACCENT} or white, occupying 80% of width, treated as the absolute hero element
+- Center-middle (45-70%): Left side (40% width) photorealistic hero of {DRINK_VISUAL} with dramatic neon rim light in pink/cyan along edges, warm 3200K interior lighting, visible condensation on glass, contact shadow 60 degrees 40% opacity with slight purple tint; Right side (45% width) promotional price "{CURRENCY_SYMBOL}{PROMO_PRICE}" in Anton condensed large white/yellow, with "{CURRENCY_SYMBOL}{REGULAR_PRICE}" in smaller {TEXT_MUTED} above with diagonal strike-through
+- Lower area (70-85%): horizontal row of 7 circles representing days of the week, active days "{ACTIVE_DAYS}" filled in {ACCENT_2} with white day abbreviation letter inside, inactive days as thin white 40% opacity outlined circles
+- Bottom strip (85-95%): full-width rectangular CTA button in {CTA_BG} with white bold text "{CTA_TEXT}"
 
 STYLE:
 - Late-night bar / neon signage aesthetic, energetic and scroll-stopping

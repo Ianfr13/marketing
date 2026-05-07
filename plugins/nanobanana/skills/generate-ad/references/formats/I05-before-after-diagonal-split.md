@@ -6,41 +6,106 @@ category: E-Commerce & DTC
 subcategory: Illustrated Scene
 industry: multi
 ad_type: illustrated-scene
-angles: [transformation, pain-aspirational, timeframe, dramatic-change]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- transformation
+- pain-aspirational
+- timeframe
+- dramatic-change
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [brand-awareness, transformation, pain-point, skincare-health-fitness]
-avoid_for: [flash-sale, b2b-enterprise, abstract-service]
+best_for:
+- brand-awareness
+- transformation
+- pain-point
+- skincare-health-fitness
+avoid_for:
+- flash-sale
+- b2b-enterprise
+- abstract-service
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: diagonal }
-  "4:5":  { pixels: "1080x1350", layout: diagonal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: diagonal }
-  "16:9": { pixels: "1200x628",  layout: diagonal, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: diagonal
+  '4:5':
+    pixels: 1080x1350
+    layout: diagonal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: diagonal
+  '16:9':
+    pixels: 1200x628
+    layout: diagonal
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — before/after é claramente ad" }
-    - { id: taboola_feed_square,    reason: "Native — viola editorial" }
-    - { id: taboola_midarticle,     reason: "Native — formato ad" }
-    - { id: gdn_leaderboard,        reason: "728x90 — corte diagonal fica ilegível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — divisão diagonal impossível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — perde delta emocional" }
+  - id: taboola_feed_thumbnail
+    reason: Native — before/after é claramente ad
+  - id: taboola_feed_square
+    reason: Native — viola editorial
+  - id: taboola_midarticle
+    reason: Native — formato ad
+  - id: gdn_leaderboard
+    reason: 728x90 — corte diagonal fica ilegível
+  - id: gdn_mobile_banner
+    reason: 320x50 — divisão diagonal impossível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — perde delta emocional
+template_color_defaults:
+  TEXT_MUTED: '#4A5568'
+  TEXT_MUTED_2: '#1E3A8A'
+  ACCENT: '#C9A84C'
+  ACCENT_2: '#E07A5F'
+  ACCENT_3: '#2DD4FF'
+  BG_PRIMARY: '#0A0A0A'
 ---
 
 # Before/After Diagonal Split
@@ -99,14 +164,14 @@ COMPOSITION:
 The image is divided by a dynamic diagonal line cutting from the top-right corner down to the bottom-left corner at roughly 20 degrees. The diagonal has a 40 px soft gradient transition with a faint glowing edge along the division.
 
 UPPER-LEFT TRIANGLE — "BEFORE {TIMEFRAME} of {PRODUCT_NAME}":
-- Cold desaturated palette: gray-blue #4A5568 with cool #1E3A8A accents
+- Cold desaturated palette: {TEXT_MUTED} with {TEXT_MUTED_2} accents
 - Flat cool 5500K diffuse lighting, no direction, everything looks lifeless
 - Figure ({CHARACTER_DESCRIPTION}) in hunched posture, shoulders slumped, tired expression, loose dim clothing
 - Environmental details: {BEFORE_SETTING} (cluttered background, dull lighting, overcast ambient)
 - Faint text label floating in this zone: "{BEFORE_LABEL}" in desaturated white bold sans-serif
 
 LOWER-RIGHT TRIANGLE — "AFTER {TIMEFRAME} of {PRODUCT_NAME}":
-- Saturated warm palette: gold #C9A84C and terracotta #E07A5F with cyan accent #2DD4FF
+- Saturated warm palette: {ACCENT} and terracotta {ACCENT_2} with cyan accent {ACCENT_3}
 - Warm 3000K directional golden-hour lighting from the upper right, subtle rim light
 - Same figure, now confident: upright posture, genuine smile, well-fitted clothing
 - Environmental details: {AFTER_SETTING} (bright atmosphere, life-signaling props like plants, sunrise, movement)
@@ -125,7 +190,7 @@ STYLE:
 - Bold graphic novel / cinematic illustration, painterly brush textures
 - Color temperature contrast between the two sides must be DRAMATIC — cold-dead vs warm-alive
 - Same character clearly recognizable on both sides
-- Near-black ambient background #0A0A0A, NEVER light or white
+- Near-black ambient background {BG_PRIMARY}, NEVER light or white
 - 3 percent film grain overlay
 - Output text in {LANGUAGE}, correct spelling mandatory
 - Do not add extra unspecified characters, extra text, logos or watermarks

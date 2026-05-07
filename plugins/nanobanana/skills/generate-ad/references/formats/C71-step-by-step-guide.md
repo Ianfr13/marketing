@@ -6,37 +6,82 @@ category: E-Commerce & DTC
 subcategory: Educational Carousel
 industry: multi
 ad_type: carousel
-angles: [educacao, utilidade, autoridade, demonstracao, como-fazer]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- educacao
+- utilidade
+- autoridade
+- demonstracao
+- como-fazer
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [brand-awareness, save-share, lead-gen, educacao, engajamento]
-avoid_for: [flash-sale, bofu-duro, premium-luxo-silencioso]
+best_for:
+- brand-awareness
+- save-share
+- lead-gen
+- educacao
+- engajamento
+avoid_for:
+- flash-sale
+- bofu-duro
+- premium-luxo-silencioso
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed, name: "Instagram Feed", aspect: "4:5", pixels: "1080x1350", recommended: true }
-    - { id: fb_feed, name: "Facebook Feed", aspect: "4:5", pixels: "1080x1350" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
   unsupported:
-    - { id: ig_stories,         reason: "Carousel nativo não existe em Stories" }
-    - { id: ig_reels_cover,     reason: "Reels é vídeo" }
-    - { id: fb_stories,         reason: "Idem IG Stories" }
-    - { id: ig_explore,         reason: "Explore prioriza imagem única" }
-    - { id: fb_marketplace,     reason: "Marketplace aceita apenas imagem única" }
-    - { id: yt_shorts_cover,    reason: "Shorts é vídeo vertical" }
-    - { id: yt_masthead,        reason: "Formato 16:9 não comporta sequência" }
-    - { id: taboola_feed_thumbnail, reason: "Native single-image" }
-    - { id: gdn_leaderboard,    reason: "Banners estáticos" }
-    - { id: gdn_mobile_banner,  reason: "Idem GDN" }
+  - id: ig_stories
+    reason: Carousel nativo não existe em Stories
+  - id: ig_reels_cover
+    reason: Reels é vídeo
+  - id: fb_stories
+    reason: Idem IG Stories
+  - id: ig_explore
+    reason: Explore prioriza imagem única
+  - id: fb_marketplace
+    reason: Marketplace aceita apenas imagem única
+  - id: yt_shorts_cover
+    reason: Shorts é vídeo vertical
+  - id: yt_masthead
+    reason: Formato 16:9 não comporta sequência
+  - id: taboola_feed_thumbnail
+    reason: Native single-image
+  - id: gdn_leaderboard
+    reason: Banners estáticos
+  - id: gdn_mobile_banner
+    reason: Idem GDN
+template_color_defaults:
+  BG_PRIMARY: '#1A1A2E'
+  ACCENT: '#3B82F6'
 ---
 
 # Step-by-Step Guide
@@ -119,8 +164,8 @@ Slide CTA (8): recap + produto à direita + CTA.
 Create slide 1 of {TOTAL_SLIDES} for a Step-by-Step Guide carousel about {TOPIC} in {ASPECT_RATIO} aspect ratio.
 
 COMPOSITION:
-- Full-bleed background: deep navy #1A1A2E with 4% grain and subtle radial vignette from center
-- Top label "GUIA PRÁTICO" in blue #3B82F6 Inter Bold uppercase 24pt letter-spacing +3
+- Full-bleed background: {BG_PRIMARY} with 4% grain and subtle radial vignette from center
+- Top label "GUIA PRÁTICO" in {ACCENT} Inter Bold uppercase 24pt letter-spacing +3
 - Below label: headline "{COVER_HEADLINE}" in white Montserrat Bold 54pt max 3 lines, with "{TOTAL_STEPS}" in blue accent for emphasis
 - Below headline: subtitle "{COVER_SUBTITLE}" in white Inter Regular 24pt 80% opacity max 2 lines
 - Center-lower: hero icon "{HERO_ICON}" in white flat line art, 25% frame height, minimal

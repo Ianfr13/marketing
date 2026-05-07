@@ -6,39 +6,105 @@ category: E-Commerce & DTC
 subcategory: Post-Purchase Delight
 industry: multi
 ad_type: static
-angles: [experiencia, premium, desejo-tactil, prova-de-qualidade]
-funnel_stages: [tofu, mofu, bofu]
-audience_temp: [cold, warm, hot]
+angles:
+- experiencia
+- premium
+- desejo-tactil
+- prova-de-qualidade
+funnel_stages:
+- tofu
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
+- hot
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [brand-building, desire-creation, reativacao, ugc-bait]
-avoid_for: [commodity-pricing-war, b2b-funcional, produto-digital-puro]
-event_tags: [drop-day, relancamento-embalagem, gifting-season]
-
+best_for:
+- brand-building
+- desire-creation
+- reativacao
+- ugc-bait
+avoid_for:
+- commodity-pricing-war
+- b2b-funcional
+- produto-digital-puro
+event_tags:
+- drop-day
+- relancamento-embalagem
+- gifting-season
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed",        aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: taboola_midarticle,     reason: "Native — hero shot de produto quebra editorial" }
-    - { id: gdn_leaderboard,        reason: "728x90 não comporta cena de unboxing" }
-    - { id: gdn_mobile_banner,      reason: "320x50 mata toda a cena" }
-    - { id: fb_right_column,        reason: "Low-res apaga detalhe dos materiais" }
+  - id: taboola_midarticle
+    reason: Native — hero shot de produto quebra editorial
+  - id: gdn_leaderboard
+    reason: 728x90 não comporta cena de unboxing
+  - id: gdn_mobile_banner
+    reason: 320x50 mata toda a cena
+  - id: fb_right_column
+    reason: Low-res apaga detalhe dos materiais
+template_color_defaults:
+  BG_PRIMARY: '#E7E5E4'
+  TEXT_PRIMARY: '#0A0A0A'
 ---
 
 # Unboxing Experience / First Impression
@@ -99,12 +165,12 @@ Anúncio estático que mostra o produto no momento do unboxing — caixa aberta,
 Create a premium unboxing / first-impression ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME} by {BRAND_NAME}.
 
 COMPOSITION (3/4 top-down styled scene):
-- Background surface: {SURFACE_MATERIAL} (e.g., natural oak wood with subtle grain, or off-white marble slab, or linen fabric in beige #E7E5E4), filling the full frame, texture visible but restrained
+- Background surface: {SURFACE_MATERIAL} (e.g., natural oak wood with subtle grain, or off-white marble slab, or linen fabric in {BG_PRIMARY}), filling the full frame, texture visible but restrained
 - Center of frame: opened {BOX_COLOR} {BOX_STYLE} box with lid resting to the left, soft natural shadow beneath at 135 degrees, 30px blur, 20% opacity
 - Inside the box: {PRODUCT_HERO_VISUAL} nestled into white tissue paper that has been folded open, the product is partially revealed (70% visible), tissue paper creates soft wrinkles and volume
 - To the right of the box: handwritten thank-you card in natural cursive script, legible text "{CARD_MESSAGE_PT}" written in navy pen ink on warm cream paper, slight curl on one corner
 - Draped around or beside: {ACCENT_DETAIL} (e.g., satin ribbon in coral color, small dried flower sprig, brass seal stamp)
-- Optional top-left: short serif headline "{HEADLINE_PT}" in navy blue #0A0A0A Playfair Display Bold, subtle placement
+- Optional top-left: short serif headline "{HEADLINE_PT}" in {TEXT_PRIMARY} Playfair Display Bold, subtle placement
 - Bottom-right: small {BRAND_NAME} logo in gold foil effect
 - Lighting: soft natural daylight from upper-left window at 45 degrees, warm golden tone in highlights, no hard shadows, dreamy editorial quality
 

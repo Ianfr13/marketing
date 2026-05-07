@@ -6,39 +6,113 @@ category: Lead Generation & Interactive
 subcategory: Self-Benchmarking
 industry: multi
 ad_type: static
-angles: [curiosidade-competitiva, autoavaliacao, racional, autoridade, gap-identification]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- curiosidade-competitiva
+- autoavaliacao
+- racional
+- autoridade
+- gap-identification
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen-b2b, saas-audit, ecom-mid-funnel, email-capture-alta-intencao]
-avoid_for: [audiencia-cold-impulso, produto-emocional-puro, baixo-ticket]
-event_tags: [end-of-year-review, q-benchmarks, industry-report-season]
-
+best_for:
+- lead-gen-b2b
+- saas-audit
+- ecom-mid-funnel
+- email-capture-alta-intencao
+avoid_for:
+- audiencia-cold-impulso
+- produto-emocional-puro
+- baixo-ticket
+event_tags:
+- end-of-year-review
+- q-benchmarks
+- industry-report-season
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumbnail", aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_midarticle,     name: "Taboola Mid-Article",    aspect: "16:9", pixels: "1200x628" }
-    - { id: gdn_billboard,       name: "GDN Billboard",          aspect: "16:9", pixels: "970x250" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumbnail
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_midarticle
+    name: Taboola Mid-Article
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: gdn_billboard
+    name: GDN Billboard
+    aspect: '16:9'
+    pixels: 970x250
   unsupported:
-    - { id: gdn_leaderboard,        reason: "728x90 — gráfico de benchmark não cabe" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — inviável para comparação visual" }
-    - { id: fb_right_column,        reason: "Low-res desktop compromete detalhe do gráfico" }
+  - id: gdn_leaderboard
+    reason: 728x90 — gráfico de benchmark não cabe
+  - id: gdn_mobile_banner
+    reason: 320x50 — inviável para comparação visual
+  - id: fb_right_column
+    reason: Low-res desktop compromete detalhe do gráfico
+template_color_defaults:
+  BG_PRIMARY: '#FFFFFF'
+  BG_SECONDARY: '#F9FAFB'
+  TEXT_PRIMARY: '#111827'
+  BG_PRIMARY_2: '#E5E7EB'
+  BG_PRIMARY_3: '#9CA3AF'
+  BG_PRIMARY_4: '#10B981'
+  ACCENT: '#F97316'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Benchmark / Comparison Tool
@@ -104,15 +178,15 @@ Anúncio estático que mostra um gráfico de benchmark comparando o usuário (ou
 Create a clean data-visualization benchmark comparison static ad in {ASPECT_RATIO} aspect ratio for the benchmark tool "{BENCHMARK_TOOL_NAME}".
 
 COMPOSITION (horizontal layout):
-- Background: pure white #FFFFFF or very light gray #F9FAFB with optional 2% dotted grid pattern
-- Top (5-18%): headline "{HEADLINE}" in dark gray #111827 bold sans-serif (Inter Bold), 1 to 2 lines, left-aligned, with optional emphasis word underlined or highlighted
-- Middle (20-70%): horizontal bar chart or dot plot occupying 55 percent of frame width, with thin light gray #E5E7EB 1px grid lines, showing 3 labeled elements from bottom to top:
-  - "{LOW_LABEL}" bar in mid gray #9CA3AF at low position with value "{LOW_VALUE}"
+- Background: {BG_PRIMARY} or very {BG_SECONDARY} with optional 2% dotted grid pattern
+- Top (5-18%): headline "{HEADLINE}" in {TEXT_PRIMARY} bold sans-serif (Inter Bold), 1 to 2 lines, left-aligned, with optional emphasis word underlined or highlighted
+- Middle (20-70%): horizontal bar chart or dot plot occupying 55 percent of frame width, with thin {BG_PRIMARY_2} 1px grid lines, showing 3 labeled elements from bottom to top:
+ - "{LOW_LABEL}" bar in mid {BG_PRIMARY_3} at low position with value "{LOW_VALUE}"
   - "{MID_LABEL}" bar in medium gray at middle position with value "{MID_VALUE}"
-  - "{TOP_LABEL}" bar in vibrant green #10B981 at high position with value "{TOP_VALUE}"
-  - "{YOU_LABEL}" bar in vibrant orange #F97316 with annotative arrow and small label "VOCE ESTA AQUI" in bold orange, positioned between mid and top
+ - "{TOP_LABEL}" bar in vibrant {BG_PRIMARY_4} at high position with value "{TOP_VALUE}"
+ - "{YOU_LABEL}" bar in vibrant {ACCENT} with annotative arrow and small label "VOCE ESTA AQUI" in bold orange, positioned between mid and top
 - Below chart: contextual line "{CONTEXT_LINE}" in dark gray (e.g. "Seu score: 62 / Media do mercado: 71 / Top 10 percent: 89")
-- Bottom (82-92%): rectangular CTA button solid black #000000 with white bold uppercase text "{CTA_TEXT}"
+- Bottom (82-92%): rectangular CTA button {CTA_BG} with white bold uppercase text "{CTA_TEXT}"
 - Bottom-left: small brand logo and micro-copy "{MICROCOPY}" in gray regular 12pt
 
 STYLE:

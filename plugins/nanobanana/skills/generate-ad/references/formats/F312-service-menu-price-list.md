@@ -6,35 +6,85 @@ category: Local Services
 subcategory: Pricing & Menus
 industry: multi
 ad_type: static
-angles: [transparencia, clareza, comparacao, decisao]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- transparencia
+- clareza
+- comparacao
+- decisao
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, conversao-direta, local-reach]
-avoid_for: [premium-luxo, brand-awareness]
+best_for:
+- lead-gen
+- conversao-direta
+- local-reach
+avoid_for:
+- premium-luxo
+- brand-awareness
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — menu de preços parece retail, reprova" }
-    - { id: yt_masthead,            reason: "Lista de serviços ilegível em 16:9" }
-    - { id: gdn_mobile_banner,      reason: "320x50 incompatível com lista" }
+  - id: taboola_feed_thumbnail
+    reason: Native — menu de preços parece retail, reprova
+  - id: yt_masthead
+    reason: Lista de serviços ilegível em 16:9
+  - id: gdn_mobile_banner
+    reason: 320x50 incompatível com lista
+template_color_defaults:
+  BG_PRIMARY: '#FEF9E7'
+  BG_SECONDARY: '#7C1D1D'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Service Menu / Price List
@@ -81,7 +131,7 @@ Anúncio estático que lista serviços + preços em formato de menu (estilo card
 Create a service menu price list ad in {ASPECT_RATIO} aspect ratio for {BUSINESS_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: soft cream #FEF9E7 with subtle kraft paper texture at 5% opacity, thin decorative border in burgundy #7C1D1D at edges
+- Background: {BG_PRIMARY} with subtle kraft paper texture at 5% opacity, thin decorative border in burgundy {BG_SECONDARY} at edges
 - Top 15%: small business logo placeholder centered + business name "{BUSINESS_NAME}" in serif + tagline "{TAGLINE}" in italic below
 - Center 10%: headline "{HEADLINE}" in Playfair Display serif 36pt, burgundy color, centered
 - Center 55%: vertical list of {SERVICE_COUNT} service items, each row with:

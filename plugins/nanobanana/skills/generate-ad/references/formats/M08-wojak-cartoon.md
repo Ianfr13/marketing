@@ -6,39 +6,95 @@ category: Meme & Native Social
 subcategory: In-Group Meme
 industry: multi
 ad_type: meme-static
-angles: [in-group, identity, relatable-pain, humor]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- in-group
+- identity
+- relatable-pain
+- humor
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [engagement, identity-targeting, niche-audiences, brand-awareness]
-avoid_for: [premium-luxo, b2b-enterprise, mainstream-broad]
+best_for:
+- engagement
+- identity-targeting
+- niche-audiences
+- brand-awareness
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- mainstream-broad
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: horizontal }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,        name: "Instagram Feed",       aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,     name: "Instagram Stories",    aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover, name: "Instagram Reels Cover",aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,     name: "Instagram Explore",    aspect: "1:1",  pixels: "1080x1080", recommended: true }
-    - { id: fb_feed,        name: "Facebook Feed",        aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,     name: "Facebook Stories",     aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — meme viola editorial" }
-    - { id: taboola_feed_square,    reason: "Native" }
-    - { id: taboola_midarticle,     reason: "Native" }
-    - { id: fb_right_column,        reason: "Low-res — rosto ilegível" }
-    - { id: gdn_leaderboard,        reason: "728x90 — não cabe" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: yt_masthead,            reason: "16:9 — formato é vertical" }
+  - id: taboola_feed_thumbnail
+    reason: Native — meme viola editorial
+  - id: taboola_feed_square
+    reason: Native
+  - id: taboola_midarticle
+    reason: Native
+  - id: fb_right_column
+    reason: Low-res — rosto ilegível
+  - id: gdn_leaderboard
+    reason: 728x90 — não cabe
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: yt_masthead
+    reason: 16:9 — formato é vertical
+template_color_defaults:
+  BG_PRIMARY: '#F5F1E8'
+  TEXT_MUTED: '#F7C9B5'
+  TEXT_MUTED_2: '#2B2B2B'
+  TEXT_PRIMARY: '#000000'
 ---
 
 # Wojak (Cartoon)
@@ -94,15 +150,15 @@ Meme estático com o personagem Wojak — homem careca, pálido, traços simples
 ### Base (aspect 1:1 e 4:5)
 
 ```nano-banana-template
-Create a cartoon Wojak meme in {ASPECT_RATIO} aspect ratio on a flat beige paper-tone background #F5F1E8.
+Create a cartoon Wojak meme in {ASPECT_RATIO} aspect ratio on a flat beige paper-tone background {BG_PRIMARY}.
 
 CENTER (WOJAK):
-- Hand-drawn pencil-style cartoon illustration of a balding pale man (classic Wojak meme character): round simple face, slight frown or neutral resigned expression, visible shoulders, wearing a simple plain shirt. Pale pinkish skin #F7C9B5. Hand-drawn pencil outlines in dark grey #2B2B2B with variable line weight — intentionally imperfect, looks sketched in MS Paint or pencil. Simple hatched shading on the face, no polished gradients.
+- Hand-drawn pencil-style cartoon illustration of a balding pale man (classic Wojak meme character): round simple face, slight frown or neutral resigned expression, visible shoulders, wearing a simple plain shirt. Pale pinkish skin {TEXT_MUTED}. Hand-drawn pencil outlines in {TEXT_MUTED_2} with variable line weight — intentionally imperfect, looks sketched in MS Paint or pencil. Simple hatched shading on the face, no polished gradients.
 - Wojak occupies center of frame, visible from chest up, ~45% of image height.
 
 THOUGHT BUBBLE:
 - Classic comic thought bubble (cloud-shaped with decreasing small bubbles connecting to Wojak's head) positioned top-right of Wojak's head, occupying ~40% of the image area. White fill, 3px dark grey outline.
-- Inside the bubble: uppercase bold humanist sans-serif text "{WOJAK_THOUGHT}" in black #000000, max 15 words total (can be 2-3 lines).
+- Inside the bubble: uppercase bold humanist sans-serif text "{WOJAK_THOUGHT}" in {TEXT_PRIMARY}, max 15 words total (can be 2-3 lines).
 
 BOTTOM LABEL (optional resolution):
 - Small bold humanist text "{RESOLUTION_LABEL}" in dark grey, positioned in bottom 10-15% of frame, max 8 words. Include product name "{PRODUCT_NAME}" naturally. If empty, omit this section.

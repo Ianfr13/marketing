@@ -6,35 +6,94 @@ category: Finance
 subcategory: Business Banking
 industry: finance
 ad_type: static
-angles: [produtividade, sem-taxa, crescimento, empreendedorismo]
-funnel_stages: [tofu, mofu, bofu]
-audience_temp: [cold, warm]
+angles:
+- produtividade
+- sem-taxa
+- crescimento
+- empreendedorismo
+funnel_stages:
+- tofu
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, app-install, conversao-direta]
-avoid_for: [consumer-focused, premium-luxo]
-event_tags: [mei-deadline, tax-season]
-
+best_for:
+- lead-gen
+- app-install
+- conversao-direta
+avoid_for:
+- consumer-focused
+- premium-luxo
+event_tags:
+- mei-deadline
+- tax-season
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed",        aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
   unsupported:
-    - { id: gdn_mobile_banner,      reason: "320x50 sem espaço para benefícios+CTA" }
+  - id: gdn_mobile_banner
+    reason: 320x50 sem espaço para benefícios+CTA
+template_color_defaults:
+  BG_PRIMARY: '#0F172A'
+  BADGE_BG: '#F97316'
+  BADGE_TEXT: '#FFFFFF'
+  CTA_BG: '#F97316'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Business / Entrepreneur Account
@@ -82,12 +141,12 @@ Anúncio estático de conta PJ / MEI / para empreendedores com ênfase em zero-t
 Create a business/entrepreneur banking ad in {ASPECT_RATIO} aspect ratio for {BANK_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: deep business navy #0F172A solid with subtle growth-chart pattern at 4% opacity
+- Background: deep business {BG_PRIMARY} solid with subtle growth-chart pattern at 4% opacity
 - Top-center: headline "{HEADLINE}" in white Montserrat Bold uppercase, 2 lines max
 - Center-left (40% width): photorealistic hand holding a modern smartphone showing the {BANK_NAME} PJ app interface with dashboard visible, soft frontal lighting plus rim light from left
 - Center-right: vertical list of 4 benefit items, each with a flat colored icon (PIX icon, barcode/boleto icon, card reader icon, graph icon) and bold white label "{BENEFIT_LIST}"
-- Floating badge above benefits: orange #F97316 circle with white text "R$ 0 / taxa mensal" rotated -8 degrees
-- Bottom strip: full-width orange #F97316 CTA button with white bold text "{CTA_TEXT}"
+- Floating badge above benefits: {BADGE_BG} circle with {BADGE_TEXT} text "R$ 0 / taxa mensal" rotated -8 degrees
+- Bottom strip: full-width {CTA_BG} CTA button with white bold text "{CTA_TEXT}"
 - Below CTA: small tag "{BANK_NAME} - {ACCOUNT_TYPE} - BACEN autorizado"
 
 STYLE:

@@ -6,40 +6,109 @@ category: Finance
 subcategory: Fintech — Rendimento & Investimento
 industry: finance
 ad_type: static
-angles: [rendimento, comparacao, autoridade-numero, ancoragem]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- rendimento
+- comparacao
+- autoridade-numero
+- ancoragem
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, retargeting, cadastro-conta, comparacao-concorrente]
-avoid_for: [cold-audience, brand-awareness, b2b-enterprise]
-event_tags: [selic-decisao, cdi-alta, fim-de-ano]
-
+best_for:
+- conversao-direta
+- retargeting
+- cadastro-conta
+- comparacao-concorrente
+avoid_for:
+- cold-audience
+- brand-awareness
+- b2b-enterprise
+event_tags:
+- selic-decisao
+- cdi-alta
+- fim-de-ano
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed",        aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,            name: "YouTube Masthead",    aspect: "16:9", pixels: "1200x628" }
-    - { id: gdn_large_rectangle,    name: "GDN Large Rectangle", aspect: "1.2:1", pixels: "336x280" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: gdn_large_rectangle
+    name: GDN Large Rectangle
+    aspect: 1.2:1
+    pixels: 336x280
   unsupported:
-    - { id: gdn_leaderboard,        reason: "728x90 — número grande do % não cabe" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — % impossível de ancorar" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop — perde impacto do número" }
+  - id: gdn_leaderboard
+    reason: 728x90 — número grande do % não cabe
+  - id: gdn_mobile_banner
+    reason: 320x50 — % impossível de ancorar
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — perde impacto do número
+template_color_defaults:
+  BG_PRIMARY: '#6B3FA0'
+  ACCENT: '#FFFFFF'
+  CTA_BG: '#00C27A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Interest Rate / APY Card
@@ -103,13 +172,13 @@ Anúncio estático que coloca a taxa de rendimento (CDI, %, APY) como elemento v
 Create a high-impact Interest Rate / APY ad card in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: saturated institutional solid color "{BG_COLOR_HEX}" (default deep purple #6B3FA0), with subtle radial gradient 10% lighter at the center-left, 3% film grain, no banding
-- Center-left (55% width): MASSIVE percentage number "{APY_VALUE}" in ultra-bold condensed sans-serif (Neue Haas Grotesk Display Black / Inter ExtraBold), pure white #FFFFFF, occupying 50-60% of image height, zero shadow, flat typography, "%" sign same weight
+- Background: saturated institutional solid color "{BG_COLOR_HEX}" (default {BG_PRIMARY}), with subtle radial gradient 10% lighter at the center-left, 3% film grain, no banding
+- Center-left (55% width): MASSIVE percentage number "{APY_VALUE}" in ultra-bold condensed sans-serif (Neue Haas Grotesk Display Black / Inter ExtraBold), {ACCENT}, occupying 50-60% of image height, zero shadow, flat typography, "%" sign same weight
 - Just below the number: unit label "{APY_UNIT}" (e.g. "do CDI", "ao ano", "APY") in Inter Bold caixa alta, 30% smaller than the number, white
 - Right 35% of frame: photorealistic hero shot of {PRODUCT_HERO_VISUAL} — credit card, phone showing bank app, or savings product — tilted 10 degrees for dynamism, soft key light at 45 degrees from top, clean specular highlights, drop shadow beneath at 45 degrees with 30px blur and 25% opacity
 - Top-left (above the number): headline "{HEADLINE}" in Inter Bold uppercase, white, 1-2 lines max
 - Below the big number: comparison line "{COMPARISON_LINE}" in small Inter Regular, white at 70% opacity — e.g. "Poupança rende 6% a.a. Você perde dinheiro."
-- Bottom-right: rounded pill CTA button in "{CTA_BG_HEX}" (default bright green #00C27A) with black or white bold text "{CTA_TEXT}"
+- Bottom-right: rounded pill CTA button in "{CTA_BG_HEX}" (default {CTA_BG}) with black or white bold text "{CTA_TEXT}"
 - Bottom-left: tiny micro-legal line "{LEGAL_LINE}" in white 50% opacity
 
 STYLE:

@@ -6,40 +6,104 @@ category: Personalization & AI-Driven
 subcategory: Behavioral Targeting / Recommendation
 industry: multi
 ad_type: static
-angles: [personalization, relevance, anticipation, authority, curiosity]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- personalization
+- relevance
+- anticipation
+- authority
+- curiosity
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 4
 text_heavy: true
 generation_steps: 1
-best_for: [retargeting, cross-sell, upsell, retention, personalized-offer]
-avoid_for: [cold-audience, brand-awareness, premium-luxo-first-touch]
+best_for:
+- retargeting
+- cross-sell
+- upsell
+- retention
+- personalized-offer
+avoid_for:
+- cold-audience
+- brand-awareness
+- premium-luxo-first-touch
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — mock de UI de recomendação viola editorial" }
-    - { id: taboola_midarticle,     reason: "Native — CTA pessoalizado parece re-targeting descarado" }
-    - { id: yt_masthead,            reason: "16:9 achata a UI card-based de recomendação" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para card + produto + prediction text" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível comunicar a personalização" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res desktop — a legenda 'feito para você' fica ilegível" }
+  - id: taboola_feed_thumbnail
+    reason: Native — mock de UI de recomendação viola editorial
+  - id: taboola_midarticle
+    reason: Native — CTA pessoalizado parece re-targeting descarado
+  - id: yt_masthead
+    reason: 16:9 achata a UI card-based de recomendação
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para card + produto + prediction text
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível comunicar a personalização
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res desktop — a legenda 'feito para você' fica ilegível
+template_color_defaults:
+  BG_PRIMARY: '#0F172A'
+  ACCENT: '#06B6D4'
+  ACCENT_2: '#1E293B'
+  BADGE_BG: '#10B981'
+  BG_PRIMARY_2: '#94A3B8'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Predictive / Next-Best-Action
@@ -105,13 +169,13 @@ Anúncio estático que simula uma interface de recomendação inteligente — ca
 Create a premium tech-aesthetic Next-Best-Action recommendation ad in {ASPECT_RATIO} aspect ratio for {BRAND_OR_OFFER}, featuring {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: deep navy-slate #0F172A with a subtle 1px grid pattern at 5 percent opacity, 3 to 4 percent film grain to prevent banding, faint connected-dots network pattern in soft cyan at 8 percent opacity
-- Top area: small AI spark icon glyph in cyan #06B6D4 next to all-caps tracked label "{RECOMMENDATION_HEADER}" in off-white Inter Bold 20pt with letter-spacing, centered horizontally
-- Center: floating recommendation card mockup in dark slate #1E293B, rounded corners 20px, soft drop shadow and a faint cyan glow ring at 15 percent opacity, occupying 70 percent of image width
+- Background: deep navy-slate {BG_PRIMARY} with a subtle 1px grid pattern at 5 percent opacity, 3 to 4 percent film grain to prevent banding, faint connected-dots network pattern in soft cyan at 8 percent opacity
+- Top area: small AI spark icon glyph in {ACCENT} next to all-caps tracked label "{RECOMMENDATION_HEADER}" in off-white Inter Bold 20pt with letter-spacing, centered horizontally
+- Center: floating recommendation card mockup in dark slate {ACCENT_2}, rounded corners 20px, soft drop shadow and a faint cyan glow ring at 15 percent opacity, occupying 70 percent of image width
 - Inside card left (35% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft key light from top-left at 45 degrees, subtle rim-light cyan on product edge for tech feel, drop shadow beneath at 25 percent opacity
-- Inside card right (65% width): product name "{PRODUCT_NAME}" in white Inter SemiBold 28pt, below it a large green badge "MATCH {MATCH_SCORE}%" in Inter Bold 56pt color #10B981 with soft glow, below the score three small pill-shaped chips with user attributes "{ATTRIBUTE_CHIPS}" in light gray text on transparent pill background with 1px border
-- Below the card: micro-copy "{SUB_COPY}" in light gray #94A3B8 Inter Medium 16pt, centered
-- Bottom-center: CTA rectangular button in solid cyan #06B6D4 with dark navy bold text "{CTA_TEXT}", rounded corners 12px, clean typography only, no icon inside button
+- Inside card right (65% width): product name "{PRODUCT_NAME}" in white Inter SemiBold 28pt, below it a large green badge "MATCH {MATCH_SCORE}%" in Inter Bold 56pt color {BADGE_BG} with soft glow, below the score three small pill-shaped chips with user attributes "{ATTRIBUTE_CHIPS}" in light gray text on transparent pill background with 1px border
+- Below the card: micro-copy "{SUB_COPY}" in {BG_PRIMARY_2} Inter Medium 16pt, centered
+- Bottom-center: CTA rectangular button in {ACCENT} with dark navy bold text "{CTA_TEXT}", rounded corners 12px, clean typography only, no icon inside button
 - Around the card: 3 to 5 small luminous cyan dots connected by thin lines implying computation, very subtle
 
 STYLE:

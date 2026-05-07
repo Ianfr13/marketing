@@ -6,37 +6,85 @@ category: E-Commerce & DTC
 subcategory: Proof Carousel
 industry: multi
 ad_type: carousel
-angles: [transformacao, antes-depois, prova-social, esperanca, identificacao]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- transformacao
+- antes-depois
+- prova-social
+- esperanca
+- identificacao
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, retargeting, prova-social, emocional, brand-authority]
-avoid_for: [cold-frio-amplo, premium-luxo-minimalista, b2b-enterprise]
-event_tags: [inicio-ano, volta-aulas, decisao-transformacao]
-
+best_for:
+- conversao-direta
+- retargeting
+- prova-social
+- emocional
+- brand-authority
+avoid_for:
+- cold-frio-amplo
+- premium-luxo-minimalista
+- b2b-enterprise
+event_tags:
+- inicio-ano
+- volta-aulas
+- decisao-transformacao
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed, name: "Instagram Feed", aspect: "4:5", pixels: "1080x1350", recommended: true }
-    - { id: fb_feed, name: "Facebook Feed", aspect: "4:5", pixels: "1080x1350" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
   unsupported:
-    - { id: ig_stories,         reason: "Carousel nativo não existe em Stories" }
-    - { id: ig_reels_cover,     reason: "Reels é vídeo — converter em Reel longo" }
-    - { id: fb_stories,         reason: "Idem IG Stories" }
-    - { id: ig_explore,         reason: "Explore prioriza imagem única" }
-    - { id: fb_marketplace,     reason: "Marketplace aceita apenas imagem única" }
-    - { id: yt_shorts_cover,    reason: "Shorts é vídeo vertical" }
-    - { id: yt_masthead,        reason: "Formato 16:9 não comporta sequência" }
-    - { id: taboola_feed_thumbnail, reason: "Native single-image" }
-    - { id: gdn_leaderboard,    reason: "Banners estáticos" }
-    - { id: gdn_mobile_banner,  reason: "Idem GDN" }
+  - id: ig_stories
+    reason: Carousel nativo não existe em Stories
+  - id: ig_reels_cover
+    reason: Reels é vídeo — converter em Reel longo
+  - id: fb_stories
+    reason: Idem IG Stories
+  - id: ig_explore
+    reason: Explore prioriza imagem única
+  - id: fb_marketplace
+    reason: Marketplace aceita apenas imagem única
+  - id: yt_shorts_cover
+    reason: Shorts é vídeo vertical
+  - id: yt_masthead
+    reason: Formato 16:9 não comporta sequência
+  - id: taboola_feed_thumbnail
+    reason: Native single-image
+  - id: gdn_leaderboard
+    reason: Banners estáticos
+  - id: gdn_mobile_banner
+    reason: Idem GDN
+template_color_defaults:
+  TEXT_PRIMARY: '#1A1A2E'
+  ACCENT: '#C17A4D'
 ---
 
 # Transformation Story / Journey
@@ -124,8 +172,8 @@ Create slide 1 of {TOTAL_SLIDES} for a Transformation Story carousel in {ASPECT_
 
 COMPOSITION:
 - Full-bleed documentary editorial portrait "{COVER_PORTRAIT_DESCRIPTION}" — the protagonist today, warm honest smile, natural window light from top-left 45 degrees, soft film grain 6%, authentic Brazilian features, non-stock expression
-- Dark overlay gradient navy #1A1A2E at 35% opacity over the bottom two-thirds for text legibility
-- Top label "UMA HISTÓRIA" in copper #C17A4D Inter Bold uppercase 22pt letter-spacing +3
+- Dark overlay gradient {TEXT_PRIMARY} at 35% opacity over the bottom two-thirds for text legibility
+- Top label "UMA HISTÓRIA" in copper {ACCENT} Inter Bold uppercase 22pt letter-spacing +3
 - Center-lower: title "{STORY_TITLE}" in white Playfair Display Italic 60pt max 3 lines — editorial memoir feel
 - Below title: "uma história de {STORY_THEME}" in white Playfair Italic 26pt 85%
 - Below: metadata "{PROTAGONIST_NAME}, {PROTAGONIST_AGE} — {TIME_SPAN}" in white Inter SemiBold 20pt letter-spacing +2

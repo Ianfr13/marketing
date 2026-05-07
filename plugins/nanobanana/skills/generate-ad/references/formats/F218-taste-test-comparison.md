@@ -6,41 +6,108 @@ category: Food & Beverage
 subcategory: Comparative Proof
 industry: food
 ad_type: static
-angles: [comparison, social-proof, taste-proof, curiosity]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- comparison
+- social-proof
+- taste-proof
+- curiosity
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, social-proof, diferenciacao, engajamento]
-avoid_for: [premium-luxo, b2b-enterprise, cold-audience, brand-awareness]
-event_tags: [launch, seasonal]
-
+best_for:
+- conversao-direta
+- social-proof
+- diferenciacao
+- engajamento
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- cold-audience
+- brand-awareness
+event_tags:
+- launch
+- seasonal
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — visual comparativo agressivo viola diretriz editorial" }
-    - { id: taboola_feed_square,    reason: "Native — brand-vs-brand é promocional, não native content" }
-    - { id: taboola_midarticle,     reason: "Native — comparação visual direta parece retail" }
-    - { id: yt_masthead,            reason: "16:9 quebra o split lado-a-lado que é o DNA do formato" }
-    - { id: gdn_leaderboard,        reason: "728x90 — estreito demais para dois lados + legendas" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível ler labels A/B" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res desktop — perde percepção do contraste de sabor" }
+  - id: taboola_feed_thumbnail
+    reason: Native — visual comparativo agressivo viola diretriz editorial
+  - id: taboola_feed_square
+    reason: Native — brand-vs-brand é promocional, não native content
+  - id: taboola_midarticle
+    reason: Native — comparação visual direta parece retail
+  - id: yt_masthead
+    reason: 16:9 quebra o split lado-a-lado que é o DNA do formato
+  - id: gdn_leaderboard
+    reason: 728x90 — estreito demais para dois lados + legendas
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível ler labels A/B
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res desktop — perde percepção do contraste de sabor
+template_color_defaults:
+  BG_PRIMARY: '#F8F9FA'
+  ACCENT: '#9CA3AF'
+  BG_PRIMARY_2: '#1A1A2E'
+  BG_SECONDARY: '#E94560'
+  BADGE_BG: '#10B981'
+  CTA_BG: '#E94560'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Taste Test / Comparison
@@ -101,12 +168,12 @@ Anúncio estático que coloca o produto em teste cego ou comparativo lado-a-lado
 Create a high-impact Taste Test / Comparison ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal split layout):
-- Background: off-white #F8F9FA with subtle paper texture, split vertically 50/50 with a clean white divider line 6px wide
+- Background: {BG_PRIMARY} with subtle paper texture, split vertically 50/50 with a clean white divider line 6px wide
 - Top-center banner: headline "{HEADLINE}" in Montserrat Bold uppercase, black text, spanning across the divider
-- Left side (Product A / generic competitor): desaturated cool gray #9CA3AF wash, photorealistic shot of {COMPETITOR_VISUAL}, soft studio lighting with 45 degree key light, slight film grain texture, large circular label "A" in solid black with white text top-left of this side, small gray legend beneath reading "{COMPETITOR_LABEL}"
-- Right side (Product B / hero): deep navy #1A1A2E background block with coral #E94560 accent corner triangle, photorealistic hero shot of {PRODUCT_HERO_VISUAL}, warm 3800K studio light with soft diffusion, contact shadow beneath product at 60 degrees 25% opacity, large circular label "B" in coral #E94560 with white text top-right of this side, white legend beneath reading "{PRODUCT_LABEL}"
-- Center-bottom: circular green badge #10B981 with white checkmark icon and bold text "{WINNER_PERCENT}% PREFEREM" rotated slightly, overlapping onto the B side
-- Bottom strip: full-width coral #E94560 rectangular CTA button with bold white text "{CTA_TEXT}", clean typography only, no arrow icon inside
+- Left side (Product A / generic competitor): desaturated {ACCENT} wash, photorealistic shot of {COMPETITOR_VISUAL}, soft studio lighting with 45 degree key light, slight film grain texture, large circular label "A" in solid black with white text top-left of this side, small gray legend beneath reading "{COMPETITOR_LABEL}"
+- Right side (Product B / hero): {BG_PRIMARY_2} background block with {BG_SECONDARY} accent corner triangle, photorealistic hero shot of {PRODUCT_HERO_VISUAL}, warm 3800K studio light with soft diffusion, contact shadow beneath product at 60 degrees 25% opacity, large circular label "B" in {BG_SECONDARY} with white text top-right of this side, white legend beneath reading "{PRODUCT_LABEL}"
+- Center-bottom: circular green badge {BADGE_BG} with white checkmark icon and bold text "{WINNER_PERCENT}% PREFEREM" rotated slightly, overlapping onto the B side
+- Bottom strip: full-width {CTA_BG} rectangular CTA button with bold white text "{CTA_TEXT}", clean typography only, no arrow icon inside
 
 STYLE:
 - Clean editorial food-photography aesthetic, high contrast between the two sides

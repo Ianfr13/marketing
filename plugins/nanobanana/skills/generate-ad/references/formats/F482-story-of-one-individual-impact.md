@@ -6,39 +6,106 @@ category: Nonprofit & Causes
 subcategory: Donor Acquisition
 industry: multi
 ad_type: static
-angles: [storytelling, empathy, social-proof, transformation]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- storytelling
+- empathy
+- social-proof
+- transformation
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: false
 generation_steps: 1
-best_for: [lead-gen, brand-awareness, donation-conversion, cause-marketing]
-avoid_for: [premium-luxo, b2b-enterprise, aggressive-promo]
-event_tags: [giving-tuesday, campanha-do-agasalho, natal-solidario]
-
+best_for:
+- lead-gen
+- brand-awareness
+- donation-conversion
+- cause-marketing
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- aggressive-promo
+event_tags:
+- giving-tuesday
+- campanha-do-agasalho
+- natal-solidario
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_square, name: "Taboola Square Native",  aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Square Native
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: yt_masthead,         reason: "16:9 quebra o enquadramento vertical do rosto humano hero" }
-    - { id: gdn_leaderboard,     reason: "728x90 — rosto humano fica irreconhecível em banner estreito" }
-    - { id: gdn_mobile_banner,   reason: "320x50 sem espaço para retrato + copy" }
-    - { id: gdn_large_mobile,    reason: "320x100 idem mobile banner" }
-    - { id: fb_right_column,     reason: "Low-res desktop desvaloriza retrato emocional" }
+  - id: yt_masthead
+    reason: 16:9 quebra o enquadramento vertical do rosto humano hero
+  - id: gdn_leaderboard
+    reason: 728x90 — rosto humano fica irreconhecível em banner estreito
+  - id: gdn_mobile_banner
+    reason: 320x50 sem espaço para retrato + copy
+  - id: gdn_large_mobile
+    reason: 320x100 idem mobile banner
+  - id: fb_right_column
+    reason: Low-res desktop desvaloriza retrato emocional
+template_color_defaults:
+  BG_PRIMARY: '#1A1A2E'
+  BG_PRIMARY_2: '#F4EFE6'
+  BG_SECONDARY: '#1F2937'
+  BG_SECONDARY_2: '#C9A961'
+  BG_PRIMARY_3: '#E94560'
+  CTA_BG: '#E94560'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Story of One / Individual Impact
@@ -95,12 +162,12 @@ Anúncio estático de captação que coloca uma única pessoa beneficiada como p
 Create an editorial "Story of One" nonprofit ad in {ASPECT_RATIO} aspect ratio for {ORGANIZATION_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: solid deep navy #1A1A2E with subtle 4% film grain texture, no banding
+- Background: {BG_PRIMARY} with subtle 4% film grain texture, no banding
 - Left 55% of frame: photorealistic documentary portrait of {BENEFICIARY_DESCRIPTION}, natural window light from 45 degrees front-left, soft shadows, shallow depth of field with blurred environment behind, portrait bleeds out of top edge for editorial feel
-- Right side: cream card #F4EFE6 with rounded 12px corners, containing a quote in Playfair Display italic dark gray #1F2937, framed by large curly quotation marks in matte gold #C9A961
-- Below quote inside card: beneficiary name, age, and city in Montserrat Bold red-coral #E94560
+- Right side: cream card {BG_PRIMARY_2} with rounded 12px corners, containing a quote in Playfair Display italic {BG_SECONDARY}, framed by large curly quotation marks in matte {BG_SECONDARY_2}
+- Below quote inside card: beneficiary name, age, and city in Montserrat Bold {BG_PRIMARY_3}
 - Top-right of frame: headline "{HEADLINE}" in white Montserrat Bold uppercase, max 2 lines, 42pt style
-- Bottom center: small organization wordmark placeholder plus a rectangular CTA button in red-coral #E94560 with white bold text "{CTA_TEXT}"
+- Bottom center: small organization wordmark placeholder plus a rectangular CTA button in {CTA_BG} with white bold text "{CTA_TEXT}"
 
 STYLE:
 - Humanitarian documentary photography aesthetic, editorial polish

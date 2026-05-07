@@ -6,41 +6,102 @@ category: Local Services
 subcategory: Visual Proof & Transformation
 industry: multi
 ad_type: static
-angles: [prova-visual, transformacao, autoridade-execucao, social-proof]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- prova-visual
+- transformacao
+- autoridade-execucao
+- social-proof
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [conversao-direta, lead-gen, trust-building, retargeting]
-avoid_for: [cold-audience-tofu-brand, regulated-health-claims, premium-anti-promocional]
+best_for:
+- conversao-direta
+- lead-gen
+- trust-building
+- retargeting
+avoid_for:
+- cold-audience-tofu-brand
+- regulated-health-claims
+- premium-anti-promocional
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — before/after com claims é red flag editorial" }
-    - { id: taboola_feed_square,    reason: "Native — transformação promete e pode virar clickbait" }
-    - { id: taboola_midarticle,     reason: "Native — idem" }
-    - { id: yt_masthead,            reason: "16:9 split-screen precisa adaptação; usar variação 16:9" }
-    - { id: gdn_leaderboard,        reason: "728x90 — imagens split perdem detalhe" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — comparação fica ruim" }
+  - id: taboola_feed_thumbnail
+    reason: Native — before/after com claims é red flag editorial
+  - id: taboola_feed_square
+    reason: Native — transformação promete e pode virar clickbait
+  - id: taboola_midarticle
+    reason: Native — idem
+  - id: yt_masthead
+    reason: 16:9 split-screen precisa adaptação; usar variação 16:9
+  - id: gdn_leaderboard
+    reason: 728x90 — imagens split perdem detalhe
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — comparação fica ruim
+template_color_defaults:
+  BG_PRIMARY: '#FFFFFF'
+  TEXT_PRIMARY: '#0A0A0A'
+  TEXT_PRIMARY_2: '#10B981'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Before/After Service Result
@@ -101,11 +162,11 @@ Anúncio estático com split vertical ou horizontal mostrando o resultado de um 
 Create a before/after service result static ad in {ASPECT_RATIO} aspect ratio for {BUSINESS_NAME}.
 
 COMPOSITION (horizontal split layout):
-- Background: the image is split vertically into two equal halves with a 4px pure white #FFFFFF vertical divider line running top to bottom
+- Background: the image is split vertically into two equal halves with a 4px {BG_PRIMARY} vertical divider line running top to bottom
 - Left half: photo of {BEFORE_DESCRIPTION} — dull/dirty/worn/damaged/untreated state of {SUBJECT}, natural daylight, documentary photography style, realistic no filter
 - Right half: photo of {AFTER_DESCRIPTION} — clean/new/restored/treated/renovated state of the same {SUBJECT} from the same angle, same lighting, same distance, subtle +10% brightness and saturation boost only
-- Top-left chip (on left half, 10-18% from top): solid black #0A0A0A rounded pill with white Bebas Neue uppercase text "ANTES"
-- Top-right chip (on right half): solid green #10B981 rounded pill with white Bebas Neue uppercase text "DEPOIS"
+- Top-left chip (on left half, 10-18% from top): {TEXT_PRIMARY} rounded pill with white Bebas Neue uppercase text "ANTES"
+- Top-right chip (on right half): {TEXT_PRIMARY_2} rounded pill with white Bebas Neue uppercase text "DEPOIS"
 - Top-center overlay (5-15% height): headline "{HEADLINE}" in white Montserrat Bold uppercase on a semi-transparent black strip centered across the top, max 2 lines
 - Optional centered over divider (40-50% height): small circular brand emblem "{BRAND_EMBLEM_SLOT}"
 - Bottom-center CTA (87-95%): rectangular button with rounded 12px corners, {CTA_COLOR} fill, white bold uppercase text "{CTA_TEXT}", on a short subtle backdrop bar

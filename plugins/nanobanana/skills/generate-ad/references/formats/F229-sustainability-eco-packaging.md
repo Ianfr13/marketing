@@ -6,40 +6,110 @@ category: Food & Beverage
 subcategory: ESG & Brand Values
 industry: food
 ad_type: static
-angles: [sustentabilidade, valores, diferenciacao, lifestyle]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- sustentabilidade
+- valores
+- diferenciacao
+- lifestyle
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [brand-awareness, posicionamento-valores, lead-gen, diferenciacao]
-avoid_for: [bofu-urgente, liquidacao, b2b-enterprise-commodity]
-event_tags: [earth-day, sustainability-week, launch, esg-report]
-
+best_for:
+- brand-awareness
+- posicionamento-valores
+- lead-gen
+- diferenciacao
+avoid_for:
+- bofu-urgente
+- liquidacao
+- b2b-enterprise-commodity
+event_tags:
+- earth-day
+- sustainability-week
+- launch
+- esg-report
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed",         aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_midarticle,     name: "Taboola Mid-article",  aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_midarticle
+    name: Taboola Mid-article
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: yt_masthead,            reason: "Stack de stats de impacto + produto não respira em masthead" }
-    - { id: gdn_leaderboard,        reason: "728x90 — stats ilegíveis" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop — textura de embalagem eco perde detalhe" }
+  - id: yt_masthead
+    reason: Stack de stats de impacto + produto não respira em masthead
+  - id: gdn_leaderboard
+    reason: 728x90 — stats ilegíveis
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — textura de embalagem eco perde detalhe
+template_color_defaults:
+  BG_PRIMARY: '#3D5A3F'
+  TEXT_PRIMARY: '#F5F0E8'
+  ACCENT: '#4A7C59'
+  BORDER: '#4A7C59'
+  CTA_BG: '#3D5A3F'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Sustainability / Eco Packaging
@@ -104,12 +174,12 @@ Anúncio estático que comunica valores ESG da marca (embalagem reciclável, ing
 Create an earthy Sustainability / Eco Packaging ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (natural-values layout):
-- Background: deep moss green #3D5A3F or earthy beige {BG_COLOR}, with organic texture of foliage/linen/moss in soft focus around the edges (vignetted), no neon or synthetic elements
-- Top (8-18%): headline "{HEADLINE}" in Poppins SemiBold, off-white #F5F0E8, max 2 lines centered
-- Upper-center (18-58%): left half contains photorealistic hero of {PRODUCT_HERO_VISUAL} (emphasizing recycled material, kraft texture, glass, or refillable design) resting on moss or natural linen, natural 5000K daylight side key light at 45 degrees, soft diffuser, contact shadow at 50 degrees with 20% opacity in dark green; right half contains 3 stacked impact stats — "{STAT_1_NUMBER}" in Anton condensed leaf green #4A7C59 with label "{STAT_1_LABEL}" in Inter Medium uppercase beneath, then "{STAT_2_NUMBER}" with "{STAT_2_LABEL}", then "{STAT_3_NUMBER}" with "{STAT_3_LABEL}"
+- Background: deep moss {BG_PRIMARY} or earthy beige {BG_COLOR}, with organic texture of foliage/linen/moss in soft focus around the edges (vignetted), no neon or synthetic elements
+- Top (8-18%): headline "{HEADLINE}" in Poppins SemiBold, {TEXT_PRIMARY}, max 2 lines centered
+- Upper-center (18-58%): left half contains photorealistic hero of {PRODUCT_HERO_VISUAL} (emphasizing recycled material, kraft texture, glass, or refillable design) resting on moss or natural linen, natural 5000K daylight side key light at 45 degrees, soft diffuser, contact shadow at 50 degrees with 20% opacity in dark green; right half contains 3 stacked impact stats — "{STAT_1_NUMBER}" in Anton condensed leaf {ACCENT} with label "{STAT_1_LABEL}" in Inter Medium uppercase beneath, then "{STAT_2_NUMBER}" with "{STAT_2_LABEL}", then "{STAT_3_NUMBER}" with "{STAT_3_LABEL}"
 - Middle (58-72%): descriptive body "{BODY_DESCRIPTION}" in Lora Regular italic off-white, 2-3 short lines, centered
-- Lower (72-88%): horizontal row of 4 circular certification seals "{CERT_SEALS}" with icons, each on a white circle with green #4A7C59 border
-- Bottom strip (90-98%): full-width CTA button in solid deep green #3D5A3F with off-white bold text "{CTA_TEXT}"
+- Lower (72-88%): horizontal row of 4 circular certification seals "{CERT_SEALS}" with icons, each on a white circle with {BORDER} border
+- Bottom strip (90-98%): full-width CTA button in {CTA_BG} with off-white bold text "{CTA_TEXT}"
 
 STYLE:
 - Natural / earthy ESG aesthetic, confidence without preachiness

@@ -6,39 +6,105 @@ category: E-Commerce & DTC
 subcategory: Collectible & Scarcity
 industry: multi
 ad_type: static
-angles: [escassez, exclusividade, colecionavel, status]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- escassez
+- exclusividade
+- colecionavel
+- status
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [brand-love, premium-conversion, colecionador, drop-launch]
-avoid_for: [commodity-bofu, cold-audience-barata, produto-generico]
-event_tags: [limited-drop, collector-edition, anniversary-edition, special-release]
-
+best_for:
+- brand-love
+- premium-conversion
+- colecionador
+- drop-launch
+avoid_for:
+- commodity-bofu
+- cold-audience-barata
+- produto-generico
+event_tags:
+- limited-drop
+- collector-edition
+- anniversary-edition
+- special-release
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — luxo/edição limitada quebra editorial" }
-    - { id: taboola_midarticle,     reason: "Native — numeração premium reprovada" }
-    - { id: gdn_leaderboard,        reason: "728x90 corta número de edição" }
-    - { id: gdn_mobile_banner,      reason: "320x50 sem espaço para selo + produto" }
-    - { id: fb_right_column,        reason: "Low-res apaga detalhe do numerador" }
+  - id: taboola_feed_thumbnail
+    reason: Native — luxo/edição limitada quebra editorial
+  - id: taboola_midarticle
+    reason: Native — numeração premium reprovada
+  - id: gdn_leaderboard
+    reason: 728x90 corta número de edição
+  - id: gdn_mobile_banner
+    reason: 320x50 sem espaço para selo + produto
+  - id: fb_right_column
+    reason: Low-res apaga detalhe do numerador
+template_color_defaults:
+  BG_PRIMARY: '#0A0A0A'
+  BG_SECONDARY: '#F7F3EA'
+  BORDER: '#C9A86C'
+  ACCENT: '#C9A86C'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Limited Edition / Numbered
@@ -100,13 +166,13 @@ Anúncio estático para edição limitada numerada — produto em close premium 
 Create a premium limited-edition numbered ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME} by {BRAND_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: deep black #0A0A0A (or cream #F7F3EA if {BG_MODE} is "light") with 5% fine grain texture, subtle radial glow behind the product, optional faint velvet texture at 6% opacity
+- Background: {BG_PRIMARY} (or {BG_SECONDARY} if {BG_MODE} is "light") with 5% fine grain texture, subtle radial glow behind the product, optional faint velvet texture at 6% opacity
 - Center of frame (30-75% vertical): photorealistic hero shot of {PRODUCT_HERO_VISUAL} with editorial lighting (soft key light from upper-left at 45 degrees + gentle rim light from behind), subtle drop shadow beneath at 135 degree angle 40px blur 25% opacity, product elevated slightly on an invisible pedestal
-- Top-left corner: elegant rectangular seal with metallic gold #C9A86C 1px border, containing "EDIÇÃO LIMITADA" label in serif (Playfair Display uppercase) and numerals "{EDITION_NUMBER}/{EDITION_TOTAL}" in Didot large scale, thin metallic divider between them
+- Top-left corner: elegant rectangular seal with metallic {BORDER} 1px border, containing "EDIÇÃO LIMITADA" label in serif (Playfair Display uppercase) and numerals "{EDITION_NUMBER}/{EDITION_TOTAL}" in Didot large scale, thin metallic divider between them
 - Below the product (78-85%): product name "{PRODUCT_NAME}" in white Playfair Display Bold (or dark navy if light bg) 40pt, centered
 - Below product name (86-90%): context line "{CONTEXT_LINE}" (e.g., "Aniversário de 10 anos" / "Colaboração com {ARTIST_NAME}") in Inter Regular 18pt, gold accent color, centered
 - Bottom (92-97%): minimalist CTA — single line text "{CTA_TEXT}" in Montserrat Bold uppercase with gold underline, centered, no button box
-- Top-right corner: small {BRAND_NAME} logo in metallic gold #C9A86C
+- Top-right corner: small {BRAND_NAME} logo in metallic {ACCENT}
 
 STYLE:
 - Editorial luxury aesthetic (Hermès catalogue / A24 limited vinyl release / collector's edition)

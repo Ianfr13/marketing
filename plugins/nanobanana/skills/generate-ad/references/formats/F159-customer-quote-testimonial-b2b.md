@@ -6,38 +6,97 @@ category: B2B, SaaS & Lead Gen
 subcategory: Social Proof & Testimonials
 industry: tech
 ad_type: static
-angles: [social-proof, authority, resultado-especifico, peer-validation]
-funnel_stages: [mofu, bofu]
-audience_temp: [cold, warm]
+angles:
+- social-proof
+- authority
+- resultado-especifico
+- peer-validation
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, trial-signup, case-study, retargeting]
-avoid_for: [flash-sale, awareness-massivo, produtos-de-impulso]
+best_for:
+- lead-gen
+- trial-signup
+- case-study
+- retargeting
+avoid_for:
+- flash-sale
+- awareness-massivo
+- produtos-de-impulso
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Native",      aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_midarticle,  name: "Taboola Midarticle",     aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Native
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_midarticle
+    name: Taboola Midarticle
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: gdn_leaderboard,     reason: "728x90 — sem espaço para foto + citação + assinatura" }
-    - { id: gdn_mobile_banner,   reason: "320x50 — impossível renderizar testimonial legível" }
-    - { id: gdn_large_mobile,    reason: "320x100 — idem" }
-    - { id: fb_right_column,     reason: "Low-res desktop — texto da citação ilegível" }
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para foto + citação + assinatura
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível renderizar testimonial legível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — texto da citação ilegível
+template_color_defaults:
+  TEXT_MUTED: '#1F2937'
+  TEXT_PRIMARY: '#6B7280'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Customer Quote / Testimonial B2B
@@ -104,9 +163,9 @@ Create a professional B2B testimonial ad in {ASPECT_RATIO} aspect ratio for {BRA
 COMPOSITION (horizontal layout):
 - Background: solid {BACKGROUND_COLOR} with subtle 3% noise texture
 - Top-left: large decorative quotation mark in {ACCENT_COLOR} at 20% opacity, serif style, sized to occupy 15% of image height
-- Center area (20-60% vertical): customer quote "{QUOTE_TEXT}" in dark gray #1F2937 serif italic (Georgia/Lora style) or Inter Regular, line-height 1.3, max 5 lines, left-aligned
+- Center area (20-60% vertical): customer quote "{QUOTE_TEXT}" in {TEXT_MUTED} serif italic (Georgia/Lora style) or Inter Regular, line-height 1.3, max 5 lines, left-aligned
 - Below quote, left side: circular portrait photo of {PERSONA_DESCRIPTION}, 170px diameter, professional corporate headshot, soft studio lighting from 45 degrees, neutral office-bokeh background, warm skin tones
-- To the right of photo: customer name "{CUSTOMER_NAME}" in Montserrat SemiBold 22pt dark navy, job title "{CUSTOMER_ROLE}" in Inter Regular 18pt medium gray #6B7280 on next line, company name "{CUSTOMER_COMPANY}" on third line
+- To the right of photo: customer name "{CUSTOMER_NAME}" in Montserrat SemiBold 22pt dark navy, job title "{CUSTOMER_ROLE}" in Inter Regular 18pt {TEXT_PRIMARY} on next line, company name "{CUSTOMER_COMPANY}" on third line
 - Below name block: monochrome logo of {CUSTOMER_COMPANY} in dark gray
 - Right side of photo area: rounded rectangle highlight badge in {ACCENT_COLOR} containing massive white text "{RESULT_METRIC}" in Montserrat Black
 - Bottom strip: CTA button "{CTA_TEXT}" in {ACCENT_COLOR} with white bold text, full-width with 60px margin, rounded corners

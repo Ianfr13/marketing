@@ -6,41 +6,114 @@ category: Food & Beverage
 subcategory: B2B & Event Catering
 industry: food
 ad_type: static
-angles: [conveniencia, B2B, grupo, evento]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- conveniencia
+- B2B
+- grupo
+- evento
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, conversao-direta, B2B, eventos, corporate]
-avoid_for: [cold-audience, premium-luxo-individual, brand-awareness-mass]
-event_tags: [corporate-events, holiday-party, birthdays, weddings, year-end]
-
+best_for:
+- lead-gen
+- conversao-direta
+- B2B
+- eventos
+- corporate
+avoid_for:
+- cold-audience
+- premium-luxo-individual
+- brand-awareness-mass
+event_tags:
+- corporate-events
+- holiday-party
+- birthdays
+- weddings
+- year-end
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_midarticle,     name: "Taboola Mid-article",  aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_midarticle
+    name: Taboola Mid-article
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — B2B catering é promocional direto, viola tom editorial de thumbnail" }
-    - { id: taboola_feed_square,    reason: "Native — CTA de orçamento é promocional" }
-    - { id: yt_masthead,            reason: "Stack de serving + lista de inclusos não respira em wide wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — lista de inclusos ilegível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop — mesa de catering pixelada" }
+  - id: taboola_feed_thumbnail
+    reason: Native — B2B catering é promocional direto, viola tom editorial de thumbnail
+  - id: taboola_feed_square
+    reason: Native — CTA de orçamento é promocional
+  - id: yt_masthead
+    reason: Stack de serving + lista de inclusos não respira em wide wide
+  - id: gdn_leaderboard
+    reason: 728x90 — lista de inclusos ilegível
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — mesa de catering pixelada
+template_color_defaults:
+  BG_PRIMARY: '#F8F5F0'
+  BG_SECONDARY: '#0A0A0A'
+  TEXT_PRIMARY: '#1A1A2E'
+  BADGE_BG: '#2563EB'
+  BADGE_TEXT: '#FFFFFF'
+  ACCENT: '#C9A961'
+  CTA_BG: '#0A0A0A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Catering / Group Order
@@ -104,13 +177,13 @@ Anúncio estático com mesa de catering/buffet hero, badges de "serve X pessoas"
 Create a premium Catering / Group Order ad in {ASPECT_RATIO} aspect ratio for {CATERING_BRAND}.
 
 COMPOSITION (buffet hero layout):
-- Background: off-white #F8F5F0 (or deep premium black #0A0A0A for {BG_STYLE}), clean with minimal texture
-- Top (8-18%): headline "{HEADLINE}" in Poppins SemiBold, dark charcoal #1A1A2E, max 2 lines centered
+- Background: {BG_PRIMARY} (or deep premium {BG_SECONDARY} for {BG_STYLE}), clean with minimal texture
+- Top (8-18%): headline "{HEADLINE}" in Poppins SemiBold, dark charcoal {TEXT_PRIMARY}, max 2 lines centered
 - Center (18-68%): photorealistic overhead 45-degree top-down view of a catering buffet table featuring {BUFFET_VISUAL}, light wooden board or linen tablecloth base, warm 3500K key light from top-left with large soft diffuser, subtle fill frontal, contact shadows beneath serving dishes at 60 degrees with 25% opacity, natural food colors saturated +10%, composition reads as abundant but organized
-- Top-right corner: rectangular blue #2563EB badge with white bold text "{SERVING_BADGE}", solid flat
-- Right side (below buffet): per-capita price block with Playfair serif "{CURRENCY_SYMBOL}{PER_CAPITA_PRICE}" in aged gold #C9A961, sub-label "{PER_CAPITA_UNIT}" in smaller Inter
+- Top-right corner: rectangular {BADGE_BG} badge with {BADGE_TEXT} bold text "{SERVING_BADGE}", solid flat
+- Right side (below buffet): per-capita price block with Playfair serif "{CURRENCY_SYMBOL}{PER_CAPITA_PRICE}" in aged {ACCENT}, sub-label "{PER_CAPITA_UNIT}" in smaller Inter
 - Left-bottom (below buffet, 30% width): numbered list of 4-6 included items "{INCLUSION_LIST}" in Inter Medium dark charcoal, line-height 1.6, clean typographic list
-- Bottom strip (90-98%): full-width CTA button in solid black #0A0A0A with white bold text "{CTA_TEXT}"
+- Bottom strip (90-98%): full-width CTA button in {CTA_BG} with white bold text "{CTA_TEXT}"
 
 STYLE:
 - Upscale corporate-catering / premium event aesthetic

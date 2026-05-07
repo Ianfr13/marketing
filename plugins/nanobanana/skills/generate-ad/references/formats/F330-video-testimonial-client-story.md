@@ -6,41 +6,105 @@ category: E-Commerce & DTC
 subcategory: Social Proof
 industry: multi
 ad_type: static
-angles: [prova-social, autenticidade, historia-real, transformacao]
-funnel_stages: [mofu, bofu]
-audience_temp: [cold, warm, hot]
+angles:
+- prova-social
+- autenticidade
+- historia-real
+- transformacao
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, quebra-objecao, cold-audience-converter, retargeting]
-avoid_for: [produto-commodity-sem-historia, b2b-super-tecnico]
-event_tags: [casos-de-uso, depoimento-mes, um-ano-usando]
-
+best_for:
+- conversao-direta
+- quebra-objecao
+- cold-audience-converter
+- retargeting
+avoid_for:
+- produto-commodity-sem-historia
+- b2b-super-tecnico
+event_tags:
+- casos-de-uso
+- depoimento-mes
+- um-ano-usando
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_square, name: "Taboola Feed Square",    aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "16:9 native — play button mockup + testimonial parece clickbait" }
-    - { id: taboola_midarticle,     reason: "Native — prova social direta com CTA destoa de conteúdo" }
-    - { id: yt_masthead,            reason: "16:9 — rosto + quote não mantém impacto em wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — rosto perde expressão" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para quote e rosto" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop — rosto fica pixelado" }
+  - id: taboola_feed_thumbnail
+    reason: 16:9 native — play button mockup + testimonial parece clickbait
+  - id: taboola_midarticle
+    reason: Native — prova social direta com CTA destoa de conteúdo
+  - id: yt_masthead
+    reason: 16:9 — rosto + quote não mantém impacto em wide
+  - id: gdn_leaderboard
+    reason: 728x90 — rosto perde expressão
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para quote e rosto
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — rosto fica pixelado
+template_color_defaults:
+  TEXT_PRIMARY: '#1A1A2E'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Video Testimonial / Client Story
@@ -108,7 +172,7 @@ COMPOSITION (horizontal video-thumbnail layout):
 - Subject position: Rule of Thirds, eyes on upper third line, shoulders visible
 - Centered over the portrait: semi-transparent black circular play button overlay 60% opacity with clean white triangle icon, 15% of frame width
 - Bottom of image (90%): thin white progress bar 3px thick with small timestamp text "{VIDEO_TIMESTAMP}" right-aligned in white bold small
-- Top-left area (10-35%): quote overlay on semi-transparent white backdrop 75% opacity, quote text "{CLIENT_QUOTE}" in Playfair Display Italic navy #1A1A2E, max 2 lines
+- Top-left area (10-35%): quote overlay on semi-transparent white backdrop 75% opacity, quote text "{CLIENT_QUOTE}" in Playfair Display Italic {TEXT_PRIMARY}, max 2 lines
 - Below quote: client identity "{CLIENT_NAME}, {CLIENT_AGE}" in Montserrat SemiBold navy and smaller location/context "{CLIENT_CONTEXT}" (e.g., "São Paulo, usa há 8 meses")
 - Bottom 10% strip: solid white bar with left-aligned brand logo space (reserve — do not render text brand) and right-aligned rectangular black CTA button with white bold text "{CTA_TEXT}"
 

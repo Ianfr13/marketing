@@ -6,39 +6,95 @@ category: Info Product
 subcategory: Social Slide — Tweet Screenshot
 industry: multi
 ad_type: tweet-slide
-angles: [thread-narrative, educational-hook, rhythm, social-proof]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- thread-narrative
+- educational-hook
+- rhythm
+- social-proof
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [carousel-expansion, thought-leadership, educational-carousel, rhythm-slides]
-avoid_for: [flash-sale, bofu-price, long-tweets, image-heavy-tweets]
+best_for:
+- carousel-expansion
+- thought-leadership
+- educational-carousel
+- rhythm-slides
+avoid_for:
+- flash-sale
+- bofu-price
+- long-tweets
+- image-heavy-tweets
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: two-tweet-stack, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: two-tweet-stack }
-  "9:16": { pixels: "1080x1920", layout: two-tweet-stack, supported: false }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: two-tweet-stack
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: two-tweet-stack
+  '9:16':
+    pixels: 1080x1920
+    layout: two-tweet-stack
+    supported: false
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,        name: "Instagram Feed",     aspect: "1:1",  pixels: "1080x1080", recommended: true }
-    - { id: ig_explore,     name: "Instagram Explore",  aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,        name: "Facebook Feed",      aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_marketplace, name: "Facebook Marketplace", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '1:1'
+    pixels: 1080x1080
+    recommended: true
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: ig_stories,           reason: "9:16 quebra layout do tweet card empilhado" }
-    - { id: fb_stories,           reason: "9:16 quebra layout; dois cards pequenos ficam ilegíveis" }
-    - { id: ig_reels_cover,       reason: "9:16 não comporta dois tweet cards" }
-    - { id: yt_shorts_cover,      reason: "9:16 inadequado" }
-    - { id: taboola_feed_thumbnail, reason: "Native — tweet mockup não é editorial" }
-    - { id: taboola_feed_square,    reason: "Native — inadequado" }
-    - { id: fb_right_column,        reason: "Low-res quebra leitura de dois tweets" }
-    - { id: gdn_leaderboard,        reason: "728x90 — dois tweets não cabem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: yt_masthead,            reason: "16:9 — tweet é portrait/square" }
+  - id: ig_stories
+    reason: 9:16 quebra layout do tweet card empilhado
+  - id: fb_stories
+    reason: 9:16 quebra layout; dois cards pequenos ficam ilegíveis
+  - id: ig_reels_cover
+    reason: 9:16 não comporta dois tweet cards
+  - id: yt_shorts_cover
+    reason: 9:16 inadequado
+  - id: taboola_feed_thumbnail
+    reason: Native — tweet mockup não é editorial
+  - id: taboola_feed_square
+    reason: Native — inadequado
+  - id: fb_right_column
+    reason: Low-res quebra leitura de dois tweets
+  - id: gdn_leaderboard
+    reason: 728x90 — dois tweets não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: yt_masthead
+    reason: 16:9 — tweet é portrait/square
+template_color_defaults:
+  ACCENT: '#FFFFFF'
+  ACCENT_2: '#F7F9F9'
+  ACCENT_3: '#0F1419'
+  BADGE_BG: '#1D9BF0'
+  ACCENT_4: '#536471'
+  BG_PRIMARY: '#E6ECF0'
+  BORDER: '#536471'
 ---
 
 # Tweet Screenshot Slide (Two-Stack)
@@ -103,7 +159,7 @@ Slide de carrossel Instagram com DOIS tweets curtos empilhados, separados por um
 Create a pixel-accurate rendering of TWO stacked tweet/X post screenshots on a single Instagram carousel slide at {ASPECT_RATIO}. Light theme. Output must look indistinguishable from a real X app screenshot with two consecutive tweets displayed in a thread.
 
 BACKGROUND:
-Solid pure white (#FFFFFF) or very light off-white (#F7F9F9) fills the entire slide. No gradient, no decoration.
+Solid pure white ({ACCENT}) or very light off-white ({ACCENT_2}) fills the entire slide. No gradient, no decoration.
 
 OUTER CARD (centered, ~85% width, ~82% height):
 - Subtle box-shadow 0 4px 16px rgba(0,0,0,0.04), 16px rounded corners, 24-32px internal padding
@@ -112,16 +168,16 @@ TWEET 1 (top half of the card):
 
 Header row:
 - Circular profile pic 56px, containing {PROFILE_IMAGE_1_DESCRIPTION}
-- Display name "{DISPLAY_NAME_1}" in bold 19px #0F1419
-- Verified badge (if {VERIFIED_1} is true) — blue #1D9BF0 checkmark, 20px
-- Handle "{HANDLE_1}" below, regular 15px #536471
-- Optional: three-dot menu "⋯" top right in #536471
+- Display name "{DISPLAY_NAME_1}" in bold 19px {ACCENT_3}
+- Verified badge (if {VERIFIED_1} is true) — {BADGE_BG} checkmark, 20px
+- Handle "{HANDLE_1}" below, regular 15px {ACCENT_4}
+- Optional: three-dot menu "⋯" top right in {ACCENT_4}
 
 Body:
-"{TWEET_TEXT_1}" in regular 22px #0F1419, line-height 1.35, max ~150 characters
+"{TWEET_TEXT_1}" in regular 22px {ACCENT_3}, line-height 1.35, max ~150 characters
 
 DIVIDER:
-Thin horizontal line, full card width, color #E6ECF0, 1px, with 20-24px margin above and below
+Thin horizontal line, full card width, color {BG_PRIMARY}, 1px, with 20-24px margin above and below
 
 TWEET 2 (bottom half of the card):
 
@@ -129,13 +185,13 @@ Header row (same structure as Tweet 1):
 - Circular profile pic 56px, containing {PROFILE_IMAGE_2_DESCRIPTION}
 - Display name "{DISPLAY_NAME_2}" in bold 19px
 - Verified badge (if {VERIFIED_2} is true)
-- Handle "{HANDLE_2}" below, regular 15px #536471
+- Handle "{HANDLE_2}" below, regular 15px {ACCENT_4}
 
 Body:
 "{TWEET_TEXT_2}" in regular 22px, max ~150 characters
 
 Action icons (bottom of Tweet 2 only, optional per {SHOW_ACTIONS}):
-Reply, retweet, like, bookmark icons in #536471 outline style, 20px
+Reply, retweet, like, bookmark icons in {BORDER} outline style, 20px
 
 STYLE:
 - Match X/Twitter design system exactly — flat, pixel-precise, zero grain

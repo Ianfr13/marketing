@@ -6,42 +6,112 @@ category: E-Commerce & DTC
 subcategory: Subscription & Recurring
 industry: multi
 ad_type: static
-angles: [recorrencia, descoberta, curadoria, surpresa]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- recorrencia
+- descoberta
+- curadoria
+- surpresa
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, retencao, ltv-expansion, recorrencia, community-building]
-avoid_for: [premium-luxo, b2b-enterprise, cold-audience, produto-unico]
-event_tags: [monthly-drop, launch, seasonal-box, member-exclusive]
-
+best_for:
+- conversao-direta
+- retencao
+- ltv-expansion
+- recorrencia
+- community-building
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- cold-audience
+- produto-unico
+event_tags:
+- monthly-drop
+- launch
+- seasonal-box
+- member-exclusive
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — caixa com CTA promocional viola tom editorial" }
-    - { id: taboola_feed_square,    reason: "Native — selo de assinatura parece retail" }
-    - { id: taboola_midarticle,     reason: "Native — composição comercial demais" }
-    - { id: yt_masthead,            reason: "Formato 16:9 — hero da caixa não cabe na largura" }
-    - { id: gdn_leaderboard,        reason: "728x90 — estreito demais para caixa + itens revelados" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para hierarquia completa" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res desktop — perde detalhe dos itens curados" }
+  - id: taboola_feed_thumbnail
+    reason: Native — caixa com CTA promocional viola tom editorial
+  - id: taboola_feed_square
+    reason: Native — selo de assinatura parece retail
+  - id: taboola_midarticle
+    reason: Native — composição comercial demais
+  - id: yt_masthead
+    reason: Formato 16:9 — hero da caixa não cabe na largura
+  - id: gdn_leaderboard
+    reason: 728x90 — estreito demais para caixa + itens revelados
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para hierarquia completa
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res desktop — perde detalhe dos itens curados
+template_color_defaults:
+  BADGE_BG: '#FFD60A'
+  BADGE_TEXT: '#000000'
+  CTA_BG: '#E94560'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Subscription Box / Recurring Launch
@@ -108,8 +178,8 @@ COMPOSITION (horizontal layout):
 - Around/in front of the box: arrangement of {ITEM_COUNT} curated products ({PRODUCT_MIX}), organized in a flat-lay-inspired arc, each item shot with consistent lighting and slight specular highlights, products oriented toward camera
 - Top-center: bold headline "EDIÇÃO {EDITION_LABEL}" in Montserrat Black uppercase white, kerning tight, solid flat
 - Just below headline: subheadline "{ITEM_COUNT} produtos | economia de {SAVINGS_AMOUNT}" in Inter Medium white
-- Top-right corner: circular yellow #FFD60A badge with black bold text "{EDITION_TAG}", rotated -5 degrees, fully inside safe area
-- Bottom center: rectangular coral #E94560 CTA button with white bold text "{CTA_TEXT}"
+- Top-right corner: circular {BADGE_BG} badge with {BADGE_TEXT} bold text "{EDITION_TAG}", rotated -5 degrees, fully inside safe area
+- Bottom center: rectangular {CTA_BG} CTA button with white bold text "{CTA_TEXT}"
 - Below CTA: thin micro-copy "{FREQUENCY_LINE}" in Inter Regular white 60% opacity
 
 STYLE:

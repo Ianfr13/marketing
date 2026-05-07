@@ -6,39 +6,96 @@ category: Meme & Native Social
 subcategory: Comparison Meme
 industry: multi
 ad_type: meme-static
-angles: [comparison, identity, in-group, humor]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- comparison
+- identity
+- in-group
+- humor
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [engagement, identity-marketing, scroll-stop, brand-awareness]
-avoid_for: [premium-luxo, b2b-enterprise, audiencia-sensivel]
+best_for:
+- engagement
+- identity-marketing
+- scroll-stop
+- brand-awareness
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- audiencia-sensivel
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: horizontal }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,        name: "Instagram Feed",       aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,     name: "Instagram Stories",    aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover, name: "Instagram Reels Cover",aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,     name: "Instagram Explore",    aspect: "1:1",  pixels: "1080x1080", recommended: true }
-    - { id: fb_feed,        name: "Facebook Feed",        aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,     name: "Facebook Stories",     aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — meme sarcástico viola editorial" }
-    - { id: taboola_feed_square,    reason: "Native — tom agressivo" }
-    - { id: taboola_midarticle,     reason: "Native — não é conteúdo editorial" }
-    - { id: fb_right_column,        reason: "Low-res — bullets ficam ilegíveis" }
-    - { id: gdn_leaderboard,        reason: "728x90 — duas figuras + listas não cabem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: yt_masthead,            reason: "16:9 — formato é vertical em 2 colunas" }
+  - id: taboola_feed_thumbnail
+    reason: Native — meme sarcástico viola editorial
+  - id: taboola_feed_square
+    reason: Native — tom agressivo
+  - id: taboola_midarticle
+    reason: Native — não é conteúdo editorial
+  - id: fb_right_column
+    reason: Low-res — bullets ficam ilegíveis
+  - id: gdn_leaderboard
+    reason: 728x90 — duas figuras + listas não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: yt_masthead
+    reason: 16:9 — formato é vertical em 2 colunas
+template_color_defaults:
+  TEXT_PRIMARY: '#6B7280'
+  ACCENT: '#B84949'
+  TEXT_PRIMARY_2: '#000000'
+  ACCENT_2: '#F5D0A9'
+  ACCENT_3: '#2E7D32'
 ---
 
 # Virgin vs Chad (Cartoon)
@@ -99,14 +156,14 @@ Meme estático em duas colunas lado a lado, formato Virgin vs Chad ilustrado. Co
 Create a cartoon Virgin vs Chad comparison meme in {ASPECT_RATIO} aspect ratio. Vertical 50/50 split, two columns side by side on a flat {BACKGROUND_COLOR} background with 4px black vertical divider line.
 
 LEFT COLUMN (THE VIRGIN {VIRGIN_LABEL}):
-- Top header: bold uppercase Impact text "THE VIRGIN {VIRGIN_LABEL}" in grey #6B7280, centered
+- Top header: bold uppercase Impact text "THE VIRGIN {VIRGIN_LABEL}" in {TEXT_PRIMARY}, centered
 - Figure: scrawny cartoon man drawn with thin wobbly lines, hunched shoulders, sad expression, small frame, wearing plain grey shirt, standing meekly in center. Dessaturated palette, pale grey skin, weak posture.
-- Below figure: 4-6 bullet points of weakness/pain, each with a small arrow or asterisk pointing to the figure, text in muted red #B84949 or grey, max 6 words per bullet. Content: "{VIRGIN_BULLETS}"
+- Below figure: 4-6 bullet points of weakness/pain, each with a small arrow or asterisk pointing to the figure, text in {ACCENT} or grey, max 6 words per bullet. Content: "{VIRGIN_BULLETS}"
 
 RIGHT COLUMN (THE CHAD {CHAD_LABEL}):
-- Top header: bold uppercase Impact text "THE CHAD {CHAD_LABEL}" in strong black #000000, centered
-- Figure: muscular confident cartoon man drawn with bold thick lines, square jaw, wide shoulders, standing tall with arms crossed or victory pose, warm healthy skin tone #F5D0A9, subtle yellow glow halo around head
-- Below figure: 4-6 bullet points of strength/benefit, each in bold black or strong green #2E7D32, max 6 words per bullet. Include product name "{PRODUCT_NAME}" in at least one bullet. Content: "{CHAD_BULLETS}"
+- Top header: bold uppercase Impact text "THE CHAD {CHAD_LABEL}" in strong {TEXT_PRIMARY_2}, centered
+- Figure: muscular confident cartoon man drawn with bold thick lines, square jaw, wide shoulders, standing tall with arms crossed or victory pose, warm healthy skin tone {ACCENT_2}, subtle yellow glow halo around head
+- Below figure: 4-6 bullet points of strength/benefit, each in bold black or strong {ACCENT_3}, max 6 words per bullet. Include product name "{PRODUCT_NAME}" in at least one bullet. Content: "{CHAD_BULLETS}"
 
 STYLE:
 - Pure cartoon illustration (classic Virgin vs Chad meme style), NOT photorealistic.

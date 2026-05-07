@@ -6,42 +6,114 @@ category: Launches & Crowdfunding
 subcategory: Pre-Sale & Reservation
 industry: multi
 ad_type: static
-angles: [antecipacao, exclusividade, scarcity-temporal, early-bird]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- antecipacao
+- exclusividade
+- scarcity-temporal
+- early-bird
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [launch, pre-sale, lead-gen, early-access]
-avoid_for: [flash-sale, cold-impulse, commodity]
-event_tags: [launch, pre-order, reservation, waitlist]
-
+best_for:
+- launch
+- pre-sale
+- lead-gen
+- early-access
+avoid_for:
+- flash-sale
+- cold-impulse
+- commodity
+event_tags:
+- launch
+- pre-order
+- reservation
+- waitlist
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — CTA de reserva viola diretriz editorial" }
-    - { id: taboola_feed_square,    reason: "Native — tag PRÉ-VENDA parece retail promo" }
-    - { id: taboola_midarticle,     reason: "Native — botão reserva parece promo agressiva" }
-    - { id: yt_masthead,            reason: "Vertical-first, wide quebra hierarquia produto+data" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para data de entrega + CTA" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res perde tag de PRE-ORDER e benefícios" }
+  - id: taboola_feed_thumbnail
+    reason: Native — CTA de reserva viola diretriz editorial
+  - id: taboola_feed_square
+    reason: Native — tag PRÉ-VENDA parece retail promo
+  - id: taboola_midarticle
+    reason: Native — botão reserva parece promo agressiva
+  - id: yt_masthead
+    reason: Vertical-first, wide quebra hierarquia produto+data
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para data de entrega + CTA
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res perde tag de PRE-ORDER e benefícios
+template_color_defaults:
+  BG_PRIMARY: '#F8F5F0'
+  BG_SECONDARY: '#0B1E3F'
+  ACCENT: '#2F855A'
+  ACCENT_2: '#B7804A'
+  BG_PRIMARY_2: '#1A1A1A'
+  ACCENT_3: '#D97706'
+  CTA_BG: '#111111'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Pre-Order / Reserve Now
@@ -106,14 +178,14 @@ Anúncio estático de pré-venda com destaque para o período de reserva e a dat
 Create an editorial Pre-Order reservation ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}, with the visual language of a premium product preview page.
 
 COMPOSITION (horizontal layout):
-- Background: {BACKGROUND_TONE} (warm off-white #F8F5F0 OR deep navy #0B1E3F) with subtle 4% cotton-paper texture
-- Top 8%: thin full-width bar in botanical green #2F855A OR bronze #B7804A containing "PRÉ-VENDA" label in DM Mono Bold uppercase letter-spacing +150, white text
+- Background: {BACKGROUND_TONE} ({BG_PRIMARY} OR {BG_SECONDARY}) with subtle 4% cotton-paper texture
+- Top 8%: thin full-width bar in botanical {ACCENT} OR {ACCENT_2} containing "PRÉ-VENDA" label in DM Mono Bold uppercase letter-spacing +150, white text
 - Upper-middle 15-50%: photorealistic hero of {PRODUCT_HERO_VISUAL}, editorial bodegón style, 45% of image width, centered slightly left, soft key light from upper-left at 30 degrees with broad softbox quality, subtle drop shadow at 30 degrees, 20% opacity, 40px blur
-- Center 50-60%: product name "{PRODUCT_NAME}" in Playfair Display SemiBold OR Inter Black, dark graphite #1A1A1A on light background OR white on dark, large centered
-- Just below 60-68%: delivery line "ENTREGA A PARTIR DE {DELIVERY_DATE}" in DM Mono Bold uppercase, amber #D97706, with a thin right-arrow "→" between "ENTREGA" and date
+- Center 50-60%: product name "{PRODUCT_NAME}" in Playfair Display SemiBold OR Inter Black, dark graphite {BG_PRIMARY_2} on light background OR white on dark, large centered
+- Just below 60-68%: delivery line "ENTREGA A PARTIR DE {DELIVERY_DATE}" in DM Mono Bold uppercase, {ACCENT_3}, with a thin right-arrow "→" between "ENTREGA" and date
 - Middle-lower 68-82%: three stacked benefit lines with minimalist bullet marks, each in Inter Medium: "▸ {BENEFIT_1}", "▸ {BENEFIT_2}", "▸ {BENEFIT_3}"
 - Optional price block 82-88%: small "preço de pré-venda {PRE_ORDER_PRICE}" below benefits
-- Bottom 8%: solid rectangular CTA button in black #111111 OR bronze, white text "{CTA_TEXT}", clean typography
+- Bottom 8%: solid rectangular CTA button in {CTA_BG} OR bronze, white text "{CTA_TEXT}", clean typography
 - Very bottom strip: tiny mono text "{RESERVATION_COUNTER}" (e.g. "142 / 500 vagas restantes")
 
 STYLE:

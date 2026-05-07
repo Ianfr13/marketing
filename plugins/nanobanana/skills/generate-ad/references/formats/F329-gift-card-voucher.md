@@ -6,40 +6,109 @@ category: E-Commerce & DTC
 subcategory: Gifting & Vouchers
 industry: multi
 ad_type: static
-angles: [presente, gifting, ticket-valor, sazonalidade-festiva]
-funnel_stages: [tofu, mofu, bofu]
-audience_temp: [cold, warm, hot]
+angles:
+- presente
+- gifting
+- ticket-valor
+- sazonalidade-festiva
+funnel_stages:
+- tofu
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [gifting, dia-das-maes, natal, aniversario, b2b-incentivos]
-avoid_for: [urgencia-extrema, commodity-baixo-ticket]
-event_tags: [natal, dia-das-maes, dia-dos-pais, black-friday, casamento, aniversario]
-
+best_for:
+- gifting
+- dia-das-maes
+- natal
+- aniversario
+- b2b-incentivos
+avoid_for:
+- urgencia-extrema
+- commodity-baixo-ticket
+event_tags:
+- natal
+- dia-das-maes
+- dia-dos-pais
+- black-friday
+- casamento
+- aniversario
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_square, name: "Taboola Feed Square",    aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native 16:9 — vale-presente com preço explícito parece retail" }
-    - { id: taboola_midarticle,     reason: "Native — CTA forte quebra o tom editorial" }
-    - { id: yt_masthead,            reason: "16:9 não acomoda o vale-presente como hero vertical" }
-    - { id: gdn_leaderboard,        reason: "728x90 — vale não reduz com legibilidade do valor" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,       reason: "320x100 — mesma limitação" }
+  - id: taboola_feed_thumbnail
+    reason: Native 16:9 — vale-presente com preço explícito parece retail
+  - id: taboola_midarticle
+    reason: Native — CTA forte quebra o tom editorial
+  - id: yt_masthead
+    reason: 16:9 não acomoda o vale-presente como hero vertical
+  - id: gdn_leaderboard
+    reason: 728x90 — vale não reduz com legibilidade do valor
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — mesma limitação
+template_color_defaults:
+  TEXT_MUTED: '#C9A227'
+  TEXT_MUTED_2: '#8A6F17'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Gift Card / Voucher
@@ -102,7 +171,7 @@ Create a Gift Card Voucher ad in {ASPECT_RATIO} aspect ratio for {BRAND_NAME}, o
 COMPOSITION (horizontal festive layout):
 - Background: rich gradient from {PRIMARY_BG_HEX} to {SECONDARY_BG_HEX} with soft festive bokeh lights in upper corners, 4% grain, subtle {FESTIVE_PARTICLE_DESCRIPTION} floating across frame (e.g., falling snow, rose petals, confetti) at 30% blur simulating depth of field
 - Top 15% area: occasion tagline "{OCCASION_TAGLINE}" in Playfair Display Italic, {TAGLINE_COLOR_HEX}, centered
-- Center (60% width): hero gift card — credit-card-sized rectangle with metallic gold #C9A227 surface and darker gold #8A6F17 trace, embossed brand name "{BRAND_NAME}" in Playfair Display Black top-left, massive value "{VOUCHER_VALUE}" in Anton ultra-bold white centered on the card (occupying 45% of card height), small text "VALE-PRESENTE" below in Montserrat SemiBold white, validity line "{VALIDITY_TEXT}" bottom-right in small caps white 70% opacity, specular highlight on top-left edge simulating metal foil reflection, card rotated 10 degrees Y-axis, drop shadow at 135 degrees 25px blur 35% opacity
+- Center (60% width): hero gift card — credit-card-sized rectangle with metallic {TEXT_MUTED} surface and darker {TEXT_MUTED_2} trace, embossed brand name "{BRAND_NAME}" in Playfair Display Black top-left, massive value "{VOUCHER_VALUE}" in Anton ultra-bold white centered on the card (occupying 45% of card height), small text "VALE-PRESENTE" below in Montserrat SemiBold white, validity line "{VALIDITY_TEXT}" bottom-right in small caps white 70% opacity, specular highlight on top-left edge simulating metal foil reflection, card rotated 10 degrees Y-axis, drop shadow at 135 degrees 25px blur 35% opacity
 - Center-right: vertical list of 3 feature rows "{FEATURE_1}", "{FEATURE_2}", "{FEATURE_3}" in Inter SemiBold white with minimal icons
 - Bottom: rectangular CTA button in {CTA_COLOR} with {CTA_TEXT_COLOR} bold text "{CTA_TEXT}"
 - Below CTA: microcopy "{LEGAL_MICROCOPY}" in 9pt {MICROCOPY_COLOR}

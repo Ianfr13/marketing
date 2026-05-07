@@ -6,40 +6,101 @@ category: E-Commerce & DTC
 subcategory: Risk Reversal
 industry: multi
 ad_type: static
-angles: [reversao-risco, confianca, garantia, objecao-quebrada]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- reversao-risco
+- confianca
+- garantia
+- objecao-quebrada
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, quebra-objecao, first-purchase, high-ticket]
-avoid_for: [impulse-commerce-baixo-ticket, premium-luxo-absoluto]
-event_tags: [lancamento, first-purchase-push]
-
+best_for:
+- conversao-direta
+- quebra-objecao
+- first-purchase
+- high-ticket
+avoid_for:
+- impulse-commerce-baixo-ticket
+- premium-luxo-absoluto
+event_tags:
+- lancamento
+- first-purchase-push
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_square, name: "Taboola Feed Square",    aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — selo grande viola tom editorial nativo" }
-    - { id: taboola_midarticle,     reason: "Native — visual de garantia parece retail, não content" }
-    - { id: yt_masthead,            reason: "16:9 não acomoda o selo circular como hero" }
-    - { id: gdn_leaderboard,        reason: "728x90 — selo não reduz mantendo legibilidade dos termos" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para garantia + produto" }
-    - { id: gdn_large_mobile,       reason: "320x100 — mesma limitação" }
-    - { id: fb_right_column,        reason: "Low-res desktop — número de dias na garantia fica borrado" }
+  - id: taboola_feed_thumbnail
+    reason: Native — selo grande viola tom editorial nativo
+  - id: taboola_midarticle
+    reason: Native — visual de garantia parece retail, não content
+  - id: yt_masthead
+    reason: 16:9 não acomoda o selo circular como hero
+  - id: gdn_leaderboard
+    reason: 728x90 — selo não reduz mantendo legibilidade dos termos
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para garantia + produto
+  - id: gdn_large_mobile
+    reason: 320x100 — mesma limitação
+  - id: fb_right_column
+    reason: Low-res desktop — número de dias na garantia fica borrado
+template_color_defaults:
+  BG_PRIMARY: '#F5F1E8'
+  TEXT_PRIMARY: '#1A1A2E'
+  TEXT_PRIMARY_2: '#16A34A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Warranty / Guarantee Card
@@ -101,9 +162,9 @@ Anúncio estático centrado em selo de garantia ou promessa de devolução — r
 Create a Warranty Guarantee Card ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal document-style layout):
-- Background: warm beige #F5F1E8 paper texture with subtle 4% kraft grain and soft vignette to darker corners
-- Top-center: headline "{HEADLINE}" in deep navy #1A1A2E, Montserrat Black uppercase
-- Center-left (45% width): large circular guarantee seal — emerald green #16A34A base with darker ring, embossed relief, massive number "{WARRANTY_DAYS}" in white ultra-bold condensed (Anton style) occupying 40% of seal diameter, word "DIAS" below in smaller bold, orbital text around outer ring reads "{SEAL_ORBITAL_TEXT}" in white Playfair Display, seal drop shadow at 135 degrees 12px blur 25% opacity
+- Background: {BG_PRIMARY} paper texture with subtle 4% kraft grain and soft vignette to darker corners
+- Top-center: headline "{HEADLINE}" in {TEXT_PRIMARY}, Montserrat Black uppercase
+- Center-left (45% width): large circular guarantee seal — emerald {TEXT_PRIMARY_2} base with darker ring, embossed relief, massive number "{WARRANTY_DAYS}" in white ultra-bold condensed (Anton style) occupying 40% of seal diameter, word "DIAS" below in smaller bold, orbital text around outer ring reads "{SEAL_ORBITAL_TEXT}" in white Playfair Display, seal drop shadow at 135 degrees 12px blur 25% opacity
 - Center-right: photorealistic hero of {PRODUCT_HERO_VISUAL} with soft key light from top-right at 45 degrees, clean studio rendering, subtle drop shadow beneath at 45 degrees 20px blur 30% opacity, a thin connecting line or tie graphic from seal to product
 - Mid-bottom: three horizontal bullet items with minimal line icons: "{BULLET_1}", "{BULLET_2}", "{BULLET_3}", each icon in dark navy, text in Inter Regular 14pt
 - Bottom center: rectangular CTA button in {CTA_COLOR} with white bold text "{CTA_TEXT}"

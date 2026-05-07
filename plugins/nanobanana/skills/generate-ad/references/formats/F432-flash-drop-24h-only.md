@@ -6,42 +6,118 @@ category: Launches & Crowdfunding
 subcategory: Time-Gated Launch
 industry: multi
 ad_type: static
-angles: [urgencia, fomo, escassez-temporal, exclusividade]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- urgencia
+- fomo
+- escassez-temporal
+- exclusividade
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, flash-sale, retargeting, drop-launch]
-avoid_for: [cold-audience, b2b-enterprise, premium-luxo, brand-awareness]
-event_tags: [drop, flash-sale, 24h, limited-launch]
-
+best_for:
+- conversao-direta
+- flash-sale
+- retargeting
+- drop-launch
+avoid_for:
+- cold-audience
+- b2b-enterprise
+- premium-luxo
+- brand-awareness
+event_tags:
+- drop
+- flash-sale
+- 24h
+- limited-launch
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920", recommended: true }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+    recommended: true
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — urgência aggressive viola diretriz editorial" }
-    - { id: taboola_feed_square,    reason: "Native — countdown parece retail, não native" }
-    - { id: taboola_midarticle,     reason: "Native — timer visual viola diretriz" }
-    - { id: yt_masthead,            reason: "16:9 wide quebra hierarquia do timer dominante" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para timer + produto + CTA" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res perde legibilidade do timer grande" }
+  - id: taboola_feed_thumbnail
+    reason: Native — urgência aggressive viola diretriz editorial
+  - id: taboola_feed_square
+    reason: Native — countdown parece retail, não native
+  - id: taboola_midarticle
+    reason: Native — timer visual viola diretriz
+  - id: yt_masthead
+    reason: 16:9 wide quebra hierarquia do timer dominante
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para timer + produto + CTA
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res perde legibilidade do timer grande
+template_color_defaults:
+  BG_PRIMARY: '#0A0A0A'
+  BG_SECONDARY: '#1E1B4B'
+  ACCENT: '#DC2626'
+  ACCENT_2: '#FFE600'
+  TEXT_PRIMARY: '#FFFFFF'
+  TEXT_PRIMARY_2: '#FFE600'
+  ACCENT_3: '#8BB8FF'
+  ACCENT_4: '#D1D5DB'
+  CTA_BG: '#FFE600'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Flash Drop / 24h Only
@@ -100,12 +176,12 @@ Anúncio estático de lançamento relâmpago com janela temporal explícita (24h
 Create a high-impact Flash Drop launch ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}, with the visual language of a premium sneaker drop event.
 
 COMPOSITION (horizontal layout):
-- Background: deep black #0A0A0A with a subtle radial gradient brightening the center by 2%, with fine 5% film grain, optional soft bokeh of deep-purple #1E1B4B light points in far background
-- Top 10%: thin horizontal red #DC2626 or yellow #FFE600 bar with "FLASH DROP" label in white Inter Black uppercase letter-spacing +200
-- Upper-middle 15-45%: massive "{TIMER_TEXT}" (e.g. "24H ONLY", "48H DROP", "UNTIL MIDNIGHT") in ultra-bold mono-spaced sans-serif (Space Grotesk Black style), bright white #FFFFFF or neon yellow #FFE600, occupying 35% of image height, centered, solid flat color, zero text shadow
-- Center-lower 45-75%: photorealistic hero of {PRODUCT_HERO_VISUAL} floating on black, lit by cool bluish key light #8BB8FF from upper-left at 45 degrees, subtle purple rim light on the right edge, hard drop shadow beneath at 60 degrees, 50% opacity, 15px blur
-- Just below product: small label "{DATE_WINDOW}" in DM Mono Medium, light gray #D1D5DB
-- Bottom 15%: solid rectangular CTA button in bright yellow #FFE600 or neon red with dark text "{CTA_TEXT}", clean typography, no icons inside button
+- Background: {BG_PRIMARY} with a subtle radial gradient brightening the center by 2%, with fine 5% film grain, optional soft bokeh of {BG_SECONDARY} light points in far background
+- Top 10%: thin horizontal {ACCENT} or {ACCENT_2} bar with "FLASH DROP" label in white Inter Black uppercase letter-spacing +200
+- Upper-middle 15-45%: massive "{TIMER_TEXT}" (e.g. "24H ONLY", "48H DROP", "UNTIL MIDNIGHT") in ultra-bold mono-spaced sans-serif (Space Grotesk Black style), {TEXT_PRIMARY} or neon {TEXT_PRIMARY_2}, occupying 35% of image height, centered, solid flat color, zero text shadow
+- Center-lower 45-75%: photorealistic hero of {PRODUCT_HERO_VISUAL} floating on black, lit by cool bluish key {ACCENT_3} from upper-left at 45 degrees, subtle purple rim light on the right edge, hard drop shadow beneath at 60 degrees, 50% opacity, 15px blur
+- Just below product: small label "{DATE_WINDOW}" in DM Mono Medium, {ACCENT_4}
+- Bottom 15%: solid rectangular CTA button in {CTA_BG} or neon red with dark text "{CTA_TEXT}", clean typography, no icons inside button
 - Very bottom strip: "{SCARCITY_LINE}" in small white Inter Medium
 
 STYLE:

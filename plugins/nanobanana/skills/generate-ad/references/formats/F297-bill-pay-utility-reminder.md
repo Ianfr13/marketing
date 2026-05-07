@@ -6,37 +6,94 @@ category: Finance
 subcategory: Fintech & Bill Pay
 industry: finance
 ad_type: static
-angles: [utilidade, conveniencia, cashback, economia]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- utilidade
+- conveniencia
+- cashback
+- economia
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, app-install, conversao-direta]
-avoid_for: [premium-luxo, b2b-enterprise, brand-awareness]
-event_tags: [monthly-bills, tax-season]
-
+best_for:
+- lead-gen
+- app-install
+- conversao-direta
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- brand-awareness
+event_tags:
+- monthly-bills
+- tax-season
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — aparência de promo viola diretriz editorial" }
-    - { id: taboola_midarticle,     reason: "Native — CTA de botão reprova no formato" }
-    - { id: yt_masthead,            reason: "16:9 quebra hierarquia vertical do ícone-de-conta" }
-    - { id: gdn_leaderboard,        reason: "728x90 estreito para ícone+valor+CTA" }
-    - { id: gdn_mobile_banner,      reason: "320x50 sem espaço para hierarquia de valor" }
+  - id: taboola_feed_thumbnail
+    reason: Native — aparência de promo viola diretriz editorial
+  - id: taboola_midarticle
+    reason: Native — CTA de botão reprova no formato
+  - id: yt_masthead
+    reason: 16:9 quebra hierarquia vertical do ícone-de-conta
+  - id: gdn_leaderboard
+    reason: 728x90 estreito para ícone+valor+CTA
+  - id: gdn_mobile_banner
+    reason: 320x50 sem espaço para hierarquia de valor
+template_color_defaults:
+  BG_PRIMARY: '#1A1A2E'
+  BG_SECONDARY: '#0F3460'
+  ACCENT: '#22C55E'
+  CTA_BG: '#E94560'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Bill Pay / Utility Reminder
@@ -94,12 +151,12 @@ Anúncio estático que lembra o usuário de pagar contas recorrentes (luz, água
 Create a fintech bill-pay reminder ad in {ASPECT_RATIO} aspect ratio for {APP_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: deep navy blue gradient from #1A1A2E to #0F3460, subtle 1px grid line texture at 5% opacity, 3% film grain
+- Background: deep navy blue gradient from {BG_PRIMARY} to {BG_SECONDARY}, subtle 1px grid line texture at 5% opacity, 3% film grain
 - Top-left quadrant: headline "{HEADLINE}" in white Montserrat Bold uppercase, 2 lines max, aligned left
 - Center-left band: row of 4 flat-design bill icons (lightbulb, water drop, wifi symbol, phone), white line-art on navy, evenly spaced, 80px each
-- Center-right: massive cashback value "{CURRENCY_SYMBOL}{CASHBACK_VALUE}" in bright green #22C55E ultra-bold Anton style, with subtle green glow, small curved arrow icon pointing upward beside the number
+- Center-right: massive cashback value "{CURRENCY_SYMBOL}{CASHBACK_VALUE}" in {ACCENT} ultra-bold Anton style, with subtle green glow, small curved arrow icon pointing upward beside the number
 - Sub-label under value: "de volta" or "{CASHBACK_LABEL}" in white semi-bold smaller text
-- Bottom strip (20% height): full-width coral pink #E94560 CTA button with white bold text "{CTA_TEXT}", clean typography, no icon inside
+- Bottom strip (20% height): full-width {CTA_BG} CTA button with white bold text "{CTA_TEXT}", clean typography, no icon inside
 - Below CTA in small grey text: "{APP_NAME} - {STORE_TAG}"
 
 STYLE:

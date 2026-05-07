@@ -6,43 +6,122 @@ category: E-Commerce & DTC
 subcategory: Pricing & Anchor
 industry: multi
 ad_type: static
-angles: [ancoragem-preco, comparison, value-framing, conversao]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- ancoragem-preco
+- comparison
+- value-framing
+- conversao
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, price-comparison, retargeting, match-concorrente]
-avoid_for: [premium-luxo, cold-audience, brand-awareness]
-event_tags: [black-friday, cyber-monday, match-price, annual-sale]
-
+best_for:
+- conversao-direta
+- price-comparison
+- retargeting
+- match-concorrente
+avoid_for:
+- premium-luxo
+- cold-audience
+- brand-awareness
+event_tags:
+- black-friday
+- cyber-monday
+- match-price
+- annual-sale
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
-    - { id: gdn_billboard,       name: "GDN Billboard",          aspect: "970x250", pixels: "970x250" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
+  - id: gdn_billboard
+    name: GDN Billboard
+    aspect: 970x250
+    pixels: 970x250
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — comparação de preços viola editorial" }
-    - { id: taboola_feed_square,    reason: "Native — visual de competição de preço parece retail" }
-    - { id: taboola_midarticle,     reason: "Native — hierarquia de preço riscado fora do contexto" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem altura para 2 preços comparados + produto" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — comparação de preço ilegível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res desktop — preços pequenos perdem legibilidade" }
+  - id: taboola_feed_thumbnail
+    reason: Native — comparação de preços viola editorial
+  - id: taboola_feed_square
+    reason: Native — visual de competição de preço parece retail
+  - id: taboola_midarticle
+    reason: Native — hierarquia de preço riscado fora do contexto
+  - id: gdn_leaderboard
+    reason: 728x90 — sem altura para 2 preços comparados + produto
+  - id: gdn_mobile_banner
+    reason: 320x50 — comparação de preço ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res desktop — preços pequenos perdem legibilidade
+template_color_defaults:
+  BG_PRIMARY: '#E5E7EB'
+  BG_SECONDARY: '#FACC15'
+  TEXT_PRIMARY: '#0A0A0A'
+  ACCENT: '#6B7280'
+  TEXT_MUTED: '#6B7280'
+  ACCENT_2: '#0A0A0A'
+  BADGE_BG: '#10B981'
+  BADGE_TEXT: '#FFFFFF'
+  CTA_BG: '#2563EB'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Compare-at-Price / MSRP Anchor
@@ -107,17 +186,17 @@ Anúncio estático que compara explicitamente o preço "no mercado" (MSRP, conco
 Create a clean Compare-at-Price anchor ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: vertical split in two equal columns. Left column solid cool gray #E5E7EB, right column solid bright yellow #FACC15. Subtle 2px vertical divider between them, or soft gradient shadow to separate visually. Add 3% noise overlay to prevent banding
-- Top center (spanning both columns): bold uppercase headline "{HEADLINE}" in dark #0A0A0A, Montserrat Bold style, 2 lines maximum
+- Background: vertical split in two equal columns. Left column {BG_PRIMARY}, right column {BG_SECONDARY}. Subtle 2px vertical divider between them, or soft gradient shadow to separate visually. Add 3% noise overlay to prevent banding
+- Top center (spanning both columns): bold uppercase headline "{HEADLINE}" in {TEXT_PRIMARY}, Montserrat Bold style, 2 lines maximum
 - Left column (gray side, labeled MSRP):
-  - Small uppercase label "MSRP / MERCADO" at top in Inter SemiBold medium gray #6B7280
-  - Large strikethrough price "{CURRENCY_SYMBOL}{MSRP_PRICE}" in Montserrat Bold gray #6B7280 with bold diagonal strike line
+ - Small uppercase label "MSRP / MERCADO" at top in Inter SemiBold {ACCENT}
+ - Large strikethrough price "{CURRENCY_SYMBOL}{MSRP_PRICE}" in Montserrat Bold {TEXT_MUTED} with bold diagonal strike line
 - Right column (yellow side, labeled here):
-  - Small uppercase label "{STORE_LABEL}" at top in Inter SemiBold dark #0A0A0A
-  - Massive "{CURRENCY_SYMBOL}{OUR_PRICE}" in Montserrat Black ultra-bold dark #0A0A0A, occupying 30% of column height
+ - Small uppercase label "{STORE_LABEL}" at top in Inter SemiBold {ACCENT_2}
+ - Massive "{CURRENCY_SYMBOL}{OUR_PRICE}" in Montserrat Black ultra-bold {TEXT_PRIMARY}, occupying 30% of column height
 - Center of image: photorealistic hero shot of {PRODUCT_HERO_VISUAL} positioned to slightly overlap both columns (product crosses the divider), studio lighting with soft key light from top-left at 45 degrees, subtle drop shadow beneath at 45 degrees 22% opacity 16px blur
-- Top-right floating badge: circular green #10B981 badge with white bold text "ECONOMIZE {CURRENCY_SYMBOL}{SAVINGS}", rotated -8 degrees
-- Bottom center: rectangular CTA button in dark blue #2563EB (or black) with white uppercase bold text "{CTA_TEXT}", clean typography
+- Top-right floating badge: circular {BADGE_BG} badge with {BADGE_TEXT} bold text "ECONOMIZE {CURRENCY_SYMBOL}{SAVINGS}", rotated -8 degrees
+- Bottom center: rectangular CTA button in {CTA_BG} (or black) with white uppercase bold text "{CTA_TEXT}", clean typography
 - Optional micro-badge bottom corner: "{TRUST_MICRO}" in tiny gray text
 
 STYLE:

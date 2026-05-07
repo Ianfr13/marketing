@@ -6,40 +6,104 @@ category: Local Services
 subcategory: Proof of Craftsmanship
 industry: multi
 ad_type: static
-angles: [autoridade-execucao, prova-visual, curadoria, craftsmanship]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- autoridade-execucao
+- prova-visual
+- curadoria
+- craftsmanship
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [brand-awareness, trust-building, creative-services, reform-contractor]
-avoid_for: [flash-sale, price-driven, cold-audience-direct-response]
+best_for:
+- brand-awareness
+- trust-building
+- creative-services
+- reform-contractor
+avoid_for:
+- flash-sale
+- price-driven
+- cold-audience-direct-response
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed",        aspect: "1:1",  pixels: "1080x1080" }
-    - { id: taboola_midarticle,    name: "Taboola Mid-article",  aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_midarticle
+    name: Taboola Mid-article
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: yt_masthead,            reason: "16:9 — grid 2x2 quebra em wide; usar variação 16:9 específica" }
-    - { id: gdn_leaderboard,        reason: "728x90 — múltiplas fotos ficam ilegíveis" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — detalhes dos trabalhos perdem" }
+  - id: yt_masthead
+    reason: 16:9 — grid 2x2 quebra em wide; usar variação 16:9 específica
+  - id: gdn_leaderboard
+    reason: 728x90 — múltiplas fotos ficam ilegíveis
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — detalhes dos trabalhos perdem
+template_color_defaults:
+  BG_PRIMARY: '#FAFAF8'
+  BG_SECONDARY: '#0A0A0A'
+  BG_PRIMARY_2: '#111827'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Portfolio / Past Work Gallery
@@ -101,8 +165,8 @@ Anúncio estático que apresenta grid curado de 3-6 trabalhos anteriores: obras 
 Create a curated portfolio gallery static ad in {ASPECT_RATIO} aspect ratio for {BUSINESS_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: clean neutral {BG_COLOR} (default off-white #FAFAF8 or premium black #0A0A0A) with 40-60px margin around the grid simulating gallery passe-partout, subtle 3% paper texture
-- Top-center (8-15% height): headline "{HEADLINE}" in serif typography (Playfair Display Bold) at dark gray #111827 or white if dark background, max 2 lines, elegant editorial feel
+- Background: clean neutral {BG_COLOR} (default {BG_PRIMARY} or premium {BG_SECONDARY}) with 40-60px margin around the grid simulating gallery passe-partout, subtle 3% paper texture
+- Top-center (8-15% height): headline "{HEADLINE}" in serif typography (Playfair Display Bold) at {BG_PRIMARY_2} or white if dark background, max 2 lines, elegant editorial feel
 - Main middle grid area (18-75%): {GRID_CONFIG} grid of portfolio images
   For "2x2": 4 images in 2 rows 2 columns, each image 45% × 30% of frame, separated by 4px thin lines
   For "2x3": 6 images, each 30% × 22%, same spacing

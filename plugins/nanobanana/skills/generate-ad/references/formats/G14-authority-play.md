@@ -6,41 +6,112 @@ category: E-Commerce & DTC
 subcategory: Trust & Credibility
 industry: multi
 ad_type: dtc-creative
-angles: [trust-authority, brand-building, founder-story, credentials]
-funnel_stages: [mofu, bofu]
-audience_temp: [cold, warm]
+angles:
+- trust-authority
+- brand-building
+- founder-story
+- credentials
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
 complexity: 4
 text_heavy: true
 generation_steps: 1
-best_for: [trust-building, nova-marca, objecao-de-autoridade, category-leader]
-avoid_for: [flash-sale, urgencia-pura, comedic-brands]
-event_tags: [launch, pr-moment, retail-expansion]
-
+best_for:
+- trust-building
+- nova-marca
+- objecao-de-autoridade
+- category-leader
+avoid_for:
+- flash-sale
+- urgencia-pura
+- comedic-brands
+event_tags:
+- launch
+- pr-moment
+- retail-expansion
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: editorial }
-  "4:5":  { pixels: "1080x1350", layout: editorial, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: portrait-stack }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: editorial
+  '4:5':
+    pixels: 1080x1350
+    layout: editorial
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: portrait-stack
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumb",  aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_midarticle,  name: "Taboola Mid-Article",    aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
-    - { id: gdn_billboard,       name: "GDN Billboard",          aspect: "97:25", pixels: "970x250" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumb
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_midarticle
+    name: Taboola Mid-Article
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
+  - id: gdn_billboard
+    name: GDN Billboard
+    aspect: '97:25'
+    pixels: 970x250
   unsupported:
-    - { id: ig_reels_cover,      reason: "9:16 — formato editorial perde densidade de credenciais" }
-    - { id: gdn_leaderboard,     reason: "728x90 — sem espaço para foto fundador + badges" }
-    - { id: gdn_mobile_banner,   reason: "320x50 — ilegível" }
-    - { id: gdn_large_mobile,    reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,     reason: "Low-res desktop — foto de autoridade fica borrada" }
+  - id: ig_reels_cover
+    reason: 9:16 — formato editorial perde densidade de credenciais
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para foto fundador + badges
+  - id: gdn_mobile_banner
+    reason: 320x50 — ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res desktop — foto de autoridade fica borrada
+template_color_defaults:
+  BG_PRIMARY: '#F3EFE8'
+  BADGE_BG: '#1A1A1A'
+  BADGE_BG_2: '#C9A96E'
+  ACCENT: '#C9A96E'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Authority Play
@@ -109,11 +180,11 @@ Anúncio editorial-documental que estabelece autoridade da marca via foto do fun
 Create a premium editorial Authority Play ad in {ASPECT_RATIO} aspect ratio for {BRAND_NAME}.
 
 COMPOSITION (editorial magazine layout, split left-right):
-- Background: warm off-white paper texture #F3EFE8 with subtle 3% film grain, Monocle-magazine editorial feel
+- Background: warm off-white paper texture {BG_PRIMARY} with subtle 3% film grain, Monocle-magazine editorial feel
 - Left 45% of frame: large vertical portrait of {FOUNDER_PERSONA} photographed in editorial style — key light at 45 degrees from left, soft fill light, subtle rim light on shoulder, shallow depth of field, background softly blurred, the subject is {FOUNDER_ACTIVITY} (e.g. holding the product, in their lab, at their workshop), color grading is slightly desaturated editorial, natural skin tones, looking directly at camera or three-quarter angle, confident-but-approachable expression
 - Right 55% of frame, vertical text block with generous margins:
-  * Top small caps tag "{CREDENTIAL_TAG}" in Inter SemiBold with 150 tracking, dark charcoal #1A1A1A
-  * A thin horizontal gold rule #C9A96E below the tag
+  * Top small caps tag "{CREDENTIAL_TAG}" in Inter SemiBold with 150 tracking, dark charcoal {BADGE_BG}
+  * A thin horizontal gold rule {BADGE_BG_2} below the tag
   * Main headline "{HEADLINE}" in a bold editorial serif (Canela Bold / GT Sectra style), 2-3 lines, solid flat charcoal, left-aligned
   * Body paragraph 3-4 short lines in Inter Regular explaining the {FOUNDER_STORY} and credentials
   * Attribution line: "{FOUNDER_NAME}, {FOUNDER_TITLE}" in Inter Medium italic, small
@@ -127,7 +198,7 @@ COMPOSITION (editorial magazine layout, split left-right):
 STYLE:
 - Editorial magazine polish, like a feature spread in Monocle, The New York Times Style, or Kinfolk
 - All text solid flat colors with correct spelling mandatory, no text gradients
-- The only saturated accent is the gold brand rule (#C9A96E) — everything else is sober
+- The only saturated accent is the gold brand rule ({ACCENT}) — everything else is sober
 - The founder photo has genuine photographic depth (real lens bokeh, real light) while text is flat typography
 - Scroll-stopping through authority and quiet confidence, not aggression
 - Feels like journalism, not advertising

@@ -6,39 +6,105 @@ category: Product Launch
 subcategory: Launch Urgency
 industry: multi
 ad_type: static
-angles: [urgencia, escassez-temporal, fomo, lancamento]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- urgencia
+- escassez-temporal
+- fomo
+- lancamento
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, pre-lancamento-final, flash-drop, ultima-chance]
-avoid_for: [cold-audience, premium-luxo, b2b-enterprise, brand-awareness]
-event_tags: [launch-day, drop-day, flash-sale, black-friday-countdown]
-
+best_for:
+- conversao-direta
+- pre-lancamento-final
+- flash-drop
+- ultima-chance
+avoid_for:
+- cold-audience
+- premium-luxo
+- b2b-enterprise
+- brand-awareness
+event_tags:
+- launch-day
+- drop-day
+- flash-sale
+- black-friday-countdown
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — contador agressivo viola editorial" }
-    - { id: taboola_midarticle,     reason: "Native — urgência cronometrada reprovada" }
-    - { id: gdn_leaderboard,        reason: "728x90 não comporta 4 caixas do timer" }
-    - { id: gdn_mobile_banner,      reason: "320x50 sem espaço para DD HH MM SS" }
-    - { id: fb_right_column,        reason: "Low-res apaga os números do contador" }
+  - id: taboola_feed_thumbnail
+    reason: Native — contador agressivo viola editorial
+  - id: taboola_midarticle
+    reason: Native — urgência cronometrada reprovada
+  - id: gdn_leaderboard
+    reason: 728x90 não comporta 4 caixas do timer
+  - id: gdn_mobile_banner
+    reason: 320x50 sem espaço para DD HH MM SS
+  - id: fb_right_column
+    reason: Low-res apaga os números do contador
+template_color_defaults:
+  BG_PRIMARY: '#0A0A0A'
+  TEXT_PRIMARY: '#FFFFFF'
+  BORDER: '#0A0A0A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Countdown / Launch Timer
@@ -99,9 +165,9 @@ Anúncio estático que simula um contador regressivo estático (DIAS : HORAS : M
 Create a high-urgency countdown timer ad in {ASPECT_RATIO} aspect ratio for {BRAND_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: deep black #0A0A0A with 6% subtle grain, faint radial gradient from center, very subtle horizontal scan lines at 2% opacity for cinematic display feel
-- Top 15%: headline "{HEADLINE_PT}" (e.g., "LANÇAMENTO EM" or "ÚLTIMAS HORAS DE OFERTA") in pure white #FFFFFF, Montserrat Black uppercase, 1-2 lines, centered
-- Center 40%: four countdown boxes displayed in a row: {TIMER_DAYS}, {TIMER_HOURS}, {TIMER_MINUTES}, {TIMER_SECONDS} — each box is solid black #0A0A0A with 2px glowing neon border in {ACCENT_COLOR}, displaying massive white numerals in Roboto Mono Bold, separated by ":" in accent color, soft outer glow (20px blur at 50% accent opacity)
+- Background: {BG_PRIMARY} with 6% subtle grain, faint radial gradient from center, very subtle horizontal scan lines at 2% opacity for cinematic display feel
+- Top 15%: headline "{HEADLINE_PT}" (e.g., "LANÇAMENTO EM" or "ÚLTIMAS HORAS DE OFERTA") in {TEXT_PRIMARY}, Montserrat Black uppercase, 1-2 lines, centered
+- Center 40%: four countdown boxes displayed in a row: {TIMER_DAYS}, {TIMER_HOURS}, {TIMER_MINUTES}, {TIMER_SECONDS} — each box is {BORDER} with 2px glowing neon border in {ACCENT_COLOR}, displaying massive white numerals in Roboto Mono Bold, separated by ":" in accent color, soft outer glow (20px blur at 50% accent opacity)
 - Just below each box: small label "DIAS", "HORAS", "MIN", "SEG" in Inter SemiBold uppercase at 60% white opacity
 - Lower-middle (70-80%): subheadline "{SUBHEADLINE_PT}" (e.g., "30% OFF SOMENTE NO AO VIVO") in white Montserrat Bold, centered
 - Bottom 12%: solid rectangular CTA button filled with {ACCENT_COLOR}, white bold text "{CTA_TEXT}" in Montserrat Bold uppercase, slight glow beneath

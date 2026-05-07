@@ -6,37 +6,82 @@ category: E-Commerce & DTC
 subcategory: Brand Storytelling Carousel
 industry: multi
 ad_type: carousel
-angles: [bastidores, transparencia, humanizacao, autenticidade, marca-pessoa]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- bastidores
+- transparencia
+- humanizacao
+- autenticidade
+- marca-pessoa
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: false
 generation_steps: 1
-best_for: [brand-awareness, engajamento, conexao-emocional, seguidores]
-avoid_for: [flash-sale, bofu-duro, liquidacao, performance-direta]
+best_for:
+- brand-awareness
+- engajamento
+- conexao-emocional
+- seguidores
+avoid_for:
+- flash-sale
+- bofu-duro
+- liquidacao
+- performance-direta
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed, name: "Instagram Feed", aspect: "4:5", pixels: "1080x1350", recommended: true }
-    - { id: fb_feed, name: "Facebook Feed", aspect: "4:5", pixels: "1080x1350" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
   unsupported:
-    - { id: ig_stories,         reason: "Carousel nativo não existe em Stories" }
-    - { id: ig_reels_cover,     reason: "Reels é vídeo — virar Reel BTS" }
-    - { id: fb_stories,         reason: "Idem IG Stories" }
-    - { id: ig_explore,         reason: "Explore prioriza imagem única e Reels" }
-    - { id: fb_marketplace,     reason: "Marketplace aceita apenas imagem única" }
-    - { id: yt_shorts_cover,    reason: "Shorts é vídeo vertical" }
-    - { id: yt_masthead,        reason: "Formato 16:9 não comporta sequência" }
-    - { id: taboola_feed_thumbnail, reason: "Native single-image" }
-    - { id: gdn_leaderboard,    reason: "Banners estáticos" }
-    - { id: gdn_mobile_banner,  reason: "Idem GDN" }
+  - id: ig_stories
+    reason: Carousel nativo não existe em Stories
+  - id: ig_reels_cover
+    reason: Reels é vídeo — virar Reel BTS
+  - id: fb_stories
+    reason: Idem IG Stories
+  - id: ig_explore
+    reason: Explore prioriza imagem única e Reels
+  - id: fb_marketplace
+    reason: Marketplace aceita apenas imagem única
+  - id: yt_shorts_cover
+    reason: Shorts é vídeo vertical
+  - id: yt_masthead
+    reason: Formato 16:9 não comporta sequência
+  - id: taboola_feed_thumbnail
+    reason: Native single-image
+  - id: gdn_leaderboard
+    reason: Banners estáticos
+  - id: gdn_mobile_banner
+    reason: Idem GDN
+template_color_defaults:
+  BG_PRIMARY: '#F5EFE4'
+  TEXT_PRIMARY: '#2C2C2C'
 ---
 
 # Behind the Scenes / BTS
@@ -119,8 +164,8 @@ Slide CTA (7): polaroid final menor no topo + heading curto + CTA discreto em ba
 Create slide 1 of {TOTAL_SLIDES} for a Behind the Scenes carousel in {ASPECT_RATIO} aspect ratio.
 
 COMPOSITION:
-- Full-bleed background: warm cream #F5EFE4 with 5% paper grain texture
-- Top-center: title "NOS BASTIDORES DA {BRAND_NAME}" in Playfair Display Italic 54pt charcoal #2C2C2C, max 3 lines
+- Full-bleed background: {BG_PRIMARY} with 5% paper grain texture
+- Top-center: title "NOS BASTIDORES DA {BRAND_NAME}" in Playfair Display Italic 54pt charcoal {TEXT_PRIMARY}, max 3 lines
 - Center: large polaroid mockup, 4-degree tilt right, white border 60px, soft shadow 10px offset 14px blur 22% opacity — polaroid shows "{HERO_PHOTO_DESCRIPTION}", natural window light, honest expression, slight film grain
 - Below polaroid: handwritten caption "{CAPE_CAPTION}" in Caveat Regular 32pt charcoal
 - Bottom-right of polaroid: small "{MONTH_YEAR}" in handwritten Caveat 20pt charcoal

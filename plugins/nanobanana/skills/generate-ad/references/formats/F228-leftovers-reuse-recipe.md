@@ -6,41 +6,109 @@ category: Food & Beverage
 subcategory: Recipe Inspiration / Reuse
 industry: food
 ad_type: static
-angles: [educacao, engajamento, economia, sustentabilidade]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- educacao
+- engajamento
+- economia
+- sustentabilidade
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [brand-awareness, engajamento, lead-gen, educacional]
-avoid_for: [bofu-urgente, liquidacao, b2b-enterprise]
-event_tags: [monday-reset, post-holiday, sustainability-week]
-
+best_for:
+- brand-awareness
+- engajamento
+- lead-gen
+- educacional
+avoid_for:
+- bofu-urgente
+- liquidacao
+- b2b-enterprise
+event_tags:
+- monday-reset
+- post-holiday
+- sustainability-week
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — receita com CTA brand é promocional" }
-    - { id: taboola_feed_square,    reason: "Native — passo-a-passo visual parece infográfico comercial" }
-    - { id: taboola_midarticle,     reason: "Native — precisa ficar como conteúdo editorial, não ad" }
-    - { id: yt_masthead,            reason: "Stack vertical de ingredientes + steps não funciona em 16:9" }
-    - { id: gdn_leaderboard,        reason: "728x90 — receita ilegível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop — steps ilegíveis" }
+  - id: taboola_feed_thumbnail
+    reason: Native — receita com CTA brand é promocional
+  - id: taboola_feed_square
+    reason: Native — passo-a-passo visual parece infográfico comercial
+  - id: taboola_midarticle
+    reason: Native — precisa ficar como conteúdo editorial, não ad
+  - id: yt_masthead
+    reason: Stack vertical de ingredientes + steps não funciona em 16:9
+  - id: gdn_leaderboard
+    reason: 728x90 — receita ilegível
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — steps ilegíveis
+template_color_defaults:
+  BG_PRIMARY: '#F5EFE6'
+  BADGE_BG: '#3E2723'
+  ACCENT: '#E63946'
+  ACCENT_2: '#F59E0B'
+  ACCENT_3: '#10B981'
+  ACCENT_4: '#2563EB'
+  CTA_BG: '#0A0A0A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Leftovers / Reuse Recipe
@@ -106,12 +174,12 @@ Anúncio estático com receita rápida (3-4 passos) reaproveitando sobras ou ing
 Create an editorial Leftovers / Reuse Recipe ad in {ASPECT_RATIO} aspect ratio for {BRAND_NAME}.
 
 COMPOSITION (recipe-card layout):
-- Background: light beige #F5EFE6 or kraft paper {BG_COLOR} with 5% paper texture, subtle hand-drawn doodle accents at 15% opacity (herb sprigs, utensils) in the corners
-- Top (8-18%): headline "{HEADLINE}" in Playfair Display italic, dark brown #3E2723, with a small rectangular badge "{TIME_BADGE}" next to it in Inter Bold uppercase
+- Background: {BG_PRIMARY} or kraft paper {BG_COLOR} with 5% paper texture, subtle hand-drawn doodle accents at 15% opacity (herb sprigs, utensils) in the corners
+- Top (8-18%): headline "{HEADLINE}" in Playfair Display italic, dark brown {BADGE_BG}, with a small rectangular badge "{TIME_BADGE}" next to it in Inter Bold uppercase
 - Upper-center (18-45%): photorealistic top-down 45-degree hero shot of {FINAL_DISH_VISUAL}, daylight 5000K soft key light from top-left, natural colors saturated +10%, contact shadow beneath at 50 degrees with 20% opacity
 - Beneath dish (45-52%): recipe name "{RECIPE_NAME}" in Poppins SemiBold dark brown, centered
-- Middle section (52-87%): horizontal divided layout — LEFT column (40% width): label "INGREDIENTES" in Inter Bold uppercase, beneath it list of 4-6 ingredients "{INGREDIENT_LIST}" each with a black square checkbox in Inter Medium; RIGHT column (55% width): 4 numbered steps, each starting with a colored circular number (step 1 red #E63946, step 2 orange #F59E0B, step 3 green #10B981, step 4 blue #2563EB), each number in Anton condensed large white inside the circle, step text "{STEP_TEXT}" in Inter Medium beside the number
-- Bottom strip (90-98%): full-width CTA button in solid black #0A0A0A with white bold text "{CTA_TEXT}"
+- Middle section (52-87%): horizontal divided layout — LEFT column (40% width): label "INGREDIENTES" in Inter Bold uppercase, beneath it list of 4-6 ingredients "{INGREDIENT_LIST}" each with a black square checkbox in Inter Medium; RIGHT column (55% width): 4 numbered steps, each starting with a colored circular number (step 1 {ACCENT}, step 2 {ACCENT_2}, step 3 {ACCENT_3}, step 4 {ACCENT_4}), each number in Anton condensed large white inside the circle, step text "{STEP_TEXT}" in Inter Medium beside the number
+- Bottom strip (90-98%): full-width CTA button in {CTA_BG} with white bold text "{CTA_TEXT}"
 
 STYLE:
 - Handmade recipe-book / food-blog aesthetic, warm and inviting

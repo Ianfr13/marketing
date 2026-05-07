@@ -6,42 +6,111 @@ category: Nonprofit & Social Impact
 subcategory: Volunteer Recruitment
 industry: multi
 ad_type: static
-angles: [pertencimento, causa, propósito, comunidade]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- pertencimento
+- causa
+- propósito
+- comunidade
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [volunteer-recruitment, community-building, lead-gen-cadastro, brand-awareness]
-avoid_for: [conversao-direta-ecom, b2b-enterprise, promocional-agressivo]
-event_tags: [volunteer-month, recruitment-drive, community-call]
-
+best_for:
+- volunteer-recruitment
+- community-building
+- lead-gen-cadastro
+- brand-awareness
+avoid_for:
+- conversao-direta-ecom
+- b2b-enterprise
+- promocional-agressivo
+event_tags:
+- volunteer-month
+- recruitment-drive
+- community-call
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — convite direto a voluntariado quebra tom editorial" }
-    - { id: taboola_feed_square,    reason: "Native — CTA de cadastro no criativo é reprovado" }
-    - { id: taboola_midarticle,     reason: "Native — interrompe leitura editorial" }
-    - { id: yt_masthead,            reason: "16:9 perde grupo vertical de voluntários sorrindo" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para foto + CTA" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — estreito" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — rosto humano pixela" }
+  - id: taboola_feed_thumbnail
+    reason: Native — convite direto a voluntariado quebra tom editorial
+  - id: taboola_feed_square
+    reason: Native — CTA de cadastro no criativo é reprovado
+  - id: taboola_midarticle
+    reason: Native — interrompe leitura editorial
+  - id: yt_masthead
+    reason: 16:9 perde grupo vertical de voluntários sorrindo
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para foto + CTA
+  - id: gdn_mobile_banner
+    reason: 320x50 — estreito
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — rosto humano pixela
+template_color_defaults:
+  BG_PRIMARY: '#059669'
+  BG_SECONDARY: '#F97316'
+  BG_SECONDARY_2: '#0EA5E9'
+  ACCENT: '#FFFFFF'
+  CTA_BG: '#FFFFFF'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Volunteer / Join Us
@@ -102,13 +171,13 @@ Anúncio estático que recruta voluntários — apresenta foto autêntica de vol
 Create a Volunteer / Join Us recruitment ad in {ASPECT_RATIO} aspect ratio for {ORGANIZATION_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: solid warm saturated {CAUSE_COLOR} (forest green #059669, vibrant orange #F97316, or friendly sky blue #0EA5E9) with subtle 3% film grain overlay, no banding
-- Top area (8-15%): small uppercase label "{PROGRAM_LABEL}" in Inter SemiBold with wide letter tracking, white #FFFFFF
+- Background: solid warm saturated {CAUSE_COLOR} (forest {BG_PRIMARY}, vibrant {BG_SECONDARY}, or friendly sky {BG_SECONDARY_2}) with subtle 3% film grain overlay, no banding
+- Top area (8-15%): small uppercase label "{PROGRAM_LABEL}" in Inter SemiBold with wide letter tracking, {ACCENT}
 - Left-center (48% width): photorealistic documentary photograph of {VOLUNTEER_GROUP_VISUAL}, golden hour natural lighting with soft diffused warmth, authentic candid moment of 3-5 people in action (not posed), genuine smiles and engaged expressions, minimal drop shadow 12px 18% opacity, community-documentary aesthetic
 - Right-center: inviting headline "{HEADLINE}" in bold Montserrat or elegant Playfair Bold Italic, white, 1-2 lines, warm and invitational tone
 - Below headline: subheadline "{TIME_COMMITMENT_LINE}" in Inter Regular 18-22pt white describing time/impact ratio
 - Activity list (3 bullets): three short lines with small bullet symbols, each describing a volunteer activity
-- Bottom center: rectangular CTA button in solid white #FFFFFF with cause-color bold text "{CTA_TEXT}" in Inter SemiBold, clean typography only, no icons inside button
+- Bottom center: rectangular CTA button in {CTA_BG} with cause-color bold text "{CTA_TEXT}" in Inter SemiBold, clean typography only, no icons inside button
 - Tiny footer: "{ORGANIZATION_NAME} — junte-se ao time" in small white at 80% opacity
 
 STYLE:

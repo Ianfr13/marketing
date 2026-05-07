@@ -6,42 +6,111 @@ category: Food & Beverage
 subcategory: Direct Response Delivery
 industry: food
 ad_type: static
-angles: [conversao, conveniencia, urgencia, delivery]
-funnel_stages: [bofu]
-audience_temp: [warm, hot]
+angles:
+- conversao
+- conveniencia
+- urgencia
+- delivery
+funnel_stages:
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, delivery-app, local-services, retargeting]
-avoid_for: [premium-luxo, b2b-enterprise, cold-audience, brand-awareness]
-event_tags: [weekend, lunch-rush, dinner-rush, holiday]
-
+best_for:
+- conversao-direta
+- delivery-app
+- local-services
+- retargeting
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- cold-audience
+- brand-awareness
+event_tags:
+- weekend
+- lunch-rush
+- dinner-rush
+- holiday
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — CTA de delivery direto viola diretriz editorial" }
-    - { id: taboola_feed_square,    reason: "Native — botão de pedido na imagem é reprovado" }
-    - { id: taboola_midarticle,     reason: "Native — aparência de promo retail, não native" }
-    - { id: yt_masthead,            reason: "16:9 quebra hierarquia prato+CTA dominante" }
-    - { id: gdn_leaderboard,        reason: "728x90 — prato hero fica ilegível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para prato + CTA" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res desktop — food photo perde textura" }
+  - id: taboola_feed_thumbnail
+    reason: Native — CTA de delivery direto viola diretriz editorial
+  - id: taboola_feed_square
+    reason: Native — botão de pedido na imagem é reprovado
+  - id: taboola_midarticle
+    reason: Native — aparência de promo retail, não native
+  - id: yt_masthead
+    reason: 16:9 quebra hierarquia prato+CTA dominante
+  - id: gdn_leaderboard
+    reason: 728x90 — prato hero fica ilegível
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para prato + CTA
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res desktop — food photo perde textura
+template_color_defaults:
+  BG_PRIMARY: '#FF6B35'
+  BG_SECONDARY: '#E63946'
+  BADGE_BG: '#FFD60A'
+  CTA_BG: '#FFD60A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Order Online / Delivery CTA
@@ -103,13 +172,13 @@ Anúncio estático que transforma um prato hero apetitoso em convite direto ao p
 Create a mouth-watering Order Online / Delivery CTA ad in {ASPECT_RATIO} aspect ratio for {RESTAURANT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: warm saturated gradient from tangerine #FF6B35 to deep red #E63946 with subtle 5% film grain, no banding
+- Background: warm saturated gradient from tangerine {BG_PRIMARY} to {BG_SECONDARY} with subtle 5% film grain, no banding
 - Center-left (55% of frame): photorealistic overhead-45-degree hero shot of {DISH_HERO_VISUAL}, soft warm 3200K key light from top-right with diffuser, subtle 5600K fill from left at 3:1 ratio, gentle steam wisps rising from the food, natural saturation boosted 15%, contact shadow beneath the plate at 60 degrees with 30% opacity
-- Top-right corner: circular yellow #FFD60A badge with bold black text "{DELIVERY_TIME_BADGE}" rotated -5 degrees
+- Top-right corner: circular {BADGE_BG} badge with bold black text "{DELIVERY_TIME_BADGE}" rotated -5 degrees
 - Top-left: headline "{HEADLINE}" in Montserrat Black uppercase white, max 2 lines
 - Right-center: dish name "{DISH_NAME}" in Playfair Display italic white serif, beneath it large price "{CURRENCY_SYMBOL}{PRICE}" in Anton condensed white
 - Bottom area (10% above base): horizontal row of three delivery app logos "{DELIVERY_APPS}" evenly spaced, each logo in its official brand colors on a white rounded pill badge
-- Bottom strip: full-width yellow #FFD60A rectangular CTA button with bold black text "{CTA_TEXT}", clean typography only, no icon inside
+- Bottom strip: full-width {CTA_BG} rectangular CTA button with bold black text "{CTA_TEXT}", clean typography only, no icon inside
 
 STYLE:
 - Commercial food photography aesthetic, appetizing glossy finish

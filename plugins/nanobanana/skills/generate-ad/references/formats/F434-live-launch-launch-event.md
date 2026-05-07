@@ -6,42 +6,118 @@ category: Launches & Crowdfunding
 subcategory: Live Event & Stream Launch
 industry: multi
 ad_type: static
-angles: [evento-ao-vivo, fomo, autoridade, exclusividade-temporal]
-funnel_stages: [tofu, mofu]
-audience_temp: [warm, hot]
+angles:
+- evento-ao-vivo
+- fomo
+- autoridade
+- exclusividade-temporal
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [launch, lead-gen, live-event, community-building]
-avoid_for: [flash-sale-puro, cold-impulse, commodity]
-event_tags: [launch, live-event, webinar, launch-party]
-
+best_for:
+- launch
+- lead-gen
+- live-event
+- community-building
+avoid_for:
+- flash-sale-puro
+- cold-impulse
+- commodity
+event_tags:
+- launch
+- live-event
+- webinar
+- launch-party
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — evento comercial viola diretriz editorial" }
-    - { id: taboola_feed_square,    reason: "Native — layout de palco parece promo" }
-    - { id: taboola_midarticle,     reason: "Native — evento explícito fora de contexto editorial" }
-    - { id: gdn_leaderboard,        reason: "728x90 — palco + data + CTA não lêem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res perde atmosfera de palco/evento" }
+  - id: taboola_feed_thumbnail
+    reason: Native — evento comercial viola diretriz editorial
+  - id: taboola_feed_square
+    reason: Native — layout de palco parece promo
+  - id: taboola_midarticle
+    reason: Native — evento explícito fora de contexto editorial
+  - id: gdn_leaderboard
+    reason: 728x90 — palco + data + CTA não lêem
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res perde atmosfera de palco/evento
+template_color_defaults:
+  BG_PRIMARY: '#0A0A0A'
+  ACCENT: '#2D2D2D'
+  ACCENT_2: '#1A1A1A'
+  ACCENT_3: '#FFC857'
+  BADGE_BG: '#E63946'
+  ACCENT_4: '#FFE600'
+  ACCENT_5: '#D4A857'
+  CTA_BG: '#E63946'
+  CTA_TEXT: '#FFE600'
+  BG_PRIMARY_2: '#D1D5DB'
 ---
 
 # Live Launch / Launch Event
@@ -104,16 +180,16 @@ Anúncio estático promovendo um lançamento ao vivo, webinar de lançamento ou 
 Create a cinematic Live Launch event ad in {ASPECT_RATIO} aspect ratio promoting {EVENT_NAME} for {PRODUCT_NAME}, with the visual language of a concert poster or keynote reveal.
 
 COMPOSITION (horizontal layout):
-- Background: deep black #0A0A0A with radial gradient simulating stage drop-off, subtle haze/fog atmosphere, 5% film grain
-- Stage floor suggestion: gradient from #2D2D2D to #1A1A1A in the lower 25% of frame
-- Center spotlight cone: warm yellow #FFC857 light beam descending from top-center at 90 degrees, cone aperture ~45 degrees, visible volumetric light through slight haze
-- Top 10%: "AO VIVO" badge in white Inter Black uppercase on a thin red #E63946 bar, with a pulsing circular red dot to its left; event logo small on the right
+- Background: {BG_PRIMARY} with radial gradient simulating stage drop-off, subtle haze/fog atmosphere, 5% film grain
+- Stage floor suggestion: gradient from {ACCENT} to {ACCENT_2} in the lower 25% of frame
+- Center spotlight cone: {ACCENT_3} light beam descending from top-center at 90 degrees, cone aperture ~45 degrees, visible volumetric light through slight haze
+- Top 10%: "AO VIVO" badge in white Inter Black uppercase on a thin {BADGE_BG} bar, with a pulsing circular red dot to its left; event logo small on the right
 - Upper-middle 12-30%: event name "{EVENT_NAME}" in Montserrat ExtraBold uppercase, white, centered, occupying 30% of image width
 - Center 30-70%: {STAGE_SUBJECT} (product hero on a minimal pedestal OR host figure in medium close-up OR silhouette of speaker behind podium), lit dramatically by the overhead spotlight cone, partial silhouette against the light
-- Middle-lower 70-82%: date "{EVENT_DATE}" on one line + time "{EVENT_TIME}" on next line, both in DM Mono Bold uppercase, yellow #FFE600 or warm gold #D4A857
+- Middle-lower 70-82%: date "{EVENT_DATE}" on one line + time "{EVENT_TIME}" on next line, both in DM Mono Bold uppercase, {ACCENT_4} or {ACCENT_5}
 - Just below: "com {HOST_NAME}" in Inter Medium white
-- Bottom 10%: solid rectangular CTA button in bright red #E63946 or yellow #FFE600, with dark text "{CTA_TEXT}", clean typography
-- Very bottom strip: small caps "{TRANSMISSION_CHANNEL}" (e.g. "transmissão ao vivo • YouTube + Instagram") in light gray #D1D5DB
+- Bottom 10%: solid rectangular CTA button in {CTA_BG} or {CTA_TEXT}, with dark text "{CTA_TEXT}", clean typography
+- Very bottom strip: small caps "{TRANSMISSION_CHANNEL}" (e.g. "transmissão ao vivo • YouTube + Instagram") in {BG_PRIMARY_2}
 
 STYLE:
 - Concert-poster / keynote-reveal aesthetic — dramatic, theatrical, high-contrast

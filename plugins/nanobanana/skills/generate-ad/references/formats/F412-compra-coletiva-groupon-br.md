@@ -6,42 +6,112 @@ category: Brasil & LATAM
 subcategory: Group Buying & Volume
 industry: multi
 ad_type: static
-angles: [compra-coletiva, desconto-progressivo, prova-social, volume]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- compra-coletiva
+- desconto-progressivo
+- prova-social
+- volume
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-volume, grupos-whatsapp, comunidade, b2c2c]
-avoid_for: [premium-luxo, b2b-enterprise, ticket-extremo]
-event_tags: [black-friday, cyber-monday, lancamento, pre-venda]
-
+best_for:
+- conversao-volume
+- grupos-whatsapp
+- comunidade
+- b2c2c
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- ticket-extremo
+event_tags:
+- black-friday
+- cyber-monday
+- lancamento
+- pre-venda
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — compra coletiva viola editorial" }
-    - { id: taboola_feed_square,    reason: "Native feel incompatível" }
-    - { id: taboola_midarticle,     reason: "Incompatível com native" }
-    - { id: yt_masthead,            reason: "16:9 — escada de preços perde hierarquia" }
-    - { id: gdn_leaderboard,        reason: "728x90 — tiers de desconto não cabem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — insuficiente" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — números de tiers ilegíveis" }
+  - id: taboola_feed_thumbnail
+    reason: Native — compra coletiva viola editorial
+  - id: taboola_feed_square
+    reason: Native feel incompatível
+  - id: taboola_midarticle
+    reason: Incompatível com native
+  - id: yt_masthead
+    reason: 16:9 — escada de preços perde hierarquia
+  - id: gdn_leaderboard
+    reason: 728x90 — tiers de desconto não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — insuficiente
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — números de tiers ilegíveis
+template_color_defaults:
+  BG_PRIMARY: '#6A4C93'
+  BG_SECONDARY: '#4361EE'
+  ACCENT: '#27AE60'
+  ACCENT_2: '#FFD60A'
+  CTA_BG: '#6A4C93'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Compra Coletiva / Groupon BR
@@ -106,16 +176,16 @@ Estático que apresenta mecânica de compra coletiva — "quanto mais compram, m
 Create a group-buying Brazilian ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME} with a progressive discount tier ladder.
 
 COMPOSITION (horizontal layout):
-- Background: gradient from deep purple #6A4C93 to blue #4361EE diagonal, with subtle 5% silhouette crowd pattern in lighter overlay suggesting "many buyers together", 6% noise
+- Background: gradient from {BG_PRIMARY} to {BG_SECONDARY} diagonal, with subtle 5% silhouette crowd pattern in lighter overlay suggesting "many buyers together", 6% noise
 - Top-center (30% height): photorealistic hero shot of {PRODUCT_HERO_VISUAL} with soft white halo glow around it, soft key light from top-left at 45 degrees, polished specular, drop shadow at 45 degrees angle 20px soft blur 30% opacity
 - Center area: three horizontal tier bars stacked vertically, each showing a threshold and its discount:
-  - Tier 1: "{TIER_1_PEOPLE} PESSOAS → {TIER_1_DISCOUNT}% OFF" — if reached, show green checkmark #27AE60 and green bar fill; otherwise light purple
-  - Tier 2: "{TIER_2_PEOPLE} PESSOAS → {TIER_2_DISCOUNT}% OFF" — highlight with yellow #FFD60A if currently active
+  - Tier 1: "{TIER_1_PEOPLE} PESSOAS → {TIER_1_DISCOUNT}% OFF" — if reached, show green checkmark {ACCENT} and green bar fill; otherwise light purple
+ - Tier 2: "{TIER_2_PEOPLE} PESSOAS → {TIER_2_DISCOUNT}% OFF" — highlight with {ACCENT_2} if currently active
   - Tier 3: "{TIER_3_PEOPLE} PESSOAS → {TIER_3_DISCOUNT}% OFF" — gray if locked
 - Right-side next to ladder: giant counter "{CURRENT_COUNT} JÁ COMPRARAM" in white Inter Black, numeric portion extra-large
 - Top-left: headline "{HEADLINE}" (e.g. "QUANTO MAIS,\nMENOS") in white Montserrat Bold uppercase
 - Below ladder: thin horizontal progress bar showing {CURRENT_COUNT}/{TIER_3_PEOPLE} filled in yellow
-- Bottom center: solid white rectangular CTA button with purple #6A4C93 bold text "{CTA_TEXT}"
+- Bottom center: solid white rectangular CTA button with {CTA_BG} bold text "{CTA_TEXT}"
 - Bottom micro-text: "*{RULES_TEXT}" (e.g. "promoção até atingir 100 compras ou 30/06") in white Inter Regular
 
 STYLE:

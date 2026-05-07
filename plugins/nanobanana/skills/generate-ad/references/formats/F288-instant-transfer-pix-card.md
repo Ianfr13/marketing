@@ -6,39 +6,105 @@ category: Finance
 subcategory: Fintech — Pagamentos Instantâneos
 industry: finance
 ad_type: static
-angles: [velocidade, conveniencia, acessibilidade, nacional-pix]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- velocidade
+- conveniencia
+- acessibilidade
+- nacional-pix
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: false
 generation_steps: 1
-best_for: [brand-awareness, app-install, lead-gen, migracao-conta]
-avoid_for: [luxo-premium, b2b-enterprise, cold-audience-idosa-sem-smartphone]
-event_tags: [aniversario-pix, lancamento-funcionalidade, migracao]
-
+best_for:
+- brand-awareness
+- app-install
+- lead-gen
+- migracao-conta
+avoid_for:
+- luxo-premium
+- b2b-enterprise
+- cold-audience-idosa-sem-smartphone
+event_tags:
+- aniversario-pix
+- lancamento-funcionalidade
+- migracao
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed",        aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,            name: "YouTube Masthead",    aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: gdn_leaderboard,        reason: "728x90 — QR + mockup não cabem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para mockup PIX" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop — QR ilegível" }
+  - id: gdn_leaderboard
+    reason: 728x90 — QR + mockup não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para mockup PIX
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — QR ilegível
+template_color_defaults:
+  BG_PRIMARY: '#00C27A'
+  BG_SECONDARY: '#00A865'
+  BG_SECONDARY_2: '#00D9FF'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Instant Transfer / PIX Card
@@ -101,7 +167,7 @@ Anúncio estático que comunica velocidade — mockup do celular mostrando tela 
 Create a dynamic Instant Transfer / PIX ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: saturated green gradient from bright #00C27A to deeper #00A865 (radial, slightly brighter behind the phone), with thin diagonal motion lines in cyan #00D9FF at 20% opacity suggesting speed, 2% film grain
+- Background: saturated green gradient from {BG_PRIMARY} to deeper {BG_SECONDARY} (radial, slightly brighter behind the phone), with thin diagonal motion lines in {BG_SECONDARY_2} at 20% opacity suggesting speed, 2% film grain
 - Center-left (45% width): photorealistic smartphone mockup (modern phone, rounded corners, no visible brand) held vertically at a slight 5-degree tilt, displaying a PIX confirmation screen — large green checkmark inside a green circle at the top, text "PIX enviado" in bold below, amount "R$ {AMOUNT}" prominent, recipient name "{RECIPIENT_NAME}" smaller, timestamp badge "{TRANSFER_TIME}" highlighted
 - Subtle green glow halo around the phone suggesting instant transaction
 - Right 45% of frame: headline "{HEADLINE}" in Inter Bold, white, 2 lines, top-right

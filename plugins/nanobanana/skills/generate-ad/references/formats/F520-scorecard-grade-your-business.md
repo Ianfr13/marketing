@@ -6,41 +6,109 @@ category: Lead Generation
 subcategory: Interactive Assessment
 industry: multi
 ad_type: static
-angles: [curiosity, self-assessment, gamification, lead-gen]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- curiosity
+- self-assessment
+- gamification
+- lead-gen
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, engajamento, qualificacao-lead, diagnostico-gratis]
-avoid_for: [premium-luxo, bofu-direto, retargeting-quente]
+best_for:
+- lead-gen
+- engajamento
+- qualificacao-lead
+- diagnostico-gratis
+avoid_for:
+- premium-luxo
+- bofu-direto
+- retargeting-quente
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — formato de quiz interativo parece lead-gen agressivo" }
-    - { id: taboola_midarticle,     reason: "Native — scorecard chama ação, viola editorial" }
-    - { id: yt_masthead,            reason: "Formato 16:9 — hierarquia de nota não escala em wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para scorecard + CTA" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — texto ilegível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res — nota visual perde impacto" }
+  - id: taboola_feed_thumbnail
+    reason: Native — formato de quiz interativo parece lead-gen agressivo
+  - id: taboola_midarticle
+    reason: Native — scorecard chama ação, viola editorial
+  - id: yt_masthead
+    reason: Formato 16:9 — hierarquia de nota não escala em wide
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para scorecard + CTA
+  - id: gdn_mobile_banner
+    reason: 320x50 — texto ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res — nota visual perde impacto
+template_color_defaults:
+  BG_PRIMARY: '#1A1A2E'
+  BG_SECONDARY: '#16213E'
+  BG_PRIMARY_2: '#22C55E'
+  BG_SECONDARY_2: '#FACC15'
+  BG_SECONDARY_3: '#E94560'
+  BORDER: '#22C55E'
+  BORDER_2: '#E94560'
+  CTA_BG: '#E94560'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Scorecard / Grade Your Business
@@ -101,13 +169,13 @@ Anúncio estático que simula uma avaliação/nota (A, B, C, D, F ou 0-100) apli
 Create a lead-generation Scorecard ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME} / {ASSESSMENT_TOPIC}.
 
 COMPOSITION (horizontal layout):
-- Background: deep navy gradient from #1A1A2E to #16213E with subtle 3% noise texture and faint diagonal line pattern at 4% white opacity
+- Background: deep navy gradient from {BG_PRIMARY} to {BG_SECONDARY} with subtle 3% noise texture and faint diagonal line pattern at 4% white opacity
 - Top-center (10-25%): headline "{HEADLINE}" in white uppercase Montserrat Bold, max 2 lines
 - Center (30-80%): white report-card style panel with 16px rounded corners, subtle drop shadow (90 degrees angle, 24px blur, 15% opacity), occupying 70% of width
-- Inside panel-left: massive letter grade "{GRADE_LETTER}" (for example "C+") in #22C55E green if good, #FACC15 yellow if medium, #E94560 red if poor, Archivo Black typography, 500pt, occupying 45% of card height
-- Inside panel-right: 4 evaluation criteria listed vertically, each with 2px outline checkmark #22C55E or X #E94560 icon and {CRITERIA_LABEL} text in Inter SemiBold 22pt dark gray
+- Inside panel-left: massive letter grade "{GRADE_LETTER}" (for example "C+") in {BG_PRIMARY_2} green if good, {BG_SECONDARY_2} yellow if medium, {BG_SECONDARY_3} red if poor, Archivo Black typography, 500pt, occupying 45% of card height
+- Inside panel-right: 4 evaluation criteria listed vertically, each with 2px outline checkmark {BORDER} or X {BORDER_2} icon and {CRITERIA_LABEL} text in Inter SemiBold 22pt dark gray
 - Below card: subheadline "{SUBHEADLINE}" in white Inter Medium 24pt
-- Bottom 10%: solid rectangular CTA button in coral red #E94560, white bold text "{CTA_TEXT}"
+- Bottom 10%: solid rectangular CTA button in {CTA_BG}, white bold text "{CTA_TEXT}"
 
 STYLE:
 - Flat design mixed with subtle card depth, scorecard/report card aesthetic

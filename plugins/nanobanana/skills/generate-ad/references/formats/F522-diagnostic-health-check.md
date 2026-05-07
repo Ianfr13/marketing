@@ -6,41 +6,106 @@ category: Lead Generation
 subcategory: Interactive Assessment
 industry: multi
 ad_type: static
-angles: [diagnostic, curiosity, lead-gen, authority]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- diagnostic
+- curiosity
+- lead-gen
+- authority
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, qualificacao-lead, diagnostico-gratis, authority-build]
-avoid_for: [bofu-direto, retargeting-quente, premium-luxo]
+best_for:
+- lead-gen
+- qualificacao-lead
+- diagnostico-gratis
+- authority-build
+avoid_for:
+- bofu-direto
+- retargeting-quente
+- premium-luxo
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — formato de lead-magnet CTA é reprovado" }
-    - { id: taboola_midarticle,     reason: "Native — viola diretrizes editoriais de content passivo" }
-    - { id: yt_masthead,            reason: "Formato 16:9 — quebra hierarquia do diagrama diagnóstico" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para checklist + CTA" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — texto ilegível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res — perde legibilidade dos sintomas listados" }
+  - id: taboola_feed_thumbnail
+    reason: Native — formato de lead-magnet CTA é reprovado
+  - id: taboola_midarticle
+    reason: Native — viola diretrizes editoriais de content passivo
+  - id: yt_masthead
+    reason: Formato 16:9 — quebra hierarquia do diagrama diagnóstico
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para checklist + CTA
+  - id: gdn_mobile_banner
+    reason: 320x50 — texto ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res — perde legibilidade dos sintomas listados
+template_color_defaults:
+  BG_PRIMARY: '#F7F9FB'
+  BORDER: '#2563EB'
+  TEXT_PRIMARY: '#0F172A'
+  BORDER_2: '#22C55E'
+  CTA_BG: '#F97316'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Diagnostic / Health Check
@@ -101,13 +166,13 @@ Anúncio estático que simula um check-up rápido com sintomas/sinais marcáveis
 Create a clinical Diagnostic Health-Check ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME} / {CONDITION_TOPIC}.
 
 COMPOSITION (horizontal layout):
-- Background: clean clinical off-white #F7F9FB with subtle 2% noise texture
-- Top area (8-20%): small medical-blue stethoscope icon #2563EB with 2px outline, next to uppercase label "CHECK-UP RÁPIDO" in Inter Bold 18pt medical-blue
-- Headline (20-32%): "{HEADLINE}" in navy #0F172A Inter Bold uppercase 40pt, max 2 lines, centered
+- Background: clean clinical {BG_PRIMARY} with subtle 2% noise texture
+- Top area (8-20%): small medical-blue stethoscope icon {BORDER} with 2px outline, next to uppercase label "CHECK-UP RÁPIDO" in Inter Bold 18pt medical-blue
+- Headline (20-32%): "{HEADLINE}" in {TEXT_PRIMARY} Inter Bold uppercase 40pt, max 2 lines, centered
 - Center (32-78%): white card panel with 20px rounded corners, soft drop shadow at 90 degrees with 30px blur at 8% opacity, containing 5 rows of symptom-checklist items
-- Each row: 28px square checkbox on the left (3 of them pre-filled green #22C55E with white checkmark, 2 unchecked with navy 2px outline) + symptom text in Inter Medium 24pt navy on the right
+- Each row: 28px square checkbox on the left (3 of them pre-filled {BORDER_2} with white checkmark, 2 unchecked with navy 2px outline) + symptom text in Inter Medium 24pt navy on the right
 - Below card (80-88%): trigger line "{TRIGGER_LINE}" in Inter SemiBold navy 22pt
-- Bottom (88-98%): solid CTA button in coral #F97316, white bold text "{CTA_TEXT}", 20px rounded corners
+- Bottom (88-98%): solid CTA button in {CTA_BG}, white bold text "{CTA_TEXT}", 20px rounded corners
 
 STYLE:
 - Editorial clinical aesthetic, feels like a credible free health assessment

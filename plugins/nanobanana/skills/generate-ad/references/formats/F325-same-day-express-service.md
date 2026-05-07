@@ -6,41 +6,105 @@ category: Local Services
 subcategory: Speed & Urgency
 industry: multi
 ad_type: static
-angles: [velocidade, urgencia, disponibilidade, conveniencia]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- velocidade
+- urgencia
+- disponibilidade
+- conveniencia
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, local-lead-gen, retargeting-local, impulse]
-avoid_for: [produto-artesanal-lento, cold-audience-sem-intencao]
-event_tags: [last-minute, weekend-push, same-day]
-
+best_for:
+- conversao-direta
+- local-lead-gen
+- retargeting-local
+- impulse
+avoid_for:
+- produto-artesanal-lento
+- cold-audience-sem-intencao
+event_tags:
+- last-minute
+- weekend-push
+- same-day
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — cronômetro e urgência violam tom editorial" }
-    - { id: taboola_feed_square,    reason: "Native — CTA agressivo reprovado" }
-    - { id: taboola_midarticle,     reason: "Native — call-out de velocidade destoa de conteúdo" }
-    - { id: yt_masthead,            reason: "16:9 dilui foco do cronômetro central" }
-    - { id: gdn_leaderboard,        reason: "728x90 não acomoda cronômetro + serviço" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para motion visual de velocidade" }
-    - { id: gdn_large_mobile,       reason: "320x100 — mesma limitação" }
-    - { id: fb_right_column,        reason: "Low-res desktop — cronômetro fica ilegível" }
+  - id: taboola_feed_thumbnail
+    reason: Native — cronômetro e urgência violam tom editorial
+  - id: taboola_feed_square
+    reason: Native — CTA agressivo reprovado
+  - id: taboola_midarticle
+    reason: Native — call-out de velocidade destoa de conteúdo
+  - id: yt_masthead
+    reason: 16:9 dilui foco do cronômetro central
+  - id: gdn_leaderboard
+    reason: 728x90 não acomoda cronômetro + serviço
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para motion visual de velocidade
+  - id: gdn_large_mobile
+    reason: 320x100 — mesma limitação
+  - id: fb_right_column
+    reason: Low-res desktop — cronômetro fica ilegível
+template_color_defaults:
+  BG_PRIMARY: '#FFD60A'
+  ACCENT: '#000000'
+  BADGE_BG: '#DC2626'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Same Day / Express Service
@@ -99,12 +163,12 @@ Anúncio estático que promete entrega ou execução no mesmo dia — a promessa
 Create a high-energy Same Day Express Service ad in {ASPECT_RATIO} aspect ratio for {SERVICE_NAME}.
 
 COMPOSITION (horizontal speed-themed layout):
-- Background: electric yellow #FFD60A solid with subtle horizontal speed streaks at 10% opacity pointing left-to-right
-- Top-left chip: bold rounded rectangle black #000000 with lightning bolt icon and text "{TIME_CHIP}" in white ultra-bold
+- Background: electric {BG_PRIMARY} solid with subtle horizontal speed streaks at 10% opacity pointing left-to-right
+- Top-left chip: bold rounded rectangle {ACCENT} with lightning bolt icon and text "{TIME_CHIP}" in white ultra-bold
 - Headline "{HEADLINE}" top-center below chip, black Montserrat Black uppercase, 2-3 lines max, massive scale (occupies 30% height)
 - Center: photorealistic hero of {SERVICE_HERO_VISUAL} with subtle directional motion blur on left side suggesting forward movement, clean rendering, drop shadow at 60 degrees 15px horizontal blur 30% opacity
-- Center-right floating tag: "{TIME_BLOCK_TAG}" in red #DC2626 pill with white bold text
-- Bottom area: rectangular CTA button in black #000000 with white bold text "{CTA_TEXT}"
+- Center-right floating tag: "{TIME_BLOCK_TAG}" in {BADGE_BG} pill with white bold text
+- Bottom area: rectangular CTA button in {CTA_BG} with white bold text "{CTA_TEXT}"
 - Below CTA: microcopy "{COVERAGE_AREA}" in 10pt black 80%
 
 STYLE:

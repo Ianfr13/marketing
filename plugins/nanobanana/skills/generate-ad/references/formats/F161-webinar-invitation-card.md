@@ -6,39 +6,104 @@ category: B2B, SaaS & Lead Gen
 subcategory: Events & Live Training
 industry: multi
 ad_type: static
-angles: [lead-gen, authority, urgencia, education]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- lead-gen
+- authority
+- urgencia
+- education
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, list-building, authority-building, launch-lead-up]
-avoid_for: [venda-direta, flash-sale, commodity]
-event_tags: [launch, webinar, masterclass, workshop]
-
+best_for:
+- lead-gen
+- list-building
+- authority-building
+- launch-lead-up
+avoid_for:
+- venda-direta
+- flash-sale
+- commodity
+event_tags:
+- launch
+- webinar
+- masterclass
+- workshop
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Native",      aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Native
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: taboola_midarticle,  reason: "Native editorial — invite com data/hora parece promo agressiva" }
-    - { id: gdn_leaderboard,     reason: "728x90 — sem espaço para retrato + data + CTA" }
-    - { id: gdn_mobile_banner,   reason: "320x50 — impossível renderizar data legível" }
-    - { id: gdn_large_mobile,    reason: "320x100 — idem" }
-    - { id: fb_right_column,     reason: "Low-res desktop — detalhes de data/hora ilegíveis" }
+  - id: taboola_midarticle
+    reason: Native editorial — invite com data/hora parece promo agressiva
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para retrato + data + CTA
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível renderizar data legível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — detalhes de data/hora ilegíveis
+template_color_defaults:
+  BG_PRIMARY: '#1E1B4B'
+  BG_SECONDARY: '#312E81'
+  BADGE_BG: '#FFFFFF'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Webinar Invitation Card
@@ -105,7 +170,7 @@ Anúncio estático convidando para webinar/masterclass ao vivo ou gravada, com r
 Create a premium Webinar Invitation Card in {ASPECT_RATIO} aspect ratio for {BRAND_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: dark gradient from deep indigo #1E1B4B to #312E81, with bokeh light particles in white at 25% opacity scattered in background, subtle 3% noise, no banding
+- Background: dark gradient from {BG_PRIMARY} to {BG_SECONDARY}, with bokeh light particles in white at 25% opacity scattered in background, subtle 3% noise, no banding
 - Top-left: small pill-shaped label "{EVENT_TYPE_LABEL}" in Bebas Neue uppercase with wide letter-spacing, bright {ACCENT_COLOR} text on transparent 20% white background
 - Left 45%: professional editorial portrait of {SPEAKER_DESCRIPTION}, chest-up crop, dramatic lighting from top-left at 30 degrees, warm rim light behind creating silhouette glow, dark background behind subject, skin tones preserved, teal-orange color grading, serious-confident expression
 - Right 55% (stacked vertically, centered):
@@ -114,7 +179,7 @@ COMPOSITION (horizontal layout):
   - Speaker name "{SPEAKER_NAME}" in Montserrat SemiBold 24pt white
   - Speaker title "{SPEAKER_TITLE}" in Inter Regular 18pt white at 80% opacity
 - Bottom-right: solid white pill-shaped CTA button "{CTA_TEXT}" with black bold text
-- Optional top-right: small red pulsing badge with "AO VIVO" or "{LIVE_LABEL}" if event is live
+- Optional top-right: small {BADGE_BG} pulsing badge with "AO VIVO" or "{LIVE_LABEL}" if event is live
 
 STYLE:
 - Premium conference/masterclass aesthetic, TED-Talk energy

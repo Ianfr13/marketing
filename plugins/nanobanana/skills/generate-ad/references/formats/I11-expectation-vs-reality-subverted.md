@@ -6,41 +6,103 @@ category: E-Commerce & DTC
 subcategory: Illustrated Scenes
 industry: multi
 ad_type: illustrated-scene
-angles: [social-proof-humor, positive-twist, over-delivery, surprise-delight]
-funnel_stages: [mofu, bofu]
-audience_temp: [cold, warm]
+angles:
+- social-proof-humor
+- positive-twist
+- over-delivery
+- surprise-delight
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [break-skepticism, quality-storytelling, brand-differentiation, trust-building]
-avoid_for: [pure-urgency, liquidation, b2b-enterprise-formal]
+best_for:
+- break-skepticism
+- quality-storytelling
+- brand-differentiation
+- trust-building
+avoid_for:
+- pure-urgency
+- liquidation
+- b2b-enterprise-formal
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: split-horizontal }
-  "4:5":  { pixels: "1080x1350", layout: split-horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: split-vertical }
-  "16:9": { pixels: "1200x628",  layout: side-by-side, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: split-horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: split-horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: split-vertical
+  '16:9':
+    pixels: 1200x628
+    layout: side-by-side
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — split panel parece criativo comercial" }
-    - { id: taboola_feed_square,    reason: "Native — ilustração agressiva viola diretriz editorial" }
-    - { id: taboola_midarticle,     reason: "Native — formato promocional reconhecível" }
-    - { id: yt_masthead,            reason: "16:9 — split vertical quebra em wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — dois painéis ilegíveis" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — ilegível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res — ilustração perde detalhe" }
+  - id: taboola_feed_thumbnail
+    reason: Native — split panel parece criativo comercial
+  - id: taboola_feed_square
+    reason: Native — ilustração agressiva viola diretriz editorial
+  - id: taboola_midarticle
+    reason: Native — formato promocional reconhecível
+  - id: yt_masthead
+    reason: 16:9 — split vertical quebra em wide
+  - id: gdn_leaderboard
+    reason: 728x90 — dois painéis ilegíveis
+  - id: gdn_mobile_banner
+    reason: 320x50 — ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res — ilustração perde detalhe
+template_color_defaults:
+  ACCENT: '#F4B942'
+  BG_PRIMARY: '#0A0A0A'
+  ACCENT_2: '#7C7C7C'
+  ACCENT_3: '#6BAED6'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Expectation vs Reality (Subverted)
@@ -99,20 +161,20 @@ Anúncio ilustrado em dois painéis com o twist positivo: "o que você pensa que
 ```nano-banana-template
 Create a bold dual-panel illustrated Expectation vs Reality ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}, with a subverted positive twist where the Reality panel visibly exceeds the Expectation panel.
 
-COMPOSITION (split horizontal, left and right panels divided by a thin vertical golden line #F4B942):
+COMPOSITION (split horizontal, left and right panels divided by a thin vertical golden line {ACCENT}):
 
 OVERALL:
-- Background: deep dark premium #0A0A0A with subtle 3% grain, overall premium mood
+- Background: deep dark premium {BG_PRIMARY} with subtle 3% grain, overall premium mood
 - Top 12% of frame: headline "{HEADLINE}" centered in bold uppercase sans-serif (Druk Condensed / Montserrat Black style), pure white solid flat
 - Bottom 10-15%: golden rectangular CTA with dark text "{CTA_TEXT}" centered, plus small brand tag "{BRAND_NAME}" below
 
 LEFT PANEL (EXPECTATION — still attractive but plain):
-- Top of panel: label "{EXPECTATION_LABEL}" in medium gray #7C7C7C, small caps, letter spacing wide
-- Center: clean illustrated scene depicting {EXPECTATION_CONCEPT}, rendered in 3D-inspired clean illustration style (like Dribbble/Figma isometric), slightly desaturated cool tones (azure blue #6BAED6 accents), soft directional lighting from left, subtle specular highlights, minimal decoration
+- Top of panel: label "{EXPECTATION_LABEL}" in {ACCENT_2}, small caps, letter spacing wide
+- Center: clean illustrated scene depicting {EXPECTATION_CONCEPT}, rendered in 3D-inspired clean illustration style (like Dribbble/Figma isometric), slightly desaturated cool tones (azure {ACCENT_3} accents), soft directional lighting from left, subtle specular highlights, minimal decoration
 - Bottom: 1-line description "{EXPECTATION_COPY}" in Inter Medium light gray
 
 RIGHT PANEL (REALITY — visibly elevated, richer):
-- Top of panel: label "{REALITY_LABEL}" in saturated gold #F4B942, small caps, letter spacing wide, slightly bolder weight
+- Top of panel: label "{REALITY_LABEL}" in {ACCENT}, small caps, letter spacing wide, slightly bolder weight
 - Center: richer illustrated scene depicting {REALITY_CONCEPT} — same subject as left panel but with obvious quality upgrades (more detail, premium textures, dynamic composition, warm golden spotlight lighting, specular highlights on premium surfaces, small confetti/sparkle particles floating around the product to signal delight), saturated warm palette, golden accents, luxurious feel
 - Bottom: 1-line description "{REALITY_COPY}" in Inter Medium bright white
 

@@ -6,41 +6,107 @@ category: E-Commerce & DTC
 subcategory: Social Proof
 industry: multi
 ad_type: static
-angles: [social-proof, authority, conversao, confianca]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- social-proof
+- authority
+- conversao
+- confianca
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, retargeting, social-proof, reducao-atrito]
-avoid_for: [premium-luxo, cold-audience, b2b-enterprise]
+best_for:
+- conversao-direta
+- retargeting
+- social-proof
+- reducao-atrito
+avoid_for:
+- premium-luxo
+- cold-audience
+- b2b-enterprise
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_square, name: "Taboola Feed Square",    aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "16:9 native — formato é feed-first vertical" }
-    - { id: taboola_midarticle,     reason: "Native editorial prefere foto livre de selos" }
-    - { id: yt_masthead,            reason: "16:9 não comporta hierarquia estrelas+produto" }
-    - { id: gdn_leaderboard,        reason: "728x90 — estrelas ficam ilegíveis" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para review+CTA" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res — estrelas e texto de review perdem nitidez" }
+  - id: taboola_feed_thumbnail
+    reason: 16:9 native — formato é feed-first vertical
+  - id: taboola_midarticle
+    reason: Native editorial prefere foto livre de selos
+  - id: yt_masthead
+    reason: 16:9 não comporta hierarquia estrelas+produto
+  - id: gdn_leaderboard
+    reason: 728x90 — estrelas ficam ilegíveis
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para review+CTA
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res — estrelas e texto de review perdem nitidez
+template_color_defaults:
+  BG_PRIMARY: '#F8F9FA'
+  TEXT_PRIMARY: '#1A1A2E'
+  ACCENT: '#FFB800'
+  TEXT_PRIMARY_2: '#6B7280'
+  TEXT_MUTED: '#374151'
+  CTA_BG: '#E94560'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Review-First Product Card
@@ -103,13 +169,13 @@ Anúncio estático onde a avaliação (estrelas e número de reviews) é o eleme
 Create a Review-First Product Card ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: clean off-white #F8F9FA with subtle soft radial gradient behind the product, minimal 3% grain texture, calm and trustworthy atmosphere
-- Top 15%: short headline "{HEADLINE}" in uppercase Montserrat Bold, deep navy #1A1A2E, max 6 words, centered
-- 15-40% zone: massive 5-star rating row in vivid golden yellow #FFB800, each star solid flat shape, occupying 30% of the frame width; adjacent to the stars, oversized numerical score "{RATING_SCORE}" in Montserrat Black, same navy color, 140pt equivalent
-- Just below stars: text "+{REVIEW_COUNT} avaliações" in medium gray #6B7280, Open Sans Regular, 20pt
+- Background: clean {BG_PRIMARY} with subtle soft radial gradient behind the product, minimal 3% grain texture, calm and trustworthy atmosphere
+- Top 15%: short headline "{HEADLINE}" in uppercase Montserrat Bold, {TEXT_PRIMARY}, max 6 words, centered
+- 15-40% zone: massive 5-star rating row in vivid golden {ACCENT}, each star solid flat shape, occupying 30% of the frame width; adjacent to the stars, oversized numerical score "{RATING_SCORE}" in Montserrat Black, same navy color, 140pt equivalent
+- Just below stars: text "+{REVIEW_COUNT} avaliações" in {TEXT_PRIMARY_2}, Open Sans Regular, 20pt
 - Center 40-75%: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft diffused key light from top-left at 45 degrees, subtle specular highlights, drop shadow at 60 degrees with 15% opacity and 30px blur, product occupying 35% of frame width, calm commercial look, premium but approachable
-- 75-90%: short review quote "{REVIEW_QUOTE}" in italic Open Sans 20pt, gray #374151, centered, with subtle opening and closing quotation marks
-- Bottom 90-100%: coral red #E94560 rectangular CTA button with white bold text "{CTA_TEXT}", clean typography only, no icon inside button
+- 75-90%: short review quote "{REVIEW_QUOTE}" in italic Open Sans 20pt, {TEXT_MUTED}, centered, with subtle opening and closing quotation marks
+- Bottom 90-100%: {CTA_BG} rectangular CTA button with white bold text "{CTA_TEXT}", clean typography only, no icon inside button
 
 STYLE:
 - Clean editorial commercial design, trustworthy and calm, not promotional/aggressive

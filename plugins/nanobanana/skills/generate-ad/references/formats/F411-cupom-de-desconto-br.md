@@ -6,42 +6,112 @@ category: Brasil & LATAM
 subcategory: Promo & Cupons
 industry: multi
 ad_type: static
-angles: [cupom-desconto, exclusividade, urgencia, economia-ativada]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- cupom-desconto
+- exclusividade
+- urgencia
+- economia-ativada
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, retargeting, primeira-compra, recuperacao-carrinho]
-avoid_for: [premium-luxo, b2b-enterprise, cold-audience-sem-contexto]
-event_tags: [primeira-compra, black-friday, dia-do-consumidor, email-recovery]
-
+best_for:
+- conversao-direta
+- retargeting
+- primeira-compra
+- recuperacao-carrinho
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- cold-audience-sem-contexto
+event_tags:
+- primeira-compra
+- black-friday
+- dia-do-consumidor
+- email-recovery
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — cupom agressivo viola diretriz editorial" }
-    - { id: taboola_feed_square,    reason: "Native — código visível reprovado" }
-    - { id: taboola_midarticle,     reason: "Native feel incompatível" }
-    - { id: yt_masthead,            reason: "16:9 — cupom perde impacto em wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — código + produto + CTA não cabem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — insuficiente" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — código ilegível" }
+  - id: taboola_feed_thumbnail
+    reason: Native — cupom agressivo viola diretriz editorial
+  - id: taboola_feed_square
+    reason: Native — código visível reprovado
+  - id: taboola_midarticle
+    reason: Native feel incompatível
+  - id: yt_masthead
+    reason: 16:9 — cupom perde impacto em wide
+  - id: gdn_leaderboard
+    reason: 728x90 — código + produto + CTA não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — insuficiente
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — código ilegível
+template_color_defaults:
+  BG_PRIMARY: '#FFE5EC'
+  BG_SECONDARY: '#FFF5BE'
+  BG_PRIMARY_2: '#FFD60A'
+  TEXT_MUTED: '#D93A3A'
+  CTA_BG: '#E63946'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Cupom de Desconto BR
@@ -105,13 +175,13 @@ Estático que exibe cupom de desconto com código visível e borda tracejada (fo
 Create a Brazilian discount-coupon ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: soft warm paper-textured coupon color (e.g. pink #FFE5EC or yellow #FFF5BE) with 4% natural paper grain, entire frame bordered by a dashed black line simulating a tear-off coupon ticket, small scissor icons in upper corners suggesting "cut here"
+- Background: soft warm paper-textured coupon color (e.g. {BG_PRIMARY} or {BG_SECONDARY}) with 4% natural paper grain, entire frame bordered by a dashed black line simulating a tear-off coupon ticket, small scissor icons in upper corners suggesting "cut here"
 - Left (30% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, resting naturally on the coupon surface as if it came out of the packaging, soft key light from top-left at 45 degrees, medium specular, drop shadow at 45 degrees angle 16px soft blur 28% opacity
 - Center-right: massive discount value "{DISCOUNT_VALUE}" (e.g. "10% OFF" or "R$ 20 OFF") in black ultra-bold condensed sans-serif (Impact / Anton style), occupying 30% of image height
-- Below the discount value: highlighted coupon code strip in bright yellow #FFD60A background with black monospace uppercase bold text "USE O CÓDIGO: {COUPON_CODE}" (e.g. "PRIMEIRA10"), like a real coupon code bar
+- Below the discount value: highlighted coupon code strip in {BG_PRIMARY_2} background with black monospace uppercase bold text "USE O CÓDIGO: {COUPON_CODE}" (e.g. "PRIMEIRA10"), like a real coupon code bar
 - Top-center: headline "{HEADLINE}" (e.g. "CUPOM EXCLUSIVO") in black Montserrat Bold uppercase
-- Right side small text: "Válido até {VALIDITY_DATE}" in dark red #D93A3A Inter SemiBold
-- Bottom center: solid red #E63946 rectangular CTA button with white bold text "{CTA_TEXT}"
+- Right side small text: "Válido até {VALIDITY_DATE}" in {TEXT_MUTED} Inter SemiBold
+- Bottom center: {CTA_BG} rectangular CTA button with white bold text "{CTA_TEXT}"
 - Bottom micro-text: "*{RULES_TEXT}" (e.g. "válido na primeira compra") in dark gray Inter Regular
 
 STYLE:

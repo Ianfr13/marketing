@@ -6,40 +6,105 @@ category: E-Commerce & DTC
 subcategory: Beauty & Wellness — Asian Trend
 industry: health
 ad_type: static
-angles: [trend-global, ritual-multi-step, glass-skin, wellness-estetico]
-funnel_stages: [tofu, mofu, bofu]
-audience_temp: [cold, warm, hot]
+angles:
+- trend-global
+- ritual-multi-step
+- glass-skin
+- wellness-estetico
+funnel_stages:
+- tofu
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
+- hot
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [brand-awareness, trend-riding, audiencia-feminina-jovem-madura, viral-potential]
-avoid_for: [audiencia-exclusivamente-masculina-tradicional, b2b-enterprise]
-event_tags: [k-beauty-week, glass-skin-trend, skin-cycling, asian-beauty]
-
+best_for:
+- brand-awareness
+- trend-riding
+- audiencia-feminina-jovem-madura
+- viral-potential
+avoid_for:
+- audiencia-exclusivamente-masculina-tradicional
+- b2b-enterprise
+event_tags:
+- k-beauty-week
+- glass-skin-trend
+- skin-cycling
+- asian-beauty
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: step-grid-or-portrait }
-  "4:5":  { pixels: "1080x1350", layout: step-grid-or-portrait, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical-routine }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: step-grid-or-portrait
+  '4:5':
+    pixels: 1080x1350
+    layout: step-grid-or-portrait
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical-routine
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_square, name: "Taboola Feed Square",    aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Wide 16:9 — step grid vertical não traduz" }
-    - { id: yt_masthead,            reason: "Wide — composição vertical de ritual quebra" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível mostrar multi-step" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: gdn_leaderboard,        reason: "728x90 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — perde detalhe de produto pequeno" }
+  - id: taboola_feed_thumbnail
+    reason: Wide 16:9 — step grid vertical não traduz
+  - id: yt_masthead
+    reason: Wide — composição vertical de ritual quebra
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível mostrar multi-step
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: gdn_leaderboard
+    reason: 728x90 — idem
+  - id: fb_right_column
+    reason: Low-res — perde detalhe de produto pequeno
+template_color_defaults:
+  TEXT_PRIMARY: '#2A2422'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # K-Beauty / J-Beauty Trend
@@ -108,7 +173,7 @@ COMPOSITION ({LAYOUT_MODE}):
 - {LAYOUT_MODE_DESCRIPTION}:
   • if step-grid: 2x3 grid of {NUMBER_OF_STEPS} product photographs, each numbered with thin serif numeral "01", "02", etc., and small label "{STEP_LABEL}" underneath, all arranged cleanly
   • if portrait close-up: photorealistic closeup of {PORTRAIT_SUBJECT} showing glass skin effect (hydrated luminous complexion, visible iridescent highlight on cheekbones and forehead, no heavy makeup, natural poreless look), with 1 product softly blurred in foreground bokeh
-- Top area: serif light headline "{HEADLINE}" in 2 lines (Cormorant Garamond or Spectral Light style), color warm off-black #2A2422
+- Top area: serif light headline "{HEADLINE}" in 2 lines (Cormorant Garamond or Spectral Light style), color {TEXT_PRIMARY}
 - Bottom area: line name "{LINE_NAME}" in small serif italic, optional thin-line CTA "{CTA_TEXT}"
 - Photography of products: soft frontal key light with pastel rim-light creating glass skin glow, soft shadow 90 degrees below at 12% opacity
 

@@ -6,40 +6,107 @@ category: Food & Beverage
 subcategory: Product Feature
 industry: food
 ad_type: static
-angles: [feature, novidade, curiosidade, desejo]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- feature
+- novidade
+- curiosidade
+- desejo
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: false
 generation_steps: 1
-best_for: [brand-awareness, novo-lancamento, discovery, engajamento]
-avoid_for: [bofu-urgente, b2b-enterprise, liquidacao]
-event_tags: [launch, seasonal, new-menu]
-
+best_for:
+- brand-awareness
+- novo-lancamento
+- discovery
+- engajamento
+avoid_for:
+- bofu-urgente
+- b2b-enterprise
+- liquidacao
+event_tags:
+- launch
+- seasonal
+- new-menu
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed",         aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_midarticle,     name: "Taboola Mid-article",   aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,            name: "YouTube Masthead",      aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_midarticle
+    name: Taboola Mid-article
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: gdn_leaderboard,        reason: "728x90 — estreito demais para prato hero" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para legenda de item" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res desktop — textura do prato some" }
+  - id: gdn_leaderboard
+    reason: 728x90 — estreito demais para prato hero
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para legenda de item
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res desktop — textura do prato some
+template_color_defaults:
+  BADGE_BG: '#C9A961'
+  BADGE_TEXT: '#8B1E3F'
 ---
 
 # Menu Showcase / Item Spotlight
@@ -104,7 +171,7 @@ Create an editorial Menu Showcase / Item Spotlight ad in {ASPECT_RATIO} aspect r
 COMPOSITION (centered hero layout):
 - Background: solid {BG_COLOR} with subtle radial vignette darkening edges by 15%, no patterns, no distracting textures
 - Center (60% of frame): photorealistic hero shot of {DISH_HERO_VISUAL} at a 30-45 degree angle, Rembrandt lighting from top-side creating dramatic triangular shadow, soft rim light from upper-rear separating the dish from background, gentle glisten on textured surfaces, contact shadow beneath at 55 degrees with 40% opacity soft blur, natural color saturation
-- Top-center: thin champagne gold #C9A961 decorative horizontal line, beneath it a circular burgundy #8B1E3F badge with white text "{NEW_BADGE}" in letter-spaced uppercase
+- Top-center: thin champagne {BADGE_BG} decorative horizontal line, beneath it a circular burgundy {BADGE_TEXT} badge with white text "{NEW_BADGE}" in letter-spaced uppercase
 - Bottom-center block: dish name "{DISH_NAME}" in Playfair Display or Cormorant Garamond serif, color {TEXT_COLOR}, large size occupying 2 lines if needed
 - Beneath the name: dish description "{DISH_DESCRIPTION}" in Inter Light italic, single line, smaller and muted
 - Bottom: thin champagne gold line with price "{CURRENCY_SYMBOL}{PRICE}" in Didot serif centered below

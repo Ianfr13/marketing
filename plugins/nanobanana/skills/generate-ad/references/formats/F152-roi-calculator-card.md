@@ -6,40 +6,114 @@ category: SaaS & B2B
 subcategory: Prova de Valor Quantitativa
 industry: multi
 ad_type: static
-angles: [roi, economia, autoridade, racional, prova-quantitativa]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- roi
+- economia
+- autoridade
+- racional
+- prova-quantitativa
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [b2b, saas, lead-gen, decisao-racional, executivos]
-avoid_for: [impulso-compra, emocional-puro, audiencia-jovem-casual]
-event_tags: [fiscal-year-end, budget-planning]
-
+best_for:
+- b2b
+- saas
+- lead-gen
+- decisao-racional
+- executivos
+avoid_for:
+- impulso-compra
+- emocional-puro
+- audiencia-jovem-casual
+event_tags:
+- fiscal-year-end
+- budget-planning
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_square,    name: "Taboola Feed Square",   aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_midarticle,     name: "Taboola Midarticle",    aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_midarticle
+    name: Taboola Midarticle
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: ig_reels_cover,         reason: "Formato racional nao combina com logica de Reels" }
-    - { id: yt_masthead,            reason: "16:9 wide distorce layout de calculadora" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaco para valores e formula" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossivel" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — numeros ficam ilegiveis" }
+  - id: ig_reels_cover
+    reason: Formato racional nao combina com logica de Reels
+  - id: yt_masthead
+    reason: 16:9 wide distorce layout de calculadora
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaco para valores e formula
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossivel
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — numeros ficam ilegiveis
+template_color_defaults:
+  BG_PRIMARY: '#FAFAFA'
+  BG_SECONDARY: '#EFF6FF'
+  TEXT_PRIMARY: '#1E3A8A'
+  BORDER: '#FFFFFF'
+  BORDER_2: '#E5E7EB'
+  ACCENT: '#6B7280'
+  ACCENT_2: '#1E3A8A'
+  ACCENT_3: '#F97316'
+  BG_PRIMARY_2: '#D1FAE5'
+  BG_SECONDARY_2: '#065F46'
+  CTA_BG: '#1E3A8A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # ROI Calculator Card
@@ -104,15 +178,15 @@ Anuncio estatico que simula uma mini-calculadora de retorno: input (custo atual/
 Create a clean ROI Calculator Card ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}, financial infographic style.
 
 COMPOSITION (centered floating calculator panel):
-- Background: soft off-white #FAFAFA or pale blue #EFF6FF with subtle 3% grain, no banding
-- Top 12%: Headline "{HEADLINE_ROI}" centered in Montserrat Bold uppercase dark navy #1E3A8A, max 7 words
-- Central 65% height: floating white card #FFFFFF with 16px rounded corners, 1px subtle gray #E5E7EB border, soft drop shadow at 90 degrees with 15% opacity 20px blur
-- Inside panel row 1: label "{LABEL_A}" on left in Inter Medium 18pt medium gray #6B7280, value "{VALUE_A}" on right in Roboto Mono Bold 48pt dark navy #1E3A8A
-- Inside panel row 2: operator symbol ("X" or "-" or "/") in Montserrat Black 72pt orange #F97316 on left, label "{LABEL_B}" and value "{VALUE_B}" following
+- Background: {BG_PRIMARY} or {BG_SECONDARY} with subtle 3% grain, no banding
+- Top 12%: Headline "{HEADLINE_ROI}" centered in Montserrat Bold uppercase {TEXT_PRIMARY}, max 7 words
+- Central 65% height: floating white card {BORDER} with 16px rounded corners, 1px {BORDER_2} border, soft drop shadow at 90 degrees with 15% opacity 20px blur
+- Inside panel row 1: label "{LABEL_A}" on left in Inter Medium 18pt {ACCENT}, value "{VALUE_A}" on right in Roboto Mono Bold 48pt {ACCENT_2}
+- Inside panel row 2: operator symbol ("X" or "-" or "/") in Montserrat Black 72pt {ACCENT_3} on left, label "{LABEL_B}" and value "{VALUE_B}" following
 - Horizontal divider 1px gray below row 2
-- Inside panel bottom row (highlighted): mint green background #D1FAE5 strip, label "{RESULT_LABEL}" in Inter Medium 18pt dark green #065F46, result "{CURRENCY_SYMBOL}{RESULT_VALUE}" in Montserrat Black 64pt dark green #065F46, with unit suffix "{UNIT}" in Inter Regular 20pt next to it
+- Inside panel bottom row (highlighted): mint green background {BG_PRIMARY_2} strip, label "{RESULT_LABEL}" in Inter Medium 18pt {BG_SECONDARY_2}, result "{CURRENCY_SYMBOL}{RESULT_VALUE}" in Montserrat Black 64pt {BG_SECONDARY_2}, with unit suffix "{UNIT}" in Inter Regular 20pt next to it
 - Below panel: subcopy "{SUB_COPY}" in Inter Regular 16pt medium gray, centered, max 10 words
-- Bottom 8%: dark blue #1E3A8A rectangular CTA button with white bold text "{CTA_TEXT}"
+- Bottom 8%: {CTA_BG} rectangular CTA button with white bold text "{CTA_TEXT}"
 
 STYLE:
 - Clean SaaS / fintech calculator aesthetic, numerical and trustworthy

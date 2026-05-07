@@ -6,42 +6,115 @@ category: Cognitive Triggers & Psychology
 subcategory: Visual Isolation & Attention
 industry: multi
 ad_type: static
-angles: [diferenciacao, isolamento-visual, atencao-pre-consciente, singularidade]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- diferenciacao
+- isolamento-visual
+- atencao-pre-consciente
+- singularidade
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: false
 generation_steps: 1
-best_for: [brand-awareness, engajamento, feed-stopper, retargeting]
-avoid_for: [bofu-conversao-pura, premium-luxo-muito-clean]
-event_tags: [launch, rebrand]
-
+best_for:
+- brand-awareness
+- engajamento
+- feed-stopper
+- retargeting
+avoid_for:
+- bofu-conversao-pura
+- premium-luxo-muito-clean
+event_tags:
+- launch
+- rebrand
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1200x628" }
-    - { id: gdn_large_rectangle, name: "GDN Large Rectangle",    aspect: "1:1",  pixels: "336x280" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: gdn_large_rectangle
+    name: GDN Large Rectangle
+    aspect: '1:1'
+    pixels: 336x280
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — pattern interrupt é agressivo para editorial" }
-    - { id: taboola_feed_square,    reason: "Native — viola feel de conteúdo" }
-    - { id: taboola_midarticle,     reason: "Native — quebra fluxo de leitura editorial" }
-    - { id: gdn_leaderboard,        reason: "728x90 — grade + elemento isolado não cabem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — ilegível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — padrão visual perde impacto" }
+  - id: taboola_feed_thumbnail
+    reason: Native — pattern interrupt é agressivo para editorial
+  - id: taboola_feed_square
+    reason: Native — viola feel de conteúdo
+  - id: taboola_midarticle
+    reason: Native — quebra fluxo de leitura editorial
+  - id: gdn_leaderboard
+    reason: 728x90 — grade + elemento isolado não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — padrão visual perde impacto
+template_color_defaults:
+  BG_PRIMARY: '#FAFAFA'
+  BG_SECONDARY: '#0A0A0A'
+  BG_SECONDARY_2: '#E5E7EB'
+  TEXT_MUTED: '#9CA3AF'
+  TEXT_MUTED_2: '#374151'
+  ACCENT: '#F97316'
+  ACCENT_2: '#FACC15'
+  ACCENT_3: '#EC4899'
+  ACCENT_4: '#10B981'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Von Restorff Effect / Stand Out
@@ -96,9 +169,9 @@ Anúncio estático baseado em pattern interrupt visual: uma grade de 20-50 itens
 Create a Pattern Interrupt / Stand Out ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (grid with one isolated element):
-- Background: completely uniform solid {BACKGROUND_COLOR} (#FAFAFA soft white OR #0A0A0A charcoal OR #E5E7EB light gray), zero texture, zero noise, completely flat
-- Main area (75% of image): uniform grid of {GRID_ITEMS_COUNT} identical elements (for example: simple {PATTERN_ELEMENT} shapes — small gray circles, pill bottles, question marks, people silhouettes) arranged in {GRID_COLS} columns by {GRID_ROWS} rows, perfectly spaced, all drawn in the same muted gray color #9CA3AF or #374151, flat 2D minimal illustration style, no shadows
-- One single element at position "{HIGHLIGHT_POSITION}" (typically right-third or upper-center) is drastically different: rendered in vibrant {HIGHLIGHT_COLOR} (#F97316 orange / #FACC15 yellow / #EC4899 magenta / #10B981 green) and optionally slightly larger (110% scale) with a subtle soft halo glow around it
+- Background: completely uniform solid {BACKGROUND_COLOR} ({BG_PRIMARY} soft white OR {BG_SECONDARY} charcoal OR {BG_SECONDARY_2} light gray), zero texture, zero noise, completely flat
+- Main area (75% of image): uniform grid of {GRID_ITEMS_COUNT} identical elements (for example: simple {PATTERN_ELEMENT} shapes — small gray circles, pill bottles, question marks, people silhouettes) arranged in {GRID_COLS} columns by {GRID_ROWS} rows, perfectly spaced, all drawn in the same muted gray color {TEXT_MUTED} or {TEXT_MUTED_2}, flat 2D minimal illustration style, no shadows
+- One single element at position "{HIGHLIGHT_POSITION}" (typically right-third or upper-center) is drastically different: rendered in vibrant {HIGHLIGHT_COLOR} ({ACCENT} orange / {ACCENT_2} yellow / {ACCENT_3} magenta / {ACCENT_4} green) and optionally slightly larger (110% scale) with a subtle soft halo glow around it
 - Top 10% of image: small headline "{HEADLINE}" in {HEADLINE_COLOR} Montserrat Bold uppercase, very concise (3-5 words max), centered
 - Bottom 15% of image: CTA button "{CTA_TEXT}" in solid {HIGHLIGHT_COLOR} background with contrasting text, bold uppercase, rectangular rounded corners
 

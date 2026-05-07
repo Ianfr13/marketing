@@ -6,41 +6,109 @@ category: E-Commerce & DTC
 subcategory: Recorrencia e LTV
 industry: multi
 ad_type: static
-angles: [recorrencia, economia-recorrente, conveniencia, ltv, membership]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- recorrencia
+- economia-recorrente
+- conveniencia
+- ltv
+- membership
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [assinatura, ltv-expansion, retargeting-recorrente, subscribe-save]
-avoid_for: [compra-unica, brand-awareness, cold-audience]
-event_tags: [launch-subscription, annual-renewal]
-
+best_for:
+- assinatura
+- ltv-expansion
+- retargeting-recorrente
+- subscribe-save
+avoid_for:
+- compra-unica
+- brand-awareness
+- cold-audience
+event_tags:
+- launch-subscription
+- annual-renewal
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — assinatura com preco violates editorial" }
-    - { id: taboola_feed_square,    reason: "Native — CTA recorrente e reprovado" }
-    - { id: taboola_midarticle,     reason: "Native — percepcao de subscribe model e promo" }
-    - { id: yt_masthead,            reason: "16:9 achata hierarquia de beneficios listados" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaco para lista de beneficios" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossivel" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — beneficios ficam ilegiveis" }
+  - id: taboola_feed_thumbnail
+    reason: Native — assinatura com preco violates editorial
+  - id: taboola_feed_square
+    reason: Native — CTA recorrente e reprovado
+  - id: taboola_midarticle
+    reason: Native — percepcao de subscribe model e promo
+  - id: yt_masthead
+    reason: 16:9 achata hierarquia de beneficios listados
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaco para lista de beneficios
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossivel
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — beneficios ficam ilegiveis
+template_color_defaults:
+  BG_PRIMARY: '#1E1B4B'
+  BG_SECONDARY: '#312E81'
+  BG_PRIMARY_2: '#FFFFFF'
+  BADGE_BG: '#D4AF37'
+  BG_PRIMARY_3: '#4F46E5'
+  ACCENT: '#10B981'
+  CTA_BG: '#FBBF24'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Membership / Subscribe & Save
@@ -102,13 +170,13 @@ Anuncio estatico que apresenta um plano de assinatura com beneficios visiveis: d
 Create a premium Membership / Subscribe & Save card ad in {ASPECT_RATIO} aspect ratio for {PLAN_NAME}.
 
 COMPOSITION (centered floating card):
-- Background: deep gradient from midnight blue #1E1B4B to royal purple #312E81, subtle 5% grain, no banding
+- Background: deep gradient from midnight {BG_PRIMARY} to royal {BG_SECONDARY}, subtle 5% grain, no banding
 - Top 15%: Headline "{HEADLINE_MEMBERSHIP}" centered in Montserrat Bold uppercase white, max 7 words, high contrast
-- Center (70% width): floating white card #FFFFFF with 16px rounded corners, large external drop shadow at 90 degrees with 40% opacity and 50px blur for pronounced lift
-- Inside card top area: plan name "{PLAN_NAME}" in Montserrat Black 32pt dark gray, with small gold pill badge "MEMBRO" #D4AF37 rotated -5 degrees in top-right corner
-- Inside card center: large price "{CURRENCY_SYMBOL}{MONTHLY_PRICE}" in Montserrat Black 56pt royal blue #4F46E5, followed by "/mes" in Inter Regular 22pt medium gray
-- Below price: 4 to 5 benefit rows, each with green #10B981 checkmark icon and benefit text in Inter Medium 20pt dark gray, left-aligned
-- Inside card bottom: rectangular CTA button in yellow #FBBF24 with black bold text "{CTA_TEXT}", full card width, clean typography
+- Center (70% width): floating white card {BG_PRIMARY_2} with 16px rounded corners, large external drop shadow at 90 degrees with 40% opacity and 50px blur for pronounced lift
+- Inside card top area: plan name "{PLAN_NAME}" in Montserrat Black 32pt dark gray, with small gold pill badge "MEMBRO" {BADGE_BG} rotated -5 degrees in top-right corner
+- Inside card center: large price "{CURRENCY_SYMBOL}{MONTHLY_PRICE}" in Montserrat Black 56pt royal {BG_PRIMARY_3}, followed by "/mes" in Inter Regular 22pt medium gray
+- Below price: 4 to 5 benefit rows, each with {ACCENT} checkmark icon and benefit text in Inter Medium 20pt dark gray, left-aligned
+- Inside card bottom: rectangular CTA button in {CTA_BG} with black bold text "{CTA_TEXT}", full card width, clean typography
 - Optional right of card (25% width): hero shot of {PRODUCT_HERO_VISUAL}, soft studio lighting from top-left at 45 degrees, rim light warm tones
 - Bottom 8%: disclaimer "{CANCEL_DISCLAIMER}" in Inter Regular 14pt white 70% opacity, centered
 

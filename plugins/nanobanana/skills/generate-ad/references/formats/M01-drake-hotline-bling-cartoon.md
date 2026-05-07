@@ -6,39 +6,92 @@ category: Meme & Native Social
 subcategory: Comparison Meme
 industry: multi
 ad_type: meme-static
-angles: [comparison, transformation, in-group, humor]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- comparison
+- transformation
+- in-group
+- humor
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [engagement, scroll-stop, native-feed, brand-awareness]
-avoid_for: [premium-luxo, b2b-enterprise, regulatory-strict]
+best_for:
+- engagement
+- scroll-stop
+- native-feed
+- brand-awareness
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- regulatory-strict
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: horizontal }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080", recommended: true }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — meme format viola diretrizes editoriais" }
-    - { id: taboola_feed_square,    reason: "Native — memes não são percebidos como native content" }
-    - { id: taboola_midarticle,     reason: "Native — humor reduz credibilidade editorial" }
-    - { id: fb_right_column,        reason: "Low-res — painéis ficam ilegíveis em 254x133" }
-    - { id: gdn_leaderboard,        reason: "728x90 — dois painéis não cabem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível ler panel labels" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: yt_masthead,            reason: "16:9 — formato Drake é vertical por natureza" }
+  - id: taboola_feed_thumbnail
+    reason: Native — meme format viola diretrizes editoriais
+  - id: taboola_feed_square
+    reason: Native — memes não são percebidos como native content
+  - id: taboola_midarticle
+    reason: Native — humor reduz credibilidade editorial
+  - id: fb_right_column
+    reason: Low-res — painéis ficam ilegíveis em 254x133
+  - id: gdn_leaderboard
+    reason: 728x90 — dois painéis não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível ler panel labels
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: yt_masthead
+    reason: 16:9 — formato Drake é vertical por natureza
+template_color_defaults:
+  BG_PRIMARY: '#FFD93D'
 ---
 
 # Drake Hotline Bling (Cartoon)
@@ -101,12 +154,12 @@ Create a cartoon/illustrated Drake Hotline Bling meme in {ASPECT_RATIO} aspect r
 PANEL 1 (TOP - REJECTION):
 - Left half: illustrated cartoon Drake with his face turned sideways, hand raised in a blocking "no thanks" gesture, wearing a red jacket, neutral to displeased expression. Bold black outlines 4px thick, flat cartoon shading with warm brown skin tone, minimal highlights.
 - Right half: solid white background with bold uppercase label text "{PANEL_1_TEXT}" in black Impact-style condensed sans-serif, max 8 words, centered vertically, 40px inner margin.
-- Background of panel: flat warm yellow #FFD93D.
+- Background of panel: flat {BG_PRIMARY}.
 
 PANEL 2 (BOTTOM - APPROVAL):
 - Left half: same illustrated Drake but now smiling and pointing to the right with an approving "yes this" gesture, same red jacket, positive expression. Same cartoon style.
 - Right half: solid white background with bold uppercase label text "{PANEL_2_TEXT}" in black Impact-style condensed sans-serif, max 8 words, centered vertically, 40px inner margin. Include product/brand name "{PRODUCT_NAME}" naturally in this label.
-- Background of panel: flat warm yellow #FFD93D.
+- Background of panel: flat {BG_PRIMARY}.
 
 STYLE:
 - Pure cartoon illustration, NOT photorealistic. Bold black outlines, flat colors, high contrast.

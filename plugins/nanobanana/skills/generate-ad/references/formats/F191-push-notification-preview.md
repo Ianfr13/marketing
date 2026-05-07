@@ -6,39 +6,97 @@ category: App, Mobile & Games
 subcategory: Re-engagement & Native UI
 industry: tech
 ad_type: static
-angles: [curiosidade, familiaridade, re-engajamento, native-ui-mimicry]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- curiosidade
+- familiaridade
+- re-engajamento
+- native-ui-mimicry
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [app-install, reativacao, curiosidade-click, lookalike]
-avoid_for: [premium-luxo, b2b-enterprise, bofu-direto-ecom]
-event_tags: [launch, feature-release, reengage-campaign]
-
+best_for:
+- app-install
+- reativacao
+- curiosidade-click
+- lookalike
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- bofu-direto-ecom
+event_tags:
+- launch
+- feature-release
+- reengage-campaign
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — mimic de UI pode confundir leitor, Taboola reprova" }
-    - { id: taboola_midarticle,     reason: "Idem — ambiguidade UI/ad" }
-    - { id: yt_masthead,            reason: "16:9 — push é elemento vertical/quadrado" }
-    - { id: gdn_leaderboard,        reason: "728x90 — notificação não cabe com legibilidade" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: fb_right_column,        reason: "Low-res — detalhe de UI fica borrado" }
-    - { id: fb_marketplace,         reason: "Marketplace é contexto de shopping, push não fit" }
+  - id: taboola_feed_thumbnail
+    reason: Native — mimic de UI pode confundir leitor, Taboola reprova
+  - id: taboola_midarticle
+    reason: Idem — ambiguidade UI/ad
+  - id: yt_masthead
+    reason: 16:9 — push é elemento vertical/quadrado
+  - id: gdn_leaderboard
+    reason: 728x90 — notificação não cabe com legibilidade
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: fb_right_column
+    reason: Low-res — detalhe de UI fica borrado
+  - id: fb_marketplace
+    reason: Marketplace é contexto de shopping, push não fit
+template_color_defaults:
+  BG_PRIMARY: '#8E8E93'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Push Notification Preview
@@ -103,7 +161,7 @@ COMPOSITION:
 - Top-center (small): system UI elements — clock "{TIME_DISPLAY}" large in thin white condensed, date "{DATE_DISPLAY}" below in smaller weight, matching {OS_STYLE} typography
 - Center: realistic push notification card, white glassmorphic with 75% opacity and 40px backdrop blur effect, rounded corners 18px, soft shadow 20% opacity beneath
   - Left inside card (60x60px): app icon "{APP_ICON_DESCRIPTION}" rounded square 22% radius, vibrant {BRAND_COLOR} fill
-  - Top-right inside card: app name "{APP_NAME}" in {OS_STYLE} semibold gray #8E8E93, timestamp "{TIMESTAMP}" aligned right
+ - Top-right inside card: app name "{APP_NAME}" in {OS_STYLE} semibold {BG_PRIMARY}, timestamp "{TIMESTAMP}" aligned right
   - Below app name: notification title "{NOTIF_TITLE}" in {OS_STYLE} semibold dark text, single line
   - Below title: notification body "{NOTIF_BODY}" in {OS_STYLE} regular gray, max 2 lines, ending with ellipsis if truncated
 - Below notification (outside the UI), 80px gap: marketing headline "{HEADLINE}" in {BRAND_FONT} bold in white on dark background

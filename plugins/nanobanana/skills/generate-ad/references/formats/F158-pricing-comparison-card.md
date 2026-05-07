@@ -6,40 +6,102 @@ category: B2B, SaaS & Lead Gen
 subcategory: Pricing & Plans
 industry: tech
 ad_type: static
-angles: [comparison, transparencia, ancoragem-preco, decisao-rapida]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- comparison
+- transparencia
+- ancoragem-preco
+- decisao-rapida
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, lead-gen, trial-signup, upgrade-plano]
-avoid_for: [premium-luxo, cold-audience, brand-awareness, produtos-emocionais]
+best_for:
+- conversao-direta
+- lead-gen
+- trial-signup
+- upgrade-plano
+avoid_for:
+- premium-luxo
+- cold-audience
+- brand-awareness
+- produtos-emocionais
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — card de preço agressivo viola diretrizes editoriais" }
-    - { id: taboola_feed_square,    reason: "Native — tabela de planos parece retail" }
-    - { id: taboola_midarticle,     reason: "Native — preço destacado não encaixa em contexto editorial" }
-    - { id: yt_masthead,            reason: "16:9 não acomoda 3 colunas legíveis em thumbnail wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para 3 tiers + CTAs" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — inviável para tabela comparativa" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res desktop — texto de tiers ilegível" }
+  - id: taboola_feed_thumbnail
+    reason: Native — card de preço agressivo viola diretrizes editoriais
+  - id: taboola_feed_square
+    reason: Native — tabela de planos parece retail
+  - id: taboola_midarticle
+    reason: Native — preço destacado não encaixa em contexto editorial
+  - id: yt_masthead
+    reason: 16:9 não acomoda 3 colunas legíveis em thumbnail wide
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para 3 tiers + CTAs
+  - id: gdn_mobile_banner
+    reason: 320x50 — inviável para tabela comparativa
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res desktop — texto de tiers ilegível
+template_color_defaults:
+  TEXT_PRIMARY: '#1A1A2E'
+  CTA_BG: '#FFFFFF'
+  CTA_TEXT: '#E5E7EB'
+  CTA_TEXT_2: '#10B981'
+  CTA_TEXT_3: '#FFD60A'
+  CTA_TEXT_4: '#E94560'
+  TEXT_MUTED: '#6B7280'
 ---
 
 # Pricing Comparison Card
@@ -101,12 +163,12 @@ Create a clean Pricing Comparison Card ad in {ASPECT_RATIO} aspect ratio for {BR
 
 COMPOSITION (horizontal 3-column layout):
 - Background: solid {BACKGROUND_COLOR} with subtle 3% noise texture, no banding
-- Top-center: headline "{HEADLINE}" in Montserrat Bold uppercase, dark navy #1A1A2E, single line, max 6 words
+- Top-center: headline "{HEADLINE}" in Montserrat Bold uppercase, {TEXT_PRIMARY}, single line, max 6 words
 - Three pricing cards arranged side-by-side, each occupying 30% of width with 16px gap:
-  - Left card (Tier 1 — "{TIER_1_NAME}"): white background #FFFFFF, 1px border #E5E7EB, 12px rounded corners, plan name top, massive price "{CURRENCY_SYMBOL}{TIER_1_PRICE}/mo" in Montserrat Black, three benefit bullets with small green checkmark #10B981, solid outlined CTA button "{CTA_TEXT}" at bottom
-  - Center card (Tier 2 — "{TIER_2_NAME}", HIGHLIGHTED): elevated 12px above others, background {HIGHLIGHT_COLOR}, white text inside, yellow #FFD60A pill badge "{POPULAR_LABEL}" floating at top edge with -5 degrees rotation, massive price in white, four benefit bullets with white checkmarks, solid red #E94560 CTA button
+  - Left card (Tier 1 — "{TIER_1_NAME}"): white background {CTA_BG}, 1px border {CTA_TEXT}, 12px rounded corners, plan name top, massive price "{CURRENCY_SYMBOL}{TIER_1_PRICE}/mo" in Montserrat Black, three benefit bullets with small green checkmark {CTA_TEXT_2}, solid outlined CTA button "{CTA_TEXT}" at bottom
+ - Center card (Tier 2 — "{TIER_2_NAME}", HIGHLIGHTED): elevated 12px above others, background {HIGHLIGHT_COLOR}, white text inside, {CTA_TEXT_3} pill badge "{POPULAR_LABEL}" floating at top edge with -5 degrees rotation, massive price in white, four benefit bullets with white checkmarks, {CTA_TEXT_4} CTA button
   - Right card (Tier 3 — "{TIER_3_NAME}"): same style as left card but with four bullets including premium-tier features
-- Bottom-center: thin reassurance line "{GUARANTEE_TEXT}" in Inter Regular 16pt gray #6B7280
+- Bottom-center: thin reassurance line "{GUARANTEE_TEXT}" in Inter Regular 16pt {TEXT_MUTED}
 - Soft drop shadow beneath all three cards: 0px 4px 12px rgba(0,0,0,0.08)
 
 STYLE:

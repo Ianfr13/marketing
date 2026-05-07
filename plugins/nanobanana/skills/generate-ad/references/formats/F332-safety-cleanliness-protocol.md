@@ -6,40 +6,108 @@ category: Local Services
 subcategory: Trust & Operations
 industry: multi
 ad_type: static
-angles: [confianca, protocolo, seguranca, padrao-operacional]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- confianca
+- protocolo
+- seguranca
+- padrao-operacional
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, quebra-objecao, clinica-salao-restaurante, first-visit]
-avoid_for: [dtc-puro-online-sem-servico, commodity-baixo-envolvimento]
-event_tags: [pos-pandemia, inverno-gripes, retomada, reabertura]
-
+best_for:
+- conversao-direta
+- quebra-objecao
+- clinica-salao-restaurante
+- first-visit
+avoid_for:
+- dtc-puro-online-sem-servico
+- commodity-baixo-envolvimento
+event_tags:
+- pos-pandemia
+- inverno-gripes
+- retomada
+- reabertura
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_square, name: "Taboola Feed Square",    aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "16:9 native — checklist vertical + foto perde em wide" }
-    - { id: taboola_midarticle,     reason: "Native — conteúdo visualmente prescritivo destoa de editorial" }
-    - { id: yt_masthead,            reason: "16:9 não acomoda lista vertical de protocolos" }
-    - { id: gdn_leaderboard,        reason: "728x90 — checklist ilegível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para ícones e itens" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — detalhes operacionais não leem" }
+  - id: taboola_feed_thumbnail
+    reason: 16:9 native — checklist vertical + foto perde em wide
+  - id: taboola_midarticle
+    reason: Native — conteúdo visualmente prescritivo destoa de editorial
+  - id: yt_masthead
+    reason: 16:9 não acomoda lista vertical de protocolos
+  - id: gdn_leaderboard
+    reason: 728x90 — checklist ilegível
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para ícones e itens
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — detalhes operacionais não leem
+template_color_defaults:
+  BG_PRIMARY: '#FAFAFA'
+  BG_SECONDARY: '#DBEAFE'
+  TEXT_PRIMARY: '#1A1A2E'
+  TEXT_PRIMARY_2: '#C9A227'
+  ACCENT: '#16A34A'
+  BORDER: '#E5E7EB'
+  CTA_BG: '#1A1A2E'
+  TEXT_MUTED: '#6B7280'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Safety / Cleanliness Protocol
@@ -98,16 +166,16 @@ Anúncio estático que lista protocolos operacionais de segurança e higiene com
 Create a Safety and Cleanliness Protocol ad in {ASPECT_RATIO} aspect ratio for {BRAND_NAME}.
 
 COMPOSITION (horizontal list-centric layout):
-- Background: clinical off-white #FAFAFA solid with 3% subtle grain, optional 10% soft blue tint #DBEAFE in upper-right corner
-- Top area (12-20%): headline "{HEADLINE}" in navy #1A1A2E Montserrat Bold, and below it a small chip "{PROTOCOL_COUNT_CHIP}" in gold #C9A227 pill with navy text
+- Background: clinical {BG_PRIMARY} solid with 3% subtle grain, optional 10% soft blue tint {BG_SECONDARY} in upper-right corner
+- Top area (12-20%): headline "{HEADLINE}" in {TEXT_PRIMARY} Montserrat Bold, and below it a small chip "{PROTOCOL_COUNT_CHIP}" in {TEXT_PRIMARY_2} pill with navy text
 - Center-left (38% width): a clean minimal visual anchor — either a large outlined icon in navy {MAIN_ICON_TYPE} or a subtle photograph of {AMBIENT_PHOTO_DESCRIPTION} (clean clinical environment, bright high-key lighting, shallow DOF, no people or only hands at work)
 - Center-right (55% width): vertical checklist — 5 rows, each with:
-  - Green #16A34A checkmark circle at left
+ - {ACCENT} checkmark circle at left
   - Small outline icon in navy at center-left of row
   - Protocol text in Inter Medium navy: "{PROTOCOL_1}", "{PROTOCOL_2}", "{PROTOCOL_3}", "{PROTOCOL_4}", "{PROTOCOL_5}"
-  - Rows evenly spaced with thin divider lines in gray #E5E7EB
-- Bottom: rectangular CTA button in navy #1A1A2E with white bold text "{CTA_TEXT}"
-- Below CTA: microcopy "{FULL_PROTOCOL_MICROCOPY}" in 10pt gray #6B7280
+ - Rows evenly spaced with thin divider lines in {BORDER}
+- Bottom: rectangular CTA button in {CTA_BG} with white bold text "{CTA_TEXT}"
+- Below CTA: microcopy "{FULL_PROTOCOL_MICROCOPY}" in 10pt {TEXT_MUTED}
 
 STYLE:
 - Clean clinical editorial commercial design, conveys process discipline and transparency

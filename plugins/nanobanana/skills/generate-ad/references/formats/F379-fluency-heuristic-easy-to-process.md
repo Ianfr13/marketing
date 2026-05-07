@@ -6,40 +6,111 @@ category: Psychology, Viral & Trends
 subcategory: Cognitive Bias / Processing Fluency
 industry: multi
 ad_type: static
-angles: [clareza, simplicidade, confianca, conversao]
-funnel_stages: [tofu, mofu, bofu]
-audience_temp: [cold, warm, hot]
+angles:
+- clareza
+- simplicidade
+- confianca
+- conversao
+funnel_stages:
+- tofu
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
+- hot
 complexity: 1
 text_heavy: false
 generation_steps: 1
-best_for: [conversao-direta, cold-audience, 55-plus-clarity, brand-awareness]
-avoid_for: [nicho-tecnico-complexo, storytelling-longo]
+best_for:
+- conversao-direta
+- cold-audience
+- 55-plus-clarity
+- brand-awareness
+avoid_for:
+- nicho-tecnico-complexo
+- storytelling-longo
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: horizontal }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_right_column,     name: "Facebook Right Column",  aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumbnail", aspect: "16:9", pixels: "1200x628" }
-    - { id: gdn_medium_rectangle, name: "GDN Medium Rectangle",  aspect: "1:1",  pixels: "300x250" }
-    - { id: gdn_large_rectangle,  name: "GDN Large Rectangle",   aspect: "1:1",  pixels: "336x280" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_right_column
+    name: Facebook Right Column
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumbnail
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: gdn_medium_rectangle
+    name: GDN Medium Rectangle
+    aspect: '1:1'
+    pixels: 300x250
+  - id: gdn_large_rectangle
+    name: GDN Large Rectangle
+    aspect: '1:1'
+    pixels: 336x280
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: gdn_mobile_banner,      reason: "320x50 — ainda assim estreito demais para claim principal" }
-    - { id: gdn_leaderboard,        reason: "728x90 — proporção quebra o layout centralizado" }
+  - id: gdn_mobile_banner
+    reason: 320x50 — ainda assim estreito demais para claim principal
+  - id: gdn_leaderboard
+    reason: 728x90 — proporção quebra o layout centralizado
+template_color_defaults:
+  BG_PRIMARY: '#F8F7F2'
+  TEXT_PRIMARY: '#0F172A'
+  CTA_BG: '#2563EB'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Fluency Heuristic / Easy to Process
@@ -102,11 +173,11 @@ Anúncio estático com design extremamente simples: uma ideia, uma imagem, uma f
 Create an ultra-minimalist, easy-to-process ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION:
-- Background: flat solid color {BACKGROUND_COLOR} (default off-white #F8F7F2), zero texture, zero gradient, zero noise, pure flat surface
+- Background: flat solid color {BACKGROUND_COLOR} (default {BG_PRIMARY}), zero texture, zero gradient, zero noise, pure flat surface
 - Center (30% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft diffuse studio lighting from above, minimal specular highlights, soft drop shadow beneath at 90 degrees with 15% opacity and wide blur, product straight on and centered
-- Upper area (25% from top): headline "{HEADLINE}" in large bold dark navy #0F172A, Inter Bold or DM Sans Bold style, single line centered, max 6 words, ample whitespace around it, solid flat color
+- Upper area (25% from top): headline "{HEADLINE}" in large bold {TEXT_PRIMARY}, Inter Bold or DM Sans Bold style, single line centered, max 6 words, ample whitespace around it, solid flat color
 - Below product: subhead "{SUBHEAD}" in medium-weight dark gray, Inter Regular, single short line, centered, 40% of headline size
-- Bottom area (15% from bottom): pill-shaped CTA button in {CTA_COLOR} (default blue #2563EB) with bold white text "{CTA_TEXT}", centered, 40% of image width, clean typography only
+- Bottom area (15% from bottom): pill-shaped CTA button in {CTA_COLOR} (default {CTA_BG}) with bold white text "{CTA_TEXT}", centered, 40% of image width, clean typography only
 - Tiny minimalist brand name "{BRAND_NAME}" in light gray at bottom-right corner, 10% of image width
 
 STYLE:

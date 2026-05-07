@@ -6,42 +6,112 @@ category: Brasil & LATAM
 subcategory: Logística & Delivery
 industry: multi
 ad_type: static
-angles: [entrega-rapida, urgencia, prova-operacional, diferencial-competitivo]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- entrega-rapida
+- urgencia
+- prova-operacional
+- diferencial-competitivo
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, capital-metropolitan, remarketing-carrinho, bofu]
-avoid_for: [interior-remoto, cold-audience-nacional, entrega-lenta-real]
-event_tags: [natal, dia-das-maes, black-friday, ultima-hora]
-
+best_for:
+- conversao-direta
+- capital-metropolitan
+- remarketing-carrinho
+- bofu
+avoid_for:
+- interior-remoto
+- cold-audience-nacional
+- entrega-lenta-real
+event_tags:
+- natal
+- dia-das-maes
+- black-friday
+- ultima-hora
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — relógio de urgência e CTA agressivo reprovados" }
-    - { id: taboola_feed_square,    reason: "Native — timer viola editorial" }
-    - { id: taboola_midarticle,     reason: "Native feel incompatível" }
-    - { id: yt_masthead,            reason: "16:9 — elemento de velocidade/movimento se perde" }
-    - { id: gdn_leaderboard,        reason: "728x90 — produto + timer + CTA não cabem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — insuficiente" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — motion lines ilegíveis" }
+  - id: taboola_feed_thumbnail
+    reason: Native — relógio de urgência e CTA agressivo reprovados
+  - id: taboola_feed_square
+    reason: Native — timer viola editorial
+  - id: taboola_midarticle
+    reason: Native feel incompatível
+  - id: yt_masthead
+    reason: 16:9 — elemento de velocidade/movimento se perde
+  - id: gdn_leaderboard
+    reason: 728x90 — produto + timer + CTA não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — insuficiente
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — motion lines ilegíveis
+template_color_defaults:
+  BG_PRIMARY: '#FEDE00'
+  BG_SECONDARY: '#FF6B35'
+  BADGE_BG: '#E63946'
+  BADGE_TEXT: '#FFFFFF'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Entrega Expressa / Loggi
@@ -101,12 +171,12 @@ Estático que destaca entrega rapidíssima via parceiros logísticos brasileiros
 Create an express-delivery ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME} featuring rapid Brazilian delivery.
 
 COMPOSITION (horizontal layout):
-- Background: bright flat yellow #FEDE00 (or orange #FF6B35 alternative) with subtle 10% noise and horizontal motion blur streaks emanating from the right side, faint stylized motorcycle courier icon silhouette in low opacity 15% at the lower-background
+- Background: bright flat {BG_PRIMARY} (or {BG_SECONDARY} alternative) with subtle 10% noise and horizontal motion blur streaks emanating from the right side, faint stylized motorcycle courier icon silhouette in low opacity 15% at the lower-background
 - Right-center (40% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, tilted 15 degrees on Y-axis suggesting forward motion, hard key light from top-left at 45 degrees, polished specular highlight, drop shadow at 45 degrees angle 14px soft blur 30% opacity, 5-7 horizontal curved motion lines trailing behind the product in slightly darker yellow
 - Left-center: massive text "{DELIVERY_TIME}" (e.g. "EM 2 HORAS" or "HOJE MESMO") in black ultra-bold condensed uppercase sans-serif (Anton / Impact style), solid flat black, occupying 40% of image height
-- Top-right corner: circular red badge #E63946 with white bold text "{DELIVERY_BADGE}" (e.g. "EXPRESSA" / "LOGGI"), rotated -8 degrees
+- Top-right corner: circular red badge {BADGE_BG} with {BADGE_TEXT} bold text "{DELIVERY_BADGE}" (e.g. "EXPRESSA" / "LOGGI"), rotated -8 degrees
 - Top-left: secondary headline "{SECONDARY_HEADLINE}" (e.g. "PEÇA ATÉ 16h") in black Montserrat Bold uppercase, max 2 lines
-- Bottom center: solid black rectangular CTA button with yellow bold text "{CTA_TEXT}"
+- Bottom center: solid {CTA_BG} rectangular CTA button with yellow bold text "{CTA_TEXT}"
 - Bottom micro-text: "*{REGION_RULES}" (e.g. "CEPs capital SP/RJ/BH") in black Inter Regular
 
 STYLE:

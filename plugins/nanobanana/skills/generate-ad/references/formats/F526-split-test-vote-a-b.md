@@ -6,41 +6,104 @@ category: Engagement
 subcategory: Interactive Poll
 industry: multi
 ad_type: static
-angles: [engagement, participation, social-proof, comparison]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- engagement
+- participation
+- social-proof
+- comparison
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [engajamento, comentarios, awareness, lead-gen]
-avoid_for: [bofu-direto, premium-luxo, retargeting-hot]
+best_for:
+- engajamento
+- comentarios
+- awareness
+- lead-gen
+avoid_for:
+- bofu-direto
+- premium-luxo
+- retargeting-hot
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: horizontal }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — poll/voto é interactive UI, viola editorial" }
-    - { id: taboola_midarticle,     reason: "Native — CTA de voto não combina com content passivo" }
-    - { id: yt_masthead,            reason: "Formato 16:9 — cards A/B podem funcionar mas prefere F526 em feed vertical" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para 2 opções visuais" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — ilegível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — duas opções perdem nitidez" }
+  - id: taboola_feed_thumbnail
+    reason: Native — poll/voto é interactive UI, viola editorial
+  - id: taboola_midarticle
+    reason: Native — CTA de voto não combina com content passivo
+  - id: yt_masthead
+    reason: Formato 16:9 — cards A/B podem funcionar mas prefere F526 em feed vertical
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para 2 opções visuais
+  - id: gdn_mobile_banner
+    reason: 320x50 — ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — duas opções perdem nitidez
+template_color_defaults:
+  BG_PRIMARY: '#0B1120'
+  BADGE_BG: '#EC4899'
+  BADGE_BG_2: '#3B82F6'
+  ACCENT: '#FACC15'
 ---
 
 # Split Test / Vote A-B
@@ -106,12 +169,12 @@ Mesma estrutura, mais espaço vertical permite CTA dedicado no rodapé.
 Create a Vote A vs B split-test ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal dual-card layout):
-- Background: deep navy #0B1120 with 3% subtle noise texture
+- Background: {BG_PRIMARY} with 3% subtle noise texture
 - Top (8-18%): headline "{HEADLINE}" in white Inter Black uppercase 38pt, centered, max 2 lines
 - Center (18-82%): two white cards side by side with 20px rounded corners and strong drop shadow 90 degrees 32px blur 40% opacity black, separated by MASSIVE uppercase "VS" in Space Grotesk Black 180pt white with coral red soft glow, slightly rotated -3 degrees
-- Left card (5-48% width): 4px pink #EC4899 border, circle badge with capital "A" at top-left, photographic image of {OPTION_A_VISUAL} centered in upper 60% of card, label "{OPTION_A_LABEL}" in navy Inter SemiBold 24pt at the bottom
-- Right card (52-95% width): 4px blue #3B82F6 border, circle badge with capital "B" at top-left, photographic image of {OPTION_B_VISUAL} centered in upper 60% of card, label "{OPTION_B_LABEL}" in navy Inter SemiBold 24pt at the bottom
-- Below cards (82-90%): instruction "{VOTE_INSTRUCTION}" in bright yellow #FACC15 Inter Bold 26pt uppercase
+- Left card (5-48% width): 4px {BADGE_BG} border, circle badge with capital "A" at top-left, photographic image of {OPTION_A_VISUAL} centered in upper 60% of card, label "{OPTION_A_LABEL}" in navy Inter SemiBold 24pt at the bottom
+- Right card (52-95% width): 4px {BADGE_BG_2} border, circle badge with capital "B" at top-left, photographic image of {OPTION_B_VISUAL} centered in upper 60% of card, label "{OPTION_B_LABEL}" in navy Inter SemiBold 24pt at the bottom
+- Below cards (82-90%): instruction "{VOTE_INSTRUCTION}" in {ACCENT} Inter Bold 26pt uppercase
 - Bottom (90-98%): microcopy "{MICROCOPY}" in white Inter Medium 20pt centered
 
 STYLE:

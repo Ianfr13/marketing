@@ -6,40 +6,106 @@ category: Launches & Crowdfunding
 subcategory: Transparency & Behind-the-Scenes
 industry: multi
 ad_type: static
-angles: [transparencia, autoridade, qualidade, bastidores]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- transparencia
+- autoridade
+- qualidade
+- bastidores
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [brand-awareness, autoridade, construcao-confianca, launch]
-avoid_for: [flash-sale, bofu-puro, cold-audience-retail]
-event_tags: [launch, brand-campaign, founders-story]
-
+best_for:
+- brand-awareness
+- autoridade
+- construcao-confianca
+- launch
+avoid_for:
+- flash-sale
+- bofu-puro
+- cold-audience-retail
+event_tags:
+- launch
+- brand-campaign
+- founders-story
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumbnail", aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumbnail
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: yt_masthead,            reason: "Cena vertical de fábrica perde contexto em wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — cena documental não lê em banner estreito" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem resolução para textura industrial" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res desktop perde o grão fotográfico documental" }
+  - id: yt_masthead
+    reason: Cena vertical de fábrica perde contexto em wide
+  - id: gdn_leaderboard
+    reason: 728x90 — cena documental não lê em banner estreito
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem resolução para textura industrial
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res desktop perde o grão fotográfico documental
+template_color_defaults:
+  ACCENT: '#F59E0B'
+  TEXT_MUTED: '#2A2E35'
+  ACCENT_2: '#4B5563'
 ---
 
 # Factory / Making-Of Process
@@ -99,8 +165,8 @@ COMPOSITION (horizontal layout):
 - Foreground: close-up of gloved hands or skilled hands performing a key step in the {PROCESS_ACTION} (e.g. weighing powder, sealing a jar, inspecting a label)
 - Mid-ground: {EQUIPMENT_DETAIL} (stainless steel machinery / lab glassware / industrial mixer) with brushed metal surfaces catching hard side light
 - Background: shallow depth of field, bokeh from overhead industrial pendant lights, slight warm haze
-- Lighting: hard key light from a large industrial window at 45 degrees upper-left, warm amber rim light #F59E0B, deep natural shadows preserved for dramatic documentary feel
-- Color grade: muted cool gray base (#2A2E35, #4B5563) with warm amber highlights, editorial photography tone (Monocle / NYT Style Mag)
+- Lighting: hard key light from a large industrial window at 45 degrees upper-left, warm amber rim {ACCENT}, deep natural shadows preserved for dramatic documentary feel
+- Color grade: muted cool gray base ({TEXT_MUTED}, {ACCENT_2}) with warm amber highlights, editorial photography tone (Monocle / NYT Style Mag)
 - 8% film grain overlay for authentic documentary texture
 - Bottom 15%: semi-transparent black bar 70% opacity with white headline "{HEADLINE}" in Inter SemiBold sentence-case
 - Top-left corner: tiny monospace label "MADE IN {LOCATION}" in DM Mono Bold uppercase, white

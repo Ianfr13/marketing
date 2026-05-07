@@ -6,40 +6,103 @@ category: Brasil & LATAM
 subcategory: Payment / Accessibility
 industry: multi
 ad_type: static
-angles: [acessibilidade, inclusao-financeira, trust, brasilidade]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- acessibilidade
+- inclusao-financeira
+- trust
+- brasilidade
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [audiencia-unbanked, audiencia-55-plus, ticket-medio-alto, baixa-aprovacao-cartao]
-avoid_for: [produto-impulso, checkout-instantaneo, digital-only]
+best_for:
+- audiencia-unbanked
+- audiencia-55-plus
+- ticket-medio-alto
+- baixa-aprovacao-cartao
+avoid_for:
+- produto-impulso
+- checkout-instantaneo
+- digital-only
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — ícone de boleto com código de barras quebra editorial" }
-    - { id: taboola_midarticle,     reason: "Native — parece retail" }
-    - { id: yt_masthead,            reason: "16:9 wide — código de barras + produto não equilibram" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para boleto + produto + parcelas" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — não cabem os elementos essenciais" }
-    - { id: fb_right_column,        reason: "Low-res — código de barras ilegível" }
+  - id: taboola_feed_thumbnail
+    reason: Native — ícone de boleto com código de barras quebra editorial
+  - id: taboola_midarticle
+    reason: Native — parece retail
+  - id: yt_masthead
+    reason: 16:9 wide — código de barras + produto não equilibram
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para boleto + produto + parcelas
+  - id: gdn_mobile_banner
+    reason: 320x50 — não cabem os elementos essenciais
+  - id: fb_right_column
+    reason: Low-res — código de barras ilegível
+template_color_defaults:
+  BG_PRIMARY: '#FAFAFA'
+  TEXT_PRIMARY: '#1E40AF'
+  CTA_BG: '#1E40AF'
+  BG_PRIMARY_2: '#059669'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Boleto / Parcelamento Boleto
@@ -103,15 +166,15 @@ Anúncio estático que destaca pagamento via boleto bancário, com foco em parce
 Create a Boleto Payment ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: solid off-white #FAFAFA with very subtle paper texture (0.5% noise), zero banding, banking-document aesthetic
+- Background: {BG_PRIMARY} with very subtle paper texture (0.5% noise), zero banding, banking-document aesthetic
 - Top strip (10% of image height): light gray horizontal banner with a small flat icon of a boleto document (rectangular paper with barcode lines) on the left and bold dark navy text "BOLETO BANCÁRIO" on the right, Inter Bold style
 - Center-left (35% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft studio lighting from top-left at 45 degrees, minimal specular highlights, soft drop shadow beneath at 45 degrees with 18% opacity blur, product straight on
-- Center-right: massive parcelamento text "{INSTALLMENT_COUNT}x {CURRENCY_SYMBOL}{INSTALLMENT_VALUE}" in deep navy blue #1E40AF ultra-bold condensed sans-serif (Anton style), occupying 28% of image height
+- Center-right: massive parcelamento text "{INSTALLMENT_COUNT}x {CURRENCY_SYMBOL}{INSTALLMENT_VALUE}" in {TEXT_PRIMARY} ultra-bold condensed sans-serif (Anton style), occupying 28% of image height
 - Just below: smaller text "ou {CURRENCY_SYMBOL}{FULL_PRICE} à vista no boleto" in medium gray
 - Below that: a stylized flat horizontal barcode illustration (black vertical lines on white), about 50% of width, abstract and simple, not trying to be a real barcode
 - Top-left: headline "{HEADLINE}" in bold dark navy uppercase, Inter Bold, max 2 lines
-- Bottom center: deep navy blue rectangular CTA button #1E40AF with bold white text "{CTA_TEXT}" (e.g. GERAR BOLETO AGORA)
-- Thin bottom strip: small green #059669 text "Sem cartão • Sem juros • Aprovação em 2 dias úteis"
+- Bottom center: deep navy blue rectangular CTA button {CTA_BG} with bold white text "{CTA_TEXT}" (e.g. GERAR BOLETO AGORA)
+- Thin bottom strip: small {BG_PRIMARY_2} text "Sem cartão • Sem juros • Aprovação em 2 dias úteis"
 
 STYLE:
 - Bank-formal, trust-first aesthetic, high contrast, clean

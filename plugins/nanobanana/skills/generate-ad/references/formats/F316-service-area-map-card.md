@@ -6,39 +6,101 @@ category: Local Services
 subcategory: Geo-Targeting & Coverage
 industry: multi
 ad_type: static
-angles: [relevancia-local, cobertura, proximidade, atendimento-zona]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- relevancia-local
+- cobertura
+- proximidade
+- atendimento-zona
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [geo-targeting, brand-awareness-local, logistica-entrega, prestador-servico]
-avoid_for: [e-commerce-nacional, premium-global, digital-only]
+best_for:
+- geo-targeting
+- brand-awareness-local
+- logistica-entrega
+- prestador-servico
+avoid_for:
+- e-commerce-nacional
+- premium-global
+- digital-only
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed",        aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: yt_masthead,            reason: "16:9 — mapa detalhado perde resolução legível" }
-    - { id: gdn_leaderboard,        reason: "728x90 — mapa ilegível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — marcadores de bairro viram borrão" }
+  - id: yt_masthead
+    reason: 16:9 — mapa detalhado perde resolução legível
+  - id: gdn_leaderboard
+    reason: 728x90 — mapa ilegível
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — marcadores de bairro viram borrão
+template_color_defaults:
+  BG_PRIMARY: '#FAFAF8'
+  TEXT_PRIMARY: '#0F172A'
+  BORDER: '#1A5D3A'
+  ACCENT: '#1A5D3A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Service Area / Map Card
@@ -101,12 +163,12 @@ Anúncio estático que mostra mapa ilustrado da área de atendimento do negócio
 Create a service area map static ad in {ASPECT_RATIO} aspect ratio for {BUSINESS_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: warm off-white #FAFAF8 with subtle 5% paper texture and faint curved topographic lines at 8% opacity, no banding
-- Top-center (10-20% height): headline "{HEADLINE}" in dark gray #0F172A Montserrat Bold uppercase, max 2 lines
+- Background: {BG_PRIMARY} with subtle 5% paper texture and faint curved topographic lines at 8% opacity, no banding
+- Top-center (10-20% height): headline "{HEADLINE}" in {TEXT_PRIMARY} Montserrat Bold uppercase, max 2 lines
 - Center (22-70% height): stylized illustrated map of {CITY_NAME} neighborhood area, clean minimalist cartography — main streets as 2px dark gray lines, secondary streets 1px lighter gray, parks/water subtle green/blue fills at 15% opacity, not a screenshot style but editorial illustration
-- Coverage area overlay: brand color #1A5D3A fill at 25% opacity highlighting the service area, with dashed 3px border in accent color {ACCENT_COLOR}
+- Coverage area overlay: brand color {BORDER} fill at 25% opacity highlighting the service area, with dashed 3px border in accent color {ACCENT_COLOR}
 - Dashed circle marking service radius {RADIUS_KM}km around central pin, with label "{RADIUS_KM}KM" inside small white chip
-- Solid map pins at each neighborhood with brand color #1A5D3A and white icon inside, totaling {PIN_COUNT} pins
+- Solid map pins at each neighborhood with brand color {ACCENT} and white icon inside, totaling {PIN_COUNT} pins
 - Below map (72-82%): two-column grid of neighborhood chips "{NEIGHBORHOOD_LIST}" each chip rounded 999px border, light gray fill, dark text, with small green check icon inside
 - Mid-lower (82-90%): benefit line "{BENEFIT_LINE}" in dark gray bold uppercase on a subtle light green strip
 - Bottom center (90-96%): rectangular CTA button with rounded 12px corners, {CTA_COLOR} fill, white bold uppercase text "{CTA_TEXT}"

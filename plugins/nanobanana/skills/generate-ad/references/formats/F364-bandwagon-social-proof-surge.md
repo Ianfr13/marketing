@@ -6,41 +6,115 @@ category: Cognitive Triggers & Psychology
 subcategory: Social Proof & Herd Effect
 industry: multi
 ad_type: static
-angles: [prova-social, efeito-manada, fomo, tendencia]
-funnel_stages: [mofu, bofu]
-audience_temp: [cold, warm, hot]
+angles:
+- prova-social
+- efeito-manada
+- fomo
+- tendencia
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, retargeting, cold-conversion, trend-ride]
-avoid_for: [premium-luxo-exclusivo, b2b-enterprise, niche-pequeno]
-event_tags: [launch, viral-spike, black-friday]
-
+best_for:
+- conversao-direta
+- retargeting
+- cold-conversion
+- trend-ride
+avoid_for:
+- premium-luxo-exclusivo
+- b2b-enterprise
+- niche-pequeno
+event_tags:
+- launch
+- viral-spike
+- black-friday
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — '+12 mil pessoas' soa agressivo para editorial" }
-    - { id: taboola_feed_square,    reason: "Native — estatística dominante viola native content" }
-    - { id: taboola_midarticle,     reason: "Native — formato de surge é promocional" }
-    - { id: gdn_leaderboard,        reason: "728x90 — número + contexto não cabem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — ilegível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — número grande perde impacto" }
+  - id: taboola_feed_thumbnail
+    reason: Native — '+12 mil pessoas' soa agressivo para editorial
+  - id: taboola_feed_square
+    reason: Native — estatística dominante viola native content
+  - id: taboola_midarticle
+    reason: Native — formato de surge é promocional
+  - id: gdn_leaderboard
+    reason: 728x90 — número + contexto não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — número grande perde impacto
+template_color_defaults:
+  BG_PRIMARY: '#F97316'
+  BG_SECONDARY: '#EC4899'
+  BG_SECONDARY_2: '#8B5CF6'
+  BG_SECONDARY_3: '#0EA5E9'
+  BG_SECONDARY_4: '#10B981'
+  BADGE_BG: '#000000'
+  BADGE_TEXT: '#FFFFFF'
+  TEXT_PRIMARY: '#FFFFFF'
+  ACCENT: '#FACC15'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Bandwagon / Social Proof Surge
@@ -103,14 +177,14 @@ Anúncio estático construído em torno de um NÚMERO GIGANTE de prova social �
 Create a Social Proof Surge ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal number-dominant layout):
-- Background: energetic smooth gradient from {GRADIENT_COLOR_1} to {GRADIENT_COLOR_2} (ex: #F97316 to #EC4899 orange-pink, OR #8B5CF6 to #EC4899 purple-magenta, OR #0EA5E9 to #10B981 blue-green), with 3% film grain, optional 10 small white confetti/particle dots scattered at 25-50% opacity, subtle 15% vignette on edges
-- Top 8% area: small pill badge "{TOP_BADGE}" (ex: "MAIS VENDIDO", "TENDÊNCIA DO MÊS") in black #000000 pill with white bold text, centered
-- Top 12-18%: headline "{HEADLINE}" in white #FFFFFF Montserrat Bold uppercase, 1-2 lines max, centered
+- Background: energetic smooth gradient from {GRADIENT_COLOR_1} to {GRADIENT_COLOR_2} (ex: {BG_PRIMARY} to {BG_SECONDARY} orange-pink, OR {BG_SECONDARY_2} to {BG_SECONDARY} purple-magenta, OR {BG_SECONDARY_3} to {BG_SECONDARY_4} blue-green), with 3% film grain, optional 10 small white confetti/particle dots scattered at 25-50% opacity, subtle 15% vignette on edges
+- Top 8% area: small pill badge "{TOP_BADGE}" (ex: "MAIS VENDIDO", "TENDÊNCIA DO MÊS") in {BADGE_BG} pill with {BADGE_TEXT} bold text, centered
+- Top 12-18%: headline "{HEADLINE}" in {TEXT_PRIMARY} Montserrat Bold uppercase, 1-2 lines max, centered
 - Center 45-55% of image height: giant number "{BIG_NUMBER}" (ex: "+12.847", "1 A CADA 2 MIN") in white ultra-bold condensed sans-serif (Anton / Bebas Neue / Impact), solid flat typography, dominant element
-- Directly below the number: label "{NUMBER_LABEL}" (ex: "PESSOAS JÁ COMPRARAM EM 30 DIAS") in yellow #FACC15 Inter Bold uppercase letter-spacing wide, single line
+- Directly below the number: label "{NUMBER_LABEL}" (ex: "PESSOAS JÁ COMPRARAM EM 30 DIAS") in {ACCENT} Inter Bold uppercase letter-spacing wide, single line
 - Side badges (2 small circular or pill badges): "{BADGE_1}" (ex: "4.9 ★ — 2.1k reviews") and "{BADGE_2}" (ex: "TOP 1 NA CATEGORIA") in white pill with black bold text, positioned left and right of the label
 - Optional product mockup in bottom-right corner (15% width): {PRODUCT_HERO_VISUAL}, soft 45 degree lighting, minimal drop shadow
-- Bottom 10%: CTA button "{CTA_TEXT}" in solid black #000000 with white bold text OR solid white #FFFFFF with black text, rectangular rounded corners
+- Bottom 10%: CTA button "{CTA_TEXT}" in {CTA_BG} with white bold text OR {CTA_TEXT} with black text, rectangular rounded corners
 
 STYLE:
 - Celebratory momentum energy, viral-surge feel, festive without being tacky

@@ -6,42 +6,111 @@ category: Brasil & LATAM
 subcategory: Facilidade de Pagamento
 industry: multi
 ad_type: static
-angles: [pagamento-facilitado, remocao-friccao, inclusao-financeira, confianca-transacional]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- pagamento-facilitado
+- remocao-friccao
+- inclusao-financeira
+- confianca-transacional
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, audiencia-sem-cartao, boleto-pix-retargeting]
-avoid_for: [premium-luxo-internacional, b2b-enterprise, audiencia-só-cartão]
-event_tags: [black-friday, dia-do-consumidor, liquida-janeiro]
-
+best_for:
+- conversao-direta
+- audiencia-sem-cartao
+- boleto-pix-retargeting
+avoid_for:
+- premium-luxo-internacional
+- b2b-enterprise
+- audiencia-só-cartão
+event_tags:
+- black-friday
+- dia-do-consumidor
+- liquida-janeiro
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — grid de meios de pagamento viola editorial" }
-    - { id: taboola_feed_square,    reason: "Native — logos de pagamento reprovados" }
-    - { id: taboola_midarticle,     reason: "Native feel incompatível" }
-    - { id: yt_masthead,            reason: "16:9 — ícones de pagamento ficam minúsculos" }
-    - { id: gdn_leaderboard,        reason: "728x90 — grid de 5-6 formas não cabe" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — insuficiente" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — ícones ilegíveis" }
+  - id: taboola_feed_thumbnail
+    reason: Native — grid de meios de pagamento viola editorial
+  - id: taboola_feed_square
+    reason: Native — logos de pagamento reprovados
+  - id: taboola_midarticle
+    reason: Native feel incompatível
+  - id: yt_masthead
+    reason: 16:9 — ícones de pagamento ficam minúsculos
+  - id: gdn_leaderboard
+    reason: 728x90 — grid de 5-6 formas não cabe
+  - id: gdn_mobile_banner
+    reason: 320x50 — insuficiente
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — ícones ilegíveis
+template_color_defaults:
+  BG_PRIMARY: '#FFFFFF'
+  BG_SECONDARY: '#F4F6F8'
+  TEXT_PRIMARY: '#0A2540'
+  BADGE_BG: '#32BCAD'
+  BADGE_TEXT: '#FFFFFF'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Boleto Fatura / Pagamento Facilitado
@@ -104,13 +173,13 @@ Estático que destaca múltiplas formas de pagamento brasileiras — boleto, Pix
 Create a payment-options ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME} highlighting multiple Brazilian payment methods.
 
 COMPOSITION (horizontal layout):
-- Background: clean white #FFFFFF with very subtle 2% grid pattern or soft radial gradient toward #F4F6F8 edges, no noise
+- Background: clean {BG_PRIMARY} with very subtle 2% grid pattern or soft radial gradient toward {BG_SECONDARY} edges, no noise
 - Top-center (30% height): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, isolated on white, soft neutral key light from top-left at 45 degrees (5500K neutral), subtle specular highlight, drop shadow at 45 degrees angle 20px soft blur 25% opacity, product centered horizontally
-- Middle (35-45% height zone): large headline "{HEADLINE}" in trust-blue #0A2540 sans-serif bold (Inter Bold), centered, banking-clean feel
+- Middle (35-45% height zone): large headline "{HEADLINE}" in trust-{TEXT_PRIMARY} sans-serif bold (Inter Bold), centered, banking-clean feel
 - Below headline: horizontal grid of 5-6 payment method icons spaced evenly, each inside a subtle rounded-rectangle card: Pix logo green/teal, Boleto bar-code icon black, Visa blue, Mastercard red+yellow, Elo multi-color, American Express blue — each at actual brand color fidelity
-- Below grid: green #32BCAD horizontal pill badge with white bold text "{PIX_DISCOUNT_TEXT}" (e.g. "5% OFF NO PIX")
+- Below grid: {BADGE_BG} horizontal pill badge with {BADGE_TEXT} bold text "{PIX_DISCOUNT_TEXT}" (e.g. "5% OFF NO PIX")
 - Just below: smaller text "ou em até {MAX_INSTALLMENTS}x no cartão" in dark gray Inter Regular
-- Bottom: solid black rectangular CTA button with white bold text "{CTA_TEXT}"
+- Bottom: solid {CTA_BG} rectangular CTA button with white bold text "{CTA_TEXT}"
 - Bottom micro-text: "{SECURITY_NOTE}" (e.g. "Compra 100% segura · SSL") in dark gray Inter Regular
 
 STYLE:

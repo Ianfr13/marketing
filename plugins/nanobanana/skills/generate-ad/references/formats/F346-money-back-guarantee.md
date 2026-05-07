@@ -6,42 +6,114 @@ category: Educação
 subcategory: EdTech, Courses & Coaching
 industry: education
 ad_type: static
-angles: [risk-reversal, garantia, trust-building, objection-handling]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- risk-reversal
+- garantia
+- trust-building
+- objection-handling
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, objection-handling, retargeting, trust-building]
-avoid_for: [tofu-cold, produto-impossivel-reembolsar, hard-sell-flash]
-event_tags: [launch, evergreen, cohort-open, black-friday]
-
+best_for:
+- conversao-direta
+- objection-handling
+- retargeting
+- trust-building
+avoid_for:
+- tofu-cold
+- produto-impossivel-reembolsar
+- hard-sell-flash
+event_tags:
+- launch
+- evergreen
+- cohort-open
+- black-friday
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
-    - { id: taboola_feed_square, name: "Taboola Feed Square",    aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "16:9 — selo circular dominante não acomoda em wide" }
-    - { id: taboola_midarticle,     reason: "16:9 — layout centralizado não escala" }
-    - { id: yt_masthead,            reason: "16:9 — selo de garantia perde presença em wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — selo + texto de condições ilegíveis" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — selo ilegível em thumb" }
+  - id: taboola_feed_thumbnail
+    reason: 16:9 — selo circular dominante não acomoda em wide
+  - id: taboola_midarticle
+    reason: 16:9 — layout centralizado não escala
+  - id: yt_masthead
+    reason: 16:9 — selo de garantia perde presença em wide
+  - id: gdn_leaderboard
+    reason: 728x90 — selo + texto de condições ilegíveis
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — selo ilegível em thumb
+template_color_defaults:
+  BG_PRIMARY: '#064E3B'
+  BG_SECONDARY: '#0F172A'
+  BORDER: '#D4AF37'
+  ACCENT: '#FFD60A'
+  CTA_BG: '#E94560'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Money-Back Guarantee
@@ -108,13 +180,13 @@ Anúncio estático centrado em um selo grande de garantia de reembolso (7, 15 ou
 Create a premium Money-Back Guarantee ad in {ASPECT_RATIO} aspect ratio for {COURSE_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: deep forest green #064E3B or navy #0F172A with 4% film grain and faint shield/lock icon watermark at 5% opacity
-- Left 50% width, vertically centered: massive gold #D4AF37 circular guarantee seal (occupying 80% of column height), with serrated coin-style outer border, subtle metallic specular highlight in top-left quadrant, drop shadow at 45 degrees 30% opacity 32px blur
-  - Seal inner content: arc of "GARANTIA" in Montserrat Black uppercase navy 28-36pt along the top, then huge central "{GUARANTEE_DAYS}" in Montserrat Black condensed 120-160pt yellow #FFD60A, below it "DIAS" in Inter Bold uppercase 20-24pt navy, small shield or lock icon at the very bottom of the seal
+- Background: deep forest {BG_PRIMARY} or {BG_SECONDARY} with 4% film grain and faint shield/lock icon watermark at 5% opacity
+- Left 50% width, vertically centered: massive {BORDER} circular guarantee seal (occupying 80% of column height), with serrated coin-style outer border, subtle metallic specular highlight in top-left quadrant, drop shadow at 45 degrees 30% opacity 32px blur
+ - Seal inner content: arc of "GARANTIA" in Montserrat Black uppercase navy 28-36pt along the top, then huge central "{GUARANTEE_DAYS}" in Montserrat Black condensed 120-160pt {ACCENT}, below it "DIAS" in Inter Bold uppercase 20-24pt navy, small shield or lock icon at the very bottom of the seal
 - Right 50%: headline "{AD_HEADLINE}" in white bold uppercase Montserrat Bold, 2 lines max, at the top
 - Below headline: vertical list of 3 condition bullets "{CONDITION_1}", "{CONDITION_2}", "{CONDITION_3}" each prefixed with a small gold check icon, Inter SemiBold 20-24pt white
 - Micro legal text "{LEGAL_MICRO}" in smaller Inter Regular gray italic
-- Bottom strip: full-width coral #E94560 rectangular CTA button with white bold uppercase text "{CTA_TEXT}"
+- Bottom strip: full-width {CTA_BG} rectangular CTA button with white bold uppercase text "{CTA_TEXT}"
 - Bottom-left: small course logo at 8% width
 
 STYLE:

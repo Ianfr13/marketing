@@ -6,38 +6,103 @@ category: Brasil & LATAM
 subcategory: Localization / Cultural Fit
 industry: multi
 ad_type: static
-angles: [brasilidade, local-relevance, trust, identificacao]
-funnel_stages: [tofu, mofu, bofu]
-audience_temp: [cold, warm, hot]
+angles:
+- brasilidade
+- local-relevance
+- trust
+- identificacao
+funnel_stages:
+- tofu
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [audiencia-brasileira, identificacao-cultural, diferenciacao-vs-importado, brand-storytelling]
-avoid_for: [audiencia-internacional, b2b-enterprise-global]
-event_tags: [independencia-brasil, copa-do-mundo, semana-da-patria]
-
+best_for:
+- audiencia-brasileira
+- identificacao-cultural
+- diferenciacao-vs-importado
+- brand-storytelling
+avoid_for:
+- audiencia-internacional
+- b2b-enterprise-global
+event_tags:
+- independencia-brasil
+- copa-do-mundo
+- semana-da-patria
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumbnail", aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumbnail
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: gdn_leaderboard,        reason: "728x90 — texto long-form em português não cabe" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível comunicar localização cultural" }
-    - { id: fb_right_column,        reason: "Low-res — gírias/expressões em destaque ficam ilegíveis" }
+  - id: gdn_leaderboard
+    reason: 728x90 — texto long-form em português não cabe
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível comunicar localização cultural
+  - id: fb_right_column
+    reason: Low-res — gírias/expressões em destaque ficam ilegíveis
+template_color_defaults:
+  BG_PRIMARY: '#FEF3C7'
+  TEXT_PRIMARY: '#111111'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Conteúdo em Português / Local
@@ -99,10 +164,10 @@ Anúncio estático que explicita localização brasileira: copy em português co
 Create a Brazilian-themed localized ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: warm {PRIMARY_COLOR} (default creamy #FEF3C7 or green-yellow subtle gradient) with 5% film grain texture, subtle decorative Brazilian cultural element in one corner at 25% opacity (e.g. stylized green palm leaves, abstract outline of the Brazilian flag, soft sunset gradient, tropical fruit silhouette)
+- Background: warm {PRIMARY_COLOR} (default creamy {BG_PRIMARY} or green-yellow subtle gradient) with 5% film grain texture, subtle decorative Brazilian cultural element in one corner at 25% opacity (e.g. stylized green palm leaves, abstract outline of the Brazilian flag, soft sunset gradient, tropical fruit silhouette)
 - Top strip (10% of image height): small rectangular badge on the left with a tiny Brazilian flag icon (green with yellow diamond and blue circle) and bold dark text "FEITO NO BRASIL" or "{LOCAL_BADGE}", clean Inter Bold
 - Center-left (35% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, warm studio lighting (5200K color temperature) from top-left at 45 degrees, natural specular highlights, drop shadow beneath at 45 degrees with 25% opacity blur, product straight on
-- Center-right: massive headline "{HEADLINE}" in bold dark text ({TEXT_COLOR}, default #111111), mixing uppercase and sentence case in Inter Bold / Montserrat Bold, 3-4 lines max, feels conversational and Brazilian
+- Center-right: massive headline "{HEADLINE}" in bold dark text ({TEXT_COLOR}, default {TEXT_PRIMARY}), mixing uppercase and sentence case in Inter Bold / Montserrat Bold, 3-4 lines max, feels conversational and Brazilian
 - Optional: smaller handwritten-style accent phrase "{LOCAL_EXPRESSION}" (e.g. "pra cuidar do corpo direitinho" / "do jeitinho brasileiro") in Caveat or Kalam font, handwritten feel, in {ACCENT_COLOR}
 - Top-left: small brand "{BRAND_NAME}" in dark text
 - Bottom center: {CTA_COLOR} rectangular CTA button with bold white text "{CTA_TEXT}" (e.g. QUERO O MEU / BORA EXPERIMENTAR)

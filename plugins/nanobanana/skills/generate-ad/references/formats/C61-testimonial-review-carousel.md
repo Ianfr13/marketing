@@ -6,37 +6,83 @@ category: E-Commerce & DTC
 subcategory: Social Proof Carousel
 industry: multi
 ad_type: carousel
-angles: [social-proof, testimonial, review, transformation, confianca]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- social-proof
+- testimonial
+- review
+- transformation
+- confianca
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, retargeting, social-proof, remarketing, consideracao]
-avoid_for: [cold-audience-puro, premium-luxo, b2b-enterprise-formal]
+best_for:
+- conversao-direta
+- retargeting
+- social-proof
+- remarketing
+- consideracao
+avoid_for:
+- cold-audience-puro
+- premium-luxo
+- b2b-enterprise-formal
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed, name: "Instagram Feed", aspect: "4:5", pixels: "1080x1350", recommended: true }
-    - { id: fb_feed, name: "Facebook Feed", aspect: "4:5", pixels: "1080x1350" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
   unsupported:
-    - { id: ig_stories,         reason: "Carousel nativo não existe em Stories" }
-    - { id: ig_reels_cover,     reason: "Reels é vídeo" }
-    - { id: fb_stories,         reason: "Idem IG Stories" }
-    - { id: ig_explore,         reason: "Explore prioriza imagem única e Reels" }
-    - { id: fb_marketplace,     reason: "Marketplace aceita apenas imagem única" }
-    - { id: yt_shorts_cover,    reason: "Shorts é vídeo vertical" }
-    - { id: yt_masthead,        reason: "Formato 16:9 wide não comporta sequência" }
-    - { id: taboola_feed_thumbnail, reason: "Native single-image, não aceita carousel" }
-    - { id: gdn_leaderboard,    reason: "Banners estáticos, não suportam swipe" }
-    - { id: gdn_mobile_banner,  reason: "Idem GDN" }
+  - id: ig_stories
+    reason: Carousel nativo não existe em Stories
+  - id: ig_reels_cover
+    reason: Reels é vídeo
+  - id: fb_stories
+    reason: Idem IG Stories
+  - id: ig_explore
+    reason: Explore prioriza imagem única e Reels
+  - id: fb_marketplace
+    reason: Marketplace aceita apenas imagem única
+  - id: yt_shorts_cover
+    reason: Shorts é vídeo vertical
+  - id: yt_masthead
+    reason: Formato 16:9 wide não comporta sequência
+  - id: taboola_feed_thumbnail
+    reason: Native single-image, não aceita carousel
+  - id: gdn_leaderboard
+    reason: Banners estáticos, não suportam swipe
+  - id: gdn_mobile_banner
+    reason: Idem GDN
+template_color_defaults:
+  BG_PRIMARY: '#1A1A2E'
+  ACCENT: '#F59E0B'
+  TEXT_PRIMARY: '#F59E0B'
 ---
 
 # Testimonial / Review Carousel
@@ -124,10 +170,10 @@ Slide CTA (final): headline + CTA + "+12 mil avaliações" + estrelas.
 Create slide 1 of {TOTAL_SLIDES} for a Testimonial/Review carousel about {PRODUCT_NAME} in {ASPECT_RATIO} aspect ratio.
 
 COMPOSITION:
-- Full-bleed background: deep navy #1A1A2E with subtle radial gradient, 4% film grain
-- Top-center small label "AVALIAÇÕES REAIS" Inter Bold uppercase 20pt gold #F59E0B letter-spacing +3
+- Full-bleed background: {BG_PRIMARY} with subtle radial gradient, 4% film grain
+- Top-center small label "AVALIAÇÕES REAIS" Inter Bold uppercase 20pt {ACCENT} letter-spacing +3
 - Center headline "{COVER_HEADLINE}" white Montserrat Bold uppercase 52pt, max 3 lines
-- Below headline: huge rating "{AGGREGATE_RATING}" in Playfair Display Bold 140pt gold #F59E0B, with 5 large gold stars beneath
+- Below headline: huge rating "{AGGREGATE_RATING}" in Playfair Display Bold 140pt {TEXT_PRIMARY}, with 5 large gold stars beneath
 - Subtitle below stars: "{TOTAL_REVIEWS_LINE}" white 80% Inter SemiBold 22pt
 - Bottom-center: coral arrow "<—" with "deslize e veja" Inter Medium 18pt white
 - Top-right slide counter "1/{TOTAL_SLIDES}" white 60%

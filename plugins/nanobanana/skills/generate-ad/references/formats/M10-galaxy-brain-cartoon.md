@@ -6,39 +6,102 @@ category: Meme & Native Social
 subcategory: Aspirational In-Group Meme
 industry: multi
 ad_type: meme-static
-angles: [in-group-aspirational, hierarchy, elite, humor]
-funnel_stages: [tofu, mofu]
-audience_temp: [warm, cold]
+angles:
+- in-group-aspirational
+- hierarchy
+- elite
+- humor
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- warm
+- cold
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [engagement, positioning, educational, elite-framing]
-avoid_for: [premium-luxo, b2b-enterprise-formal, audiencias-cientificas]
+best_for:
+- engagement
+- positioning
+- educational
+- elite-framing
+avoid_for:
+- premium-luxo
+- b2b-enterprise-formal
+- audiencias-cientificas
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,        name: "Instagram Feed",       aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,     name: "Instagram Stories",    aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover, name: "Instagram Reels Cover",aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,     name: "Instagram Explore",    aspect: "1:1",  pixels: "1080x1080", recommended: true }
-    - { id: fb_feed,        name: "Facebook Feed",        aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,     name: "Facebook Stories",     aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — meme viola editorial" }
-    - { id: taboola_feed_square,    reason: "Native" }
-    - { id: taboola_midarticle,     reason: "Native" }
-    - { id: fb_right_column,        reason: "Low-res — tiers ilegíveis" }
-    - { id: gdn_leaderboard,        reason: "728x90 — não cabem 5 tiers" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: yt_masthead,            reason: "16:9 — formato é vertical empilhado" }
+  - id: taboola_feed_thumbnail
+    reason: Native — meme viola editorial
+  - id: taboola_feed_square
+    reason: Native
+  - id: taboola_midarticle
+    reason: Native
+  - id: fb_right_column
+    reason: Low-res — tiers ilegíveis
+  - id: gdn_leaderboard
+    reason: 728x90 — não cabem 5 tiers
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: yt_masthead
+    reason: 16:9 — formato é vertical empilhado
+template_color_defaults:
+  BG_PRIMARY: '#0A0A0A'
+  ACCENT: '#F8C4C4'
+  TEXT_PRIMARY: '#FFFFFF'
+  ACCENT_2: '#E88C8C'
+  ACCENT_3: '#D63384'
+  ACCENT_4: '#FFD60A'
+  ACCENT_5: '#E0E0FF'
+  ACCENT_6: '#7B2CBF'
+  ACCENT_7: '#FF006E'
+  ACCENT_8: '#3A86FF'
 ---
 
 # Galaxy Brain (Cartoon)
@@ -92,26 +155,26 @@ Meme estático em 5 painéis empilhados verticalmente, formato Galaxy Brain ilus
 ### Base (aspect 1:1 e 4:5)
 
 ```nano-banana-template
-Create a cartoon Galaxy Brain 5-tier meme in {ASPECT_RATIO} aspect ratio. 5 horizontally stacked panels of equal height on a flat deep black #0A0A0A background with subtle starfield. Panels separated by thin white 2px dividers that fade to transparent in upper tiers.
+Create a cartoon Galaxy Brain 5-tier meme in {ASPECT_RATIO} aspect ratio. 5 horizontally stacked panels of equal height on a flat {BG_PRIMARY} background with subtle starfield. Panels separated by thin white 2px dividers that fade to transparent in upper tiers.
 
 PANEL 1 (TOP - TIER 1):
-- Left 35%: small pale pink cartoon brain #F8C4C4, basic and unlit.
-- Right 65%: uppercase bold humanist sans-serif text "{TIER_1_LABEL}" in white #FFFFFF, max 7 words.
+- Left 35%: small pale pink cartoon brain {ACCENT}, basic and unlit.
+- Right 65%: uppercase bold humanist sans-serif text "{TIER_1_LABEL}" in {TEXT_PRIMARY}, max 7 words.
 
 PANEL 2 (TIER 2):
-- Left 35%: medium pink cartoon brain #E88C8C with subtle white glow.
+- Left 35%: medium pink cartoon brain {ACCENT_2} with subtle white glow.
 - Right 65%: uppercase label "{TIER_2_LABEL}" in white.
 
 PANEL 3 (TIER 3):
-- Left 35%: saturated pink-magenta brain #D63384 with golden yellow #FFD60A radiating aura/halo.
+- Left 35%: saturated pink-magenta brain {ACCENT_3} with golden {ACCENT_4} radiating aura/halo.
 - Right 65%: uppercase label "{TIER_3_LABEL}" in white.
 
 PANEL 4 (TIER 4):
-- Left 35%: platinum-white brain #E0E0FF with bright cosmic white rays shooting out, small stars twinkling around it, slight chromatic aberration on the edges.
+- Left 35%: platinum-white brain {ACCENT_5} with bright cosmic white rays shooting out, small stars twinkling around it, slight chromatic aberration on the edges.
 - Right 65%: uppercase label "{TIER_4_LABEL}" in white.
 
 PANEL 5 (BOTTOM - TIER 5, GALAXY BRAIN):
-- Left 35%: MASSIVE nebula-brain rendered as a cosmic galaxy shape — swirls of purple #7B2CBF, magenta #FF006E, and electric blue #3A86FF, with a small black hole at the center and smaller dimensional portals floating around it, lens flare, stars and cosmic dust surrounding. This is peak enlightenment.
+- Left 35%: MASSIVE nebula-brain rendered as a cosmic galaxy shape — swirls of {ACCENT_6}, {ACCENT_7}, and electric {ACCENT_8}, with a small black hole at the center and smaller dimensional portals floating around it, lens flare, stars and cosmic dust surrounding. This is peak enlightenment.
 - Right 65%: uppercase bold label "{TIER_5_LABEL}" in white, slightly larger font weight than other tiers, max 8 words. Include product name "{PRODUCT_NAME}" naturally here.
 
 STYLE:

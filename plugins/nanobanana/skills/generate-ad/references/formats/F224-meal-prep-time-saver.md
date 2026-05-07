@@ -6,41 +6,109 @@ category: Food & Beverage
 subcategory: Convenience & Lifestyle
 industry: food
 ad_type: static
-angles: [conveniencia, produtividade, economia-tempo, lifestyle]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- conveniencia
+- produtividade
+- economia-tempo
+- lifestyle
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, lead-gen, lifestyle, rotina-ocupada]
-avoid_for: [premium-luxo, b2b-enterprise, cold-audience]
-event_tags: [back-to-school, new-year, healthy-january]
-
+best_for:
+- conversao-direta
+- lead-gen
+- lifestyle
+- rotina-ocupada
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- cold-audience
+event_tags:
+- back-to-school
+- new-year
+- healthy-january
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — grid de potes + preço é promocional" }
-    - { id: taboola_feed_square,    reason: "Native — CTA de economia de tempo viola tom editorial" }
-    - { id: taboola_midarticle,     reason: "Native — visual agressivo" }
-    - { id: yt_masthead,            reason: "Grid vertical de 5 dias colapsa em 16:9" }
-    - { id: gdn_leaderboard,        reason: "728x90 — grid de potes ilegível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop — labels dos dias somem" }
+  - id: taboola_feed_thumbnail
+    reason: Native — grid de potes + preço é promocional
+  - id: taboola_feed_square
+    reason: Native — CTA de economia de tempo viola tom editorial
+  - id: taboola_midarticle
+    reason: Native — visual agressivo
+  - id: yt_masthead
+    reason: Grid vertical de 5 dias colapsa em 16:9
+  - id: gdn_leaderboard
+    reason: 728x90 — grid de potes ilegível
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — labels dos dias somem
+template_color_defaults:
+  BG_PRIMARY: '#F3EEE6'
+  TEXT_PRIMARY: '#1A1A2E'
+  ACCENT: '#374151'
+  ACCENT_2: '#0A0A0A'
+  BADGE_BG: '#FF6B35'
+  BADGE_TEXT: '#FFFFFF'
+  CTA_BG: '#0A0A0A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Meal Prep / Time Saver
@@ -102,13 +170,13 @@ Anúncio estático mostrando um grid de containers/refeições preparadas etique
 Create an organized lifestyle Meal Prep / Time Saver ad in {ASPECT_RATIO} aspect ratio for {BRAND_NAME}.
 
 COMPOSITION (grid layout):
-- Background: light marble #F3EEE6 or concrete gray {BG_COLOR} with subtle 5% texture variation, implicit thin black grid lines like a planner
-- Top (8-20%): headline "{HEADLINE}" in Montserrat Black uppercase, dark charcoal #1A1A2E, max 2 lines centered
-- Center (20-75%): top-down flat-lay grid of 5 transparent/glass meal-prep containers with graphite gray #374151 lids, each container filled with {MEAL_VISUAL}, colors natural but saturated +10%, arranged as 5-column row OR 2x3 grid with one empty slot, each container has a solid black #0A0A0A label bar across the top reading "{DAY_LABEL}" in white bold uppercase (DAY_LABEL cycles: SEG, TER, QUA, QUI, SEX)
+- Background: light marble {BG_PRIMARY} or concrete gray {BG_COLOR} with subtle 5% texture variation, implicit thin black grid lines like a planner
+- Top (8-20%): headline "{HEADLINE}" in Montserrat Black uppercase, dark charcoal {TEXT_PRIMARY}, max 2 lines centered
+- Center (20-75%): top-down flat-lay grid of 5 transparent/glass meal-prep containers with graphite {ACCENT} lids, each container filled with {MEAL_VISUAL}, colors natural but saturated +10%, arranged as 5-column row OR 2x3 grid with one empty slot, each container has a {ACCENT_2} label bar across the top reading "{DAY_LABEL}" in white bold uppercase (DAY_LABEL cycles: SEG, TER, QUA, QUI, SEX)
 - Lighting: top-down 90-degree natural key light with subtle side fill, soft 20% opacity contact shadow beneath each container at 90 degrees
-- Left-middle: circular orange #FF6B35 badge rotated -5 degrees with white bold text "{TIME_SAVE_BADGE}" including a stopwatch icon
+- Left-middle: circular {BADGE_BG} badge rotated -5 degrees with {BADGE_TEXT} bold text "{TIME_SAVE_BADGE}" including a stopwatch icon
 - Bottom (75-90%): massive time-saving stat "{TIME_SAVED}" in Anton condensed orange, sub-label "{TIME_SAVED_UNIT}" in Inter Medium
-- Bottom strip (90-98%): full-width CTA button in solid black #0A0A0A with white bold text "{CTA_TEXT}"
+- Bottom strip (90-98%): full-width CTA button in {CTA_BG} with white bold text "{CTA_TEXT}"
 
 STYLE:
 - Modern lifestyle / productivity magazine aesthetic, clean and organized
@@ -124,7 +192,7 @@ LAYER PRIORITY (if model must crop, keep in this order):
 2. Day labels
 3. Time-saved stat
 4. Headline
-5. Orange stopwatch badge
+5. {BADGE_BG} stopwatch badge
 6. CTA button
 
 Aspect ratio: {ASPECT_RATIO}

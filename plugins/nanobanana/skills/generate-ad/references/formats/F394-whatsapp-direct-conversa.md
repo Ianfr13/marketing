@@ -6,40 +6,106 @@ category: Brasil & LATAM
 subcategory: Conversational Commerce
 industry: multi
 ad_type: static
-angles: [conversa-direta, baixa-friccao, humanizacao, brasilidade]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- conversa-direta
+- baixa-friccao
+- humanizacao
+- brasilidade
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, ticket-alto, consulta-antes-compra, audiencia-55-plus, checkout-assistido]
-avoid_for: [ticket-baixo-impulso, self-service-digital, audiencia-cold-em-massa]
+best_for:
+- lead-gen
+- ticket-alto
+- consulta-antes-compra
+- audiencia-55-plus
+- checkout-assistido
+avoid_for:
+- ticket-baixo-impulso
+- self-service-digital
+- audiencia-cold-em-massa
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — mockup de WhatsApp parece UGC, não editorial" }
-    - { id: taboola_midarticle,     reason: "Native — ícone WhatsApp destacado viola diretrizes" }
-    - { id: yt_masthead,            reason: "16:9 — mockup de chat é vertical por natureza" }
-    - { id: gdn_leaderboard,        reason: "728x90 — chat bubbles não cabem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível em banner pequeno" }
-    - { id: fb_right_column,        reason: "Low-res — balões de chat ilegíveis" }
+  - id: taboola_feed_thumbnail
+    reason: Native — mockup de WhatsApp parece UGC, não editorial
+  - id: taboola_midarticle
+    reason: Native — ícone WhatsApp destacado viola diretrizes
+  - id: yt_masthead
+    reason: 16:9 — mockup de chat é vertical por natureza
+  - id: gdn_leaderboard
+    reason: 728x90 — chat bubbles não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível em banner pequeno
+  - id: fb_right_column
+    reason: Low-res — balões de chat ilegíveis
+template_color_defaults:
+  BG_PRIMARY: '#E5DDD5'
+  BG_SECONDARY: '#DCF8C6'
+  BG_PRIMARY_2: '#075E54'
+  BG_SECONDARY_2: '#25D366'
+  ACCENT: '#DCF8C6'
+  CTA_BG: '#25D366'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # WhatsApp Direct / Conversa
@@ -99,9 +165,9 @@ Anúncio estático que convida à conversa direta no WhatsApp, simulando uma tel
 Create a WhatsApp Direct / Conversa ad in {ASPECT_RATIO} aspect ratio for {BRAND_NAME}.
 
 COMPOSITION (chat mockup layout):
-- Background: classic WhatsApp wallpaper pattern in soft beige-cream #E5DDD5 with subtle doodle icons (muted), or flat light green #DCF8C6 (depending on BACKGROUND_STYLE)
-- Top strip (8% of image height): white chat header bar with a circular brand profile pic on the left showing "{BRAND_AVATAR_DESCRIPTION}", brand name "{BRAND_NAME}" in bold dark green #075E54 next to it, and green status text "online agora" in small green #25D366 below the name
-- Main area: 3 to 4 stacked chat bubbles alternating between customer (white bubbles aligned left, with thin shadow) and brand (green #DCF8C6 bubbles aligned right), each bubble has rounded corners and a small tail pointing to its side
+- Background: classic WhatsApp wallpaper pattern in {BG_PRIMARY} with subtle doodle icons (muted), or flat {BG_SECONDARY} (depending on BACKGROUND_STYLE)
+- Top strip (8% of image height): white chat header bar with a circular brand profile pic on the left showing "{BRAND_AVATAR_DESCRIPTION}", brand name "{BRAND_NAME}" in bold {BG_PRIMARY_2} next to it, and green status text "online agora" in small {BG_SECONDARY_2} below the name
+- Main area: 3 to 4 stacked chat bubbles alternating between customer (white bubbles aligned left, with thin shadow) and brand ({ACCENT} bubbles aligned right), each bubble has rounded corners and a small tail pointing to its side
 - Bubble sequence:
   1. Customer (left, white): "{CUSTOMER_Q1}" (e.g. "Oi! Esse multivitamínico é bom pra quem tem 60 anos?")
   2. Brand (right, green): "{BRAND_A1}" (e.g. "Olá! Sim, foi formulado especificamente para pessoas 55+")
@@ -109,7 +175,7 @@ COMPOSITION (chat mockup layout):
   4. Brand (right, green): "{BRAND_A2}" (e.g. "Claro! 3x sem juros no boleto, link aqui 👇")
 - Below the last bubble: a small product preview card (floating within a bubble) showing a thumbnail of {PRODUCT_HERO_VISUAL} with short title and price, mimicking a WhatsApp link preview
 - Floating at the top: headline "{HEADLINE}" in bold dark green uppercase, Inter Bold, max 2 lines, slightly overlapping the chat area
-- Bottom center: bright green rectangular CTA button #25D366 with white bold text "{CTA_TEXT}" (e.g. CHAMAR NO WHATSAPP) and small white WhatsApp icon next to the text
+- Bottom center: bright green rectangular CTA button {CTA_BG} with white bold text "{CTA_TEXT}" (e.g. CHAMAR NO WHATSAPP) and small white WhatsApp icon next to the text
 - Thin bottom strip: dark green small text "Respondemos em até {RESPONSE_TIME}"
 
 STYLE:

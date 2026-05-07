@@ -6,37 +6,84 @@ category: Memes & Social
 subcategory: Realistic Meme
 industry: multi
 ad_type: meme-static
-angles: [comparison, old-vs-new, rejection-approval, decision]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- comparison
+- old-vs-new
+- rejection-approval
+- decision
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 2
-best_for: [product-comparison, switching-cost-reduction, category-upgrade, reject-inferior-option]
-avoid_for: [enterprise-formal, luxury-premium-silent, cold-audience-unaware]
+best_for:
+- product-comparison
+- switching-cost-reduction
+- category-upgrade
+- reject-inferior-option
+avoid_for:
+- enterprise-formal
+- luxury-premium-silent
+- cold-audience-unaware
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: two-panel-horizontal, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: two-panel-horizontal }
-  "9:16": { pixels: "1080x1920", layout: two-panel-stacked }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: two-panel-horizontal
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: two-panel-horizontal
+  '9:16':
+    pixels: 1080x1920
+    layout: two-panel-stacked
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,    name: "Instagram Feed",    aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories, name: "Instagram Stories", aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_feed,    name: "Facebook Feed",     aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories, name: "Facebook Stories",  aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — meme viola diretrizes editoriais" }
-    - { id: taboola_feed_square,    reason: "Native — Drake reconhecível como comercial" }
-    - { id: taboola_midarticle,     reason: "Native — meme quebra mimetismo editorial" }
-    - { id: fb_right_column,        reason: "Low-res — Drake + painéis ilegíveis em 254x133" }
-    - { id: gdn_leaderboard,        reason: "728x90 — painéis ilegíveis" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — ilegível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — ilegível" }
-    - { id: yt_masthead,            reason: "16:9 — meme não ancora em wide" }
+  - id: taboola_feed_thumbnail
+    reason: Native — meme viola diretrizes editoriais
+  - id: taboola_feed_square
+    reason: Native — Drake reconhecível como comercial
+  - id: taboola_midarticle
+    reason: Native — meme quebra mimetismo editorial
+  - id: fb_right_column
+    reason: Low-res — Drake + painéis ilegíveis em 254x133
+  - id: gdn_leaderboard
+    reason: 728x90 — painéis ilegíveis
+  - id: gdn_mobile_banner
+    reason: 320x50 — ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — ilegível
+  - id: yt_masthead
+    reason: 16:9 — meme não ancora em wide
+template_color_defaults:
+  BG_PRIMARY: '#E63946'
+  BG_PRIMARY_2: '#2F855A'
 ---
 
 # Drake Hotline Bling (Realistic)
@@ -97,12 +144,12 @@ Use the provided Drake Hotline Bling meme photo template as the base image. Recr
 COMPOSITION (two vertical panels, stacked):
 
 TOP PANEL (50% of frame height — REJECTION):
-- Background: solid saturated red #E63946 (flat color, no texture, max 2% grain)
+- Background: {BG_PRIMARY} (flat color, no texture, max 2% grain)
 - Drake on the right side of the panel, photo-realistic, in his iconic rejection pose: hand raised to shield his face, head turned away, expression of displeasure or distaste — exactly as in the original meme template
 - Left side of panel (approximately 50% width): the label "{REJECTED_LABEL}" in bold white Impact-style font with thick black outline (4-6px), uppercase, left-aligned with generous margins, maximum 8 words, readable in thumbnail
 
 BOTTOM PANEL (50% of frame height — APPROVAL):
-- Background: solid saturated green #2F855A (flat color, no texture, max 2% grain)
+- Background: {BG_PRIMARY_2} (flat color, no texture, max 2% grain)
 - Drake on the right side of the panel, photo-realistic, in his iconic approval pose: pointing forward with a small pleased smile, confident relaxed posture — exactly as in the original meme template
 - Left side of panel (approximately 50% width): the label "{APPROVED_LABEL}" in bold white Impact-style font with thick black outline (4-6px), uppercase, left-aligned — this is typically the product/brand name being recommended, maximum 8 words
 

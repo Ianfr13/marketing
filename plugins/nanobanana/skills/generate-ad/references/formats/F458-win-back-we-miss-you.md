@@ -6,42 +6,110 @@ category: E-Commerce & DTC
 subcategory: Retargeting & Retention
 industry: multi
 ad_type: static
-angles: [win-back, reativacao, pessoal, reconquista]
-funnel_stages: [bofu]
-audience_temp: [warm]
+angles:
+- win-back
+- reativacao
+- pessoal
+- reconquista
+funnel_stages:
+- bofu
+audience_temp:
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [reativacao-cliente, win-back, retention, ltv-recovery]
-avoid_for: [cold-audience, first-time-buyer, tofu, brand-awareness]
-event_tags: [winback, reactivation, loyalty-restore]
-
+best_for:
+- reativacao-cliente
+- win-back
+- retention
+- ltv-recovery
+avoid_for:
+- cold-audience
+- first-time-buyer
+- tofu
+- brand-awareness
+event_tags:
+- winback
+- reactivation
+- loyalty-restore
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — tom emocional 'sentimos sua falta' lê como retail-spam" }
-    - { id: taboola_feed_square,    reason: "Native — referência a usuário inativo fere diretrizes" }
-    - { id: taboola_midarticle,     reason: "Native — tom pessoal demais" }
-    - { id: yt_masthead,            reason: "16:9 — carta manuscrita vertical quebra em wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para texto carinhoso + cupom" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — texto manuscrito borra" }
+  - id: taboola_feed_thumbnail
+    reason: Native — tom emocional 'sentimos sua falta' lê como retail-spam
+  - id: taboola_feed_square
+    reason: Native — referência a usuário inativo fere diretrizes
+  - id: taboola_midarticle
+    reason: Native — tom pessoal demais
+  - id: yt_masthead
+    reason: 16:9 — carta manuscrita vertical quebra em wide
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para texto carinhoso + cupom
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — texto manuscrito borra
+template_color_defaults:
+  BG_PRIMARY: '#FAF9F6'
+  TEXT_PRIMARY: '#1E3A8A'
+  TEXT_PRIMARY_2: '#374151'
+  BORDER: '#FEF3C7'
+  CTA_BG: '#F97316'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Win-Back / We Miss You
@@ -104,17 +172,17 @@ Anúncio estático de reativação para clientes inativos — estética de "cart
 Create an emotional Win-Back / Reactivation ad in {ASPECT_RATIO} aspect ratio for {BRAND_NAME} — warm letter-from-the-brand aesthetic.
 
 COMPOSITION (horizontal layout, personal letter feel):
-- Background: warm cream paper #FAF9F6 with visible 4% paper grain texture, subtle fold/crease shadow on the edges, plus a very faint decorative element in the margin (small heart, envelope icon, or delicate botanical line-art) in soft coral
-- Top-center: handwritten-style headline "{HEADLINE}" (e.g. "SENTIMOS SUA FALTA") in script font (Caveat / Homemade Apple / Playfair Display italic), warm ink-blue #1E3A8A color, 48pt, natural imperfect strokes
-- Below headline: short personal message "{LETTER_BODY}" in Inter Regular dark gray #374151, 3-4 lines centered, leading generous, like a handwritten note from a friend
-- Middle-center: rectangular soft yellow #FEF3C7 coupon card with subtle dashed border — inside:
+- Background: warm cream paper {BG_PRIMARY} with visible 4% paper grain texture, subtle fold/crease shadow on the edges, plus a very faint decorative element in the margin (small heart, envelope icon, or delicate botanical line-art) in soft coral
+- Top-center: handwritten-style headline "{HEADLINE}" (e.g. "SENTIMOS SUA FALTA") in script font (Caveat / Homemade Apple / Playfair Display italic), warm ink-{TEXT_PRIMARY} color, 48pt, natural imperfect strokes
+- Below headline: short personal message "{LETTER_BODY}" in Inter Regular {TEXT_PRIMARY_2}, 3-4 lines centered, leading generous, like a handwritten note from a friend
+- Middle-center: rectangular {BORDER} coupon card with subtle dashed border — inside:
   * Top: uppercase label "CUPOM ESPECIAL PARA VOCÊ" in Inter Bold gray small
   * Center: large code "{COUPON_CODE}" in IBM Plex Mono Bold 32pt black
   * Bottom: discount value "{DISCOUNT_LABEL}" (e.g. "R$ 30 OFF") in Inter Bold coral
   * Bottom line: "válido até {EXPIRY_DATE}" in Inter Regular gray 14pt
 - Lower-right: small handwritten signature "— equipe {BRAND_NAME}" in script font coral
 - Optional lower-left: tiny product silhouette of {PRODUCT_HERO_VISUAL} as background watermark at 15% opacity
-- Bottom center: solid coral #F97316 rectangular CTA button with white Inter Bold text "{CTA_TEXT}"
+- Bottom center: {CTA_BG} rectangular CTA button with white Inter Bold text "{CTA_TEXT}"
 
 STYLE:
 - Warm personal letter / handwritten-note aesthetic, emotional and sincere, zero aggressive urgency

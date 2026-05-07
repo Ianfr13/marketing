@@ -6,38 +6,94 @@ category: Lifestyle
 subcategory: Brand & Emotion
 industry: multi
 ad_type: static
-angles: [surpresa, delight, curiosidade, viral]
-funnel_stages: [tofu]
-audience_temp: [cold]
+angles:
+- surpresa
+- delight
+- curiosidade
+- viral
+funnel_stages:
+- tofu
+audience_temp:
+- cold
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [brand-awareness, viral, scroll-stopping, cold-audience]
-avoid_for: [bofu-direto, b2b-enterprise, premium-serio]
+best_for:
+- brand-awareness
+- viral
+- scroll-stopping
+- cold-audience
+avoid_for:
+- bofu-direto
+- b2b-enterprise
+- premium-serio
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,               name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,            name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,        name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,            name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,               name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,            name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: meta_audience_network, name: "Meta Audience Network",  aspect: "1:1",  pixels: "1080x1080" }
-    - { id: taboola_feed_square,   name: "Taboola Square",         aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Square
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: yt_masthead,           reason: "Wide dilui a surpresa comprimida" }
-    - { id: gdn_leaderboard,       reason: "728x90 — momento surpresa ilegível" }
-    - { id: gdn_mobile_banner,     reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,      reason: "320x100 — idem" }
-    - { id: fb_right_column,       reason: "Thumbnail mata o golpe visual" }
+  - id: yt_masthead
+    reason: Wide dilui a surpresa comprimida
+  - id: gdn_leaderboard
+    reason: 728x90 — momento surpresa ilegível
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Thumbnail mata o golpe visual
+template_color_defaults:
+  ACCENT: '#FF6B35'
+  ACCENT_2: '#FFD60A'
+  ACCENT_3: '#6B8E23'
+  TEXT_PRIMARY: '#0A0A0A'
 ---
 
 # Surprise / Unexpected Delight
@@ -87,9 +143,9 @@ Create a surprise-delight commercial ad in {ASPECT_RATIO} aspect ratio featuring
 COMPOSITION (centered delight reveal):
 - Background: pastel flat color {BG_COLOR} (soft peach / mint / baby blue), 3% grain overlay
 - Center 60%: photorealistic product hero {PRODUCT_HERO_VISUAL} in the act of {DELIGHT_MOMENT} — jar bursting with gold confetti, capsule half-open revealing sparkling interior, gift box mid-reveal
-- Surrounding: suspended particles / confetti / stars in primary colors #FF6B35 #FFD60A #6B8E23, mid-motion freeze
+- Surrounding: suspended particles / confetti / stars in primary colors {ACCENT} {ACCENT_2} {ACCENT_3}, mid-motion freeze
 - Soft 3-point studio light, diffused shadows blur 18px 25% opacity, specular highlights on particles
-- Bottom 15%: short surprised headline "{HEADLINE}" in rounded sans-serif (Nunito Bold) 44pt, centered, solid dark color #0A0A0A
+- Bottom 15%: short surprised headline "{HEADLINE}" in rounded sans-serif (Nunito Bold) 44pt, centered, solid dark color {TEXT_PRIMARY}
 - Bottom-right corner: brand mark "{BRAND_NAME}" 5% width
 
 STYLE:

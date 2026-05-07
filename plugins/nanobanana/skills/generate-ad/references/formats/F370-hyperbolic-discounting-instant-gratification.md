@@ -6,40 +6,105 @@ category: Psychology, Viral & Trends
 subcategory: Time Preference & Now Framing
 industry: multi
 ad_type: static
-angles: [instant-gratification, same-day, immediate-value, now-bias]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- instant-gratification
+- same-day
+- immediate-value
+- now-bias
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, same-day-delivery, impulse, flash-sale]
-avoid_for: [considered-purchase, high-ticket, b2b-enterprise]
-event_tags: [flash-sale, same-day]
-
+best_for:
+- conversao-direta
+- same-day-delivery
+- impulse
+- flash-sale
+avoid_for:
+- considered-purchase
+- high-ticket
+- b2b-enterprise
+event_tags:
+- flash-sale
+- same-day
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — CTA now-driven viola padrão editorial" }
-    - { id: taboola_midarticle,     reason: "Native — urgência imediata parece promoção" }
-    - { id: yt_masthead,            reason: "16:9 — formato vertical-first perde hierarquia" }
-    - { id: gdn_leaderboard,        reason: "728x90 — benefício imediato + CTA não cabem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — pequeno demais" }
-    - { id: fb_right_column,        reason: "Low-res desktop — impacto imediato quebra" }
+  - id: taboola_feed_thumbnail
+    reason: Native — CTA now-driven viola padrão editorial
+  - id: taboola_midarticle
+    reason: Native — urgência imediata parece promoção
+  - id: yt_masthead
+    reason: 16:9 — formato vertical-first perde hierarquia
+  - id: gdn_leaderboard
+    reason: 728x90 — benefício imediato + CTA não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — pequeno demais
+  - id: fb_right_column
+    reason: Low-res desktop — impacto imediato quebra
+template_color_defaults:
+  BG_PRIMARY: '#00C853'
+  BG_SECONDARY: '#0066FF'
+  ACCENT: '#FFD60A'
+  TEXT_PRIMARY: '#FFD60A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Hyperbolic Discounting / Instant Gratification
@@ -100,12 +165,12 @@ Anúncio estático que enfatiza o benefício IMEDIATO — "hoje", "em 2h", "cheg
 Create a high-energy Instant Gratification ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (now-focused energetic layout):
-- Background: saturated vivid {ENERGY_COLOR} (e.g., vivid green #00C853 or electric blue #0066FF), subtle 2-tone gradient within the same family, 3% film grain, feels fast and fresh
+- Background: saturated vivid {ENERGY_COLOR} (e.g., {BG_PRIMARY} or electric {BG_SECONDARY}), subtle 2-tone gradient within the same family, 3% film grain, feels fast and fresh
 - Top 30%: massive temporal keyword "{TEMPORAL_WORD}" (e.g., "AGORA", "HOJE", "EM 2H") in white ultra-bold condensed sans-serif (Impact/Anton style), all caps, occupying up to 25% of canvas height, slight motion-forward tilt 4 degrees
 - Just below temporal keyword: context headline "{CONTEXT_HEADLINE}" in white Inter Bold caps, 1-2 lines
 - Middle (40-75%): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, slight forward tilt as if arriving toward viewer, bright frontal key light, short hard drop shadow at 30 degrees
-- Accent element near product: a small yellow #FFD60A icon of a clock, a lightning bolt, or an arrow — indicating speed
-- Bottom 15%: prominent CTA rectangular button with solid yellow #FFD60A fill and black bold uppercase text "{CTA_TEXT}", rounded corners 8px
+- Accent element near product: a small {ACCENT} icon of a clock, a lightning bolt, or an arrow — indicating speed
+- Bottom 15%: prominent CTA rectangular button with {TEXT_PRIMARY} fill and black bold uppercase text "{CTA_TEXT}", rounded corners 8px
 - Bottom 5%: white small microcopy "{DEADLINE_MICROCOPY}" (e.g., "Pedidos até 16h — entrega hoje")
 
 STYLE:

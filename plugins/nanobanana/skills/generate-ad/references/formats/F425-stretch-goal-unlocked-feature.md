@@ -6,39 +6,105 @@ category: Product Launch
 subcategory: Crowdfunding Milestone
 industry: multi
 ad_type: static
-angles: [celebracao, bonus-extra, comunidade, conquista-coletiva]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- celebracao
+- bonus-extra
+- comunidade
+- conquista-coletiva
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [backer-retention, share-organico, reactivation, brand-love]
-avoid_for: [cold-audience, bottom-urgency-bofu, commoditizado]
-event_tags: [stretch-goal-unlocked, milestone-celebration, campaign-update]
-
+best_for:
+- backer-retention
+- share-organico
+- reactivation
+- brand-love
+avoid_for:
+- cold-audience
+- bottom-urgency-bofu
+- commoditizado
+event_tags:
+- stretch-goal-unlocked
+- milestone-celebration
+- campaign-update
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — conquista requer contexto, não é editorial" }
-    - { id: taboola_midarticle,     reason: "Native — selo UNLOCKED visualmente promo" }
-    - { id: yt_masthead,            reason: "16:9 não acomoda hierarquia bloqueado→desbloqueado" }
-    - { id: gdn_leaderboard,        reason: "728x90 corta o item desbloqueado" }
-    - { id: gdn_mobile_banner,      reason: "320x50 sem espaço para badge UNLOCKED" }
-    - { id: fb_right_column,        reason: "Low-res apaga o item recém-liberado" }
+  - id: taboola_feed_thumbnail
+    reason: Native — conquista requer contexto, não é editorial
+  - id: taboola_midarticle
+    reason: Native — selo UNLOCKED visualmente promo
+  - id: yt_masthead
+    reason: 16:9 não acomoda hierarquia bloqueado→desbloqueado
+  - id: gdn_leaderboard
+    reason: 728x90 corta o item desbloqueado
+  - id: gdn_mobile_banner
+    reason: 320x50 sem espaço para badge UNLOCKED
+  - id: fb_right_column
+    reason: Low-res apaga o item recém-liberado
+template_color_defaults:
+  BG_PRIMARY: '#F59E0B'
+  BG_SECONDARY: '#FBBF24'
+  BADGE_BG: '#FFFFFF'
+  BADGE_TEXT: '#10B981'
+  TEXT_PRIMARY: '#10B981'
+  ACCENT: '#10B981'
+  CTA_BG: '#0A0A0A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Stretch Goal / Unlocked Feature
@@ -103,14 +169,14 @@ Anúncio estático que celebra um stretch goal batido durante crowdfunding ou la
 Create a celebratory stretch-goal-unlocked ad in {ASPECT_RATIO} aspect ratio for {PROJECT_NAME} by {BRAND_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: warm golden gradient from #F59E0B (edges) to #FBBF24 (center) with radial glow behind the unlocked item, 4% subtle grain texture, soft golden light rays radiating from center at 15% opacity
-- Top 15%: headline "{HEADLINE_PT}" (e.g., "STRETCH GOAL DESBLOQUEADO") in pure white #FFFFFF Montserrat Black uppercase, centered, with small green #10B981 rectangular badge "UNLOCKED" beside it
+- Background: warm golden gradient from {BG_PRIMARY} (edges) to {BG_SECONDARY} (center) with radial glow behind the unlocked item, 4% subtle grain texture, soft golden light rays radiating from center at 15% opacity
+- Top 15%: headline "{HEADLINE_PT}" (e.g., "STRETCH GOAL DESBLOQUEADO") in {BADGE_BG} Montserrat Black uppercase, centered, with small {BADGE_TEXT} rectangular badge "UNLOCKED" beside it
 - Upper-center (20-55%): feature/item "{UNLOCKED_ITEM_VISUAL}" rendered in hero scale with strong rim light, golden glow behind (80px blur at 60% opacity), subtle golden particles/confetti around
-- On the item (top-right of item): circular "UNLOCKED" seal in green #10B981 with white bold text, rotated -10 degrees, subtle inner shadow for depth
+- On the item (top-right of item): circular "UNLOCKED" seal in {TEXT_PRIMARY} with white bold text, rotated -10 degrees, subtle inner shadow for depth
 - Middle (58-70%): item name "{UNLOCKED_ITEM_NAME}" in white Montserrat Bold 36pt + description "{UNLOCKED_ITEM_DESCRIPTION}" in Inter SemiBold 20pt at 90% opacity, centered
-- Lower-middle (72-80%): progress bar 80% wide with full fill in green #10B981, small flag icon at end of fill, with label "META ATUAL: {CURRENT_GOAL}" beneath
+- Lower-middle (72-80%): progress bar 80% wide with full fill in {ACCENT}, small flag icon at end of fill, with label "META ATUAL: {CURRENT_GOAL}" beneath
 - Lower (80-88%): next goal teaser "PRÓXIMA META: {NEXT_GOAL_AMOUNT} — DESBLOQUEIA {NEXT_GOAL_ITEM}" in Montserrat Bold white
-- Bottom 10%: solid rectangular CTA button filled with black #0A0A0A, white bold text "{CTA_TEXT}" Montserrat Bold uppercase
+- Bottom 10%: solid rectangular CTA button filled with {CTA_BG}, white bold text "{CTA_TEXT}" Montserrat Bold uppercase
 - Top-right corner: small {BRAND_NAME} logo in white at 80% opacity
 
 STYLE:

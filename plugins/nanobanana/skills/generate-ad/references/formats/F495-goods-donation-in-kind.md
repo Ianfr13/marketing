@@ -6,41 +6,114 @@ category: Nonprofit & Causes
 subcategory: In-Kind & Goods Donation
 industry: multi
 ad_type: static
-angles: [tangible-impact, simplicity, low-barrier, community]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- tangible-impact
+- simplicity
+- low-barrier
+- community
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [community-activation, brand-awareness, lead-gen, donor-retention]
-avoid_for: [premium-luxo, b2b-enterprise, monetary-campaign]
-event_tags: [winter-drive, back-to-school, disaster-response, food-drive]
-
+best_for:
+- community-activation
+- brand-awareness
+- lead-gen
+- donor-retention
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- monetary-campaign
+event_tags:
+- winter-drive
+- back-to-school
+- disaster-response
+- food-drive
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_square, name: "Taboola Square Native",  aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Square Native
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — 16:9 não enquadra lista de itens verticalmente" }
-    - { id: taboola_midarticle,     reason: "Native — mid-article exige humildade; checklist é chamativa" }
-    - { id: yt_masthead,            reason: "16:9 quebra stack vertical dos itens" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para 4+ itens" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — insuficiente" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop destrói legibilidade da lista" }
+  - id: taboola_feed_thumbnail
+    reason: Native — 16:9 não enquadra lista de itens verticalmente
+  - id: taboola_midarticle
+    reason: Native — mid-article exige humildade; checklist é chamativa
+  - id: yt_masthead
+    reason: 16:9 quebra stack vertical dos itens
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para 4+ itens
+  - id: gdn_mobile_banner
+    reason: 320x50 — insuficiente
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop destrói legibilidade da lista
+template_color_defaults:
+  BG_PRIMARY: '#FEF3C7'
+  TEXT_PRIMARY: '#F97316'
+  TEXT_PRIMARY_2: '#1E3A8A'
+  BORDER: '#10B981'
+  BORDER_2: '#FBBF24'
+  BORDER_3: '#EF4444'
+  BORDER_4: '#3B82F6'
+  BADGE_BG: '#FFFFFF'
+  CTA_BG: '#1E3A8A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Goods Donation / In-Kind
@@ -102,17 +175,17 @@ Anúncio estático que lista itens específicos necessários para doação em es
 Create a friendly in-kind donation checklist ad in {ASPECT_RATIO} aspect ratio for {CAUSE_NAME}'s "{CAMPAIGN_NAME}" drive.
 
 COMPOSITION (horizontal layout):
-- Background: warm cream #FEF3C7 with subtle 3 percent soft grain, flat cheerful feel
+- Background: {BG_PRIMARY} with subtle 3 percent soft grain, flat cheerful feel
 - Optional tiny pastel confetti dots scattered in corners at 25 percent opacity
-- Top-center (10 percent): pill-shaped rounded kicker "PRECISAMOS DE:" in solid warm orange #F97316 with white bold text, small scale
-- Upper area (15 percent): headline "{HEADLINE}" in friendly rounded bold sans-serif (Poppins Bold / Nunito Black style) navy #1E3A8A, 2 lines max, centered
+- Top-center (10 percent): pill-shaped rounded kicker "PRECISAMOS DE:" in {TEXT_PRIMARY} with white bold text, small scale
+- Upper area (15 percent): headline "{HEADLINE}" in friendly rounded bold sans-serif (Poppins Bold / Nunito Black style) {TEXT_PRIMARY_2}, 2 lines max, centered
 - Middle (55 percent height): grid of {ITEM_COUNT} donation items arranged as 2x2 or 2x3 cells. Each cell contains:
-  1. Flat-design illustrated icon (4px thick outline style) in a rotating secondary palette (green #10B981, yellow #FBBF24, red #EF4444, blue #3B82F6)
+ 1. Flat-design illustrated icon (4px thick outline style) in a rotating secondary palette ({BORDER}, {BORDER_2}, {BORDER_3}, {BORDER_4})
   2. Item name in sans-serif bold navy
   3. Quantity in sans-serif regular smaller
   Example items: can of milk, warm blanket, notebook, rice bag, school pencil, canned beans
-- Mark the most urgent item with a small red pill badge "URGENTE"
-- Bottom (12 percent): solid navy #1E3A8A rectangular CTA button with cream text "{CTA_TEXT}"
+- Mark the most urgent item with a small {BADGE_BG} pill badge "URGENTE"
+- Bottom (12 percent): {CTA_BG} rectangular CTA button with cream text "{CTA_TEXT}"
 - Just above CTA: small regular line "{COLLECTION_POINTS_LINE}" in navy sans-serif
 - Bottom-right corner: small wordmark logo of "{CAUSE_NAME}" in navy
 

@@ -6,39 +6,100 @@ category: Lifestyle
 subcategory: Brand & Positioning
 industry: multi
 ad_type: static
-angles: [autonomia, liberdade, escolha, empowerment]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- autonomia
+- liberdade
+- escolha
+- empowerment
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [brand-awareness, positioning, empowerment, adult-audience]
-avoid_for: [impulso-agressivo, scarcity-bofu, b2b-tecnico]
+best_for:
+- brand-awareness
+- positioning
+- empowerment
+- adult-audience
+avoid_for:
+- impulso-agressivo
+- scarcity-bofu
+- b2b-tecnico
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,               name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,            name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,        name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,            name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,               name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,            name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,        name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network",  aspect: "1:1",  pixels: "1080x1080" }
-    - { id: taboola_feed_square,   name: "Taboola Square",         aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Square
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: yt_masthead,           reason: "Wide exige reformatar manifesto" }
-    - { id: gdn_leaderboard,       reason: "728x90 — manifesto não cabe" }
-    - { id: gdn_mobile_banner,     reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,      reason: "320x100 — idem" }
-    - { id: fb_right_column,       reason: "Thumbnail mata leitura" }
+  - id: yt_masthead
+    reason: Wide exige reformatar manifesto
+  - id: gdn_leaderboard
+    reason: 728x90 — manifesto não cabe
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Thumbnail mata leitura
+template_color_defaults:
+  BG_PRIMARY: '#F8F8F5'
+  TEXT_MUTED: '#6B7280'
+  TEXT_PRIMARY: '#0A0A0A'
+  TEXT_PRIMARY_2: '#4B5563'
 ---
 
 # Autonomy / Freedom of Choice
@@ -96,10 +157,10 @@ Anúncio que enfatiza o poder de escolha do consumidor ("você decide", "do seu 
 Create a calm, adult autonomy-focused manifesto ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (typographic manifesto layout):
-- Background: off-white #F8F8F5 flat, optional 2% subtle paper texture, generous negative space
-- Top 15%: optional intro line "{INTRO_TEXT}" in italic serif 22pt medium gray #6B7280, centered
-- Center 35-65%: manifesto headline "{MANIFESTO}" in classic serif (Garamond / Cormorant Garamond style) or premium sans (Helvetica Neue) 56pt, solid black #0A0A0A, 2-4 lines with generous line-height, centered or left-aligned
-- 70-80%: support body "{SUPPORT_TEXT}" in Inter Regular 22pt medium gray #4B5563, 1-2 lines, centered under headline
+- Background: {BG_PRIMARY} flat, optional 2% subtle paper texture, generous negative space
+- Top 15%: optional intro line "{INTRO_TEXT}" in italic serif 22pt {TEXT_MUTED}, centered
+- Center 35-65%: manifesto headline "{MANIFESTO}" in classic serif (Garamond / Cormorant Garamond style) or premium sans (Helvetica Neue) 56pt, {TEXT_PRIMARY}, 2-4 lines with generous line-height, centered or left-aligned
+- 70-80%: support body "{SUPPORT_TEXT}" in Inter Regular 22pt {TEXT_PRIMARY_2}, 1-2 lines, centered under headline
 - Right edge or bottom-left (optional): small {PRODUCT_HERO_VISUAL} crop, soft 2-point lighting, shadow blur 20px 20% opacity — treat as subtle illustration, not hero
 - Bottom-right: minimal brand mark "{BRAND_NAME}" 5% width, muted tone
 

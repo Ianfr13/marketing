@@ -6,41 +6,105 @@ category: E-Commerce & DTC
 subcategory: Illustrated Scene
 industry: multi
 ad_type: illustrated-scene
-angles: [aspirational, control, automation, confidence]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- aspirational
+- control
+- automation
+- confidence
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [brand-awareness, aspiration, bundle-value, saas-productivity]
-avoid_for: [flash-sale, cold-audience, single-ingredient]
+best_for:
+- brand-awareness
+- aspiration
+- bundle-value
+- saas-productivity
+avoid_for:
+- flash-sale
+- cold-audience
+- single-ingredient
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: horizontal }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350" }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080", recommended: true }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
-    - { id: gdn_billboard,       name: "GDN Billboard",          aspect: "16:9", pixels: "970x250" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
+  - id: gdn_billboard
+    name: GDN Billboard
+    aspect: '16:9'
+    pixels: 970x250
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — cena futurista é claramente ad" }
-    - { id: taboola_feed_square,    reason: "Native — viola editorial" }
-    - { id: taboola_midarticle,     reason: "Native — formato ad" }
-    - { id: gdn_leaderboard,        reason: "728x90 — dashboards ilegíveis" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — perde detalhamento das telas" }
+  - id: taboola_feed_thumbnail
+    reason: Native — cena futurista é claramente ad
+  - id: taboola_feed_square
+    reason: Native — viola editorial
+  - id: taboola_midarticle
+    reason: Native — formato ad
+  - id: gdn_leaderboard
+    reason: 728x90 — dashboards ilegíveis
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — perde detalhamento das telas
+template_color_defaults:
+  ACCENT: '#2DD4FF'
+  ACCENT_2: '#10B981'
+  ACCENT_3: '#C9A84C'
+  BG_PRIMARY: '#0A0A0A'
+  BG_SECONDARY: '#0B1E2A'
 ---
 
 # Control Room / Command Center
@@ -99,15 +163,15 @@ SCENE:
 A single confident figure ({CHARACTER_DESCRIPTION}) sits or stands at the center of a sleek high-tech control room. The figure holds {HANDHELD_PROP} (coffee mug, tablet, or pen), shoulders relaxed, subtle half-smile, eyes scanning the screens with calm authority — NOT frantic, NOT stressed.
 
 THE ROOM:
-- Semicircular arrangement of 6 to 9 curved monitors surrounding the figure, each screen glowing cyan #2DD4FF with:
-  * dashboard graphs trending up and to the right in green #10B981
+- Semicircular arrangement of 6 to 9 curved monitors surrounding the figure, each screen glowing {ACCENT} with:
+ * dashboard graphs trending up and to the right in {ACCENT_2}
   * pie charts, line charts, numeric counters ticking up
   * one screen shows the product {PRODUCT_HERO_VISUAL} as a clean hero shot
   * one screen shows {METRIC_LABEL_1} in large crisp numbers
   * one screen shows {METRIC_LABEL_2}
-- Sleek ergonomic chair or standing desk in black leather with subtle gold accents #C9A84C
+- Sleek ergonomic chair or standing desk in black leather with subtle gold accents {ACCENT_3}
 - Polished dark-obsidian floor with subtle reflection of the screens doubling the light
-- Near-black ambient background #0A0A0A fading to deep navy #0B1E2A in the corners
+- Near-black ambient background {BG_PRIMARY} fading to {BG_SECONDARY} in the corners
 - A small elegant side table next to the figure with the real product hero visible, warm accent lighting on it
 
 LIGHTING:

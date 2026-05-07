@@ -6,39 +6,103 @@ category: Psychology, Viral & Trends
 subcategory: Curiosity & Open Loops
 industry: multi
 ad_type: static
-angles: [curiosity, open-loop, intrigue, cold-hook]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- curiosity
+- open-loop
+- intrigue
+- cold-hook
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [cold-traffic-hook, clickthrough, content-upgrade, viral-reach]
-avoid_for: [bofu-conversao-direta, high-trust-b2b, brand-awareness-premium]
+best_for:
+- cold-traffic-hook
+- clickthrough
+- content-upgrade
+- viral-reach
+avoid_for:
+- bofu-conversao-direta
+- high-trust-b2b
+- brand-awareness-premium
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumb",  aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_midarticle,   name: "Taboola Mid-Article",   aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumb
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_midarticle
+    name: Taboola Mid-Article
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: yt_masthead,         reason: "16:9 mas headline de curiosidade corta em masthead" }
-    - { id: gdn_leaderboard,     reason: "728x90 — gap precisa tensão visual vertical" }
-    - { id: gdn_mobile_banner,   reason: "320x50 — impossível criar loop aberto" }
-    - { id: fb_right_column,     reason: "Low-res desktop — tipografia editorial não lê" }
+  - id: yt_masthead
+    reason: 16:9 mas headline de curiosidade corta em masthead
+  - id: gdn_leaderboard
+    reason: 728x90 — gap precisa tensão visual vertical
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível criar loop aberto
+  - id: fb_right_column
+    reason: Low-res desktop — tipografia editorial não lê
+template_color_defaults:
+  BG_PRIMARY: '#F4EFE6'
+  BADGE_BG: '#6B7280'
+  TEXT_PRIMARY: '#2A2A2A'
+  TEXT_PRIMARY_2: '#E8C547'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Curiosity Gap / Information Gap
@@ -100,9 +164,9 @@ Anúncio estático que cria um GAP entre o que o leitor sabe e o que quer saber 
 Create an editorial Curiosity Gap ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME} (or {TOPIC} angle).
 
 COMPOSITION (magazine-article layout):
-- Background: paper beige #F4EFE6 with 5% subtle paper grain texture, mimicking a real printed page
-- Top 8%: small all-caps tag "{TAG_LABEL}" (e.g., "ESTUDO RECENTE", "DOSSIÊ", "NENHUM MÉDICO CONTOU") in gray #6B7280 with a small hairline underline
-- Headline area (10-60%): large editorial serif headline "{CURIOSITY_HEADLINE}" in grafite #2A2A2A (Playfair Display / Publico style), 2 to 3 lines, ending with dramatic ellipsis "..." — one key word "{HIGHLIGHT_WORD}" has a warm yellow #E8C547 highlighter mark behind it
+- Background: paper {BG_PRIMARY} with 5% subtle paper grain texture, mimicking a real printed page
+- Top 8%: small all-caps tag "{TAG_LABEL}" (e.g., "ESTUDO RECENTE", "DOSSIÊ", "NENHUM MÉDICO CONTOU") in {BADGE_BG} with a small hairline underline
+- Headline area (10-60%): large editorial serif headline "{CURIOSITY_HEADLINE}" in grafite {TEXT_PRIMARY} (Playfair Display / Publico style), 2 to 3 lines, ending with dramatic ellipsis "..." — one key word "{HIGHLIGHT_WORD}" has a {TEXT_PRIMARY_2} highlighter mark behind it
 - Side/corner element (60-75%): subtle photograph or line-art illustration of {PRODUCT_HERO_VISUAL} or related editorial still life, moody side-lighting at 60 degrees, muted colors
 - Subhead (75-85%): italic serif hint "{SUBHEAD_HINT}" (one line, does NOT reveal the answer)
 - CTA (85-92%): simple outlined link-style CTA with text "{CTA_TEXT}" (e.g., "CONTINUAR LENDO") and a small right arrow, no heavy button

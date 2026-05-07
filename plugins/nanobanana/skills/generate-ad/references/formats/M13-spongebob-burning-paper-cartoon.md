@@ -6,37 +6,88 @@ category: Memes & Social
 subcategory: Cartoon Meme
 industry: multi
 ad_type: meme-static
-angles: [transformation, deliberate-destruction, break-rules, reject-old-way]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- transformation
+- deliberate-destruction
+- break-rules
+- reject-old-way
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [reject-old-playbook, category-disruption, controversial-stance, bold-rebrand]
-avoid_for: [enterprise-conservative, compliance-heavy-finance, medical-clinical-strict]
+best_for:
+- reject-old-playbook
+- category-disruption
+- controversial-stance
+- bold-rebrand
+avoid_for:
+- enterprise-conservative
+- compliance-heavy-finance
+- medical-clinical-strict
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: single-scene, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: single-scene }
-  "9:16": { pixels: "1080x1920", layout: single-scene }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: single-scene
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: single-scene
+  '9:16':
+    pixels: 1080x1920
+    layout: single-scene
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,    name: "Instagram Feed",    aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories, name: "Instagram Stories", aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_feed,    name: "Facebook Feed",     aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories, name: "Facebook Stories",  aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — meme humor viola diretrizes editoriais" }
-    - { id: taboola_feed_square,    reason: "Native — format reconhecível como comercial" }
-    - { id: taboola_midarticle,     reason: "Native — paper-burning humor não mimetiza editorial" }
-    - { id: fb_right_column,        reason: "Low-res — Spongebob + papel ilegíveis em 254x133" }
-    - { id: gdn_leaderboard,        reason: "728x90 — cena ilegível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — ilegível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — ilegível" }
-    - { id: yt_masthead,            reason: "16:9 — meme cartoon não ancora em wide" }
+  - id: taboola_feed_thumbnail
+    reason: Native — meme humor viola diretrizes editoriais
+  - id: taboola_feed_square
+    reason: Native — format reconhecível como comercial
+  - id: taboola_midarticle
+    reason: Native — paper-burning humor não mimetiza editorial
+  - id: fb_right_column
+    reason: Low-res — Spongebob + papel ilegíveis em 254x133
+  - id: gdn_leaderboard
+    reason: 728x90 — cena ilegível
+  - id: gdn_mobile_banner
+    reason: 320x50 — ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — ilegível
+  - id: yt_masthead
+    reason: 16:9 — meme cartoon não ancora em wide
+template_color_defaults:
+  BG_PRIMARY: '#FCF5D6'
+  BORDER: '#0A0A0A'
+  ACCENT: '#FEFDF0'
+  ACCENT_2: '#FF6B35'
+  ACCENT_3: '#FFD60A'
+  ACCENT_4: '#E63946'
 ---
 
 # Spongebob Burning Paper (Cartoon)
@@ -95,9 +146,9 @@ Versão ilustrada do meme "Spongebob Burning Paper" onde o personagem queima del
 Create a bold cartoon-illustrated Paper-Burning meme ad in {ASPECT_RATIO} aspect ratio for {BRAND_NAME}.
 
 COMPOSITION (single scene, illustrated):
-- Background: soft pastel yellow #FCF5D6 with subtle radial motion lines emanating from the flame area, flat cartoon style
-- Center-left area: a yellow cartoon square character {CHARACTER_DESCRIPTION} (a cheerful square-bodied yellow cartoon figure with a white shirt and red tie and brown pants, large expressive eyes, slightly mischievous confident smile), drawn in bold-outline illustrated style (thick black #0A0A0A outlines, flat saturated fills, cell-shaded shadows), holding a small burning match or lighter in one hand with a small orange flame at the tip
-- Center-right area: a rectangular piece of cream paper #FEFDF0 held at a slight angle, with the bottom third engulfed in cartoon flames — a gradient of vibrant orange #FF6B35 to bright yellow #FFD60A to red #E63946, flames drawn in a stylized cartoon way with licking tongues of fire
+- Background: soft pastel {BG_PRIMARY} with subtle radial motion lines emanating from the flame area, flat cartoon style
+- Center-left area: a yellow cartoon square character {CHARACTER_DESCRIPTION} (a cheerful square-bodied yellow cartoon figure with a white shirt and red tie and brown pants, large expressive eyes, slightly mischievous confident smile), drawn in bold-outline illustrated style (thick {BORDER} outlines, flat saturated fills, cell-shaded shadows), holding a small burning match or lighter in one hand with a small orange flame at the tip
+- Center-right area: a rectangular piece of cream paper {ACCENT} held at a slight angle, with the bottom third engulfed in cartoon flames — a gradient of vibrant {ACCENT_2} to {ACCENT_3} to {ACCENT_4}, flames drawn in a stylized cartoon way with licking tongues of fire
 - On the paper, typed in a serif or typewriter-style font, the text "{BURNED_LABEL}" in solid black, clearly readable, correctly spelled, as if it were an official-looking document or rule being destroyed
 - Small curls of gray smoke rising from the flames in simple spiral shapes
 - Top 12% area: headline "{HEADLINE}" in white Impact-style bold font with thick black outline, centered, max 6 words, uppercase

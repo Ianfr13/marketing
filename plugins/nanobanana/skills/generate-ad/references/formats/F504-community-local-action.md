@@ -6,39 +6,103 @@ category: Nonprofit & Causes
 subcategory: Community Mobilization
 industry: multi
 ad_type: static
-angles: [proximidade, pertencimento, acao-tangivel, convocacao-local, social-proof]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- proximidade
+- pertencimento
+- acao-tangivel
+- convocacao-local
+- social-proof
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [volunteer-signup, event-mobilization, neighborhood-campaign, donation-lead, brand-awareness-local]
-avoid_for: [d2c-global, saas-enterprise, premium-luxo]
-event_tags: [neighborhood-cleanup, mutirao, local-event, community-day]
-
+best_for:
+- volunteer-signup
+- event-mobilization
+- neighborhood-campaign
+- donation-lead
+- brand-awareness-local
+avoid_for:
+- d2c-global
+- saas-enterprise
+- premium-luxo
+event_tags:
+- neighborhood-cleanup
+- mutirao
+- local-event
+- community-day
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native feed — conteúdo mobilizador não performa em leitor editorial" }
-    - { id: taboola_midarticle,     reason: "Native — local action fora do contexto editorial nacional" }
-    - { id: yt_masthead,            reason: "Formato 16:9 perde granularidade do rosto/bairro" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para cena comunitária + CTA" }
-    - { id: gdn_mobile_banner,      reason: "320x50 inviável para formato com grupo humano" }
-    - { id: fb_right_column,        reason: "Low-res desktop compromete leitura da cena grupal" }
+  - id: taboola_feed_thumbnail
+    reason: Native feed — conteúdo mobilizador não performa em leitor editorial
+  - id: taboola_midarticle
+    reason: Native — local action fora do contexto editorial nacional
+  - id: yt_masthead
+    reason: Formato 16:9 perde granularidade do rosto/bairro
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para cena comunitária + CTA
+  - id: gdn_mobile_banner
+    reason: 320x50 inviável para formato com grupo humano
+  - id: fb_right_column
+    reason: Low-res desktop compromete leitura da cena grupal
+template_color_defaults:
+  TEXT_PRIMARY: '#FF6B35'
+  CTA_BG: '#FF6B35'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Community / Local Action
@@ -99,10 +163,10 @@ Create a warm documentary-style community action static ad in {ASPECT_RATIO} asp
 COMPOSITION (horizontal layout):
 - Upper 65% of frame: photorealistic golden-hour scene of {COMMUNITY_SCENE_DESCRIPTION}, 4 to 8 diverse people actively participating, natural spontaneous smiles, visible local context such as {LOCATION_ANCHOR}, warm 17h sunlight from side casting soft long shadows, 6% film grain, documentary editorial aesthetic
 - Dark gradient overlay on lower 35% of image, solid black at 40% opacity fading upward into transparent
-- Bottom-left over overlay: dominant headline "{HEADLINE}" in white friendly-bold uppercase sans-serif (Poppins Bold style), 3 lines maximum, key words "{KEY_WORDS}" in warm orange #FF6B35
+- Bottom-left over overlay: dominant headline "{HEADLINE}" in white friendly-bold uppercase sans-serif (Poppins Bold style), 3 lines maximum, key words "{KEY_WORDS}" in {TEXT_PRIMARY}
 - Right side of overlay: calendar-style box with solid white background and bold dark brown text "{EVENT_DATE_TIME}" (e.g. "SAB 14 SET / 9H")
 - Just below date box: location line "{LOCATION_TEXT}" in white medium weight
-- Bottom strip: rectangular CTA button solid vibrant orange #FF6B35 with white bold text "{CTA_TEXT}"
+- Bottom strip: rectangular CTA button solid vibrant {CTA_BG} with white bold text "{CTA_TEXT}"
 - Top-left corner: small organization logo or movement wordmark
 
 STYLE:

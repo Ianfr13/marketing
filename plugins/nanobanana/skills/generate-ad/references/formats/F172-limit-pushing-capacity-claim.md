@@ -6,40 +6,109 @@ category: SaaS & Lead Gen
 subcategory: Authority & Scale Proof
 industry: tech
 ad_type: static
-angles: [autoridade, escala, capacidade, confianca-tecnica]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- autoridade
+- escala
+- capacidade
+- confianca-tecnica
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [b2b-lead-gen, enterprise-pitch, trust-builder, category-authority]
-avoid_for: [cold-audience-creative, b2c-lifestyle, premium-luxo-emocional]
-event_tags: [product-launch, scale-milestone, enterprise-push]
-
+best_for:
+- b2b-lead-gen
+- enterprise-pitch
+- trust-builder
+- category-authority
+avoid_for:
+- cold-audience-creative
+- b2c-lifestyle
+- premium-luxo-emocional
+event_tags:
+- product-launch
+- scale-milestone
+- enterprise-push
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumbnail", aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_midarticle,   name: "Taboola Mid-Article",    aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,          name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
-    - { id: gdn_billboard,        name: "GDN Billboard",          aspect: "16:9", pixels: "970x250" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumbnail
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_midarticle
+    name: Taboola Mid-Article
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
+  - id: gdn_billboard
+    name: GDN Billboard
+    aspect: '16:9'
+    pixels: 970x250
   unsupported:
-    - { id: gdn_leaderboard,        reason: "728x90 — números grandes não cabem com contexto" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para stat dominante" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res — número grande perde pixels" }
-    - { id: ig_reels_cover,         reason: "Reels cover prioriza imagem/rosto; stat textual não performa" }
+  - id: gdn_leaderboard
+    reason: 728x90 — números grandes não cabem com contexto
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para stat dominante
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res — número grande perde pixels
+  - id: ig_reels_cover
+    reason: Reels cover prioriza imagem/rosto; stat textual não performa
+template_color_defaults:
+  BG_PRIMARY: '#1A1A2E'
+  ACCENT: '#D1D5DB'
+  ACCENT_2: '#FFFFFF'
+  ACCENT_3: '#00D9FF'
+  ACCENT_4: '#7C3AED'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Limit-Pushing / Capacity Claim
@@ -99,11 +168,11 @@ Anúncio estático que transforma uma métrica de escala ("10 milhões de transa
 Create a premium B2B Limit-Pushing Capacity Claim ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (number-dominant layout):
-- Background: deep navy #1A1A2E solid with subtle mesh gradient of darker pockets, 3% film grain, no banding
+- Background: {BG_PRIMARY} solid with subtle mesh gradient of darker pockets, 3% film grain, no banding
 - Faint radial glow behind the number: 600px diameter, color {GLOW_COLOR}, 15% opacity, centered
-- Top (8-14%): small uppercase label "{CLAIM_LABEL}" in Inter Medium with +4% letter-spacing, color #D1D5DB
-- Center (20-70%): massive number "{HERO_NUMBER}{UNIT}" in ultra-bold grotesque sans-serif (Inter Display Black style), pure white #FFFFFF or linear gradient from #00D9FF to #7C3AED at 135 degrees, occupying 55% of image height, perfectly centered, zero drop shadow on the number itself, crisp vector-style edges
-- Below number (72-80%): one-line context "{CONTEXT_LINE}" in Inter Regular #D1D5DB, max 10 words
+- Top (8-14%): small uppercase label "{CLAIM_LABEL}" in Inter Medium with +4% letter-spacing, color {ACCENT}
+- Center (20-70%): massive number "{HERO_NUMBER}{UNIT}" in ultra-bold grotesque sans-serif (Inter Display Black style), {ACCENT_2} or linear gradient from {ACCENT_3} to {ACCENT_4} at 135 degrees, occupying 55% of image height, perfectly centered, zero drop shadow on the number itself, crisp vector-style edges
+- Below number (72-80%): one-line context "{CONTEXT_LINE}" in Inter Regular {ACCENT}, max 10 words
 - Lower third (82-92%): ghost outline CTA button "{CTA_TEXT}" with 2px border in {ACCENT_COLOR}, white bold text, transparent fill
 - Bottom row (93-100%): brand logo mark left, trust badges text "SOC 2 . ISO 27001 . GDPR" right, all muted gray
 

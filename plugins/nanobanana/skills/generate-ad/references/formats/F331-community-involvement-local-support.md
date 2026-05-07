@@ -6,40 +6,107 @@ category: Local Services
 subcategory: Purpose & Community
 industry: multi
 ad_type: static
-angles: [proposito, comunidade, valores, pertencimento-local]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- proposito
+- comunidade
+- valores
+- pertencimento-local
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [brand-awareness, afinidade-de-marca, retention, storytelling]
-avoid_for: [urgencia-conversao-direta, commodity-puro-preco]
-event_tags: [dia-do-bem, setembro-amarelo, outubro-rosa, doacao, causa-social]
-
+best_for:
+- brand-awareness
+- afinidade-de-marca
+- retention
+- storytelling
+avoid_for:
+- urgencia-conversao-direta
+- commodity-puro-preco
+event_tags:
+- dia-do-bem
+- setembro-amarelo
+- outubro-rosa
+- doacao
+- causa-social
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumb",  aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_feed_square, name: "Taboola Feed Square",    aspect: "1:1",  pixels: "1080x1080" }
-    - { id: taboola_midarticle,  name: "Taboola Mid-Article",    aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumb
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_midarticle
+    name: Taboola Mid-Article
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: gdn_leaderboard,     reason: "728x90 — foto humana + texto não reduz" }
-    - { id: gdn_mobile_banner,   reason: "320x50 — sem espaço para conteúdo de propósito" }
-    - { id: gdn_large_mobile,    reason: "320x100 — mesma limitação" }
-    - { id: fb_right_column,     reason: "Low-res — rosto das pessoas da comunidade pixelado" }
+  - id: gdn_leaderboard
+    reason: 728x90 — foto humana + texto não reduz
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para conteúdo de propósito
+  - id: gdn_large_mobile
+    reason: 320x100 — mesma limitação
+  - id: fb_right_column
+    reason: Low-res — rosto das pessoas da comunidade pixelado
+template_color_defaults:
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Community Involvement / Local Support

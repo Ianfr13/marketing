@@ -6,41 +6,106 @@ category: E-Commerce & DTC
 subcategory: Illustrated Scene
 industry: multi
 ad_type: illustrated-scene
-angles: [comparison, aspirational, automation, transformation]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- comparison
+- aspirational
+- automation
+- transformation
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [brand-awareness, comparison, lifestyle-upgrade, productivity]
-avoid_for: [flash-sale, impulse-buy, single-ingredient-focus]
+best_for:
+- brand-awareness
+- comparison
+- lifestyle-upgrade
+- productivity
+avoid_for:
+- flash-sale
+- impulse-buy
+- single-ingredient-focus
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: horizontal }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350" }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080", recommended: true }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
-    - { id: gdn_billboard,       name: "GDN Billboard",          aspect: "16:9", pixels: "970x250" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
+  - id: gdn_billboard
+    name: GDN Billboard
+    aspect: '16:9'
+    pixels: 970x250
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — ilustração isométrica é claramente publicitária" }
-    - { id: taboola_feed_square,    reason: "Native — viola editorial" }
-    - { id: taboola_midarticle,     reason: "Native — formato ad, não content" }
-    - { id: gdn_leaderboard,        reason: "728x90 — duas casas ficam minúsculas" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — detalhamento impossível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — perde detalhamento isométrico" }
+  - id: taboola_feed_thumbnail
+    reason: Native — ilustração isométrica é claramente publicitária
+  - id: taboola_feed_square
+    reason: Native — viola editorial
+  - id: taboola_midarticle
+    reason: Native — formato ad, não content
+  - id: gdn_leaderboard
+    reason: 728x90 — duas casas ficam minúsculas
+  - id: gdn_mobile_banner
+    reason: 320x50 — detalhamento impossível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — perde detalhamento isométrico
+template_color_defaults:
+  TEXT_MUTED: '#3D4651'
+  TEXT_MUTED_2: '#7B1818'
+  ACCENT: '#2DD4FF'
+  ACCENT_2: '#8B6F4E'
+  ACCENT_3: '#C9A84C'
+  BG_PRIMARY: '#0A0A0A'
 ---
 
 # Isometric Cutaway (Two Rooms)
@@ -99,14 +164,14 @@ SCENE: Two adjacent rooms seen from the outside wall removed — a vertical cros
 
 LEFT ROOM — "Without {PRODUCT_NAME}":
 - Cluttered cold-lit room, cool fluorescent 5500K lighting flickering from a single ceiling bulb
-- Desaturated gray-blue palette #3D4651 with red-blood accents #7B1818 on a cluttered desk
+- Desaturated gray-blue palette {TEXT_MUTED} with red-blood accents {TEXT_MUTED_2} on a cluttered desk
 - A single figure ({CHARACTER_DESCRIPTION}) hunched over a desk, surrounded by {PAIN_STATE_PROPS} (piles of paperwork, dirty coffee cups, glowing red notification icons, tangled cables, messy bed)
 - Visual chaos: clothes on floor, curtains half-drawn, clock showing late hour
 - Hard shadows pointing bottom-right, 60 percent opacity
 
 RIGHT ROOM — "With {PRODUCT_NAME}":
-- Same floor plan, but organized and warmly lit, ambient lighting 3000K from multiple sources (lamp, window, monitor glow #2DD4FF)
-- Warm wood floor #8B6F4E, soft amber #C9A84C ambient glow
+- Same floor plan, but organized and warmly lit, ambient lighting 3000K from multiple sources (lamp, window, monitor glow {ACCENT})
+- Warm wood floor {ACCENT_2}, {ACCENT_3} ambient glow
 - Same figure as left, now relaxed — sitting on couch reading / sleeping peacefully / stretching / practicing hobby — depending on {RIGHT_ACTIVITY}
 - {AUTOMATION_PROPS} visible: glowing product {PRODUCT_HERO_VISUAL} on shelf or table as hero element, subtle work-icons floating above the desk being handled automatically, plants alive, bed made
 - Warm ambient lighting, soft shadows, inviting atmosphere
@@ -116,12 +181,12 @@ DIVIDER:
 
 TEXT OVERLAY:
 - Top (12 percent): headline "{HEADLINE}" in white bold uppercase condensed sans-serif, with black gradient fade behind
-- Bottom strip (12 percent): left label "{LEFT_LABEL}" in desaturated white, right label "{RIGHT_LABEL}" in gold #C9A84C. Center below: "{SUPPORTING_TEXT}" in smaller Inter SemiBold
+- Bottom strip (12 percent): left label "{LEFT_LABEL}" in desaturated white, right label "{RIGHT_LABEL}" in {ACCENT_3}. Center below: "{SUPPORTING_TEXT}" in smaller Inter SemiBold
 
 STYLE:
 - Isometric 30-degree projection, clean linework, painterly shading with visible brushwork
 - High contrast between the two rooms — left must feel genuinely stressful, right must feel genuinely restful
-- Near-black exterior background #0A0A0A, NEVER light or white
+- Near-black exterior background {BG_PRIMARY}, NEVER light or white
 - 3 percent film grain overlay
 - Output text in {LANGUAGE}, correct spelling mandatory
 - Do not add extra unspecified characters, extra text, logos or watermarks

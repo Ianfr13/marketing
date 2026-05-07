@@ -6,37 +6,85 @@ category: Memes & Social
 subcategory: Cartoon Meme
 industry: multi
 ad_type: meme-static
-angles: [transformation, letting-go, upgrade, liberation]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- transformation
+- letting-go
+- upgrade
+- liberation
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [transformation-narrative, switch-away-from-old, upgrade-messaging, before-after]
-avoid_for: [enterprise-b2b, luxury-premium-serious, cold-audience-unfamiliar-with-meme]
+best_for:
+- transformation-narrative
+- switch-away-from-old
+- upgrade-messaging
+- before-after
+avoid_for:
+- enterprise-b2b
+- luxury-premium-serious
+- cold-audience-unfamiliar-with-meme
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: single-scene, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: single-scene }
-  "9:16": { pixels: "1080x1920", layout: single-scene }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: single-scene
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: single-scene
+  '9:16':
+    pixels: 1080x1920
+    layout: single-scene
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,    name: "Instagram Feed",    aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories, name: "Instagram Stories", aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_feed,    name: "Facebook Feed",     aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories, name: "Facebook Stories",  aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — meme format viola diretrizes editoriais" }
-    - { id: taboola_feed_square,    reason: "Native — formato meme é comercial reconhecível" }
-    - { id: taboola_midarticle,     reason: "Native — humor visual quebra mimetismo editorial" }
-    - { id: fb_right_column,        reason: "Low-res — labels ilegíveis em 254x133" }
-    - { id: gdn_leaderboard,        reason: "728x90 — personagem + balão ilegível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — ilegível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — ilegível" }
-    - { id: yt_masthead,            reason: "16:9 — meme cartoon não ancora em wide" }
+  - id: taboola_feed_thumbnail
+    reason: Native — meme format viola diretrizes editoriais
+  - id: taboola_feed_square
+    reason: Native — formato meme é comercial reconhecível
+  - id: taboola_midarticle
+    reason: Native — humor visual quebra mimetismo editorial
+  - id: fb_right_column
+    reason: Low-res — labels ilegíveis em 254x133
+  - id: gdn_leaderboard
+    reason: 728x90 — personagem + balão ilegível
+  - id: gdn_mobile_banner
+    reason: 320x50 — ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — ilegível
+  - id: yt_masthead
+    reason: 16:9 — meme cartoon não ancora em wide
+template_color_defaults:
+  BG_PRIMARY: '#BEE5F5'
+  BG_SECONDARY: '#F0E8FF'
+  BORDER: '#0A0A0A'
 ---
 
 # Running Away Balloon (Cartoon)
@@ -94,8 +142,8 @@ Versão ilustrada do meme "Running Away Balloon" — personagem solta um balão 
 Create a bold cartoon-illustrated Running Away Balloon meme ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (single scene, illustrated):
-- Background: soft pastel sky gradient from light blue #BEE5F5 at top to pale lavender #F0E8FF at bottom, with 2-3 simple white cartoon cloud shapes floating, flat illustrated style
-- Lower-left to center-bottom: cartoon character, {CHARACTER_DESCRIPTION}, drawn in bold-outline illustrated style (thick black #0A0A0A outlines, flat saturated colors, cell-shaded), walking forward with a relieved or happy expression, holding up {NEW_PRODUCT_VISUAL} in one hand as a sign/board — the held item clearly shows "{NEW_PRODUCT_LABEL}" in white Impact-style bold font with thick black outline
+- Background: soft pastel sky gradient from {BG_PRIMARY} at top to pale lavender {BG_SECONDARY} at bottom, with 2-3 simple white cartoon cloud shapes floating, flat illustrated style
+- Lower-left to center-bottom: cartoon character, {CHARACTER_DESCRIPTION}, drawn in bold-outline illustrated style (thick {BORDER} outlines, flat saturated colors, cell-shaded), walking forward with a relieved or happy expression, holding up {NEW_PRODUCT_VISUAL} in one hand as a sign/board — the held item clearly shows "{NEW_PRODUCT_LABEL}" in white Impact-style bold font with thick black outline
 - Upper-right area: a round helium balloon, {OLD_PROBLEM_COLOR} color (vibrant flat fill), floating upward and away with its string already cut and curling, rendered in the same bold-outline illustrated style; across the surface of the balloon the label "{OLD_THING_LABEL}" is written in white Impact-style bold font with thick black outline, readable, correctly spelled
 - Horizontal motion lines (thin black ink strokes) trailing behind the balloon to indicate it is drifting away
 - A small cut string piece floating between the character and the balloon

@@ -6,39 +6,99 @@ category: Local Services
 subcategory: Trust & Authority
 industry: multi
 ad_type: static
-angles: [autoridade, credibilidade, prova-social, confianca]
-funnel_stages: [mofu, bofu]
-audience_temp: [cold, warm]
+angles:
+- autoridade
+- credibilidade
+- prova-social
+- confianca
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, conversao-direta, brand-awareness, trust-building]
-avoid_for: [premium-luxo-fashion, impulse-commerce, joke-brand]
+best_for:
+- lead-gen
+- conversao-direta
+- brand-awareness
+- trust-building
+avoid_for:
+- premium-luxo-fashion
+- impulse-commerce
+- joke-brand
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_square, name: "Taboola Feed Square",    aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "16:9 comprime emblemas — selos ficam ilegíveis" }
-    - { id: gdn_leaderboard,        reason: "728x90 — selos não reduzem mantendo detalhe" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para selo + headline" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: yt_masthead,            reason: "Wide 16:9 exige reflow — usar F328 para horizontal" }
-    - { id: fb_right_column,        reason: "Low-res desktop — texturas de selo viram borrão" }
+  - id: taboola_feed_thumbnail
+    reason: 16:9 comprime emblemas — selos ficam ilegíveis
+  - id: gdn_leaderboard
+    reason: 728x90 — selos não reduzem mantendo detalhe
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para selo + headline
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: yt_masthead
+    reason: Wide 16:9 exige reflow — usar F328 para horizontal
+  - id: fb_right_column
+    reason: Low-res desktop — texturas de selo viram borrão
+template_color_defaults:
+  BG_PRIMARY: '#F8F9FA'
+  BG_SECONDARY: '#E9ECEF'
+  TEXT_PRIMARY: '#1A1A2E'
+  ACCENT: '#C9A227'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Certification / License Badge
@@ -98,9 +158,9 @@ Anúncio estático que exibe credenciais profissionais (CREA, CRM, OAB, ABNT, CR
 Create a professional Certification Badge ad in {ASPECT_RATIO} aspect ratio for {PROFESSIONAL_NAME}.
 
 COMPOSITION (horizontal document-style layout):
-- Background: off-white #F8F9FA paper texture with subtle 3% grain and soft radial gradient to light gray #E9ECEF at edges
-- Top 15% area: headline "{HEADLINE}" in navy blue #1A1A2E, Montserrat Bold uppercase, centered
-- Center-left (35% width): large circular official seal in metallic gold #C9A227, embossed relief effect with soft highlight on top edge and inner shadow on bottom edge, institution name "{INSTITUTION_NAME}" in Playfair Display around the outer ring, central monogram or shield with registration number "{REGISTRATION_NUMBER}", seal shadow at 135 degrees 8px blur 20% opacity
+- Background: {BG_PRIMARY} paper texture with subtle 3% grain and soft radial gradient to {BG_SECONDARY} at edges
+- Top 15% area: headline "{HEADLINE}" in {TEXT_PRIMARY}, Montserrat Bold uppercase, centered
+- Center-left (35% width): large circular official seal in metallic {ACCENT}, embossed relief effect with soft highlight on top edge and inner shadow on bottom edge, institution name "{INSTITUTION_NAME}" in Playfair Display around the outer ring, central monogram or shield with registration number "{REGISTRATION_NUMBER}", seal shadow at 135 degrees 8px blur 20% opacity
 - Center-right: professional data block — name "{PROFESSIONAL_NAME}" in navy bold, specialty "{SPECIALTY}" below in gray, registration line "Reg. {INSTITUTION_ACRONYM} {REGISTRATION_NUMBER}" in Roboto Mono
 - Subheadline (below center): "{SUBHEADLINE}" in Open Sans 60% size, single line
 - Bottom: rectangular CTA button in {CTA_COLOR} with white bold text "{CTA_TEXT}"

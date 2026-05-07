@@ -6,41 +6,111 @@ category: Educação
 subcategory: EdTech, Courses & Coaching
 industry: education
 ad_type: static
-angles: [prova-social, transformation, case-study, credibilidade]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- prova-social
+- transformation
+- case-study
+- credibilidade
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, social-proof, retargeting, trust-building]
-avoid_for: [cold-audience-desconfiada, b2b-enterprise-formal, premium-luxo]
-event_tags: [launch, cohort-open, evergreen, black-friday]
-
+best_for:
+- conversao-direta
+- social-proof
+- retargeting
+- trust-building
+avoid_for:
+- cold-audience-desconfiada
+- b2b-enterprise-formal
+- premium-luxo
+event_tags:
+- launch
+- cohort-open
+- evergreen
+- black-friday
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — case com foto de aluno parece testimonial promocional" }
-    - { id: taboola_feed_square,    reason: "Native — resultado numérico parece advertorial" }
-    - { id: yt_masthead,            reason: "16:9 — layout retrato+quote não escala" }
-    - { id: gdn_leaderboard,        reason: "728x90 — rosto + quote + número não cabe" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para storytelling visual" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — aspas e número ilegíveis" }
+  - id: taboola_feed_thumbnail
+    reason: Native — case com foto de aluno parece testimonial promocional
+  - id: taboola_feed_square
+    reason: Native — resultado numérico parece advertorial
+  - id: yt_masthead
+    reason: 16:9 — layout retrato+quote não escala
+  - id: gdn_leaderboard
+    reason: 728x90 — rosto + quote + número não cabe
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para storytelling visual
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — aspas e número ilegíveis
+template_color_defaults:
+  BG_PRIMARY: '#F8F9FA'
+  BADGE_BG: '#10B981'
+  BADGE_TEXT: '#1A1A2E'
+  BG_PRIMARY_2: '#475569'
+  ACCENT: '#10B981'
+  CTA_BG: '#E94560'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Student Success / Case Study
@@ -106,13 +176,13 @@ Anúncio estático com foto de um ex-aluno real + resultado concreto (número ou
 Create an editorial Student Success / Case Study ad in {ASPECT_RATIO} aspect ratio for {COURSE_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: soft off-white #F8F9FA with gentle card-shadow effect and subtle 3% grain, no banding
+- Background: {BG_PRIMARY} with gentle card-shadow effect and subtle 3% grain, no banding
 - Left 38% width: photorealistic natural portrait of {STUDENT_VISUAL}, framed from chest up, genuine warm smile, relaxed pose, natural window lighting from top-left at 45 degrees soft key, subtle shadow fill, bokeh of casual home or office behind, no studio flash look
-- Top-right: small green #10B981 pill tag "{CASE_TAG}" with white text, then student name "{STUDENT_NAME}" in bold uppercase graphite #1A1A2E, Montserrat Bold 32-40pt, and location line "{STUDENT_LOCATION}" smaller Inter Regular beneath
-- Center-right: large decorative gray quote mark (") as background watermark, then student quote "{STUDENT_QUOTE}" in Playfair Display or Lora italic serif, medium gray #475569, 2 lines max
-- Bottom-right: massive hero result "{HERO_RESULT}" in solid green #10B981, Montserrat Black condensed 80-120pt, for example "+8kg DE MASSA" or "20 CLIENTES/MÊS"
+- Top-right: small {BADGE_BG} pill tag "{CASE_TAG}" with white text, then student name "{STUDENT_NAME}" in bold uppercase graphite {BADGE_TEXT}, Montserrat Bold 32-40pt, and location line "{STUDENT_LOCATION}" smaller Inter Regular beneath
+- Center-right: large decorative gray quote mark (") as background watermark, then student quote "{STUDENT_QUOTE}" in Playfair Display or Lora italic serif, {BG_PRIMARY_2}, 2 lines max
+- Bottom-right: massive hero result "{HERO_RESULT}" in {ACCENT}, Montserrat Black condensed 80-120pt, for example "+8kg DE MASSA" or "20 CLIENTES/MÊS"
 - Below hero result: short Inter SemiBold caption "{RESULT_CAPTION}" describing the transformation
-- Bottom strip: full-width coral #E94560 rectangular CTA button with white uppercase text "{CTA_TEXT}"
+- Bottom strip: full-width {CTA_BG} rectangular CTA button with white uppercase text "{CTA_TEXT}"
 - Bottom-left: small course logo at 8% width
 
 STYLE:

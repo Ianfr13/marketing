@@ -6,42 +6,122 @@ category: E-Commerce & DTC
 subcategory: Social Proof
 industry: multi
 ad_type: static
-angles: [prova-social, ranking, autoridade, best-seller, consenso]
-funnel_stages: [tofu, mofu, bofu]
-audience_temp: [cold, warm, hot]
+angles:
+- prova-social
+- ranking
+- autoridade
+- best-seller
+- consenso
+funnel_stages:
+- tofu
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [brand-awareness, conversao-direta, retargeting, launch-support, category-leadership]
-avoid_for: [new-product-no-sales, b2b-enterprise, niche-rare]
-event_tags: [anniversary, milestone, category-winner, annual-sale]
-
+best_for:
+- brand-awareness
+- conversao-direta
+- retargeting
+- launch-support
+- category-leadership
+avoid_for:
+- new-product-no-sales
+- b2b-enterprise
+- niche-rare
+event_tags:
+- anniversary
+- milestone
+- category-winner
+- annual-sale
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
-    - { id: taboola_feed_square, name: "Taboola Feed Square",    aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — selo #1 pode ser lido como promocional, CTR instável" }
-    - { id: taboola_midarticle,     reason: "Native — troféu e rank não encaixam em editorial" }
-    - { id: gdn_leaderboard,        reason: "728x90 — selo e produto ilegíveis em banner estreito" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — ranking impossível de ler" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res desktop — selo de autoridade perde impacto" }
+  - id: taboola_feed_thumbnail
+    reason: 'Native — selo #1 pode ser lido como promocional, CTR instável'
+  - id: taboola_midarticle
+    reason: Native — troféu e rank não encaixam em editorial
+  - id: gdn_leaderboard
+    reason: 728x90 — selo e produto ilegíveis em banner estreito
+  - id: gdn_mobile_banner
+    reason: 320x50 — ranking impossível de ler
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res desktop — selo de autoridade perde impacto
+template_color_defaults:
+  BG_PRIMARY: '#0A0A0A'
+  BG_SECONDARY: '#0F172A'
+  BG_SECONDARY_2: '#1E293B'
+  BADGE_BG: '#D4AF37'
+  TEXT_PRIMARY: '#D4AF37'
+  TEXT_PRIMARY_2: '#FACC15'
+  TEXT_PRIMARY_3: '#FFB800'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Best Seller / Social Proof Rank
@@ -106,12 +186,12 @@ Anúncio estático que posiciona o produto como "Nº 1", "Mais vendido da catego
 Create a premium Best Seller Social Proof ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: deep black #0A0A0A (or institutional navy gradient #0F172A to #1E293B), with 3% film grain, soft radial spotlight centered behind the product creating a "pedestal" effect
-- Top-left corner: large circular medal badge, metallic gold #D4AF37 with inner shine and subtle bevel, containing bold white text "Nº {RANK}" (default "Nº 1") in Montserrat Black, rotated -8 degrees, with subtle ribbon graphic
+- Background: {BG_PRIMARY} (or institutional navy gradient {BG_SECONDARY} to {BG_SECONDARY_2}), with 3% film grain, soft radial spotlight centered behind the product creating a "pedestal" effect
+- Top-left corner: large circular medal badge, metallic {BADGE_BG} with inner shine and subtle bevel, containing bold white text "Nº {RANK}" (default "Nº 1") in Montserrat Black, rotated -8 degrees, with subtle ribbon graphic
 - Top center: uppercase headline "{HEADLINE}" in bold white Montserrat, 1-2 lines maximum, with a thin gold underline
-- Just below headline: small uppercase label "{CATEGORY_LABEL}" in Inter SemiBold gold #D4AF37
+- Just below headline: small uppercase label "{CATEGORY_LABEL}" in Inter SemiBold {TEXT_PRIMARY}
 - Center-right (40% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, dramatic studio lighting with hard key light from top at 30 degrees, subtle gold rim light for prestige, specular highlights on the packaging, drop shadow beneath at 45 degrees 40% opacity 24px blur
-- Right of product: massive rating number "{RATING}" in ultra-bold yellow #FACC15 Montserrat Black, below it 5 gold stars #FFB800 aligned horizontally, below stars micro-text "{REVIEW_COUNT_TEXT}" in white Inter Medium
+- Right of product: massive rating number "{RATING}" in ultra-bold {TEXT_PRIMARY_2} Montserrat Black, below it 5 gold stars {TEXT_PRIMARY_3} aligned horizontally, below stars micro-text "{REVIEW_COUNT_TEXT}" in white Inter Medium
 - Bottom center: solid black (with gold border) CTA button with gold uppercase bold text "{CTA_TEXT}", clean typography
 - Optional small footnote bottom-corner: "{RANK_SOURCE}" in tiny white text at 60% opacity (e.g., "Fonte: Shopee 2024")
 

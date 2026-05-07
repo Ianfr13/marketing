@@ -6,40 +6,112 @@ category: Lead Generation
 subcategory: Content Upgrade
 industry: multi
 ad_type: static
-angles: [lead-gen, valor-gratis, educacao, autoridade, download]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- lead-gen
+- valor-gratis
+- educacao
+- autoridade
+- download
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, lista-email, autoridade, topo-funil-educativo]
-avoid_for: [bofu-urgencia, compra-impulso, audiencia-ja-convertida]
-event_tags: [content-launch, quarterly-report]
-
+best_for:
+- lead-gen
+- lista-email
+- autoridade
+- topo-funil-educativo
+avoid_for:
+- bofu-urgencia
+- compra-impulso
+- audiencia-ja-convertida
+event_tags:
+- content-launch
+- quarterly-report
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_square,    name: "Taboola Feed Square",   aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_midarticle,     name: "Taboola Midarticle",    aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_midarticle
+    name: Taboola Midarticle
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: yt_masthead,            reason: "16:9 achata mockup do ebook/guia" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaco para mockup + promessa" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossivel" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — mockup do ebook fica borrao" }
+  - id: yt_masthead
+    reason: 16:9 achata mockup do ebook/guia
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaco para mockup + promessa
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossivel
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — mockup do ebook fica borrao
+template_color_defaults:
+  BG_PRIMARY: '#F8FAFC'
+  BG_SECONDARY: '#EFF6FF'
+  TEXT_PRIMARY: '#1E3A8A'
+  BADGE_BG: '#FBBF24'
+  BADGE_TEXT: '#000000'
+  TEXT_MUTED: '#10B981'
+  CTA_BG: '#000000'
+  TEXT_MUTED_2: '#6B7280'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Gated Content Lead Magnet
@@ -102,14 +174,14 @@ Anuncio estatico que oferece um conteudo educativo gratuito (ebook, guia PDF, ch
 Create a high-conversion Lead Magnet Card ad in {ASPECT_RATIO} aspect ratio offering "{ASSET_TITLE}" as a free {ASSET_TYPE}.
 
 COMPOSITION (horizontal layout):
-- Background: soft gradient from #F8FAFC to pale blue #EFF6FF with 3% grain, optional blurred decorative shapes at 15% opacity
-- Top 12%: Headline "{HEADLINE_LEAD_MAGNET}" in Montserrat Bold uppercase dark navy #1E3A8A, max 8 words across 1-2 lines
+- Background: soft gradient from {BG_PRIMARY} to {BG_SECONDARY} with 3% grain, optional blurred decorative shapes at 15% opacity
+- Top 12%: Headline "{HEADLINE_LEAD_MAGNET}" in Montserrat Bold uppercase {TEXT_PRIMARY}, max 8 words across 1-2 lines
 - Left 40%: photorealistic 3D mockup of {ASSET_MOCKUP_VISUAL} (ebook cover, PDF guide, checklist mockup, or notebook-style page), tilted 12 degrees on Y-axis for dynamism, soft lateral drop shadow at 135 degrees 25% opacity 25px blur, mockup cover shows title "{ASSET_TITLE}" in Playfair Display Bold or Montserrat Black 48pt equivalent scale
-- Right 55%: top yellow #FBBF24 pill badge with black bold text "{ASSET_TYPE} GRATIS" (e.g., "EBOOK GRATIS", "GUIA GRATIS", "CHECKLIST GRATIS")
+- Right 55%: top {BADGE_BG} pill badge with {BADGE_TEXT} bold text "{ASSET_TYPE} GRATIS" (e.g., "EBOOK GRATIS", "GUIA GRATIS", "CHECKLIST GRATIS")
 - Below badge: subheadline "{ASSET_SUBHEAD}" in Inter SemiBold 22pt dark navy, max 15 words
-- Below subheadline: 3 to 4 benefit rows each with green #10B981 checkmark icon and benefit text "{BENEFIT_N}" in Inter Medium 20pt dark gray, left-aligned
-- Bottom 10%: rectangular CTA button in black #000000 with white bold text "{CTA_TEXT}", full width minus padding
-- Microcopy below CTA: "{NO_SPAM_COPY}" in Inter Regular 14pt medium gray #6B7280, centered
+- Below subheadline: 3 to 4 benefit rows each with {TEXT_MUTED} checkmark icon and benefit text "{BENEFIT_N}" in Inter Medium 20pt dark gray, left-aligned
+- Bottom 10%: rectangular CTA button in {CTA_BG} with white bold text "{CTA_TEXT}", full width minus padding
+- Microcopy below CTA: "{NO_SPAM_COPY}" in Inter Regular 14pt {TEXT_MUTED_2}, centered
 
 STYLE:
 - Clean content-marketing aesthetic, educational and trustworthy

@@ -6,41 +6,112 @@ category: Brasil & LATAM
 subcategory: Geo-Targeting Regional
 industry: multi
 ad_type: static
-angles: [geo-targeting, identidade-cultural, pertencimento-regional, prova-local]
-funnel_stages: [tofu, mofu, bofu]
-audience_temp: [cold, warm]
+angles:
+- geo-targeting
+- identidade-cultural
+- pertencimento-regional
+- prova-local
+funnel_stages:
+- tofu
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [geo-campanha, nordeste-targeting, identidade-cultural, performance-regional]
-avoid_for: [campanha-nacional-genérica, audiencia-fora-nordeste, premium-minimalista]
-event_tags: [sao-joao, carnaval-salvador, festas-juninas]
-
+best_for:
+- geo-campanha
+- nordeste-targeting
+- identidade-cultural
+- performance-regional
+avoid_for:
+- campanha-nacional-genérica
+- audiencia-fora-nordeste
+- premium-minimalista
+event_tags:
+- sao-joao
+- carnaval-salvador
+- festas-juninas
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumb",   aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumb
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: taboola_feed_square,    reason: "1:1 Taboola — paisagem litorânea precisa wide" }
-    - { id: taboola_midarticle,     reason: "Conflita com native feel do artigo" }
-    - { id: gdn_leaderboard,        reason: "728x90 — elementos culturais (cordel, xilogravura) exigem espaço" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — insuficiente" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — ornamentos de cordel ilegíveis" }
+  - id: taboola_feed_square
+    reason: 1:1 Taboola — paisagem litorânea precisa wide
+  - id: taboola_midarticle
+    reason: Conflita com native feel do artigo
+  - id: gdn_leaderboard
+    reason: 728x90 — elementos culturais (cordel, xilogravura) exigem espaço
+  - id: gdn_mobile_banner
+    reason: 320x50 — insuficiente
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — ornamentos de cordel ilegíveis
+template_color_defaults:
+  BG_PRIMARY: '#D18B4A'
+  BG_PRIMARY_2: '#0E4A85'
+  BADGE_BG: '#C1272D'
+  BADGE_TEXT: '#FFFFFF'
+  CTA_BG: '#F7B801'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Regiao Nordeste / Salvador-Recife
@@ -100,12 +171,12 @@ Estático com geo-targeting para o Nordeste (BA, PE, CE, MA, PB, AL, SE, RN, PI)
 Create a Northeastern-Brazil geo-targeted ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME} focused on {CITY_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: warm ocher #D18B4A kraft-paper texture with subtle 12% grain, top and bottom edges bordered by decorative woodcut-style line art (cordel woodcut aesthetic, small illustrated motifs: sun, cactus, caravel, bird)
+- Background: warm ocher {BG_PRIMARY} kraft-paper texture with subtle 12% grain, top and bottom edges bordered by decorative woodcut-style line art (cordel woodcut aesthetic, small illustrated motifs: sun, cactus, caravel, bird)
 - Top area (25% height): headline "{HEADLINE_REGIONAL}" in black ultra-bold slab-serif with slight irregular edges mimicking woodcut print (Alfa Slab One / Ultra style), solid flat black
 - Center-left (35% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, small illustrated sun in radiating rays style behind it, hard warm key light from top-left at 45 degrees (4500K warm), specular highlight on surface, drop shadow at 45 degrees angle 18px soft blur 35% opacity
-- Right side vertical strip (20% width): geometric Bahian azulejo tile pattern in deep blue #0E4A85 and white, decorative repeating motif
-- Top-right corner: circular red badge #C1272D with white bold text "{REGION_BADGE}" (e.g. "NORDESTE" / "BA" / "PE") rotated -8 degrees
-- Bottom center: solid black rectangular CTA button with bright yellow #F7B801 bold text "{CTA_TEXT}"
+- Right side vertical strip (20% width): geometric Bahian azulejo tile pattern in {BG_PRIMARY_2} and white, decorative repeating motif
+- Top-right corner: circular red badge {BADGE_BG} with {BADGE_TEXT} bold text "{REGION_BADGE}" (e.g. "NORDESTE" / "BA" / "PE") rotated -8 degrees
+- Bottom center: solid black rectangular CTA button with {CTA_BG} bold text "{CTA_TEXT}"
 - Bottom-left micro-text: "{LOCAL_PROOF}" in dark brown Inter SemiBold
 
 STYLE:

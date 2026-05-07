@@ -6,42 +6,113 @@ category: E-Commerce & DTC
 subcategory: Retargeting & Recovery
 industry: multi
 ad_type: static
-angles: [retargeting, urgencia, ultima-chance, cart-abandonment, fomo]
-funnel_stages: [bofu]
-audience_temp: [warm, hot]
+angles:
+- retargeting
+- urgencia
+- ultima-chance
+- cart-abandonment
+- fomo
+funnel_stages:
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [cart-recovery, retargeting, win-back, flash-recovery]
-avoid_for: [premium-luxo, b2b-enterprise, cold-audience, brand-awareness]
-event_tags: [cart-abandonment, retargeting, flash-sale, last-chance]
-
+best_for:
+- cart-recovery
+- retargeting
+- win-back
+- flash-recovery
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- cold-audience
+- brand-awareness
+event_tags:
+- cart-abandonment
+- retargeting
+- flash-sale
+- last-chance
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Tom agressivo de ultima-chance viola diretrizes editoriais native" }
-    - { id: taboola_feed_square,    reason: "Countdown/urgencia explicita nao passa em native" }
-    - { id: taboola_midarticle,     reason: "Parece retail promocional, nao native content" }
-    - { id: yt_masthead,            reason: "Formato 16:9 dilui impacto da urgencia vertical" }
-    - { id: gdn_leaderboard,        reason: "728x90 - texto de urgencia nao cabe legivel" }
-    - { id: gdn_mobile_banner,      reason: "320x50 - sem espaco para countdown + CTA" }
-    - { id: gdn_large_mobile,       reason: "320x100 - idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res desktop derruba legibilidade do timer" }
+  - id: taboola_feed_thumbnail
+    reason: Tom agressivo de ultima-chance viola diretrizes editoriais native
+  - id: taboola_feed_square
+    reason: Countdown/urgencia explicita nao passa em native
+  - id: taboola_midarticle
+    reason: Parece retail promocional, nao native content
+  - id: yt_masthead
+    reason: Formato 16:9 dilui impacto da urgencia vertical
+  - id: gdn_leaderboard
+    reason: 728x90 - texto de urgencia nao cabe legivel
+  - id: gdn_mobile_banner
+    reason: 320x50 - sem espaco para countdown + CTA
+  - id: gdn_large_mobile
+    reason: 320x100 - idem mobile banner
+  - id: fb_right_column
+    reason: Low-res desktop derruba legibilidade do timer
+template_color_defaults:
+  BG_PRIMARY: '#0A0A0A'
+  BG_SECONDARY: '#7F1D1D'
+  TEXT_PRIMARY: '#FACC15'
+  ACCENT: '#EF4444'
+  TEXT_MUTED: '#FACC15'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Exit Intent / Last Chance Offer
@@ -101,12 +172,12 @@ Criativo de retargeting para audiencia que visitou o site, adicionou ao carrinho
 Create a high-tension Exit-Intent / Last-Chance Offer ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: radial gradient from deep black #0A0A0A at edges to blood red #7F1D1D at center, with subtle 4% film grain overlay, no banding
-- Top-right diagonal banner (-15 degrees rotation): bright yellow #FACC15 stripe with bold black text "{URGENCY_TAG}" in condensed caps, slight emboss shadow
+- Background: radial gradient from {BG_PRIMARY} at edges to blood {BG_SECONDARY} at center, with subtle 4% film grain overlay, no banding
+- Top-right diagonal banner (-15 degrees rotation): {TEXT_PRIMARY} stripe with bold black text "{URGENCY_TAG}" in condensed caps, slight emboss shadow
 - Top-left: headline "{HEADLINE}" in white bold uppercase, Anton style, max 2 lines, tight tracking
-- Center-left: countdown display "{COUNTDOWN}" in IBM Plex Mono Bold, bright red #EF4444 with soft red glow, mimicking a stadium timer, zero pixel-perfect segments
+- Center-left: countdown display "{COUNTDOWN}" in IBM Plex Mono Bold, {ACCENT} with soft red glow, mimicking a stadium timer, zero pixel-perfect segments
 - Center-right (40% width): photorealistic {PRODUCT_HERO_VISUAL}, studio lighting with red rim light from 45-degree left and cool fill light from -45-degree right, subtle white halo ring around the product, product tilted 10 degrees for dynamism, hard drop shadow beneath at 90-degree angle with 40% opacity
-- Mid-lower zone: price pill in yellow #FACC15 with black bold text "{PRICE_DISPLAY}" and smaller black strikethrough of {OLD_PRICE}
+- Mid-lower zone: price pill in {TEXT_MUTED} with black bold text "{PRICE_DISPLAY}" and smaller black strikethrough of {OLD_PRICE}
 - Bottom: full-width white CTA button with black bold text "{CTA_TEXT}", flat clean typography, no icon inside button
 
 STYLE:

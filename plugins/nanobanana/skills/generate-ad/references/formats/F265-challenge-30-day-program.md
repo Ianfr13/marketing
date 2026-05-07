@@ -6,42 +6,116 @@ category: Saúde
 subcategory: Fitness Challenge & Programs
 industry: health
 ad_type: static
-angles: [desafio, compromisso-publico, transformacao, comunidade, gamificacao]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- desafio
+- compromisso-publico
+- transformacao
+- comunidade
+- gamificacao
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, challenge-enrollment, community-building, retargeting-warm]
-avoid_for: [bofu-hard-sale, premium-luxo, audiência-ja-enrolled]
-event_tags: [new-year, summer-body, back-to-gym, detox-janeiro, challenge]
-
+best_for:
+- lead-gen
+- challenge-enrollment
+- community-building
+- retargeting-warm
+avoid_for:
+- bofu-hard-sale
+- premium-luxo
+- audiência-ja-enrolled
+event_tags:
+- new-year
+- summer-body
+- back-to-gym
+- detox-janeiro
+- challenge
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — 'challenge' soa promocional demais, viola editorial" }
-    - { id: taboola_feed_square,    reason: "Native — CTA de enrollment não passa como content" }
-    - { id: taboola_midarticle,     reason: "Native — grid calendário parece promo agressiva" }
-    - { id: yt_masthead,            reason: "16:9 — calendário quadrado quebra em wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para calendário + CTA" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — grid ilegível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop — grid do desafio perde detalhe" }
+  - id: taboola_feed_thumbnail
+    reason: Native — 'challenge' soa promocional demais, viola editorial
+  - id: taboola_feed_square
+    reason: Native — CTA de enrollment não passa como content
+  - id: taboola_midarticle
+    reason: Native — grid calendário parece promo agressiva
+  - id: yt_masthead
+    reason: 16:9 — calendário quadrado quebra em wide
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para calendário + CTA
+  - id: gdn_mobile_banner
+    reason: 320x50 — grid ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — grid do desafio perde detalhe
+template_color_defaults:
+  BG_PRIMARY: '#111827'
+  TEXT_PRIMARY: '#FFFFFF'
+  ACCENT: '#22C55E'
+  ACCENT_2: '#374151'
+  BADGE_BG: '#FACC15'
+  BADGE_TEXT: '#000000'
+  CTA_BG: '#FACC15'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Challenge / 30-Day Program
@@ -102,13 +176,13 @@ Anúncio estático que lança um desafio temporal (21, 30 ou 90 dias) com um vis
 Create a bold 30-day challenge enrollment ad in {ASPECT_RATIO} aspect ratio for {CHALLENGE_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: deep charcoal #111827 with very subtle diagonal line pattern at 3% opacity and slight center vignette lighter
-- Top area (20% height): headline "{CHALLENGE_TITLE}" in Bebas Neue or Anton ultra-bold condensed uppercase, pure white #FFFFFF, two lines maximum, tight tracking
-- Left-center (45% width): calendar grid of {TOTAL_DAYS} small rounded squares arranged in 6 columns by 5 rows, each square numbered 1 to {TOTAL_DAYS} in white tabular Inter Bold, first {COMPLETED_DAYS} squares filled with bright green #22C55E showing a white checkmark, remaining squares filled with medium gray #374151
+- Background: deep charcoal {BG_PRIMARY} with very subtle diagonal line pattern at 3% opacity and slight center vignette lighter
+- Top area (20% height): headline "{CHALLENGE_TITLE}" in Bebas Neue or Anton ultra-bold condensed uppercase, {TEXT_PRIMARY}, two lines maximum, tight tracking
+- Left-center (45% width): calendar grid of {TOTAL_DAYS} small rounded squares arranged in 6 columns by 5 rows, each square numbered 1 to {TOTAL_DAYS} in white tabular Inter Bold, first {COMPLETED_DAYS} squares filled with {ACCENT} showing a white checkmark, remaining squares filled with {ACCENT_2}
 - Right-center (40% width): massive display number "{TOTAL_DAYS}" in ultra-bold condensed sans-serif occupying 50% of image height, solid flat white, with smaller "DIAS" label directly below in same font style but 25% size
 - Just below the big number: participant counter "{PARTICIPANT_COUNT} JÁ TOPARAM" in light gray Inter Medium
-- Top-right corner: small circular badge in electric yellow #FACC15 with black bold text "{FREE_LABEL}", rotated -6 degrees
-- Bottom (15% height): full-width rounded-corner CTA button in yellow #FACC15 with black Inter Bold uppercase text "{CTA_TEXT}"
+- Top-right corner: small circular badge in electric {BADGE_BG} with {BADGE_TEXT} bold text "{FREE_LABEL}", rotated -6 degrees
+- Bottom (15% height): full-width rounded-corner CTA button in {CTA_BG} with black Inter Bold uppercase text "{CTA_TEXT}"
 
 STYLE:
 - Bold athletic gym aesthetic, high-contrast graphic design

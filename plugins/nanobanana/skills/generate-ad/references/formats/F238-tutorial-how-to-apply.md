@@ -6,41 +6,107 @@ category: Beauty & Personal Care
 subcategory: Education & Onboarding
 industry: multi
 ad_type: static
-angles: [education, clarity, usability, authority]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- education
+- clarity
+- usability
+- authority
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [education, new-product-launch, onboarding, reduces-returns, repeat-purchase]
-avoid_for: [pure-discount, performance-urgency, emotional-brand]
-event_tags: [launch, onboarding, post-purchase-retention]
-
+best_for:
+- education
+- new-product-launch
+- onboarding
+- reduces-returns
+- repeat-purchase
+avoid_for:
+- pure-discount
+- performance-urgency
+- emotional-brand
+event_tags:
+- launch
+- onboarding
+- post-purchase-retention
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: grid }
-  "4:5":  { pixels: "1080x1350", layout: grid, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: grid
+  '4:5':
+    pixels: 1080x1350
+    layout: grid
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumbnail", aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_feed_square, name: "Taboola Feed Square",    aspect: "1:1",  pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumbnail
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: yt_masthead,            reason: "Tutorial precisa verticalidade pra steps" }
-    - { id: fb_marketplace,         reason: "Marketplace desaprova instruções longas" }
-    - { id: fb_right_column,        reason: "Low-res — steps ilegíveis" }
-    - { id: gdn_leaderboard,        reason: "728x90 — não cabe 3+ passos" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
+  - id: yt_masthead
+    reason: Tutorial precisa verticalidade pra steps
+  - id: fb_marketplace
+    reason: Marketplace desaprova instruções longas
+  - id: fb_right_column
+    reason: Low-res — steps ilegíveis
+  - id: gdn_leaderboard
+    reason: 728x90 — não cabe 3+ passos
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+template_color_defaults:
+  ACCENT: '#B0B0B0'
 ---
 
 # Tutorial / How-to-Apply
@@ -108,7 +174,7 @@ COMPOSITION (horizontal tutorial grid):
   - Top portion: square photorealistic step image showing {STEP_1_VISUAL} / {STEP_2_VISUAL} / {STEP_3_VISUAL} / {STEP_4_VISUAL}, each with gesture-focused composition (hand holding product, pouring, applying, rubbing), same soft natural light from 45 degrees, same neutral background within each cell
   - Middle: circular step number "1" / "2" / "3" / "4" in {ACCENT_COLOR_HEX} filled circle with white bold number inside, diameter ~60px
   - Bottom portion: instruction text "{STEP_1_TEXT}" / "{STEP_2_TEXT}" / "{STEP_3_TEXT}" / "{STEP_4_TEXT}" in Inter Medium 20pt, {TEXT_COLOR}, max 3 lines per step
-- Between cells: thin dashed connector arrow in gray #B0B0B0, subtle, horizontal
+- Between cells: thin dashed connector arrow in {ACCENT}, subtle, horizontal
 - Bottom-right: total-time tag "{TOTAL_TIME}" in mono small "takes X seconds/minutes"
 - Bottom-center: {BRAND_NAME} wordmark in refined typography, {ACCENT_COLOR_HEX}
 

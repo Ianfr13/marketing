@@ -6,39 +6,103 @@ category: Psychology, Viral & Trends
 subcategory: Progress & Momentum
 industry: multi
 ad_type: static
-angles: [goal-gradient, progress, momentum, almost-done]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- goal-gradient
+- progress
+- momentum
+- almost-done
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [carrinho-abandonado, onboarding-push, programa-fidelidade, retargeting]
-avoid_for: [cold-traffic-first-touch, brand-awareness, audiencia-nao-logada]
-event_tags: [retargeting]
-
+best_for:
+- carrinho-abandonado
+- onboarding-push
+- programa-fidelidade
+- retargeting
+avoid_for:
+- cold-traffic-first-touch
+- brand-awareness
+- audiencia-nao-logada
+event_tags:
+- retargeting
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — barra de progresso parece UI de app, não native" }
-    - { id: taboola_midarticle,     reason: "Native — contexto de retargeting não casa com editorial" }
-    - { id: yt_masthead,            reason: "16:9 — barra de progresso horizontal perde impacto em wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — barra + texto + CTA não cabem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — pequeno demais" }
-    - { id: fb_right_column,        reason: "Low-res desktop — barra de progresso não lê" }
+  - id: taboola_feed_thumbnail
+    reason: Native — barra de progresso parece UI de app, não native
+  - id: taboola_midarticle
+    reason: Native — contexto de retargeting não casa com editorial
+  - id: yt_masthead
+    reason: 16:9 — barra de progresso horizontal perde impacto em wide
+  - id: gdn_leaderboard
+    reason: 728x90 — barra + texto + CTA não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — pequeno demais
+  - id: fb_right_column
+    reason: Low-res desktop — barra de progresso não lê
+template_color_defaults:
+  BG_PRIMARY: '#F0F6FF'
+  BG_SECONDARY: '#FFFFFF'
+  TEXT_PRIMARY: '#1E3A5F'
+  ACCENT: '#10B981'
+  ACCENT_2: '#2563EB'
+  BG_PRIMARY_2: '#E5E7EB'
+  ACCENT_3: '#2A2A2A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Goal Gradient Effect / Almost There
@@ -101,11 +165,11 @@ Anúncio estático que mostra uma barra de progresso quase completa (80-90%) com
 Create an "almost there" Goal Gradient progress ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (progress-dashboard layout):
-- Background: very light #F0F6FF (or pure white #FFFFFF), clean, minimal, feels like app/dashboard, 1% grain to avoid banding
-- Top 15%: headline "{HEADLINE}" (e.g., "Você está quase lá") in navy #1E3A5F bold, centered
-- Middle-upper (25-50%): giant percentage or fraction "{PROGRESS_VALUE}" (e.g., "85%", "3 de 4") in ultra-bold condensed Inter Display Black, colored in success green #10B981 or primary blue #2563EB
-- Middle (50-60%): horizontal progress bar, 10-12px thick, rounded ends, background track gray #E5E7EB, fill color matching the percentage, fill level at {PROGRESS_VALUE}, a small tick mark or marker showing the end goal at 100%
-- Middle-lower (60-70%): microcopy "{PROGRESS_CONTEXT}" (e.g., "Falta só 1 passo pra destravar seu kit") in grafite #2A2A2A
+- Background: very {BG_PRIMARY} (or {BG_SECONDARY}), clean, minimal, feels like app/dashboard, 1% grain to avoid banding
+- Top 15%: headline "{HEADLINE}" (e.g., "Você está quase lá") in {TEXT_PRIMARY} bold, centered
+- Middle-upper (25-50%): giant percentage or fraction "{PROGRESS_VALUE}" (e.g., "85%", "3 de 4") in ultra-bold condensed Inter Display Black, colored in success {ACCENT} or primary {ACCENT_2}
+- Middle (50-60%): horizontal progress bar, 10-12px thick, rounded ends, background track {BG_PRIMARY_2}, fill color matching the percentage, fill level at {PROGRESS_VALUE}, a small tick mark or marker showing the end goal at 100%
+- Middle-lower (60-70%): microcopy "{PROGRESS_CONTEXT}" (e.g., "Falta só 1 passo pra destravar seu kit") in grafite {ACCENT_3}
 - Side area (70-85%): small mini-preview of the benefit or product — a photorealistic thumbnail of {PRODUCT_HERO_VISUAL} or a flat-icon representation of the reward
 - Bottom (85-95%): prominent CTA button in solid progress-color, bold white text "{CTA_TEXT}" (e.g., "COMPLETAR AGORA"), 8px rounded corners
 - Bottom (95-100%): tiny gray microcopy "{DEADLINE_MICROCOPY}" if deadline applies

@@ -6,42 +6,109 @@ category: Retargeting & Remarketing
 subcategory: Goal Gradient Nudge
 industry: multi
 ad_type: static
-angles: [progresso, quase-la, completude, fechamento]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- progresso
+- quase-la
+- completude
+- fechamento
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [recuperacao-carrinho, onboarding-incompleto, cadastro-pendente, engajamento]
-avoid_for: [cold-audience, brand-awareness, premium-luxo, b2b-enterprise]
-event_tags: [retargeting, onboarding, cart-abandonment]
-
+best_for:
+- recuperacao-carrinho
+- onboarding-incompleto
+- cadastro-pendente
+- engajamento
+avoid_for:
+- cold-audience
+- brand-awareness
+- premium-luxo
+- b2b-enterprise
+event_tags:
+- retargeting
+- onboarding
+- cart-abandonment
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — barra de progresso explícita vira call-to-action agressivo" }
-    - { id: taboola_feed_square,    reason: "Native — CTA de botão no criativo é reprovado" }
-    - { id: taboola_midarticle,     reason: "Native — progresso personalizado quebra leitura editorial" }
-    - { id: yt_masthead,            reason: "16:9 desbalanceia hierarquia vertical barra-acima-de-CTA" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem altura para barra de progresso + headline + CTA" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — nenhum espaço vertical" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: yt_shorts_cover,        reason: "Barra de progresso conflita com progress bar nativo do Shorts" }
-    - { id: fb_right_column,        reason: "Low-res desktop — perde detalhe da barra de progresso" }
+  - id: taboola_feed_thumbnail
+    reason: Native — barra de progresso explícita vira call-to-action agressivo
+  - id: taboola_feed_square
+    reason: Native — CTA de botão no criativo é reprovado
+  - id: taboola_midarticle
+    reason: Native — progresso personalizado quebra leitura editorial
+  - id: yt_masthead
+    reason: 16:9 desbalanceia hierarquia vertical barra-acima-de-CTA
+  - id: gdn_leaderboard
+    reason: 728x90 — sem altura para barra de progresso + headline + CTA
+  - id: gdn_mobile_banner
+    reason: 320x50 — nenhum espaço vertical
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: yt_shorts_cover
+    reason: Barra de progresso conflita com progress bar nativo do Shorts
+  - id: fb_right_column
+    reason: Low-res desktop — perde detalhe da barra de progresso
+template_color_defaults:
+  BG_PRIMARY: '#F8F9FA'
+  BG_SECONDARY: '#1A1A2E'
+  BG_PRIMARY_2: '#E5E7EB'
+  BG_SECONDARY_2: '#22C55E'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Progress / Almost Complete
@@ -102,9 +169,9 @@ Anúncio estático que mostra ao usuário que ele está a um passo de completar 
 Create a Progress / Almost Complete retargeting ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: solid {BACKGROUND_COLOR} (#F8F9FA or #1A1A2E) with subtle 3% film grain overlay, no banding
+- Background: solid {BACKGROUND_COLOR} ({BG_PRIMARY} or {BG_SECONDARY}) with subtle 3% film grain overlay, no banding
 - Top area (8-15%): small uppercase label "{PROGRESS_LABEL}" in Montserrat SemiBold with wide letter tracking, medium gray or white
-- Upper-center (20-40%): horizontal progress bar occupying 85% of image width, rounded ends, light gray track #E5E7EB, filled portion in vivid green #22C55E covering {PROGRESS_PERCENT}% from left, with "{PROGRESS_PERCENT}%" displayed in ultra-bold Montserrat Black monospace font either inside the filled portion or directly above the bar
+- Upper-center (20-40%): horizontal progress bar occupying 85% of image width, rounded ends, light gray track {BG_PRIMARY_2}, filled portion in {BG_SECONDARY_2} covering {PROGRESS_PERCENT}% from left, with "{PROGRESS_PERCENT}%" displayed in ultra-bold Montserrat Black monospace font either inside the filled portion or directly above the bar
 - Middle (45-60%): headline "{HEADLINE}" in 1-2 lines, bold Montserrat, dark text on light background or white text on dark background
 - Right-center or inline: photorealistic shot of {PRODUCT_HERO_VISUAL} with soft key light from top-left 45 degrees and drop shadow 16px blur 25% opacity, friendly and approachable mood
 - Subheadline (65-78%): "{SUBHEADLINE}" in Open Sans Regular describing what is left to complete

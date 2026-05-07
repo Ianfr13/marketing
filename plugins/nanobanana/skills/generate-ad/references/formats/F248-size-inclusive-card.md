@@ -6,40 +6,105 @@ category: E-Commerce & DTC
 subcategory: Beauty, Fashion & Luxury — Inclusive
 industry: fashion
 ad_type: static
-angles: [inclusao, representatividade, size-range, brand-values]
-funnel_stages: [tofu, mofu, bofu]
-audience_temp: [cold, warm, hot]
+angles:
+- inclusao
+- representatividade
+- size-range
+- brand-values
+funnel_stages:
+- tofu
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
+- hot
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [brand-awareness, new-audience, trust-building, conversao-direta, inclusive-positioning]
-avoid_for: [premium-luxo-exclusivo, b2b-enterprise, tokenism-superficial]
-event_tags: [mes-da-mulher, size-inclusion-week, launch-linha]
-
+best_for:
+- brand-awareness
+- new-audience
+- trust-building
+- conversao-direta
+- inclusive-positioning
+avoid_for:
+- premium-luxo-exclusivo
+- b2b-enterprise
+- tokenism-superficial
+event_tags:
+- mes-da-mulher
+- size-inclusion-week
+- launch-linha
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: group }
-  "4:5":  { pixels: "1080x1350", layout: group, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: stacked }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: group
+  '4:5':
+    pixels: 1080x1350
+    layout: group
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: stacked
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_square, name: "Taboola Feed Square",    aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Thumbnail 16:9 — grupo vertical de modelos não cabe" }
-    - { id: yt_masthead,            reason: "Wide 16:9 — quebra composição em grupo vertical" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para múltiplas figuras" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: gdn_leaderboard,        reason: "728x90 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — perde detalhe facial e corpo" }
+  - id: taboola_feed_thumbnail
+    reason: Thumbnail 16:9 — grupo vertical de modelos não cabe
+  - id: yt_masthead
+    reason: Wide 16:9 — quebra composição em grupo vertical
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para múltiplas figuras
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: gdn_leaderboard
+    reason: 728x90 — idem
+  - id: fb_right_column
+    reason: Low-res — perde detalhe facial e corpo
+template_color_defaults:
+  ACCENT: '#1A1A1A'
 ---
 
 # Size Inclusive Card
@@ -102,7 +167,7 @@ COMPOSITION (group horizontal layout):
 - Each model occupies equal visual weight, none dominant, no hero lighting on one model
 - Lighting: soft frontal key light from 15 degrees above, near-equal fill, democratic shadowing, uniform soft drop shadow beneath all models at 90 degrees angle, 20% opacity, 40px blur
 - Top area: tag "{INCLUSIVE_TAG}" in uppercase sans-serif bold, centered
-- Below each model: size label "{SIZE_LABEL_FORMAT}" (example: "TAM P", "TAM M", "TAM G", "TAM XG", "TAM 5XL") in uppercase Inter with wide tracking, charcoal #1A1A1A
+- Below each model: size label "{SIZE_LABEL_FORMAT}" (example: "TAM P", "TAM M", "TAM G", "TAM XG", "TAM 5XL") in uppercase Inter with wide tracking, charcoal {ACCENT}
 - Bottom-center: range statement "{SIZE_RANGE}" (example: "DE PP ATÉ 5XL") in black ultra-bold condensed typography
 - Upper-center or below tag: collection name "{PRODUCT_LINE_NAME}" in light serif
 

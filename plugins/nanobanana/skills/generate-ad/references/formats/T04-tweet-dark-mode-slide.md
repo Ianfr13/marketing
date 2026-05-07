@@ -6,39 +6,96 @@ category: Info Product
 subcategory: Social Slide — Tweet Screenshot
 industry: multi
 ad_type: tweet-slide
-angles: [thread-aesthetic, premium, late-night, reflective]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- thread-aesthetic
+- premium
+- late-night
+- reflective
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [thought-leadership, premium-feel, late-night-content, reflective-copy, aesthetic-carousel]
-avoid_for: [flash-sale, bofu-price-agressivo, tom-informal]
+best_for:
+- thought-leadership
+- premium-feel
+- late-night-content
+- reflective-copy
+- aesthetic-carousel
+avoid_for:
+- flash-sale
+- bofu-price-agressivo
+- tom-informal
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: tweet-card-dark, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: tweet-card-dark }
-  "9:16": { pixels: "1080x1920", layout: tweet-card-dark, supported: false }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: tweet-card-dark
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: tweet-card-dark
+  '9:16':
+    pixels: 1080x1920
+    layout: tweet-card-dark
+    supported: false
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,        name: "Instagram Feed",     aspect: "1:1",  pixels: "1080x1080", recommended: true }
-    - { id: ig_explore,     name: "Instagram Explore",  aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,        name: "Facebook Feed",      aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_marketplace, name: "Facebook Marketplace", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '1:1'
+    pixels: 1080x1080
+    recommended: true
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: ig_stories,           reason: "9:16 quebra layout do tweet card" }
-    - { id: fb_stories,           reason: "9:16 inadequado" }
-    - { id: ig_reels_cover,       reason: "9:16 não comporta proporção" }
-    - { id: yt_shorts_cover,      reason: "9:16 inadequado" }
-    - { id: taboola_feed_thumbnail, reason: "Native — tweet mockup não é editorial" }
-    - { id: taboola_feed_square,    reason: "Native — inadequado" }
-    - { id: fb_right_column,        reason: "Low-res quebra leitura" }
-    - { id: gdn_leaderboard,        reason: "728x90 — tweet não cabe" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: yt_masthead,            reason: "16:9 — tweet é portrait/square" }
+  - id: ig_stories
+    reason: 9:16 quebra layout do tweet card
+  - id: fb_stories
+    reason: 9:16 inadequado
+  - id: ig_reels_cover
+    reason: 9:16 não comporta proporção
+  - id: yt_shorts_cover
+    reason: 9:16 inadequado
+  - id: taboola_feed_thumbnail
+    reason: Native — tweet mockup não é editorial
+  - id: taboola_feed_square
+    reason: Native — inadequado
+  - id: fb_right_column
+    reason: Low-res quebra leitura
+  - id: gdn_leaderboard
+    reason: 728x90 — tweet não cabe
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: yt_masthead
+    reason: 16:9 — tweet é portrait/square
+template_color_defaults:
+  BG_PRIMARY: '#000000'
+  ACCENT: '#E7E9EA'
+  BADGE_BG: '#1D9BF0'
+  TEXT_MUTED: '#71767B'
+  ACCENT_2: '#71767B'
+  ACCENT_3: '#1D9BF0'
+  TEXT_MUTED_2: '#2F3336'
+  BORDER: '#71767B'
 ---
 
 # Tweet Dark Mode Slide
@@ -101,28 +158,28 @@ Slide de carrossel Instagram estilizado como tweet do X em modo escuro (dim ou l
 Create a pixel-accurate rendering of a single tweet/X post screenshot in DARK (lights-out) THEME, styled as a standalone Instagram carousel slide at {ASPECT_RATIO}. Output must look indistinguishable from a real X app screenshot in dark mode.
 
 BACKGROUND:
-Pure black (#000000) fills the entire slide — no gradient, no texture, no decoration. The slide is the card (no inner border needed since the card background matches the slide background in lights-out mode).
+Pure black ({BG_PRIMARY}) fills the entire slide — no gradient, no texture, no decoration. The slide is the card (no inner border needed since the card background matches the slide background in lights-out mode).
 
 HEADER ROW (top area, 8-20% of slide height, with appropriate side padding of 48-64px):
 - Circular profile pic 64px, containing {PROFILE_IMAGE_DESCRIPTION}
-- Display name "{DISPLAY_NAME}" in bold 20px #E7E9EA (off-white)
-- Verified badge (if {VERIFIED} is true) — blue #1D9BF0 checkmark, 22px
-- Handle "{HANDLE}" below name, regular 15px #71767B (muted gray)
-- Three-dot menu "⋯" top right in #71767B
+- Display name "{DISPLAY_NAME}" in bold 20px {ACCENT} (off-white)
+- Verified badge (if {VERIFIED} is true) — {BADGE_BG} checkmark, 22px
+- Handle "{HANDLE}" below name, regular 15px {TEXT_MUTED} (muted gray)
+- Three-dot menu "⋯" top right in {ACCENT_2}
 
 TWEET BODY (25-75% of slide height, dominant element):
-"{TWEET_TEXT}" in regular 24-28px #E7E9EA, line-height 1.35
+"{TWEET_TEXT}" in regular 24-28px {ACCENT}, line-height 1.35
 - Left-aligned, automatic wrapping, preserve \n line breaks
-- Links/hashtags/mentions rendered in #1D9BF0 cyan-blue
+- Links/hashtags/mentions rendered in {ACCENT_3} cyan-blue
 
 TIMESTAMP (below tweet body, ~78-82%):
-"{TIMESTAMP}" in #71767B, 15px regular
+"{TIMESTAMP}" in {ACCENT_2}, 15px regular
 
 DIVIDER LINE (~84%):
-Thin horizontal, full width of content area, color #2F3336 (very dark gray), 1px
+Thin horizontal, full width of content area, color {TEXT_MUTED_2} (very dark gray), 1px
 
 ACTION ROW (~86-94%):
-Reply, retweet, like, bookmark, share icons in #71767B outline, 22px, with optional count numbers {REPLY_COUNT}, {RETWEET_COUNT}, {LIKE_COUNT} also in #71767B 14px
+Reply, retweet, like, bookmark, share icons in {BORDER} outline, 22px, with optional count numbers {REPLY_COUNT}, {RETWEET_COUNT}, {LIKE_COUNT} also in {BORDER} 14px
 
 STYLE:
 - Pure lights-out dark theme — black background, off-white text

@@ -6,42 +6,111 @@ category: Brasil & LATAM
 subcategory: Copy Cultural & Humor Regional
 industry: multi
 ad_type: static
-angles: [humor, memorabilidade, identificacao-cultural, engajamento]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- humor
+- memorabilidade
+- identificacao-cultural
+- engajamento
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [engajamento, brand-awareness, conversao-direta, compartilhamento-organico]
-avoid_for: [premium-luxo, b2b-enterprise, audiencia-internacional, tom-formal]
-event_tags: [carnaval, sao-joao, dia-do-brasil]
-
+best_for:
+- engajamento
+- brand-awareness
+- conversao-direta
+- compartilhamento-organico
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- audiencia-internacional
+- tom-formal
+event_tags:
+- carnaval
+- sao-joao
+- dia-do-brasil
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — tom informal/humor viola diretriz editorial" }
-    - { id: taboola_feed_square,    reason: "Native — humor BR fora de contexto em native" }
-    - { id: taboola_midarticle,     reason: "Native — rima coloquial não combina com article feel" }
-    - { id: yt_masthead,            reason: "16:9 wide — rima precisa vertical/quadrado para ritmo visual" }
-    - { id: gdn_leaderboard,        reason: "728x90 — copy longa da rima não cabe" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — insuficiente para duas linhas rimadas" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res — ritmo tipográfico da rima perde impacto" }
+  - id: taboola_feed_thumbnail
+    reason: Native — tom informal/humor viola diretriz editorial
+  - id: taboola_feed_square
+    reason: Native — humor BR fora de contexto em native
+  - id: taboola_midarticle
+    reason: Native — rima coloquial não combina com article feel
+  - id: yt_masthead
+    reason: 16:9 wide — rima precisa vertical/quadrado para ritmo visual
+  - id: gdn_leaderboard
+    reason: 728x90 — copy longa da rima não cabe
+  - id: gdn_mobile_banner
+    reason: 320x50 — insuficiente para duas linhas rimadas
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res — ritmo tipográfico da rima perde impacto
+template_color_defaults:
+  BG_PRIMARY: '#FFCE00'
+  TEXT_PRIMARY: '#009C3B'
+  TEXT_PRIMARY_2: '#002776'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Trava-Lingua / Copy com Rima BR
@@ -100,11 +169,11 @@ Estático que usa trava-língua, rima coloquial ou pegada de humor brasileiro pa
 Create a Brazilian street-poster style Rhyming Copy ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: saturated flat yellow #FFCE00 with subtle 8% grainy poster texture, slight worn edges to feel like Brazilian lambe-lambe street poster
-- Center-left to center (60% of frame): dominant typography displaying the rhyming headline "{RHYME_LINE_1}" on line one and "{RHYME_LINE_2}" on line two, ultra-bold condensed uppercase sans-serif (Anton / Bebas Neue style), solid green #009C3B on most words, with the rhyming end-words highlighted in Brazilian blue #002776, loose hand-drawn circle around the two rhyming words
+- Background: saturated flat {BG_PRIMARY} with subtle 8% grainy poster texture, slight worn edges to feel like Brazilian lambe-lambe street poster
+- Center-left to center (60% of frame): dominant typography displaying the rhyming headline "{RHYME_LINE_1}" on line one and "{RHYME_LINE_2}" on line two, ultra-bold condensed uppercase sans-serif (Anton / Bebas Neue style), {TEXT_PRIMARY} on most words, with the rhyming end-words highlighted in Brazilian {TEXT_PRIMARY_2}, loose hand-drawn circle around the two rhyming words
 - Right-lower quadrant (25% of frame): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, slightly tilted 10 degrees on Y-axis, hard key light from top-left at 45 degrees, specular highlight on surface, drop shadow at 30 degrees angle 14px soft blur 25% opacity, product sits inside a lighter yellow circle background for visual separation
 - Top strip or bottom strip: narrow horizontal black bar with white bold text "{TAG_SIGNATURE}" (hashtag or brand tagline)
-- Bottom-right corner: compact black rectangular CTA with white bold text "{CTA_TEXT}"
+- Bottom-right corner: compact {CTA_BG} rectangular CTA with white bold text "{CTA_TEXT}"
 - Bottom edge: tiny brand lockup "{BRAND_MICRO}" in Montserrat SemiBold black
 
 STYLE:

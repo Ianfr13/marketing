@@ -6,41 +6,106 @@ category: EdTech, Courses & Coaching
 subcategory: Post-Purchase Value & Community
 industry: education
 ad_type: static
-angles: [prova-social-comunidade, value-stack, network, autoridade]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- prova-social-comunidade
+- value-stack
+- network
+- autoridade
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, high-ticket, objecao-valor, retargeting]
-avoid_for: [cold-audience, low-ticket-impulso, premium-luxo]
-event_tags: [launch, enrollment-season]
-
+best_for:
+- conversao-direta
+- high-ticket
+- objecao-valor
+- retargeting
+avoid_for:
+- cold-audience
+- low-ticket-impulso
+- premium-luxo
+event_tags:
+- launch
+- enrollment-season
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — grid de fotos de pessoas parece anúncio, não editorial" }
-    - { id: taboola_feed_square,    reason: "Native — mosaic de avatares viola native content" }
-    - { id: taboola_midarticle,     reason: "Native — formato de celebração de comunidade é promocional" }
-    - { id: yt_masthead,            reason: "16:9 — grid de avatares perde densidade em wide; formato é portrait-first" }
-    - { id: gdn_leaderboard,        reason: "728x90 — não cabe grid + estatística + CTA" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — ilegível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — avatares ficam borrados" }
-    - { id: fb_marketplace,         reason: "Marketplace é retail — comunidade de alunos fica deslocada" }
+  - id: taboola_feed_thumbnail
+    reason: Native — grid de fotos de pessoas parece anúncio, não editorial
+  - id: taboola_feed_square
+    reason: Native — mosaic de avatares viola native content
+  - id: taboola_midarticle
+    reason: Native — formato de celebração de comunidade é promocional
+  - id: yt_masthead
+    reason: 16:9 — grid de avatares perde densidade em wide; formato é portrait-first
+  - id: gdn_leaderboard
+    reason: 728x90 — não cabe grid + estatística + CTA
+  - id: gdn_mobile_banner
+    reason: 320x50 — ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — avatares ficam borrados
+  - id: fb_marketplace
+    reason: Marketplace é retail — comunidade de alunos fica deslocada
+template_color_defaults:
+  BG_PRIMARY: '#F5F1E8'
+  BG_SECONDARY: '#0F172A'
+  BORDER: '#D4AF37'
+  TEXT_PRIMARY: '#D4AF37'
+  TEXT_PRIMARY_2: '#064E3B'
+  ACCENT: '#10B981'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Alumni Network / Career Support
@@ -104,14 +169,14 @@ Anúncio estático que mostra a força da comunidade/rede de ex-alunos — grid 
 Create a warm community-proof ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME} alumni network.
 
 COMPOSITION (horizontal community layout):
-- Background: solid {BACKGROUND_COLOR} (#F5F1E8 warm cream OR #0F172A deep navy), with subtle 3% film grain and optional 5% opacity diagonal linen pattern overlay
+- Background: solid {BACKGROUND_COLOR} ({BG_PRIMARY} warm cream OR {BG_SECONDARY} deep navy), with subtle 3% film grain and optional 5% opacity diagonal linen pattern overlay
 - Top 12-18% area: headline "{HEADLINE}" in {HEADLINE_COLOR} bold uppercase, Montserrat Bold, 2 lines max, centered
-- Left 45% width: grid of {AVATAR_COUNT} circular portrait placeholders (5 columns x 4 rows, or 4x3 for tighter), each circle 80-100px diameter with 2px thin gold #D4AF37 border. Use diverse adult faces (ages 45-70 for the brand target audience), smiling, varied ethnicities, varied hair colors, photorealistic portrait style, natural soft lighting, slightly muted color grading to unify the grid aesthetically
+- Left 45% width: grid of {AVATAR_COUNT} circular portrait placeholders (5 columns x 4 rows, or 4x3 for tighter), each circle 80-100px diameter with 2px thin {BORDER} border. Use diverse adult faces (ages 45-70 for the brand target audience), smiling, varied ethnicities, varied hair colors, photorealistic portrait style, natural soft lighting, slightly muted color grading to unify the grid aesthetically
 - Right 45% width vertical stack:
-  - Giant number "{COMMUNITY_NUMBER}" in gold #D4AF37 or deep green #064E3B ultra-bold condensed sans-serif (Anton / Bebas Neue), occupying 30% of image height
+ - Giant number "{COMMUNITY_NUMBER}" in {TEXT_PRIMARY} or {TEXT_PRIMARY_2} ultra-bold condensed sans-serif (Anton / Bebas Neue), occupying 30% of image height
   - Label below: "{COMMUNITY_LABEL}" (ex: "ALUNOS ATIVOS", "MEMBROS DA COMUNIDADE") in {HEADLINE_COLOR} Inter Bold uppercase letter-spacing wide
-  - Below label: 3 benefit bullet points "{BENEFIT_1}", "{BENEFIT_2}", "{BENEFIT_3}" each prefixed with a green #10B981 checkmark flat icon
-- Bottom 10%: centered CTA button "{CTA_TEXT}" in solid black #000000 with white bold text, rectangular rounded corners
+ - Below label: 3 benefit bullet points "{BENEFIT_1}", "{BENEFIT_2}", "{BENEFIT_3}" each prefixed with a {ACCENT} checkmark flat icon
+- Bottom 10%: centered CTA button "{CTA_TEXT}" in {CTA_BG} with white bold text, rectangular rounded corners
 
 STYLE:
 - Warm institutional-community feel, prestige + belonging vibe

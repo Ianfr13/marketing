@@ -6,40 +6,100 @@ category: E-Commerce & DTC
 subcategory: Segmented Discount
 industry: multi
 ad_type: static
-angles: [segmentacao, inclusao, beneficio-elegivel, empatia]
-funnel_stages: [mofu, bofu]
-audience_temp: [cold, warm, hot]
+angles:
+- segmentacao
+- inclusao
+- beneficio-elegivel
+- empatia
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, segmentado-55-plus, segmentado-estudante, lead-gen]
-avoid_for: [produto-mass-sem-segmento-claro, premium-luxo-fechado]
-event_tags: [volta-as-aulas, setembro-senior, aniversario-idoso]
-
+best_for:
+- conversao-direta
+- segmentado-55-plus
+- segmentado-estudante
+- lead-gen
+avoid_for:
+- produto-mass-sem-segmento-claro
+- premium-luxo-fechado
+event_tags:
+- volta-as-aulas
+- setembro-senior
+- aniversario-idoso
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_square, name: "Taboola Feed Square",    aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native 16:9 — mensagem de elegibilidade complexa perde legibilidade" }
-    - { id: taboola_midarticle,     reason: "Native — CTA + desconto parece retail e não content" }
-    - { id: yt_masthead,            reason: "16:9 não acomoda headline + elegibilidade + CTA" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para critério de elegibilidade" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,       reason: "320x100 — mesma limitação" }
-    - { id: fb_right_column,        reason: "Low-res desktop — detalhes de elegibilidade ilegíveis" }
+  - id: taboola_feed_thumbnail
+    reason: Native 16:9 — mensagem de elegibilidade complexa perde legibilidade
+  - id: taboola_midarticle
+    reason: Native — CTA + desconto parece retail e não content
+  - id: yt_masthead
+    reason: 16:9 não acomoda headline + elegibilidade + CTA
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para critério de elegibilidade
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — mesma limitação
+  - id: fb_right_column
+    reason: Low-res desktop — detalhes de elegibilidade ilegíveis
+template_color_defaults:
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Student / Senior Discount

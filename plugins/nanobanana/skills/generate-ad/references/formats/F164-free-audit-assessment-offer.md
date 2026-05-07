@@ -6,39 +6,103 @@ category: B2B, SaaS & Lead Gen
 subcategory: Consultive Lead-Gen
 industry: multi
 ad_type: static
-angles: [lead-magnet, consultive, authority, high-ticket-warming]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- lead-magnet
+- consultive
+- authority
+- high-ticket-warming
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, sales-call-booking, high-ticket-b2b, enterprise-prospecting]
-avoid_for: [impulse-purchase, flash-sale, ecommerce-direto]
+best_for:
+- lead-gen
+- sales-call-booking
+- high-ticket-b2b
+- enterprise-prospecting
+avoid_for:
+- impulse-purchase
+- flash-sale
+- ecommerce-direto
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Native",      aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Native
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: taboola_midarticle,  reason: "Native editorial — oferta direta não encaixa em contexto" }
-    - { id: fb_marketplace,      reason: "Marketplace — formato B2B não encaixa no consumer" }
-    - { id: gdn_leaderboard,     reason: "728x90 — sem espaço para descrição da auditoria" }
-    - { id: gdn_mobile_banner,   reason: "320x50 — inviável" }
-    - { id: gdn_large_mobile,    reason: "320x100 — idem" }
-    - { id: fb_right_column,     reason: "Low-res desktop — detalhes ilegíveis" }
+  - id: taboola_midarticle
+    reason: Native editorial — oferta direta não encaixa em contexto
+  - id: fb_marketplace
+    reason: Marketplace — formato B2B não encaixa no consumer
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para descrição da auditoria
+  - id: gdn_mobile_banner
+    reason: 320x50 — inviável
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — detalhes ilegíveis
+template_color_defaults:
+  BG_PRIMARY: '#000000'
+  BG_SECONDARY: '#111827'
+  ACCENT: '#F59E0B'
+  TEXT_PRIMARY: '#F59E0B'
+  BG_PRIMARY_2: '#FFFFFF'
+  TEXT_MUTED: '#F59E0B'
+  BADGE_BG: '#DC2626'
+  CTA_BG: '#F59E0B'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Free Audit / Assessment Offer
@@ -105,15 +169,15 @@ Anúncio estático oferecendo auditoria/assessment gratuito do negócio do prosp
 Create a premium Free Audit Offer card in {ASPECT_RATIO} aspect ratio for {BRAND_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: dark gradient from pure black #000000 to deep navy #111827, with golden bokeh light particles at 20% opacity scattered, subtle 3% noise, no banding
-- Top-center (5-12%): pill-shaped label "{OFFER_LABEL}" in Inter SemiBold uppercase with wide letter-spacing, dark navy text on golden #F59E0B pill
-- Upper area (12-40%): headline "{HEADLINE}" in Montserrat Bold 48pt white, max 3 lines, centered, one emphasis word in golden #F59E0B
-- Center (40-75%): floating white card #FFFFFF with 16px rounded corners, elevated with soft drop shadow 0px 20px 50px opacity 25%, padding 60px
+- Background: dark gradient from {BG_PRIMARY} to {BG_SECONDARY}, with golden bokeh light particles at 20% opacity scattered, subtle 3% noise, no banding
+- Top-center (5-12%): pill-shaped label "{OFFER_LABEL}" in Inter SemiBold uppercase with wide letter-spacing, dark navy text on golden {ACCENT} pill
+- Upper area (12-40%): headline "{HEADLINE}" in Montserrat Bold 48pt white, max 3 lines, centered, one emphasis word in golden {TEXT_PRIMARY}
+- Center (40-75%): floating white card {BG_PRIMARY_2} with 16px rounded corners, elevated with soft drop shadow 0px 20px 50px opacity 25%, padding 60px
   - Inside card title: "O que você recebe:" in Montserrat SemiBold 24pt dark navy
   - Three-four deliverable bullets, each with small golden checkmark icon and text in Inter Regular 20pt dark gray: "{DELIVERABLE_1}", "{DELIVERABLE_2}", "{DELIVERABLE_3}", "{DELIVERABLE_4}"
-  - Bottom of card: value anchor line "{ORIGINAL_VALUE}" with diagonal strike-through in medium gray, followed by bold "GRÁTIS" in golden #F59E0B Montserrat Black 40pt
-- Right side of card (vertical ribbon): scarcity tag "{SCARCITY_TEXT}" in white Inter SemiBold 16pt on red #DC2626 rotated vertical ribbon
-- Bottom (85-95%): solid golden #F59E0B pill-shaped CTA button "{CTA_TEXT}" with black bold text, full-width 70%, centered
+  - Bottom of card: value anchor line "{ORIGINAL_VALUE}" with diagonal strike-through in medium gray, followed by bold "GRÁTIS" in golden {TEXT_MUTED} Montserrat Black 40pt
+- Right side of card (vertical ribbon): scarcity tag "{SCARCITY_TEXT}" in white Inter SemiBold 16pt on {BADGE_BG} rotated vertical ribbon
+- Bottom (85-95%): solid golden {CTA_BG} pill-shaped CTA button "{CTA_TEXT}" with black bold text, full-width 70%, centered
 
 STYLE:
 - Premium consultative B2B aesthetic, executive tone

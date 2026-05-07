@@ -6,39 +6,104 @@ category: Local Services
 subcategory: Scheduling & Booking
 industry: multi
 ad_type: static
-angles: [conveniencia, sem-telefonar, calendario-aberto, self-service]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- conveniencia
+- sem-telefonar
+- calendario-aberto
+- self-service
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [agendamento-direto, lead-gen, service-conversion, clinic-salon]
-avoid_for: [e-commerce-dtc, impulse-buy-flash-sale, cold-audience-tofu]
+best_for:
+- agendamento-direto
+- lead-gen
+- service-conversion
+- clinic-salon
+avoid_for:
+- e-commerce-dtc
+- impulse-buy-flash-sale
+- cold-audience-tofu
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed",        aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: yt_masthead,            reason: "16:9 — widget de horários perde leitura" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para calendário mini" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — horários viram ilegíveis" }
+  - id: yt_masthead
+    reason: 16:9 — widget de horários perde leitura
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para calendário mini
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — horários viram ilegíveis
+template_color_defaults:
+  BG_PRIMARY: '#FAFAF8'
+  TEXT_PRIMARY: '#0F172A'
+  BG_PRIMARY_2: '#10B981'
+  BG_SECONDARY: '#D1FAE5'
+  BG_SECONDARY_2: '#065F46'
+  TEXT_PRIMARY_2: '#D1FAE5'
+  CTA_BG: '#10B981'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Appointment Booking CTA
@@ -100,14 +165,14 @@ Anúncio estático focado em agendamento: mostra calendário mini, horários dis
 Create a clinic/salon appointment booking static ad in {ASPECT_RATIO} aspect ratio for {BUSINESS_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: soft clean off-white #FAFAF8 with subtle geometric shapes (circles, thin lines) at 8% opacity, plus very faint grid pattern, no banding
-- Top-center (8-20% height): headline "{HEADLINE}" in dark gray #0F172A Montserrat Bold uppercase next to a clean calendar icon in brand color, max 2 lines
+- Background: soft clean {BG_PRIMARY} with subtle geometric shapes (circles, thin lines) at 8% opacity, plus very faint grid pattern, no banding
+- Top-center (8-20% height): headline "{HEADLINE}" in {TEXT_PRIMARY} Montserrat Bold uppercase next to a clean calendar icon in brand color, max 2 lines
 - Main middle area (22-62%): large white rounded card with soft drop shadow, containing two sections:
-  - Left section (40% of card): mini horizontal calendar showing {DAYS_COUNT} weekday chips, each chip is a rounded square with abbreviated day on top and date number below (e.g., "SEG 15"), today's date highlighted in green #10B981 with white text, others in light green #D1FAE5 with dark green #065F46 text
+ - Left section (40% of card): mini horizontal calendar showing {DAYS_COUNT} weekday chips, each chip is a rounded square with abbreviated day on top and date number below (e.g., "SEG 15"), today's date highlighted in {BG_PRIMARY_2} with white text, others in {BG_SECONDARY} with {BG_SECONDARY_2} text
   - Right section (60% of card): vertical stack of {TIMES_COUNT} time slot chips "{TIME_SLOT_N}" each a rounded pill, white background with 1px gray border, black bold time text, with a small green check icon on the right indicating availability
 - Below the card (65-76%): availability line "{AVAILABILITY_LINE}" in dark gray Inter Medium uppercase with 1px letter-spacing
-- 76-86%: reassurance pill "{REASSURANCE_PILL}" centered, green #D1FAE5 fill, dark green text
-- Bottom center (88-96%): rectangular CTA button with rounded 12px corners, {CTA_COLOR} fill (default green #10B981), white bold uppercase text "{CTA_TEXT}", with small calendar or arrow icon on the right
+- 76-86%: reassurance pill "{REASSURANCE_PILL}" centered, {TEXT_PRIMARY_2} fill, dark green text
+- Bottom center (88-96%): rectangular CTA button with rounded 12px corners, {CTA_COLOR} fill (default {CTA_BG}), white bold uppercase text "{CTA_TEXT}", with small calendar or arrow icon on the right
 - Top-right pill: "{TODAY_SLOTS_BADGE}" in dark pill with white text
 
 STYLE:

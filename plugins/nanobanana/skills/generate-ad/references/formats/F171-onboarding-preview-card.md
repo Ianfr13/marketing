@@ -6,41 +6,103 @@ category: SaaS & Lead Gen
 subcategory: Activation & Trial
 industry: tech
 ad_type: static
-angles: [friccao-zero, setup-rapido, ativacao, no-risk-trial]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- friccao-zero
+- setup-rapido
+- ativacao
+- no-risk-trial
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, trial-signup, product-launch, activation-uplift]
-avoid_for: [premium-luxo, b2b-enterprise-slow-sale, hot-retargeting]
-event_tags: [product-launch, feature-announcement, beta-open]
-
+best_for:
+- lead-gen
+- trial-signup
+- product-launch
+- activation-uplift
+avoid_for:
+- premium-luxo
+- b2b-enterprise-slow-sale
+- hot-retargeting
+event_tags:
+- product-launch
+- feature-announcement
+- beta-open
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — UI screenshot parece ad, não editorial" }
-    - { id: taboola_feed_square,    reason: "Native — CTA de botão na imagem é reprovado" }
-    - { id: taboola_midarticle,     reason: "Native — interface visual não casa com conteúdo editorial" }
-    - { id: yt_masthead,            reason: "Formato 16:9 quebra stack vertical do preview" }
-    - { id: gdn_leaderboard,        reason: "728x90 — UI não é legível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para UI + CTA" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res desktop — UI screenshot fica ilegível" }
+  - id: taboola_feed_thumbnail
+    reason: Native — UI screenshot parece ad, não editorial
+  - id: taboola_feed_square
+    reason: Native — CTA de botão na imagem é reprovado
+  - id: taboola_midarticle
+    reason: Native — interface visual não casa com conteúdo editorial
+  - id: yt_masthead
+    reason: Formato 16:9 quebra stack vertical do preview
+  - id: gdn_leaderboard
+    reason: 728x90 — UI não é legível
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para UI + CTA
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res desktop — UI screenshot fica ilegível
+template_color_defaults:
+  TEXT_PRIMARY: '#1A1A2E'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Onboarding Preview Card
@@ -100,7 +162,7 @@ Create a clean Onboarding Preview Card ad in {ASPECT_RATIO} aspect ratio for {PR
 
 COMPOSITION (horizontal 3-step layout):
 - Background: solid {BG_COLOR} with 3% subtle film grain, no banding
-- Top (12% height): headline "{HEADLINE}" in Inter Bold, color #1A1A2E on light bg or white on dark bg, tight tracking, max 8 words, centered or left-aligned
+- Top (12% height): headline "{HEADLINE}" in Inter Bold, color {TEXT_PRIMARY} on light bg or white on dark bg, tight tracking, max 8 words, centered or left-aligned
 - Middle band (20-70%): three horizontal cards side by side with 24px gap, each card has:
   - Circular step number (1, 2, 3) in solid {ACCENT_COLOR} circle, 80px diameter, white bold numeral centered
   - Below the circle: flat isometric mockup of {PRODUCT_UI_STEP_1}, {PRODUCT_UI_STEP_2}, {PRODUCT_UI_STEP_3} — clean app UI with realistic dashboard elements, soft floating shadow at 90 degrees, 12% opacity

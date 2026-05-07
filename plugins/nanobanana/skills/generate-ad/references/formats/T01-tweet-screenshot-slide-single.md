@@ -6,39 +6,96 @@ category: Info Product
 subcategory: Social Slide — Tweet Screenshot
 industry: multi
 ad_type: tweet-slide
-angles: [thread-narrative, authority, social-proof, educational-hook]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- thread-narrative
+- authority
+- social-proof
+- educational-hook
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [brand-awareness, carousel-hook, thought-leadership, educational-carousel, social-native]
-avoid_for: [flash-sale, e-commerce-dtc-puro, bofu-price]
+best_for:
+- brand-awareness
+- carousel-hook
+- thought-leadership
+- educational-carousel
+- social-native
+avoid_for:
+- flash-sale
+- e-commerce-dtc-puro
+- bofu-price
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: tweet-card, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: tweet-card }
-  "9:16": { pixels: "1080x1920", layout: tweet-card, supported: false }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: tweet-card
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: tweet-card
+  '9:16':
+    pixels: 1080x1920
+    layout: tweet-card
+    supported: false
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,        name: "Instagram Feed",     aspect: "1:1",  pixels: "1080x1080", recommended: true }
-    - { id: ig_explore,     name: "Instagram Explore",  aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,        name: "Facebook Feed",      aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_marketplace, name: "Facebook Marketplace", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '1:1'
+    pixels: 1080x1080
+    recommended: true
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: ig_stories,           reason: "9:16 quebra layout do tweet card; espaço vazio fica proeminente" }
-    - { id: fb_stories,           reason: "9:16 quebra layout do tweet card; rodapé/topo perdidos" }
-    - { id: ig_reels_cover,       reason: "9:16 não comporta a proporção do cartão de tweet" }
-    - { id: yt_shorts_cover,      reason: "9:16 inadequado para tweet layout" }
-    - { id: taboola_feed_thumbnail, reason: "Native — imitação de tweet não se encaixa em editorial" }
-    - { id: taboola_feed_square,    reason: "Native — contexto inadequado" }
-    - { id: fb_right_column,        reason: "Low-res quebra leitura do texto do tweet" }
-    - { id: gdn_leaderboard,        reason: "728x90 — tweet card não cabe horizontalmente" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para tweet card" }
-    - { id: yt_masthead,            reason: "16:9 — tweet é portrait/square" }
+  - id: ig_stories
+    reason: 9:16 quebra layout do tweet card; espaço vazio fica proeminente
+  - id: fb_stories
+    reason: 9:16 quebra layout do tweet card; rodapé/topo perdidos
+  - id: ig_reels_cover
+    reason: 9:16 não comporta a proporção do cartão de tweet
+  - id: yt_shorts_cover
+    reason: 9:16 inadequado para tweet layout
+  - id: taboola_feed_thumbnail
+    reason: Native — imitação de tweet não se encaixa em editorial
+  - id: taboola_feed_square
+    reason: Native — contexto inadequado
+  - id: fb_right_column
+    reason: Low-res quebra leitura do texto do tweet
+  - id: gdn_leaderboard
+    reason: 728x90 — tweet card não cabe horizontalmente
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para tweet card
+  - id: yt_masthead
+    reason: 16:9 — tweet é portrait/square
+template_color_defaults:
+  BG_PRIMARY: '#FFFFFF'
+  BG_SECONDARY: '#F7F9F9'
+  ACCENT: '#0F1419'
+  BADGE_BG: '#1D9BF0'
+  ACCENT_2: '#536471'
+  TEXT_PRIMARY: '#1D9BF0'
+  BG_PRIMARY_2: '#CFD9DE'
+  BORDER: '#536471'
 ---
 
 # Tweet Screenshot Slide (Single Tweet)
@@ -107,7 +164,7 @@ Slide de carrossel no Instagram estilizado como captura de tela de um tweet/post
 Create a pixel-accurate rendering of a single tweet/X post screenshot, styled as if captured from the X mobile or web app with light theme. The output is a standalone Instagram carousel slide at {ASPECT_RATIO}.
 
 BACKGROUND:
-Solid pure white (#FFFFFF) or very light off-white (#F7F9F9) fill the entire slide. No gradient, no decoration, no branding.
+Solid pure white ({BG_PRIMARY}) or very light off-white ({BG_SECONDARY}) fill the entire slide. No gradient, no decoration, no branding.
 
 TWEET CARD (centered on the slide, occupying ~85% width, ~70% height):
 - Subtle box-shadow: 0 4px 16px rgba(0,0,0,0.04), crisp corners with 16px rounded radius
@@ -115,26 +172,26 @@ TWEET CARD (centered on the slide, occupying ~85% width, ~70% height):
 
 HEADER ROW (top of card):
 - Left: circular profile picture, 56px diameter, containing {PROFILE_IMAGE_DESCRIPTION}
-- Right of pic: display name "{DISPLAY_NAME}" in Chirp/Inter Bold, 19px, color #0F1419
-- Immediately after name: verified badge (if {VERIFIED} is true) — blue #1D9BF0 filled seven-point star with white checkmark, 20px
-- Below name: handle "{HANDLE}" in regular 15px, color #536471
-- Far right: three-dot menu icon "⋯" in #536471
+- Right of pic: display name "{DISPLAY_NAME}" in Chirp/Inter Bold, 19px, color {ACCENT}
+- Immediately after name: verified badge (if {VERIFIED} is true) — {BADGE_BG} filled seven-point star with white checkmark, 20px
+- Below name: handle "{HANDLE}" in regular 15px, color {ACCENT_2}
+- Far right: three-dot menu icon "⋯" in {ACCENT_2}
 
 TWEET BODY (below header, 16px margin top):
 "{TWEET_TEXT}"
-- Font: Chirp/Inter Regular, 22-26px, color #0F1419
+- Font: Chirp/Inter Regular, 22-26px, color {ACCENT}
 - Line height: 1.35
 - Automatic line wrapping; preserve explicit line breaks marked as \n
-- Links/hashtags/mentions within the text rendered in #1D9BF0 blue
+- Links/hashtags/mentions within the text rendered in {TEXT_PRIMARY} blue
 
 TIMESTAMP (below tweet body, 16px margin top):
-"{TIMESTAMP}" — e.g. "3:47 PM · Nov 12, 2025" — color #536471, 15px regular
+"{TIMESTAMP}" — e.g. "3:47 PM · Nov 12, 2025" — color {ACCENT_2}, 15px regular
 
 DIVIDER LINE:
-Thin horizontal line, full card width, color #CFD9DE, 1px, with 16px margin above/below
+Thin horizontal line, full card width, color {BG_PRIMARY_2}, 1px, with 16px margin above/below
 
 ACTION ROW (bottom of card):
-Icons evenly distributed: reply (speech bubble outline), retweet (two arrows), like (heart outline), bookmark, share. All icons color #536471, 20px, with small count numbers to the right of each when applicable ({REPLY_COUNT}, {RETWEET_COUNT}, {LIKE_COUNT}).
+Icons evenly distributed: reply (speech bubble outline), retweet (two arrows), like (heart outline), bookmark, share. All icons color {BORDER}, 20px, with small count numbers to the right of each when applicable ({REPLY_COUNT}, {RETWEET_COUNT}, {LIKE_COUNT}).
 
 STYLE:
 - Pixel-precise flat digital design — no grain, no shadow on text, no artistic effects

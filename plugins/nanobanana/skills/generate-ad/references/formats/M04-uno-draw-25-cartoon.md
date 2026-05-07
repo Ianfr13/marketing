@@ -6,39 +6,94 @@ category: Meme & Native Social
 subcategory: Pain-Avoidance Meme
 industry: multi
 ad_type: meme-static
-angles: [pain-avoidance, call-out, humor]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- pain-avoidance
+- call-out
+- humor
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [engagement, call-out-pain, reativacao, brand-awareness]
-avoid_for: [premium-luxo, b2b-enterprise, cold-institutional]
+best_for:
+- engagement
+- call-out-pain
+- reativacao
+- brand-awareness
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- cold-institutional
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: horizontal }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,        name: "Instagram Feed",       aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,     name: "Instagram Stories",    aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover, name: "Instagram Reels Cover",aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,     name: "Instagram Explore",    aspect: "1:1",  pixels: "1080x1080", recommended: true }
-    - { id: fb_feed,        name: "Facebook Feed",        aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,     name: "Facebook Stories",     aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — meme viola editorial" }
-    - { id: taboola_feed_square,    reason: "Native" }
-    - { id: taboola_midarticle,     reason: "Native" }
-    - { id: fb_right_column,        reason: "Low-res — carta + texto ilegível" }
-    - { id: gdn_leaderboard,        reason: "728x90 — não cabe" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: yt_masthead,            reason: "16:9 — formato é vertical" }
+  - id: taboola_feed_thumbnail
+    reason: Native — meme viola editorial
+  - id: taboola_feed_square
+    reason: Native
+  - id: taboola_midarticle
+    reason: Native
+  - id: fb_right_column
+    reason: Low-res — carta + texto ilegível
+  - id: gdn_leaderboard
+    reason: 728x90 — não cabe
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: yt_masthead
+    reason: 16:9 — formato é vertical
+template_color_defaults:
+  BG_PRIMARY: '#2B3D72'
+  TEXT_PRIMARY: '#FFFFFF'
+  BORDER: '#FFCC00'
+  ACCENT: '#FFFFFF'
 ---
 
 # UNO Draw 25 (Cartoon)
@@ -93,17 +148,17 @@ Meme estático em formato UNO Draw 25 ilustrado. Uma carta UNO amarela gigante o
 ### Base (aspect 1:1 e 4:5)
 
 ```nano-banana-template
-Create a cartoon UNO Draw 25 meme in {ASPECT_RATIO} aspect ratio on a flat dark blue #2B3D72 poker-felt background with subtle diagonal texture.
+Create a cartoon UNO Draw 25 meme in {ASPECT_RATIO} aspect ratio on a flat {BG_PRIMARY} poker-felt background with subtle diagonal texture.
 
 TOP LABEL (narrative):
-- Uppercase bold humanist sans-serif text "{NARRATIVE_LABEL}" in white #FFFFFF, max 8 words, centered, located in top 15-20% of frame.
+- Uppercase bold humanist sans-serif text "{NARRATIVE_LABEL}" in {TEXT_PRIMARY}, max 8 words, centered, located in top 15-20% of frame.
 
 CENTER (UNO card + hand):
-- Giant UNO card dominating center-left, 45% of image area, slight 4-degree rotation for dynamism. Yellow #FFCC00 card body with white rounded corners, white "UNO" style border frame, large black Arial Black text reading "{PENALTY_TEXT}" centered on the card. Subtle drop shadow below card (15px blur, 25% opacity, 45-degree angle).
+- Giant UNO card dominating center-left, 45% of image area, slight 4-degree rotation for dynamism. {BORDER} card body with white rounded corners, white "UNO" style border frame, large black Arial Black text reading "{PENALTY_TEXT}" centered on the card. Subtle drop shadow below card (15px blur, 25% opacity, 45-degree angle).
 - Right side of center: cartoon illustration of a pale hand holding an oversized fan of 25 colorful UNO cards (mix of red, yellow, blue, green with various numbers visible). The fan of cards spills dramatically, suggesting overwhelm. Bold black outlines, flat colors.
 
 BOTTOM LABEL (resolution):
-- Uppercase bold humanist sans-serif text "{RESOLUTION_LABEL}" in white #FFFFFF, max 8 words, centered in bottom 15%. Include product name "{PRODUCT_NAME}" naturally in this label.
+- Uppercase bold humanist sans-serif text "{RESOLUTION_LABEL}" in {ACCENT}, max 8 words, centered in bottom 15%. Include product name "{PRODUCT_NAME}" naturally in this label.
 
 STYLE:
 - Pure cartoon illustration, NOT photorealistic. Bold outlines, flat cartoon colors, high contrast.

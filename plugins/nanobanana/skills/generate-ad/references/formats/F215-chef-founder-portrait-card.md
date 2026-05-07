@@ -6,41 +6,111 @@ category: Food & Beverage
 subcategory: Brand Story & Authority
 industry: food
 ad_type: static
-angles: [autoridade-humana, storytelling, autenticidade, personal-brand, heranca]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- autoridade-humana
+- storytelling
+- autenticidade
+- personal-brand
+- heranca
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [brand-awareness, storytelling, premium-positioning, community-building]
-avoid_for: [flash-sale, bofu-urgencia, commodity, mass-market-generico]
-event_tags: [dia-do-chef, aniversario-da-marca, founders-story, heritage-campaign]
-
+best_for:
+- brand-awareness
+- storytelling
+- premium-positioning
+- community-building
+avoid_for:
+- flash-sale
+- bofu-urgencia
+- commodity
+- mass-market-generico
+event_tags:
+- dia-do-chef
+- aniversario-da-marca
+- founders-story
+- heritage-campaign
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumb",  aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_midarticle,  name: "Taboola Mid-Article",    aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumb
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_midarticle
+    name: Taboola Mid-Article
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: fb_marketplace,      reason: "Marketplace é BOFU transacional — retrato editorial destoa" }
-    - { id: meta_audience_network, reason: "Low-res — expressões faciais se perdem" }
-    - { id: gdn_leaderboard,     reason: "728x90 — retrato não cabe" }
-    - { id: gdn_mobile_banner,   reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,    reason: "320x100 — idem" }
-    - { id: gdn_medium_rectangle, reason: "300x250 — rosto fica pequeno demais" }
-    - { id: fb_right_column,     reason: "Low-res — foto do rosto granulada" }
+  - id: fb_marketplace
+    reason: Marketplace é BOFU transacional — retrato editorial destoa
+  - id: meta_audience_network
+    reason: Low-res — expressões faciais se perdem
+  - id: gdn_leaderboard
+    reason: 728x90 — retrato não cabe
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: gdn_medium_rectangle
+    reason: 300x250 — rosto fica pequeno demais
+  - id: fb_right_column
+    reason: Low-res — foto do rosto granulada
+template_color_defaults:
+  ACCENT: '#F5F0E8'
+  TEXT_MUTED: '#D6CFC4'
+  ACCENT_2: '#1A1410'
+  ACCENT_3: '#4A5D41'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Chef / Founder Portrait Card
@@ -116,7 +186,7 @@ LIGHTING:
 - Overall warm temperature (3800K-4200K), editorial magazine feel
 
 PALETTE:
-- Editorial neutrals: cream #F5F0E8, warm gray #D6CFC4, off-black #1A1410, deep olive #4A5D41
+- Editorial neutrals: {ACCENT}, {TEXT_MUTED}, {ACCENT_2}, deep olive {ACCENT_3}
 - No saturated modern colors — Kinfolk/Monocle/Cereal magazine aesthetic
 
 COMPOSITION:

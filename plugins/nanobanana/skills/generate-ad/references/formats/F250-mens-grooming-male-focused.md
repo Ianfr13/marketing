@@ -6,40 +6,107 @@ category: E-Commerce & DTC
 subcategory: Beauty & Wellness — Male Market
 industry: health
 ad_type: static
-angles: [masculinidade, performance, simplicidade, grooming-ritual]
-funnel_stages: [tofu, mofu, bofu]
-audience_temp: [cold, warm, hot]
+angles:
+- masculinidade
+- performance
+- simplicidade
+- grooming-ritual
+funnel_stages:
+- tofu
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
+- hot
 complexity: 2
 text_heavy: false
 generation_steps: 1
-best_for: [conversao-direta, audiencia-masculina-nova, segmentacao-45-plus, brand-building]
-avoid_for: [audiencia-exclusivamente-feminina, estetica-flower-rosa]
-event_tags: [dia-dos-pais, movember, black-friday, new-year-habits]
-
+best_for:
+- conversao-direta
+- audiencia-masculina-nova
+- segmentacao-45-plus
+- brand-building
+avoid_for:
+- audiencia-exclusivamente-feminina
+- estetica-flower-rosa
+event_tags:
+- dia-dos-pais
+- movember
+- black-friday
+- new-year-habits
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: product-or-portrait }
-  "4:5":  { pixels: "1080x1350", layout: product-or-portrait, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical-portrait }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: product-or-portrait
+  '4:5':
+    pixels: 1080x1350
+    layout: product-or-portrait
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical-portrait
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_square, name: "Taboola Feed Square",    aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Wide 16:9 — corta portrait vertical masculino" }
-    - { id: yt_masthead,            reason: "Wide 16:9 — corta composição vertical" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para portrait" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: gdn_leaderboard,        reason: "728x90 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — perde detalhe de barba/pele" }
+  - id: taboola_feed_thumbnail
+    reason: Wide 16:9 — corta portrait vertical masculino
+  - id: yt_masthead
+    reason: Wide 16:9 — corta composição vertical
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para portrait
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: gdn_leaderboard
+    reason: 728x90 — idem
+  - id: fb_right_column
+    reason: Low-res — perde detalhe de barba/pele
+template_color_defaults:
+  TEXT_PRIMARY: '#F5F2EC'
+  TEXT_MUTED: '#8A8F9C'
+  CTA_BG: '#B87333'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Men's Grooming / Male-Focused
@@ -110,10 +177,10 @@ COMPOSITION (portrait-or-product layout):
 - {COMPOSITION_MODE_DESCRIPTION}
   • if portrait mode: photorealistic three-quarter portrait of {MODEL_DESCRIPTION}, positioned in left third, Rembrandt side-lighting from right at 70 degrees with no fill, preserved matte skin texture, visible grain and pores, serious confident expression
   • if product-hero mode: photorealistic {PRODUCT_HERO_VISUAL} centered, hard side-lighting from left at 70 degrees, deep shadow on right side of product, specular edge highlight
-- Text layout: headline "{HEADLINE}" in uppercase industrial sans-serif bold (Neue Haas Grotesk style), off-white #F5F2EC, positioned opposite to the subject
-- Supporting specs: three short lines "{SPEC_1} · {SPEC_2} · {SPEC_3}" in monospace font with dot separators, cool gray #8A8F9C
+- Text layout: headline "{HEADLINE}" in uppercase industrial sans-serif bold (Neue Haas Grotesk style), {TEXT_PRIMARY}, positioned opposite to the subject
+- Supporting specs: three short lines "{SPEC_1} · {SPEC_2} · {SPEC_3}" in monospace font with dot separators, {TEXT_MUTED}
 - Optional quote (portrait mode): italic "{QUOTE}" in small light serif, positioned near the model
-- Bottom: rectangular CTA button "{CTA_TEXT}" with charcoal fill and copper #B87333 border, white uppercase text
+- Bottom: rectangular CTA button "{CTA_TEXT}" with charcoal fill and copper {CTA_BG} border, white uppercase text
 - Bottom corner: discreet brand wordmark
 
 STYLE:

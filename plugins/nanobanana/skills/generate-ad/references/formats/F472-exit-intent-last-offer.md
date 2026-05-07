@@ -6,42 +6,109 @@ category: Retargeting & Remarketing
 subcategory: Exit Intent Recovery
 industry: multi
 ad_type: static
-angles: [urgencia, ultima-chance, recuperacao, fomo]
-funnel_stages: [bofu]
-audience_temp: [warm, hot]
+angles:
+- urgencia
+- ultima-chance
+- recuperacao
+- fomo
+funnel_stages:
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [recuperacao-carrinho, retargeting-site, conversao-direta, ultima-chamada]
-avoid_for: [cold-audience, premium-luxo, brand-awareness, b2b-enterprise]
-event_tags: [retargeting, cart-abandonment, last-chance]
-
+best_for:
+- recuperacao-carrinho
+- retargeting-site
+- conversao-direta
+- ultima-chamada
+avoid_for:
+- cold-audience
+- premium-luxo
+- brand-awareness
+- b2b-enterprise
+event_tags:
+- retargeting
+- cart-abandonment
+- last-chance
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — tom de urgência/ultimato viola diretrizes editoriais" }
-    - { id: taboola_feed_square,    reason: "Native — CTA agressivo e escassez são reprovados" }
-    - { id: taboola_midarticle,     reason: "Native — ultimato não combina com leitura passiva" }
-    - { id: yt_masthead,            reason: "16:9 não comporta hierarquia vertical do ultimato" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para headline + produto + CTA" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — estreito demais para selo de urgência" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res desktop — perde impacto da cor vermelha saturada" }
+  - id: taboola_feed_thumbnail
+    reason: Native — tom de urgência/ultimato viola diretrizes editoriais
+  - id: taboola_feed_square
+    reason: Native — CTA agressivo e escassez são reprovados
+  - id: taboola_midarticle
+    reason: Native — ultimato não combina com leitura passiva
+  - id: yt_masthead
+    reason: 16:9 não comporta hierarquia vertical do ultimato
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para headline + produto + CTA
+  - id: gdn_mobile_banner
+    reason: 320x50 — estreito demais para selo de urgência
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res desktop — perde impacto da cor vermelha saturada
+template_color_defaults:
+  BG_PRIMARY: '#1A1A2E'
+  BADGE_BG: '#E94560'
+  CTA_BG: '#E94560'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Exit Intent / Last Offer
@@ -102,12 +169,12 @@ Anúncio estático de última chance para visitantes que abandonaram o site/carr
 Create a high-impact Exit Intent / Last Offer retargeting ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: solid deep navy #1A1A2E with subtle 4% film grain overlay and light radial vignette 10% darker at edges, no banding
-- Top-center (12% height): rectangular badge in saturated red-pink #E94560 containing "{URGENCY_LABEL}" text in white Montserrat Black uppercase condensed, slight -2 degree rotation for energy
+- Background: {BG_PRIMARY} with subtle 4% film grain overlay and light radial vignette 10% darker at edges, no banding
+- Top-center (12% height): rectangular badge in {BADGE_BG} containing "{URGENCY_LABEL}" text in white Montserrat Black uppercase condensed, slight -2 degree rotation for energy
 - Just below badge: headline "{HEADLINE}" in white bold uppercase Montserrat, max 2 lines, solid flat white, tight tracking
 - Left-center (38% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, key light from top-left at 45 degrees hard lighting, subtle 2px white rim light on opposite edge to separate from dark background, drop shadow at 45 degrees 24px blur 40% opacity black
 - Right-center: short subheadline "{SUBHEADLINE}" in white Open Sans, max 3 lines, plus a compact benefit list with simple checkmark bullets in white
-- Bottom: full-width rectangular CTA button in red-pink #E94560 with white Montserrat Bold text "{CTA_TEXT}", clean flat color, no icons inside button
+- Bottom: full-width rectangular CTA button in {CTA_BG} with white Montserrat Bold text "{CTA_TEXT}", clean flat color, no icons inside button
 - Just below CTA: tiny reassurance line "{REASSURANCE_TEXT}" in light gray Open Sans
 
 STYLE:

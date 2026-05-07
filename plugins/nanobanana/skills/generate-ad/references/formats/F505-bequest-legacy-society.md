@@ -6,38 +6,104 @@ category: Nonprofit & Causes
 subcategory: Planned Giving & Legacy
 industry: multi
 ad_type: static
-angles: [legado, transcendencia, permanencia, identidade-moral, patrimonio-afetivo]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- legado
+- transcendencia
+- permanencia
+- identidade-moral
+- patrimonio-afetivo
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [planned-giving, legacy-society-enrollment, high-value-donor-warm, estate-planning-lead]
-avoid_for: [audience-cold, impulso-transacional, audiencia-18-35]
-event_tags: [international-legacy-month, year-end-giving, estate-planning-week]
-
+best_for:
+- planned-giving
+- legacy-society-enrollment
+- high-value-donor-warm
+- estate-planning-lead
+avoid_for:
+- audience-cold
+- impulso-transacional
+- audiencia-18-35
+event_tags:
+- international-legacy-month
+- year-end-giving
+- estate-planning-week
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumbnail", aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_midarticle,     name: "Taboola Mid-Article",    aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumbnail
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_midarticle
+    name: Taboola Mid-Article
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: ig_reels_cover,         reason: "Audiência 55+ consome menos Reels; ROI baixo" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para narrativa de legado" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — formato contemplativo precisa respiro visual" }
-    - { id: fb_right_column,        reason: "Low-res desktop inadequado para paleta sóbria" }
+  - id: ig_reels_cover
+    reason: Audiência 55+ consome menos Reels; ROI baixo
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para narrativa de legado
+  - id: gdn_mobile_banner
+    reason: 320x50 — formato contemplativo precisa respiro visual
+  - id: fb_right_column
+    reason: Low-res desktop inadequado para paleta sóbria
+template_color_defaults:
+  BG_PRIMARY: '#F4EFE6'
+  BG_SECONDARY: '#1F3A34'
+  TEXT_PRIMARY: '#C9A961'
+  TEXT_MUTED: '#2E1A0F'
+  CTA_BG: '#C9A961'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Bequest / Legacy Society
@@ -98,11 +164,11 @@ Create an elegant contemplative legacy society static ad in {ASPECT_RATIO} aspec
 
 COMPOSITION (horizontal layout):
 - Left 45% of frame: fine-art photograph of {LEGACY_SYMBOL_DESCRIPTION}, soft natural window light from the side in early morning, shallow depth of field, warm fill, desaturated 25 percent, no hard shadows
-- Background texture: subtle cream paper grain #F4EFE6 OR deep jade green #1F3A34 with muted vignette
-- Right 55%: headline "{HEADLINE}" in elegant serif typography (Playfair Display style), 2 to 4 lines, mixed case not uppercase, with key word "{EMPHASIS_WORD}" rendered in italic aged gold #C9A961
-- Horizontal thin gold line (1px) #C9A961 below headline spanning 60% of right column width
-- Below the gold line: subheadline "{SUBHEADLINE}" in serif regular, dark brown #2E1A0F, 1 to 2 lines
-- Lower right: outline CTA button with thin gold border #C9A961, transparent fill, dark brown text "{CTA_TEXT}" in sans-serif semibold with open tracking
+- Background texture: subtle cream paper grain {BG_PRIMARY} OR deep jade {BG_SECONDARY} with muted vignette
+- Right 55%: headline "{HEADLINE}" in elegant serif typography (Playfair Display style), 2 to 4 lines, mixed case not uppercase, with key word "{EMPHASIS_WORD}" rendered in italic aged {TEXT_PRIMARY}
+- Horizontal thin gold line (1px) {TEXT_PRIMARY} below headline spanning 60% of right column width
+- Below the gold line: subheadline "{SUBHEADLINE}" in serif regular, dark brown {TEXT_MUTED}, 1 to 2 lines
+- Lower right: outline CTA button with thin gold border {CTA_BG}, transparent fill, dark brown text "{CTA_TEXT}" in sans-serif semibold with open tracking
 - Top-left corner: small organization logo in dark brown, discreet
 
 STYLE:

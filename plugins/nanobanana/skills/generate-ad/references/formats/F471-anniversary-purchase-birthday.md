@@ -6,40 +6,105 @@ category: E-Commerce & DTC
 subcategory: Retargeting & Remarketing
 industry: multi
 ad_type: static
-angles: [celebracao, vinculo-emocional, reciprocidade, milestone]
-funnel_stages: [bofu, pos-venda]
-audience_temp: [warm, hot]
+angles:
+- celebracao
+- vinculo-emocional
+- reciprocidade
+- milestone
+funnel_stages:
+- bofu
+- pos-venda
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [fidelizacao, reativacao-anual, vinculo-marca, cupom-celebracao]
-avoid_for: [cold-audience, b2b-enterprise, funil-direto-aquisicao]
-event_tags: [aniversario-compra, milestone, 1-ano-cliente]
-
+best_for:
+- fidelizacao
+- reativacao-anual
+- vinculo-marca
+- cupom-celebracao
+avoid_for:
+- cold-audience
+- b2b-enterprise
+- funil-direto-aquisicao
+event_tags:
+- aniversario-compra
+- milestone
+- 1-ano-cliente
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — celebração pessoal fora de contexto editorial" }
-    - { id: taboola_midarticle,     reason: "Native — confetti e tom festivo quebram editorial" }
-    - { id: yt_masthead,            reason: "16:9 — composição depende do vertical com marco de tempo" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem altura para número do ano + produto + cupom" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — confetti e número perdem definição" }
+  - id: taboola_feed_thumbnail
+    reason: Native — celebração pessoal fora de contexto editorial
+  - id: taboola_midarticle
+    reason: Native — confetti e tom festivo quebram editorial
+  - id: yt_masthead
+    reason: 16:9 — composição depende do vertical com marco de tempo
+  - id: gdn_leaderboard
+    reason: 728x90 — sem altura para número do ano + produto + cupom
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — confetti e número perdem definição
+template_color_defaults:
+  BG_PRIMARY: '#D4AF37'
+  BG_SECONDARY: '#FCA5A5'
+  BG_SECONDARY_2: '#93C5FD'
+  TEXT_PRIMARY: '#1A1A2E'
+  ACCENT: '#D4AF37'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Anniversary / Purchase Birthday
@@ -102,9 +167,9 @@ Anúncio estático que celebra o aniversário de 1 ano (ou X anos) da primeira c
 Create a warm anniversary celebration ad in {ASPECT_RATIO} aspect ratio.
 
 COMPOSITION (horizontal layout, celebratory yet refined):
-- Background: pastel color {BACKGROUND_COLOR} with 3% subtle grain, soft organic confetti pieces (small paper shapes in gold #D4AF37, blush #FCA5A5, sky blue #93C5FD) scattered at 40% opacity varying sizes, optional soft wavy ribbon element in one corner
-- Top 8-18%: headline "{HEADLINE}" in Montserrat Bold uppercase tracked, navy #1A1A2E, centered
-- Middle-upper 18-50%: massive number "{MILESTONE_NUMBER}" in Playfair Display Bold display serif, gold #D4AF37, occupying 30% of image height, centered or slightly left, with subtle metallic foil specular on the digit edges
+- Background: pastel color {BACKGROUND_COLOR} with 3% subtle grain, soft organic confetti pieces (small paper shapes in {BG_PRIMARY}, blush {BG_SECONDARY}, sky {BG_SECONDARY_2}) scattered at 40% opacity varying sizes, optional soft wavy ribbon element in one corner
+- Top 8-18%: headline "{HEADLINE}" in Montserrat Bold uppercase tracked, {TEXT_PRIMARY}, centered
+- Middle-upper 18-50%: massive number "{MILESTONE_NUMBER}" in Playfair Display Bold display serif, {ACCENT}, occupying 30% of image height, centered or slightly left, with subtle metallic foil specular on the digit edges
 - Middle 50-68%: personal message "{PERSONAL_MESSAGE}" in Inter Regular graphite gray, max two lines, to the left; small photorealistic thumbnail of {PRODUCT_HERO_VISUAL} to the right with soft warm lighting at 30 degrees front-left, golden hour tint, drop shadow 45 degrees 15% opacity 30px blur
 - Lower 68-82%: celebration coupon block — rectangular accent-color panel with dashed white border reading "{COUPON_CODE}" in monospace bold + discount label "{COUPON_LABEL}"
 - Lower 82-92%: rectangular black CTA button with white bold text "{CTA_TEXT}"

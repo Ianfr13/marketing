@@ -6,40 +6,102 @@ category: E-Commerce & DTC
 subcategory: Retargeting & Remarketing
 industry: multi
 ad_type: static
-angles: [recomendacao, descoberta, cross-sell, retargeting]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- recomendacao
+- descoberta
+- cross-sell
+- retargeting
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: false
 generation_steps: 1
-best_for: [retargeting, cross-sell, aumento-ticket-medio, reengajamento]
-avoid_for: [premium-luxo, cold-audience, brand-awareness]
+best_for:
+- retargeting
+- cross-sell
+- aumento-ticket-medio
+- reengajamento
+avoid_for:
+- premium-luxo
+- cold-audience
+- brand-awareness
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — grade com múltiplos produtos viola padrão editorial" }
-    - { id: taboola_midarticle,     reason: "Native — parece template retail, não conteúdo" }
-    - { id: yt_masthead,            reason: "16:9 — grid de produtos não traduz em wide" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para 3+ thumbnails" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: gdn_leaderboard,        reason: "728x90 — grid precisa de altura" }
-    - { id: fb_right_column,        reason: "Low-res — thumbnails ficam ilegíveis" }
+  - id: taboola_feed_thumbnail
+    reason: Native — grade com múltiplos produtos viola padrão editorial
+  - id: taboola_midarticle
+    reason: Native — parece template retail, não conteúdo
+  - id: yt_masthead
+    reason: 16:9 — grid de produtos não traduz em wide
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para 3+ thumbnails
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: gdn_leaderboard
+    reason: 728x90 — grid precisa de altura
+  - id: fb_right_column
+    reason: Low-res — thumbnails ficam ilegíveis
+template_color_defaults:
+  BG_PRIMARY: '#F8F9FA'
+  TEXT_PRIMARY: '#1A1A2E'
+  BORDER: '#E5E7EB'
+  CTA_BG: '#E94560'
+  CTA_TEXT: '#FFFFFF'
+  BADGE_TEXT: '#000000'
 ---
 
 # Similar Items / You May Also Like
@@ -98,12 +160,12 @@ Anúncio estático de recomendação que exibe o produto recém-visualizado ao l
 Create a clean e-commerce "You may also like" recommendation ad in {ASPECT_RATIO} aspect ratio.
 
 COMPOSITION (horizontal grid layout):
-- Background: off-white #F8F9FA with subtle 2% paper grain texture
-- Top 15%: headline "{HEADLINE}" centered in navy #1A1A2E, Montserrat Bold uppercase, plus small gray subtitle "{SUBHEADLINE}" underneath
-- Middle 15-75%: curated grid of {GRID_COUNT} similar {PRODUCT_CATEGORY} products arranged as {GRID_LAYOUT}, each product on its own flat white tile with 1px #E5E7EB divider between tiles
+- Background: {BG_PRIMARY} with subtle 2% paper grain texture
+- Top 15%: headline "{HEADLINE}" centered in {TEXT_PRIMARY}, Montserrat Bold uppercase, plus small gray subtitle "{SUBHEADLINE}" underneath
+- Middle 15-75%: curated grid of {GRID_COUNT} similar {PRODUCT_CATEGORY} products arranged as {GRID_LAYOUT}, each product on its own flat white tile with 1px {BORDER} divider between tiles
 - Each product tile contains: photorealistic top-down or 3/4 shot of {PRODUCT_VARIANT_VISUAL}, centered in tile, soft 45 degree key light with diffused fill, individual drop shadow 45 degrees 20% opacity 12px blur, product name below in Open Sans SemiBold dark navy, price "{CURRENCY_SYMBOL}{PRICE}" below name in Inter Bold
 - Small corner badge on 1-2 of the tiles: circular or rectangular tag reading "{BADGE_TEXT}" in bright accent color
-- Bottom 75-90%: full-width rectangular CTA button in accent pink #E94560 with white bold text "{CTA_TEXT}", clean flat typography
+- Bottom 75-90%: full-width rectangular CTA button in accent {CTA_BG} with white bold text "{CTA_TEXT}", clean flat typography
 - Bottom 90-100%: supportive microcopy "{SUPPORT_LINE}" in gray italic
 
 STYLE:

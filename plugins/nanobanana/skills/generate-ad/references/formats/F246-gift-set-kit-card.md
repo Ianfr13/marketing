@@ -6,40 +6,106 @@ category: E-Commerce & DTC
 subcategory: Beauty, Fashion & Luxury — Gifting
 industry: multi
 ad_type: static
-angles: [gifting, bundle-value, seasonal, aov-lift]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- gifting
+- bundle-value
+- seasonal
+- aov-lift
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: false
 generation_steps: 1
-best_for: [conversao-direta, holiday-sales, aov-lift, bundle-offer, gifting]
-avoid_for: [cold-audience, b2b-enterprise, single-sku-launch]
-event_tags: [black-friday, natal, dia-das-maes, dia-dos-namorados, gifting-season]
-
+best_for:
+- conversao-direta
+- holiday-sales
+- aov-lift
+- bundle-offer
+- gifting
+avoid_for:
+- cold-audience
+- b2b-enterprise
+- single-sku-launch
+event_tags:
+- black-friday
+- natal
+- dia-das-maes
+- dia-dos-namorados
+- gifting-season
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_square, name: "Taboola Feed Square",    aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Thumbnail 16:9 — kit com múltiplos SKUs perde leitura" }
-    - { id: yt_masthead,            reason: "Wide 16:9 — composição vertical do kit quebra" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para múltiplos produtos" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: gdn_leaderboard,        reason: "728x90 — estreito demais para kit" }
-    - { id: fb_right_column,        reason: "Low-res desktop — perde detalhe da embalagem premium" }
+  - id: taboola_feed_thumbnail
+    reason: Thumbnail 16:9 — kit com múltiplos SKUs perde leitura
+  - id: yt_masthead
+    reason: Wide 16:9 — composição vertical do kit quebra
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para múltiplos produtos
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: gdn_leaderboard
+    reason: 728x90 — estreito demais para kit
+  - id: fb_right_column
+    reason: Low-res desktop — perde detalhe da embalagem premium
+template_color_defaults:
+  BADGE_BG: '#1A1A1A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Gift Set / Kit Card
@@ -101,8 +167,8 @@ Create an editorial Gift Set / Kit Card ad in {ASPECT_RATIO} aspect ratio for {P
 
 COMPOSITION (horizontal layout):
 - Background: warm solid color {BACKGROUND_COLOR} with subtle 3% fine grain and gentle radial vignette (10% darker at edges)
-- Top-center: small tag "{KIT_TAG}" in uppercase, wide letter-spacing, charcoal #1A1A1A on transparent
-- Below tag: serif title "{HEADLINE}" in Playfair Display bold style, max 2 lines, charcoal #1A1A1A, centered
+- Top-center: small tag "{KIT_TAG}" in uppercase, wide letter-spacing, charcoal {BADGE_BG} on transparent
+- Below tag: serif title "{HEADLINE}" in Playfair Display bold style, max 2 lines, charcoal {BADGE_BG}, centered
 - Center stage (55% of canvas): photorealistic hero arrangement of {KIT_VISUAL} — a premium opened gift box with {NUMBER_OF_ITEMS} products arranged in front, clean staging, matte gold foil branding on the box, soft satin ribbon in {RIBBON_COLOR} draped across one corner
 - Lighting: soft key light from top-right at 45 degrees, gentle specular highlights on foil and glass, unified soft drop shadow beneath the whole arrangement at 45 degrees with 25% opacity and 30px blur
 - Right-center (or bottom-right): value stack — "Valor total {CURRENCY_SYMBOL}{TOTAL_VALUE}" struck through in muted gray, below it "{CURRENCY_SYMBOL}{KIT_PRICE}" in bold condensed typography

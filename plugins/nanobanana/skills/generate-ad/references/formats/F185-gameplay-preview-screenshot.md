@@ -6,41 +6,106 @@ category: Mobile Apps & Games
 subcategory: Game Install & Experience Preview
 industry: tech
 ad_type: static
-angles: [preview, experiencia-real, curiosidade, imersao]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- preview
+- experiencia-real
+- curiosidade
+- imersao
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [game-install, app-discovery, experience-preview, gen-z-appeal]
-avoid_for: [b2b-serious, premium-luxo, cold-audience-old-demo]
-event_tags: [game-launch, event-season, tournament-push, trending]
-
+best_for:
+- game-install
+- app-discovery
+- experience-preview
+- gen-z-appeal
+avoid_for:
+- b2b-serious
+- premium-luxo
+- cold-audience-old-demo
+event_tags:
+- game-launch
+- event-season
+- tournament-push
+- trending
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal }
-  "9:16": { pixels: "1080x1920", layout: vertical, recommended: true }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+    recommended: true
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350" }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920", recommended: true }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+    recommended: true
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — screenshot de game viola editorial" }
-    - { id: taboola_feed_square,    reason: "Native — CTA de install é reprovado" }
-    - { id: taboola_midarticle,     reason: "Native — game art é ad-like" }
-    - { id: gdn_leaderboard,        reason: "728x90 — UI de game ilegível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: gdn_large_mobile,       reason: "320x100 — espaço insuficiente" }
-    - { id: fb_right_column,        reason: "Low-res — detalhes de gameplay perdem" }
+  - id: taboola_feed_thumbnail
+    reason: Native — screenshot de game viola editorial
+  - id: taboola_feed_square
+    reason: Native — CTA de install é reprovado
+  - id: taboola_midarticle
+    reason: Native — game art é ad-like
+  - id: gdn_leaderboard
+    reason: 728x90 — UI de game ilegível
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: gdn_large_mobile
+    reason: 320x100 — espaço insuficiente
+  - id: fb_right_column
+    reason: Low-res — detalhes de gameplay perdem
+template_color_defaults:
+  BORDER: '#FFFFFF'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Gameplay Preview Screenshot
@@ -104,7 +169,7 @@ COMPOSITION (gameplay-dominant layout):
 - Full-bleed background: photorealistic or stylized in-game scene of "{GAMEPLAY_SCENE_DESC}", dramatic cinematic lighting, {GAME_UNIVERSE_PALETTE}, rich detail, mid-action frame capturing a dynamic moment with particles/dust/energy trails
 - Top-left corner (0-20% width): mini HUD with health bar and XP bar in {HUD_STYLE} style, semi-transparent dark overlay for legibility
 - Top-right corner: small pill "JOGUE GRÁTIS" in bold white uppercase on dark transparent background, plus small game logo wordmark "{GAME_NAME}"
-- Lower third (68-85%): headline "{HEADLINE}" in bold display font 56pt, white #FFFFFF with 4px black stroke for legibility, max 8 words, centered
+- Lower third (68-85%): headline "{HEADLINE}" in bold display font 56pt, {BORDER} with 4px black stroke for legibility, max 8 words, centered
 - 86-94%: solid CTA pill "{CTA_TEXT}" in {CTA_COLOR} with white bold uppercase text, subtle 2px dark border
 - 95-100%: two rectangular placeholders for App Store and Google Play badges, side by side
 

@@ -6,42 +6,113 @@ category: E-Commerce & DTC
 subcategory: Launch & Newness
 industry: multi
 ad_type: static
-angles: [novidade, launch, exclusividade, fomo, curiosity]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm, hot]
+angles:
+- novidade
+- launch
+- exclusividade
+- fomo
+- curiosity
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
+- hot
 complexity: 2
 text_heavy: false
 generation_steps: 1
-best_for: [brand-awareness, launch, retargeting-existing-customers, early-adopter]
-avoid_for: [b2b-enterprise, commodity-product, cold-audience-unknown-brand]
-event_tags: [launch, new-drop, seasonal, collection-debut]
-
+best_for:
+- brand-awareness
+- launch
+- retargeting-existing-customers
+- early-adopter
+avoid_for:
+- b2b-enterprise
+- commodity-product
+- cold-audience-unknown-brand
+event_tags:
+- launch
+- new-drop
+- seasonal
+- collection-debut
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — selo NOVIDADE agressivo não se enquadra em editorial" }
-    - { id: taboola_feed_square,    reason: "Native — tom de lançamento parece promocional" }
-    - { id: taboola_midarticle,     reason: "Native — hierarquia de drop fora do contexto editorial" }
-    - { id: yt_masthead,            reason: "16:9 — composição vertical do drop card não traduz para wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — selo e produto ilegíveis" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para hierarquia de novo lançamento" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res desktop — selo NOVO perde impacto" }
+  - id: taboola_feed_thumbnail
+    reason: Native — selo NOVIDADE agressivo não se enquadra em editorial
+  - id: taboola_feed_square
+    reason: Native — tom de lançamento parece promocional
+  - id: taboola_midarticle
+    reason: Native — hierarquia de drop fora do contexto editorial
+  - id: yt_masthead
+    reason: 16:9 — composição vertical do drop card não traduz para wide
+  - id: gdn_leaderboard
+    reason: 728x90 — selo e produto ilegíveis
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para hierarquia de novo lançamento
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res desktop — selo NOVO perde impacto
+template_color_defaults:
+  BG_PRIMARY: '#0A0A0A'
+  BG_SECONDARY: '#2E1065'
+  BADGE_BG: '#FACC15'
+  BADGE_TEXT: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # New Arrival / Fresh Drop Card
@@ -105,8 +176,8 @@ Anúncio estático que anuncia lançamento de produto novo com hierarquia visual
 Create a premium New Arrival Drop Card ad in {ASPECT_RATIO} aspect ratio for the new {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: dramatic vertical gradient from deep black #0A0A0A at top to deep purple #2E1065 at bottom, with 5% film grain, soft radial halo glow behind the product in accent color ({ACCENT_COLOR})
-- Top-left corner: prominent badge "{DROP_LABEL}" (e.g., "NOVO", "JUST DROPPED", "LANÇAMENTO") in Montserrat Black condensed uppercase, colored background ({BADGE_COLOR}, default yellow #FACC15) with black text, rotated -8 degrees, tangible card-like appearance with subtle shadow
+- Background: dramatic vertical gradient from {BG_PRIMARY} at top to {BG_SECONDARY} at bottom, with 5% film grain, soft radial halo glow behind the product in accent color ({ACCENT_COLOR})
+- Top-left corner: prominent badge "{DROP_LABEL}" (e.g., "NOVO", "JUST DROPPED", "LANÇAMENTO") in Montserrat Black condensed uppercase, colored background ({BADGE_COLOR}, default {BADGE_BG}) with {BADGE_TEXT} text, rotated -8 degrees, tangible card-like appearance with subtle shadow
 - Center-right (45-50% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, editorial lighting with hard key light from top at 30 degrees creating strong silhouette, subtle rim light on the opposite side, vivid specular highlights on packaging, premium drop shadow beneath at 45 degrees 50% opacity 30px blur for drama
 - Upper-right or lower-center: product name headline "{PRODUCT_NAME}" in Playfair Display Bold serif or Montserrat Bold (choose by {STYLE_VARIANT}), large, white text with refined letter-spacing, 1-2 lines maximum
 - Just below product name: supporting text "{SUB_TEXT}" in Inter Medium light gray or white at 70% opacity

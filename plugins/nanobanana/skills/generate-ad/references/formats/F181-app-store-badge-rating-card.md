@@ -6,41 +6,105 @@ category: Mobile Apps & Games
 subcategory: App Install & Rating Showcase
 industry: tech
 ad_type: static
-angles: [prova-social, rating-autoridade, app-install, legitimidade]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- prova-social
+- rating-autoridade
+- app-install
+- legitimidade
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: false
 generation_steps: 1
-best_for: [app-install, social-proof, rating-transfer, mobile-first]
-avoid_for: [desktop-only-saas, b2b-enterprise, premium-luxo-sem-rating]
-event_tags: [app-launch, rating-milestone, featured-by-apple]
-
+best_for:
+- app-install
+- social-proof
+- rating-transfer
+- mobile-first
+avoid_for:
+- desktop-only-saas
+- b2b-enterprise
+- premium-luxo-sem-rating
+event_tags:
+- app-launch
+- rating-milestone
+- featured-by-apple
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical, recommended: true }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+    recommended: true
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920", recommended: true }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+    recommended: true
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — logos App Store/Google Play em ad violam editorial" }
-    - { id: taboola_feed_square,    reason: "Native — CTA de download é reprovado" }
-    - { id: taboola_midarticle,     reason: "Native — rating stars parecem overpromo" }
-    - { id: yt_masthead,            reason: "Formato 16:9 — layout vertical do app ícone+rating não funciona" }
-    - { id: gdn_leaderboard,        reason: "728x90 — ícone + rating + CTA não cabem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: gdn_large_mobile,       reason: "320x100 — espaço insuficiente pra ícone + rating" }
-    - { id: fb_right_column,        reason: "Low-res — detalhes do ícone perdem" }
+  - id: taboola_feed_thumbnail
+    reason: Native — logos App Store/Google Play em ad violam editorial
+  - id: taboola_feed_square
+    reason: Native — CTA de download é reprovado
+  - id: taboola_midarticle
+    reason: Native — rating stars parecem overpromo
+  - id: yt_masthead
+    reason: Formato 16:9 — layout vertical do app ícone+rating não funciona
+  - id: gdn_leaderboard
+    reason: 728x90 — ícone + rating + CTA não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: gdn_large_mobile
+    reason: 320x100 — espaço insuficiente pra ícone + rating
+  - id: fb_right_column
+    reason: Low-res — detalhes do ícone perdem
+template_color_defaults:
+  ACCENT: '#FBBF24'
+  TEXT_MUTED: '#94A3B8'
 ---
 
 # App Store Badge / Rating Card
@@ -106,8 +170,8 @@ COMPOSITION (icon-dominant layout):
 - Background: {BG_COLOR} with subtle radial gradient centered (lighter at center), 3% film grain, no banding
 - Top (6-16%): app name "{APP_NAME}" in Inter Medium 32pt + small tagline "{APP_TAGLINE}" below in Inter Regular 18pt, centered, color {TEXT_COLOR}
 - Center (18-52%): photorealistic app icon render of "{APP_ICON_DESC}", iOS squircle shape (22.37% corner radius), 400px size, soft floating drop shadow at 90 degrees, 15% opacity, 40px blur, no harsh light
-- 56-66%: massive rating number "{RATING_VALUE}" in Inter Bold 120pt, color {TEXT_COLOR}, centered, with five solid gold #FBBF24 star icons to its right, star icons clean vector flat style
-- 68-74%: review counter "{REVIEWS_COUNT} reviews" in Inter Medium 20pt, muted gray #94A3B8, centered
+- 56-66%: massive rating number "{RATING_VALUE}" in Inter Bold 120pt, color {TEXT_COLOR}, centered, with five {ACCENT} star icons to its right, star icons clean vector flat style
+- 68-74%: review counter "{REVIEWS_COUNT} reviews" in Inter Medium 20pt, {TEXT_MUTED}, centered
 - 74-82%: short headline "{HEADLINE}" in Inter Bold 28pt, max 6 words, centered
 - 84-93%: two badge placeholders side by side with 24px gap, each styled as a dark rounded rectangle (170px x 56px) with subtle text "App Store" on left and "Google Play" on right — placeholder only, will be replaced in post-production with official SVG badges
 - 94-100%: small text "{AVAILABILITY}" centered in muted gray

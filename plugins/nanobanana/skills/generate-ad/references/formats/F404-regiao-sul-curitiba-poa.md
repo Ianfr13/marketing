@@ -6,41 +6,111 @@ category: Brasil & LATAM
 subcategory: Geo-Targeting Regional
 industry: multi
 ad_type: static
-angles: [geo-targeting, pertencimento-local, sobriedade-visual, prova-local]
-funnel_stages: [tofu, mofu, bofu]
-audience_temp: [cold, warm]
+angles:
+- geo-targeting
+- pertencimento-local
+- sobriedade-visual
+- prova-local
+funnel_stages:
+- tofu
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [geo-campanha, sul-targeting, performance-regional, publico-exigente]
-avoid_for: [campanha-nacional-genérica, audiencia-fora-sul, tom-coloquial-exagerado]
-event_tags: [inverno-sul, festa-da-uva, semana-farroupilha]
-
+best_for:
+- geo-campanha
+- sul-targeting
+- performance-regional
+- publico-exigente
+avoid_for:
+- campanha-nacional-genérica
+- audiencia-fora-sul
+- tom-coloquial-exagerado
+event_tags:
+- inverno-sul
+- festa-da-uva
+- semana-farroupilha
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumb",   aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumb
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: taboola_feed_square,    reason: "1:1 Taboola — paisagem de serra pede wide" }
-    - { id: taboola_midarticle,     reason: "Conflita com native" }
-    - { id: gdn_leaderboard,        reason: "728x90 — elementos de pinhão/serra ilegíveis" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — insuficiente" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res" }
+  - id: taboola_feed_square
+    reason: 1:1 Taboola — paisagem de serra pede wide
+  - id: taboola_midarticle
+    reason: Conflita com native
+  - id: gdn_leaderboard
+    reason: 728x90 — elementos de pinhão/serra ilegíveis
+  - id: gdn_mobile_banner
+    reason: 320x50 — insuficiente
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res
+template_color_defaults:
+  BG_PRIMARY: '#1F3B2E'
+  TEXT_PRIMARY: '#F4F4F0'
+  BADGE_BG: '#A02C2C'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Regiao Sul / Curitiba-POA
@@ -101,12 +171,12 @@ Estático com geo-targeting para o Sul (PR, SC, RS) — Curitiba, Porto Alegre, 
 Create a Southern-Brazil geo-targeted ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME} focused on {CITY_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: deep pine-green #1F3B2E flat color with subtle 8% noise, lower third has faint silhouette of araucaria pine trees or {CITY_LANDMARK}, very low contrast dark silhouette, light cool morning mist gradient at horizon line
-- Top (20% height): headline "{HEADLINE_REGIONAL}" in broken-white #F4F4F0 grotesque sans-serif bold (Archivo Black / Söhne style), solid flat, sober editorial weight, no decoration
+- Background: deep pine-{BG_PRIMARY} flat color with subtle 8% noise, lower third has faint silhouette of araucaria pine trees or {CITY_LANDMARK}, very low contrast dark silhouette, light cool morning mist gradient at horizon line
+- Top (20% height): headline "{HEADLINE_REGIONAL}" in broken-{TEXT_PRIMARY} grotesque sans-serif bold (Archivo Black / Söhne style), solid flat, sober editorial weight, no decoration
 - Center-left (35% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft cool key light from top-left at 45 degrees (6500K cool), subtle specular highlight, drop shadow at 45 degrees angle 24px soft blur 30% opacity, product upright with minimal tilt
-- Top-right corner: rectangular (not circular) red-pinhão badge #A02C2C with cream bold text "{REGION_BADGE}" (e.g. "SUL" / "RS" / "PR")
+- Top-right corner: rectangular (not circular) red-pinhão badge {BADGE_BG} with cream bold text "{REGION_BADGE}" (e.g. "SUL" / "RS" / "PR")
 - Mid-frame horizontal: thin 2px cream line dividing headline from product area (editorial note style)
-- Bottom center: solid black rectangular CTA button with cream bold text "{CTA_TEXT}"
+- Bottom center: solid {CTA_BG} rectangular CTA button with cream bold text "{CTA_TEXT}"
 - Bottom micro-text: "{LOCAL_PROOF}" (e.g. "+ 2.100 clientes em Porto Alegre e Curitiba") in cream Inter SemiBold
 
 STYLE:

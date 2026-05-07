@@ -6,39 +6,109 @@ category: Lead Generation & Interactive
 subcategory: AI-Personalized Recommendation
 industry: multi
 ad_type: static
-angles: [personalizacao-magica, novidade-ia, reducao-de-escolha, autoridade-tech, auto-diagnostico]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- personalizacao-magica
+- novidade-ia
+- reducao-de-escolha
+- autoridade-tech
+- auto-diagnostico
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen-qualificado, ecom-personalizado, saas-ai, high-spl-categories, cold-to-warm]
-avoid_for: [audiencia-tech-averse-idosa, produto-muito-simples, commodity]
-event_tags: [ai-launch, product-launch, tech-campaign, personalization-week]
-
+best_for:
+- lead-gen-qualificado
+- ecom-personalizado
+- saas-ai
+- high-spl-categories
+- cold-to-warm
+avoid_for:
+- audiencia-tech-averse-idosa
+- produto-muito-simples
+- commodity
+event_tags:
+- ai-launch
+- product-launch
+- tech-campaign
+- personalization-week
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — UI de chat/IA parece clickbait editorial" }
-    - { id: taboola_midarticle,     reason: "Native — formato fora do contexto" }
-    - { id: yt_masthead,            reason: "Formato 16:9 incompatível com chat vertical" }
-    - { id: gdn_leaderboard,        reason: "728x90 — chat + recommendations não cabe" }
-    - { id: gdn_mobile_banner,      reason: "320x50 inviável" }
-    - { id: fb_right_column,        reason: "Low-res desktop compromete leitura da UI" }
+  - id: taboola_feed_thumbnail
+    reason: Native — UI de chat/IA parece clickbait editorial
+  - id: taboola_midarticle
+    reason: Native — formato fora do contexto
+  - id: yt_masthead
+    reason: Formato 16:9 incompatível com chat vertical
+  - id: gdn_leaderboard
+    reason: 728x90 — chat + recommendations não cabe
+  - id: gdn_mobile_banner
+    reason: 320x50 inviável
+  - id: fb_right_column
+    reason: Low-res desktop compromete leitura da UI
+template_color_defaults:
+  BG_PRIMARY: '#1E1B4B'
+  BG_SECONDARY: '#312E81'
+  BADGE_TEXT: '#FFFFFF'
+  ACCENT: '#8B5CF6'
+  ACCENT_2: '#3B82F6'
+  ACCENT_3: '#A78BFA'
+  BORDER: '#FFFFFF'
+  CTA_BG: '#8B5CF6'
+  CTA_TEXT: '#3B82F6'
 ---
 
 # AI-Powered / Smart Recommendation
@@ -102,14 +172,14 @@ Anúncio estático que simula interface de IA com recomendação personalizada �
 Create a futuristic AI-powered recommendation interface static ad in {ASPECT_RATIO} aspect ratio for "{AI_TOOL_NAME}".
 
 COMPOSITION (horizontal layout):
-- Background: deep gradient from indigo #1E1B4B at top to violet #312E81 at bottom, with very subtle 3% opacity star-point or particle pattern (cosmic-tech feel)
-- Top (5-12%): small black rounded "AI" badge with white bold text and a small white sparkle icon, plus brand logo beside it
-- Upper-middle (15-45%): chat bubble in gradient violet to blue (#8B5CF6 to #3B82F6) with soft outer glow (6px blur, violet #A78BFA at 40% opacity), containing conversational text "{AI_RESPONSE_TEXT}" in white medium sans-serif (Inter Medium style), mixed case lowercase-friendly
-- Middle-lower (45-78%): row of 3 product recommendation cards in white #FFFFFF with thin light gray border, 12px rounded corners, each containing:
+- Background: deep gradient from {BG_PRIMARY} at top to {BG_SECONDARY} at bottom, with very subtle 3% opacity star-point or particle pattern (cosmic-tech feel)
+- Top (5-12%): small black rounded "AI" badge with {BADGE_TEXT} bold text and a small white sparkle icon, plus brand logo beside it
+- Upper-middle (15-45%): chat bubble in gradient violet to blue ({ACCENT} to {ACCENT_2}) with soft outer glow (6px blur, {ACCENT_3} at 40% opacity), containing conversational text "{AI_RESPONSE_TEXT}" in white medium sans-serif (Inter Medium style), mixed case lowercase-friendly
+- Middle-lower (45-78%): row of 3 product recommendation cards in {BORDER} with thin light gray border, 12px rounded corners, each containing:
   - Top: product thumbnail photo
   - Middle: product name "{PRODUCT_NAME_1}" / "{PRODUCT_NAME_2}" / "{PRODUCT_NAME_3}" in dark gray bold
   - Bottom: italic reason "{REASON_1}" / "{REASON_2}" / "{REASON_3}" in light gray regular, 1 line
-- Bottom (82-92%): rectangular CTA button solid violet-blue gradient (#8B5CF6 to #3B82F6) with white bold uppercase text "{CTA_TEXT}"
+- Bottom (82-92%): rectangular CTA button solid violet-blue gradient ({CTA_BG} to {CTA_TEXT}) with white bold uppercase text "{CTA_TEXT}"
 - Bottom-right micro-copy: "{MICROCOPY}" in white regular small text (e.g. "*recomendacao gerada em 5s")
 
 STYLE:

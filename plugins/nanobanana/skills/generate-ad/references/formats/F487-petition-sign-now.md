@@ -6,42 +6,110 @@ category: Nonprofit & Social Impact
 subcategory: Advocacy / Petition
 industry: multi
 ad_type: static
-angles: [mobilizacao, justica, voz-coletiva, acao-civica]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- mobilizacao
+- justica
+- voz-coletiva
+- acao-civica
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [advocacy, mobilization, signature-collection, policy-change]
-avoid_for: [ecom-produto, b2b-enterprise, conversao-direta-venda]
-event_tags: [advocacy-campaign, policy-push, mobilization]
-
+best_for:
+- advocacy
+- mobilization
+- signature-collection
+- policy-change
+avoid_for:
+- ecom-produto
+- b2b-enterprise
+- conversao-direta-venda
+event_tags:
+- advocacy-campaign
+- policy-push
+- mobilization
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — advocacy tem restrições editoriais em native" }
-    - { id: taboola_feed_square,    reason: "Native — CTA ativista viola diretrizes editoriais" }
-    - { id: taboola_midarticle,     reason: "Native — petição interrompe leitura indevidamente" }
-    - { id: yt_masthead,            reason: "16:9 perde verticalidade de assinatura acumulada" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para demanda + contador + CTA" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — estreito" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: yt_shorts_cover,        reason: "Petição exige leitura da demanda > 3s" }
-    - { id: fb_right_column,        reason: "Categoria Social Issues pode ser restrita em desktop right column" }
+  - id: taboola_feed_thumbnail
+    reason: Native — advocacy tem restrições editoriais em native
+  - id: taboola_feed_square
+    reason: Native — CTA ativista viola diretrizes editoriais
+  - id: taboola_midarticle
+    reason: Native — petição interrompe leitura indevidamente
+  - id: yt_masthead
+    reason: 16:9 perde verticalidade de assinatura acumulada
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para demanda + contador + CTA
+  - id: gdn_mobile_banner
+    reason: 320x50 — estreito
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: yt_shorts_cover
+    reason: Petição exige leitura da demanda > 3s
+  - id: fb_right_column
+    reason: Categoria Social Issues pode ser restrita em desktop right column
+template_color_defaults:
+  BG_PRIMARY: '#DC2626'
+  BG_SECONDARY: '#1D4ED8'
+  BG_SECONDARY_2: '#0A0A0A'
+  ACCENT: '#FFFFFF'
+  BG_PRIMARY_2: '#FBBF24'
+  CTA_BG: '#FBBF24'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Petition / Sign Now
@@ -101,12 +169,12 @@ Anúncio estático que mobiliza assinaturas para uma petição/demanda — apres
 Create a Petition / Sign Now advocacy ad in {ASPECT_RATIO} aspect ratio for {ORGANIZATION_NAME}.
 
 COMPOSITION (vertical-centered layout):
-- Background: solid saturated {CAUSE_COLOR} (protest red #DC2626, flag blue #1D4ED8, or deep black #0A0A0A) with subtle 4% opacity aged-paper texture overlay and 3% film grain for analog civic feel, no banding
+- Background: solid saturated {CAUSE_COLOR} (protest {BG_PRIMARY}, flag {BG_SECONDARY}, or {BG_SECONDARY_2}) with subtle 4% opacity aged-paper texture overlay and 3% film grain for analog civic feel, no banding
 - Top area (8-15%): narrow banner with uppercase label "PETIÇÃO ABERTA" in Inter SemiBold white with wide letter tracking, slight underline accent
-- Center-upper (20-50%): large petition demand "{DEMAND_HEADLINE}" in Montserrat Black condensed or Anton Display typography, uppercase, solid flat white #FFFFFF, 2-3 lines, strong rhythmic typography
-- Center-middle (52-68%): signature counter "{SIGNATURE_COUNT} JÁ ASSINARAM" in bold monospace numerals (yellow #FBBF24 or white), flanked by a thin horizontal progress bar showing {PROGRESS_PERCENT}% filled toward the goal, light-gray track with yellow fill
+- Center-upper (20-50%): large petition demand "{DEMAND_HEADLINE}" in Montserrat Black condensed or Anton Display typography, uppercase, solid flat {ACCENT}, 2-3 lines, strong rhythmic typography
+- Center-middle (52-68%): signature counter "{SIGNATURE_COUNT} JÁ ASSINARAM" in bold monospace numerals ({BG_PRIMARY_2} or white), flanked by a thin horizontal progress bar showing {PROGRESS_PERCENT}% filled toward the goal, light-gray track with yellow fill
 - Center-lower (70-80%): urgency/goal line "Meta: {GOAL_NUMBER} até {DEADLINE}" in Inter Regular 18-22pt white
-- Bottom (82-92%): full-width rectangular CTA button in solid yellow #FBBF24 with bold dark text "{CTA_TEXT}" in Inter SemiBold, clean typography only, no icons inside button
+- Bottom (82-92%): full-width rectangular CTA button in {CTA_BG} with bold dark text "{CTA_TEXT}" in Inter SemiBold, clean typography only, no icons inside button
 - Tiny footer: "{ORGANIZATION_NAME}" + "em parceria com {PARTNERS}" in small white at 80% opacity
 
 STYLE:

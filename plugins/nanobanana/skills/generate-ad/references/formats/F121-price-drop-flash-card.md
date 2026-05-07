@@ -6,42 +6,114 @@ category: E-Commerce & DTC
 subcategory: Promo & Liquidation
 industry: multi
 ad_type: static
-angles: [urgencia, conversao, ancoragem-preco, liquidacao]
-funnel_stages: [bofu]
-audience_temp: [warm, hot]
+angles:
+- urgencia
+- conversao
+- ancoragem-preco
+- liquidacao
+funnel_stages:
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, liquidacao, match-concorrente, retargeting, flash-sale]
-avoid_for: [premium-luxo, b2b-enterprise, cold-audience, brand-awareness]
-event_tags: [black-friday, cyber-monday, flash-sale, liquidation]
-
+best_for:
+- conversao-direta
+- liquidacao
+- match-concorrente
+- retargeting
+- flash-sale
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- cold-audience
+- brand-awareness
+event_tags:
+- black-friday
+- cyber-monday
+- flash-sale
+- liquidation
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — visual agressivo viola diretrizes editoriais" }
-    - { id: taboola_feed_square,    reason: "Native — CTA de botão na imagem é reprovado" }
-    - { id: taboola_midarticle,     reason: "Native — preço riscado parece retail, não native content" }
-    - { id: yt_masthead,            reason: "Formato 16:9 — preço não ancora em wide, usar F125" }
-    - { id: gdn_leaderboard,        reason: "728x90 — estreito demais para hierarquia do formato" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para preço+produto+CTA" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res desktop — perde impacto dos pixels do preço" }
+  - id: taboola_feed_thumbnail
+    reason: Native — visual agressivo viola diretrizes editoriais
+  - id: taboola_feed_square
+    reason: Native — CTA de botão na imagem é reprovado
+  - id: taboola_midarticle
+    reason: Native — preço riscado parece retail, não native content
+  - id: yt_masthead
+    reason: Formato 16:9 — preço não ancora em wide, usar F125
+  - id: gdn_leaderboard
+    reason: 728x90 — estreito demais para hierarquia do formato
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para preço+produto+CTA
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res desktop — perde impacto dos pixels do preço
+template_color_defaults:
+  BG_PRIMARY: '#E63946'
+  BG_SECONDARY: '#FF6B35'
+  HIGHLIGHT_BURST: '#FFD60A'
+  TEXT_MUTED: '#9CA3AF'
+  BADGE_TEXT: '#FFFFFF'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Price-Drop Flash Card
@@ -102,13 +174,13 @@ Anúncio estático de redução de preço — preço antigo riscado, preço novo
 Create a high-impact Price-Drop Flash Card ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: saturated gradient from deep red #E63946 to bright orange #FF6B35, with subtle 5% film grain texture overlay, no banding
+- Background: saturated gradient from {BG_PRIMARY} to {BG_SECONDARY}, with subtle 5% film grain texture overlay, no banding
 - Left-center (40% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, studio lighting with hard key light from top-left at 45 degrees, subtle specular highlights on surface, drop shadow beneath at 45 degrees with 30% opacity soft blur, product rotated 15 degrees on Y-axis for dynamism
-- Right-center: massive new price "{CURRENCY_SYMBOL}{NEW_PRICE}" in white ultra-bold condensed sans-serif (Impact / Anton style), occupying 35% of image height, solid flat color typography, zero shadow on the text itself, bright yellow #FFD60A rectangular burst behind the price with 20px margin from edges
-- Just above new price: old price "{CURRENCY_SYMBOL}{OLD_PRICE}" in medium gray #9CA3AF, 40% smaller than new price, single diagonal strike-through line
-- Top-right corner: circular red badge with white bold text "-{DISCOUNT_PERCENT}% OFF", rotated -8 degrees for energy, fully contained within safe area
+- Right-center: massive new price "{CURRENCY_SYMBOL}{NEW_PRICE}" in white ultra-bold condensed sans-serif (Impact / Anton style), occupying 35% of image height, solid flat color typography, zero shadow on the text itself, {HIGHLIGHT_BURST} rectangular burst behind the price with 20px margin from edges
+- Just above new price: old price "{CURRENCY_SYMBOL}{OLD_PRICE}" in {TEXT_MUTED}, 40% smaller than new price, single diagonal strike-through line
+- Top-right corner: circular red badge with {BADGE_TEXT} bold text "-{DISCOUNT_PERCENT}% OFF", rotated -8 degrees for energy, fully contained within safe area
 - Top-left: headline "{HEADLINE}" in white bold uppercase, max 2 lines, Montserrat Bold style, solid flat white
-- Bottom center: black rectangular CTA button with white bold text "{CTA_TEXT}", clean typography only, no icon inside button
+- Bottom center: {CTA_BG} rectangular CTA button with white bold text "{CTA_TEXT}", clean typography only, no icon inside button
 - Optional bottom strip: thin black bar with bright yellow text "{SCARCITY_TAG}"
 
 STYLE:

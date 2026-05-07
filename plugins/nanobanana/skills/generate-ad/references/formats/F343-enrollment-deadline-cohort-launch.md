@@ -6,42 +6,111 @@ category: Educação
 subcategory: EdTech, Courses & Coaching
 industry: education
 ad_type: static
-angles: [urgencia, deadline, fomo, cohort-based]
-funnel_stages: [bofu]
-audience_temp: [warm, hot]
+angles:
+- urgencia
+- deadline
+- fomo
+- cohort-based
+funnel_stages:
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, launch, deadline-day, retargeting-hot]
-avoid_for: [evergreen-sempre-aberto, cold-audience, tofu-awareness]
-event_tags: [launch, cohort-close, deadline-day, black-friday, last-chance]
-
+best_for:
+- conversao-direta
+- launch
+- deadline-day
+- retargeting-hot
+avoid_for:
+- evergreen-sempre-aberto
+- cold-audience
+- tofu-awareness
+event_tags:
+- launch
+- cohort-close
+- deadline-day
+- black-friday
+- last-chance
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — countdown/deadline agressivo viola diretrizes editoriais" }
-    - { id: taboola_feed_square,    reason: "Native — urgência hard não combina com ambiente native" }
-    - { id: taboola_midarticle,     reason: "Native — deadline gritado parece anúncio retail" }
-    - { id: yt_masthead,            reason: "16:9 — countdown vertical não escala" }
-    - { id: gdn_leaderboard,        reason: "728x90 — countdown + CTA ilegíveis em slim" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — countdown ilegível" }
+  - id: taboola_feed_thumbnail
+    reason: Native — countdown/deadline agressivo viola diretrizes editoriais
+  - id: taboola_feed_square
+    reason: Native — urgência hard não combina com ambiente native
+  - id: taboola_midarticle
+    reason: Native — deadline gritado parece anúncio retail
+  - id: yt_masthead
+    reason: 16:9 — countdown vertical não escala
+  - id: gdn_leaderboard
+    reason: 728x90 — countdown + CTA ilegíveis em slim
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — countdown ilegível
+template_color_defaults:
+  BG_PRIMARY: '#991B1B'
+  BG_SECONDARY: '#DC2626'
+  ACCENT: '#FFD60A'
+  CTA_BG: '#FFD60A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Enrollment Deadline / Cohort Launch
@@ -104,13 +173,13 @@ Anúncio estático com countdown dominante (horas, dias ou "ÚLTIMO DIA") + data
 Create a high-urgency Enrollment Deadline ad in {ASPECT_RATIO} aspect ratio for {COURSE_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: saturated red gradient from #991B1B to #DC2626 with 5% grain and very subtle warning-tape diagonal stripes (black + yellow) in top edge and bottom edge, stripes are thin and low-opacity
+- Background: saturated red gradient from {BG_PRIMARY} to {BG_SECONDARY} with 5% grain and very subtle warning-tape diagonal stripes (black + yellow) in top edge and bottom edge, stripes are thin and low-opacity
 - Top strip: thin black bar with yellow bold uppercase text "{ALERT_LABEL}" like "ATENÇÃO — ÚLTIMO DIA"
 - Upper area: headline "{AD_HEADLINE}" in white bold uppercase Montserrat Bold, 2 lines max, for example "INSCRIÇÕES FECHAM DOMINGO 23H59"
-- Center: massive countdown block, solid black #000 rectangle with 60% opacity 24px blur drop shadow and soft red glow behind, containing 3 compartments each showing "{COUNTDOWN_NUMBER}" in yellow #FFD60A Montserrat Black condensed 120-160pt with tiny unit labels "DIAS / HORAS / MIN" in white Inter SemiBold 20pt below each number
-- Below countdown: explicit date "{DEADLINE_DATE}" in yellow #FFD60A Montserrat Black 48-60pt
+- Center: massive countdown block, solid black #000 rectangle with 60% opacity 24px blur drop shadow and soft red glow behind, containing 3 compartments each showing "{COUNTDOWN_NUMBER}" in {ACCENT} Montserrat Black condensed 120-160pt with tiny unit labels "DIAS / HORAS / MIN" in white Inter SemiBold 20pt below each number
+- Below countdown: explicit date "{DEADLINE_DATE}" in {ACCENT} Montserrat Black 48-60pt
 - Below date: small Inter SemiBold white line "{NEXT_COHORT_NOTE}" like "próxima turma só em agosto"
-- Bottom strip: full-width yellow #FFD60A rectangular CTA button with black bold uppercase text "{CTA_TEXT}"
+- Bottom strip: full-width {CTA_BG} rectangular CTA button with black bold uppercase text "{CTA_TEXT}"
 - Bottom-left: small course logo at 8% width
 
 STYLE:

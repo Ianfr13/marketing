@@ -6,39 +6,104 @@ category: Saúde
 subcategory: Women's Health & Cycle Apps
 industry: health
 ad_type: static
-angles: [autoconhecimento, controle, inclusao, empoderamento-feminino]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- autoconhecimento
+- controle
+- inclusao
+- empoderamento-feminino
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: false
 generation_steps: 1
-best_for: [app-install, lead-gen, trial-signup, brand-awareness]
-avoid_for: [b2b-enterprise, hard-sell-bofu, premium-luxo]
-event_tags: [womens-health-month, outubro-rosa, mothers-day]
-
+best_for:
+- app-install
+- lead-gen
+- trial-signup
+- brand-awareness
+avoid_for:
+- b2b-enterprise
+- hard-sell-bofu
+- premium-luxo
+event_tags:
+- womens-health-month
+- outubro-rosa
+- mothers-day
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — app UI dominante parece promo, viola editorial" }
-    - { id: yt_masthead,            reason: "Formato 16:9 — vertical do celular quebra composição" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para calendário de ciclo legível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — UI microscópica" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop — calendário cíclico fica ilegível" }
+  - id: taboola_feed_thumbnail
+    reason: Native — app UI dominante parece promo, viola editorial
+  - id: yt_masthead
+    reason: Formato 16:9 — vertical do celular quebra composição
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para calendário de ciclo legível
+  - id: gdn_mobile_banner
+    reason: 320x50 — UI microscópica
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — calendário cíclico fica ilegível
+template_color_defaults:
+  BG_PRIMARY: '#F8D4D0'
+  BG_SECONDARY: '#E4D5F0'
+  ACCENT: '#FEFCFA'
+  TEXT_PRIMARY: '#6B2843'
+  TEXT_PRIMARY_2: '#8B7B85'
+  CTA_BG: '#E8564D'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Period / Cycle Tracking
@@ -98,12 +163,12 @@ Anúncio estático para apps de rastreamento menstrual, fertilidade ou saúde fe
 Create a feminine, empowering Period and Cycle Tracking app ad in {ASPECT_RATIO} aspect ratio for {APP_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: soft pastel gradient from dusty rose #F8D4D0 to soft lilac #E4D5F0, with 3% paper-grain texture, warm intimate mood
-- Right 45% of frame: photorealistic smartphone mockup (modern phone, rounded corners, no brand) held vertically, displaying the app's circular cycle calendar view — concentric rings showing menstrual (coral), follicular (soft yellow), ovulation (bright pink), luteal (lavender) phases, clean white UI #FEFCFA with feminine accents, legible type
-- Left 50% of frame: headline "{HEADLINE}" in contemporary serif (Fraunces / Playfair Display style), soft burgundy #6B2843, 2-3 lines, occupying top 40% of left column
-- Below headline: subheadline "{SUBHEADLINE}" in humanist sans-serif (Söhne Buch), warm gray #8B7B85, 2 lines
+- Background: soft pastel gradient from dusty rose {BG_PRIMARY} to soft lilac {BG_SECONDARY}, with 3% paper-grain texture, warm intimate mood
+- Right 45% of frame: photorealistic smartphone mockup (modern phone, rounded corners, no brand) held vertically, displaying the app's circular cycle calendar view — concentric rings showing menstrual (coral), follicular (soft yellow), ovulation (bright pink), luteal (lavender) phases, clean white UI {ACCENT} with feminine accents, legible type
+- Left 50% of frame: headline "{HEADLINE}" in contemporary serif (Fraunces / Playfair Display style), soft burgundy {TEXT_PRIMARY}, 2-3 lines, occupying top 40% of left column
+- Below headline: subheadline "{SUBHEADLINE}" in humanist sans-serif (Söhne Buch), {TEXT_PRIMARY_2}, 2 lines
 - Middle-lower left: column of 3 feature bullets with tiny circular icons — "{FEATURE_1}", "{FEATURE_2}", "{FEATURE_3}"
-- Bottom-left: rounded pill CTA button in vivid coral #E8564D, white bold text "{CTA_TEXT}"
+- Bottom-left: rounded pill CTA button in {CTA_BG}, white bold text "{CTA_TEXT}"
 - Decorative elements: 2-3 soft translucent circle shapes or abstract petals in corners at low opacity
 
 STYLE:

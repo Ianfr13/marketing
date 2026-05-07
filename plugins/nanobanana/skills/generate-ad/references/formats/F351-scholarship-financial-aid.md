@@ -6,39 +6,110 @@ category: EdTech, Courses & Coaching
 subcategory: Access & Inclusion
 industry: education
 ad_type: static
-angles: [acessibilidade, inclusao, lead-gen, oportunidade]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- acessibilidade
+- inclusao
+- lead-gen
+- oportunidade
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, cold-audience, inclusao, application-campaign]
-avoid_for: [conversao-direta-bofu, premium-luxo, urgencia-pura]
-event_tags: [back-to-school, scholarship-season, enem]
-
+best_for:
+- lead-gen
+- cold-audience
+- inclusao
+- application-campaign
+avoid_for:
+- conversao-direta-bofu
+- premium-luxo
+- urgencia-pura
+event_tags:
+- back-to-school
+- scholarship-season
+- enem
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumbnail", aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_midarticle,   name: "Taboola Mid-Article",    aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,          name: "YouTube Masthead",       aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumbnail
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_midarticle
+    name: Taboola Mid-Article
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: gdn_mobile_banner,     reason: "320x50 — não cabe benefício + CTA de inscrição" }
-    - { id: gdn_large_mobile,      reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,       reason: "Low-res — perde impacto emocional do selo" }
-    - { id: fb_marketplace,        reason: "Marketplace é retail; bolsa de estudo soa deslocado" }
+  - id: gdn_mobile_banner
+    reason: 320x50 — não cabe benefício + CTA de inscrição
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res — perde impacto emocional do selo
+  - id: fb_marketplace
+    reason: Marketplace é retail; bolsa de estudo soa deslocado
+template_color_defaults:
+  BG_PRIMARY: '#1E3A8A'
+  BG_SECONDARY: '#7F1D1D'
+  BORDER: '#D4AF37'
+  TEXT_PRIMARY: '#FFFFFF'
+  ACCENT: '#FBBF24'
+  TEXT_MUTED: '#FEF3C7'
+  ACCENT_2: '#FEF3C7'
+  CTA_BG: '#FFFFFF'
+  CTA_TEXT: '#1E3A8A'
 ---
 
 # Scholarship / Financial Aid
@@ -100,13 +171,13 @@ Anúncio estático que comunica bolsa de estudo, auxílio financeiro ou desconto
 Create a prestigious institutional Scholarship ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}, offered by {INSTITUTION_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: solid {BACKGROUND_COLOR} (deep institutional navy #1E3A8A or academic burgundy #7F1D1D), with 5% fine noise texture, thin decorative gold lines in the corners forming an implied frame
-- Top-left corner: circular gold seal with ornamental laurel border, rotated -5 degrees, containing bold text "{SEAL_TEXT}" in metallic gold #D4AF37, emblem style
-- Top 15-25% area: serif headline "{HEADLINE}" in white #FFFFFF bold, Playfair Display or EB Garamond style, 2 lines max, centered
-- Center hero (35% image height): massive percentage "{SCHOLARSHIP_PERCENT}" in gold #FBBF24 ultra-bold condensed sans-serif (Anton / Bebas Neue), dominant element of the composition
-- Directly below percentage: subtitle "{SUBTITLE}" in cream #FEF3C7 Inter Medium, single line
-- Mid-lower section: 3 eligibility bullet points "{ELIGIBILITY_1}", "{ELIGIBILITY_2}", "{ELIGIBILITY_3}" in cream #FEF3C7 Inter Medium, each with a small gold check icon at the start
-- Bottom center: CTA button "{CTA_TEXT}" in solid white #FFFFFF background with navy text #1E3A8A bold uppercase, rectangular rounded corners
+- Background: solid {BACKGROUND_COLOR} (deep institutional {BG_PRIMARY} or academic burgundy {BG_SECONDARY}), with 5% fine noise texture, thin decorative gold lines in the corners forming an implied frame
+- Top-left corner: circular gold seal with ornamental laurel border, rotated -5 degrees, containing bold text "{SEAL_TEXT}" in metallic {BORDER}, emblem style
+- Top 15-25% area: serif headline "{HEADLINE}" in {TEXT_PRIMARY} bold, Playfair Display or EB Garamond style, 2 lines max, centered
+- Center hero (35% image height): massive percentage "{SCHOLARSHIP_PERCENT}" in {ACCENT} ultra-bold condensed sans-serif (Anton / Bebas Neue), dominant element of the composition
+- Directly below percentage: subtitle "{SUBTITLE}" in {TEXT_MUTED} Inter Medium, single line
+- Mid-lower section: 3 eligibility bullet points "{ELIGIBILITY_1}", "{ELIGIBILITY_2}", "{ELIGIBILITY_3}" in {ACCENT_2} Inter Medium, each with a small gold check icon at the start
+- Bottom center: CTA button "{CTA_TEXT}" in {CTA_BG} background with navy text {CTA_TEXT} bold uppercase, rectangular rounded corners
 - Very bottom: tiny disclaimer "{DISCLAIMER}" in 40% opacity cream
 
 STYLE:

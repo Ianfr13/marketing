@@ -6,35 +6,92 @@ category: Finance
 subcategory: Insurance
 industry: finance
 ad_type: static
-angles: [reducao-risco, protecao, familia, tranquilidade]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- reducao-risco
+- protecao
+- familia
+- tranquilidade
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, conversao-direta, retargeting]
-avoid_for: [hype-audience, premium-luxo]
-event_tags: [tax-season, new-year-planning]
-
+best_for:
+- lead-gen
+- conversao-direta
+- retargeting
+avoid_for:
+- hype-audience
+- premium-luxo
+event_tags:
+- tax-season
+- new-year-planning
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed",        aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
   unsupported:
-    - { id: gdn_mobile_banner,      reason: "320x50 sem espaço para hierarquia proteção + valor" }
+  - id: gdn_mobile_banner
+    reason: 320x50 sem espaço para hierarquia proteção + valor
+template_color_defaults:
+  BG_PRIMARY: '#1E3A8A'
+  BG_SECONDARY: '#3B82F6'
+  ACCENT: '#22C55E'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Insurance / Protection
@@ -92,11 +149,11 @@ Anúncio estático de seguro (vida, residencial, auto, saúde) com foco em prote
 Create an insurance protection ad in {ASPECT_RATIO} aspect ratio for {INSURER_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: deep trust blue gradient from #1E3A8A to #3B82F6, concentric wave lines at 5% opacity suggesting protective ripples, 3% noise
+- Background: deep trust blue gradient from {BG_PRIMARY} to {BG_SECONDARY}, concentric wave lines at 5% opacity suggesting protective ripples, 3% noise
 - Center: semi-realistic warm illustration of {PROTECTED_OBJECT} (e.g. a family of four smiling, a cozy house, a car), soft morning key light at 45 degrees
-- Overlay on top of object: translucent white shield vector with subtle glow, green checkmark #22C55E inside shield, shield at 40% opacity so object is visible through it
+- Overlay on top of object: translucent white shield vector with subtle glow, green checkmark {ACCENT} inside shield, shield at 40% opacity so object is visible through it
 - Top-left: headline "{HEADLINE}" in white Montserrat Bold uppercase, 2 lines max
-- Top-right: coverage value "{CURRENCY_SYMBOL}{COVERAGE_VALUE}" in bright green #22C55E bold numerals, with small white label "coberto" below
+- Top-right: coverage value "{CURRENCY_SYMBOL}{COVERAGE_VALUE}" in {ACCENT} bold numerals, with small white label "coberto" below
 - Bottom strip: white CTA button with navy text "{CTA_TEXT}", below it small text "a partir de {CURRENCY_SYMBOL}{MONTHLY_PRICE}/mês"
 - Bottom-right small tag: "{INSURER_NAME} - SUSEP {SUSEP_CODE}"
 

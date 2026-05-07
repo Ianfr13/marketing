@@ -6,41 +6,109 @@ category: E-Commerce & DTC
 subcategory: Retargeting
 industry: multi
 ad_type: static
-angles: [ultima-chance, retargeting, recuperacao, conversao]
-funnel_stages: [bofu]
-audience_temp: [hot]
+angles:
+- ultima-chance
+- retargeting
+- recuperacao
+- conversao
+funnel_stages:
+- bofu
+audience_temp:
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [retargeting-carrinho, recuperacao-intent, conversao-final, reativacao]
-avoid_for: [cold-audience, tofu, premium-luxo]
-event_tags: [cart-abandonment, retargeting, last-chance, final-push]
-
+best_for:
+- retargeting-carrinho
+- recuperacao-intent
+- conversao-final
+- reativacao
+avoid_for:
+- cold-audience
+- tofu
+- premium-luxo
+event_tags:
+- cart-abandonment
+- retargeting
+- last-chance
+- final-push
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — estética de ultimato viola editorial" }
-    - { id: taboola_midarticle,     reason: "Native — sem retargeting pixel, formato perde razão" }
-    - { id: yt_masthead,            reason: "Formato 16:9 — narrativa de carrinho abandonado precisa contexto mobile" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para 'lembrete + oferta'" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — ilegível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — perde força do lembrete visual" }
+  - id: taboola_feed_thumbnail
+    reason: Native — estética de ultimato viola editorial
+  - id: taboola_midarticle
+    reason: Native — sem retargeting pixel, formato perde razão
+  - id: yt_masthead
+    reason: Formato 16:9 — narrativa de carrinho abandonado precisa contexto mobile
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para 'lembrete + oferta'
+  - id: gdn_mobile_banner
+    reason: 320x50 — ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — perde força do lembrete visual
+template_color_defaults:
+  BG_PRIMARY: '#FEF3C7'
+  BG_SECONDARY: '#FDE68A'
+  BADGE_BG: '#EF4444'
+  TEXT_PRIMARY: '#0F172A'
+  BORDER: '#FACC15'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Exit Intent / Last Chance
@@ -102,13 +170,13 @@ Anúncio estático de retargeting para usuários que visitaram o produto ou aban
 Create an Exit-Intent / Last Chance retargeting ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: warm butter-yellow gradient from #FEF3C7 to #FDE68A with 5% subtle paper noise, optional thin diagonal envelope-pattern lines at 2% opacity
-- Top (6-14%): small coral red #EF4444 rounded pill badge with white bold uppercase "{URGENCY_LABEL}" and tiny envelope icon
-- Headline (14-30%): "{HEADLINE}" in navy #0F172A Inter Black uppercase 40pt, max 2 lines, centered
+- Background: warm butter-yellow gradient from {BG_PRIMARY} to {BG_SECONDARY} with 5% subtle paper noise, optional thin diagonal envelope-pattern lines at 2% opacity
+- Top (6-14%): small {BADGE_BG} rounded pill badge with white bold uppercase "{URGENCY_LABEL}" and tiny envelope icon
+- Headline (14-30%): "{HEADLINE}" in {TEXT_PRIMARY} Inter Black uppercase 40pt, max 2 lines, centered
 - Product hero (30-62%): photographic shot of {PRODUCT_HERO_VISUAL} positioned center-left, soft natural lighting 55% diffused from upper-left, drop shadow 90 degrees 20px blur 20% opacity
-- Coupon highlight box (62-78%): bright yellow #FACC15 rounded rectangle with dashed navy border 3px, containing coupon code "{COUPON_CODE}" in Roboto Mono Bold 40pt navy, next to discount text "{DISCOUNT_TEXT}" in Inter Bold navy 28pt
+- Coupon highlight box (62-78%): {BORDER} rounded rectangle with dashed navy border 3px, containing coupon code "{COUPON_CODE}" in Roboto Mono Bold 40pt navy, next to discount text "{DISCOUNT_TEXT}" in Inter Bold navy 28pt
 - Subcopy (78-85%): "{SUB_COPY}" in navy Inter SemiBold 22pt centered
-- CTA (85-94%): solid rectangular CTA full-width, pure black #000000 with white bold uppercase text "{CTA_TEXT}", 16px rounded corners
+- CTA (85-94%): solid rectangular CTA full-width, {CTA_BG} with white bold uppercase text "{CTA_TEXT}", 16px rounded corners
 - Bottom (94-98%): microcopy "{EXCLUSIVITY_NOTE}" in small navy Inter Medium 14pt
 
 STYLE:

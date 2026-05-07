@@ -6,41 +6,109 @@ category: Cognitive Triggers & Psychology
 subcategory: Co-Creation & Ownership
 industry: multi
 ad_type: static
-angles: [engajamento, co-criacao, ownership, personalizacao]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- engajamento
+- co-criacao
+- ownership
+- personalizacao
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, engajamento, personalizacao, quiz-funnel]
-avoid_for: [urgencia-pura, bofu-direto, premium-luxo-ready-made]
-event_tags: [launch, customization-campaign]
-
+best_for:
+- lead-gen
+- engajamento
+- personalizacao
+- quiz-funnel
+avoid_for:
+- urgencia-pura
+- bofu-direto
+- premium-luxo-ready-made
+event_tags:
+- launch
+- customization-campaign
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumbnail", aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumbnail
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: taboola_feed_square,    reason: "Native — opções customizáveis confundem no thumbnail quadrado" }
-    - { id: taboola_midarticle,     reason: "Native — viola fluxo editorial" }
-    - { id: yt_masthead,            reason: "16:9 — layout de montagem vertical não aproveita wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — opções não cabem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — ilegível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_marketplace,         reason: "Marketplace é pronto-para-comprar — formato de montagem soa trabalhoso" }
-    - { id: fb_right_column,        reason: "Low-res — opções embaralham" }
+  - id: taboola_feed_square
+    reason: Native — opções customizáveis confundem no thumbnail quadrado
+  - id: taboola_midarticle
+    reason: Native — viola fluxo editorial
+  - id: yt_masthead
+    reason: 16:9 — layout de montagem vertical não aproveita wide
+  - id: gdn_leaderboard
+    reason: 728x90 — opções não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_marketplace
+    reason: Marketplace é pronto-para-comprar — formato de montagem soa trabalhoso
+  - id: fb_right_column
+    reason: Low-res — opções embaralham
+template_color_defaults:
+  BG_PRIMARY: '#F5F1E8'
+  BG_PRIMARY_2: '#10B981'
+  TEXT_PRIMARY: '#111827'
+  BG_PRIMARY_3: '#FFFFFF'
+  BORDER: '#D1D5DB'
+  BORDER_2: '#10B981'
+  BORDER_3: '#D1FAE5'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#10B981'
 ---
 
 # IKEA Effect / User Built
@@ -101,18 +169,18 @@ Anúncio estático que mostra o prospect escolhendo/montando/customizando o prod
 Create an interactive IKEA-Effect customization ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal card-selection layout):
-- Background: warm cream #F5F1E8 with 3% paper grain texture, optional subtle dotted/grid line pattern in 10% opacity darker tone
-- Top 8% area: step indicator pill "{STEP_LABEL}" (ex: "PASSO 2 DE 3") in dark text on light gray pill background, paired with a thin progress bar in green #10B981 showing 66% filled
-- Top 15% below step: headline "{HEADLINE}" in black #111827 Montserrat Bold uppercase, 2 lines max, centered
+- Background: {BG_PRIMARY} with 3% paper grain texture, optional subtle dotted/grid line pattern in 10% opacity darker tone
+- Top 8% area: step indicator pill "{STEP_LABEL}" (ex: "PASSO 2 DE 3") in dark text on light gray pill background, paired with a thin progress bar in {BG_PRIMARY_2} showing 66% filled
+- Top 15% below step: headline "{HEADLINE}" in {TEXT_PRIMARY} Montserrat Bold uppercase, 2 lines max, centered
 - Center 55-60% of image: grid of {OPTION_COUNT} option cards arranged in {CARD_GRID} (1x3 horizontal OR 2x2 square), each card is a rounded rectangle with:
-  - White #FFFFFF background
-  - Thin 1.5px light gray #D1D5DB border (or 2.5px green #10B981 border + light green fill #D1FAE5 if preselected)
+ - {BG_PRIMARY_3} background
+ - Thin 1.5px {BORDER} border (or 2.5px {BORDER_2} border + light green fill {BORDER_3} if preselected)
   - Subtle drop shadow 10% opacity blur 8px for paper feel
   - Inside card: small flat icon or mini product mockup at top (representing the option), then option name in Inter Bold 20-24pt, then 1-line description in Inter Regular 14pt
   - Top-right corner of card: circle checkbox (empty circle for unselected, green filled with white checkmark for selected)
 - Mark {PRESELECTED_COUNT} cards as preselected (green border + check) to demonstrate the pattern
 - Below card grid: micro-caption "{INSTRUCTION}" (ex: "Escolha 2 opções abaixo") in medium gray Inter Medium italic
-- Bottom 10%: CTA button "{CTA_TEXT}" in solid black #000000 with white bold text or green #10B981, rectangular rounded corners
+- Bottom 10%: CTA button "{CTA_TEXT}" in {CTA_BG} with white bold text or {CTA_TEXT}, rectangular rounded corners
 
 OPTIONS (list {OPTION_COUNT}):
 - Option 1: "{OPTION_1_NAME}" — "{OPTION_1_DESC}"

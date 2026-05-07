@@ -6,41 +6,91 @@ category: Educação & Info Product
 subcategory: Tutorial & Educacional
 industry: multi
 ad_type: carousel
-angles: [educacional, authority, save-worthy, engajamento]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- educacional
+- authority
+- save-worthy
+- engajamento
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [brand-awareness, save-rate, engajamento, autoridade]
-avoid_for: [premium-luxo, conversao-imediata, bofu-aggressive]
+best_for:
+- brand-awareness
+- save-rate
+- engajamento
+- autoridade
+avoid_for:
+- premium-luxo
+- conversao-imediata
+- bofu-aggressive
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical, supported: false }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+    supported: false
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed, name: "Instagram Feed", aspect: "4:5", pixels: "1080x1350", recommended: true }
-    - { id: fb_feed, name: "Facebook Feed", aspect: "4:5", pixels: "1080x1350" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
   unsupported:
-    - { id: ig_stories, reason: "Carrossel nativo não roda em Stories — usar sequência de Stories manual" }
-    - { id: fb_stories, reason: "Idem Instagram Stories" }
-    - { id: ig_reels_cover, reason: "Reels cover é single-frame, não carrossel" }
-    - { id: yt_shorts_cover, reason: "Shorts não suporta formato carrossel" }
-    - { id: ig_explore, reason: "Explore renderiza apenas o primeiro card — hook perde contexto" }
-    - { id: fb_marketplace, reason: "Marketplace é single-image" }
-    - { id: meta_audience_network, reason: "Audience Network não suporta multi-card" }
-    - { id: taboola_feed_thumbnail, reason: "Native é single-frame" }
-    - { id: taboola_feed_square, reason: "Native é single-frame" }
-    - { id: taboola_midarticle, reason: "Native é single-frame" }
-    - { id: yt_masthead, reason: "16:9 wide — não suporta carrossel" }
-    - { id: gdn_medium_rectangle, reason: "Display banner é single-frame" }
-    - { id: gdn_leaderboard, reason: "Display banner é single-frame" }
-    - { id: fb_right_column, reason: "Low-res desktop, single-image" }
+  - id: ig_stories
+    reason: Carrossel nativo não roda em Stories — usar sequência de Stories manual
+  - id: fb_stories
+    reason: Idem Instagram Stories
+  - id: ig_reels_cover
+    reason: Reels cover é single-frame, não carrossel
+  - id: yt_shorts_cover
+    reason: Shorts não suporta formato carrossel
+  - id: ig_explore
+    reason: Explore renderiza apenas o primeiro card — hook perde contexto
+  - id: fb_marketplace
+    reason: Marketplace é single-image
+  - id: meta_audience_network
+    reason: Audience Network não suporta multi-card
+  - id: taboola_feed_thumbnail
+    reason: Native é single-frame
+  - id: taboola_feed_square
+    reason: Native é single-frame
+  - id: taboola_midarticle
+    reason: Native é single-frame
+  - id: yt_masthead
+    reason: 16:9 wide — não suporta carrossel
+  - id: gdn_medium_rectangle
+    reason: Display banner é single-frame
+  - id: gdn_leaderboard
+    reason: Display banner é single-frame
+  - id: fb_right_column
+    reason: Low-res desktop, single-image
+template_color_defaults:
+  BG_PRIMARY: '#F8F9FA'
+  ACCENT: '#1A1A2E'
+  ACCENT_2: '#2D3142'
+  ACCENT_3: '#E94560'
 ---
 
 # How-To Tutorial Carousel
@@ -107,9 +157,9 @@ Número de slides recomendado: 5-8. Menos de 4 não justifica o formato; mais de
 Create slide {SLIDE_NUMBER} of {TOTAL_SLIDES} in a How-To Tutorial Carousel for {PRODUCT_NAME}, aspect ratio {ASPECT_RATIO}.
 
 GLOBAL STYLE (identical across all slides):
-- Background: solid off-white #F8F9FA with 3% subtle film grain, no banding
+- Background: {BG_PRIMARY} with 3% subtle film grain, no banding
 - Typography family: Montserrat for headlines, Inter for body
-- Palette: navy #1A1A2E for primary text, graphite #2D3142 for body, coral #E94560 for accent
+- Palette: {ACCENT} for primary text, graphite {ACCENT_2} for body, {ACCENT_3} for accent
 - Photographic style when product appears: studio lighting, soft diffused key light from top-left at 45 degrees, clean editorial feel, drop shadow at 45 degrees 20% opacity
 - Correct spelling mandatory, all flat-color typography, no decorative gradients on text
 - Output text in {LANGUAGE}

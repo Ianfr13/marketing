@@ -6,42 +6,112 @@ category: E-Commerce & DTC
 subcategory: Retargeting & Recovery
 industry: multi
 ad_type: static
-angles: [retargeting, price-drop, ancoragem, fomo]
-funnel_stages: [bofu]
-audience_temp: [warm, hot]
+angles:
+- retargeting
+- price-drop
+- ancoragem
+- fomo
+funnel_stages:
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, retargeting, price-sensitive, view-to-purchase]
-avoid_for: [cold-audience, brand-awareness, premium-luxo, tofu]
-event_tags: [retargeting-price, dynamic-pricing, flash-drop]
-
+best_for:
+- conversao-direta
+- retargeting
+- price-sensitive
+- view-to-purchase
+avoid_for:
+- cold-audience
+- brand-awareness
+- premium-luxo
+- tofu
+event_tags:
+- retargeting-price
+- dynamic-pricing
+- flash-drop
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — price-drop viola tom editorial" }
-    - { id: taboola_feed_square,    reason: "Native — UI retail reprovada" }
-    - { id: taboola_midarticle,     reason: "Native — retargeting explícito fere diretriz" }
-    - { id: yt_masthead,            reason: "16:9 — hierarquia de preço não cabe em wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para arrow + preço velho+novo" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — preço pequeno perde legibilidade" }
+  - id: taboola_feed_thumbnail
+    reason: Native — price-drop viola tom editorial
+  - id: taboola_feed_square
+    reason: Native — UI retail reprovada
+  - id: taboola_midarticle
+    reason: Native — retargeting explícito fere diretriz
+  - id: yt_masthead
+    reason: 16:9 — hierarquia de preço não cabe em wide
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para arrow + preço velho+novo
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — preço pequeno perde legibilidade
+template_color_defaults:
+  BG_PRIMARY: '#FFFFFF'
+  BADGE_BG: '#FACC15'
+  TEXT_MUTED: '#9CA3AF'
+  ACCENT: '#10B981'
+  BADGE_BG_2: '#111827'
+  CTA_BG: '#111827'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Price Drop on Viewed Item
@@ -107,16 +177,16 @@ Anúncio estático de retargeting específico de "o item que você viu ficou mai
 Create a price-drop retargeting ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME} showing that the previously-viewed item is now cheaper.
 
 COMPOSITION (horizontal layout):
-- Background: clean white #FFFFFF with very subtle 2% grain, no banding
-- Top-left: yellow #FACC15 pill-shaped tag with black Inter Bold uppercase text "PREÇO BAIXOU"
+- Background: clean {BG_PRIMARY} with very subtle 2% grain, no banding
+- Top-left: {BADGE_BG} pill-shaped tag with black Inter Bold uppercase text "PREÇO BAIXOU"
 - Left-center (38% width): photorealistic product shot of {PRODUCT_HERO_VISUAL}, clean marketplace-style lighting with soft key light at 45 degrees top-left and soft drop shadow (22px blur, 18% opacity), product frontal and level
 - Right-center vertical block:
-  * Top: old price "{CURRENCY_SYMBOL}{OLD_PRICE}" in Inter Medium gray #9CA3AF with diagonal strike-through, 32pt
-  * Middle: large downward arrow graphic, thick, in green #10B981 (or red if dramatic), 120pt tall, slightly behind the price
-  * Bottom: new price "{CURRENCY_SYMBOL}{NEW_PRICE}" in Inter Black solid green #10B981, 72pt, dominant
+ * Top: old price "{CURRENCY_SYMBOL}{OLD_PRICE}" in Inter {TEXT_MUTED} with diagonal strike-through, 32pt
+ * Middle: large downward arrow graphic, thick, in {ACCENT} (or red if dramatic), 120pt tall, slightly behind the price
+ * Bottom: new price "{CURRENCY_SYMBOL}{NEW_PRICE}" in Inter {ACCENT}, 72pt, dominant
 - Below new price: small savings callout "VOCÊ ECONOMIZA {CURRENCY_SYMBOL}{SAVINGS_AMOUNT}" in Inter SemiBold dark gray
-- Top-right corner: rectangular black #111827 badge with white Inter Bold text "{TIME_WINDOW}" (e.g. "QUEDA NAS ÚLTIMAS 24H")
-- Bottom center: solid black #111827 rectangular CTA button with white Inter Bold text "{CTA_TEXT}"
+- Top-right corner: rectangular {BADGE_BG_2} badge with white Inter Bold text "{TIME_WINDOW}" (e.g. "QUEDA NAS ÚLTIMAS 24H")
+- Bottom center: {CTA_BG} rectangular CTA button with white Inter Bold text "{CTA_TEXT}"
 - Below CTA: micro-copy "{SCARCITY_LINE}" in gray Inter Regular 14pt
 
 STYLE:

@@ -6,36 +6,95 @@ category: Finance
 subcategory: Trust & Security
 industry: finance
 ad_type: static
-angles: [seguranca, autoridade, confianca, reducao-risco]
-funnel_stages: [mofu, bofu]
-audience_temp: [cold, warm]
+angles:
+- seguranca
+- autoridade
+- confianca
+- reducao-risco
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, lead-gen, trust-building]
-avoid_for: [premium-luxo, brand-awareness, cold-only]
-event_tags: [banking-crisis, market-volatility]
-
+best_for:
+- conversao-direta
+- lead-gen
+- trust-building
+avoid_for:
+- premium-luxo
+- brand-awareness
+- cold-only
+event_tags:
+- banking-crisis
+- market-volatility
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed",        aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
   unsupported:
-    - { id: gdn_mobile_banner,      reason: "320x50 não comporta selo + copy" }
-    - { id: gdn_large_mobile,       reason: "320x100 ilegível para selos regulatórios" }
+  - id: gdn_mobile_banner
+    reason: 320x50 não comporta selo + copy
+  - id: gdn_large_mobile
+    reason: 320x100 ilegível para selos regulatórios
+template_color_defaults:
+  BG_PRIMARY: '#0F3D6E'
+  ACCENT: '#B8860B'
+  ACCENT_2: '#22C55E'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Security / FDIC Insurance
@@ -92,11 +151,11 @@ Anúncio estático focado em reduzir fricção de confiança em produto financei
 Create an institutional finance trust ad in {ASPECT_RATIO} aspect ratio for {BRAND_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: deep navy blue #0F3D6E solid with 2% film grain, subtle geometric pattern at 4% opacity in corner
+- Background: {BG_PRIMARY} solid with 2% film grain, subtle geometric pattern at 4% opacity in corner
 - Top-center: headline "{HEADLINE}" in white Montserrat Bold uppercase, 2 lines centered, serif-adjacent gravitas
-- Center-left: vector icon of a closed padlock or open vault door with gold accents, line-art style, white and gold #B8860B
+- Center-left: vector icon of a closed padlock or open vault door with gold accents, line-art style, white and {ACCENT}
 - Center-right: circular gold seal with bronze gradient, text arc reading "{INSURANCE_ACRONYM} INSURED" inside gold ring, large white checkmark at center, slight drop shadow 10px blur 25% opacity
-- Just below seal area: protected value "{CURRENCY_SYMBOL}{COVERAGE_VALUE}" in confidence green #22C55E, Anton-style bold numerals
+- Just below seal area: protected value "{CURRENCY_SYMBOL}{COVERAGE_VALUE}" in confidence {ACCENT_2}, Anton-style bold numerals
 - Sub-label: "{COVERAGE_LABEL}" (e.g. "per account holder") in white small caps
 - Bottom strip: CTA button in white or gold with navy text "{CTA_TEXT}"
 - Under CTA: thin institutional line "Member {INSURANCE_ACRONYM} - {REGULATORY_TAG}"

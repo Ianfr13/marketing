@@ -6,41 +6,111 @@ category: Nonprofit & Causes
 subcategory: Peer-to-Peer Fundraising
 industry: multi
 ad_type: static
-angles: [engagement, community, gamification, social-proof, challenge]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- engagement
+- community
+- gamification
+- social-proof
+- challenge
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [community-activation, brand-awareness, lead-gen, viral-loop]
-avoid_for: [premium-luxo, black-tie-audience, b2b-enterprise]
-event_tags: [awareness-month, running-event, ice-bucket-style, giving-day]
-
+best_for:
+- community-activation
+- brand-awareness
+- lead-gen
+- viral-loop
+avoid_for:
+- premium-luxo
+- black-tie-audience
+- b2b-enterprise
+event_tags:
+- awareness-month
+- running-event
+- ice-bucket-style
+- giving-day
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — challenge é ação social, não editorial" }
-    - { id: taboola_feed_square,    reason: "Native — visual gamificado não casa com artigos" }
-    - { id: taboola_midarticle,     reason: "Native — mid-article pede sobriedade" }
-    - { id: yt_masthead,            reason: "16:9 quebra stack da meta de progresso" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para barra de progresso + CTA" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — insuficiente" }
-    - { id: fb_right_column,        reason: "Low-res desktop perde detalhe do progress bar" }
+  - id: taboola_feed_thumbnail
+    reason: Native — challenge é ação social, não editorial
+  - id: taboola_feed_square
+    reason: Native — visual gamificado não casa com artigos
+  - id: taboola_midarticle
+    reason: Native — mid-article pede sobriedade
+  - id: yt_masthead
+    reason: 16:9 quebra stack da meta de progresso
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para barra de progresso + CTA
+  - id: gdn_mobile_banner
+    reason: 320x50 — insuficiente
+  - id: fb_right_column
+    reason: Low-res desktop perde detalhe do progress bar
+template_color_defaults:
+  BG_PRIMARY: '#06B6D4'
+  BG_SECONDARY: '#7C3AED'
+  ACCENT: '#FDE047'
+  BORDER: '#FDE047'
+  CTA_BG: '#1E1B4B'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Challenge / Peer-to-Peer
@@ -103,14 +173,14 @@ Anúncio estático que convoca a audiência a criar sua própria campanha de arr
 Create an energetic peer-to-peer fundraising challenge ad in {ASPECT_RATIO} aspect ratio for the "{CHALLENGE_NAME}" campaign by {CAUSE_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: vibrant saturated gradient from cyan #06B6D4 to purple #7C3AED with subtle 5 percent energetic grain, diagonal direction from top-left to bottom-right
+- Background: vibrant saturated gradient from {BG_PRIMARY} to {BG_SECONDARY} with subtle 5 percent energetic grain, diagonal direction from top-left to bottom-right
 - Optional: faint white 40 percent opacity decorative shapes (arrows, confetti, lightning bolts) scattered across background
-- Top-center (10 percent): all-caps tracked kicker "#{CHALLENGE_HASHTAG}" in bright yellow #FDE047 sans-serif bold
+- Top-center (10 percent): all-caps tracked kicker "#{CHALLENGE_HASHTAG}" in {ACCENT} sans-serif bold
 - Upper-middle (35 percent height): headline "{HEADLINE}" in ultra-bold condensed sans-serif (Anton / Bebas Neue style) solid white, 2 to 3 lines, centered, dramatic scale
 - Center (20 percent): massive collective goal number "{GOAL_NUMBER}" in ultra-bold white with subtle drop shadow blur 10px opacity 50 percent offset 4px
-- Just below goal: horizontal progress bar, thin white outline 3px, filled to {PROGRESS_PERCENT} percent with bright yellow #FDE047, rounded corners
+- Just below goal: horizontal progress bar, thin white outline 3px, filled to {PROGRESS_PERCENT} percent with {BORDER}, rounded corners
 - Below bar: small text "{SOCIAL_PROOF}" (e.g. "12.843 pessoas já entraram") in white sans-serif regular
-- Bottom (15 percent): rectangular solid white CTA button with deep purple #1E1B4B bold text "{CTA_TEXT}"
+- Bottom (15 percent): rectangular solid white CTA button with {CTA_BG} bold text "{CTA_TEXT}"
 - Bottom-right corner: small cause wordmark logo in white
 
 STYLE:

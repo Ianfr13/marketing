@@ -6,41 +6,111 @@ category: EdTech, Courses & Coaching
 subcategory: Competitive Positioning
 industry: multi
 ad_type: static
-angles: [comparison, diferenciacao, autoridade, decision-frame]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- comparison
+- diferenciacao
+- autoridade
+- decision-frame
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, objecao-concorrencia, retargeting, high-ticket]
-avoid_for: [cold-audience, brand-awareness, premium-luxo-puro]
-event_tags: [launch, enrollment-season]
-
+best_for:
+- conversao-direta
+- objecao-concorrencia
+- retargeting
+- high-ticket
+avoid_for:
+- cold-audience
+- brand-awareness
+- premium-luxo-puro
+event_tags:
+- launch
+- enrollment-season
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — comparação direta é agressiva para editorial native" }
-    - { id: taboola_feed_square,    reason: "Native — listas comparativas parecem retail" }
-    - { id: taboola_midarticle,     reason: "Native — viola guidelines de native content" }
-    - { id: gdn_leaderboard,        reason: "728x90 — tabela comparativa não cabe" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — ilegível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_marketplace,         reason: "Marketplace é retail, comparação soa off-topic" }
-    - { id: fb_right_column,        reason: "Low-res — tabela fica embaralhada" }
-    - { id: meta_audience_network,  reason: "Placement genérico perde nuance da comparação" }
+  - id: taboola_feed_thumbnail
+    reason: Native — comparação direta é agressiva para editorial native
+  - id: taboola_feed_square
+    reason: Native — listas comparativas parecem retail
+  - id: taboola_midarticle
+    reason: Native — viola guidelines de native content
+  - id: gdn_leaderboard
+    reason: 728x90 — tabela comparativa não cabe
+  - id: gdn_mobile_banner
+    reason: 320x50 — ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_marketplace
+    reason: Marketplace é retail, comparação soa off-topic
+  - id: fb_right_column
+    reason: Low-res — tabela fica embaralhada
+  - id: meta_audience_network
+    reason: Placement genérico perde nuance da comparação
+template_color_defaults:
+  BG_PRIMARY: '#F3F4F6'
+  BG_SECONDARY: '#D1FAE5'
+  BG_SECONDARY_2: '#1F2937'
+  TEXT_PRIMARY: '#111827'
+  TEXT_PRIMARY_2: '#4B5563'
+  BG_PRIMARY_2: '#6B7280'
+  BG_PRIMARY_3: '#059669'
+  ACCENT: '#374151'
+  ACCENT_2: '#9CA3AF'
+  ACCENT_3: '#10B981'
+  BORDER: '#E5E7EB'
+  CTA_BG: '#059669'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Comparison / Why Choose Us
@@ -105,17 +175,17 @@ Anúncio estático em duas colunas (ou três) comparando sua oferta com alternat
 Create a clean comparison table ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME} vs {COMPETITOR_LABEL}.
 
 COMPOSITION (horizontal two-column comparison):
-- Background: split vertically — left half light gray #F3F4F6, right half soft mint green #D1FAE5, 2px dark gray #1F2937 separator line in the exact center
-- Top 12% area: headline "{HEADLINE}" in bold black #111827 uppercase, Montserrat Bold, centered spanning both columns
-- Top 5% below headline: subtitle "{SUBHEADLINE}" in medium gray #4B5563 Inter Medium, centered
+- Background: split vertically — left half {BG_PRIMARY}, right half {BG_SECONDARY}, 2px {BG_SECONDARY_2} separator line in the exact center
+- Top 12% area: headline "{HEADLINE}" in bold {TEXT_PRIMARY} uppercase, Montserrat Bold, centered spanning both columns
+- Top 5% below headline: subtitle "{SUBHEADLINE}" in {TEXT_PRIMARY_2} Inter Medium, centered
 - Column headers (occupying 8% below subtitle):
-  - Left column header: solid medium gray #6B7280 bar with white bold text "{COMPETITOR_LABEL}" (ex: "FACULDADE", "OUTRO CURSO", "FAZER SOZINHO") uppercase
-  - Right column header: solid deep green #059669 bar with white bold text "{PRODUCT_LABEL}" uppercase
+ - Left column header: {BG_PRIMARY_2} bar with white bold text "{COMPETITOR_LABEL}" (ex: "FACULDADE", "OUTRO CURSO", "FAZER SOZINHO") uppercase
+ - Right column header: {BG_PRIMARY_3} bar with white bold text "{PRODUCT_LABEL}" uppercase
 - Main comparison area (60% image height): {CRITERIA_COUNT} rows of comparison, each row has:
-  - Left cell: criterion text "{CRITERION}" in dark gray #374151 Inter Medium + gray X icon #9CA3AF (size 32px, flat)
-  - Right cell: same criterion text + green checkmark #10B981 (size 32px, flat) — implying our product delivers on it
-- Each row separated by a thin 1px #E5E7EB divider line
-- Bottom 15%: centered CTA button "{CTA_TEXT}" in solid green #059669 background with white bold text, rectangular rounded corners
+ - Left cell: criterion text "{CRITERION}" in {ACCENT} Inter Medium + gray X icon {ACCENT_2} (size 32px, flat)
+  - Right cell: same criterion text + green checkmark {ACCENT_3} (size 32px, flat) — implying our product delivers on it
+- Each row separated by a thin 1px {BORDER} divider line
+- Bottom 15%: centered CTA button "{CTA_TEXT}" in {CTA_BG} background with white bold text, rectangular rounded corners
 - Very bottom: tiny "{DISCLAIMER}" line in 40% opacity
 
 CRITERIA (list all {CRITERIA_COUNT}):

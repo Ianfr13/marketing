@@ -6,38 +6,101 @@ category: DTC Creative
 subcategory: Connection-Based
 industry: multi
 ad_type: dtc-creative
-angles: [connection-humor, shareability, relatable-humor, viral-potential]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- connection-humor
+- shareability
+- relatable-humor
+- viral-potential
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 4
 text_heavy: true
 generation_steps: 1
-best_for: [viral-reach, brand-affinity, ig_feed, ig_explore, community-push]
-avoid_for: [premium-luxury, b2b-enterprise, regulated-medical, conservative-audiences]
-event_tags: [viral-moment, community-campaign, seasonal-humor]
-
+best_for:
+- viral-reach
+- brand-affinity
+- ig_feed
+- ig_explore
+- community-push
+avoid_for:
+- premium-luxury
+- b2b-enterprise
+- regulated-medical
+- conservative-audiences
+event_tags:
+- viral-moment
+- community-campaign
+- seasonal-humor
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: meme-classic, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: vertical-meme, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical-meme }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: meme-classic
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: vertical-meme
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical-meme
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: yt_masthead,            reason: "16:9 — meme sobre TV não é formato nativo YT masthead" }
-    - { id: gdn_leaderboard,        reason: "728x90 — meme não cabe com legibilidade" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível renderizar piada visual" }
-    - { id: taboola_feed_thumbnail, reason: "Native — meme humor viola tom editorial" }
-    - { id: fb_right_column,        reason: "Low-res — humor depende de legibilidade" }
+  - id: yt_masthead
+    reason: 16:9 — meme sobre TV não é formato nativo YT masthead
+  - id: gdn_leaderboard
+    reason: 728x90 — meme não cabe com legibilidade
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível renderizar piada visual
+  - id: taboola_feed_thumbnail
+    reason: Native — meme humor viola tom editorial
+  - id: fb_right_column
+    reason: Low-res — humor depende de legibilidade
+template_color_defaults:
+  BG_PRIMARY: '#FFFFFF'
 ---
 
 # Shareable Meme
@@ -126,7 +189,7 @@ COMPOSITION ({ASPECT_RATIO}):
 TYPOGRAPHY RULES:
 - Classic meme: Impact caps, white fill, black 3-4px stroke outline — the Impact-with-outline look is instantly recognizable as "meme"
 - Modern meme: Helvetica Neue Bold caps with subtle black drop shadow — more "IG native"
-- Text color: white #FFFFFF ON outlined (impossible to misread against any background)
+- Text color: {BG_PRIMARY} ON outlined (impossible to misread against any background)
 - No italics, no serifs, no fancy fonts — the uglier the meme font, the funnier
 
 LIGHTING & VISUAL FEEL:

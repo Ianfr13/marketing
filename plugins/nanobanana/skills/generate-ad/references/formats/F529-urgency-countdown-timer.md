@@ -6,41 +6,108 @@ category: E-Commerce & DTC
 subcategory: Urgency & Scarcity
 industry: multi
 ad_type: static
-angles: [urgencia, conversao, escassez-temporal, deadline]
-funnel_stages: [bofu]
-audience_temp: [warm, hot]
+angles:
+- urgencia
+- conversao
+- escassez-temporal
+- deadline
+funnel_stages:
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, flash-sale, retargeting-quente, oferta-prazo]
-avoid_for: [cold-audience, premium-luxo, sempre-verde]
-event_tags: [flash-sale, black-friday, cyber-monday, relaunch, expiring-offer]
-
+best_for:
+- conversao-direta
+- flash-sale
+- retargeting-quente
+- oferta-prazo
+avoid_for:
+- cold-audience
+- premium-luxo
+- sempre-verde
+event_tags:
+- flash-sale
+- black-friday
+- cyber-monday
+- relaunch
+- expiring-offer
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — timer agressivo viola editorial" }
-    - { id: taboola_midarticle,     reason: "Native — urgência explícita reprovada" }
-    - { id: yt_masthead,            reason: "Formato 16:9 — timer grande não ancora em wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para timer + CTA" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — ilegível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — timer perde impacto" }
+  - id: taboola_feed_thumbnail
+    reason: Native — timer agressivo viola editorial
+  - id: taboola_midarticle
+    reason: Native — urgência explícita reprovada
+  - id: yt_masthead
+    reason: Formato 16:9 — timer grande não ancora em wide
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para timer + CTA
+  - id: gdn_mobile_banner
+    reason: 320x50 — ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — timer perde impacto
+template_color_defaults:
+  BG_PRIMARY: '#DC2626'
+  BADGE_BG: '#FDE047'
+  ACCENT: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Urgency / Countdown Timer
@@ -103,9 +170,9 @@ Anúncio estático com timer visual de contagem regressiva (ex: 23:47:12) + ofer
 Create an Urgency Countdown Timer ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: solid alarm red #DC2626 with 5% noise texture, optional faint radial lines from center at 5% opacity white
-- Top (6-14%): small yellow #FDE047 rounded pill badge with uppercase black bold text "{TIMER_LABEL}" like "OFERTA ACABA EM"
-- Timer block (14-42%): three large black #000000 rectangular blocks side by side, each with 16px rounded corners, displaying "{HOURS}" and "{MINUTES}" and "{SECONDS}" in massive white digital-style Oswald or Roboto Mono Bold 120-140pt inside each block, separated by large white colons ":"; small yellow uppercase labels "HORAS" "MIN" "SEG" below each block in Inter Bold 14pt
+- Background: solid alarm {BG_PRIMARY} with 5% noise texture, optional faint radial lines from center at 5% opacity white
+- Top (6-14%): small {BADGE_BG} rounded pill badge with uppercase black bold text "{TIMER_LABEL}" like "OFERTA ACABA EM"
+- Timer block (14-42%): three large {ACCENT} rectangular blocks side by side, each with 16px rounded corners, displaying "{HOURS}" and "{MINUTES}" and "{SECONDS}" in massive white digital-style Oswald or Roboto Mono Bold 120-140pt inside each block, separated by large white colons ":"; small yellow uppercase labels "HORAS" "MIN" "SEG" below each block in Inter Bold 14pt
 - Headline (42-54%): "{HEADLINE}" in white Montserrat Black uppercase 38pt, max 2 lines, centered
 - Middle-right (54-80%): photographic hero of {PRODUCT_HERO_VISUAL} with hard key light from top-left at 45 degrees, dramatic shadow, product slightly tilted 10 degrees
 - Optional left of product: old price "{OLD_PRICE}" struck-through + new price "{NEW_PRICE}" in yellow big text

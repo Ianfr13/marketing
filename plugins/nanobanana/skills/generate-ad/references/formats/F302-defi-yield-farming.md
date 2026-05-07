@@ -6,37 +6,92 @@ category: Finance
 subcategory: Crypto & DeFi
 industry: finance
 ad_type: static
-angles: [rendimento, apy, autonomia, cripto]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- rendimento
+- apy
+- autonomia
+- cripto
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, app-install, retargeting]
-avoid_for: [conservative-audience, senior-55+, b2b-enterprise]
-event_tags: [apy-surge, new-pool]
-
+best_for:
+- lead-gen
+- app-install
+- retargeting
+avoid_for:
+- conservative-audience
+- senior-55+
+- b2b-enterprise
+event_tags:
+- apy-surge
+- new-pool
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — DeFi/yield viola diretriz Taboola" }
-    - { id: taboola_midarticle,     reason: "Native — APY chamativo reprova" }
-    - { id: yt_masthead,            reason: "Categoria crypto sensível Google" }
-    - { id: gdn_leaderboard,        reason: "Crypto + APY alto não cabe em 728x90" }
-    - { id: gdn_mobile_banner,      reason: "320x50 inviável" }
-    - { id: fb_right_column,        reason: "Crypto reprova taxa alta em right column" }
+  - id: taboola_feed_thumbnail
+    reason: Native — DeFi/yield viola diretriz Taboola
+  - id: taboola_midarticle
+    reason: Native — APY chamativo reprova
+  - id: yt_masthead
+    reason: Categoria crypto sensível Google
+  - id: gdn_leaderboard
+    reason: Crypto + APY alto não cabe em 728x90
+  - id: gdn_mobile_banner
+    reason: 320x50 inviável
+  - id: fb_right_column
+    reason: Crypto reprova taxa alta em right column
+template_color_defaults:
+  BG_PRIMARY: '#0F0F1E'
+  BG_SECONDARY: '#1A1A2E'
+  ACCENT: '#10B981'
+  BADGE_BG: '#FFFFFF'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # DeFi / Yield Farming
@@ -94,12 +149,12 @@ Anúncio estático promovendo pool de yield farming / staking DeFi. APY numéric
 Create a DeFi yield farming ad in {ASPECT_RATIO} aspect ratio for {PROTOCOL_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: deep crypto dark gradient from #0F0F1E to #1A1A2E, subtle vector grid at 3% opacity, small digital dust particles scattered
-- Center-left: massive APY number "{APY_PERCENT}%" in neon green #10B981 Orbitron-style bold numerals, occupies 40% of image height, strong green glow beneath at 40px blur 50% opacity
+- Background: deep crypto dark gradient from {BG_PRIMARY} to {BG_SECONDARY}, subtle vector grid at 3% opacity, small digital dust particles scattered
+- Center-left: massive APY number "{APY_PERCENT}%" in neon {ACCENT} Orbitron-style bold numerals, occupies 40% of image height, strong green glow beneath at 40px blur 50% opacity
 - Small label above APY: "APY" in white mono uppercase with small "(anualizado)" tooltip
 - Center-right: stacked column of 3 token logos (circular crypto token icons for {TOKEN_LIST}) with tickers in JetBrains Mono, metallic reflective finish
 - Top-left: headline "{HEADLINE}" in white Inter Bold uppercase, 2 lines
-- Bottom strip: TVL value "TVL: {TVL_VALUE}" in grey mono + green audit badge with checkmark "Audited by {AUDITOR_NAME}"
+- Bottom strip: TVL value "TVL: {TVL_VALUE}" in grey mono + {BADGE_BG} audit badge with checkmark "Audited by {AUDITOR_NAME}"
 - Bottom-right: CTA button with gradient green-to-cyan fill and white text "{CTA_TEXT}"
 - Corner watermark: "Powered by {PROTOCOL_NAME}"
 

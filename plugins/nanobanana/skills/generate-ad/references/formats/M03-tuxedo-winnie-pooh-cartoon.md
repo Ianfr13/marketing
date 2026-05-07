@@ -6,39 +6,94 @@ category: Meme & Native Social
 subcategory: Comparison Meme
 industry: multi
 ad_type: meme-static
-angles: [comparison, reframing, humor]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- comparison
+- reframing
+- humor
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [engagement, positioning, brand-awareness, reframe-objecao]
-avoid_for: [premium-luxo, b2b-enterprise]
+best_for:
+- engagement
+- positioning
+- brand-awareness
+- reframe-objecao
+avoid_for:
+- premium-luxo
+- b2b-enterprise
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: horizontal }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,        name: "Instagram Feed",       aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,     name: "Instagram Stories",    aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover, name: "Instagram Reels Cover",aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,     name: "Instagram Explore",    aspect: "1:1",  pixels: "1080x1080", recommended: true }
-    - { id: fb_feed,        name: "Facebook Feed",        aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,     name: "Facebook Stories",     aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — meme viola editorial" }
-    - { id: taboola_feed_square,    reason: "Native" }
-    - { id: taboola_midarticle,     reason: "Native" }
-    - { id: fb_right_column,        reason: "Low-res" }
-    - { id: gdn_leaderboard,        reason: "728x90 — 2 painéis não cabem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — ilegível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: yt_masthead,            reason: "16:9 — formato é vertical" }
+  - id: taboola_feed_thumbnail
+    reason: Native — meme viola editorial
+  - id: taboola_feed_square
+    reason: Native
+  - id: taboola_midarticle
+    reason: Native
+  - id: fb_right_column
+    reason: Low-res
+  - id: gdn_leaderboard
+    reason: 728x90 — 2 painéis não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: yt_masthead
+    reason: 16:9 — formato é vertical
+template_color_defaults:
+  BG_PRIMARY: '#FFFFFF'
+  ACCENT: '#E3B448'
+  ACCENT_2: '#D9372E'
+  TEXT_PRIMARY: '#000000'
+  ACCENT_3: '#000000'
 ---
 
 # Tuxedo Winnie Pooh (Cartoon)
@@ -93,15 +148,15 @@ Meme estático em duas molduras empilhadas, formato Tuxedo Winnie Pooh ilustrado
 ### Base (aspect 1:1 e 4:5)
 
 ```nano-banana-template
-Create a cartoon Tuxedo Winnie the Pooh meme in {ASPECT_RATIO} aspect ratio. Two horizontally stacked panels, equal 50/50 split, separated by a solid 4px black horizontal line. Flat white #FFFFFF background in both panels.
+Create a cartoon Tuxedo Winnie the Pooh meme in {ASPECT_RATIO} aspect ratio. Two horizontally stacked panels, equal 50/50 split, separated by a solid 4px black horizontal line. Flat {BG_PRIMARY} background in both panels.
 
 PANEL 1 (TOP - CASUAL):
-- Left 35%: cartoon illustration of a chubby yellow bear (Winnie the Pooh style, original character safe parody), wearing his classic simple red cropped t-shirt, neutral expression, looking toward the right. Bold black outlines, flat yellow #E3B448 body, red #D9372E shirt.
-- Right 65%: uppercase bold humanist sans-serif text "{CASUAL_LABEL}" in solid black #000000, max 8 words, centered vertically, 40px inner margin.
+- Left 35%: cartoon illustration of a chubby yellow bear (Winnie the Pooh style, original character safe parody), wearing his classic simple red cropped t-shirt, neutral expression, looking toward the right. Bold black outlines, flat {ACCENT} body, {ACCENT_2} shirt.
+- Right 65%: uppercase bold humanist sans-serif text "{CASUAL_LABEL}" in {TEXT_PRIMARY}, max 8 words, centered vertically, 40px inner margin.
 
 PANEL 2 (BOTTOM - SOPHISTICATED):
 - Left 35%: SAME chubby yellow bear character, now wearing a formal black tuxedo with a white bowtie and optional monocle, slight smirk, dignified expression. Subtle sparkle/shine dots around the tuxedo. Bold black outlines, flat colors.
-- Right 65%: uppercase bold humanist sans-serif text "{SOPHISTICATED_LABEL}" in solid black #000000, max 8 words, centered vertically, 40px inner margin. Include product/brand name "{PRODUCT_NAME}" naturally in this label.
+- Right 65%: uppercase bold humanist sans-serif text "{SOPHISTICATED_LABEL}" in {ACCENT_3}, max 8 words, centered vertically, 40px inner margin. Include product/brand name "{PRODUCT_NAME}" naturally in this label.
 
 STYLE:
 - Pure cartoon illustration, NOT photorealistic. Bold outlines, flat colors, zero gradients.

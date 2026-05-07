@@ -6,40 +6,90 @@ category: Educação & Info Product
 subcategory: Narrativa & Storytelling
 industry: multi
 ad_type: carousel
-angles: [storytelling, emotional, engajamento, brand-building]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- storytelling
+- emotional
+- engajamento
+- brand-building
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 4
 text_heavy: true
 generation_steps: 1
-best_for: [brand-awareness, engajamento, emotional-connection, founder-story]
-avoid_for: [bofu-aggressive, premium-luxo-transacional, b2b-tecnico]
+best_for:
+- brand-awareness
+- engajamento
+- emotional-connection
+- founder-story
+avoid_for:
+- bofu-aggressive
+- premium-luxo-transacional
+- b2b-tecnico
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical, supported: false }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+    supported: false
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed, name: "Instagram Feed", aspect: "4:5", pixels: "1080x1350", recommended: true }
-    - { id: fb_feed, name: "Facebook Feed", aspect: "4:5", pixels: "1080x1350" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
   unsupported:
-    - { id: ig_stories, reason: "Carrossel não roda em Stories" }
-    - { id: fb_stories, reason: "Carrossel não roda em Stories" }
-    - { id: ig_reels_cover, reason: "Reels cover é single-frame" }
-    - { id: yt_shorts_cover, reason: "Shorts não suporta multi-card" }
-    - { id: ig_explore, reason: "Explore renderiza apenas slide 1 — arc perde" }
-    - { id: fb_marketplace, reason: "Marketplace é single-image" }
-    - { id: meta_audience_network, reason: "Audience Network não suporta multi-card" }
-    - { id: taboola_feed_thumbnail, reason: "Native é single-frame" }
-    - { id: taboola_feed_square, reason: "Native é single-frame" }
-    - { id: taboola_midarticle, reason: "Native é single-frame" }
-    - { id: yt_masthead, reason: "16:9 não suporta carrossel" }
-    - { id: gdn_medium_rectangle, reason: "Display é single-frame" }
-    - { id: fb_right_column, reason: "Low-res desktop, single-image" }
+  - id: ig_stories
+    reason: Carrossel não roda em Stories
+  - id: fb_stories
+    reason: Carrossel não roda em Stories
+  - id: ig_reels_cover
+    reason: Reels cover é single-frame
+  - id: yt_shorts_cover
+    reason: Shorts não suporta multi-card
+  - id: ig_explore
+    reason: Explore renderiza apenas slide 1 — arc perde
+  - id: fb_marketplace
+    reason: Marketplace é single-image
+  - id: meta_audience_network
+    reason: Audience Network não suporta multi-card
+  - id: taboola_feed_thumbnail
+    reason: Native é single-frame
+  - id: taboola_feed_square
+    reason: Native é single-frame
+  - id: taboola_midarticle
+    reason: Native é single-frame
+  - id: yt_masthead
+    reason: 16:9 não suporta carrossel
+  - id: gdn_medium_rectangle
+    reason: Display é single-frame
+  - id: fb_right_column
+    reason: Low-res desktop, single-image
+template_color_defaults:
+  BG_PRIMARY: '#F5F1E8'
+  BG_PRIMARY_2: '#1A1A2E'
+  BG_SECONDARY: '#C65D3A'
+  BG_SECONDARY_2: '#F5F1E8'
+  BG_SECONDARY_3: '#0A0A0A'
 ---
 
 # Story Arc / Narrative Sequence
@@ -107,10 +157,10 @@ Create slide {SLIDE_NUMBER} of {TOTAL_SLIDES} in a Story Arc Narrative Carousel 
 
 GLOBAL STYLE:
 - Editorial documentary aesthetic — The Atlantic / Monocle feel, never commercial
-- Background: cream #F5F1E8 solid with subtle 4% paper-grain texture
+- Background: {BG_PRIMARY} solid with subtle 4% paper-grain texture
 - Photography when present: cinematic golden-hour or soft overcast light, 30-degree key with warm fill, shallow depth of field, real candid moments, no stock-photo feel
 - Typography: Playfair Display Black for chapter tags, Montserrat ExtraBold for headlines, Lora Regular or Inter Regular for body
-- Palette: navy #1A1A2E for primary text, terracotta #C65D3A for accents, cream #F5F1E8 background, black #0A0A0A for climax slide
+- Palette: {BG_PRIMARY_2} for primary text, terracotta {BG_SECONDARY} for accents, {BG_SECONDARY_2} background, {BG_SECONDARY_3} for climax slide
 - Flat-color typography, correct spelling mandatory, no text drop-shadows
 - Output text in {LANGUAGE}
 

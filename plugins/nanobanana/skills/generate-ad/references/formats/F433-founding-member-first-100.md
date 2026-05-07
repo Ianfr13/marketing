@@ -6,42 +6,111 @@ category: Launches & Crowdfunding
 subcategory: Early-Access & Charter Launch
 industry: multi
 ad_type: static
-angles: [exclusividade, pertencimento, early-bird, escassez-numero]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- exclusividade
+- pertencimento
+- early-bird
+- escassez-numero
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [launch, conversao-direta, community-building, prelaunch]
-avoid_for: [cold-audience-impulse, flash-sale, commodity]
-event_tags: [launch, early-access, charter-member, pre-sale]
-
+best_for:
+- launch
+- conversao-direta
+- community-building
+- prelaunch
+avoid_for:
+- cold-audience-impulse
+- flash-sale
+- commodity
+event_tags:
+- launch
+- early-access
+- charter-member
+- pre-sale
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — exclusividade promocional viola diretriz" }
-    - { id: taboola_feed_square,    reason: "Native — emblema e número parecem promo, não editorial" }
-    - { id: taboola_midarticle,     reason: "Native — violação idem" }
-    - { id: yt_masthead,            reason: "Vertical-first, wide crop quebra layout do emblema" }
-    - { id: gdn_leaderboard,        reason: "728x90 — emblema + copy não lêem em banner estreito" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res perde nuance do emblema foil" }
+  - id: taboola_feed_thumbnail
+    reason: Native — exclusividade promocional viola diretriz
+  - id: taboola_feed_square
+    reason: Native — emblema e número parecem promo, não editorial
+  - id: taboola_midarticle
+    reason: Native — violação idem
+  - id: yt_masthead
+    reason: Vertical-first, wide crop quebra layout do emblema
+  - id: gdn_leaderboard
+    reason: 728x90 — emblema + copy não lêem em banner estreito
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res perde nuance do emblema foil
+template_color_defaults:
+  BG_PRIMARY: '#FAF7F0'
+  BG_SECONDARY: '#0D0D0D'
+  TEXT_PRIMARY: '#C9A15C'
+  ACCENT: '#B7804A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Founding Member / First 100
@@ -102,9 +171,9 @@ Anúncio estático que convida a audiência a se tornar um dos primeiros 100 (ou
 Create an elegant Founding Member launch ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}, with the visual language of a charter club invitation or certificate.
 
 COMPOSITION (horizontal layout):
-- Background: {BACKGROUND_TONE} (off-white cream #FAF7F0 OR sophisticated black #0D0D0D) with subtle cotton-paper texture, 6% fine grain
-- Top 15-25%: circular medallion emblem in metallic gold foil #C9A15C, diameter 25% of image width, with "FOUNDING MEMBER" text curved along the upper arc in Playfair Display SemiBold small-caps, letter-spacing +300, a central ornamental element (laurel / shield / crest), and "{BRAND_NAME}" curved along the lower arc. Emblem has a diagonal linear highlight simulating foil reflection.
-- Center 25-50%: massive numeral "{MEMBER_LIMIT}" (e.g. "100") in Didot Bold or Playfair Italic, metallic gold or bronze #B7804A, occupying 25% of image height, centered, with a thin tagline below in small-caps "{MEMBER_TAGLINE}" (e.g. "primeiros 100 membros")
+- Background: {BACKGROUND_TONE} ({BG_PRIMARY} OR sophisticated {BG_SECONDARY}) with subtle cotton-paper texture, 6% fine grain
+- Top 15-25%: circular medallion emblem in metallic gold foil {TEXT_PRIMARY}, diameter 25% of image width, with "FOUNDING MEMBER" text curved along the upper arc in Playfair Display SemiBold small-caps, letter-spacing +300, a central ornamental element (laurel / shield / crest), and "{BRAND_NAME}" curved along the lower arc. Emblem has a diagonal linear highlight simulating foil reflection.
+- Center 25-50%: massive numeral "{MEMBER_LIMIT}" (e.g. "100") in Didot Bold or Playfair Italic, metallic gold or {ACCENT}, occupying 25% of image height, centered, with a thin tagline below in small-caps "{MEMBER_TAGLINE}" (e.g. "primeiros 100 membros")
 - Middle-lower 50-75%: photorealistic hero of {PRODUCT_HERO_VISUAL} on a soft shadow, editorial styling, single soft key light from upper-left at 30 degrees, long soft drop shadow at 20 degrees, 20% opacity, 50px blur
 - Lower 75-90%: three benefit lines stacked horizontally with tiny minimalist line icons + text: "{BENEFIT_1}", "{BENEFIT_2}", "{BENEFIT_3}" — all in Inter Regular, dark text on light OR gold text on dark
 - Bottom 10%: rectangular CTA button with thin gold outline (no fill), gold text "{CTA_TEXT}", and below in tiny DM Mono: "{COUNTER_TEXT}" (e.g. "37 / 100 restantes")

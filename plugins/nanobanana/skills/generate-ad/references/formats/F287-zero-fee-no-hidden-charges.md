@@ -6,39 +6,108 @@ category: Finance
 subcategory: Fintech — Transparência & Tarifas
 industry: finance
 ad_type: static
-angles: [transparencia, anti-bankao, economia, confianca]
-funnel_stages: [tofu, mofu, bofu]
-audience_temp: [cold, warm, hot]
+angles:
+- transparencia
+- anti-bankao
+- economia
+- confianca
+funnel_stages:
+- tofu
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, migracao-concorrente, brand-awareness, retargeting]
-avoid_for: [luxo-premium, b2b-enterprise]
-event_tags: [migracao-conta, black-friday, fim-de-ano]
-
+best_for:
+- conversao-direta
+- migracao-concorrente
+- brand-awareness
+- retargeting
+avoid_for:
+- luxo-premium
+- b2b-enterprise
+event_tags:
+- migracao-conta
+- black-friday
+- fim-de-ano
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed",        aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,            name: "YouTube Masthead",    aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: gdn_leaderboard,        reason: "728x90 — lista de tarifas zeradas não cabe" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — checklist ilegível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop — perde legibilidade da lista" }
+  - id: gdn_leaderboard
+    reason: 728x90 — lista de tarifas zeradas não cabe
+  - id: gdn_mobile_banner
+    reason: 320x50 — checklist ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — perde legibilidade da lista
+template_color_defaults:
+  BG_PRIMARY: '#E8F5ED'
+  TEXT_PRIMARY: '#1A1A1A'
+  ACCENT: '#00C27A'
+  BORDER: '#E5E7EB'
+  TEXT_MUTED: '#6B7280'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Zero Fee / No Hidden Charges
@@ -100,16 +169,16 @@ Anúncio estático estruturado como checklist de tarifas zeradas — cada taxa c
 Create a transparency-focused Zero Fee fintech ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: soft trust-green #E8F5ED solid color with 2% film grain texture, optional very low opacity (3%) tiled checkmark pattern, no banding
-- Top-left: headline "{HEADLINE}" in Inter Bold uppercase or title case, graphite #1A1A1A, 2 lines, large
+- Background: soft trust-{BG_PRIMARY} solid color with 2% film grain texture, optional very low opacity (3%) tiled checkmark pattern, no banding
+- Top-left: headline "{HEADLINE}" in Inter Bold uppercase or title case, graphite {TEXT_PRIMARY}, 2 lines, large
 - Center-left (60% width): vertical checklist of 5 to 6 items. Each row contains:
-  - Green checkmark icon #00C27A on the far left
+  - Green checkmark icon {ACCENT} on the far left
   - Fee name "{FEE_LABEL_N}" in Inter SemiBold, graphite, mid-weight
-  - Large green "R$ 0,00" #00C27A in Inter ExtraBold on the far right of each row — 20% larger than the fee name
-  - Thin horizontal divider between rows in gray #E5E7EB
+  - Large green "R$ 0,00" {ACCENT} in Inter ExtraBold on the far right of each row — 20% larger than the fee name
+ - Thin horizontal divider between rows in {BORDER}
 - Right 35% of frame: photorealistic hero shot of {PRODUCT_HERO_VISUAL} — credit card, phone showing bank app, or wallet — tilted 8 degrees, soft key light at 45 degrees from top-left, clean specular highlights, drop shadow beneath at 45 degrees with 25px blur and 20% opacity
 - Bottom-left: black rounded pill CTA button with white bold text "{CTA_TEXT}"
-- Bottom-right: tiny disclaimer "{DISCLAIMER_LINE}" in small gray #6B7280
+- Bottom-right: tiny disclaimer "{DISCLAIMER_LINE}" in small {TEXT_MUTED}
 
 STYLE:
 - Clean transparent fintech aesthetic — Nubank, C6, Inter, Wise visual language

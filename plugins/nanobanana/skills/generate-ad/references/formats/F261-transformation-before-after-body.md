@@ -6,41 +6,105 @@ category: E-Commerce & DTC
 subcategory: Health, Fitness & Wellness — Transformation
 industry: health
 ad_type: static
-angles: [transformacao, prova-social, antes-depois, resultado-visivel]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- transformacao
+- prova-social
+- antes-depois
+- resultado-visivel
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, prova-social, retargeting, programa-assinatura, nutricao-suplemento]
-avoid_for: [cold-audience-virgem, audiencia-body-positivity-pura, categoria-nao-fisica]
-event_tags: [summer-body, ano-novo, desafio-30-dias, prova-real]
-
+best_for:
+- conversao-direta
+- prova-social
+- retargeting
+- programa-assinatura
+- nutricao-suplemento
+avoid_for:
+- cold-audience-virgem
+- audiencia-body-positivity-pura
+- categoria-nao-fisica
+event_tags:
+- summer-body
+- ano-novo
+- desafio-30-dias
+- prova-real
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: split-half }
-  "4:5":  { pixels: "1080x1350", layout: split-half, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: stacked-top-bottom }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: split-half
+  '4:5':
+    pixels: 1080x1350
+    layout: split-half
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: stacked-top-bottom
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — transformação corporal viola diretrizes editoriais" }
-    - { id: taboola_feed_square,    reason: "Native — idem" }
-    - { id: taboola_midarticle,     reason: "Native — idem" }
-    - { id: yt_masthead,            reason: "Wide — split vertical antes/depois quebra" }
-    - { id: gdn_leaderboard,        reason: "728x90 — split impossível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — perde detalhe corporal" }
+  - id: taboola_feed_thumbnail
+    reason: Native — transformação corporal viola diretrizes editoriais
+  - id: taboola_feed_square
+    reason: Native — idem
+  - id: taboola_midarticle
+    reason: Native — idem
+  - id: yt_masthead
+    reason: Wide — split vertical antes/depois quebra
+  - id: gdn_leaderboard
+    reason: 728x90 — split impossível
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — perde detalhe corporal
+template_color_defaults:
+  ACCENT: '#8A8F9C'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Transformation Before/After (Body)
@@ -105,7 +169,7 @@ COMPOSITION (vertical split 50/50):
 - Canvas divided vertically 50/50 by a 4px white line
 - Both halves: {BACKGROUND_COLOR} solid clean background, same lighting setup across both photos
 - LEFT half ("ANTES · DIA 0"):
-  • Top label: "ANTES · DIA 0" in uppercase condensed sans-serif bold, cool gray #8A8F9C, wide tracking
+ • Top label: "ANTES · DIA 0" in uppercase condensed sans-serif bold, {ACCENT}, wide tracking
   • Center: photorealistic three-quarter portrait of {SUBJECT_DESCRIPTION} photographed at {PHOTO_DAY_0_DESCRIPTION}, identical camera angle, identical lighting from same direction as RIGHT half
   • Bottom metric: "{METRIC_BEFORE}" in monospace typography, charcoal
 - RIGHT half ("DEPOIS · DIA {DURATION}"):

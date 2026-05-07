@@ -6,39 +6,96 @@ category: Meme & Native Social
 subcategory: Denial-Pain Meme
 industry: multi
 ad_type: meme-static
-angles: [denial-pain, call-out, identity, humor]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- denial-pain
+- call-out
+- identity
+- humor
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [engagement, call-out, pain-activation, brand-awareness]
-avoid_for: [premium-luxo, b2b-enterprise, audiencia-sensivel-saude-mental]
+best_for:
+- engagement
+- call-out
+- pain-activation
+- brand-awareness
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- audiencia-sensivel-saude-mental
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: horizontal }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,        name: "Instagram Feed",       aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,     name: "Instagram Stories",    aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover, name: "Instagram Reels Cover",aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,     name: "Instagram Explore",    aspect: "1:1",  pixels: "1080x1080", recommended: true }
-    - { id: fb_feed,        name: "Facebook Feed",        aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,     name: "Facebook Stories",     aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — meme viola editorial" }
-    - { id: taboola_feed_square,    reason: "Native" }
-    - { id: taboola_midarticle,     reason: "Native" }
-    - { id: fb_right_column,        reason: "Low-res" }
-    - { id: gdn_leaderboard,        reason: "728x90 — cena horizontal ampla não cabe" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: yt_masthead,            reason: "16:9 — composição vertical do fogo perde" }
+  - id: taboola_feed_thumbnail
+    reason: Native — meme viola editorial
+  - id: taboola_feed_square
+    reason: Native
+  - id: taboola_midarticle
+    reason: Native
+  - id: fb_right_column
+    reason: Low-res
+  - id: gdn_leaderboard
+    reason: 728x90 — cena horizontal ampla não cabe
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: yt_masthead
+    reason: 16:9 — composição vertical do fogo perde
+template_color_defaults:
+  BORDER: '#FFFFFF'
+  ACCENT: '#C08A5B'
+  BG_PRIMARY: '#E65100'
+  BG_SECONDARY: '#F2A800'
+  BG_SECONDARY_2: '#7E7E7E'
 ---
 
 # This Is Fine (Cartoon)
@@ -97,15 +154,15 @@ Meme estático em formato This Is Fine ilustrado. Um cachorro cartoon sentado a 
 Create a cartoon This Is Fine meme in {ASPECT_RATIO} aspect ratio. Single centered scene on a burning room backdrop with flat yellow-orange flames.
 
 TOP LABEL (optional narrative):
-- Uppercase bold Impact text "{NARRATIVE_LABEL}" in white #FFFFFF with 4px solid black outline, positioned in top 10-20%, max 8 words. If not provided, omit.
+- Uppercase bold Impact text "{NARRATIVE_LABEL}" in {BORDER} with 4px solid black outline, positioned in top 10-20%, max 8 words. If not provided, omit.
 
 CENTER SCENE:
-- Cartoon dog with light brown fur #C08A5B and a small round green hat, sitting upright at a small square table in the center of the image. Dog has a calm neutral expression, slight resigned smile. Holding a white coffee mug with one paw. Bold black outlines 3px, flat cartoon colors.
-- Surrounding the dog: stylized flat cartoon flames in layered orange #E65100 and yellow #F2A800 tones, flames dancing at the edges and background of the scene. Grey smoke #7E7E7E drifting in the corners. The dog is completely unbothered.
+- Cartoon dog with light brown fur {ACCENT} and a small round green hat, sitting upright at a small square table in the center of the image. Dog has a calm neutral expression, slight resigned smile. Holding a white coffee mug with one paw. Bold black outlines 3px, flat cartoon colors.
+- Surrounding the dog: stylized flat cartoon flames in layered {BG_PRIMARY} and {BG_SECONDARY} tones, flames dancing at the edges and background of the scene. Grey smoke {BG_SECONDARY_2} drifting in the corners. The dog is completely unbothered.
 - Speech bubble emerging from the dog's mouth: white rounded speech bubble with 3px black outline, containing uppercase humanist sans-serif black text "{QUOTE_TEXT}" (max 6 words).
 
 BOTTOM LABEL (resolution):
-- Uppercase bold humanist sans-serif text "{RESOLUTION_LABEL}" in white #FFFFFF with 3px black outline, positioned in bottom 15%, max 8 words. Include product name "{PRODUCT_NAME}" naturally here.
+- Uppercase bold humanist sans-serif text "{RESOLUTION_LABEL}" in {BORDER} with 3px black outline, positioned in bottom 15%, max 8 words. Include product name "{PRODUCT_NAME}" naturally here.
 
 STYLE:
 - Pure cartoon illustration, NOT photorealistic. Bold outlines, flat cartoon colors, zero gradients.

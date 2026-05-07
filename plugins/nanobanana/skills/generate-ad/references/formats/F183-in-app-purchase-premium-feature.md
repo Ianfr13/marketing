@@ -6,41 +6,108 @@ category: Mobile Apps & Games
 subcategory: Monetization & Upsell
 industry: tech
 ad_type: static
-angles: [upgrade, unlock, premium-value, pro-tier]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- upgrade
+- unlock
+- premium-value
+- pro-tier
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [upsell-free-user, iap-conversion, pro-tier-push, retargeting-free]
-avoid_for: [cold-audience-first-touch, brand-awareness, premium-luxo]
-event_tags: [pro-launch, iap-promo, upgrade-push]
-
+best_for:
+- upsell-free-user
+- iap-conversion
+- pro-tier-push
+- retargeting-free
+avoid_for:
+- cold-audience-first-touch
+- brand-awareness
+- premium-luxo
+event_tags:
+- pro-launch
+- iap-promo
+- upgrade-push
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical, recommended: true }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+    recommended: true
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920", recommended: true }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+    recommended: true
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — IAP promo viola editorial" }
-    - { id: taboola_feed_square,    reason: "Native — CTA de compra é reprovado" }
-    - { id: taboola_midarticle,     reason: "Native — upgrade push é ad-like" }
-    - { id: yt_masthead,            reason: "Formato 16:9 — IAP card vertical não adapta" }
-    - { id: gdn_leaderboard,        reason: "728x90 — features + preço não cabem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: gdn_large_mobile,       reason: "320x100 — espaço insuficiente" }
-    - { id: fb_right_column,        reason: "Low-res — detalhes perdem" }
+  - id: taboola_feed_thumbnail
+    reason: Native — IAP promo viola editorial
+  - id: taboola_feed_square
+    reason: Native — CTA de compra é reprovado
+  - id: taboola_midarticle
+    reason: Native — upgrade push é ad-like
+  - id: yt_masthead
+    reason: Formato 16:9 — IAP card vertical não adapta
+  - id: gdn_leaderboard
+    reason: 728x90 — features + preço não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: gdn_large_mobile
+    reason: 320x100 — espaço insuficiente
+  - id: fb_right_column
+    reason: Low-res — detalhes perdem
+template_color_defaults:
+  BG_PRIMARY: '#0F172A'
+  BG_SECONDARY: '#1E293B'
+  ACCENT: '#D4AF37'
+  TEXT_PRIMARY: '#D4AF37'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # In-App Purchase / Premium Feature
@@ -103,15 +170,15 @@ Anúncio estático de upgrade de tier — free → pro, basic → premium, assin
 Create an In-App Purchase / Premium Feature ad in {ASPECT_RATIO} aspect ratio for {APP_NAME} Pro/Premium tier.
 
 COMPOSITION (premium upgrade layout):
-- Background: dark navy gradient from #0F172A to #1E293B, subtle gold particle mesh at 10% opacity, 3% film grain, no banding
-- Top (5-20%): large metallic gold crown icon (#D4AF37) centered, 180px, with specular highlight from top-left at 30 degrees, gold soft glow behind (24px blur, 20% opacity)
-- 20-30%: label "{TIER_LABEL}" in Inter Black 64pt with +2% letter-spacing, gold #D4AF37 color
+- Background: dark navy gradient from {BG_PRIMARY} to {BG_SECONDARY}, subtle gold particle mesh at 10% opacity, 3% film grain, no banding
+- Top (5-20%): large metallic gold crown icon ({ACCENT}) centered, 180px, with specular highlight from top-left at 30 degrees, gold soft glow behind (24px blur, 20% opacity)
+- 20-30%: label "{TIER_LABEL}" in Inter Black 64pt with +2% letter-spacing, {ACCENT} color
 - 30-36%: headline "{HEADLINE}" in Inter Bold 32pt, white, centered
 - 38-70%: vertical list of 4 feature rows, each row:
   - Gold checkmark icon on left
   - Feature text "{FEATURE_N}" in Inter Medium 22pt, white
   - 24px vertical spacing between rows, subtle 1px gold divider at 20% opacity
-- 72-82%: price pill centered with gold #D4AF37 fill, black Inter Bold 40pt text "{PRICE_DISPLAY}", 16px padding
+- 72-82%: price pill centered with {TEXT_PRIMARY} fill, black Inter Bold 40pt text "{PRICE_DISPLAY}", 16px padding
 - 84-92%: solid white pill CTA "{CTA_TEXT}" centered, black bold uppercase text
 - 93-100%: small risk reversal "{RISK_REVERSAL}" in white 70% opacity centered
 

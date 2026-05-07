@@ -6,42 +6,111 @@ category: E-Commerce & DTC
 subcategory: Urgency & Re-engagement
 industry: multi
 ad_type: static
-angles: [restock, fomo, desejo-reprimido, urgencia, retargeting]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- restock
+- fomo
+- desejo-reprimido
+- urgencia
+- retargeting
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [retargeting, waitlist-conversion, reativacao-base, flash-restock]
-avoid_for: [cold-audience, never-sold-out-products, b2b-enterprise]
-event_tags: [restock, wait-list, back-in-stock, limited-run]
-
+best_for:
+- retargeting
+- waitlist-conversion
+- reativacao-base
+- flash-restock
+avoid_for:
+- cold-audience
+- never-sold-out-products
+- b2b-enterprise
+event_tags:
+- restock
+- wait-list
+- back-in-stock
+- limited-run
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — selo RESTOCK parece promocional em editorial" }
-    - { id: taboola_feed_square,    reason: "Native — tom de urgência reprova CTR" }
-    - { id: taboola_midarticle,     reason: "Native — contexto de estoque fora do editorial hard news" }
-    - { id: yt_masthead,            reason: "16:9 — stamp de restock não traduz bem em banner horizontal" }
-    - { id: gdn_leaderboard,        reason: "728x90 — selo VOLTOU e produto ilegíveis" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para stamp + produto + CTA" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res desktop — stamp de restock perde impacto" }
+  - id: taboola_feed_thumbnail
+    reason: Native — selo RESTOCK parece promocional em editorial
+  - id: taboola_feed_square
+    reason: Native — tom de urgência reprova CTR
+  - id: taboola_midarticle
+    reason: Native — contexto de estoque fora do editorial hard news
+  - id: yt_masthead
+    reason: 16:9 — stamp de restock não traduz bem em banner horizontal
+  - id: gdn_leaderboard
+    reason: 728x90 — selo VOLTOU e produto ilegíveis
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para stamp + produto + CTA
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res desktop — stamp de restock perde impacto
+template_color_defaults:
+  BG_PRIMARY: '#10B981'
+  BG_SECONDARY: '#FAFAFA'
+  ACCENT: '#DC2626'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Restock Alert / Back in Stock
@@ -103,8 +172,8 @@ Anúncio estático que comunica o retorno de um produto esgotado com stamp/carim
 Create a confident Restock Alert ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME} returning to stock.
 
 COMPOSITION (horizontal layout):
-- Background: vibrant solid color {BG_COLOR} (default green #10B981 for "good news" or white #FAFAFA for stamp vintage feel), with 3% subtle noise overlay, soft radial halo behind the product position
-- Top-right corner: rubber-stamp style "VOLTOU" (or "{STAMP_TEXT}") in distressed display typography, ink color {STAMP_COLOR} (default deep red #DC2626), with authentic stamp texture — irregular edges, uneven ink coverage, 85% opacity, rotated -12 degrees, size covering 25% of image width
+- Background: vibrant solid color {BG_COLOR} (default {BG_PRIMARY} for "good news" or {BG_SECONDARY} for stamp vintage feel), with 3% subtle noise overlay, soft radial halo behind the product position
+- Top-right corner: rubber-stamp style "VOLTOU" (or "{STAMP_TEXT}") in distressed display typography, ink color {STAMP_COLOR} (default {ACCENT}), with authentic stamp texture — irregular edges, uneven ink coverage, 85% opacity, rotated -12 degrees, size covering 25% of image width
 - Left-center (40% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft studio lighting with key light from top-left at 45 degrees, subtle specular highlights, drop shadow beneath at 45 degrees 25% opacity 18px blur
 - Top-left: bold uppercase headline "{HEADLINE}" in white (or dark on light background), Montserrat Black, 2 lines maximum
 - Below headline: italic sub-headline "{SUBHEADLINE}" in Inter Medium Italic, white at 85% opacity

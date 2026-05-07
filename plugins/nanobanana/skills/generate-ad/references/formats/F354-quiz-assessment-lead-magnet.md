@@ -6,40 +6,113 @@ category: EdTech, Courses & Coaching
 subcategory: Lead Generation & Qualification
 industry: multi
 ad_type: static
-angles: [curiosidade, auto-descoberta, lead-gen, baixa-friction]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- curiosidade
+- auto-descoberta
+- lead-gen
+- baixa-friction
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, cold-audience, qualificacao, self-assessment]
-avoid_for: [bofu-conversao-direta, premium-luxo, urgencia-pura]
-event_tags: [new-year, seasonal-reset, launch-funnel]
-
+best_for:
+- lead-gen
+- cold-audience
+- qualificacao
+- self-assessment
+avoid_for:
+- bofu-conversao-direta
+- premium-luxo
+- urgencia-pura
+event_tags:
+- new-year
+- seasonal-reset
+- launch-funnel
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumbnail", aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_midarticle,   name: "Taboola Mid-Article",    aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,          name: "YouTube Masthead",       aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumbnail
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_midarticle
+    name: Taboola Mid-Article
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: gdn_leaderboard,      reason: "728x90 — pergunta + opções não cabem" }
-    - { id: gdn_mobile_banner,    reason: "320x50 — ilegível" }
-    - { id: gdn_large_mobile,     reason: "320x100 — idem" }
-    - { id: fb_right_column,      reason: "Low-res — checkboxes ficam embaralhados" }
-    - { id: fb_marketplace,       reason: "Marketplace é retail — quiz soa fora de contexto" }
+  - id: gdn_leaderboard
+    reason: 728x90 — pergunta + opções não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — checkboxes ficam embaralhados
+  - id: fb_marketplace
+    reason: Marketplace é retail — quiz soa fora de contexto
+template_color_defaults:
+  BG_PRIMARY: '#6366F1'
+  BG_SECONDARY: '#8B5CF6'
+  BG_SECONDARY_2: '#10B981'
+  BG_SECONDARY_3: '#059669'
+  BG_PRIMARY_2: '#FFFFFF'
+  TEXT_PRIMARY: '#111827'
+  TEXT_MUTED: '#F3F4F6'
+  ACCENT: '#10B981'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FACC15'
 ---
 
 # Quiz / Assessment Lead Magnet
@@ -99,16 +172,16 @@ Anúncio estático que simula uma pergunta-tela de quiz com 3-4 opções de resp
 Create an engaging Quiz Lead Magnet ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal quiz simulation):
-- Background: smooth gradient from {GRADIENT_COLOR_1} to {GRADIENT_COLOR_2} (ex: #6366F1 to #8B5CF6 purple-blue OR #10B981 to #059669 green), with 3% film grain and subtle geometric floating shapes (small circles and triangles in 15% opacity white)
+- Background: smooth gradient from {GRADIENT_COLOR_1} to {GRADIENT_COLOR_2} (ex: {BG_PRIMARY} to {BG_SECONDARY} purple-blue OR {BG_SECONDARY_2} to {BG_SECONDARY_3} green), with 3% film grain and subtle geometric floating shapes (small circles and triangles in 15% opacity white)
 - Top 8% area: left side "QUIZ_LABEL" text "{QUIZ_LABEL}" (ex: "QUIZ GRATUITO · 2 MIN") in white Inter Bold uppercase with letter-spacing; right side progress indicator "{PROGRESS_LABEL}" (ex: "1 DE 5") in white
 - Top 15-25%: headline "{HEADLINE}" in white Montserrat Bold uppercase, 2 lines max, centered
-- Center 50-60% of image: a white #FFFFFF rounded card with soft 20px drop shadow at 20 degrees 15% opacity, containing:
-  - Question text "{QUESTION}" in black #111827 Montserrat Bold 32-40pt, 2-3 lines
-  - {OPTION_COUNT} options stacked vertically below, each option is a light gray #F3F4F6 pill/rectangle 60px tall containing:
-    - Radio circle on the left (28px, hollow for unselected, filled solid green #10B981 for the "preselected" option)
+- Center 50-60% of image: a {BG_PRIMARY_2} rounded card with soft 20px drop shadow at 20 degrees 15% opacity, containing:
+ - Question text "{QUESTION}" in {TEXT_PRIMARY} Montserrat Bold 32-40pt, 2-3 lines
+ - {OPTION_COUNT} options stacked vertically below, each option is a {TEXT_MUTED} pill/rectangle 60px tall containing:
+ - Radio circle on the left (28px, hollow for unselected, filled {ACCENT} for the "preselected" option)
     - Option text "{OPTION_TEXT}" in black Inter Medium 18-20pt
 - Directly below the card: micro-text "{MICRO_COPY}" (ex: "Resultado personalizado no final") in white Inter Regular 14pt
-- Bottom 10%: centered CTA button "{CTA_TEXT}" in solid black #000000 with white bold text OR yellow #FACC15 with black text, rectangular rounded corners
+- Bottom 10%: centered CTA button "{CTA_TEXT}" in {CTA_BG} with white bold text OR {CTA_TEXT} with black text, rectangular rounded corners
 
 OPTIONS for the question:
 - Option 1: "{OPTION_1}" (preselected — green filled radio)

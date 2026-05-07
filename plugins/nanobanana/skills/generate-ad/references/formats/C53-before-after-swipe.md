@@ -6,40 +6,88 @@ category: E-Commerce & DTC
 subcategory: Transformation
 industry: multi
 ad_type: carousel
-angles: [transformation, social-proof, conversao, prova-visual]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- transformation
+- social-proof
+- conversao
+- prova-visual
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [conversao-direta, social-proof, transformation, retargeting]
-avoid_for: [cold-audience, brand-awareness, b2b-enterprise]
+best_for:
+- conversao-direta
+- social-proof
+- transformation
+- retargeting
+avoid_for:
+- cold-audience
+- brand-awareness
+- b2b-enterprise
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical, supported: false }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+    supported: false
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed, name: "Instagram Feed", aspect: "4:5", pixels: "1080x1350", recommended: true }
-    - { id: fb_feed, name: "Facebook Feed", aspect: "4:5", pixels: "1080x1350" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
   unsupported:
-    - { id: ig_stories, reason: "Carrossel nativo não roda em Stories" }
-    - { id: fb_stories, reason: "Carrossel nativo não roda em Stories" }
-    - { id: ig_reels_cover, reason: "Reels cover é single-frame" }
-    - { id: yt_shorts_cover, reason: "Shorts não suporta multi-card" }
-    - { id: ig_explore, reason: "Explore renderiza slide 1 apenas — transformation sem after" }
-    - { id: fb_marketplace, reason: "Marketplace é single-image" }
-    - { id: meta_audience_network, reason: "Audience Network não suporta multi-card" }
-    - { id: taboola_feed_thumbnail, reason: "Native — before/after agressivo viola diretrizes" }
-    - { id: taboola_feed_square, reason: "Native — before/after reprovado" }
-    - { id: taboola_midarticle, reason: "Native — before/after de saúde é heavy gatekeeping" }
-    - { id: yt_masthead, reason: "16:9 não suporta carrossel" }
-    - { id: gdn_medium_rectangle, reason: "Display é single-frame" }
-    - { id: fb_right_column, reason: "Low-res desktop, single-image" }
+  - id: ig_stories
+    reason: Carrossel nativo não roda em Stories
+  - id: fb_stories
+    reason: Carrossel nativo não roda em Stories
+  - id: ig_reels_cover
+    reason: Reels cover é single-frame
+  - id: yt_shorts_cover
+    reason: Shorts não suporta multi-card
+  - id: ig_explore
+    reason: Explore renderiza slide 1 apenas — transformation sem after
+  - id: fb_marketplace
+    reason: Marketplace é single-image
+  - id: meta_audience_network
+    reason: Audience Network não suporta multi-card
+  - id: taboola_feed_thumbnail
+    reason: Native — before/after agressivo viola diretrizes
+  - id: taboola_feed_square
+    reason: Native — before/after reprovado
+  - id: taboola_midarticle
+    reason: Native — before/after de saúde é heavy gatekeeping
+  - id: yt_masthead
+    reason: 16:9 não suporta carrossel
+  - id: gdn_medium_rectangle
+    reason: Display é single-frame
+  - id: fb_right_column
+    reason: Low-res desktop, single-image
+template_color_defaults:
+  BADGE_BG: '#DC2626'
+  BADGE_TEXT: '#059669'
+  BADGE_TEXT_2: '#FFFFFF'
 ---
 
 # Before/After Swipe
@@ -112,7 +160,7 @@ GLOBAL STYLE:
 - After slide temperature: warm golden-hour lighting, saturated, healthy skin tones, 45-degree key with rim light
 - Frame consistency: same angle, same distance, same crop between before/after
 - Text overlays: Montserrat Black uppercase tags, flat solid color, no drop shadows on type
-- Palette: red #DC2626 for BEFORE tag, green #059669 for AFTER tag, white #FFFFFF type with 80% black semi-transparent bar
+- Palette: {BADGE_BG} for BEFORE tag, {BADGE_TEXT} for AFTER tag, {BADGE_TEXT_2} type with 80% black semi-transparent bar
 - All flat-color typography, correct spelling mandatory
 - Output text in {LANGUAGE}
 

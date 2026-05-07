@@ -6,42 +6,116 @@ category: SaaS & Apps
 subcategory: Feature Showcase
 industry: tech
 ad_type: static
-angles: [inclusao, expansao-global, acessibilidade, feature-awareness]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- inclusao
+- expansao-global
+- acessibilidade
+- feature-awareness
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [market-expansion, app-install, localization-launch, inclusive-brand]
-avoid_for: [premium-luxo-regional, b2b-enterprise-nichado, produto-regional-exclusivo]
-event_tags: [language-launch, hispanic-heritage, international-expansion, localization-announcement]
-
+best_for:
+- market-expansion
+- app-install
+- localization-launch
+- inclusive-brand
+avoid_for:
+- premium-luxo-regional
+- b2b-enterprise-nichado
+- produto-regional-exclusivo
+event_tags:
+- language-launch
+- hispanic-heritage
+- international-expansion
+- localization-announcement
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumb",  aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1200x628" }
-    - { id: gdn_medium_rectangle, name: "GDN Medium Rectangle",  aspect: "300x250", pixels: "300x250" }
-    - { id: gdn_large_rectangle,  name: "GDN Large Rectangle",    aspect: "336x280", pixels: "336x280" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumb
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: gdn_medium_rectangle
+    name: GDN Medium Rectangle
+    aspect: 300x250
+    pixels: 300x250
+  - id: gdn_large_rectangle
+    name: GDN Large Rectangle
+    aspect: 336x280
+    pixels: 336x280
   unsupported:
-    - { id: gdn_leaderboard,     reason: "728x90 — bandeiras/alfabetos ilegíveis em altura baixa" }
-    - { id: gdn_mobile_banner,   reason: "320x50 — sem espaço para grid de idiomas" }
-    - { id: gdn_large_mobile,    reason: "320x100 — idem" }
-    - { id: fb_right_column,     reason: "Low-res — bandeiras e caracteres asiáticos perdem nitidez" }
-    - { id: taboola_midarticle,  reason: "Native — anúncio de feature específica quebra tom editorial" }
+  - id: gdn_leaderboard
+    reason: 728x90 — bandeiras/alfabetos ilegíveis em altura baixa
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para grid de idiomas
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — bandeiras e caracteres asiáticos perdem nitidez
+  - id: taboola_midarticle
+    reason: Native — anúncio de feature específica quebra tom editorial
+template_color_defaults:
+  BG_PRIMARY: '#2563EB'
+  BG_SECONDARY: '#7C3AED'
+  TEXT_PRIMARY: '#FBBF24'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Language / Localization Card
@@ -104,13 +178,13 @@ Anúncio estático que celebra o suporte a múltiplos idiomas (ou o lançamento 
 Create a celebratory Language/Localization ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: smooth diagonal gradient from blue #2563EB to purple #7C3AED with subtle diagonal line pattern at 5% opacity (passport-inspired)
+- Background: smooth diagonal gradient from {BG_PRIMARY} to {BG_SECONDARY} with subtle diagonal line pattern at 5% opacity (passport-inspired)
 - Top 10-20%: Headline "{HEADLINE}" in white Inter Bold, max 2 lines, centered
 - Upper middle 20-35%: massive number "{LANGUAGE_COUNT}" in white Inter Black, 96pt, with small label "IDIOMAS" below in expanded letterspacing 20pt
 - Main grid 35-70%: grid of {GRID_SIZE} country flag icons arranged in clean rows — flags as rounded squares 80x80px with 16px border radius, soft white glow behind each at 30% opacity, authentic flag colors maintained (no filters), uniform spacing 20px gap
 - Include flags for: {FLAGS_LIST}
 - Description 70-82%: "{DESCRIPTION}" in white Inter Medium 20pt, centered, max 2 lines
-- Bottom 82-92%: full-width CTA "{CTA_TEXT}" — solid yellow #FBBF24 pill button with black bold text OR solid white pill with navy text per PRODUCT_STYLE
+- Bottom 82-92%: full-width CTA "{CTA_TEXT}" — {TEXT_PRIMARY} pill button with black bold text OR solid white pill with navy text per PRODUCT_STYLE
 - Very bottom (optional): social proof line "{SOCIAL_PROOF}" in 14pt white at 70% opacity
 
 STYLE:

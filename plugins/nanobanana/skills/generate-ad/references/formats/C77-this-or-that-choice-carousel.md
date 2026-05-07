@@ -6,37 +6,89 @@ category: E-Commerce & DTC
 subcategory: Interactive Carousel
 industry: multi
 ad_type: carousel
-angles: [engajamento, comparacao, interativo, posicionamento, diferenciacao]
-funnel_stages: [tofu, mofu, bofu]
-audience_temp: [cold, warm, hot]
+angles:
+- engajamento
+- comparacao
+- interativo
+- posicionamento
+- diferenciacao
+funnel_stages:
+- tofu
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [engajamento, comment-bait, posicionamento, diferenciacao-concorrente, quiz]
-avoid_for: [flash-sale-puro, premium-luxo-minimalista, B2B-enterprise]
+best_for:
+- engajamento
+- comment-bait
+- posicionamento
+- diferenciacao-concorrente
+- quiz
+avoid_for:
+- flash-sale-puro
+- premium-luxo-minimalista
+- B2B-enterprise
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical, supported: false }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+    supported: false
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed, name: "Instagram Feed", aspect: "4:5", pixels: "1080x1350", recommended: true }
-    - { id: fb_feed, name: "Facebook Feed", aspect: "4:5", pixels: "1080x1350" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
   unsupported:
-    - { id: ig_stories,         reason: "Carousel nativo não existe em Stories — usar sticker de enquete" }
-    - { id: ig_reels_cover,     reason: "Reels é vídeo — converter em vídeo-comparação" }
-    - { id: fb_stories,         reason: "Idem IG Stories" }
-    - { id: ig_explore,         reason: "Explore prioriza imagem única e Reels" }
-    - { id: fb_marketplace,     reason: "Marketplace aceita apenas imagem única" }
-    - { id: yt_shorts_cover,    reason: "Shorts é vídeo vertical" }
-    - { id: yt_masthead,        reason: "Formato 16:9 wide não comporta sequência" }
-    - { id: taboola_feed_thumbnail, reason: "Native single-image, não aceita carousel" }
-    - { id: gdn_leaderboard,    reason: "Banners estáticos, não suportam swipe" }
-    - { id: gdn_mobile_banner,  reason: "Idem GDN" }
+  - id: ig_stories
+    reason: Carousel nativo não existe em Stories — usar sticker de enquete
+  - id: ig_reels_cover
+    reason: Reels é vídeo — converter em vídeo-comparação
+  - id: fb_stories
+    reason: Idem IG Stories
+  - id: ig_explore
+    reason: Explore prioriza imagem única e Reels
+  - id: fb_marketplace
+    reason: Marketplace aceita apenas imagem única
+  - id: yt_shorts_cover
+    reason: Shorts é vídeo vertical
+  - id: yt_masthead
+    reason: Formato 16:9 wide não comporta sequência
+  - id: taboola_feed_thumbnail
+    reason: Native single-image, não aceita carousel
+  - id: gdn_leaderboard
+    reason: Banners estáticos, não suportam swipe
+  - id: gdn_mobile_banner
+    reason: Idem GDN
+template_color_defaults:
+  BG_PRIMARY: '#F5EFE6'
+  BG_SECONDARY: '#E5E7EB'
+  BORDER: '#1A1A2E'
+  TEXT_MUTED: '#4B5563'
+  ACCENT: '#E94560'
+  TEXT_MUTED_2: '#6B7280'
 ---
 
 # This or That / Choice Carousel
@@ -127,12 +179,12 @@ Slide CTA (final): fundo navy inteiro, headline "A ESCOLHA CERTA EXISTE" + image
 Create slide 1 of {TOTAL_SLIDES} for a This-or-That choice carousel about {CHOICE_TOPIC} in {ASPECT_RATIO} aspect ratio.
 
 COMPOSITION:
-- Full-bleed background split vertically 50/50: left half warm cream #F5EFE6, right half cool gray #E5E7EB, with 3% grain on both
-- Central vertical divider: thick navy #1A1A2E 4px line, slight hand-drawn imperfection
+- Full-bleed background split vertically 50/50: left half {BG_PRIMARY}, right half {BG_SECONDARY}, with 3% grain on both
+- Central vertical divider: thick {BORDER} 4px line, slight hand-drawn imperfection
 - Top-center label "{COVER_LABEL}" in Inter Bold uppercase 22pt navy letter-spacing +3
 - Center headline "{COVER_HEADLINE}" Montserrat Bold uppercase 58pt navy, max 3 lines, center-aligned crossing the divider
-- Subheadline below "{COVER_SUBHEADLINE}" Inter Regular 24pt graphite #4B5563, max 2 lines, center-aligned
-- Two mirrored line-art icons 180x180px: left side "{ICON_LEFT}" in warm coral #E94560, right side "{ICON_RIGHT}" in cool gray #6B7280
+- Subheadline below "{COVER_SUBHEADLINE}" Inter Regular 24pt graphite {TEXT_MUTED}, max 2 lines, center-aligned
+- Two mirrored line-art icons 180x180px: left side "{ICON_LEFT}" in {ACCENT}, right side "{ICON_RIGHT}" in {TEXT_MUTED_2}
 - Horizontal arrow ↔ 80px between icons center of frame, navy
 - Bottom-center: small coral arrow "←" with caption "deslize e escolha" Inter Medium 18pt navy 70%
 - Top-right corner: slide counter "1/{TOTAL_SLIDES}" Inter Medium navy 60%

@@ -6,42 +6,112 @@ category: Brasil & LATAM
 subcategory: Causa & Impacto Social
 industry: multi
 ad_type: static
-angles: [causa-social, proposito, identificacao-fiscal, beneficio-duplo]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- causa-social
+- proposito
+- identificacao-fiscal
+- beneficio-duplo
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [brand-awareness, marca-com-proposito, diferenciacao, engagement]
-avoid_for: [premium-luxo-puro, b2b-enterprise, campanha-sem-causa-real]
-event_tags: [outubro-rosa, novembro-azul, natal-solidario, dia-doacao]
-
+best_for:
+- brand-awareness
+- marca-com-proposito
+- diferenciacao
+- engagement
+avoid_for:
+- premium-luxo-puro
+- b2b-enterprise
+- campanha-sem-causa-real
+event_tags:
+- outubro-rosa
+- novembro-azul
+- natal-solidario
+- dia-doacao
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — causa social fora de contexto editorial" }
-    - { id: taboola_feed_square,    reason: "Native — copy de causa não combina" }
-    - { id: taboola_midarticle,     reason: "Native feel específico para conteúdo" }
-    - { id: yt_masthead,            reason: "16:9 — hierarquia de causa-produto se perde" }
-    - { id: gdn_leaderboard,        reason: "728x90 — copy de causa + produto não cabem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — insuficiente" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — nome da instituição ilegível" }
+  - id: taboola_feed_thumbnail
+    reason: Native — causa social fora de contexto editorial
+  - id: taboola_feed_square
+    reason: Native — copy de causa não combina
+  - id: taboola_midarticle
+    reason: Native feel específico para conteúdo
+  - id: yt_masthead
+    reason: 16:9 — hierarquia de causa-produto se perde
+  - id: gdn_leaderboard
+    reason: 728x90 — copy de causa + produto não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — insuficiente
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — nome da instituição ilegível
+template_color_defaults:
+  BG_PRIMARY: '#EF7CA4'
+  BG_SECONDARY: '#2B72B8'
+  BG_SECONDARY_2: '#2E8B57'
+  ACCENT: '#F5B800'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # CPF na Nota / Doacao
@@ -103,13 +173,13 @@ Estático que vincula compra a doação — "CPF na nota doa X% para ONG Y" ou "
 Create a purpose-driven cause-related ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME} linking purchase to donation for {CAUSE_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: flat {CAUSE_COLOR} (e.g. pink #EF7CA4 for breast cancer / blue #2B72B8 for prostate awareness / green #2E8B57 for sustainability), with faint 4% pattern of small cause icons (hearts, ribbons, open hands) in low-opacity white scattered across, subtle 6% noise
+- Background: flat {CAUSE_COLOR} (e.g. {BG_PRIMARY} for breast cancer / {BG_SECONDARY} for prostate awareness / {BG_SECONDARY_2} for sustainability), with faint 4% pattern of small cause icons (hearts, ribbons, open hands) in low-opacity white scattered across, subtle 6% noise
 - Left (35% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft warm key light from top-left at 45 degrees (4000K), subtle specular, drop shadow at 45 degrees angle 20px soft blur 25% opacity
-- Center: large cause icon (heart / ribbon / hand) in yellow-gold #F5B800 or white, paired with bold text "{DONATION_STATEMENT}" (e.g. "CPF NA NOTA DOA R$ 2 PARA {CAUSE_NAME}") in white humanist sans-serif bold (Inter / Source Sans)
+- Center: large cause icon (heart / ribbon / hand) in {ACCENT} or white, paired with bold text "{DONATION_STATEMENT}" (e.g. "CPF NA NOTA DOA R$ 2 PARA {CAUSE_NAME}") in white humanist sans-serif bold (Inter / Source Sans)
 - Top-right: headline "{HEADLINE}" (e.g. "SUA COMPRA\nVIRA CAUSA REAL") in white Inter Bold uppercase, max 2 lines
 - Top-strip horizontal band: small institution logo placeholder + "{INSTITUTION_NAME}" in white Inter SemiBold
 - Top-right corner: circular white badge with cause color bold text "PARCERIA {INSTITUTION_SHORT}", rotated -8 degrees
-- Bottom center: solid black rectangular CTA button with white bold text "{CTA_TEXT}"
+- Bottom center: solid {CTA_BG} rectangular CTA button with white bold text "{CTA_TEXT}"
 - Bottom micro-text: "*{TRANSPARENCY_NOTE}" (e.g. "doações auditadas mensalmente em douravita.com.br/impacto") in white Inter Regular
 
 STYLE:

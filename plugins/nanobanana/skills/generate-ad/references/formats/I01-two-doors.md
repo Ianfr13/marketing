@@ -6,41 +6,103 @@ category: E-Commerce & DTC
 subcategory: Illustrated Scene
 industry: multi
 ad_type: illustrated-scene
-angles: [comparison, pain-point, decision, transformation]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- comparison
+- pain-point
+- decision
+- transformation
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [brand-awareness, pain-point-agitation, comparison, lead-gen]
-avoid_for: [flash-sale, premium-luxo-ultra, direct-response-price]
+best_for:
+- brand-awareness
+- pain-point-agitation
+- comparison
+- lead-gen
+avoid_for:
+- flash-sale
+- premium-luxo-ultra
+- direct-response-price
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — cena ilustrada destoa do feed editorial" }
-    - { id: taboola_feed_square,    reason: "Native — composição ilustrada parece ad, não content" }
-    - { id: taboola_midarticle,     reason: "Native — viola editorial, cena é publicitária" }
-    - { id: yt_masthead,            reason: "16:9 — cena foi desenhada vertical, perde o impacto das portas" }
-    - { id: gdn_leaderboard,        reason: "728x90 — estreito demais para duas portas lado a lado" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — ilustração não legível nesse tamanho" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res desktop — perde textura cinematográfica" }
+  - id: taboola_feed_thumbnail
+    reason: Native — cena ilustrada destoa do feed editorial
+  - id: taboola_feed_square
+    reason: Native — composição ilustrada parece ad, não content
+  - id: taboola_midarticle
+    reason: Native — viola editorial, cena é publicitária
+  - id: yt_masthead
+    reason: 16:9 — cena foi desenhada vertical, perde o impacto das portas
+  - id: gdn_leaderboard
+    reason: 728x90 — estreito demais para duas portas lado a lado
+  - id: gdn_mobile_banner
+    reason: 320x50 — ilustração não legível nesse tamanho
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res desktop — perde textura cinematográfica
+template_color_defaults:
+  ACCENT: '#FF4444'
+  ACCENT_2: '#C9A84C'
+  ACCENT_3: '#F5DEB3'
+  BG_PRIMARY: '#0A0A0A'
+  BG_SECONDARY: '#1A1A1A'
 ---
 
 # Two Doors
@@ -102,18 +164,18 @@ A single figure seen from behind, dark silhouette wearing simple casual clothing
 
 LEFT DOOR (the old way):
 - Cracked, weathered dark wood with peeling paint, rusted iron hinges
-- A sliver of harsh red light #FF4444 leaks out from beneath and through the crack
+- A sliver of harsh {ACCENT} leaks out from beneath and through the crack
 - Label engraved above the door: "{WRONG_CHOICE_LABEL}" in serif display typography, dim white
 - Feels threatening, cold, claustrophobic
 
 RIGHT DOOR (the right choice — {PRODUCT_NAME}):
-- Polished dark-bronze wood with warm golden trim #C9A84C
-- Soft warm light #F5DEB3 pours out from the crack and edges, volumetric god-rays visible
+- Polished dark-bronze wood with warm golden trim {ACCENT_2}
+- {ACCENT_3} pours out from the crack and edges, volumetric god-rays visible
 - Label above the door: "{RIGHT_CHOICE_LABEL}" in serif display, crisp white with subtle gold glow
 - Feels inviting, elevated, promising
 
 ENVIRONMENT:
-- Near-black background #0A0A0A with subtle gradient to #1A1A1A at the corners, heavy atmosphere
+- Near-black background {BG_PRIMARY} with subtle gradient to {BG_SECONDARY} at the corners, heavy atmosphere
 - Reflective polished concrete floor with 20 percent specular — both door lights reflect into the foreground as warm and cold pools
 - Fine particulate dust floating in the light beams for cinematic depth
 - The figure casts a long shadow forward toward the camera, angle 90 degrees, blur 15 px, 50 percent opacity

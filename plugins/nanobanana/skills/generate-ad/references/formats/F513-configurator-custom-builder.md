@@ -6,39 +6,105 @@ category: Lead Generation & Interactive
 subcategory: Product Customization
 industry: multi
 ad_type: static
-angles: [personalizacao, controle, efeito-ikea, fit-perfeito, descoberta]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- personalizacao
+- controle
+- efeito-ikea
+- fit-perfeito
+- descoberta
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [product-customization, high-ticket-lead, saas-plan-builder, ecom-premium, abandonment-reduction]
-avoid_for: [produto-commodity, audiencia-impaciente, low-ticket-impulso]
-event_tags: [launch, new-product-line, customization-campaign]
-
+best_for:
+- product-customization
+- high-ticket-lead
+- saas-plan-builder
+- ecom-premium
+- abandonment-reduction
+avoid_for:
+- produto-commodity
+- audiencia-impaciente
+- low-ticket-impulso
+event_tags:
+- launch
+- new-product-line
+- customization-campaign
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — UI de configurador não performa em leitor editorial" }
-    - { id: taboola_midarticle,     reason: "Native — complexidade do configurador não cabe" }
-    - { id: yt_masthead,            reason: "Formato 16:9 não acomoda produto 3D + controles laterais" }
-    - { id: gdn_leaderboard,        reason: "728x90 — inviável para cena de configurador" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — inviável" }
-    - { id: fb_right_column,        reason: "Low-res desktop compromete detalhe do produto 3D" }
+  - id: taboola_feed_thumbnail
+    reason: Native — UI de configurador não performa em leitor editorial
+  - id: taboola_midarticle
+    reason: Native — complexidade do configurador não cabe
+  - id: yt_masthead
+    reason: Formato 16:9 não acomoda produto 3D + controles laterais
+  - id: gdn_leaderboard
+    reason: 728x90 — inviável para cena de configurador
+  - id: gdn_mobile_banner
+    reason: 320x50 — inviável
+  - id: fb_right_column
+    reason: Low-res desktop compromete detalhe do produto 3D
+template_color_defaults:
+  BG_PRIMARY: '#FAFAF7'
+  BORDER: '#FFFFFF'
+  BORDER_2: '#E5E7EB'
+  ACCENT: '#111827'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Configurator / Custom Builder
@@ -100,15 +166,15 @@ Anúncio estático que mostra interface de configurador — produto renderizado 
 Create a premium product configurator UI mockup static ad in {ASPECT_RATIO} aspect ratio for "{PRODUCT_NAME}".
 
 COMPOSITION (horizontal layout):
-- Background: very light off-white #FAFAF7 with subtle radial gradient or solid, no organic texture
+- Background: very {BG_PRIMARY} with subtle radial gradient or solid, no organic texture
 - Left 55% of frame: photorealistic or 3D-render product shot of "{PRODUCT_HERO_VISUAL}" centered vertically, soft studio lighting with key light at 45 degrees, neutral gradient backdrop, subtle ground shadow beneath product (20% opacity, soft blur)
-- Right 40% of frame: white #FFFFFF configurator panel with thin 1px light gray border #E5E7EB, 16px rounded corners, containing stacked sections:
+- Right 40% of frame: {BORDER} configurator panel with thin 1px light gray border {BORDER_2}, 16px rounded corners, containing stacked sections:
   - Top of panel: label "{PANEL_HEADER}" in small caps uppercase medium weight
-  - Dynamic price "{CURRENT_PRICE}" in large tabular bold dark gray #111827 with small label "a partir de" above
+ - Dynamic price "{CURRENT_PRICE}" in large tabular bold {ACCENT} with small label "a partir de" above
   - Section 1: label "{OPTION_GROUP_1_LABEL}" + horizontal row of 3 circular color chips, one selected with solid black ring
   - Section 2: label "{OPTION_GROUP_2_LABEL}" + 3 pill-shaped toggles in a row, one active with solid black background and white text
   - Section 3: label "{OPTION_GROUP_3_LABEL}" + 3 pill-shaped toggles, mix of active/inactive
-- Bottom of panel: rectangular CTA button solid black #000000 with white bold uppercase text "{CTA_TEXT}"
+- Bottom of panel: rectangular CTA button {CTA_BG} with white bold uppercase text "{CTA_TEXT}"
 - Top-left: small brand logo/wordmark in dark gray
 
 STYLE:

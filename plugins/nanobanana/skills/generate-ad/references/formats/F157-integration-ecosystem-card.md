@@ -6,41 +6,112 @@ category: SaaS & B2B
 subcategory: Integracoes & Compatibilidade
 industry: multi
 ad_type: static
-angles: [compatibilidade, ecosystem, integracoes, logos, redes]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- compatibilidade
+- ecosystem
+- integracoes
+- logos
+- redes
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [saas, b2b, decisao-tecnica, expansao-enterprise]
-avoid_for: [b2c-commodity, impulso-consumo, cold-audience-broad]
-event_tags: [product-launch, integration-launch]
-
+best_for:
+- saas
+- b2b
+- decisao-tecnica
+- expansao-enterprise
+avoid_for:
+- b2c-commodity
+- impulso-consumo
+- cold-audience-broad
+event_tags:
+- product-launch
+- integration-launch
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1200x628" }
-    - { id: gdn_billboard,       name: "GDN Billboard",          aspect: "16:9", pixels: "970x250" }
-    - { id: taboola_feed_square,    name: "Taboola Feed Square",   aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: gdn_billboard
+    name: GDN Billboard
+    aspect: '16:9'
+    pixels: 970x250
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: ig_reels_cover,         reason: "Grid tecnico nao combina com linguagem de Reels" }
-    - { id: gdn_leaderboard,        reason: "728x90 — impossivel exibir multiplos logos legiveis" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossivel" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — logos de integracao viram borrao" }
-    - { id: taboola_midarticle,     reason: "Native — logos terceiros violates editorial" }
+  - id: ig_reels_cover
+    reason: Grid tecnico nao combina com linguagem de Reels
+  - id: gdn_leaderboard
+    reason: 728x90 — impossivel exibir multiplos logos legiveis
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossivel
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — logos de integracao viram borrao
+  - id: taboola_midarticle
+    reason: Native — logos terceiros violates editorial
+template_color_defaults:
+  BG_PRIMARY: '#0F172A'
+  BG_SECONDARY: '#1E293B'
+  BG_PRIMARY_2: '#3B82F6'
+  BG_SECONDARY_2: '#8B5CF6'
+  TEXT_MUTED: '#CBD5E1'
+  CTA_BG: '#2563EB'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Integration Ecosystem Card
@@ -106,15 +177,15 @@ Anuncio estatico que mostra o produto central cercado por logos de ferramentas, 
 Create a sophisticated Integration Ecosystem Card ad in {ASPECT_RATIO} aspect ratio for {BRAND_NAME}, showcasing connectivity with {INTEGRATION_COUNT} partner platforms.
 
 COMPOSITION (radial constellation):
-- Background: deep gradient from midnight navy #0F172A to slate #1E293B with subtle diagonal grid lines at 10% opacity and 5% noise, creating a network/space aesthetic
+- Background: deep gradient from midnight {BG_PRIMARY} to slate {BG_SECONDARY} with subtle diagonal grid lines at 10% opacity and 5% noise, creating a network/space aesthetic
 - Top 10%: Headline "{HEADLINE_INTEGRATIONS}" centered in Montserrat Bold uppercase white, max 7 words
 - Central 75% area: radial constellation layout
 - Center: brand logo "{BRAND_NAME}" inside a rounded highlighted container (180px equivalent diameter), soft blue glow box-shadow, premium lift
 - Surrounding center in a circular or orbital pattern: 6 to 10 integration partner logo slots (use generic logo placeholders if brands not specified), each in its own small rounded white card container at equal distances from center, representing partner platforms "{INTEGRATION_LOGOS_LIST}"
-- Connecting lines: elegant thin gradient strokes from blue #3B82F6 to purple #8B5CF6 running from the central brand to each integration card, with small glowing particles along each line suggesting data flow
+- Connecting lines: elegant thin gradient strokes from {BG_PRIMARY_2} to {BG_SECONDARY_2} running from the central brand to each integration card, with small glowing particles along each line suggesting data flow
 - Bottom right or centered below: large metric "{INTEGRATION_COUNT}+" in Montserrat Black 64pt white with "INTEGRACOES" label in Inter Medium 16pt letterspaced below
-- Subcopy below metric: "{SUB_COPY}" in Inter Regular 18pt light gray #CBD5E1, max 12 words
-- Bottom 8%: royal blue #2563EB rectangular CTA button with white bold text "{CTA_TEXT}"
+- Subcopy below metric: "{SUB_COPY}" in Inter Regular 18pt {TEXT_MUTED}, max 12 words
+- Bottom 8%: royal {CTA_BG} rectangular CTA button with white bold text "{CTA_TEXT}"
 
 STYLE:
 - Premium SaaS aesthetic, network/ecosystem visualization

@@ -6,40 +6,98 @@ category: B2B, SaaS & Lead Gen
 subcategory: Objection Handling & Sales Enablement
 industry: multi
 ad_type: static
-angles: [objection-handling, reassurance, clarity, bofu-conversion]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- objection-handling
+- reassurance
+- clarity
+- bofu-conversion
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [retargeting, cart-abandonment, mid-funnel-nurture, conversao-direta]
-avoid_for: [cold-awareness, brand-building, tofu-massivo]
+best_for:
+- retargeting
+- cart-abandonment
+- mid-funnel-nurture
+- conversao-direta
+avoid_for:
+- cold-awareness
+- brand-building
+- tofu-massivo
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native editorial — Q&A parece marketing overt" }
-    - { id: taboola_feed_square,    reason: "Native — formato direto não é native" }
-    - { id: taboola_midarticle,     reason: "Native — idem" }
-    - { id: yt_masthead,            reason: "16:9 — texto de pergunta longa não cabe" }
-    - { id: gdn_leaderboard,        reason: "728x90 — impossível comportar pergunta + resposta" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — inviável" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop — texto ilegível" }
+  - id: taboola_feed_thumbnail
+    reason: Native editorial — Q&A parece marketing overt
+  - id: taboola_feed_square
+    reason: Native — formato direto não é native
+  - id: taboola_midarticle
+    reason: Native — idem
+  - id: yt_masthead
+    reason: 16:9 — texto de pergunta longa não cabe
+  - id: gdn_leaderboard
+    reason: 728x90 — impossível comportar pergunta + resposta
+  - id: gdn_mobile_banner
+    reason: 320x50 — inviável
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — texto ilegível
+template_color_defaults:
+  BG_PRIMARY: '#E5E7EB'
+  BG_SECONDARY: '#1F2937'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # FAQ / Objection Handler Card
@@ -101,10 +159,10 @@ Create a clean FAQ / Objection Handler Card in {ASPECT_RATIO} aspect ratio for {
 COMPOSITION (horizontal layout):
 - Background: solid {BACKGROUND_COLOR} with subtle 3% noise paper texture
 - Top-center (5-12%): small pill-shaped label "{FAQ_LABEL}" in Inter SemiBold uppercase with wide letter-spacing, dark text on transparent background
-- Upper area (12-45%): speech-bubble shaped question card, light gray #E5E7EB background with 16px rounded corners and tail pointing down-left, soft drop shadow 0px 4px 12px opacity 10%, containing text "Q: {QUESTION_TEXT}" in dark gray #1F2937 Montserrat SemiBold 40pt, left-aligned, max 3 lines
+- Upper area (12-45%): speech-bubble shaped question card, {BG_PRIMARY} background with 16px rounded corners and tail pointing down-left, soft drop shadow 0px 4px 12px opacity 10%, containing text "Q: {QUESTION_TEXT}" in {BG_SECONDARY} Montserrat SemiBold 40pt, left-aligned, max 3 lines
 - Center (45-52%): small decorative arrow or chevron pointing down in {ACCENT_COLOR}, visual bridge from question to answer
 - Lower area (52-85%): speech-bubble shaped answer card, solid {ACCENT_COLOR} background with 16px rounded corners and tail pointing up-right, soft drop shadow 0px 4px 12px opacity 15%, containing text "A: {ANSWER_TEXT}" in white Montserrat Bold 38pt, right-aligned, max 3 lines
-- Bottom (85-95%): pill-shaped CTA button "{CTA_TEXT}" in solid black #000000 with white bold text, centered
+- Bottom (85-95%): pill-shaped CTA button "{CTA_TEXT}" in {CTA_BG} with white bold text, centered
 - Bottom strip (95-100%): micro-credential line "{CREDENTIAL_TEXT}" in Inter Regular 16pt medium gray, centered
 
 STYLE:

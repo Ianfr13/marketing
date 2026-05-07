@@ -6,39 +6,105 @@ category: E-Commerce & DTC
 subcategory: Referral & Growth Loop
 industry: multi
 ad_type: static
-angles: [social-proof, reciprocidade, referral, comunidade]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- social-proof
+- reciprocidade
+- referral
+- comunidade
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, referral-growth, reativacao-cliente, viralizacao-organica]
-avoid_for: [cold-audience, premium-luxo, b2b-enterprise]
-event_tags: [referral-program, indique-ganhe, aniversario-marca]
-
+best_for:
+- lead-gen
+- referral-growth
+- reativacao-cliente
+- viralizacao-organica
+avoid_for:
+- cold-audience
+- premium-luxo
+- b2b-enterprise
+event_tags:
+- referral-program
+- indique-ganhe
+- aniversario-marca
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — recompensa explícita viola editorial" }
-    - { id: taboola_midarticle,     reason: "Native — estética promo não parece conteúdo" }
-    - { id: yt_masthead,            reason: "16:9 não comporta os dois ícones lado-a-lado" }
-    - { id: gdn_leaderboard,        reason: "728x90 estreito para headline + valor recompensa" }
-    - { id: gdn_mobile_banner,      reason: "320x50 sem espaço para duplicidade amigo+você" }
-    - { id: fb_right_column,        reason: "Low-res desktop apaga os dois avatares" }
+  - id: taboola_feed_thumbnail
+    reason: Native — recompensa explícita viola editorial
+  - id: taboola_midarticle
+    reason: Native — estética promo não parece conteúdo
+  - id: yt_masthead
+    reason: 16:9 não comporta os dois ícones lado-a-lado
+  - id: gdn_leaderboard
+    reason: 728x90 estreito para headline + valor recompensa
+  - id: gdn_mobile_banner
+    reason: 320x50 sem espaço para duplicidade amigo+você
+  - id: fb_right_column
+    reason: Low-res desktop apaga os dois avatares
+template_color_defaults:
+  BG_PRIMARY: '#FFF4E6'
+  TEXT_PRIMARY: '#1A1A2E'
+  ACCENT: '#FBBF24'
+  BADGE_BG: '#10B981'
+  BADGE_TEXT: '#FFFFFF'
+  TEXT_MUTED: '#1A1A2E'
+  CTA_BG: '#E94560'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Apadrinhamento / Indique e Ganhe BR
@@ -100,13 +166,13 @@ Anúncio estático que promove programa de indicação no estilo brasileiro — 
 Create a friendly referral program ad in {ASPECT_RATIO} aspect ratio for {BRAND_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: warm cream color #FFF4E6 with 3% subtle grain texture overlay, no banding
-- Top 15%: headline "{HEADLINE_PT}" in navy blue #1A1A2E, Montserrat Bold uppercase, 2 lines max, centered
+- Background: warm cream color {BG_PRIMARY} with 3% subtle grain texture overlay, no banding
+- Top 15%: headline "{HEADLINE_PT}" in {TEXT_PRIMARY}, Montserrat Bold uppercase, 2 lines max, centered
 - Center 40%: two circular avatar portraits side by side with 120px gap between them, left avatar labeled "{USER_LABEL}" below in navy, right avatar labeled "{FRIEND_LABEL}" below in navy — avatars are friendly illustrated characters in 3D Memoji style, soft shadow beneath each
-- Between the two avatars: bidirectional curved arrow in solar yellow #FBBF24, slightly rotated for energy
-- Below each avatar name: identical pill-shaped badge in success green #10B981 with white bold text "+{CURRENCY_SYMBOL}{REWARD_VALUE}", 16px rounded corners, subtle elevation shadow
-- Below the pills: subheadline "{SUBHEADLINE_PT}" in navy #1A1A2E, Inter SemiBold, centered
-- Bottom 12%: coral-pink #E94560 rounded rectangle CTA button with white bold text "{CTA_TEXT}", clean typography, no icon inside button
+- Between the two avatars: bidirectional curved arrow in solar {ACCENT}, slightly rotated for energy
+- Below each avatar name: identical pill-shaped badge in success {BADGE_BG} with {BADGE_TEXT} bold text "+{CURRENCY_SYMBOL}{REWARD_VALUE}", 16px rounded corners, subtle elevation shadow
+- Below the pills: subheadline "{SUBHEADLINE_PT}" in {TEXT_MUTED}, Inter SemiBold, centered
+- Bottom 12%: {CTA_BG} rounded rectangle CTA button with white bold text "{CTA_TEXT}", clean typography, no icon inside button
 - Program name "{PROGRAM_NAME}" in small navy text at the very bottom center
 
 STYLE:

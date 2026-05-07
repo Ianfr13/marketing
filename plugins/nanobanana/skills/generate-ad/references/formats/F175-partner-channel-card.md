@@ -6,40 +6,102 @@ category: SaaS & Lead Gen
 subcategory: Integration & Ecosystem
 industry: tech
 ad_type: static
-angles: [integracao, co-marketing, autoridade-associada, ecossistema]
-funnel_stages: [mofu]
-audience_temp: [warm]
+angles:
+- integracao
+- co-marketing
+- autoridade-associada
+- ecossistema
+funnel_stages:
+- mofu
+audience_temp:
+- warm
 complexity: 2
 text_heavy: false
 generation_steps: 1
-best_for: [co-marketing, integration-announcement, authority-transfer, enterprise-signal]
-avoid_for: [cold-audience-broad, hard-conversion-bofu, consumer-lifestyle]
-event_tags: [partnership-launch, integration-go-live, ecosystem-push]
-
+best_for:
+- co-marketing
+- integration-announcement
+- authority-transfer
+- enterprise-signal
+avoid_for:
+- cold-audience-broad
+- hard-conversion-bofu
+- consumer-lifestyle
+event_tags:
+- partnership-launch
+- integration-go-live
+- ecosystem-push
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: horizontal }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350" }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080", recommended: true }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumbnail", aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,          name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
-    - { id: gdn_billboard,        name: "GDN Billboard",          aspect: "16:9", pixels: "970x250" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumbnail
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
+  - id: gdn_billboard
+    name: GDN Billboard
+    aspect: '16:9'
+    pixels: 970x250
   unsupported:
-    - { id: ig_reels_cover,         reason: "Reels cover prioriza rosto/imagem; handshake visual não performa" }
-    - { id: taboola_midarticle,     reason: "Native — co-branded layout é ad-like" }
-    - { id: gdn_leaderboard,        reason: "728x90 — 2 logos + headline ilegíveis" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para co-branding" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res — logos perdem detalhe" }
+  - id: ig_reels_cover
+    reason: Reels cover prioriza rosto/imagem; handshake visual não performa
+  - id: taboola_midarticle
+    reason: Native — co-branded layout é ad-like
+  - id: gdn_leaderboard
+    reason: 728x90 — 2 logos + headline ilegíveis
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para co-branding
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res — logos perdem detalhe
+template_color_defaults:
+  ACCENT: '#FFFFFF'
+  TEXT_PRIMARY: '#FFFFFF'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Partner / Channel Card
@@ -105,9 +167,9 @@ COMPOSITION (co-brand layout):
 - Top (8-18%): small pill tag "{PARTNERSHIP_LABEL}" in uppercase Inter Medium with +4% tracking, solid white fill 20% opacity, centered
 - Middle (22-58%): three elements horizontally centered:
   - Left (22-40% width): simple rounded square placeholder containing "{BRAND_A_LOGO_DESC}" — logo mark style, clean vector aesthetic, solid fill
-  - Center (42-58% width): massive connector glyph "×" in Inter Bold, 200pt, color #FFFFFF with subtle 60% opacity, centered vertically
+  - Center (42-58% width): massive connector glyph "×" in Inter Bold, 200pt, color {ACCENT} with subtle 60% opacity, centered vertically
   - Right (60-78% width): simple rounded square placeholder containing "{BRAND_B_LOGO_DESC}" — logo mark style
-- 62-78%: headline "{HEADLINE}" in Inter Bold, max 8 words, white #FFFFFF, centered, tight tracking
+- 62-78%: headline "{HEADLINE}" in Inter Bold, max 8 words, {TEXT_PRIMARY}, centered, tight tracking
 - 82-91%: outline CTA button "{CTA_TEXT}" with 2px white border, transparent fill, white bold text
 - 93-100%: small availability micro-copy "{AVAILABILITY_LINE}" in white 70% opacity
 

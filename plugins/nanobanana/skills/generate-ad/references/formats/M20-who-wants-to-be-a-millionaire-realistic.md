@@ -6,37 +6,87 @@ category: Memes & Social
 subcategory: Realistic Meme
 industry: multi
 ad_type: meme-static
-angles: [quiz-hook, curiosity-gap, multiple-choice, engagement-bait]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- quiz-hook
+- curiosity-gap
+- multiple-choice
+- engagement-bait
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 2
-best_for: [quiz-hook, awareness-education, curiosity-gap, comment-engagement]
-avoid_for: [direct-bofu-conversion, luxury-silent, b2b-enterprise-formal]
+best_for:
+- quiz-hook
+- awareness-education
+- curiosity-gap
+- comment-engagement
+avoid_for:
+- direct-bofu-conversion
+- luxury-silent
+- b2b-enterprise-formal
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: single-scene, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: single-scene }
-  "9:16": { pixels: "1080x1920", layout: single-scene-vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: single-scene
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: single-scene
+  '9:16':
+    pixels: 1080x1920
+    layout: single-scene-vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,    name: "Instagram Feed",    aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories, name: "Instagram Stories", aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_feed,    name: "Facebook Feed",     aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories, name: "Facebook Stories",  aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — meme quiz viola diretrizes editoriais" }
-    - { id: taboola_feed_square,    reason: "Native — formato game show reconhecível como comercial" }
-    - { id: taboola_midarticle,     reason: "Native — quiz format não mimetiza editorial" }
-    - { id: fb_right_column,        reason: "Low-res — 4 alternativas + pergunta ilegíveis em 254x133" }
-    - { id: gdn_leaderboard,        reason: "728x90 — layout ilegível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — ilegível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — ilegível" }
-    - { id: yt_masthead,            reason: "16:9 — quiz layout vertical-focused não ancora em wide" }
+  - id: taboola_feed_thumbnail
+    reason: Native — meme quiz viola diretrizes editoriais
+  - id: taboola_feed_square
+    reason: Native — formato game show reconhecível como comercial
+  - id: taboola_midarticle
+    reason: Native — quiz format não mimetiza editorial
+  - id: fb_right_column
+    reason: Low-res — 4 alternativas + pergunta ilegíveis em 254x133
+  - id: gdn_leaderboard
+    reason: 728x90 — layout ilegível
+  - id: gdn_mobile_banner
+    reason: 320x50 — ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — ilegível
+  - id: yt_masthead
+    reason: 16:9 — quiz layout vertical-focused não ancora em wide
+template_color_defaults:
+  BG_PRIMARY: '#0B1E4F'
+  BG_SECONDARY: '#041336'
+  BORDER: '#F4B942'
+  ACCENT: '#1E3A8A'
+  ACCENT_2: '#FF9500'
 ---
 
 # Who Wants to Be a Millionaire (Realistic)
@@ -100,11 +150,11 @@ Versão fotorrealista do formato "Quem Quer Ser um Milionário" — uma pergunta
 Use the provided Who Wants to Be a Millionaire meme photo template as the base image. Recreate the EXACT game show quiz layout from the reference, maintaining the dark blue gradient background, golden border accents on the question and answer boxes, and the TV-studio lighting atmosphere.
 
 COMPOSITION (single scene, game show quiz):
-- Background: deep dark blue gradient #0B1E4F to #041336 with radial spotlights from above creating soft vignettes at the edges, subtle volumetric light haze, photorealistic game show studio atmosphere
-- Top 25-30% of frame: a rectangular question box with a thin golden #F4B942 border, dark blue interior, containing the question "{QUIZ_QUESTION}" in white bold uppercase sans-serif (Inter Bold or Arial Black style), centered horizontally, max 12 words, correctly spelled
+- Background: deep dark blue gradient {BG_PRIMARY} to {BG_SECONDARY} with radial spotlights from above creating soft vignettes at the edges, subtle volumetric light haze, photorealistic game show studio atmosphere
+- Top 25-30% of frame: a rectangular question box with a thin golden {BORDER} border, dark blue interior, containing the question "{QUIZ_QUESTION}" in white bold uppercase sans-serif (Inter Bold or Arial Black style), centered horizontally, max 12 words, correctly spelled
 - Center-lower 55%: a 2x2 grid of four angular hexagonal-leaning answer boxes, each with:
-  * Thin golden #F4B942 border
-  * Medium blue interior #1E3A8A
+  * Thin golden {BORDER} border
+  * Medium blue interior {ACCENT}
   * A golden letter label on the left: "A:", "B:", "C:", or "D:"
   * The answer option text in white Inter SemiBold on the right
 - Answer options are:
@@ -112,7 +162,7 @@ COMPOSITION (single scene, game show quiz):
   * B: "{OPTION_B}"
   * C: "{OPTION_C}"
   * D: "{OPTION_D}"
-- ONE of the four answer boxes (specify which via {HIGHLIGHT_OPTION}) is visually highlighted in vibrant orange #FF9500 fill instead of blue, with a subtle glow, simulating "final answer locked in" — this represents the correct answer / product / brand
+- ONE of the four answer boxes (specify which via {HIGHLIGHT_OPTION}) is visually highlighted in vibrant {ACCENT_2} fill instead of blue, with a subtle glow, simulating "final answer locked in" — this represents the correct answer / product / brand
 - Optional very small brand tag "{BRAND_NAME}" in bottom-right corner, subtle
 
 STYLE:

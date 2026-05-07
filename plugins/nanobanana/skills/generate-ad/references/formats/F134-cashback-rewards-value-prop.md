@@ -6,43 +6,117 @@ category: E-Commerce & DTC
 subcategory: Loyalty & Value
 industry: multi
 ad_type: static
-angles: [cashback, rewards, loyalty, economia, retencao]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- cashback
+- rewards
+- loyalty
+- economia
+- retencao
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, retencao, segunda-compra, loyalty-program, retargeting]
-avoid_for: [cold-audience, single-purchase-product, b2b-enterprise]
-event_tags: [launch-loyalty, anniversary, recurring-buyer-campaign]
-
+best_for:
+- conversao-direta
+- retencao
+- segunda-compra
+- loyalty-program
+- retargeting
+avoid_for:
+- cold-audience
+- single-purchase-product
+- b2b-enterprise
+event_tags:
+- launch-loyalty
+- anniversary
+- recurring-buyer-campaign
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
-    - { id: gdn_billboard,       name: "GDN Billboard",          aspect: "970x250", pixels: "970x250" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
+  - id: gdn_billboard
+    name: GDN Billboard
+    aspect: 970x250
+    pixels: 970x250
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — percentual de cashback chama atenção como promo, viola editorial" }
-    - { id: taboola_feed_square,    reason: "Native — programa de recompensa parece retail" }
-    - { id: taboola_midarticle,     reason: "Native — hierarquia de value-back fora do contexto editorial" }
-    - { id: gdn_leaderboard,        reason: "728x90 — moeda/selo e percentual ilegíveis" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para value prop + produto" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res desktop — percentual de retorno perde legibilidade" }
+  - id: taboola_feed_thumbnail
+    reason: Native — percentual de cashback chama atenção como promo, viola editorial
+  - id: taboola_feed_square
+    reason: Native — programa de recompensa parece retail
+  - id: taboola_midarticle
+    reason: Native — hierarquia de value-back fora do contexto editorial
+  - id: gdn_leaderboard
+    reason: 728x90 — moeda/selo e percentual ilegíveis
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para value prop + produto
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res desktop — percentual de retorno perde legibilidade
+template_color_defaults:
+  BG_PRIMARY: '#10B981'
+  BG_SECONDARY: '#7C3AED'
+  CTA_BG: '#D4AF37'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Cashback / Rewards Value Prop
@@ -106,14 +180,14 @@ Anúncio estático que comunica o programa de cashback ou recompensas (ex.: "Gan
 Create a premium Cashback / Rewards value-prop ad in {ASPECT_RATIO} aspect ratio for the {REWARDS_PROGRAM_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: vibrant gradient from success green #10B981 (or premium purple #7C3AED) with 5% subtle noise, gold confetti particles scattered across the composition and 4-6 photorealistic gold coins floating at different depths and angles, some in sharp focus and some with slight motion blur suggesting fall
+- Background: vibrant gradient from success {BG_PRIMARY} (or premium {BG_SECONDARY}) with 5% subtle noise, gold confetti particles scattered across the composition and 4-6 photorealistic gold coins floating at different depths and angles, some in sharp focus and some with slight motion blur suggesting fall
 - Top center: bold uppercase headline "{HEADLINE}" in white Montserrat Bold, 2 lines maximum
 - Left side (35% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft studio lighting with key light from top-left at 45 degrees, subtle specular highlights, drop shadow beneath at 45 degrees 30% opacity 20px blur, surrounded by 2-3 floating gold coins
 - Center-right: massive percentage "{PERCENT}%" in ultra-bold Montserrat Black white, occupying 40% of image height, slight glow edge for premium feel
 - Directly below the percentage: uppercase label "{REWARDS_LABEL}" (default "DE VOLTA EM CRÉDITOS") in Inter SemiBold white at 90% opacity, centered
 - Below the label: supporting sub-headline "{SUBHEADLINE}" in Inter Regular white at 75% opacity
 - Below sub-headline: small badge with check icon + text "{TRUST_MICRO}" (e.g., "Sem taxa, sem prazo") in Inter SemiBold
-- Bottom center: solid black (or gold metallic #D4AF37) rectangular CTA button with white/black uppercase bold text "{CTA_TEXT}", clean typography
+- Bottom center: solid black (or gold metallic {CTA_BG}) rectangular CTA button with white/black uppercase bold text "{CTA_TEXT}", clean typography
 - Optional small footnote bottom-corner: "{PROGRAM_TERMS}" in tiny white text at 60% opacity (e.g., "Válido para clientes do programa Rewards")
 
 STYLE:

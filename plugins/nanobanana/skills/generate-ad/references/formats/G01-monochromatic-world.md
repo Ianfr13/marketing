@@ -6,39 +6,103 @@ category: DTC Creative
 subcategory: Visual World
 industry: multi
 ad_type: dtc-creative
-angles: [aspiration-premium, brand-identity, scroll-stop, color-commitment]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- aspiration-premium
+- brand-identity
+- scroll-stop
+- color-commitment
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 4
 text_heavy: false
 generation_steps: 1
-best_for: [brand-awareness, premium-positioning, scroll-stop, ig_feed, ig_explore]
-avoid_for: [performance-bofu, flash-sale, price-driven, b2b-enterprise]
-event_tags: [brand-launch, seasonal-campaign, rebrand-moment]
-
+best_for:
+- brand-awareness
+- premium-positioning
+- scroll-stop
+- ig_feed
+- ig_explore
+avoid_for:
+- performance-bofu
+- flash-sale
+- price-driven
+- b2b-enterprise
+event_tags:
+- brand-launch
+- seasonal-campaign
+- rebrand-moment
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: centered }
-  "4:5":  { pixels: "1080x1350", layout: vertical, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical-stack }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: centered
+  '4:5':
+    pixels: 1080x1350
+    layout: vertical
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical-stack
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: yt_masthead,            reason: "16:9 wide quebra a força monocromática vertical" }
-    - { id: gdn_leaderboard,        reason: "728x90 — cor saturada em banner fica visualmente agressivo" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — produto e cor não ancoram em banner estreito" }
-    - { id: taboola_feed_thumbnail, reason: "Native — cor saturada destoa de contexto editorial" }
-    - { id: taboola_midarticle,     reason: "Native — formato aspiracional viola CTR orgânico" }
-    - { id: fb_right_column,        reason: "Low-res — satura demais e perde nuance do produto" }
+  - id: yt_masthead
+    reason: 16:9 wide quebra a força monocromática vertical
+  - id: gdn_leaderboard
+    reason: 728x90 — cor saturada em banner fica visualmente agressivo
+  - id: gdn_mobile_banner
+    reason: 320x50 — produto e cor não ancoram em banner estreito
+  - id: taboola_feed_thumbnail
+    reason: Native — cor saturada destoa de contexto editorial
+  - id: taboola_midarticle
+    reason: Native — formato aspiracional viola CTR orgânico
+  - id: fb_right_column
+    reason: Low-res — satura demais e perde nuance do produto
+template_color_defaults:
+  TEXT_PRIMARY: '#FFFFFF'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Monochromatic World
@@ -110,7 +174,7 @@ COMPOSITION ({ASPECT_RATIO}):
 - Center-lower third: photorealistic hero shot of {PRODUCT_HERO_VISUAL} — the product is the ONLY element in the frame rendered with its true original colors. Product occupies roughly 18% of image height, rendered with crisp label legibility.
 - {MODEL_CLAUSE}
 - Geometric set pieces in the same saturated {DOMINANT_COLOR_NAME}: {SET_PROPS} (matte finish, varied textures but identical hue)
-- Top 15% of frame: headline "{HEADLINE}" in large bold white sans-serif (Helvetica Neue Black / Futura Bold style), centered, 10% of image height, tracking tight, zero shadow, pure flat white #FFFFFF — this is the FIRST thing the eye lands on after the color
+- Top 15% of frame: headline "{HEADLINE}" in large bold white sans-serif (Helvetica Neue Black / Futura Bold style), centered, 10% of image height, tracking tight, zero shadow, pure flat {TEXT_PRIMARY} — this is the FIRST thing the eye lands on after the color
 - Bottom 8%: small CTA text "{CTA_TEXT}" in white, 3% image height, centered
 
 LIGHTING:

@@ -6,40 +6,104 @@ category: E-Commerce & DTC
 subcategory: Beauty & Wellness — At-Home Ritual
 industry: health
 ad_type: static
-angles: [convenience, economia, ritual, self-care-at-home]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- convenience
+- economia
+- ritual
+- self-care-at-home
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: false
 generation_steps: 1
-best_for: [conversao-direta, retention, cross-sell, ritual-building, subscription]
-avoid_for: [cold-audience-premium, b2b-enterprise, clinical-only-product]
-event_tags: [inverno, self-care-sunday, spa-day, holiday-stress]
-
+best_for:
+- conversao-direta
+- retention
+- cross-sell
+- ritual-building
+- subscription
+avoid_for:
+- cold-audience-premium
+- b2b-enterprise
+- clinical-only-product
+event_tags:
+- inverno
+- self-care-sunday
+- spa-day
+- holiday-stress
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: flat-lay-or-hand }
-  "4:5":  { pixels: "1080x1350", layout: flat-lay-or-hand, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical-ritual }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: flat-lay-or-hand
+  '4:5':
+    pixels: 1080x1350
+    layout: flat-lay-or-hand
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical-ritual
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_square, name: "Taboola Feed Square",    aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Wide 16:9 — composição vertical de ritual não traduz" }
-    - { id: yt_masthead,            reason: "Wide — perde densidade do ritual em mãos" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para objetos" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: gdn_leaderboard,        reason: "728x90 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — perde textura de tecido e produto" }
+  - id: taboola_feed_thumbnail
+    reason: Wide 16:9 — composição vertical de ritual não traduz
+  - id: yt_masthead
+    reason: Wide — perde densidade do ritual em mãos
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para objetos
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: gdn_leaderboard
+    reason: 728x90 — idem
+  - id: fb_right_column
+    reason: Low-res — perde textura de tecido e produto
+template_color_defaults:
+  TEXT_PRIMARY: '#2B2B2B'
 ---
 
 # At-Home Treatment / DIY
@@ -103,7 +167,7 @@ COMPOSITION (flat-lay or hand-held layout):
 - Central hero: photorealistic {PRODUCT_HERO_VISUAL} placed center with natural staging
 - Surrounding ritual objects: {RITUAL_OBJECTS} arranged with intentional negative space, not cluttered
 - Lighting: natural window light from left at 30 degrees, soft diffused, warm morning quality, long gentle shadows trailing to the right
-- Top area: serif title "{RITUAL_TITLE}" in elegant Cormorant Garamond style, charcoal #2B2B2B
+- Top area: serif title "{RITUAL_TITLE}" in elegant Cormorant Garamond style, charcoal {TEXT_PRIMARY}
 - Side or bottom: steps line "1 · {STEP_1}    2 · {STEP_2}    3 · {STEP_3}" in Inter Regular with dot separators, tracking wide
 - Optional bottom-right micro-copy: "{COST_COMPARISON}" in small uppercase
 - Bottom-center discreet: product or brand name in light serif

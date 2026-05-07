@@ -6,41 +6,117 @@ category: Nonprofit & Causes
 subcategory: Awareness & Education
 industry: multi
 ad_type: static
-angles: [education, awareness, curiosidade, authority, myth-busting]
-funnel_stages: [tofu]
-audience_temp: [cold]
+angles:
+- education
+- awareness
+- curiosidade
+- authority
+- myth-busting
+funnel_stages:
+- tofu
+audience_temp:
+- cold
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [brand-awareness, lead-gen, thought-leadership, list-building]
-avoid_for: [bofu, flash-sale, impulse-buy, warm-retargeting-direct-ask]
-event_tags: [awareness-month, world-day-of-x, curriculum-launch, myth-busting-campaign]
-
+best_for:
+- brand-awareness
+- lead-gen
+- thought-leadership
+- list-building
+avoid_for:
+- bofu
+- flash-sale
+- impulse-buy
+- warm-retargeting-direct-ask
+event_tags:
+- awareness-month
+- world-day-of-x
+- curriculum-launch
+- myth-busting-campaign
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Thumbnail",   aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_feed_square, name: "Taboola Square Native",  aspect: "1:1",  pixels: "1080x1080" }
-    - { id: taboola_midarticle,  name: "Taboola Mid-Article",    aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Thumbnail
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_feed_square
+    name: Taboola Square Native
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_midarticle
+    name: Taboola Mid-Article
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
   unsupported:
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para estatística + fonte + CTA" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — insuficiente" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop destrói legibilidade do dado" }
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para estatística + fonte + CTA
+  - id: gdn_mobile_banner
+    reason: 320x50 — insuficiente
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop destrói legibilidade do dado
+template_color_defaults:
+  BG_PRIMARY: '#FFFFFF'
+  BG_SECONDARY: '#FAF9F6'
+  TEXT_MUTED: '#6B7280'
+  ACCENT: '#1D4ED8'
+  TEXT_PRIMARY: '#1F2937'
+  CTA_BG: '#1D4ED8'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Awareness / Education First
@@ -108,13 +184,13 @@ Anúncio estático que informa antes de pedir — apresenta um fato, estatístic
 Create an editorial awareness nonprofit ad in {ASPECT_RATIO} aspect ratio for {CAUSE_NAME}, centered on a verifiable statistic.
 
 COMPOSITION (horizontal layout):
-- Background: pure white #FFFFFF or editorial paper off-white #FAF9F6 with subtle 2 percent grain to avoid banding
-- Top-center (8 percent): small-caps tracked kicker "{KICKER}" in medium gray #6B7280 sans-serif
-- Center-upper (35 percent height): massive statistic "{STAT_NUMBER}" in ultra-bold condensed sans-serif (Anton / Barlow Condensed style) in data-blue #1D4ED8, centered, dramatic scale, numeric and symbol characters only
-- Below statistic: explanatory headline "{HEADLINE}" in editorial serif (Source Serif / Merriweather Bold style) dark charcoal #1F2937, 2 lines max, centered
+- Background: {BG_PRIMARY} or editorial paper {BG_SECONDARY} with subtle 2 percent grain to avoid banding
+- Top-center (8 percent): small-caps tracked kicker "{KICKER}" in {TEXT_MUTED} sans-serif
+- Center-upper (35 percent height): massive statistic "{STAT_NUMBER}" in ultra-bold condensed sans-serif (Anton / Barlow Condensed style) in data-{ACCENT}, centered, dramatic scale, numeric and symbol characters only
+- Below statistic: explanatory headline "{HEADLINE}" in editorial serif (Source Serif / Merriweather Bold style) dark charcoal {TEXT_PRIMARY}, 2 lines max, centered
 - Below headline: source citation "{SOURCE}" in italic sans-serif medium gray small scale
 - Thin horizontal divider line 1px medium gray spanning 60 percent width, centered
-- Bottom (12 percent): rectangular outline CTA button with data-blue #1D4ED8 border and matching text "{CTA_TEXT}"
+- Bottom (12 percent): rectangular outline CTA button with data-{CTA_BG} border and matching text "{CTA_TEXT}"
 - Bottom-right corner: small wordmark logo of "{CAUSE_NAME}" in charcoal
 
 STYLE:

@@ -6,42 +6,109 @@ category: Launches & Crowdfunding
 subcategory: Referral & Invite-Gated
 industry: multi
 ad_type: static
-angles: [exclusividade, referral, gatekeeping, rede-social]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- exclusividade
+- referral
+- gatekeeping
+- rede-social
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [launch, growth-viral, community-building, lead-gen]
-avoid_for: [flash-sale, cold-impulse, high-ticket-b2b]
-event_tags: [launch, referral, invite-only, waitlist]
-
+best_for:
+- launch
+- growth-viral
+- community-building
+- lead-gen
+avoid_for:
+- flash-sale
+- cold-impulse
+- high-ticket-b2b
+event_tags:
+- launch
+- referral
+- invite-only
+- waitlist
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — convite de rede viola diretriz editorial" }
-    - { id: taboola_feed_square,    reason: "Native — estética de ticket/convite parece promo" }
-    - { id: taboola_midarticle,     reason: "Native — invite-only fora de contexto editorial" }
-    - { id: yt_masthead,            reason: "Vertical-first, wide corta o ticket visual" }
-    - { id: gdn_leaderboard,        reason: "728x90 — ticket + código + CTA não lêem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res perde detalhe do ticket e código" }
-    - { id: fb_marketplace,         reason: "Marketplace espera ativo comercial aberto, não invite-only" }
+  - id: taboola_feed_thumbnail
+    reason: Native — convite de rede viola diretriz editorial
+  - id: taboola_feed_square
+    reason: Native — estética de ticket/convite parece promo
+  - id: taboola_midarticle
+    reason: Native — invite-only fora de contexto editorial
+  - id: yt_masthead
+    reason: Vertical-first, wide corta o ticket visual
+  - id: gdn_leaderboard
+    reason: 728x90 — ticket + código + CTA não lêem
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res perde detalhe do ticket e código
+  - id: fb_marketplace
+    reason: Marketplace espera ativo comercial aberto, não invite-only
+template_color_defaults:
+  BG_PRIMARY: '#0D0D0D'
+  BG_SECONDARY: '#F7F2E8'
+  BORDER: '#C9A15C'
+  BORDER_2: '#4B5D3E'
+  CTA_BG: '#111111'
 ---
 
 # Referral Launch / Invite-Only
@@ -103,18 +170,18 @@ Anúncio estático com estética de ingresso/convite digital, campo de código s
 Create an elegant Referral / Invite-Only launch ad in {ASPECT_RATIO} aspect ratio for {PROGRAM_NAME}, with the visual language of a premium club invitation card or concert ticket.
 
 COMPOSITION (horizontal layout):
-- Background: {BACKGROUND_TONE} (elegant black #0D0D0D OR sophisticated cream #F7F2E8) with subtle 4% grain or cotton-paper texture
+- Background: {BACKGROUND_TONE} (elegant {BG_PRIMARY} OR sophisticated {BG_SECONDARY}) with subtle 4% grain or cotton-paper texture
 - Center 12-85% width, 15-80% height: a large rectangular "invite ticket" card with:
   - Card surface color: opposite of background ({CARD_TONE} — off-white on dark bg OR dark graphite on cream bg)
   - Subtle paper/card texture
   - Perforated edge detail on left and right sides (simulated ticket stub)
-  - Thin border in gold #C9A15C or moss green #4B5D3E
+ - Thin border in {BORDER} or moss {BORDER_2}
 - On the ticket, top section 15-25%: "INVITE-ONLY" tag in DM Mono Bold uppercase letter-spacing +300, gold or green, plus program name "{PROGRAM_NAME}" in Playfair Display SemiBold OR Space Grotesk Bold
 - On the ticket, middle section 25-55%: subheadline "{SUBHEADLINE}" (e.g. "Só entra quem foi indicado.") in Inter Medium centered
 - On the ticket, lower-middle 55-75%: simulated code input field — a rectangular outlined box with "CÓDIGO DO CONVITE:" label above and "________" placeholder in JetBrains Mono Bold uppercase, letter-spacing to suggest individual character slots
 - On the ticket, lower section 75-88%: small explanatory line "{INSTRUCTION_TEXT}" (e.g. "Tem código? Entre agora. Não tem? Lista de espera abaixo.")
 - On the ticket, bottom 88-95%: serial number "{SERIAL_NUMBER}" (e.g. "No. 00847 / 10.000") in DM Mono small light gray
-- Below the ticket (outside it), bottom 5-12%: solid rectangular CTA button in black #111111 or gold outline, white text "{CTA_PRIMARY}"
+- Below the ticket (outside it), bottom 5-12%: solid rectangular CTA button in {CTA_BG} or gold outline, white text "{CTA_PRIMARY}"
 - Very bottom: small text link "{CTA_SECONDARY}" (e.g. "entrar na lista de espera →") in light gray or underlined text
 - Ticket casts soft drop shadow beneath it (30 degrees, 50px blur, 15% opacity)
 

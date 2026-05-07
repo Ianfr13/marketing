@@ -6,40 +6,103 @@ category: Local Services
 subcategory: Retargeting & Remarketing
 industry: multi
 ad_type: static
-angles: [proximidade, urgencia-geografica, conveniencia, hiperlocal]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- proximidade
+- urgencia-geografica
+- conveniencia
+- hiperlocal
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: false
 generation_steps: 1
-best_for: [geo-targeting, foot-traffic, drive-to-store, hiperlocal]
-avoid_for: [e-commerce-nacional, cold-audience, b2b-enterprise]
-event_tags: [geo-fenced, evento-local]
-
+best_for:
+- geo-targeting
+- foot-traffic
+- drive-to-store
+- hiperlocal
+avoid_for:
+- e-commerce-nacional
+- cold-audience
+- b2b-enterprise
+event_tags:
+- geo-fenced
+- evento-local
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — pin de mapa não comunica conteúdo editorial" }
-    - { id: taboola_midarticle,     reason: "Native — hiperlocal confunde em artigo genérico" }
-    - { id: yt_masthead,            reason: "16:9 — mapa+texto dissolve em wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem altura pro mapa" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — nome da cidade fica ilegível" }
+  - id: taboola_feed_thumbnail
+    reason: Native — pin de mapa não comunica conteúdo editorial
+  - id: taboola_midarticle
+    reason: Native — hiperlocal confunde em artigo genérico
+  - id: yt_masthead
+    reason: 16:9 — mapa+texto dissolve em wide
+  - id: gdn_leaderboard
+    reason: 728x90 — sem altura pro mapa
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — nome da cidade fica ilegível
+template_color_defaults:
+  BG_PRIMARY: '#E6FAF7'
+  BG_SECONDARY: '#F5EFE6'
+  TEXT_PRIMARY: '#1A1A2E'
+  ACCENT: '#E94560'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Location-Based / Nearby Offer
@@ -101,10 +164,10 @@ Anúncio estático geo-fenced que usa o nome do bairro/cidade do usuário no pr�
 Create a hyperlocal neighborhood offer ad in {ASPECT_RATIO} aspect ratio.
 
 COMPOSITION (horizontal layout, map-themed hyperlocal aesthetic):
-- Background: soft teal #E6FAF7 or warm beige #F5EFE6 with stylized illustrated map of {NEIGHBORHOOD_NAME} at 30-40% opacity — main streets and avenues as thin gray lines, park blocks as soft green patches, not Google Maps literal, more like a handmade cartography with 4% grain texture over everything
-- Top 10-20%: headline "{HEADLINE}" in Montserrat Bold navy #1A1A2E, centered, max two lines
+- Background: {BG_PRIMARY} or {BG_SECONDARY} with stylized illustrated map of {NEIGHBORHOOD_NAME} at 30-40% opacity — main streets and avenues as thin gray lines, park blocks as soft green patches, not Google Maps literal, more like a handmade cartography with 4% grain texture over everything
+- Top 10-20%: headline "{HEADLINE}" in Montserrat Bold {TEXT_PRIMARY}, centered, max two lines
 - Middle-upper 20-45%: massive neighborhood name "{NEIGHBORHOOD_NAME}" in Playfair Display Bold or elegant modern serif, navy, centered, wide tracking, occupying 20% of image height
-- Middle 45-60%: stylized red location pin #E94560 with shadow planted on the map below the text, with small distance label "{DISTANCE_LABEL}" next to the pin in Inter Medium
+- Middle 45-60%: stylized red location pin {ACCENT} with shadow planted on the map below the text, with small distance label "{DISTANCE_LABEL}" next to the pin in Inter Medium
 - Lower-middle 60-78%: offer description "{OFFER_LINE}" on the left in Inter Regular, and small photorealistic thumbnail of {PRODUCT_HERO_VISUAL} on the right with warm natural lighting, drop shadow 45 degrees 20% opacity 20px blur
 - Lower 78-90%: rectangular black CTA button with white bold text "{CTA_TEXT}"
 - Bottom 90-100%: small gray text "{ADDRESS_HOURS}" (address + opening hours)

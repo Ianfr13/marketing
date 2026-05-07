@@ -6,41 +6,107 @@ category: E-Commerce & DTC
 subcategory: Reducao de Atrito
 industry: multi
 ad_type: static
-angles: [reducao-friccao, conversao, confianca, educacional]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- reducao-friccao
+- conversao
+- confianca
+- educacional
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, retargeting, reducao-devolucao, moda, calcado]
-avoid_for: [brand-awareness, cold-audience, produtos-unica-versao]
+best_for:
+- conversao-direta
+- retargeting
+- reducao-devolucao
+- moda
+- calcado
+avoid_for:
+- brand-awareness
+- cold-audience
+- produtos-unica-versao
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — tabela tecnica reprovada como conteudo editorial" }
-    - { id: taboola_feed_square,    reason: "Native — densidade de dados violates native style" }
-    - { id: taboola_midarticle,     reason: "Native — tabela de medidas parece catalogo, nao artigo" }
-    - { id: yt_masthead,            reason: "16:9 wide distorce tabela vertical" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaco para tabela legivel" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossivel ler medidas" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop — tabela fica borrao" }
+  - id: taboola_feed_thumbnail
+    reason: Native — tabela tecnica reprovada como conteudo editorial
+  - id: taboola_feed_square
+    reason: Native — densidade de dados violates native style
+  - id: taboola_midarticle
+    reason: Native — tabela de medidas parece catalogo, nao artigo
+  - id: yt_masthead
+    reason: 16:9 wide distorce tabela vertical
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaco para tabela legivel
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossivel ler medidas
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — tabela fica borrao
+template_color_defaults:
+  BG_PRIMARY: '#F8F9FA'
+  TEXT_PRIMARY: '#1A1A2E'
+  BORDER: '#9CA3AF'
+  BORDER_2: '#F3F4F6'
+  BADGE_BG: '#F59E0B'
+  TEXT_MUTED: '#6B7280'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Size/Fit Guide Card
@@ -99,15 +165,15 @@ Anuncio estatico que embute uma mini tabela de tamanhos, medidas ou dosagem dire
 Create a professional Size/Fit Guide Card ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: clean off-white #F8F9FA with subtle 3% film grain, no banding
-- Top 15%: Headline "{HEADLINE_SIZE}" centered in Montserrat Bold uppercase, dark navy #1A1A2E, maximum 7 words across 1-2 lines
+- Background: clean {BG_PRIMARY} with subtle 3% film grain, no banding
+- Top 15%: Headline "{HEADLINE_SIZE}" centered in Montserrat Bold uppercase, {TEXT_PRIMARY}, maximum 7 words across 1-2 lines
 - Left 35%: hero shot of {PRODUCT_HERO_VISUAL}, soft studio key light from top-left at 45 degrees, editorial catalog lighting, drop shadow beneath at 45 degrees with 18% opacity and 15px blur, product slightly angled
-- Right 55%: clean tabular layout with {ROW_COUNT} rows and 3 columns, outer border 1.5px medium gray #9CA3AF, alternating row backgrounds white and #F3F4F6
+- Right 55%: clean tabular layout with {ROW_COUNT} rows and 3 columns, outer border 1.5px {BORDER}, alternating row backgrounds white and {BORDER_2}
 - Table header row: Montserrat SemiBold 22pt dark navy, columns labeled "{COL_1_LABEL}", "{COL_2_LABEL}", "{COL_3_LABEL}"
 - Table data rows: Roboto Mono 24pt for numbers, aligned left in first column, centered in others
-- One highlighted row with solid yellow-mustard background #F59E0B, white bold text, plus a small "{RECOMMENDED_TAG}" badge on the right edge of that row
-- Below table: one-line microcopy "{FIT_DISCLAIMER}" in Open Sans 16pt medium gray #6B7280
-- Bottom 12%: solid black rectangular CTA button with white bold text "{CTA_TEXT}", clean typography only
+- One highlighted row with solid yellow-mustard background {BADGE_BG}, white bold text, plus a small "{RECOMMENDED_TAG}" badge on the right edge of that row
+- Below table: one-line microcopy "{FIT_DISCLAIMER}" in Open Sans 16pt {TEXT_MUTED}
+- Bottom 12%: solid {CTA_BG} rectangular CTA button with white bold text "{CTA_TEXT}", clean typography only
 
 STYLE:
 - Clean editorial catalog design, technical yet approachable

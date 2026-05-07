@@ -6,39 +6,97 @@ category: Meme & Native Social
 subcategory: In-Group Pain Meme
 industry: multi
 ad_type: meme-static
-angles: [in-group, pain-amplification, identity, humor]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- in-group
+- pain-amplification
+- identity
+- humor
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [engagement, pain-activation, reativacao, brand-awareness]
-avoid_for: [premium-luxo, b2b-enterprise, saude-mental-seria]
+best_for:
+- engagement
+- pain-activation
+- reativacao
+- brand-awareness
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- saude-mental-seria
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: horizontal }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,        name: "Instagram Feed",       aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,     name: "Instagram Stories",    aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover, name: "Instagram Reels Cover",aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,     name: "Instagram Explore",    aspect: "1:1",  pixels: "1080x1080", recommended: true }
-    - { id: fb_feed,        name: "Facebook Feed",        aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,     name: "Facebook Stories",     aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — meme + choro viola editorial" }
-    - { id: taboola_feed_square,    reason: "Native" }
-    - { id: taboola_midarticle,     reason: "Native" }
-    - { id: fb_right_column,        reason: "Low-res" }
-    - { id: gdn_leaderboard,        reason: "728x90 — não cabe" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: yt_masthead,            reason: "16:9 — formato vertical" }
+  - id: taboola_feed_thumbnail
+    reason: Native — meme + choro viola editorial
+  - id: taboola_feed_square
+    reason: Native
+  - id: taboola_midarticle
+    reason: Native
+  - id: fb_right_column
+    reason: Low-res
+  - id: gdn_leaderboard
+    reason: 728x90 — não cabe
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: yt_masthead
+    reason: 16:9 — formato vertical
+template_color_defaults:
+  BG_PRIMARY: '#F5F1E8'
+  BORDER: '#FFFFFF'
+  TEXT_MUTED: '#A8D0FF'
+  TEXT_MUTED_2: '#F7C9B5'
+  TEXT_MUTED_3: '#2B2B2B'
+  TEXT_PRIMARY: '#000000'
 ---
 
 # Crying Wojak (Cartoon)
@@ -93,17 +151,17 @@ Meme estático com Wojak chorando — lágrimas grossas, boca tremendo de triste
 ### Base (aspect 1:1 e 4:5)
 
 ```nano-banana-template
-Create a cartoon Crying Wojak meme in {ASPECT_RATIO} aspect ratio on a flat beige paper-tone background #F5F1E8.
+Create a cartoon Crying Wojak meme in {ASPECT_RATIO} aspect ratio on a flat beige paper-tone background {BG_PRIMARY}.
 
 TOP NARRATIVE LABEL (optional):
-- Uppercase bold Impact text "{NARRATIVE_LABEL}" in white #FFFFFF with 4px solid black outline, positioned in top 15%, max 8 words. Omit if not provided.
+- Uppercase bold Impact text "{NARRATIVE_LABEL}" in {BORDER} with 4px solid black outline, positioned in top 15%, max 8 words. Omit if not provided.
 
 CENTER (CRYING WOJAK):
-- Hand-drawn pencil-style cartoon illustration of a balding pale man crying: round head, intensely sad expression, mouth trembling downward in a frown that shows teeth, eyes scrunched and reddened with small pink hatched shading under them, two or three thick cartoon tears streaming down each cheek in light blue #A8D0FF with black outlines. Pale pinkish skin #F7C9B5. Hand-drawn variable pencil lines in dark grey #2B2B2B, intentionally rough like MS Paint.
+- Hand-drawn pencil-style cartoon illustration of a balding pale man crying: round head, intensely sad expression, mouth trembling downward in a frown that shows teeth, eyes scrunched and reddened with small pink hatched shading under them, two or three thick cartoon tears streaming down each cheek in {TEXT_MUTED} with black outlines. Pale pinkish skin {TEXT_MUTED_2}. Hand-drawn variable pencil lines in {TEXT_MUTED_3}, intentionally rough like MS Paint.
 - Wojak occupies center of frame, visible from chest up, ~55% of image height.
 
 BOTTOM LABEL (resolution):
-- Uppercase bold humanist sans-serif text "{RESOLUTION_LABEL}" in black #000000 or dark grey, positioned in bottom 15%, max 8 words. Include product name "{PRODUCT_NAME}" naturally here.
+- Uppercase bold humanist sans-serif text "{RESOLUTION_LABEL}" in {TEXT_PRIMARY} or dark grey, positioned in bottom 15%, max 8 words. Include product name "{PRODUCT_NAME}" naturally here.
 
 STYLE:
 - Pencil-sketch cartoon style, NOT photorealistic. Rough imperfect linework, variable stroke weight.

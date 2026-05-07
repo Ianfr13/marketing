@@ -6,37 +6,81 @@ category: E-Commerce & DTC
 subcategory: Lead Magnet Carousel
 industry: multi
 ad_type: carousel
-angles: [lead-magnet, valor-gratuito, utilidade, curiosidade, autoridade]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- lead-magnet
+- valor-gratuito
+- utilidade
+- curiosidade
+- autoridade
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, list-building, brand-awareness, save-share]
-avoid_for: [bofu-puro, flash-sale, premium-luxo-silencioso]
+best_for:
+- lead-gen
+- list-building
+- brand-awareness
+- save-share
+avoid_for:
+- bofu-puro
+- flash-sale
+- premium-luxo-silencioso
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed, name: "Instagram Feed", aspect: "4:5", pixels: "1080x1350", recommended: true }
-    - { id: fb_feed, name: "Facebook Feed", aspect: "4:5", pixels: "1080x1350" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
   unsupported:
-    - { id: ig_stories,         reason: "Carousel nativo não existe em Stories" }
-    - { id: ig_reels_cover,     reason: "Reels é vídeo" }
-    - { id: fb_stories,         reason: "Idem IG Stories" }
-    - { id: ig_explore,         reason: "Explore prioriza imagem única e Reels" }
-    - { id: fb_marketplace,     reason: "Marketplace aceita apenas imagem única" }
-    - { id: yt_shorts_cover,    reason: "Shorts é vídeo vertical" }
-    - { id: yt_masthead,        reason: "Formato 16:9 não comporta sequência" }
-    - { id: taboola_feed_thumbnail, reason: "Native single-image, não aceita carousel" }
-    - { id: gdn_leaderboard,    reason: "Banners estáticos" }
-    - { id: gdn_mobile_banner,  reason: "Idem GDN" }
+  - id: ig_stories
+    reason: Carousel nativo não existe em Stories
+  - id: ig_reels_cover
+    reason: Reels é vídeo
+  - id: fb_stories
+    reason: Idem IG Stories
+  - id: ig_explore
+    reason: Explore prioriza imagem única e Reels
+  - id: fb_marketplace
+    reason: Marketplace aceita apenas imagem única
+  - id: yt_shorts_cover
+    reason: Shorts é vídeo vertical
+  - id: yt_masthead
+    reason: Formato 16:9 não comporta sequência
+  - id: taboola_feed_thumbnail
+    reason: Native single-image, não aceita carousel
+  - id: gdn_leaderboard
+    reason: Banners estáticos
+  - id: gdn_mobile_banner
+    reason: Idem GDN
+template_color_defaults:
+  BG_PRIMARY: '#1A1A2E'
+  ACCENT: '#F4A261'
 ---
 
 # Template / Resource Carousel
@@ -114,9 +158,9 @@ Slide CTA (7): ícone envelope navy + headline branco + CTA mostarda + social pr
 Create slide 1 of {TOTAL_SLIDES} for a Template/Resource carousel in {ASPECT_RATIO} aspect ratio.
 
 COMPOSITION:
-- Full-bleed background: deep navy #1A1A2E with 4% grain and subtle radial vignette
+- Full-bleed background: {BG_PRIMARY} with 4% grain and subtle radial vignette
 - Center: large mockup of the resource cover "{RESOURCE_MOCKUP_DESCRIPTION}" — a realistic top-down {RESOURCE_TYPE} (PDF/spreadsheet/planner) mockup, soft shadow beneath at 15 degrees blur 20px opacity 25%, slight 4-degree tilt for life, occupies 55% frame height
-- Above mockup: label "{RESOURCE_TYPE_LABEL}" in mustard #F4A261 Inter Bold uppercase 22pt letter-spacing +3
+- Above mockup: label "{RESOURCE_TYPE_LABEL}" in mustard {ACCENT} Inter Bold uppercase 22pt letter-spacing +3
 - Below mockup: resource name "{RESOURCE_NAME}" in white Playfair Display Bold 52pt max 2 lines
 - Below name: metadata line "{RESOURCE_METADATA}" in white Inter Regular 22pt 80% opacity
 - Bottom-center: mustard arrow ">" with caption "veja o que tem dentro" Inter Medium 18pt white 80%

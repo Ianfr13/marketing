@@ -6,42 +6,110 @@ category: Retargeting & Remarketing
 subcategory: Catalog Freshness Nudge
 industry: multi
 ad_type: static
-angles: [novidade, personalizacao, curiosidade, catalogo-atualizado]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm]
+angles:
+- novidade
+- personalizacao
+- curiosidade
+- catalogo-atualizado
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [retargeting-site, reativacao-cliente, cross-sell, catalogo-refresh]
-avoid_for: [cold-audience, premium-luxo-intocavel, b2b-enterprise]
-event_tags: [retargeting, new-launch, seasonal-drop]
-
+best_for:
+- retargeting-site
+- reativacao-cliente
+- cross-sell
+- catalogo-refresh
+avoid_for:
+- cold-audience
+- premium-luxo-intocavel
+- b2b-enterprise
+event_tags:
+- retargeting
+- new-launch
+- seasonal-drop
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — selo NOVO é permitido mas CTA agressivo no criativo é reprovado" }
-    - { id: taboola_feed_square,    reason: "Native — visual de retargeting não combina com editorial" }
-    - { id: taboola_midarticle,     reason: "Native — personalização explícita quebra leitura" }
-    - { id: yt_masthead,            reason: "16:9 perde verticalidade do grid de produto novo" }
-    - { id: gdn_leaderboard,        reason: "728x90 — não cabe hero + selo + CTA" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — estreito demais" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop — selo NOVO some" }
+  - id: taboola_feed_thumbnail
+    reason: Native — selo NOVO é permitido mas CTA agressivo no criativo é reprovado
+  - id: taboola_feed_square
+    reason: Native — visual de retargeting não combina com editorial
+  - id: taboola_midarticle
+    reason: Native — personalização explícita quebra leitura
+  - id: yt_masthead
+    reason: 16:9 perde verticalidade do grid de produto novo
+  - id: gdn_leaderboard
+    reason: 728x90 — não cabe hero + selo + CTA
+  - id: gdn_mobile_banner
+    reason: 320x50 — estreito demais
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — selo NOVO some
+template_color_defaults:
+  BG_PRIMARY: '#F8F9FA'
+  ACCENT: '#6B7280'
+  BADGE_BG: '#F59E0B'
+  TEXT_PRIMARY: '#111827'
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # New Arrival / Since You Last Visited
@@ -102,12 +170,12 @@ Anúncio estático que recupera visitantes antigos do site mostrando o que chego
 Create a New Arrival / Since You Last Visited retargeting ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: soft off-white #F8F9FA with subtle 3% film grain and gentle spotlight glow behind product center, no banding
-- Top-left corner: small uppercase micro-label "{RETURN_LABEL}" in Montserrat SemiBold wide tracking, medium gray #6B7280
-- Top-right corner: bold "NOVO" badge in circular or rectangular shape, solid saturated yellow-mustard #F59E0B with white or black bold text, rotated -6 degrees for visual energy
+- Background: {BG_PRIMARY} with subtle 3% film grain and gentle spotlight glow behind product center, no banding
+- Top-left corner: small uppercase micro-label "{RETURN_LABEL}" in Montserrat SemiBold wide tracking, {ACCENT}
+- Top-right corner: bold "NOVO" badge in circular or rectangular shape, solid saturated yellow-mustard {BADGE_BG} with white or black bold text, rotated -6 degrees for visual energy
 - Left-center (45% width): photorealistic editorial shot of {PRODUCT_HERO_VISUAL}, soft key light from top-left 45 degrees, subtle specular highlights, drop shadow at 45 degrees 18px blur 22% opacity
-- Right-center: headline "{HEADLINE}" in bold Montserrat 1-2 lines, dark #111827, plus subheadline "{SUBHEADLINE}" in Inter Regular medium gray
-- Bottom center: rectangular CTA button in solid black #000000 with white Inter SemiBold text "{CTA_TEXT}", clean typography only, no icons inside button
+- Right-center: headline "{HEADLINE}" in bold Montserrat 1-2 lines, {TEXT_PRIMARY}, plus subheadline "{SUBHEADLINE}" in Inter Regular medium gray
+- Bottom center: rectangular CTA button in {CTA_BG} with white Inter SemiBold text "{CTA_TEXT}", clean typography only, no icons inside button
 - Optional: small price tag "{PRICE_TAG}" adjacent to CTA in bold dark text
 
 STYLE:

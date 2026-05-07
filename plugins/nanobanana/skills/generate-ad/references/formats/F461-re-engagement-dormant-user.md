@@ -6,40 +6,102 @@ category: E-Commerce & DTC
 subcategory: Retargeting & Remarketing
 industry: multi
 ad_type: static
-angles: [reengajamento, saudade, reativacao, incentivo-volta]
-funnel_stages: [bofu]
-audience_temp: [warm]
+angles:
+- reengajamento
+- saudade
+- reativacao
+- incentivo-volta
+funnel_stages:
+- bofu
+audience_temp:
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [reativacao-clientes, win-back, retargeting-90-dias, cupom-personalizado]
-avoid_for: [aquisicao-cold, b2b-enterprise, brand-awareness]
-event_tags: [win-back, aniversario-loja]
-
+best_for:
+- reativacao-clientes
+- win-back
+- retargeting-90-dias
+- cupom-personalizado
+avoid_for:
+- aquisicao-cold
+- b2b-enterprise
+- brand-awareness
+event_tags:
+- win-back
+- aniversario-loja
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — tom pessoal de win-back não traduz em native content" }
-    - { id: taboola_midarticle,     reason: "Native — parece e-mail, não artigo" }
-    - { id: yt_masthead,            reason: "16:9 — formato é portrait-first por causa do texto emocional" }
-    - { id: gdn_leaderboard,        reason: "728x90 — headline emocional exige espaço vertical" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para mensagem + cupom" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res — cupom fica ilegível" }
+  - id: taboola_feed_thumbnail
+    reason: Native — tom pessoal de win-back não traduz em native content
+  - id: taboola_midarticle
+    reason: Native — parece e-mail, não artigo
+  - id: yt_masthead
+    reason: 16:9 — formato é portrait-first por causa do texto emocional
+  - id: gdn_leaderboard
+    reason: 728x90 — headline emocional exige espaço vertical
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para mensagem + cupom
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res — cupom fica ilegível
+template_color_defaults:
+  BG_PRIMARY: '#FAF6F0'
+  TEXT_PRIMARY: '#1A1A2E'
+  TEXT_MUTED: '#4B5563'
+  BORDER: '#E94560'
+  CTA_BG: '#1A1A2E'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Re-Engagement / Dormant User
@@ -101,12 +163,12 @@ Anúncio estático de win-back para usuários que não abrem, não clicam ou nã
 Create a warm win-back re-engagement ad in {ASPECT_RATIO} aspect ratio.
 
 COMPOSITION (horizontal layout, emotional tone):
-- Background: warm off-white #FAF6F0 with 3% paper grain texture, optional faint envelope or letter illustration at 10% opacity in bottom corner
-- Top 10-30%: headline "{HEADLINE}" in italic warm serif (Playfair Display Italic), navy #1A1A2E, left-aligned, large elegant type
-- 30-50%: subheadline "{SUBHEADLINE}" in Inter Regular, gray #4B5563, relaxed line-height
-- 50-70%: coupon block — rectangular pink #E94560 panel with dashed white border reading "{COUPON_CODE}" in monospace bold white large text, accompanied by discount value "{DISCOUNT_LABEL}" in smaller white bold
+- Background: {BG_PRIMARY} with 3% paper grain texture, optional faint envelope or letter illustration at 10% opacity in bottom corner
+- Top 10-30%: headline "{HEADLINE}" in italic warm serif (Playfair Display Italic), {TEXT_PRIMARY}, left-aligned, large elegant type
+- 30-50%: subheadline "{SUBHEADLINE}" in Inter Regular, {TEXT_MUTED}, relaxed line-height
+- 50-70%: coupon block — rectangular {BORDER} panel with dashed white border reading "{COUPON_CODE}" in monospace bold white large text, accompanied by discount value "{DISCOUNT_LABEL}" in smaller white bold
 - 70-85%: small photorealistic shot of {PRODUCT_HERO_VISUAL} to the right of the coupon, soft diffused daylight from front-left at 45 degrees, subtle drop shadow beneath at 45 degrees 15% opacity 30px blur
-- 85-95%: rectangular CTA button in navy #1A1A2E with white bold text "{CTA_TEXT}"
+- 85-95%: rectangular CTA button in {CTA_BG} with white bold text "{CTA_TEXT}"
 - Bottom 95-100%: tiny gray text "{VALIDITY_NOTE}"
 
 STYLE:

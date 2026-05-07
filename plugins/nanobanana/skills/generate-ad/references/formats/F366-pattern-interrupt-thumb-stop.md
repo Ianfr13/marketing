@@ -6,41 +6,102 @@ category: Psychology, Viral & Trends
 subcategory: Attention & Scroll-Stopping
 industry: multi
 ad_type: static
-angles: [pattern-interrupt, curiosity, disruption, thumb-stop]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- pattern-interrupt
+- curiosity
+- disruption
+- thumb-stop
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: false
 generation_steps: 1
-best_for: [brand-awareness, cold-traffic-hook, engagement, viral-reach]
-avoid_for: [premium-luxo, b2b-enterprise, brand-safety-sensitive]
+best_for:
+- brand-awareness
+- cold-traffic-hook
+- engagement
+- viral-reach
+avoid_for:
+- premium-luxo
+- b2b-enterprise
+- brand-safety-sensitive
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — estética disruptiva viola padrão editorial" }
-    - { id: taboola_feed_square,    reason: "Native — imagem quebra visual do feed de notícias" }
-    - { id: taboola_midarticle,     reason: "Native — não combina com contexto de artigo" }
-    - { id: yt_masthead,            reason: "16:9 não suportado — formato é vertical-first" }
-    - { id: gdn_leaderboard,        reason: "728x90 — elemento disruptivo perde impacto em banner estreito" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — pequeno demais para quebra de padrão visual" }
-    - { id: fb_right_column,        reason: "Low-res desktop — efeito thumb-stop só funciona em feed mobile" }
+  - id: taboola_feed_thumbnail
+    reason: Native — estética disruptiva viola padrão editorial
+  - id: taboola_feed_square
+    reason: Native — imagem quebra visual do feed de notícias
+  - id: taboola_midarticle
+    reason: Native — não combina com contexto de artigo
+  - id: yt_masthead
+    reason: 16:9 não suportado — formato é vertical-first
+  - id: gdn_leaderboard
+    reason: 728x90 — elemento disruptivo perde impacto em banner estreito
+  - id: gdn_mobile_banner
+    reason: 320x50 — pequeno demais para quebra de padrão visual
+  - id: fb_right_column
+    reason: Low-res desktop — efeito thumb-stop só funciona em feed mobile
+template_color_defaults:
+  CTA_BG: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Pattern Interrupt / Thumb Stop
@@ -100,7 +161,7 @@ COMPOSITION (disruption-first layout):
 - Background: single solid saturated color {INTERRUPT_COLOR} filling 100% of the frame, with 3% film grain overlay to prevent banding, no gradient
 - Off-center (roughly 30% from left OR 70% from left, pick the more unexpected side): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, shot from {UNUSUAL_ANGLE}, lit with frontal direct flash producing hard crisp edges, a sharp horizontal drop shadow offset 12px to one side at 60% opacity black
 - Headline "{HEADLINE}" in black ultra-bold condensed sans-serif (Anton/Impact style), all caps, placed so the text touches or overlaps the product edge — one keyword "{KEY_WORD}" is rendered 2x larger than the rest of the headline
-- Bottom corner (not centered): black rectangular CTA button with white bold text "{CTA_TEXT}", deliberately off-center to break ad-layout convention
+- Bottom corner (not centered): {CTA_BG} rectangular CTA button with white bold text "{CTA_TEXT}", deliberately off-center to break ad-layout convention
 - No decorative elements, no badges, no stars, no icons — the color IS the interrupt
 
 STYLE:

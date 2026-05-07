@@ -6,41 +6,113 @@ category: Educação
 subcategory: EdTech, Courses & Coaching
 industry: education
 ad_type: static
-angles: [credencial-tangivel, autoridade, career-boost, status]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- credencial-tangivel
+- autoridade
+- career-boost
+- status
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, lead-gen, trust-building, b2c-professional]
-avoid_for: [cold-audience-lifestyle, produto-fisico-puro, hard-sell-flash]
-event_tags: [launch, cohort-open, evergreen, year-end-career]
-
+best_for:
+- conversao-direta
+- lead-gen
+- trust-building
+- b2c-professional
+avoid_for:
+- cold-audience-lifestyle
+- produto-fisico-puro
+- hard-sell-flash
+event_tags:
+- launch
+- cohort-open
+- evergreen
+- year-end-career
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
-    - { id: taboola_feed_square, name: "Taboola Feed Square",    aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "16:9 — mockup de diploma vertical não acomoda em wide" }
-    - { id: yt_masthead,            reason: "16:9 — certificado perde presença em wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — diploma mockup ilegível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — detalhes do selo ilegíveis" }
+  - id: taboola_feed_thumbnail
+    reason: 16:9 — mockup de diploma vertical não acomoda em wide
+  - id: yt_masthead
+    reason: 16:9 — certificado perde presença em wide
+  - id: gdn_leaderboard
+    reason: 728x90 — diploma mockup ilegível
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — detalhes do selo ilegíveis
+template_color_defaults:
+  BG_PRIMARY: '#0F172A'
+  BG_SECONDARY: '#1E3A8A'
+  BORDER: '#F8F5EE'
+  BORDER_2: '#D4AF37'
+  TEXT_PRIMARY: '#D4AF37'
+  CTA_BG: '#E94560'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Certification / Credential Offer
@@ -102,12 +174,12 @@ Anúncio estático com mockup de diploma ou certificado digital, selo oficial e 
 Create a premium Certification / Credential Offer ad in {ASPECT_RATIO} aspect ratio for {COURSE_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: deep navy blue #0F172A with subtle gradient to #1E3A8A and 4% grain, optional thin gold geometric lines in top-right
-- Left 48% width: photorealistic mockup of a premium certificate document "{CERTIFICATE_VISUAL}", off-white paper #F8F5EE with gold #D4AF37 decorative border, serif elegant typography inside reading "{CERTIFICATE_TITLE}" and placeholder student name line, large circular gold metallic seal in bottom-right of the document, certificate rotated -5 degrees on Y-axis, drop shadow at 45 degrees 25% opacity 40px blur, subtle specular highlight on the seal
+- Background: {BG_PRIMARY} with subtle gradient to {BG_SECONDARY} and 4% grain, optional thin gold geometric lines in top-right
+- Left 48% width: photorealistic mockup of a premium certificate document "{CERTIFICATE_VISUAL}", off-white paper {BORDER} with {BORDER_2} decorative border, serif elegant typography inside reading "{CERTIFICATE_TITLE}" and placeholder student name line, large circular gold metallic seal in bottom-right of the document, certificate rotated -5 degrees on Y-axis, drop shadow at 45 degrees 25% opacity 40px blur, subtle specular highlight on the seal
 - Right 52%: headline "{AD_HEADLINE}" in white bold uppercase Montserrat Bold, 2-3 lines max
-- Below headline: vertical list of 3 benefits "{BENEFIT_1}", "{BENEFIT_2}", "{BENEFIT_3}" each prefixed with a gold #D4AF37 check icon, Inter SemiBold 22-26pt white text
+- Below headline: vertical list of 3 benefits "{BENEFIT_1}", "{BENEFIT_2}", "{BENEFIT_3}" each prefixed with a {TEXT_PRIMARY} check icon, Inter SemiBold 22-26pt white text
 - Micro-row of small gold icons representing LinkedIn logo + resume document + certificate, with label "{USAGE_LABEL}" like "Use no LinkedIn, currículo e portfólio"
-- Bottom strip: full-width coral #E94560 rectangular CTA button with white uppercase text "{CTA_TEXT}"
+- Bottom strip: full-width {CTA_BG} rectangular CTA button with white uppercase text "{CTA_TEXT}"
 - Bottom-left: small course logo at 8% width
 
 STYLE:

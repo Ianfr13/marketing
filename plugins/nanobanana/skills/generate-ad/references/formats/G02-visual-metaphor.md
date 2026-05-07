@@ -6,38 +6,104 @@ category: DTC Creative
 subcategory: Visual World
 industry: multi
 ad_type: dtc-creative
-angles: [curiosity-emotional, concept-forward, scroll-stop, shareable]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- curiosity-emotional
+- concept-forward
+- scroll-stop
+- shareable
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 4
 text_heavy: false
 generation_steps: 1
-best_for: [scroll-stop, brand-story, shareable-creative, ig_feed, fb_feed]
-avoid_for: [flash-sale, price-driven, bofu-urgency, b2b-enterprise]
-event_tags: [brand-launch, campaign-concept, product-category-redefine]
-
+best_for:
+- scroll-stop
+- brand-story
+- shareable-creative
+- ig_feed
+- fb_feed
+avoid_for:
+- flash-sale
+- price-driven
+- bofu-urgency
+- b2b-enterprise
+event_tags:
+- brand-launch
+- campaign-concept
+- product-category-redefine
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: centered, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: vertical, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical-stack }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: centered
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: vertical
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical-stack
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: yt_masthead,            reason: "16:9 — metáfora perde punchline em formato wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — conceito visual não cabe em banner estreito" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — piada visual fica invisível" }
-    - { id: taboola_feed_thumbnail, reason: "Native — conceito aspiracional destoa de editorial" }
-    - { id: fb_right_column,        reason: "Low-res desktop — metáfora precisa de detalhe para funcionar" }
+  - id: yt_masthead
+    reason: 16:9 — metáfora perde punchline em formato wide
+  - id: gdn_leaderboard
+    reason: 728x90 — conceito visual não cabe em banner estreito
+  - id: gdn_mobile_banner
+    reason: 320x50 — piada visual fica invisível
+  - id: taboola_feed_thumbnail
+    reason: Native — conceito aspiracional destoa de editorial
+  - id: fb_right_column
+    reason: Low-res desktop — metáfora precisa de detalhe para funcionar
+template_color_defaults:
+  TEXT_PRIMARY: '#FFFFFF'
+  BG_PRIMARY: '#FFFFFF'
+  BG_SECONDARY: '#0A0A0A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Visual Metaphor
@@ -101,7 +167,7 @@ THE CONCEPT: {METAPHOR_CONCEPT_SENTENCE}. The metaphor must be readable in 0.5 s
 COMPOSITION ({ASPECT_RATIO}):
 - Background: flat saturated {BG_COLOR_NAME} ({BG_HEX}), completely solid, subtle 3% film grain to avoid compression banding, no gradient, no props, no distractions
 - Center (occupying 55-65% of frame): hero shot of {METAPHOR_OBJECT_DESCRIPTION}. The object is photographed with editorial lighting — NOT catalog-flat. It must carry the {PRODUCT_NAME} branding/label with photographic accuracy: {PRODUCT_BRANDING_DETAIL}
-- Top 15%: headline "{HEADLINE}" in large bold white sans-serif (Impact / Futura Extra Bold), caps, 10-12% of image height, tracking tight, zero shadow, solid flat white #FFFFFF — positioned so it reads BEFORE the eye reaches the metaphor object
+- Top 15%: headline "{HEADLINE}" in large bold white sans-serif (Impact / Futura Extra Bold), caps, 10-12% of image height, tracking tight, zero shadow, solid flat {TEXT_PRIMARY} — positioned so it reads BEFORE the eye reaches the metaphor object
 - Bottom 8%: small subheadline "{SUBHEAD}" in white light weight, {CTA_TEXT} as small understated CTA — minimal, metaphor does the work
 
 LIGHTING:
@@ -120,7 +186,7 @@ REFERENCE IMAGE 1 (must follow if provided): This is the ACTUAL product packagin
 COLOR DISCIPLINE:
 - Background is ONE saturated color, period
 - Metaphor object wears the product's branding (inherits product's colors)
-- Text is pure white #FFFFFF (or pure black #0A0A0A if background is pastel light)
+- Text is {BG_PRIMARY} (or {BG_SECONDARY} if background is pastel light)
 - No extra props, no secondary objects, no background details
 
 ANTI-GENERIC DIRECTIVE:

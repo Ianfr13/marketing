@@ -6,39 +6,107 @@ category: Finance
 subcategory: Crypto — Educação & Onboarding
 industry: finance
 ad_type: static
-angles: [educacao, simplicidade, acessibilidade, demystificacao]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- educacao
+- simplicidade
+- acessibilidade
+- demystificacao
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, app-install, brand-awareness, captacao-newsletter]
-avoid_for: [trader-ativo, cold-idoso-sem-literacy-digital, b2b-enterprise]
-event_tags: [halving-edu, launch-curso, bull-run-onboarding]
-
+best_for:
+- lead-gen
+- app-install
+- brand-awareness
+- captacao-newsletter
+avoid_for:
+- trader-ativo
+- cold-idoso-sem-literacy-digital
+- b2b-enterprise
+event_tags:
+- halving-edu
+- launch-curso
+- bull-run-onboarding
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed",        aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,            name: "YouTube Masthead",    aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: gdn_leaderboard,        reason: "728x90 — 3 passos não cabem legíveis" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — texto educativo impossível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop — passos ilegíveis" }
+  - id: gdn_leaderboard
+    reason: 728x90 — 3 passos não cabem legíveis
+  - id: gdn_mobile_banner
+    reason: 320x50 — texto educativo impossível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — passos ilegíveis
+template_color_defaults:
+  BG_PRIMARY: '#FAFAF7'
+  TEXT_PRIMARY: '#1A1A1A'
+  BORDER: '#F7931A'
+  TEXT_PRIMARY_2: '#00C27A'
+  TEXT_MUTED: '#6B7280'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Crypto Education / Beginner
@@ -105,16 +173,16 @@ Anúncio estático que desmistifica o primeiro passo em cripto — 3 ícones num
 Create a beginner-friendly Crypto Education ad in {ASPECT_RATIO} aspect ratio for {PLATFORM_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: warm off-white #FAFAF7 with 1% film grain, optional very low opacity 5% tiled geometric block pattern suggesting blockchain, no banding
-- Top area (0-20%): headline "{HEADLINE}" in geometric bold sans-serif (Söhne Breit / Inter Bold), graphite #1A1A1A, 2 lines, centered
+- Background: {BG_PRIMARY} with 1% film grain, optional very low opacity 5% tiled geometric block pattern suggesting blockchain, no banding
+- Top area (0-20%): headline "{HEADLINE}" in geometric bold sans-serif (Söhne Breit / Inter Bold), graphite {TEXT_PRIMARY}, 2 lines, centered
 - Middle area (20-65%): 3 horizontal cards side by side, each containing:
-  - Card 1: large orange circle #F7931A with white "1" inside, below it a 2px-stroke outline icon of a smartphone, text "{STEP_1_LABEL}" in Inter SemiBold graphite
+  - Card 1: large orange circle {BORDER} with white "1" inside, below it a 2px-stroke outline icon of a smartphone, text "{STEP_1_LABEL}" in Inter SemiBold graphite
   - Card 2: same style circle with "2", outline icon of ID card, text "{STEP_2_LABEL}"
   - Card 3: same style circle with "3", outline icon of coin/bitcoin symbol, text "{STEP_3_LABEL}"
   - Each card has subtle drop shadow (45 degrees, 20px blur, 10% opacity) and rounded corners
-- Below the 3 cards (65-75%): highlighted text "{VALUE_HIGHLIGHT}" (e.g. "A partir de R$ 10") in Inter Bold, green #00C27A, large and prominent, centered
+- Below the 3 cards (65-75%): highlighted text "{VALUE_HIGHLIGHT}" (e.g. "A partir de R$ 10") in Inter Bold, {TEXT_PRIMARY_2}, large and prominent, centered
 - Bottom-center (75-90%): rounded pill CTA button in black with white bold text "{CTA_TEXT}"
-- Bottom (90-100%): tiny disclaimer "{RISK_DISCLAIMER}" in gray #6B7280 small type, centered
+- Bottom (90-100%): tiny disclaimer "{RISK_DISCLAIMER}" in {TEXT_MUTED} small type, centered
 
 STYLE:
 - Clean beginner-friendly fintech-education aesthetic — opposite of dark trading terminal

@@ -6,38 +6,101 @@ category: B2B, SaaS & Lead Gen
 subcategory: Trust & Compliance
 industry: multi
 ad_type: static
-angles: [trust, authority, risk-reduction, compliance]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- trust
+- authority
+- risk-reduction
+- compliance
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [enterprise-prospects, regulated-industries, cart-abandonment, trust-building]
-avoid_for: [impulse-purchase, playful-audiences, cold-emotional]
+best_for:
+- enterprise-prospects
+- regulated-industries
+- cart-abandonment
+- trust-building
+avoid_for:
+- impulse-purchase
+- playful-audiences
+- cold-emotional
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Native",      aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_midarticle,  name: "Taboola Midarticle",     aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Native
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_midarticle
+    name: Taboola Midarticle
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: gdn_leaderboard,     reason: "728x90 — selos perdem detalhe" }
-    - { id: gdn_mobile_banner,   reason: "320x50 — inviável" }
-    - { id: gdn_large_mobile,    reason: "320x100 — idem" }
-    - { id: fb_right_column,     reason: "Low-res desktop — selos ilegíveis" }
+  - id: gdn_leaderboard
+    reason: 728x90 — selos perdem detalhe
+  - id: gdn_mobile_banner
+    reason: 320x50 — inviável
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — selos ilegíveis
+template_color_defaults:
+  BG_PRIMARY: '#F8F9FA'
+  TEXT_PRIMARY: '#0F172A'
+  BORDER: '#FFFFFF'
+  BORDER_2: '#E5E7EB'
+  BADGE_BG: '#6B7280'
+  ACCENT: '#10B981'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Security / Compliance Badge Card
@@ -100,13 +163,13 @@ Anúncio estático centrado em selos de segurança e certificações regulatóri
 Create a professional Security / Compliance Badge Card in {ASPECT_RATIO} aspect ratio for {BRAND_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: solid off-white #F8F9FA with subtle geometric grid pattern in gray at 5% opacity, 2% noise texture, clean and institutional
+- Background: {BG_PRIMARY} with subtle geometric grid pattern in gray at 5% opacity, 2% noise texture, clean and institutional
 - Top-center (5-12%): pill-shaped label "{COMPLIANCE_LABEL}" in Inter SemiBold uppercase 20pt with wide letter-spacing, dark navy text on light background
-- Upper area (12-30%): headline "{HEADLINE}" in Montserrat Bold 44pt dark navy #0F172A, centered, max 2 lines
-- Center area (30-80%): grid of {BADGE_COUNT} certification badges arranged in a {GRID_ARRANGEMENT} grid, each inside a rounded rectangle card #FFFFFF with 1px border #E5E7EB, 60px padding, soft drop shadow 0px 4px 12px opacity 8%
-  - Each badge card contains: the official certification logo/seal in its authentic colors (rendered as circular or shield icon), centered at top, name of certification "{BADGE_1_NAME}" etc. in Inter SemiBold 18pt below, and micro description "{BADGE_1_DESC}" in Inter Regular 14pt gray #6B7280
+- Upper area (12-30%): headline "{HEADLINE}" in Montserrat Bold 44pt {TEXT_PRIMARY}, centered, max 2 lines
+- Center area (30-80%): grid of {BADGE_COUNT} certification badges arranged in a {GRID_ARRANGEMENT} grid, each inside a rounded rectangle card {BORDER} with 1px border {BORDER_2}, 60px padding, soft drop shadow 0px 4px 12px opacity 8%
+ - Each badge card contains: the official certification logo/seal in its authentic colors (rendered as circular or shield icon), centered at top, name of certification "{BADGE_1_NAME}" etc. in Inter SemiBold 18pt below, and micro description "{BADGE_1_DESC}" in Inter Regular 14pt {BADGE_BG}
   - Badges: {BADGE_LIST}
-- Bottom (82-92%): confirmation line with green checkmark icon #10B981 and text "{CONFIRMATION_TEXT}" in Inter SemiBold 18pt dark navy, centered
+- Bottom (82-92%): confirmation line with green checkmark icon {ACCENT} and text "{CONFIRMATION_TEXT}" in Inter SemiBold 18pt dark navy, centered
 - Bottom (92-98%): pill-shaped CTA button "{CTA_TEXT}" in solid {CTA_COLOR} with white bold text
 
 STYLE:

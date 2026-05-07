@@ -6,42 +6,116 @@ category: SaaS & Apps
 subcategory: Feature Showcase
 industry: tech
 ad_type: static
-angles: [economia-recursos, feature-benefit, antes-depois, performance]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- economia-recursos
+- feature-benefit
+- antes-depois
+- performance
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [app-install, feature-awareness, upgrade-conversion]
-avoid_for: [cold-audience-branding, premium-luxo, fashion-beauty]
-event_tags: [app-update-launch, phone-release, storage-cleanup-month]
-
+best_for:
+- app-install
+- feature-awareness
+- upgrade-conversion
+avoid_for:
+- cold-audience-branding
+- premium-luxo
+- fashion-beauty
+event_tags:
+- app-update-launch
+- phone-release
+- storage-cleanup-month
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: gdn_medium_rectangle, name: "GDN Medium Rectangle",  aspect: "300x250", pixels: "300x250" }
-    - { id: gdn_large_rectangle,  name: "GDN Large Rectangle",    aspect: "336x280", pixels: "336x280" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: gdn_medium_rectangle
+    name: GDN Medium Rectangle
+    aspect: 300x250
+    pixels: 300x250
+  - id: gdn_large_rectangle
+    name: GDN Large Rectangle
+    aspect: 336x280
+    pixels: 336x280
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native editorial — visual de app UI não cabe em tom editorial" }
-    - { id: taboola_midarticle,  reason: "Native — idem" }
-    - { id: gdn_leaderboard,     reason: "728x90 — antes/depois ilegível" }
-    - { id: gdn_mobile_banner,   reason: "320x50 — sem espaço para barra + métrica" }
-    - { id: gdn_large_mobile,    reason: "320x100 — idem" }
-    - { id: fb_right_column,     reason: "Low-res — números de GB perdem impacto" }
+  - id: taboola_feed_thumbnail
+    reason: Native editorial — visual de app UI não cabe em tom editorial
+  - id: taboola_midarticle
+    reason: Native — idem
+  - id: gdn_leaderboard
+    reason: 728x90 — antes/depois ilegível
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para barra + métrica
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — números de GB perdem impacto
+template_color_defaults:
+  BG_PRIMARY: '#0F172A'
+  BG_PRIMARY_2: '#EF4444'
+  BG_SECONDARY: '#F97316'
+  ACCENT: '#CBD5E1'
+  ACCENT_2: '#10B981'
+  TEXT_MUTED: '#CBD5E1'
+  CTA_BG: '#10B981'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Storage / Space Saver Card
@@ -107,21 +181,21 @@ Anúncio estático que visualiza economia de espaço/armazenamento com barra "an
 Create a clean Storage/Space-Saver comparison ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: dark graphite #0F172A with very subtle horizontal dashboard gridlines at 8% opacity
+- Background: dark graphite {BG_PRIMARY} with very subtle horizontal dashboard gridlines at 8% opacity
 - Top 12-20%: Headline "{HEADLINE}" in white Inter Bold uppercase, max 2 lines
 - Upper middle 20-35% — BEFORE section:
   - Left: minimalist smartphone icon outline in medium gray
-  - Center: horizontal capsule storage bar, 85-95% filled with gradient from #EF4444 to #F97316 (red to orange), 15px height
+  - Center: horizontal capsule storage bar, 85-95% filled with gradient from {BG_PRIMARY_2} to {BG_SECONDARY} (red to orange), 15px height
   - Right: large number "{BEFORE_VALUE}" in white Inter Black, 56pt
-  - Small label "ANTES" above in expanded-letterspacing #CBD5E1 18pt
-- Middle 35-45%: centered downward arrow icon or "→" in emerald #10B981, 48px, subtle pulse suggestion
+  - Small label "ANTES" above in expanded-letterspacing {ACCENT} 18pt
+- Middle 35-45%: centered downward arrow icon or "→" in emerald {ACCENT_2}, 48px, subtle pulse suggestion
 - Lower middle 45-65% — AFTER section:
   - Same smartphone icon
-  - Storage bar 25-40% filled with emerald #10B981, outer glow 12px at 50% opacity
+  - Storage bar 25-40% filled with emerald {ACCENT_2}, outer glow 12px at 50% opacity
   - Right: massive number "{AFTER_VALUE}" in white Inter Black, 80pt — largest text element
-  - Label "DEPOIS" above in expanded-letterspacing #10B981 18pt
-- 65-80%: single-line description "{DESCRIPTION}" in light gray #CBD5E1, Inter Regular 20pt
-- Bottom 80-92%: full-width CTA button "{CTA_TEXT}" — emerald #10B981 solid pill with white bold text, drop shadow
+  - Label "DEPOIS" above in expanded-letterspacing {ACCENT_2} 18pt
+- 65-80%: single-line description "{DESCRIPTION}" in {TEXT_MUTED}, Inter Regular 20pt
+- Bottom 80-92%: full-width CTA button "{CTA_TEXT}" — emerald {CTA_BG} solid pill with white bold text, drop shadow
 
 STYLE:
 - SaaS dashboard aesthetic, clean data visualization, mobile-first legibility

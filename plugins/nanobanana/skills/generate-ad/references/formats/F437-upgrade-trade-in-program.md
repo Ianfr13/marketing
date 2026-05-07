@@ -6,42 +6,119 @@ category: Launches & Crowdfunding
 subcategory: Upgrade & Trade-In
 industry: multi
 ad_type: static
-angles: [upgrade, troca-por-novo, sustentabilidade, economia-nova-versao]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- upgrade
+- troca-por-novo
+- sustentabilidade
+- economia-nova-versao
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [upsell-base-existente, retention, launch-nova-versao, winback]
-avoid_for: [cold-audience, primeira-compra, commodity-barato]
-event_tags: [launch, upgrade, trade-in, version-release]
-
+best_for:
+- upsell-base-existente
+- retention
+- launch-nova-versao
+- winback
+avoid_for:
+- cold-audience
+- primeira-compra
+- commodity-barato
+event_tags:
+- launch
+- upgrade
+- trade-in
+- version-release
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — comparação old→new com preço viola diretriz editorial" }
-    - { id: taboola_feed_square,    reason: "Native — tag UPGRADE parece promo retail" }
-    - { id: taboola_midarticle,     reason: "Native — trade-in parece agressivo em contexto editorial" }
-    - { id: yt_masthead,            reason: "Wide comprime old→new e quebra hierarquia da seta" }
-    - { id: gdn_leaderboard,        reason: "728x90 — comparação lado-a-lado não lê" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res perde diferenciação visual entre versões" }
+  - id: taboola_feed_thumbnail
+    reason: Native — comparação old→new com preço viola diretriz editorial
+  - id: taboola_feed_square
+    reason: Native — tag UPGRADE parece promo retail
+  - id: taboola_midarticle
+    reason: Native — trade-in parece agressivo em contexto editorial
+  - id: yt_masthead
+    reason: Wide comprime old→new e quebra hierarquia da seta
+  - id: gdn_leaderboard
+    reason: 728x90 — comparação lado-a-lado não lê
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res perde diferenciação visual entre versões
+template_color_defaults:
+  BG_PRIMARY: '#F4F4F5'
+  BG_SECONDARY: '#E5E7EB'
+  BG_PRIMARY_2: '#1E40AF'
+  BG_SECONDARY_2: '#065F46'
+  ACCENT: '#6B7280'
+  ACCENT_2: '#10B981'
+  ACCENT_3: '#3B82F6'
+  ACCENT_4: '#0A0A0A'
+  BORDER: '#10B981'
+  BORDER_2: '#3B82F6'
+  ACCENT_5: '#F59E0B'
+  CTA_BG: '#111111'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Upgrade / Trade-In Program
@@ -106,14 +183,14 @@ Anúncio estático que mostra a versão antiga do produto ao lado (ou transforma
 Create a clean Upgrade / Trade-In Program ad in {ASPECT_RATIO} aspect ratio showing the evolution from {OLD_VERSION_NAME} to {NEW_VERSION_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: clean off-white #F4F4F5 or cool gray #E5E7EB with subtle 3% noise, optional thin vertical divider line or gentle gradient separating left and right halves
-- Top 8%: thin centered bar with "UPGRADE" or "TROCA POR NOVO" in DM Mono Bold uppercase letter-spacing +200, color blue #1E40AF or green #065F46, white text
-- Left half 10-65% width, 15-70% height: {OLD_PRODUCT_VISUAL} presented cleanly, slightly desaturated (80% saturation), neutral lighting, soft drop shadow at 30 degrees, label below in Inter SemiBold uppercase "VERSÃO {OLD_YEAR}" in medium gray #6B7280
-- Right half 35-90% width, 15-70% height: {NEW_PRODUCT_VISUAL} presented with full saturation, brighter key light, a green #10B981 or blue #3B82F6 rim light on the right edge, longer more defined drop shadow, label below "NOVA {NEW_YEAR}" in Inter SemiBold uppercase dark graphite #0A0A0A
-- Center 45-55%: bold arrow in green #10B981 or blue #3B82F6 pointing from old to new, 15-20% of image width, thick solid stroke with soft glow
-- Just above the arrow 32-42%: credit callout "{TRADE_CREDIT_TEXT}" (e.g. "R$ 30 DE CRÉDITO NA TROCA") in Montserrat Black uppercase, yellow #F59E0B, centered
+- Background: clean {BG_PRIMARY} or {BG_SECONDARY} with subtle 3% noise, optional thin vertical divider line or gentle gradient separating left and right halves
+- Top 8%: thin centered bar with "UPGRADE" or "TROCA POR NOVO" in DM Mono Bold uppercase letter-spacing +200, color {BG_PRIMARY_2} or {BG_SECONDARY_2}, white text
+- Left half 10-65% width, 15-70% height: {OLD_PRODUCT_VISUAL} presented cleanly, slightly desaturated (80% saturation), neutral lighting, soft drop shadow at 30 degrees, label below in Inter SemiBold uppercase "VERSÃO {OLD_YEAR}" in {ACCENT}
+- Right half 35-90% width, 15-70% height: {NEW_PRODUCT_VISUAL} presented with full saturation, brighter key light, a {ACCENT_2} or {ACCENT_3} rim light on the right edge, longer more defined drop shadow, label below "NOVA {NEW_YEAR}" in Inter SemiBold uppercase dark graphite {ACCENT_4}
+- Center 45-55%: bold arrow in {BORDER} or {BORDER_2} pointing from old to new, 15-20% of image width, thick solid stroke with soft glow
+- Just above the arrow 32-42%: credit callout "{TRADE_CREDIT_TEXT}" (e.g. "R$ 30 DE CRÉDITO NA TROCA") in Montserrat Black uppercase, {ACCENT_5}, centered
 - Middle-lower 70-82%: three upgrade differences in a horizontal row, each prefixed with a small upward red triangle marker: "▲ {UPGRADE_1}  ▲ {UPGRADE_2}  ▲ {UPGRADE_3}"
-- Bottom 8%: solid rectangular CTA button in black #111111, white text "{CTA_TEXT}"
+- Bottom 8%: solid rectangular CTA button in {CTA_BG}, white text "{CTA_TEXT}"
 - Very bottom: tiny line "{TRADE_INSTRUCTION}" (e.g. "envie a embalagem, receba o crédito")
 
 STYLE:

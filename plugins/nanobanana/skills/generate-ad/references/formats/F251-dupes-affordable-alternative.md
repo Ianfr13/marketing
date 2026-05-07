@@ -6,41 +6,103 @@ category: E-Commerce & DTC
 subcategory: Beauty & Wellness — Comparative Value
 industry: multi
 ad_type: static
-angles: [comparacao, valor-racional, dupe-culture, smart-shopper]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- comparacao
+- valor-racional
+- dupe-culture
+- smart-shopper
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, comparacao-preco, tiktok-trend, aquecimento-cold]
-avoid_for: [premium-luxo-exclusivo, b2b-enterprise, marca-defensiva-legal]
-event_tags: [tiktok-dupes, black-friday, viral-comparison]
-
+best_for:
+- conversao-direta
+- comparacao-preco
+- tiktok-trend
+- aquecimento-cold
+avoid_for:
+- premium-luxo-exclusivo
+- b2b-enterprise
+- marca-defensiva-legal
+event_tags:
+- tiktok-dupes
+- black-friday
+- viral-comparison
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: split }
-  "4:5":  { pixels: "1080x1350", layout: split, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: stacked-compare }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: split
+  '4:5':
+    pixels: 1080x1350
+    layout: split
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: stacked-compare
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — comparação de preço viola diretriz editorial" }
-    - { id: taboola_feed_square,    reason: "Native — formato comparative comercial demais" }
-    - { id: taboola_midarticle,     reason: "Native — não casa com conteúdo editorial" }
-    - { id: yt_masthead,            reason: "16:9 wide — split esquerda/direita perde impacto" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para 2 produtos + preços" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — texto comparativo ilegível" }
+  - id: taboola_feed_thumbnail
+    reason: Native — comparação de preço viola diretriz editorial
+  - id: taboola_feed_square
+    reason: Native — formato comparative comercial demais
+  - id: taboola_midarticle
+    reason: Native — não casa com conteúdo editorial
+  - id: yt_masthead
+    reason: 16:9 wide — split esquerda/direita perde impacto
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para 2 produtos + preços
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — texto comparativo ilegível
+template_color_defaults:
+  BADGE_BG: '#FFFFFF'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Dupes / Affordable Alternative
@@ -109,7 +171,7 @@ COMPOSITION (vertical split 50/50):
   • Label at top: "DUPE" in uppercase condensed ultra-bold black typography
   • Center: photorealistic {DUPE_PRODUCT_VISUAL} ({PRODUCT_NAME}), lit with hard key light from top-left at 45 degrees (same direction as left side)
   • Below product: dupe price "{CURRENCY_SYMBOL}{DUPE_PRICE}" in Montserrat Black typography GIGANTIC
-- Center overlap (on top of the dividing line): red circular badge "{SAVINGS_BADGE}" (example: "-73% OFF" or "ECONOMIA R$ 460") in white bold text, rotated -8 degrees
+- Center overlap (on top of the dividing line): {BADGE_BG} circular badge "{SAVINGS_BADGE}" (example: "-73% OFF" or "ECONOMIA R$ 460") in white bold text, rotated -8 degrees
 - Top of canvas: headline "{HEADLINE}" in 2 lines across both sides in white/black depending on side background
 - Bottom of canvas: rectangular CTA "{CTA_TEXT}" in solid black with white uppercase text, spanning full width
 

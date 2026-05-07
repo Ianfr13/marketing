@@ -6,41 +6,110 @@ category: E-Commerce & DTC
 subcategory: Retargeting & Remarketing
 industry: multi
 ad_type: static
-angles: [escassez, urgencia, ultimas-unidades, fomo-estoque]
-funnel_stages: [bofu]
-audience_temp: [warm, hot]
+angles:
+- escassez
+- urgencia
+- ultimas-unidades
+- fomo-estoque
+funnel_stages:
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-carrinho-abandonado, flash-conversion, retargeting-hot, breakpoint-ceticismo]
-avoid_for: [cold-audience, premium-luxo, brand-awareness]
-event_tags: [estoque-limitado, ultima-chamada]
-
+best_for:
+- conversao-carrinho-abandonado
+- flash-conversion
+- retargeting-hot
+- breakpoint-ceticismo
+avoid_for:
+- cold-audience
+- premium-luxo
+- brand-awareness
+event_tags:
+- estoque-limitado
+- ultima-chamada
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: gdn_medium_rectangle, name: "GDN Medium Rectangle",  aspect: "1:1",  pixels: "300x250" }
-    - { id: gdn_half_page,        name: "GDN Half Page",         aspect: "1:2",  pixels: "300x600" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: gdn_medium_rectangle
+    name: GDN Medium Rectangle
+    aspect: '1:1'
+    pixels: 300x250
+  - id: gdn_half_page
+    name: GDN Half Page
+    aspect: '1:2'
+    pixels: 300x600
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — estoque baixo é agressivo, viola editorial" }
-    - { id: taboola_midarticle,     reason: "Native — contador de estoque lê como spam urgente" }
-    - { id: yt_masthead,            reason: "16:9 disponível apenas em banner menor" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para contador + produto" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — barra de progresso fica ilegível" }
+  - id: taboola_feed_thumbnail
+    reason: Native — estoque baixo é agressivo, viola editorial
+  - id: taboola_midarticle
+    reason: Native — contador de estoque lê como spam urgente
+  - id: yt_masthead
+    reason: 16:9 disponível apenas em banner menor
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para contador + produto
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — barra de progresso fica ilegível
+template_color_defaults:
+  BG_PRIMARY: '#991B1B'
+  BG_SECONDARY: '#0F0F0F'
+  TEXT_PRIMARY: '#FFFFFF'
+  TEXT_PRIMARY_2: '#FBBF24'
+  ACCENT: '#FBBF24'
+  CTA_BG: '#FBBF24'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Urgency / Low Stock Alert
@@ -102,13 +171,13 @@ Anúncio estático de alerta de estoque baixo — produto que o usuário viu est
 Create a high-urgency low-stock alert ad in {ASPECT_RATIO} aspect ratio.
 
 COMPOSITION (horizontal layout, aggressive urgency aesthetic):
-- Background: deep saturated red #991B1B or black #0F0F0F with red accent, with 5% film grain and subtle diagonal hazard stripes at 5% opacity
+- Background: {BG_PRIMARY} or {BG_SECONDARY} with red accent, with 5% film grain and subtle diagonal hazard stripes at 5% opacity
 - Optional top and bottom thin yellow-black hazard tape stripes at 5px thickness
-- Top 8-18%: headline "{HEADLINE}" in Impact/Anton heavy uppercase, white #FFFFFF, with small triangle warning icon in yellow #FBBF24
-- Middle-upper 18-35%: massive stock counter "{STOCK_COUNT}" in Inter Black yellow #FBBF24 occupying 20% of image height with subtle glow, label "{COUNTER_LABEL}" below in Inter Medium white uppercase tracked
+- Top 8-18%: headline "{HEADLINE}" in Impact/Anton heavy uppercase, {TEXT_PRIMARY}, with small triangle warning icon in {TEXT_PRIMARY_2}
+- Middle-upper 18-35%: massive stock counter "{STOCK_COUNT}" in Inter {ACCENT} occupying 20% of image height with subtle glow, label "{COUNTER_LABEL}" below in Inter Medium white uppercase tracked
 - Middle 35-45%: horizontal progress bar full-width (rounded corners) filled gradient green to yellow to red, approximately 85% filled in red, with small percentage label
 - Lower-middle 45-75%: photorealistic hero of {PRODUCT_HERO_VISUAL} on the left side, lit with dramatic red-tinted key light from top-left at 45 degrees, cool rim light, intense specular, heavy drop shadow 90 degrees 60% opacity 40px blur; product name "{PRODUCT_NAME}" and price "{CURRENCY_SYMBOL}{PRICE}" on the right in white bold
-- Lower 75-88%: rectangular yellow #FBBF24 CTA button with solid black bold text "{CTA_TEXT}"
+- Lower 75-88%: rectangular {CTA_BG} CTA button with solid black bold text "{CTA_TEXT}"
 - Bottom 88-100%: small white text "{RESTOCK_NOTE}"
 
 STYLE:

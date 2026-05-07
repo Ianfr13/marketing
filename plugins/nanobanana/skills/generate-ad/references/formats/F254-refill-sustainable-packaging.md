@@ -6,41 +6,111 @@ category: E-Commerce & DTC
 subcategory: Beauty & Wellness — Sustainability
 industry: multi
 ad_type: static
-angles: [sustentabilidade, economia, recorrencia, eco-conscious, valor-compartilhado]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- sustentabilidade
+- economia
+- recorrencia
+- eco-conscious
+- valor-compartilhado
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: false
 generation_steps: 1
-best_for: [recompra, loyalty, subscription, brand-values, conversao-direta]
-avoid_for: [cold-audience-promo, fast-fashion-culture, discount-only-shopper]
-event_tags: [earth-day, mes-do-meio-ambiente, sustentabilidade, reduce-reuse]
-
+best_for:
+- recompra
+- loyalty
+- subscription
+- brand-values
+- conversao-direta
+avoid_for:
+- cold-audience-promo
+- fast-fashion-culture
+- discount-only-shopper
+event_tags:
+- earth-day
+- mes-do-meio-ambiente
+- sustentabilidade
+- reduce-reuse
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: dual-pack }
-  "4:5":  { pixels: "1080x1350", layout: dual-pack, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical-cycle }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: dual-pack
+  '4:5':
+    pixels: 1080x1350
+    layout: dual-pack
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical-cycle
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_square, name: "Taboola Feed Square",    aspect: "1:1",  pixels: "1080x1080" }
-    - { id: taboola_midarticle,  name: "Taboola Mid-Article",    aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_midarticle
+    name: Taboola Mid-Article
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native 16:9 — composição do casal de produtos quebra" }
-    - { id: yt_masthead,            reason: "Wide — sem espaço para hierarquia refill+base" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: gdn_leaderboard,        reason: "728x90 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — perde detalhe de material eco" }
+  - id: taboola_feed_thumbnail
+    reason: Native 16:9 — composição do casal de produtos quebra
+  - id: yt_masthead
+    reason: Wide — sem espaço para hierarquia refill+base
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: gdn_leaderboard
+    reason: 728x90 — idem
+  - id: fb_right_column
+    reason: Low-res — perde detalhe de material eco
+template_color_defaults:
+  TEXT_PRIMARY: '#2B2B2B'
+  BG_PRIMARY: '#2D4A32'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Refill / Sustainable Packaging
@@ -107,10 +177,10 @@ COMPOSITION (dual-pack horizontal):
 - Left side: photorealistic {BASE_PRODUCT_VISUAL} positioned prominently, sober material (amber glass / cream ceramic / brushed aluminum), occupying ~45% of canvas width
 - Right side: photorealistic {REFILL_PRODUCT_VISUAL} in eco-friendly format (kraft paper box, compostable pouch, flat-pack), smaller scale (~30% of canvas width), positioned next to base
 - Center: hand-drawn style arrow (thin kraft-paper vector arrow) curving from refill toward base, indicating "pours into"
-- Top area: headline "{HEADLINE}" in Inter Medium, warm off-black #2B2B2B, max 2 lines
+- Top area: headline "{HEADLINE}" in Inter Medium, {TEXT_PRIMARY}, max 2 lines
 - Below base and refill: labels "BASE" and "REFIL" in uppercase sans-serif with wide tracking
 - Right of or below labels: prices "{CURRENCY_SYMBOL}{BASE_PRICE}" / "{CURRENCY_SYMBOL}{REFILL_PRICE}" in IBM Plex Serif Bold numerals
-- Middle stat bar: impact data "{IMPACT_DATA}" (example: "-78% de plástico · -35% de preço") in forest green #2D4A32
+- Middle stat bar: impact data "{IMPACT_DATA}" (example: "-78% de plástico · -35% de preço") in forest {BG_PRIMARY}
 - Bottom: small uppercase tag "REFILL PROGRAM" with subtle green leaf icon (abstract geometric leaf, no detail)
 - CTA button: solid forest green rectangle with cream uppercase text "{CTA_TEXT}"
 

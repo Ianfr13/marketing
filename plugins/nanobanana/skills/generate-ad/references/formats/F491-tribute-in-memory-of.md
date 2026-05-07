@@ -6,39 +6,106 @@ category: Nonprofit & Causes
 subcategory: Memorial & Tribute Giving
 industry: multi
 ad_type: static
-angles: [emotion, memoria, tribute, connection]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- emotion
+- memoria
+- tribute
+- connection
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [donor-retention, brand-awareness, emotional-connection, lead-gen]
-avoid_for: [cold-audience, premium-luxo, flash-sale, impulse-buy]
-event_tags: [day-of-remembrance, world-cancer-day, mission-anniversary]
-
+best_for:
+- donor-retention
+- brand-awareness
+- emotional-connection
+- lead-gen
+avoid_for:
+- cold-audience
+- premium-luxo
+- flash-sale
+- impulse-buy
+event_tags:
+- day-of-remembrance
+- world-cancer-day
+- mission-anniversary
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_square, name: "Taboola Square Native",  aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Square Native
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: yt_masthead,            reason: "16:9 quebra o recolhimento visual deste formato" }
-    - { id: gdn_leaderboard,        reason: "728x90 — não há espaço para retrato + mensagem de memória" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — formato exige contemplação" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res desktop destrói o tom emocional" }
+  - id: yt_masthead
+    reason: 16:9 quebra o recolhimento visual deste formato
+  - id: gdn_leaderboard
+    reason: 728x90 — não há espaço para retrato + mensagem de memória
+  - id: gdn_mobile_banner
+    reason: 320x50 — formato exige contemplação
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res desktop destrói o tom emocional
+template_color_defaults:
+  BG_PRIMARY: '#F5F1E8'
+  ACCENT: '#7A8B5C'
+  TEXT_PRIMARY: '#2D2D2D'
+  ACCENT_2: '#C9A961'
+  CTA_BG: '#2D2D2D'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Tribute / In Memory Of
@@ -99,12 +166,12 @@ Anúncio estático que convida doadores a homenagear alguém querido — viva ou
 Create a tender memorial tribute nonprofit ad in {ASPECT_RATIO} aspect ratio for {CAUSE_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: warm off-white #F5F1E8 with subtle 6% cotton-paper grain, matte finish, no gradient
-- Top-left corner (20% of height): soft watercolor botanical illustration of a delicate olive-green leaf cluster #7A8B5C, painterly washes, desaturated, hand-painted feel
-- Top-center: small serif headline "{TRIBUTE_INTRO}" in graphite #2D2D2D, classical serif regular (Cormorant style), uppercase small-caps
-- Center (dominant, 35% of height): honoree name "{HONOREE_NAME}" in elegant handwritten script (Allura / Great Vibes style) in muted gold #C9A961, perfectly centered, generous letter spacing
+- Background: {BG_PRIMARY} with subtle 6% cotton-paper grain, matte finish, no gradient
+- Top-left corner (20% of height): soft watercolor botanical illustration of a delicate olive-green leaf cluster {ACCENT}, painterly washes, desaturated, hand-painted feel
+- Top-center: small serif headline "{TRIBUTE_INTRO}" in graphite {TEXT_PRIMARY}, classical serif regular (Cormorant style), uppercase small-caps
+- Center (dominant, 35% of height): honoree name "{HONOREE_NAME}" in elegant handwritten script (Allura / Great Vibes style) in {ACCENT_2}, perfectly centered, generous letter spacing
 - Below name: short italic subheadline "{SUBHEADLINE}" in serif italic graphite, single line, centered
-- Bottom-center: rectangular CTA button solid graphite #2D2D2D with creme text "{CTA_TEXT}"
+- Bottom-center: rectangular CTA button solid graphite {CTA_BG} with creme text "{CTA_TEXT}"
 - Bottom-right corner: small cause logo wordmark "{CAUSE_NAME}" in understated scale
 
 STYLE:

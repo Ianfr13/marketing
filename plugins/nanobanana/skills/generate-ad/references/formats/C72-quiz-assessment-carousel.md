@@ -6,37 +6,82 @@ category: E-Commerce & DTC
 subcategory: Interactive Carousel
 industry: multi
 ad_type: carousel
-angles: [diagnostico, engajamento, personalizacao, curiosidade, lead-gen]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- diagnostico
+- engajamento
+- personalizacao
+- curiosidade
+- lead-gen
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, engajamento, segmentacao, save-share, personalizacao]
-avoid_for: [flash-sale, bofu-duro-puro, premium-luxo-minimalista]
+best_for:
+- lead-gen
+- engajamento
+- segmentacao
+- save-share
+- personalizacao
+avoid_for:
+- flash-sale
+- bofu-duro-puro
+- premium-luxo-minimalista
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed, name: "Instagram Feed", aspect: "4:5", pixels: "1080x1350", recommended: true }
-    - { id: fb_feed, name: "Facebook Feed", aspect: "4:5", pixels: "1080x1350" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
   unsupported:
-    - { id: ig_stories,         reason: "Carousel nativo não existe em Stories" }
-    - { id: ig_reels_cover,     reason: "Reels é vídeo" }
-    - { id: fb_stories,         reason: "Idem IG Stories" }
-    - { id: ig_explore,         reason: "Explore prioriza imagem única" }
-    - { id: fb_marketplace,     reason: "Marketplace aceita apenas imagem única" }
-    - { id: yt_shorts_cover,    reason: "Shorts é vídeo vertical" }
-    - { id: yt_masthead,        reason: "Formato 16:9 não comporta sequência" }
-    - { id: taboola_feed_thumbnail, reason: "Native single-image" }
-    - { id: gdn_leaderboard,    reason: "Banners estáticos" }
-    - { id: gdn_mobile_banner,  reason: "Idem GDN" }
+  - id: ig_stories
+    reason: Carousel nativo não existe em Stories
+  - id: ig_reels_cover
+    reason: Reels é vídeo
+  - id: fb_stories
+    reason: Idem IG Stories
+  - id: ig_explore
+    reason: Explore prioriza imagem única
+  - id: fb_marketplace
+    reason: Marketplace aceita apenas imagem única
+  - id: yt_shorts_cover
+    reason: Shorts é vídeo vertical
+  - id: yt_masthead
+    reason: Formato 16:9 não comporta sequência
+  - id: taboola_feed_thumbnail
+    reason: Native single-image
+  - id: gdn_leaderboard
+    reason: Banners estáticos
+  - id: gdn_mobile_banner
+    reason: Idem GDN
+template_color_defaults:
+  BG_PRIMARY: '#1A1A2E'
+  ACCENT: '#7C3AED'
 ---
 
 # Quiz / Assessment Carousel
@@ -120,8 +165,8 @@ Slide CTA (8): perfil detalhado + produto + CTA.
 Create slide 1 of {TOTAL_SLIDES} for a Quiz/Assessment carousel about {THEME} in {ASPECT_RATIO} aspect ratio.
 
 COMPOSITION:
-- Full-bleed background: deep navy #1A1A2E with 4% grain and subtle radial gradient from center
-- Top label "AUTODIAGNÓSTICO" in purple #7C3AED Inter Bold uppercase 24pt letter-spacing +3
+- Full-bleed background: {BG_PRIMARY} with 4% grain and subtle radial gradient from center
+- Top label "AUTODIAGNÓSTICO" in {ACCENT} Inter Bold uppercase 24pt letter-spacing +3
 - Below label: headline "{COVER_HEADLINE}" in white Montserrat Bold 54pt max 3 lines
 - Below headline: subtitle "{COVER_SUBTITLE}" in white Inter Regular 24pt 80% opacity max 2 lines
 - Center: horizontal gauge preview graphic, white 3px line with 3 colored segments (green, yellow, coral) and a navy diamond marker in the middle position, labeled "VOCÊ ESTÁ AQUI?" in purple 20pt

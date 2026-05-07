@@ -6,41 +6,112 @@ category: Food & Beverage
 subcategory: Craftsmanship & Transparency
 industry: food
 ad_type: static
-angles: [autoridade-oficio, transparencia, craftsmanship, storytelling, autenticidade]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- autoridade-oficio
+- transparencia
+- craftsmanship
+- storytelling
+- autenticidade
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [brand-awareness, storytelling, trust-building, premium-positioning]
-avoid_for: [flash-sale, bofu-urgencia, industrial-mass-market]
-event_tags: [semana-gastronomica, mes-do-cafe, dia-do-padeiro, slow-food-movement]
-
+best_for:
+- brand-awareness
+- storytelling
+- trust-building
+- premium-positioning
+avoid_for:
+- flash-sale
+- bofu-urgencia
+- industrial-mass-market
+event_tags:
+- semana-gastronomica
+- mes-do-cafe
+- dia-do-padeiro
+- slow-food-movement
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumb",  aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_midarticle,  name: "Taboola Mid-Article",    aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumb
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_midarticle
+    name: Taboola Mid-Article
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: meta_audience_network, reason: "Low-res — detalhes do processo se perdem" }
-    - { id: gdn_leaderboard,     reason: "728x90 — foto cinematográfica não cabe" }
-    - { id: gdn_mobile_banner,   reason: "320x50 — sem espaço para atmosfera" }
-    - { id: gdn_large_mobile,    reason: "320x100 — idem" }
-    - { id: fb_right_column,     reason: "Low-res — nuances de textura perdidas" }
-    - { id: ig_reels_cover,      reason: "Reels cover requer simplicidade extrema — foto processual fica confusa" }
+  - id: meta_audience_network
+    reason: Low-res — detalhes do processo se perdem
+  - id: gdn_leaderboard
+    reason: 728x90 — foto cinematográfica não cabe
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para atmosfera
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — nuances de textura perdidas
+  - id: ig_reels_cover
+    reason: Reels cover requer simplicidade extrema — foto processual fica confusa
+template_color_defaults:
+  ACCENT: '#3E2723'
+  ACCENT_2: '#EFE5D1'
+  ACCENT_3: '#D4A574'
+  ACCENT_4: '#C8B091'
+  TEXT_PRIMARY: '#1A1410'
 ---
 
 # Process / Behind-the-Scenes Food
@@ -113,8 +184,8 @@ LIGHTING:
 - Overall warm color temperature (3200K-4000K)
 
 PALETTE:
-- Warm cinematic tones: coffee brown #3E2723, cream #EFE5D1, amber gold #D4A574, natural beige #C8B091
-- Deep rich shadows in charcoal #1A1410 (not pure black)
+- Warm cinematic tones: coffee brown {ACCENT}, {ACCENT_2}, {ACCENT_3}, natural {ACCENT_4}
+- Deep rich shadows in charcoal {TEXT_PRIMARY} (not pure black)
 - No saturated modern colors — slow-food aesthetic only
 
 COMPOSITION:

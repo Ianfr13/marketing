@@ -6,41 +6,113 @@ category: Saúde
 subcategory: Sleep & Recovery
 industry: health
 ad_type: static
-angles: [sono, recuperacao, dor-consolidada, anti-insonia, rotina-noturna]
-funnel_stages: [tofu, mofu, bofu]
-audience_temp: [cold, warm, hot]
+angles:
+- sono
+- recuperacao
+- dor-consolidada
+- anti-insonia
+- rotina-noturna
+funnel_stages:
+- tofu
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, lead-gen, retargeting-warm, product-launch]
-avoid_for: [brand-awareness-puro, audiência-fit-performance, energético]
-event_tags: [world-sleep-day, january-reset, back-to-work]
-
+best_for:
+- conversao-direta
+- lead-gen
+- retargeting-warm
+- product-launch
+avoid_for:
+- brand-awareness-puro
+- audiência-fit-performance
+- energético
+event_tags:
+- world-sleep-day
+- january-reset
+- back-to-work
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_square,  name: "Taboola Feed Square",   aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "16:9 — layout escuro vertical não adapta em wide" }
-    - { id: taboola_midarticle,     reason: "16:9 — gráfico de sono vertical não cabe horizontal" }
-    - { id: yt_masthead,            reason: "16:9 — paleta noturna fica plana em wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — gráfico ilegível em banner estreito" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — nenhum espaço para diagrama de fases do sono" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop — paleta noturna perde nuance" }
+  - id: taboola_feed_thumbnail
+    reason: 16:9 — layout escuro vertical não adapta em wide
+  - id: taboola_midarticle
+    reason: 16:9 — gráfico de sono vertical não cabe horizontal
+  - id: yt_masthead
+    reason: 16:9 — paleta noturna fica plana em wide
+  - id: gdn_leaderboard
+    reason: 728x90 — gráfico ilegível em banner estreito
+  - id: gdn_mobile_banner
+    reason: 320x50 — nenhum espaço para diagrama de fases do sono
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — paleta noturna perde nuance
+template_color_defaults:
+  BG_PRIMARY: '#0F172A'
+  BG_SECONDARY: '#1E293B'
+  TEXT_PRIMARY: '#F8FAFC'
+  TEXT_MUTED: '#475569'
+  ACCENT: '#67E8F9'
+  CTA_BG: '#A78BFA'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Sleep Improvement Card
@@ -102,12 +174,12 @@ Anúncio estático com paleta noturna (azul profundo + lavanda + dourado lunar) 
 Create a serene nocturnal sleep-improvement ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: deep night-sky gradient from navy #0F172A at edges to slightly lighter midnight blue #1E293B at center, with subtle star-field texture at 3% opacity, a faint crescent moon silhouette in top-right corner at 15% opacity
-- Top (15% height): headline "{HEADLINE}" in Fraunces or Inter Display sans-serif lowercase, bright off-white #F8FAFC, two lines maximum
+- Background: deep night-sky gradient from {BG_PRIMARY} at edges to slightly lighter midnight {BG_SECONDARY} at center, with subtle star-field texture at 3% opacity, a faint crescent moon silhouette in top-right corner at 15% opacity
+- Top (15% height): headline "{HEADLINE}" in Fraunces or Inter Display sans-serif lowercase, {TEXT_PRIMARY}, two lines maximum
 - Left-center (45% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, illuminated by cool moonlight at 4000K from the upper-left, soft ambient bounce in lavender tones, subtle gold specular highlight on packaging, long soft drop shadow at 90 degrees 50px blur 25% opacity
-- Right-center (40% width): simplified sleep-stage line graph showing two overlaid curves — upper curve jagged and irregular in dark gray #475569 labeled "SEM {PRODUCT_SHORT}", lower curve smooth and wave-like in soft cyan #67E8F9 labeled "COM {PRODUCT_SHORT}"
+- Right-center (40% width): simplified sleep-stage line graph showing two overlaid curves — upper curve jagged and irregular in {TEXT_MUTED} labeled "SEM {PRODUCT_SHORT}", lower curve smooth and wave-like in {ACCENT} labeled "COM {PRODUCT_SHORT}"
 - Just below the graph: big bold tabular number "{SLEEP_HOURS}H" in Inter Bold white, with smaller uppercase label "{METRIC_LABEL}" beneath in light gray
-- Bottom (15% height): full-width rounded-corner CTA button in soft lavender #A78BFA with dark slate Inter Bold lowercase text "{CTA_TEXT}"
+- Bottom (15% height): full-width rounded-corner CTA button in soft lavender {CTA_BG} with dark slate Inter Bold lowercase text "{CTA_TEXT}"
 
 STYLE:
 - Nocturnal wellness aesthetic, premium sleep-product positioning

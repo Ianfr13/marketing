@@ -6,40 +6,101 @@ category: E-Commerce & DTC
 subcategory: Retargeting & Remarketing
 industry: multi
 ad_type: static
-audience_temp: [warm, hot]
-angles: [recompra, conveniencia, habito, subscription-nudge]
-funnel_stages: [bofu, pos-venda]
+audience_temp:
+- warm
+- hot
+angles:
+- recompra
+- conveniencia
+- habito
+- subscription-nudge
+funnel_stages:
+- bofu
+- pos-venda
 complexity: 2
 text_heavy: false
 generation_steps: 1
-best_for: [recompra-consumivel, subscription, reducao-churn, conveniencia]
-avoid_for: [cold-audience, produto-one-time, b2b-enterprise]
-event_tags: [ciclo-consumo, subscription]
-
+best_for:
+- recompra-consumivel
+- subscription
+- reducao-churn
+- conveniencia
+avoid_for:
+- cold-audience
+- produto-one-time
+- b2b-enterprise
+event_tags:
+- ciclo-consumo
+- subscription
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — produto vazio é lido como retail, não editorial" }
-    - { id: taboola_midarticle,     reason: "Native — contador de consumo fica out-of-context" }
-    - { id: yt_masthead,            reason: "16:9 — composição vertical-first do pote vazio" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem altura para pote + texto" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — detalhe do pote vazio se perde" }
+  - id: taboola_feed_thumbnail
+    reason: Native — produto vazio é lido como retail, não editorial
+  - id: taboola_midarticle
+    reason: Native — contador de consumo fica out-of-context
+  - id: yt_masthead
+    reason: 16:9 — composição vertical-first do pote vazio
+  - id: gdn_leaderboard
+    reason: 728x90 — sem altura para pote + texto
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — detalhe do pote vazio se perde
+template_color_defaults:
+  BG_PRIMARY: '#FFFBF0'
+  TEXT_PRIMARY: '#1A1A2E'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Replenishment / Reorder Reminder
@@ -101,8 +162,8 @@ Anúncio estático que lembra o cliente de reabastecer um consumível antes que 
 Create a helpful replenishment reminder ad in {ASPECT_RATIO} aspect ratio.
 
 COMPOSITION (horizontal layout, practical and caring tone):
-- Background: warm off-white #FFFBF0 with 3% grain texture, optional faint horizontal progress bar at 20% opacity at bottom showing consumption cycle "{CYCLE_LABEL}"
-- Top 10-22%: headline "{HEADLINE}" in Montserrat Bold, navy #1A1A2E, left-aligned, max two lines
+- Background: {BG_PRIMARY} with 3% grain texture, optional faint horizontal progress bar at 20% opacity at bottom showing consumption cycle "{CYCLE_LABEL}"
+- Top 10-22%: headline "{HEADLINE}" in Montserrat Bold, {TEXT_PRIMARY}, left-aligned, max two lines
 - Middle 22-55%: two product shots side by side with soft arrow or transition between them
   - Left pot: photorealistic {PRODUCT_HERO_VISUAL} shown nearly empty (visible empty portion through transparent label or labeled "quase acabando"), lit with slightly cooler desaturated light from 45 degrees top-left, drop shadow 45 degrees 20% opacity 25px blur
   - Right pot: photorealistic same product shown full and fresh, warm key lighting at 45 degrees top-left, vibrant label, matching drop shadow

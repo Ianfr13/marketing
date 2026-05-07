@@ -6,39 +6,101 @@ category: App, Mobile & Games
 subcategory: Feature Differentiation
 industry: tech
 ad_type: static
-angles: [confiabilidade, diferencial-feature, liberdade-uso, contexto-real]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- confiabilidade
+- diferencial-feature
+- liberdade-uso
+- contexto-real
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: false
 generation_steps: 1
-best_for: [feature-awareness, diferencial-concorrente, travelers, rural-users]
-avoid_for: [apps-que-dependem-de-servidor, real-time-features]
-event_tags: [launch, feature-release, travel-season]
-
+best_for:
+- feature-awareness
+- diferencial-concorrente
+- travelers
+- rural-users
+avoid_for:
+- apps-que-dependem-de-servidor
+- real-time-features
+event_tags:
+- launch
+- feature-release
+- travel-season
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_square, name: "Taboola Square",         aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Square
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native 16:9 — mockup vertical não escala" }
-    - { id: yt_masthead,            reason: "16:9 — composição centrada em device vertical" }
-    - { id: gdn_leaderboard,        reason: "728x90 — device + checkmark não cabe" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: fb_right_column,        reason: "Low-res — detalhe de UI offline ilegível" }
-    - { id: fb_marketplace,         reason: "Marketplace shopping context não fit" }
+  - id: taboola_feed_thumbnail
+    reason: Native 16:9 — mockup vertical não escala
+  - id: yt_masthead
+    reason: 16:9 — composição centrada em device vertical
+  - id: gdn_leaderboard
+    reason: 728x90 — device + checkmark não cabe
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: fb_right_column
+    reason: Low-res — detalhe de UI offline ilegível
+  - id: fb_marketplace
+    reason: Marketplace shopping context não fit
+template_color_defaults:
+  BG_PRIMARY: '#1F2937'
+  BG_SECONDARY: '#0F172A'
+  BADGE_BG: '#FFFFFF'
+  ACCENT: '#10B981'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Offline Mode / No Internet Card
@@ -99,11 +161,11 @@ Anúncio estático que mostra o app funcionando sem internet (ícone de wifi cor
 Create a Offline Mode No Internet feature ad in {ASPECT_RATIO} aspect ratio for {APP_NAME}.
 
 COMPOSITION:
-- Background: dark graphite gradient from #1F2937 top to #0F172A bottom, 8% film grain texture, optional very faint world map pattern in white at 5% opacity, or subtle blurred hint of airplane window or metro tunnel in far background
+- Background: dark graphite gradient from {BG_PRIMARY} top to {BG_SECONDARY} bottom, 8% film grain texture, optional very faint world map pattern in white at 5% opacity, or subtle blurred hint of airplane window or metro tunnel in far background
 - Top-center (10-20%): headline "{HEADLINE}" in white Montserrat ExtraBold uppercase, max 2 lines, centered
 - Center: photorealistic 3D mockup of smartphone rotated 8 degrees on Y-axis, app screen showing "{APP_SCREEN_DESCRIPTION}" with vibrant colors indicating full functionality
-- Overlay on mockup (top-right of phone screen): red alert badge circle with white wifi-with-diagonal-strike icon "{WIFI_OFF_ICON_TEXT}", subtle glow in red
-- Below mockup: large green checkmark circle icon in #10B981 solid fill (48px diameter minimum) with wide label "{OFFLINE_LABEL}" in white ExtraBold uppercase tracking +8%
+- Overlay on mockup (top-right of phone screen): {BADGE_BG} alert badge circle with white wifi-with-diagonal-strike icon "{WIFI_OFF_ICON_TEXT}", subtle glow in red
+- Below mockup: large green checkmark circle icon in {ACCENT} solid fill (48px diameter minimum) with wide label "{OFFLINE_LABEL}" in white ExtraBold uppercase tracking +8%
 - Below label: subtitle "{SUBTITLE}" in white Inter Regular, centered, lighter weight
 - Bottom-center: rectangular CTA button in {ACCENT_COLOR} solid with white bold text "{CTA_TEXT}"
 - Device lighting: soft key light top-left 45 degrees, drop shadow beneath 90 degrees 50% opacity 30px blur

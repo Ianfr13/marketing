@@ -6,42 +6,113 @@ category: Nonprofit & Social Impact
 subcategory: Recurring Donation Acquisition
 industry: multi
 ad_type: static
-angles: [impacto-sustentado, compromisso, causa, pertencimento]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- impacto-sustentado
+- compromisso
+- causa
+- pertencimento
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, recurring-revenue, nonprofit-fundraising, community-building]
-avoid_for: [cold-audience, ecom-transacional, b2b-enterprise, humor-playful]
-event_tags: [giving-tuesday, year-end-giving, monthly-donor-drive]
-
+best_for:
+- lead-gen
+- recurring-revenue
+- nonprofit-fundraising
+- community-building
+avoid_for:
+- cold-audience
+- ecom-transacional
+- b2b-enterprise
+- humor-playful
+event_tags:
+- giving-tuesday
+- year-end-giving
+- monthly-donor-drive
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_square, name: "Taboola Feed Square",    aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Pedido explícito de doação quebra tom editorial" }
-    - { id: taboola_midarticle,     reason: "Native — CTA no criativo é reprovado" }
-    - { id: yt_masthead,            reason: "16:9 dilui foco humano vertical" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para foto + valor + CTA" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — estreito" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: yt_shorts_cover,        reason: "Doação exige leitura > 2s, Shorts cover tem < 1s" }
-    - { id: fb_right_column,        reason: "Low-res — rosto humano pixela" }
+  - id: taboola_feed_thumbnail
+    reason: Pedido explícito de doação quebra tom editorial
+  - id: taboola_midarticle
+    reason: Native — CTA no criativo é reprovado
+  - id: yt_masthead
+    reason: 16:9 dilui foco humano vertical
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para foto + valor + CTA
+  - id: gdn_mobile_banner
+    reason: 320x50 — estreito
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: yt_shorts_cover
+    reason: Doação exige leitura > 2s, Shorts cover tem < 1s
+  - id: fb_right_column
+    reason: Low-res — rosto humano pixela
+template_color_defaults:
+  BG_PRIMARY: '#EA580C'
+  BG_SECONDARY: '#65A30D'
+  BG_SECONDARY_2: '#1E40AF'
+  ACCENT: '#FFFFFF'
+  TEXT_PRIMARY: '#FBBF24'
+  CTA_BG: '#FFFFFF'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Monthly Giving / Recurring Donation
@@ -102,12 +173,12 @@ Anúncio estático que recruta doadores recorrentes mensais — apresenta o valo
 Create a Monthly Giving / Recurring Donation ad in {ASPECT_RATIO} aspect ratio for {ORGANIZATION_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: solid warm saturated {CAUSE_COLOR} (earthy orange #EA580C, olive green #65A30D, or trust blue #1E40AF) with subtle 3% film grain, optional 20% opacity desaturated cause-context photo overlay, no banding
-- Top area (8-15%): small uppercase micro-label "{RECRUITMENT_LABEL}" in Inter SemiBold with wide letter tracking, white #FFFFFF
+- Background: solid warm saturated {CAUSE_COLOR} (earthy {BG_PRIMARY}, olive {BG_SECONDARY}, or trust {BG_SECONDARY_2}) with subtle 3% film grain, optional 20% opacity desaturated cause-context photo overlay, no banding
+- Top area (8-15%): small uppercase micro-label "{RECRUITMENT_LABEL}" in Inter SemiBold with wide letter tracking, {ACCENT}
 - Left-center (40% width): photorealistic portrait of {BENEFICIARY_HERO_VISUAL}, golden hour natural lighting with soft diffused warmth, authentic non-staged expression, minimal drop shadow 15px 20% opacity, genuine humanitarian documentary aesthetic
-- Right-center upper: huge donation value "{CURRENCY_SYMBOL}{MONTHLY_AMOUNT}/mês" in Montserrat Black, solid saturated yellow #FBBF24 text or white text on a highlighted rectangle, occupying ~35% of image height
+- Right-center upper: huge donation value "{CURRENCY_SYMBOL}{MONTHLY_AMOUNT}/mês" in Montserrat Black, {TEXT_PRIMARY} text or white text on a highlighted rectangle, occupying ~35% of image height
 - Right-center lower: impact statement "{IMPACT_STATEMENT}" in Inter Regular 18-22pt white, explaining what the amount funds
-- Bottom center: rectangular CTA button in white #FFFFFF (on colored bg) or solid cause color (on white bg) with contrasting bold text "{CTA_TEXT}" in Inter SemiBold, clean typography only, no icons inside button
+- Bottom center: rectangular CTA button in {CTA_BG} (on colored bg) or solid cause color (on white bg) with contrasting bold text "{CTA_TEXT}" in Inter SemiBold, clean typography only, no icons inside button
 - Tiny footer: "{ORGANIZATION_NAME}" logo text small in white at 80% opacity
 
 STYLE:

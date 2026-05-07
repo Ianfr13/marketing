@@ -6,41 +6,110 @@ category: Finance
 subcategory: Crypto — Preço & Ciclo de Alta
 industry: finance
 ad_type: static
-angles: [fomo, urgencia, oportunidade, ciclo-alta]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- fomo
+- urgencia
+- oportunidade
+- ciclo-alta
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, retargeting, captacao-trader, evento-sazonal]
-avoid_for: [cold-audience-conservadora, 55-plus-sem-cripto-literacy, luxo-tradicional]
-event_tags: [halving, bull-run, ath, altcoin-season]
-
+best_for:
+- conversao-direta
+- retargeting
+- captacao-trader
+- evento-sazonal
+avoid_for:
+- cold-audience-conservadora
+- 55-plus-sem-cripto-literacy
+- luxo-tradicional
+event_tags:
+- halving
+- bull-run
+- ath
+- altcoin-season
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_masthead,            name: "YouTube Masthead",    aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: fb_marketplace,         reason: "Marketplace proíbe anúncios de ativos financeiros especulativos" }
-    - { id: taboola_feed_thumbnail, reason: "Native — FOMO cripto viola diretriz editorial" }
-    - { id: taboola_feed_square,    reason: "Idem — claims de % de alta são reprovados" }
-    - { id: taboola_midarticle,     reason: "Idem" }
-    - { id: gdn_leaderboard,        reason: "728x90 — gráfico + preço não cabem legíveis" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop — perde legibilidade do gráfico" }
+  - id: fb_marketplace
+    reason: Marketplace proíbe anúncios de ativos financeiros especulativos
+  - id: taboola_feed_thumbnail
+    reason: Native — FOMO cripto viola diretriz editorial
+  - id: taboola_feed_square
+    reason: Idem — claims de % de alta são reprovados
+  - id: taboola_midarticle
+    reason: Idem
+  - id: gdn_leaderboard
+    reason: 728x90 — gráfico + preço não cabem legíveis
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — perde legibilidade do gráfico
+template_color_defaults:
+  BG_PRIMARY: '#0A0A0F'
+  BG_SECONDARY: '#0F1B2E'
+  BG_PRIMARY_2: '#00F0A0'
+  BG_SECONDARY_2: '#E63946'
+  TEXT_PRIMARY: '#FFFFFF'
+  ACCENT: '#00F0A0'
+  CTA_BG: '#00F0A0'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Crypto Price / Bull Run
@@ -106,13 +175,13 @@ Anúncio estático com gráfico de alta dominante (candlestick ou linha subindo)
 Create a trading-terminal style Crypto Bull Run ad in {ASPECT_RATIO} aspect ratio for {PLATFORM_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: deep black #0A0A0F with subtle radial gradient to dark navy #0F1B2E, thin grid pattern overlay at 10% opacity, scattered star-like particles, 4% film grain to prevent banding in darks
-- Primary background element: ascending candlestick chart or line chart occupying 60-70% of the frame, rising from bottom-left to top-right, green bull candles #00F0A0 dominant, occasional red wicks #E63946 for realism, with emissive glow on line/wicks (30px blur, 40% opacity)
-- Top-left: headline "{HEADLINE}" in geometric sans-serif (Space Grotesk / Neue Haas Grotesk Display), pure white #FFFFFF, 2 lines max
+- Background: {BG_PRIMARY} with subtle radial gradient to {BG_SECONDARY}, thin grid pattern overlay at 10% opacity, scattered star-like particles, 4% film grain to prevent banding in darks
+- Primary background element: ascending candlestick chart or line chart occupying 60-70% of the frame, rising from bottom-left to top-right, green bull candles {BG_PRIMARY_2} dominant, occasional red wicks {BG_SECONDARY_2} for realism, with emissive glow on line/wicks (30px blur, 40% opacity)
+- Top-left: headline "{HEADLINE}" in geometric sans-serif (Space Grotesk / Neue Haas Grotesk Display), {TEXT_PRIMARY}, 2 lines max
 - Top-right: abstract circular token logo representing {CRYPTO_NAME} in its canonical color "{TOKEN_COLOR_HEX}", next to ticker symbol "{CRYPTO_TICKER}" in mono bold uppercase white
 - Center-right: MASSIVE current price "{CURRENCY_SYMBOL} {CURRENT_PRICE}" in mono bold typography (JetBrains Mono Bold), pure white, occupying 30-35% of image height, zero shadow, crisp flat typography
-- Just below the price: percentage change "+{PERCENT_CHANGE}% {TIMEFRAME}" in green-bull #00F0A0 mono bold, with upward arrow icon ↑, large and prominent
-- Bottom-right: rounded pill CTA button in green-bull #00F0A0 with black bold uppercase text "{CTA_TEXT}"
+- Just below the price: percentage change "+{PERCENT_CHANGE}% {TIMEFRAME}" in green-bull {ACCENT} mono bold, with upward arrow icon ↑, large and prominent
+- Bottom-right: rounded pill CTA button in green-bull {CTA_BG} with black bold uppercase text "{CTA_TEXT}"
 - Bottom-left: tiny disclaimer "{RISK_DISCLAIMER}" in white 50% opacity
 
 STYLE:

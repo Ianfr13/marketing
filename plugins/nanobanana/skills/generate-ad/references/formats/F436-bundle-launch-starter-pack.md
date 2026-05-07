@@ -6,42 +6,116 @@ category: Launches & Crowdfunding
 subcategory: Bundle & Kit Launch
 industry: multi
 ad_type: static
-angles: [value-stack, bundle, conveniencia, onboarding]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- value-stack
+- bundle
+- conveniencia
+- onboarding
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [launch, bundle-conversao, upsell-inicial, gift-sets]
-avoid_for: [cold-audience-single-item, flash-sale-unico]
-event_tags: [launch, bundle, starter-kit, gift-set]
-
+best_for:
+- launch
+- bundle-conversao
+- upsell-inicial
+- gift-sets
+avoid_for:
+- cold-audience-single-item
+- flash-sale-unico
+event_tags:
+- launch
+- bundle
+- starter-kit
+- gift-set
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — layout de bundle promocional viola diretriz" }
-    - { id: taboola_feed_square,    reason: "Native — selo ECONOMIZE X parece retail" }
-    - { id: taboola_midarticle,     reason: "Native — stack de valor agressivo viola diretriz editorial" }
-    - { id: yt_masthead,            reason: "Wide corta a composição múltipla de itens" }
-    - { id: gdn_leaderboard,        reason: "728x90 — bundle com 3+ itens não lê" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res perde detalhe dos múltiplos itens" }
+  - id: taboola_feed_thumbnail
+    reason: Native — layout de bundle promocional viola diretriz
+  - id: taboola_feed_square
+    reason: Native — selo ECONOMIZE X parece retail
+  - id: taboola_midarticle
+    reason: Native — stack de valor agressivo viola diretriz editorial
+  - id: yt_masthead
+    reason: Wide corta a composição múltipla de itens
+  - id: gdn_leaderboard
+    reason: 728x90 — bundle com 3+ itens não lê
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res perde detalhe dos múltiplos itens
+template_color_defaults:
+  BG_PRIMARY: '#F4EFE8'
+  BG_SECONDARY: '#E3EAF2'
+  ACCENT: '#C9A15C'
+  ACCENT_2: '#8FA37E'
+  BADGE_BG: '#F4B942'
+  BADGE_TEXT: '#C0392B'
+  ACCENT_3: '#D4B88D'
+  ACCENT_4: '#0A0A0A'
+  TEXT_MUTED: '#9CA3AF'
+  CTA_BG: '#111111'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Bundle Launch / Starter Pack
@@ -106,18 +180,18 @@ Anúncio estático apresentando um kit de lançamento com 3-5 itens complementar
 Create an editorial Bundle Launch / Starter Pack ad in {ASPECT_RATIO} aspect ratio for "{KIT_NAME}", showcasing all bundle items in a premium flat-lay composition.
 
 COMPOSITION (horizontal layout):
-- Background: {BACKGROUND_TONE} (warm off-white #F4EFE8 OR muted blue-gray #E3EAF2) with subtle marble or cotton-paper texture, 4% noise
-- Top 8%: thin centered bar with "STARTER PACK" label in DM Mono Bold uppercase letter-spacing +200, gold #C9A15C or sage green #8FA37E
-- Upper corner badge 5-15% right: circular "ECONOMIZE {SAVINGS_AMOUNT}" in yellow #F4B942 or soft red #C0392B, rotated -5 degrees for energy
-- Center 15-55%: 3/4 view bodegón arrangement of bundle items on a marble or light wood surface #D4B88D:
+- Background: {BACKGROUND_TONE} ({BG_PRIMARY} OR {BG_SECONDARY}) with subtle marble or cotton-paper texture, 4% noise
+- Top 8%: thin centered bar with "STARTER PACK" label in DM Mono Bold uppercase letter-spacing +200, {ACCENT} or sage {ACCENT_2}
+- Upper corner badge 5-15% right: circular "ECONOMIZE {SAVINGS_AMOUNT}" in {BADGE_BG} or {BADGE_TEXT}, rotated -5 degrees for energy
+- Center 15-55%: 3/4 view bodegón arrangement of bundle items on a marble or light wood surface {ACCENT_3}:
   - Hero item (largest, ~40% of composition): {HERO_ITEM_VISUAL}
   - Secondary items (3-4 around it): {SECONDARY_ITEMS_VISUAL}
   - Each item has its own soft drop shadow at 30 degrees, 20% opacity, 30px blur
   - Soft key light from upper-left at 30 degrees, editorial catalog quality, subtle specular highlights
-- 55-65%: kit name "{KIT_NAME}" in Inter Black or Playfair Display SemiBold uppercase, dark graphite #0A0A0A, centered
+- 55-65%: kit name "{KIT_NAME}" in Inter Black or Playfair Display SemiBold uppercase, dark graphite {ACCENT_4}, centered
 - 65-78%: horizontal list of items with check-marks in Inter Regular: "✓ {ITEM_1}  ✓ {ITEM_2}  ✓ {ITEM_3}  ✓ {ITEM_4}" — can wrap to 2 lines
-- 78-88%: horizontal price line — left side "{TOTAL_VALUE}" in medium gray #9CA3AF with strike-through in Inter Medium, right side "{BUNDLE_PRICE}" in Inter Black or Montserrat Black, occupying 2-3x the size of strike-through value
-- Bottom 8%: solid rectangular CTA button in black #111111, white text "{CTA_TEXT}"
+- 78-88%: horizontal price line — left side "{TOTAL_VALUE}" in {TEXT_MUTED} with strike-through in Inter Medium, right side "{BUNDLE_PRICE}" in Inter Black or Montserrat Black, occupying 2-3x the size of strike-through value
+- Bottom 8%: solid rectangular CTA button in {CTA_BG}, white text "{CTA_TEXT}"
 
 STYLE:
 - Premium catalog editorial aesthetic — opposite of flash sale

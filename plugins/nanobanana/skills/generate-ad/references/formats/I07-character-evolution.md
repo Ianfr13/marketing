@@ -6,41 +6,105 @@ category: E-Commerce & DTC
 subcategory: Illustrated Scene
 industry: multi
 ad_type: illustrated-scene
-angles: [transformation, aspirational, progression, timeframe]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- transformation
+- aspirational
+- progression
+- timeframe
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [brand-awareness, course-community, supplement-regimen, habit-product]
-avoid_for: [flash-sale, single-use-product, impulse-buy]
+best_for:
+- brand-awareness
+- course-community
+- supplement-regimen
+- habit-product
+avoid_for:
+- flash-sale
+- single-use-product
+- impulse-buy
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — evolução é claramente ad" }
-    - { id: taboola_feed_square,    reason: "Native — viola editorial" }
-    - { id: taboola_midarticle,     reason: "Native — formato ad" }
-    - { id: gdn_leaderboard,        reason: "728x90 — 3+ estágios ficam minúsculos" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — perde progressão" }
+  - id: taboola_feed_thumbnail
+    reason: Native — evolução é claramente ad
+  - id: taboola_feed_square
+    reason: Native — viola editorial
+  - id: taboola_midarticle
+    reason: Native — formato ad
+  - id: gdn_leaderboard
+    reason: 728x90 — 3+ estágios ficam minúsculos
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — perde progressão
+template_color_defaults:
+  TEXT_MUTED: '#4A5568'
+  ACCENT: '#C9A84C'
+  BG_PRIMARY: '#0A0A0A'
+  BG_SECONDARY: '#1E293B'
+  BG_SECONDARY_2: '#C9A84C'
 ---
 
 # Character Evolution
@@ -96,7 +160,7 @@ Create a cinematic illustrated ad creative in {ASPECT_RATIO} aspect ratio showin
 SCENE: The SAME character ({CHARACTER_DESCRIPTION}) repeated {STAGE_COUNT} times across the image in a horizontal line-up, each iteration representing a progression milestone.
 
 STAGE 1 (leftmost) — "{STAGE_1_LABEL}":
-- Cool desaturated palette, gray-blue #4A5568
+- Cool desaturated palette, {TEXT_MUTED}
 - Posture: slumped shoulders, head slightly down, tired expression
 - Loose dim clothing {STAGE_1_WARDROBE}
 - Flat cool 5500K diffuse lighting
@@ -110,14 +174,14 @@ STAGE 2 (middle) — "{STAGE_2_LABEL}":
 - Medium shadow
 
 STAGE 3 (rightmost) — "{STAGE_3_LABEL}":
-- Warm saturated palette, gold #C9A84C and deep orange
+- Warm saturated palette, {ACCENT} and deep orange
 - Posture: fully upright, shoulders back, confident genuine smile, chin lifted
 - Well-fitted premium clothing {STAGE_3_WARDROBE}
 - Warm 3000K directional golden-hour lighting, strong rim light
 - Long dramatic shadow cast sideways
 
 ENVIRONMENT:
-- Near-black background #0A0A0A with subtle horizontal gradient from cool navy #1E293B on the left to warm amber #C9A84C glow on the right
+- Near-black background {BG_PRIMARY} with subtle horizontal gradient from {BG_SECONDARY} on the left to {BG_SECONDARY_2} glow on the right
 - Thin ground-line connecting all three figures, with their cast shadows showing the progression
 - Product {PRODUCT_HERO_VISUAL} visible either held by stage 3 or floating as icon near each stage
 - Optional small progression arrows or footstep trail between stages

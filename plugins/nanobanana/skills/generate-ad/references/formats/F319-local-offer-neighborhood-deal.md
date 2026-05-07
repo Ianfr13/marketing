@@ -6,41 +6,107 @@ category: Local Services
 subcategory: Geo-Exclusive Promotion
 industry: multi
 ad_type: static
-angles: [exclusividade-local, relevancia-bairro, escassez-geografica, community]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- exclusividade-local
+- relevancia-bairro
+- escassez-geografica
+- community
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [geo-targeting, foot-traffic, first-purchase-local, community-marketing]
-avoid_for: [e-commerce-nacional, premium-global, cold-audience-brand]
-event_tags: [oferta-bairro, exclusive-local]
-
+best_for:
+- geo-targeting
+- foot-traffic
+- first-purchase-local
+- community-marketing
+avoid_for:
+- e-commerce-nacional
+- premium-global
+- cold-audience-brand
+event_tags:
+- oferta-bairro
+- exclusive-local
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — desconto local viola editorial" }
-    - { id: taboola_feed_square,    reason: "Native — promoção direta é red flag" }
-    - { id: taboola_midarticle,     reason: "Native — idem" }
-    - { id: yt_masthead,            reason: "16:9 — destaque do bairro perde impacto" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res — nome do bairro precisa destaque" }
+  - id: taboola_feed_thumbnail
+    reason: Native — desconto local viola editorial
+  - id: taboola_feed_square
+    reason: Native — promoção direta é red flag
+  - id: taboola_midarticle
+    reason: Native — idem
+  - id: yt_masthead
+    reason: 16:9 — destaque do bairro perde impacto
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res — nome do bairro precisa destaque
+template_color_defaults:
+  BG_PRIMARY: '#F59E0B'
+  BG_SECONDARY: '#DC2626'
+  ACCENT: '#FBBF24'
+  CTA_BG: '#0A0A0A'
+  BADGE_BG: '#FBBF24'
+  BADGE_TEXT: '#000000'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Local Offer / Neighborhood Deal
@@ -104,13 +170,13 @@ Anúncio estático com oferta exclusiva para um bairro, cidade ou região espec�
 Create a neighborhood-exclusive offer static ad in {ASPECT_RATIO} aspect ratio for {BUSINESS_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: warm gradient from {GRADIENT_START} to {GRADIENT_END} (default #F59E0B to #DC2626) with 5% film grain, plus faint stylized silhouette illustration of {LOCAL_LANDMARK_DESCRIPTION} at 15-20% opacity as atmospheric backdrop
+- Background: warm gradient from {GRADIENT_START} to {GRADIENT_END} (default {BG_PRIMARY} to {BG_SECONDARY}) with 5% film grain, plus faint stylized silhouette illustration of {LOCAL_LANDMARK_DESCRIPTION} at 15-20% opacity as atmospheric backdrop
 - Top strip (10-22% height): small pill chip with text "{EXCLUSIVITY_LABEL}" (default "EXCLUSIVO PARA") in white Inter SemiBold uppercase on a semi-transparent black rounded pill
 - Upper-middle (22-44%): massive neighborhood name "{NEIGHBORHOOD_NAME}" in white Bebas Neue ultra-bold uppercase, occupying 25% of image height, slight shadow for legibility, letter-spacing tight
-- Middle (45-62%): offer amount "{OFFER_VALUE}" in yellow #FBBF24 Montserrat Black uppercase, e.g. "30% OFF" or "R$ 50 GRÁTIS", tabular numbers
+- Middle (45-62%): offer amount "{OFFER_VALUE}" in {ACCENT} Montserrat Black uppercase, e.g. "30% OFF" or "R$ 50 GRÁTIS", tabular numbers
 - Middle-lower (65-76%): validity strip "{VALIDITY_LINE}" in white Inter Medium uppercase on semi-transparent black strip with 1px letter-spacing
-- Bottom center (80-92%): rectangular CTA button with rounded 12px corners, {CTA_COLOR} fill (default black #0A0A0A), white bold uppercase text "{CTA_TEXT}"
-- Top-right corner: circular yellow #FBBF24 badge rotated -8 degrees with black bold text "{LOCAL_BADGE}" (default "SÓ PARA MORADORES")
+- Bottom center (80-92%): rectangular CTA button with rounded 12px corners, {CTA_COLOR} fill (default {CTA_BG}), white bold uppercase text "{CTA_TEXT}"
+- Top-right corner: circular {BADGE_BG} badge rotated -8 degrees with {BADGE_TEXT} bold text "{LOCAL_BADGE}" (default "SÓ PARA MORADORES")
 
 STYLE:
 - Warm community aesthetic with local authenticity

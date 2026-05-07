@@ -6,40 +6,109 @@ category: Food & Beverage
 subcategory: Social Proof & Authority
 industry: food
 ad_type: static
-angles: [social-proof, autoridade, testemunho, credibilidade]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- social-proof
+- autoridade
+- testemunho
+- credibilidade
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, social-proof, posicionamento-premium, trust-building]
-avoid_for: [cold-audience, liquidacao, b2b-enterprise]
-event_tags: [launch, post-PR, review-cycle]
-
+best_for:
+- conversao-direta
+- social-proof
+- posicionamento-premium
+- trust-building
+avoid_for:
+- cold-audience
+- liquidacao
+- b2b-enterprise
+event_tags:
+- launch
+- post-PR
+- review-cycle
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed",         aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_midarticle,     name: "Taboola Mid-article",  aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_midarticle
+    name: Taboola Mid-article
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: yt_masthead,            reason: "Texto de citação longo ilegível em video masthead" }
-    - { id: gdn_leaderboard,        reason: "728x90 — quote + atribuição não cabem" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop — tipografia de citação perde peso" }
+  - id: yt_masthead
+    reason: Texto de citação longo ilegível em video masthead
+  - id: gdn_leaderboard
+    reason: 728x90 — quote + atribuição não cabem
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — tipografia de citação perde peso
+template_color_defaults:
+  BG_PRIMARY: '#F5F1EA'
+  ACCENT: '#F5A623'
+  TEXT_PRIMARY: '#D4CFC4'
+  ACCENT_2: '#1A1A1A'
+  TEXT_MUTED: '#6B6B6B'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Review / Food Critic Quote
@@ -104,12 +173,12 @@ Anúncio estático com tipografia dominante de uma citação ("pull quote" estil
 Create an editorial Review / Food Critic Quote ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (quote-dominant layout):
-- Background: off-white #F5F1EA with subtle 3% newsprint grain texture, no banding
-- Top area (8-18%): five solid gold #F5A623 stars centered, each star ~60px, evenly spaced
-- Upper-center: giant decorative opening quotation mark in light gray #D4CFC4 at 20% opacity, approx 200pt, positioned above the quote text
-- Center (25-55%): main quote "{QUOTE_TEXT}" in Playfair Display italic serif, dark charcoal #1A1A1A, 54pt, line-height 1.2, centered, max 4 lines
+- Background: {BG_PRIMARY} with subtle 3% newsprint grain texture, no banding
+- Top area (8-18%): five {ACCENT} stars centered, each star ~60px, evenly spaced
+- Upper-center: giant decorative opening quotation mark in {TEXT_PRIMARY} at 20% opacity, approx 200pt, positioned above the quote text
+- Center (25-55%): main quote "{QUOTE_TEXT}" in Playfair Display italic serif, dark charcoal {ACCENT_2}, 54pt, line-height 1.2, centered, max 4 lines
 - Below quote: closing decorative quotation mark mirroring the opening, same light gray and opacity
-- Below quotation: attribution "— {CRITIC_NAME}, {PUBLICATION_NAME}" in Inter Medium uppercase with 0.1em letter-spacing, medium gray #6B6B6B, smaller size
+- Below quotation: attribution "— {CRITIC_NAME}, {PUBLICATION_NAME}" in Inter Medium uppercase with 0.1em letter-spacing, {TEXT_MUTED}, smaller size
 - Below attribution: thin horizontal rule line in medium gray
 - Bottom area (75-92%): photorealistic small product shot "{PRODUCT_HERO_VISUAL}" on the left at 25% width with soft 45-degree key light and 20% opacity contact shadow, product name "{PRODUCT_NAME}" in Inter SemiBold on the right aligned left
 - Bottom strip (92-98%): CTA "{CTA_TEXT}" in Inter SemiBold uppercase, underlined, charcoal color, NOT a button

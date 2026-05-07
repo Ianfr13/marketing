@@ -6,41 +6,120 @@ category: Nonprofit & Causes
 subcategory: Medical Research & Cure Funding
 industry: health
 ad_type: static
-angles: [authority, hope, research, progress, science]
-funnel_stages: [tofu, mofu, bofu]
-audience_temp: [cold, warm, hot]
+angles:
+- authority
+- hope
+- research
+- progress
+- science
+funnel_stages:
+- tofu
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [donor-acquisition, lead-gen, brand-awareness, retention-science-donors]
-avoid_for: [flash-sale, premium-luxo, consumer-retail]
-event_tags: [awareness-month, world-cancer-day, rare-disease-day, research-milestone]
-
+best_for:
+- donor-acquisition
+- lead-gen
+- brand-awareness
+- retention-science-donors
+avoid_for:
+- flash-sale
+- premium-luxo
+- consumer-retail
+event_tags:
+- awareness-month
+- world-cancer-day
+- rare-disease-day
+- research-milestone
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Thumbnail",   aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_feed_square, name: "Taboola Square Native",  aspect: "1:1",  pixels: "1080x1080" }
-    - { id: taboola_midarticle,  name: "Taboola Mid-Article",    aspect: "16:9", pixels: "1200x628" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Thumbnail
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_feed_square
+    name: Taboola Square Native
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_midarticle
+    name: Taboola Mid-Article
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
   unsupported:
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para milestone + pesquisador + CTA" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — insuficiente" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop perde o rigor visual do formato" }
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para milestone + pesquisador + CTA
+  - id: gdn_mobile_banner
+    reason: 320x50 — insuficiente
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop perde o rigor visual do formato
+template_color_defaults:
+  BG_PRIMARY: '#FFFFFF'
+  BG_SECONDARY: '#F0F9FF'
+  TEXT_PRIMARY: '#0F172A'
+  ACCENT: '#0891B2'
+  BG_PRIMARY_2: '#E5E7EB'
+  CTA_BG: '#0F172A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Health Research / Cure
@@ -109,14 +188,14 @@ Anúncio estático que comunica avanço científico real da pesquisa financiada 
 Create a scientific-research milestone nonprofit ad in {ASPECT_RATIO} aspect ratio for {CAUSE_NAME}, announcing progress on "{RESEARCH_NAME}".
 
 COMPOSITION (horizontal layout):
-- Background: clinical white #FFFFFF or lab-blue pale #F0F9FF with subtle 2 percent neutral grain
+- Background: clinical {BG_PRIMARY} or lab-{BG_SECONDARY} with subtle 2 percent neutral grain
 - Optional faint minimal DNA helix or molecular structure illustration in pale cyan behind the content at 15 percent opacity
-- Top-center (8 percent): small-caps tracked kicker "{KICKER}" in deep navy #0F172A sans-serif
-- Upper-center (22 percent height): massive milestone number or phase "{MILESTONE}" in ultra-bold condensed sans-serif (Anton / Barlow Condensed style) in lab-cyan #0891B2, dramatic scale
+- Top-center (8 percent): small-caps tracked kicker "{KICKER}" in {TEXT_PRIMARY} sans-serif
+- Upper-center (22 percent height): massive milestone number or phase "{MILESTONE}" in ultra-bold condensed sans-serif (Anton / Barlow Condensed style) in lab-{ACCENT}, dramatic scale
 - Middle (20 percent): headline "{HEADLINE}" in bold modern sans-serif (Inter Bold / DM Sans Bold style) navy, 2-3 lines centered
 - Below headline: a small circular photo frame containing {RESEARCHER_DESCRIPTION} with soft neutral lab lighting, next to a line "{RESEARCHER_CREDIT}" in italic sans-serif navy small scale
-- Below that: horizontal study-phase progress bar — 4 connected pills labeled "Fase 1", "Fase 2", "Fase 3", "Aprovação", with the current phase "{CURRENT_PHASE}" filled in lab-cyan and others in light gray #E5E7EB
-- Bottom (10 percent): solid navy #0F172A rectangular CTA button with white bold text "{CTA_TEXT}"
+- Below that: horizontal study-phase progress bar — 4 connected pills labeled "Fase 1", "Fase 2", "Fase 3", "Aprovação", with the current phase "{CURRENT_PHASE}" filled in lab-cyan and others in {BG_PRIMARY_2}
+- Bottom (10 percent): {CTA_BG} rectangular CTA button with white bold text "{CTA_TEXT}"
 - Bottom-right corner: small wordmark logo of "{CAUSE_NAME}"
 
 STYLE:

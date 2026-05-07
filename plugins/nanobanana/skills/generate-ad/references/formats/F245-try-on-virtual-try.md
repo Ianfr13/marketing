@@ -6,42 +6,111 @@ category: Beauty & Personal Care
 subcategory: Virtual Experience & AR
 industry: fashion
 ad_type: static
-angles: [self-identification, interactive, tech-ar, reduce-purchase-anxiety]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- self-identification
+- interactive
+- tech-ar
+- reduce-purchase-anxiety
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [fit-critical-products, reduce-returns, eyewear, makeup, fashion, jewelry]
-avoid_for: [pure-consumable, b2b, tech-low-fit-risk]
-event_tags: [launch, ar-campaign, shade-finder, fit-tool]
-
+best_for:
+- fit-critical-products
+- reduce-returns
+- eyewear
+- makeup
+- fashion
+- jewelry
+avoid_for:
+- pure-consumable
+- b2b
+- tech-low-fit-risk
+event_tags:
+- launch
+- ar-campaign
+- shade-finder
+- fit-tool
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical, recommended: true }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+    recommended: true
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920", recommended: true }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+    recommended: true
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "AR/try-on é promocional tech, viola native editorial" }
-    - { id: taboola_feed_square,    reason: "Idem" }
-    - { id: taboola_midarticle,     reason: "Idem" }
-    - { id: yt_masthead,            reason: "16:9 — face + UI de try-on precisa vertical" }
-    - { id: fb_marketplace,         reason: "Marketplace não comporta AR demos" }
-    - { id: fb_right_column,        reason: "Low-res destrói overlay de UI AR" }
-    - { id: gdn_leaderboard,        reason: "728x90 — impossível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — impossível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
+  - id: taboola_feed_thumbnail
+    reason: AR/try-on é promocional tech, viola native editorial
+  - id: taboola_feed_square
+    reason: Idem
+  - id: taboola_midarticle
+    reason: Idem
+  - id: yt_masthead
+    reason: 16:9 — face + UI de try-on precisa vertical
+  - id: fb_marketplace
+    reason: Marketplace não comporta AR demos
+  - id: fb_right_column
+    reason: Low-res destrói overlay de UI AR
+  - id: gdn_leaderboard
+    reason: 728x90 — impossível
+  - id: gdn_mobile_banner
+    reason: 320x50 — impossível
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+template_color_defaults:
+  ACCENT: '#1A1A1A'
+  BORDER: '#1A1A1A'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Try-On / Virtual Try
@@ -106,8 +175,8 @@ COMPOSITION (face + app UI overlay):
 - Background: {BACKGROUND_COLOR_HEX} seamless neutral backdrop with subtle 3% photographic grain, uniform frontal softbox light from 0 degrees
 - Main subject (occupying 80% of frame): photorealistic portrait of {MODEL_DESCRIPTION} with {PRODUCT_APPLIED} visibly applied — {APPLIED_DETAIL}, natural skin texture with visible pores, neutral soft expression looking slightly to one side, no other makeup competing, hair simple
 - UI OVERLAY (flat, not photographic):
-  - Top bar (translucent black #1A1A1A 70% opacity, 60px tall): small camera icon + label "{BRAND_NAME} TRY-ON" ({TRY_ON_LABEL_EN}) in SF Pro Medium 16pt white, X-close icon right side
-  - Bottom picker strip (translucent black #1A1A1A 70% opacity, 100px tall): horizontal row of {SHADE_COUNT} small shade swatch circles ({SHADE_SWATCHES_LIST}), each 40px diameter, one highlighted with white outline ring as "currently selected"
+ - Top bar (translucent {ACCENT} 70% opacity, 60px tall): small camera icon + label "{BRAND_NAME} TRY-ON" ({TRY_ON_LABEL_EN}) in SF Pro Medium 16pt white, X-close icon right side
+ - Bottom picker strip (translucent {BORDER} 70% opacity, 100px tall): horizontal row of {SHADE_COUNT} small shade swatch circles ({SHADE_SWATCHES_LIST}), each 40px diameter, one highlighted with white outline ring as "currently selected"
   - Just above bottom picker: small label "TOM: {ACTIVE_SHADE_NAME}" ({ACTIVE_SHADE_NAME_EN}) in IBM Plex Mono white 14pt
   - Floating CTA button (centered below picker, 20px below): pill-shape {ACCENT_HEX} with white text "{CTA_TEXT}" Inter Bold caps 18pt, with subtle 8px soft shadow
 - Top-left or bottom-right corner outside the overlays: small brand wordmark {BRAND_NAME} subtle

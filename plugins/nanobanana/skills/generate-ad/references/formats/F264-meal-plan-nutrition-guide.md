@@ -6,41 +6,108 @@ category: Saúde
 subcategory: Nutrition & Meal Planning
 industry: health
 ad_type: static
-angles: [lead-magnet, educacao, utilidade, autoridade-nutricional]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- lead-magnet
+- educacao
+- utilidade
+- autoridade-nutricional
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [lead-gen, list-building, autoridade, retargeting-warm]
-avoid_for: [bofu-direct-sale, audiência-ja-cliente, premium-b2b]
-event_tags: [new-year, summer-body, back-to-gym, detox-janeiro]
-
+best_for:
+- lead-gen
+- list-building
+- autoridade
+- retargeting-warm
+avoid_for:
+- bofu-direct-sale
+- audiência-ja-cliente
+- premium-b2b
+event_tags:
+- new-year
+- summer-body
+- back-to-gym
+- detox-janeiro
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_square,  name: "Taboola Feed Square",   aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "16:9 — layout vertical do plano alimentar quebra em wide" }
-    - { id: taboola_midarticle,     reason: "16:9 — idem, densidade de conteúdo não cabe" }
-    - { id: yt_masthead,            reason: "16:9 — mockup vertical de guia não se adapta" }
-    - { id: gdn_leaderboard,        reason: "728x90 — impossível ler títulos do plano" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para texto educacional" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop — thumbnail do PDF perde detalhe" }
+  - id: taboola_feed_thumbnail
+    reason: 16:9 — layout vertical do plano alimentar quebra em wide
+  - id: taboola_midarticle
+    reason: 16:9 — idem, densidade de conteúdo não cabe
+  - id: yt_masthead
+    reason: 16:9 — mockup vertical de guia não se adapta
+  - id: gdn_leaderboard
+    reason: 728x90 — impossível ler títulos do plano
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para texto educacional
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — thumbnail do PDF perde detalhe
+template_color_defaults:
+  BG_PRIMARY: '#FEF7ED'
+  TEXT_PRIMARY: '#1F2937'
+  CTA_BG: '#EA580C'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Meal Plan / Nutrition Guide
@@ -101,13 +168,13 @@ Anúncio estático que oferece um plano alimentar ou guia nutricional como lead 
 Create an editorial-style meal plan lead magnet ad in {ASPECT_RATIO} aspect ratio for {BRAND_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: warm cream #FEF7ED with very subtle paper grain texture at 3% opacity, no banding
-- Top area (20% height): headline "{HEADLINE}" in Playfair Display serif Bold lowercase, dark charcoal #1F2937, two lines maximum
+- Background: {BG_PRIMARY} with very subtle paper grain texture at 3% opacity, no banding
+- Top area (20% height): headline "{HEADLINE}" in Playfair Display serif Bold lowercase, dark charcoal {TEXT_PRIMARY}, two lines maximum
 - Left-center (45% width): photorealistic 3D mockup of a nutrition guide book or PDF opened to a two-page spread, cover and spine visible, hero title "{GUIDE_TITLE}" in Playfair Bold on the cover, page spread showing a clean table-of-contents list and one small appetizing food photo of {FOOD_HERO}
 - Book mockup has key light from top-left at 45 degrees, soft-box lighting, drop shadow at 45 degrees with 20% opacity 30px blur, subtle page-curl on the right edge
 - Right-center (40% width): vertical stack of 3 short benefit bullets each with a simple minimalist line icon — "{BENEFIT_1}", "{BENEFIT_2}", "{BENEFIT_3}" in Inter Medium 20pt dark gray
 - Top-right corner: small circular terracotta badge rotated -6 degrees with bold white text "{FREE_LABEL}"
-- Bottom area (15%): full-width rounded-corner CTA button in warm orange #EA580C with white Inter Bold uppercase text "{CTA_TEXT}", micro-copy line beneath in small gray "{DELIVERY_MICRO}"
+- Bottom area (15%): full-width rounded-corner CTA button in {CTA_BG} with white Inter Bold uppercase text "{CTA_TEXT}", micro-copy line beneath in small gray "{DELIVERY_MICRO}"
 - Optional decorative flat-lay element: a single fresh basil leaf or oat grain in the background corner, low opacity
 
 STYLE:

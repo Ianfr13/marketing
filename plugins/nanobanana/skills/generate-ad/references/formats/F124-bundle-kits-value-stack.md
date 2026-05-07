@@ -6,42 +6,116 @@ category: E-Commerce & DTC
 subcategory: Bundle & Upsell
 industry: multi
 ad_type: static
-angles: [value-stack, ancoragem, bundle, cross-sell, aov-booster]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- value-stack
+- ancoragem
+- bundle
+- cross-sell
+- aov-booster
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, aov-booster, cross-sell, retargeting, kit-launch]
-avoid_for: [premium-luxo, cold-audience, single-sku-only]
-event_tags: [black-friday, cyber-monday, launch, kit-day]
-
+best_for:
+- conversao-direta
+- aov-booster
+- cross-sell
+- retargeting
+- kit-launch
+avoid_for:
+- premium-luxo
+- cold-audience
+- single-sku-only
+event_tags:
+- black-friday
+- cyber-monday
+- launch
+- kit-day
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_shorts_cover,     name: "YouTube Shorts Cover",   aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_shorts_cover
+    name: YouTube Shorts Cover
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — stack de produtos + preço agressivo não se adequa ao editorial" }
-    - { id: taboola_feed_square,    reason: "Native — comparação de preço viola diretrizes" }
-    - { id: taboola_midarticle,     reason: "Native — visual de bundle parece retail promocional" }
-    - { id: yt_masthead,            reason: "16:9 — muitos produtos em linha horizontal ficam pequenos demais" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem altura para 3+ produtos empilhados" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — stack ilegível, perde toda hierarquia" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
-    - { id: fb_right_column,        reason: "Low-res desktop — economy tag e preços ilegíveis" }
+  - id: taboola_feed_thumbnail
+    reason: Native — stack de produtos + preço agressivo não se adequa ao editorial
+  - id: taboola_feed_square
+    reason: Native — comparação de preço viola diretrizes
+  - id: taboola_midarticle
+    reason: Native — visual de bundle parece retail promocional
+  - id: yt_masthead
+    reason: 16:9 — muitos produtos em linha horizontal ficam pequenos demais
+  - id: gdn_leaderboard
+    reason: 728x90 — sem altura para 3+ produtos empilhados
+  - id: gdn_mobile_banner
+    reason: 320x50 — stack ilegível, perde toda hierarquia
+  - id: gdn_large_mobile
+    reason: 320x100 — idem mobile banner
+  - id: fb_right_column
+    reason: Low-res desktop — economy tag e preços ilegíveis
+template_color_defaults:
+  BG_PRIMARY: '#0F172A'
+  BG_SECONDARY: '#1E1B4B'
+  BADGE_BG: '#10B981'
+  BADGE_TEXT: '#FFFFFF'
+  TEXT_MUTED: '#94A3B8'
+  TEXT_PRIMARY: '#FACC15'
+  CTA_BG: '#EF4444'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Bundle/Kits Value Stack
@@ -106,13 +180,13 @@ Anúncio estático que empilha visualmente 3-4 produtos em um kit, mostrando o v
 Create a high-conversion Bundle Value Stack ad in {ASPECT_RATIO} aspect ratio for the {KIT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: vertical gradient from deep navy #0F172A at top to dark purple #1E1B4B at bottom, with subtle 5% film grain, soft radial halo glow behind the product group
+- Background: vertical gradient from {BG_PRIMARY} at top to {BG_SECONDARY} at bottom, with subtle 5% film grain, soft radial halo glow behind the product group
 - Top center: uppercase headline "{HEADLINE}" in Montserrat Bold white, 2 lines maximum, letter-spacing slightly expanded
 - Center (40-55% height): photorealistic hero shot of {PRODUCT_GROUP_VISUAL} — {PRODUCT_COUNT} products grouped together and slightly overlapping, studio lighting with soft-hard key from top-left at 45 degrees, subtle specular highlights on each package, unified drop shadow beneath the whole group at 45 degrees 35% opacity 24px blur
 - Floating price tags: small rounded rectangles hovering near each product showing individual value "{CURRENCY_SYMBOL}{PRICE_1}", "{CURRENCY_SYMBOL}{PRICE_2}", "{CURRENCY_SYMBOL}{PRICE_3}" in white on dark translucent background with strikethrough line
-- Top-right corner: diagonal ribbon badge "VOCÊ ECONOMIZA {CURRENCY_SYMBOL}{SAVINGS}" in vibrant green #10B981 with white bold text, rotated -12 degrees
-- Lower-center block: sum price "De {CURRENCY_SYMBOL}{TOTAL_ORIGINAL}" in medium gray #94A3B8 with strike line, directly below it the kit price "{CURRENCY_SYMBOL}{KIT_PRICE}" in massive Montserrat Black ultra-bold yellow #FACC15, occupying 20% of image height
-- Bottom center: coral red CTA button #EF4444 with white uppercase bold text "{CTA_TEXT}", rounded corners, clean typography
+- Top-right corner: diagonal ribbon badge "VOCÊ ECONOMIZA {CURRENCY_SYMBOL}{SAVINGS}" in vibrant {BADGE_BG} with {BADGE_TEXT} bold text, rotated -12 degrees
+- Lower-center block: sum price "De {CURRENCY_SYMBOL}{TOTAL_ORIGINAL}" in {TEXT_MUTED} with strike line, directly below it the kit price "{CURRENCY_SYMBOL}{KIT_PRICE}" in massive Montserrat Black ultra-bold {TEXT_PRIMARY}, occupying 20% of image height
+- Bottom center: coral red CTA button {CTA_BG} with white uppercase bold text "{CTA_TEXT}", rounded corners, clean typography
 - Optional micro-badge bottom corner: "{TRUST_MICRO}" in tiny white text with subtle border
 
 STYLE:

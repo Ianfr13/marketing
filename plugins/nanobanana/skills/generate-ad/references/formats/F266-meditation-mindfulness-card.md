@@ -6,41 +6,112 @@ category: Saúde
 subcategory: Mental Wellness & Mindfulness
 industry: health
 ad_type: static
-angles: [calma, anti-ansiedade, pausa, bem-estar-mental, sono]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- calma
+- anti-ansiedade
+- pausa
+- bem-estar-mental
+- sono
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 2
 text_heavy: false
 generation_steps: 1
-best_for: [app-install, lead-gen, brand-awareness, retargeting-warm]
-avoid_for: [urgência-agressiva, bofu-direct-sale, promo-liquidation]
-event_tags: [mental-health-awareness, january-reset, back-to-work, detox]
-
+best_for:
+- app-install
+- lead-gen
+- brand-awareness
+- retargeting-warm
+avoid_for:
+- urgência-agressiva
+- bofu-direct-sale
+- promo-liquidation
+event_tags:
+- mental-health-awareness
+- january-reset
+- back-to-work
+- detox
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_square,  name: "Taboola Feed Square",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: taboola_midarticle,   name: "Taboola Mid-Article",   aspect: "16:9", pixels: "1200x628" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed Thumbnail", aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_midarticle
+    name: Taboola Mid-Article
+    aspect: '16:9'
+    pixels: 1200x628
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed Thumbnail
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: yt_masthead,         reason: "16:9 suportado em Taboola, mas masthead pede hierarquia promocional mais forte" }
-    - { id: gdn_leaderboard,     reason: "728x90 — estético minimalista vira ilegível em banner pequeno" }
-    - { id: gdn_mobile_banner,   reason: "320x50 — sem espaço para respiro visual do formato" }
-    - { id: gdn_large_mobile,    reason: "320x100 — idem" }
-    - { id: fb_right_column,     reason: "Low-res desktop — paleta suave perde sutileza" }
+  - id: yt_masthead
+    reason: 16:9 suportado em Taboola, mas masthead pede hierarquia promocional mais forte
+  - id: gdn_leaderboard
+    reason: 728x90 — estético minimalista vira ilegível em banner pequeno
+  - id: gdn_mobile_banner
+    reason: 320x50 — sem espaço para respiro visual do formato
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — paleta suave perde sutileza
+template_color_defaults:
+  BG_PRIMARY: '#FAF5EF'
+  TEXT_PRIMARY: '#1E293B'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Meditation / Mindfulness Card
@@ -103,9 +174,9 @@ Anúncio estático minimalista e sereno — paleta pastel, fotografia serena ou 
 Create a serene minimalist mindfulness ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: soft cream #FAF5EF with very subtle linen texture at 2% opacity, generous whitespace
+- Background: {BG_PRIMARY} with very subtle linen texture at 2% opacity, generous whitespace
 - Top-left corner area: single minimalist decorative element — a small ink-line drawing of a single botanical leaf or a stacked zen stone, soft gray
-- Left-center (40% width): headline "{HEADLINE}" in Cormorant Garamond or Libre Caslon serif lowercase, dark slate #1E293B, three lines maximum, loose line-height, editorial feel
+- Left-center (40% width): headline "{HEADLINE}" in Cormorant Garamond or Libre Caslon serif lowercase, dark slate {TEXT_PRIMARY}, three lines maximum, loose line-height, editorial feel
 - Right-center (40% width): a photorealistic image of {HERO_SUBJECT}, natural soft window light from the right at warm 5500K, minimal contrast, pastel color grading, editorial wellness magazine aesthetic
 - No promotional badge, no urgency elements, no price
 - Bottom (15% height): simple tonal CTA in lowercase Inter Medium "{CTA_TEXT}" in dark slate, with a tiny arrow-right glyph, no button background, just tonal text

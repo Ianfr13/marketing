@@ -6,38 +6,105 @@ category: Product Launch
 subcategory: Pre-Launch Teaser
 industry: multi
 ad_type: static
-angles: [curiosidade, antecipacao, mistério, exclusividade]
-funnel_stages: [tofu, mofu]
-audience_temp: [warm, hot]
+angles:
+- curiosidade
+- antecipacao
+- mistério
+- exclusividade
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- warm
+- hot
 complexity: 2
 text_heavy: false
 generation_steps: 1
-best_for: [brand-awareness, lead-capture, pre-lancamento, hype-building]
-avoid_for: [bofu-direto, produto-comoditizado, conversao-imediata]
-event_tags: [launch, pre-launch, teaser-week, coming-soon]
-
+best_for:
+- brand-awareness
+- lead-capture
+- pre-lancamento
+- hype-building
+avoid_for:
+- bofu-direto
+- produto-comoditizado
+- conversao-imediata
+event_tags:
+- launch
+- pre-launch
+- teaser-week
+- coming-soon
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: true }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: true
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: yt_masthead,         name: "YouTube Masthead",       aspect: "16:9", pixels: "1920x1080" }
-    - { id: taboola_feed_thumbnail, name: "Taboola Feed",        aspect: "16:9", pixels: "1200x628" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: yt_masthead
+    name: YouTube Masthead
+    aspect: '16:9'
+    pixels: 1920x1080
+  - id: taboola_feed_thumbnail
+    name: Taboola Feed
+    aspect: '16:9'
+    pixels: 1200x628
   unsupported:
-    - { id: gdn_leaderboard,        reason: "728x90 não comporta silhueta + data" }
-    - { id: gdn_mobile_banner,      reason: "320x50 mata o mistério visual" }
-    - { id: fb_right_column,        reason: "Low-res apaga a sutileza do teaser" }
+  - id: gdn_leaderboard
+    reason: 728x90 não comporta silhueta + data
+  - id: gdn_mobile_banner
+    reason: 320x50 mata o mistério visual
+  - id: fb_right_column
+    reason: Low-res apaga a sutileza do teaser
+template_color_defaults:
+  BG_PRIMARY: '#0A0A0A'
+  BG_SECONDARY: '#E94560'
+  ACCENT: '#F59E0B'
+  TEXT_PRIMARY: '#FFFFFF'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Coming Soon / Teaser Card
@@ -96,9 +163,9 @@ Anúncio estático de pré-lançamento — silhueta parcial do produto, data ou 
 Create a cinematic coming-soon teaser ad in {ASPECT_RATIO} aspect ratio for {BRAND_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: deep black #0A0A0A with 7% subtle grain texture and soft radial gradient from center, slight coral light-leak #E94560 from bottom-left corner at 15% opacity
-- Center of frame (50% width): photorealistic silhouette of {PRODUCT_HERO_VISUAL} rendered with only a single rim light from behind-top, no fill light, product interior stays in shadow, only edges are illuminated in warm golden tone #F59E0B
-- Top 15%: text "{TEASER_HEADLINE}" in pure white #FFFFFF, Montserrat Bold uppercase, wide letter-spacing, centered, small scale
+- Background: {BG_PRIMARY} with 7% subtle grain texture and soft radial gradient from center, slight coral light-leak {BG_SECONDARY} from bottom-left corner at 15% opacity
+- Center of frame (50% width): photorealistic silhouette of {PRODUCT_HERO_VISUAL} rendered with only a single rim light from behind-top, no fill light, product interior stays in shadow, only edges are illuminated in warm golden tone {ACCENT}
+- Top 15%: text "{TEASER_HEADLINE}" in {TEXT_PRIMARY}, Montserrat Bold uppercase, wide letter-spacing, centered, small scale
 - Bottom 25%: launch date "{LAUNCH_DATE}" in Montserrat Black massive scale (occupies 20% of image height), pure white with zero shadow on typography, centered
 - Below the date: thin white outline CTA button (transparent fill, 2px white border, white text "{CTA_TEXT}"), small size
 - Top-left corner: "{BRAND_NAME}" logo small at 60% opacity white

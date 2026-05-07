@@ -6,41 +6,110 @@ category: Saúde
 subcategory: Recovery & Rehabilitation
 industry: health
 ad_type: static
-angles: [alivio-dor, recuperacao, funcional, mobilidade, pos-treino]
-funnel_stages: [tofu, mofu, bofu]
-audience_temp: [cold, warm, hot]
+angles:
+- alivio-dor
+- recuperacao
+- funcional
+- mobilidade
+- pos-treino
+funnel_stages:
+- tofu
+- mofu
+- bofu
+audience_temp:
+- cold
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 1
-best_for: [conversao-direta, lead-gen, retargeting-warm, nicho-subatendido]
-avoid_for: [cold-audience-premium-fitness, b2b-enterprise]
-event_tags: [back-to-gym, running-season, marathon-prep]
-
+best_for:
+- conversao-direta
+- lead-gen
+- retargeting-warm
+- nicho-subatendido
+avoid_for:
+- cold-audience-premium-fitness
+- b2b-enterprise
+event_tags:
+- back-to-gym
+- running-season
+- marathon-prep
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
-    - { id: taboola_feed_square,  name: "Taboola Feed Square",   aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: taboola_feed_square
+    name: Taboola Feed Square
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "16:9 — imagem pessoa + equipamento vertical não adapta" }
-    - { id: taboola_midarticle,     reason: "16:9 — detalhamento de anatomia corporal fica pequeno" }
-    - { id: yt_masthead,            reason: "16:9 — paleta quente warm não dá hierarquia wide" }
-    - { id: gdn_leaderboard,        reason: "728x90 — sem espaço para pessoa + produto + texto" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Low-res desktop — detalhe do equipamento recovery perde" }
+  - id: taboola_feed_thumbnail
+    reason: 16:9 — imagem pessoa + equipamento vertical não adapta
+  - id: taboola_midarticle
+    reason: 16:9 — detalhamento de anatomia corporal fica pequeno
+  - id: yt_masthead
+    reason: 16:9 — paleta quente warm não dá hierarquia wide
+  - id: gdn_leaderboard
+    reason: 728x90 — sem espaço para pessoa + produto + texto
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Low-res desktop — detalhe do equipamento recovery perde
+template_color_defaults:
+  BG_PRIMARY: '#FAFAF9'
+  TEXT_PRIMARY: '#1F2937'
+  ACCENT: '#EA580C'
+  CTA_BG: '#EA580C'
+  CTA_TEXT: '#FFFFFF'
 ---
 
 # Recovery / Physical Therapy
@@ -101,12 +170,12 @@ Anúncio estático que foca em recuperação pós-treino ou reabilitação — f
 Create a warm lifestyle recovery & physical therapy ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 
 COMPOSITION (horizontal layout):
-- Background: warm off-white #FAFAF9 with subtle hardwood floor texture at the bottom third, gentle vignette, natural morning light ambiance
-- Top (15% height): headline "{HEADLINE}" in Inter Bold lowercase, dark charcoal #1F2937, two lines maximum
+- Background: {BG_PRIMARY} with subtle hardwood floor texture at the bottom third, gentle vignette, natural morning light ambiance
+- Top (15% height): headline "{HEADLINE}" in Inter Bold lowercase, dark charcoal {TEXT_PRIMARY}, two lines maximum
 - Left-center (50% width): photorealistic image of {HERO_SUBJECT} performing {RECOVERY_ACTION} on a neutral yoga mat, warm side light from the right at 5500K, editorial athletic-wellness lighting, focused-relaxed expression, sharp focus on the action
-- Right-center (40% width): product stack of {PRODUCT_HERO_VISUAL} arranged cleanly, floating with soft drop shadow, with three benefit icons in a vertical stack beside it — "{BENEFIT_1}", "{BENEFIT_2}", "{BENEFIT_3}" each with a simple minimalist line icon in orange #EA580C
+- Right-center (40% width): product stack of {PRODUCT_HERO_VISUAL} arranged cleanly, floating with soft drop shadow, with three benefit icons in a vertical stack beside it — "{BENEFIT_1}", "{BENEFIT_2}", "{BENEFIT_3}" each with a simple minimalist line icon in {ACCENT}
 - Top-right corner: small pill-shaped badge with "{BADGE_LABEL}" in uppercase tracked letters on dark background
-- Bottom (15% height): full-width rounded CTA button in bright orange #EA580C with white Inter Bold uppercase text "{CTA_TEXT}"
+- Bottom (15% height): full-width rounded CTA button in {CTA_BG} with white Inter Bold uppercase text "{CTA_TEXT}"
 
 STYLE:
 - Instagram wellness-studio aesthetic, warm natural morning feel

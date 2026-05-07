@@ -6,37 +6,83 @@ category: Memes & Social
 subcategory: Realistic Meme
 industry: multi
 ad_type: meme-static
-angles: [fomo, attention-shift, switch-preference, new-temptation]
-funnel_stages: [mofu, bofu]
-audience_temp: [warm, hot]
+angles:
+- fomo
+- attention-shift
+- switch-preference
+- new-temptation
+funnel_stages:
+- mofu
+- bofu
+audience_temp:
+- warm
+- hot
 complexity: 3
 text_heavy: true
 generation_steps: 2
-best_for: [switching-narrative, competitor-takeaway, temptation-framing, upgrade-drama]
-avoid_for: [enterprise-formal, luxury-silent, gender-sensitive-contexts]
+best_for:
+- switching-narrative
+- competitor-takeaway
+- temptation-framing
+- upgrade-drama
+avoid_for:
+- enterprise-formal
+- luxury-silent
+- gender-sensitive-contexts
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: single-scene, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: single-scene }
-  "9:16": { pixels: "1080x1920", layout: single-scene-vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: single-scene
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: single-scene
+  '9:16':
+    pixels: 1080x1920
+    layout: single-scene-vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,    name: "Instagram Feed",    aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories, name: "Instagram Stories", aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_feed,    name: "Facebook Feed",     aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories, name: "Facebook Stories",  aspect: "9:16", pixels: "1080x1920" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — meme viola diretrizes editoriais" }
-    - { id: taboola_feed_square,    reason: "Native — formato reconhecível como comercial" }
-    - { id: taboola_midarticle,     reason: "Native — meme não mimetiza editorial" }
-    - { id: fb_right_column,        reason: "Low-res — 3 personagens + labels ilegíveis em 254x133" }
-    - { id: gdn_leaderboard,        reason: "728x90 — cena ilegível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — ilegível" }
-    - { id: gdn_large_mobile,       reason: "320x100 — ilegível" }
-    - { id: yt_masthead,            reason: "16:9 — cena meme achatada horizontalmente" }
+  - id: taboola_feed_thumbnail
+    reason: Native — meme viola diretrizes editoriais
+  - id: taboola_feed_square
+    reason: Native — formato reconhecível como comercial
+  - id: taboola_midarticle
+    reason: Native — meme não mimetiza editorial
+  - id: fb_right_column
+    reason: Low-res — 3 personagens + labels ilegíveis em 254x133
+  - id: gdn_leaderboard
+    reason: 728x90 — cena ilegível
+  - id: gdn_mobile_banner
+    reason: 320x50 — ilegível
+  - id: gdn_large_mobile
+    reason: 320x100 — ilegível
+  - id: yt_masthead
+    reason: 16:9 — cena meme achatada horizontalmente
+template_color_defaults:
+  BORDER: '#E63946'
 ---
 
 # Distracted Boyfriend (Realistic)
@@ -101,7 +147,7 @@ COMPOSITION (single scene, preserve template):
   * Above or below the young man (left side): "{BOYFRIEND_LABEL}" — represents the audience/user making the switch, max 8 words
   * Above or below the girlfriend in the center: "{OLD_GIRLFRIEND_LABEL}" — represents the old option/habit being abandoned, max 8 words
   * Above or below the passing woman (right side): "{NEW_WOMAN_LABEL}" — represents the product/brand capturing attention, max 8 words
-- Thin white connecting lines or small arrow pointers (optional) linking each label to its character, all white with black outline or bright red #E63946
+- Thin white connecting lines or small arrow pointers (optional) linking each label to its character, all white with black outline or {BORDER}
 
 OPTIONAL:
 - Top of frame (5-10%): short headline "{HEADLINE}" centered in white Impact-style font with thick black outline, max 6 words
