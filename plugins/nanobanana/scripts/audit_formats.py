@@ -49,17 +49,26 @@ from lib.format_loader import (  # noqa: E402
 # Patterns are PIPE-separated (not comma) because regex quantifiers like
 # ``\d{2,4}`` legitimately contain commas. The `;` is also free of regex
 # semantics. For audit purposes we keep the high-signal brand+product literals
-# only — hex colors and "R$ NN" example annotations were dropped after
-# Plan-08.7-03 calibration: format files legitimately describe palette hex
-# (e.g. saturated gradient #E63946→#FF6B35 IS the F121 visual DNA, not
-# contamination) and "R$ 150,00" formatting demos are template guidance.
-# OVERRIDE block (Plan 08.7-02) anchors design_lock palette/text on top
-# regardless of in-template hex; cross-product LEAK is solely brand-named.
+# only — "R$ NN" example annotations were dropped after Plan-08.7-03
+# calibration ("R$ 150,00" formatting demos are template guidance).
+# OVERRIDE block (Plan 08.7-02) anchors design_lock palette/text on top.
+#
+# Phase 8.8 introduces semantic color placeholders ({BG_PRIMARY}, {CTA_BG},
+# etc.). Templates with hex literals indicate either incomplete migration or
+# new format added without going through refactor_format_hex.py first — flag
+# via --check-hex (default ON for Phase 8.8+).
 DEFAULT_PATTERNS = [
     r"Creatina\s+Douravita",
     r"\bCreatina\b",
     r"\bDouravita\b",
 ]
+
+# Phase 8.8: hex literal regex (6-digit #RRGGBB). Templates post-migration
+# must substitute every hex with a semantic placeholder ({BG_PRIMARY},
+# {CTA_BG}, {ACCENT}, ...). Documentation hex (Visual DNA, Compliance
+# sections OUTSIDE the template block) is intentional and not scanned —
+# we only inspect Format.template, never body_md.
+_HEX_LITERAL_RE = re.compile(r"#[0-9A-Fa-f]{6}")
 # Separator for --patterns CLI flag. Regex bodies may contain commas (e.g.
 # ``\d{2,4}``) so a pipe avoids the obvious split bug.
 PATTERN_SEP = "|||"
@@ -83,6 +92,25 @@ def _scan_template(template: str, patterns: list[re.Pattern]) -> list[dict]:
                     "match": m.group(0),
                     "snippet": line.strip()[:160],
                 })
+    return hits
+
+
+def _scan_template_for_hex(template: str) -> list[dict]:
+    """Return one dict per hex-literal hit inside the template body.
+
+    Phase 8.8 invariant: zero `#[0-9A-Fa-f]{6}` should remain in any operational
+    nano-banana-template block. Each violation carries `kind: "hex_literal"`
+    so callers can distinguish from brand-pattern violations.
+    """
+    hits: list[dict] = []
+    for line_no, line in enumerate(template.splitlines(), start=1):
+        for m in _HEX_LITERAL_RE.finditer(line):
+            hits.append({
+                "kind": "hex_literal",
+                "line_no": line_no,
+                "match": m.group(0),
+                "snippet": line.strip()[:160],
+            })
     return hits
 
 
@@ -111,6 +139,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--json", action="store_true",
         help="Emit machine-readable JSON to stdout (for CI integration)",
+    )
+    parser.add_argument(
+        "--check-hex", action="store_true", default=True,
+        help=(
+            "Phase 8.8: also scan templates for residual hex literals "
+            "(`#[0-9A-Fa-f]{6}`). Default ON — disable with --no-check-hex."
+        ),
+    )
+    parser.add_argument(
+        "--no-check-hex", dest="check_hex", action="store_false",
+        help="Disable hex-literal scan (Phase 8.7 brand-only behavior).",
     )
     args = parser.parse_args(argv)
 
@@ -151,6 +190,13 @@ def main(argv: list[str] | None = None) -> int:
                 "source": str(md),
                 **hit,
             })
+        if args.check_hex:
+            for hit in _scan_template_for_hex(fmt.template):
+                violations.append({
+                    "format_id": fmt.id,
+                    "source": str(md),
+                    **hit,
+                })
 
     result = {
         "formats_scanned": len(md_files),

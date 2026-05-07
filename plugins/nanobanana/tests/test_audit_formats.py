@@ -181,3 +181,67 @@ def test_audit_real_formats_dir_is_clean(capsys):
         f"first: {payload['violations'][:3]}"
     )
     assert payload["clean"] is True
+
+
+# -----------------------------------------------------------------------------
+# Test F (Phase 8.8): synthetic format with hex literal in template → violation
+# -----------------------------------------------------------------------------
+def test_audit_detects_hex_literal_in_template(tmp_path, capsys):
+    """`--check-hex` (default ON) must flag any #RRGGBB inside a template block."""
+    audit = _import_audit()
+    formats_dir = tmp_path / "formats"
+    formats_dir.mkdir()
+    _write_format_md(
+        dir_=formats_dir, format_id="H01",
+        # Hex literal #FF0000 inside the template — Phase 8.8 invariant violation.
+        template=(
+            "Create an ad for {PRODUCT_NAME}.\n"
+            "- Background: solid red #FF0000 fill.\n"
+            "- CTA: {CTA_TEXT}"
+        ),
+    )
+    rc = audit.main(["--formats-dir", str(formats_dir), "--json"])
+    assert rc == 1, "audit must exit 1 when hex literal found in template"
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["clean"] is False
+    hex_violations = [
+        v for v in payload["violations"] if v.get("kind") == "hex_literal"
+    ]
+    assert len(hex_violations) >= 1, (
+        f"expected at least 1 hex_literal violation; got: {payload['violations']}"
+    )
+    v = hex_violations[0]
+    assert v["match"].upper() == "#FF0000"
+    assert v["format_id"] == "H01"
+    assert "line_no" in v
+    assert "snippet" in v
+
+
+# -----------------------------------------------------------------------------
+# Test G (Phase 8.8): real formats dir post-08.8-01 migration → zero hex
+# -----------------------------------------------------------------------------
+def test_audit_real_formats_dir_zero_hex(capsys):
+    """Post-Plan-08.8-01 migration: 432/432 templates have zero hex literals."""
+    audit = _import_audit()
+    real_dir = (
+        _NB_ROOT / "skills" / "generate-ad" / "references" / "formats"
+    )
+    if not real_dir.is_dir():
+        pytest.skip(f"real formats dir not present: {real_dir}")
+    rc = audit.main(["--formats-dir", str(real_dir), "--check-hex", "--json"])
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["formats_scanned"] >= 400, (
+        f"expected ~432 formats, scanned {payload['formats_scanned']}"
+    )
+    hex_violations = [
+        v for v in payload["violations"] if v.get("kind") == "hex_literal"
+    ]
+    if hex_violations:
+        for v in hex_violations[:10]:
+            print(f"  HEX VIOLATION: {v}")
+    assert hex_violations == [], (
+        f"audit found {len(hex_violations)} residual hex literals in real formats "
+        f"dir post-Plan-08.8-01; first: {hex_violations[:3]}"
+    )
+    assert rc == 0
+    assert payload["clean"] is True
