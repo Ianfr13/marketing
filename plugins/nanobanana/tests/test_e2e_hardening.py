@@ -16,6 +16,8 @@ def _setup_workspace(tmp_path: Path) -> Path:
     ws = bootstrap(tmp_path, "creatina-douravita")
     for f in ("context.minimal.yaml", "copy_bank.minimal.yaml", "design_bank.minimal.yaml"):
         shutil.copy(FIX / f, ws / f.replace(".minimal", ""))
+    # Phase 8.7-02: prompt_builder needs briefing.json to substitute PRODUCT_NAME etc.
+    shutil.copy(FIX / "briefing.minimal.json", ws / "briefing.json")
     ctx_text = (ws / "context.yaml").read_text()
     ctx_text = ctx_text.replace("copy_bank.minimal.yaml", "copy_bank.yaml")
     ctx_text = ctx_text.replace("design_bank.minimal.yaml", "design_bank.yaml")

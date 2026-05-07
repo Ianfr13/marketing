@@ -14,6 +14,8 @@ def test_build_prompts_writes_one_txt_per_criativo(tmp_path: Path):
     import shutil
     for f in ("context.minimal.yaml", "copy_bank.minimal.yaml", "design_bank.minimal.yaml"):
         shutil.copy(FIX / f, tmp_path / f.replace(".minimal", ""))
+    # Phase 8.7-02: prompt_builder needs briefing.json for {PRODUCT_NAME} substitution.
+    shutil.copy(FIX / "briefing.minimal.json", tmp_path / "briefing.json")
     # Rewrite refs in context.yaml to drop the .minimal suffix (already done by rename above)
     ctx = (tmp_path / "context.yaml").read_text()
     ctx = ctx.replace("copy_bank.minimal.yaml", "copy_bank.yaml")
@@ -157,6 +159,8 @@ def test_build_prompts_writes_prompts_atomically(tmp_path: Path):
     import shutil
     for f in ("context.minimal.yaml", "copy_bank.minimal.yaml", "design_bank.minimal.yaml"):
         shutil.copy(FIX / f, tmp_path / f.replace(".minimal", ""))
+    # Phase 8.7-02: prompt_builder needs briefing.json for {PRODUCT_NAME} substitution.
+    shutil.copy(FIX / "briefing.minimal.json", tmp_path / "briefing.json")
     ctx = (tmp_path / "context.yaml").read_text()
     ctx = ctx.replace("copy_bank.minimal.yaml", "copy_bank.yaml")
     ctx = ctx.replace("design_bank.minimal.yaml", "design_bank.yaml")

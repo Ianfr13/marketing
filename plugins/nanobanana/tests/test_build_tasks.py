@@ -12,6 +12,8 @@ CLI = SKILLS / "scripts" / "build_tasks.py"
 def _setup(tmp_path: Path) -> Path:
     for f in ("context.minimal.yaml", "copy_bank.minimal.yaml", "design_bank.minimal.yaml"):
         shutil.copy(FIX / f, tmp_path / f.replace(".minimal", ""))
+    # Phase 8.7-02: prompt_builder needs briefing.json to substitute PRODUCT_NAME etc.
+    shutil.copy(FIX / "briefing.minimal.json", tmp_path / "briefing.json")
     ctx = (tmp_path / "context.yaml").read_text()
     ctx = ctx.replace("copy_bank.minimal.yaml", "copy_bank.yaml")
     ctx = ctx.replace("design_bank.minimal.yaml", "design_bank.yaml")

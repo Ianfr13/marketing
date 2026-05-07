@@ -128,6 +128,22 @@ def main() -> int:
     copy_by_id = {e["id"]: e for e in copy_bank["entries"]}
     design_by_id = {e["id"]: e for e in design_bank["entries"]}
 
+    # Phase 8.7-02: load briefing.json so prompt_builder can substitute
+    # PRODUCT_NAME / PRODUCT_HERO_VISUAL / oferta fields. Try canonical
+    # workspace location first, then research/ subdir (Phase 8.5 pattern),
+    # then fall back to {} — prompt_builder will surface MissingVariableError
+    # with the exact unresolved vars listed (better than silent contamination).
+    briefing_dict: dict = {}
+    for candidate in (args.workspace / "briefing.json",
+                      args.workspace / "research" / "briefing.json"):
+        if candidate.exists():
+            try:
+                briefing_dict = json.loads(candidate.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError) as e:
+                print(f"[warn] briefing at {candidate} unreadable: {e}", file=sys.stderr)
+                briefing_dict = {}
+            break
+
     out_dir = args.workspace / "prompts"
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -155,6 +171,7 @@ def main() -> int:
                 copy_entry=copy_by_id[copy_id],
                 design_entry=design_by_id[design_id],
                 fmt=fmt,
+                briefing=briefing_dict,
             )
         except PromptBuildError as e:
             print(f"[error] {e}", file=sys.stderr)
