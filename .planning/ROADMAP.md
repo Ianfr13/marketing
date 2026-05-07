@@ -294,7 +294,13 @@ Plans:
   6. `bucket_floor_mode: strict | proportional | off` em `briefing.json`; `proportional` escala floors com `min(volume_scraped/target_total, 1.0)` — closes BUG-5
   7. BUG-2 fix: `research_voice.py` zero-result com `n_brutos > 0 AND n_kept == 0` emite warning event `scrape_yielded_zero`; `n_brutos == 0 AND status == SUCCEEDED` emite `scrape_empty_result`
   8. Integration test simulando "actor not found" recovery via dataset ingest; topic drift detection test; full suite verde sem regressões
-**Plans**: TBD
+**Plans**: 5 plans
+Plans:
+- [ ] 08.5-01-PLAN.md — actor IDs validados + actor_input JSON Schema por canal (closes BUG-1, G8 part 1)
+- [ ] 08.5-02-PLAN.md — scripts/research_apify_pull.py — orphan dataset ingest + retroactive cost (closes G1, G6, BUG-3)
+- [ ] 08.5-03-PLAN.md — pre-PII langdetect + zero-result events (closes BUG-2, BUG-7)
+- [ ] 08.5-04-PLAN.md — topic-relevance gate via gemini-embedding-001 centroid (closes BUG-6, G8 part 2)
+- [ ] 08.5-05-PLAN.md — bucket_floor_mode opt-in + E2E recovery integration + SKILL.md (closes BUG-5, integration test)
 
 ### Phase 9: End-to-end validation
 **Goal**: Validar a métrica de sucesso v1 com uma campanha real: 1 campanha (ômega-3, primeira a usar v2 — D-013/D-048) × 50 conceitos × 4 placements = 200 PNGs validados, executada do zero (research → spec → copy → design → validar → gerar) sem intervenção manual fora dos human gates legítimos.
@@ -330,6 +336,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 5.1 → 6 → 7 �
 | 8.1. iniciar + context.md schema (INSERTED 2026-05-07) | 5/6 | In Progress | - |
 | 8.2. validar + gerar + image validation (INSERTED 2026-05-07) | 0/5 | In Progress | - |
 | 8.3. trace_id propagation (INSERTED 2026-05-07) | 1/3 | In Progress | - |
+| 8.5. pesquisar robustness (INSERTED 2026-05-07) | 0/5 | Not started | - |
 | 9. End-to-end validation | 0/TBD | Not started | - |
 
 > Phases 1–4 are pre-existing implementations landed before this roadmap was synthesized.
