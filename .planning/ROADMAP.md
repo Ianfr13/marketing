@@ -33,6 +33,7 @@ restam para esta milestone.
 - [x] **Phase 8.5: pesquisar robustness + topic-relevance gate** (INSERTED — Phase 9 prep 2026-05-07) - Fix 13/15 issues from PESQUISAR-GAPS.md (G1-G3, G5-G6, G8 + BUG-1..3, BUG-5..7); BUG-4 + G7 deferred — LANDED 2026-05-07 (suite 1587, +78 tests across 5 plans)
 - [x] **Phase 8.6: google-genai SDK sweep + classify model resilience** (INSERTED — Phase 9 hotfix 2026-05-07) - Sweep complete `google.genai` em classify_quotes + validate_copy_external + fallback chain pra classify model — LANDED 2026-05-07 (suite 1599, +12 tests, BUG-8/9/11 fechados, google-generativeai uninstalled)
 - [x] **Phase 8.7: prompt_builder real template substitution + format file refactor** (INSERTED — Phase 9 critical 2026-05-07) — **LANDED 2026-05-07** Phase 9 dry-run gerou 20 PNGs de creatina (não ômega-3) porque `lib/prompt_builder.py:90` apenas dumpa `fmt.body_md` sem substituir `{PRODUCT_NAME}`, `{HEADLINE}`, etc. Todos os 432 format files têm "Exemplo Renderizado Douravita Creatina" embutido — Nano Banana Pro ancorou no exemplo creatina + cores vermelho/laranja do format DNA, ignorou COPY_LOCK + DESIGN_LOCK no fim. Fix: format_loader.template + prompt_builder substituição real + OVERRIDE-on-top + audit_formats.py + smoke-test live OCR (omega-3 PNG visualmente confirmado, zero creatina leak)
+- [ ] **Phase 8.8: format hex placeholderize — design_lock honors consistente** (INSERTED — Phase 9 hotfix 2026-05-07) - Phase 8.7 dry-run mostrou que 4/5 hooks renderizaram com fundo F121 default (vermelho/laranja) ignorando design_lock #1E3A8A azul. 384 format templates têm 1792 hex literais hardcoded (`#E63946`, `#FF6B35`, `#FFD60A`, etc.) que Nano Banana segue >80% das vezes mesmo com OVERRIDE no topo. Fix: placeholderize hex literais → vars semânticas (`{BG_PRIMARY}`, `{BG_SECONDARY}`, `{ACCENT}`, `{CTA_BG}`, `{CTA_TEXT}`, etc.) substituídas por design_lock; templates ficam color-agnostic; design_writer ditando palette ganha 100% das vezes
 - [ ] **Phase 9: End-to-end validation** - Execute success metric: 1 campanha (ômega-3) × 50 conceitos × 4 placements = 200 PNGs validados, custo dentro do hard cap
 
 ## Phase Details
@@ -337,6 +338,20 @@ Plans:
 - [x] 08.7-01-PLAN.md — format file refactor (separar template operacional de docs/exemplos via marker nano-banana-template) + format_loader.Format.template extraction (432 .md migration) — LANDED 2026-05-07 (suite 1599 → 1606, +7 tests; 432 fences tagged + 432 fixtures extracted; 3 commits 9048cfa+c7e29f1+b2fe44e)
 - [x] 08.7-02-PLAN.md — prompt_builder.build_prompt() real variable substitution via str.format_map + override-on-top (COPY/DESIGN LOCK no topo, RC-3 fix) — LANDED 2026-05-07 (suite 1606 → 1612, +6 tests; 17 vars canônicas substituídas; MissingVariableError com lista agregada; OVERRIDE-on-top positional invariant; build_prompts.py wired ao briefing.json; 3 commits eb6ce91+d8d6c34+8f3d414)
 - [x] 08.7-03-PLAN.md — audit_formats.py cross-format scan + smoke-test live OCR (1 PNG omega-3) + SKILL.md migration notes — LANDED 2026-05-07 (suite 1612 → 1617, +5 audit tests + 1 gated smoke; audit clean against 432 templates; live PNG omega-3 visually confirmed: bottle "OMEGA 3 1000mg", headline/CTA verbatim, R\$129→R\$79, FRETE GRÁTIS, ZERO creatina; OCR step skipped on this host (CPU NNPACK-unsupported torch SIGILL) — PNG persisted at /tmp/phase-08.7-03-smoke/ for human review; cost ~\$0.04)
+
+### Phase 8.8: format hex placeholderize — design_lock honors consistente (INSERTED 2026-05-07)
+**Goal**: Phase 8.7 closou substituição de COPY/PRODUCT vars, mas hex de cor continua hardcoded em templates (1792 hex em 384 formats). Phase 9 dry-run #2: 4/5 PNGs ômega-3 saíram com fundo vermelho/laranja (F121 template default) ignorando design_lock azul (#1E3A8A) — só 1/5 (PAS) renderizou com gradiente azul correto. Fix: placeholderize hex literais com vars semânticas (`{BG_PRIMARY}`, `{BG_SECONDARY}`, `{ACCENT}`, `{CTA_BG}`, `{CTA_TEXT}`, `{BORDER}`, etc.) substituídas pelo design_lock. Templates ficam color-agnostic — design_writer ganha sempre.
+**Depends on**: Phase 8.7
+**Requirements**: REQ-deterministic-build_prompts (formaliza), REQ-design-agent (formaliza)
+**Gap Closure**: Phase 9 dry-run #2 inconsistência de fundo. Documentado em `.planning/HEX-PLACEHOLDERIZE.md` (a escrever).
+**Success Criteria** (what must be TRUE):
+  1. `scripts/refactor_format_hex.py` parseia 432 templates, identifica role semântico de cada hex (background/accent/cta/text/border/etc.) via heurística de contexto + comentário inline, e substitui por placeholder semântico (`{BG_PRIMARY}`, `{BG_SECONDARY}`, etc.) — script pode pedir review humano em casos ambíguos
+  2. `lib/prompt_builder.py.build_prompt()` mapeia design_lock roles + format-canonical-defaults → vars dict de cor (15-20 vars semânticas)
+  3. Audit: zero hex literais (`#[0-9A-Fa-f]{6}`) nos 384 templates pós-refactor (excluindo o nome de pacote/file que possa conter por acaso)
+  4. Smoke-test live: 5 PNGs ômega-3 (1 por hook) gerados via Nano Banana — todos têm fundo azul Douravita (#1E3A8A) — 5/5 consistente, não 1/5 (custo ~$0.20)
+  5. Tests: `tests/test_hex_placeholderize.py` (audit + smoke) + `tests/test_prompt_builder.py` extension (color vars substitution)
+  6. Suite verde 1617 → +20-30 sem regressões
+**Plans**: TBD
 
 ### Phase 9: End-to-end validation
 **Goal**: Validar a métrica de sucesso v1 com uma campanha real: 1 campanha (ômega-3, primeira a usar v2 — D-013/D-048) × 50 conceitos × 4 placements = 200 PNGs validados, executada do zero (research → spec → copy → design → validar → gerar) sem intervenção manual fora dos human gates legítimos.
