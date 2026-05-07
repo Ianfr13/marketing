@@ -224,7 +224,7 @@ Plans:
 - [x] 08.1-02-PLAN.md — scripts/validate_spec.py (jsonschema + C1–C22 + severity overlay + --verify-evidence)
 - [x] 08.1-03-PLAN.md — scripts/iniciar.py (CLI entry point + atomic phase_2_briefing+phase_3_matriz transition)
 - [x] 08.1-04-PLAN.md — lib/orchestration.SUBCOMMANDS["iniciar"].phases_advanced (closes WIRING_GAP-5)
-- [ ] 08.1-05-PLAN.md — scripts/build_copy.py rethread (closes FLOW_GAP-4) + back-compat fallback
+- [x] 08.1-05-PLAN.md — scripts/build_copy.py rethread (closes FLOW_GAP-4) + back-compat fallback
 - [ ] 08.1-06-PLAN.md — SKILL.md update + tests/orchestration/test_iniciar_e2e.py
 
 ### Phase 8.2: `validar` + `gerar` wiring + image validation (INSERTED 2026-05-07)
@@ -284,7 +284,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 5.1 → 6 → 7 �
 | 7. design-writer subagent | 11/11 | Complete | 2026-04-30 |
 | 8. End-to-end orchestration | 3/3 | Complete | 2026-04-30 |
 | 5.1. voice-researcher closure (INSERTED 2026-05-07) | 0/5 | Not started | - |
-| 8.1. iniciar + context.md schema (INSERTED 2026-05-07) | 0/6 | Not started | - |
+| 8.1. iniciar + context.md schema (INSERTED 2026-05-07) | 5/6 | In Progress | - |
 | 8.2. validar + gerar + image validation (INSERTED 2026-05-07) | 0/TBD | Not started | - |
 | 8.3. trace_id propagation (INSERTED 2026-05-07) | 0/TBD | Not started | - |
 | 9. End-to-end validation | 0/TBD | Not started | - |

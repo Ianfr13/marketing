@@ -19,7 +19,7 @@
   - Source: research-agent.spec.md §1–§3; ORCHESTRATION.md §2 Phase 1
 - [x] **REQ-copy-agent** — copy-writer preenche copy_bank por célula `(persona × hook × framework × formato_familia × placement)` com `rastreabilidade` obrigatória (vocabulario_in tokens + quotes_inspiradoras IDs); auto-validação honesta (mentir = discrepância e re-roda)
   - Source: copy-agent.spec.md §1, §3, §5; ORCHESTRATION.md §2 Phase 3a
-  - Verified Phase 6 (06-VERIFICATION.md, 2026-04-30); rethread de context.md/matriz_teste reaberto em Phase 8.1 (FLOW_GAP-4)
+  - Verified Phase 6 (06-VERIFICATION.md, 2026-04-30); rethread de context.md/matriz_teste LANDED em 08.1-05 (FLOW_GAP-4 fechado — `_load_briefing` lê context.md+matriz, `render_cell_briefing` weave operator_decisions; 6 testes; back-compat preservada via `briefing_legacy_fallback` event)
 - [x] **REQ-design-agent** — design-writer emite `color_lock` + `typography` (descritiva) + `visual_anchors` por `(formato × hook × copy_id)` — NÃO por placement (P0.6/D-026); composição vem determinística do format schema
   - Source: design-agent.spec.md §1, §3, §5; DESIGN.md §0.4 P0.6
 
@@ -137,7 +137,7 @@ Mapeamento gerado durante criação do roadmap (2026-04-29). Cada REQ mapeia par
 | REQ-context-schema | Phase 8.1 (reassigned 2026-05-07) | LANDED 2026-05-07 (08.1-02 — scripts/validate_spec.py + 15 tests) |
 | REQ-research-agent | Phase 5 + Phase 5.1 | Implementation landed; verification pending Phase 5.1 (gap closure) |
 | REQ-secrets-management | Phase 5 + Phase 5.1 | Implementation landed; verification pending Phase 5.1 (gap closure) |
-| REQ-copy-agent | Phase 6 + Phase 8.1 | Verified Phase 6 (06-VERIFICATION.md); rethread context.md/matriz pending Phase 8.1 |
+| REQ-copy-agent | Phase 6 + Phase 8.1 | LANDED — Verified Phase 6 (06-VERIFICATION.md); rethread context.md/matriz LANDED 2026-05-07 (08.1-05, FLOW_GAP-4 closed) |
 | REQ-orchestration-prompt-injection | Phase 6 | Complete (2026-04-30, 06-VERIFICATION.md) |
 | REQ-design-agent | Phase 7 | Complete (2026-04-30, 07-VERIFICATION.md) |
 | REQ-skill-subcommands | Phase 8 + Phase 8.1 + Phase 8.2 | Partial — preflight verified; iniciar/validar/gerar wiring pending |
