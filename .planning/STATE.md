@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: "Phase 8.2 LANDED (5/5 plans). Plan 05 fechou ROADMAP §SC#4 e §SC#6: SKILL.md `/generate-ad validar` reescrito em iniciar-style (CLI canônico scripts/validate_banks.py + 4-layer cascade + atomic phase_4_validate); `/generate-ad gerar` step 5 corrigido (scripts/validate.py → scripts/validate_image.py — fecha WIRING_GAP-2 part 2) + step 6 documenta finalize hook phase_5_generate; tests/orchestration/test_validar_gerar_e2e.py (4 E2E tests, 616 lines) cobre validar advance + gerar finalize + validar failure path + full chain (iniciar→validar→finalize com 7 phases completed). Suite 1476 → 1480 (zero regressões). Commits 02cb881 (Task 1 SKILL.md) + 5b8fa4d (Task 2 E2E). Próximo: /gsd-verify-phase 8.2 → /gsd-plan-phase 9 (E2E acceptance — 1 campanha ômega-3, 200 PNGs)."
-last_updated: "2026-05-07T15:59:11.000Z"
+stopped_at: "Phase 8.3 P01 LANDED (1/3). lib/trace_id.py ganhou resolve_default(ws, phase) — single source of truth para orchestrator-script --trace-id defaults; helper retorna <trace_id_root>-<phase> quando pipeline_state.json é legível, senão cai no legacy literal por phase tag (research-orchestrator, gerar-orchestrator, validar-orchestrator, etc.). _ALLOWED_PHASES frozenset valida tag BEFORE any I/O (ValueError para typos). _LEGACY_FALLBACK dict preserva cada literal histórico byte-for-byte. run_research_agent.py refatorado: removeu _resolve_trace_id_default privado, importa resolve_default do lib (alias _resolve_trace_id_default_lib + _LIB_TRACE_ID_LEGACY). Comparação de fallback agora usa _LIB_TRACE_ID_LEGACY['research'] (drift-proof). 6 Phase 5.1 regression tests passam sem mudança; 7 novos unit tests em tests/lib/test_trace_id_resolve_default.py. Suite 1480 → 1487 (+7), zero regressões. 3 commits (966152f RED + 35131ae GREEN + 7c4f2ad refactor). Rule 3 deviation: removido tests/lib/__init__.py para evitar shadow do pacote canonical lib. Próximo: 08.3-02 wirar 7 orchestrator scripts (build_copy/build_design/build_prompts/run_tasks/validate_image/validate_banks/iniciar) ao mesmo helper."
+last_updated: "2026-05-07T16:55:00.000Z"
 last_activity: 2026-05-07
 progress:
   total_phases: 13
   completed_phases: 7
-  total_plans: 50
-  completed_plans: 50
-  percent: 100
+  total_plans: 52
+  completed_plans: 51
+  percent: 98
 ---
 
 # Project State
@@ -25,12 +25,12 @@ See: .planning/PROJECT.md (updated 2026-04-29)
 
 ## Current Position
 
-Phase: 8.2 of 9 (validar + gerar + image-validation wiring) — LANDED
-Plan: 08.2-05 LANDED → Phase 8.2 complete (5/5)
-Status: All ROADMAP §SC criteria 1-6 mechanically verifiable
+Phase: 8.3 of 9 (cross-phase trace_id propagation) — IN PROGRESS
+Plan: 08.3-01 LANDED → 1/3 plans complete
+Status: lib helper extracted; Plan 02 will wire 7 orchestrator scripts
 Last activity: 2026-05-07
 
-Progress: [██████████] 100% of 08.2 (5/5 plans)
+Progress: [███▎░░░░░░] 33% of 08.3 (1/3 plans)
 
 ## Performance Metrics
 
@@ -61,6 +61,7 @@ Progress: [██████████] 100% of 08.2 (5/5 plans)
 | Phase 08.2 P03 | 18 min | 2 tasks (RED+GREEN) | 2 files |
 | Phase 08.2 P04 | 4 min  | 1 task              | 2 files |
 | Phase 08.2 P05 | 12 min | 3 tasks (2 auto + 1 cp) | 2 files |
+| Phase 08.3 P01 | 9 min  | 2 tasks (TDD RED+GREEN+refactor) | 3 files (1 created, 2 modified) |
 
 ## Accumulated Context
 
@@ -86,6 +87,7 @@ Recent operator-locked decisions affecting current work:
 - [Phase 8.2-03]: WIRING_GAP-1 gerar half fechado + ROADMAP §SC#3 satisfeito — `scripts/run_tasks.py` ganhou `_maybe_finalize_generate(workspace)` que entra em UMA `PipelineState.transaction(holder_label="gerar-orchestrator")` e promove `phase_5_generate.status="completed"` quando TODAS as celulas têm `status in {"image_validated","DONE"}`. Sticky `started`, rolling `ended`. No-op em celulas vazia (evita `all([])` vacuous-truth). No-op se qualquer celula está abaixo de `image_validated` (partial-success-safe — re-runs eventualmente promovem). Hook chamado de `run_tasks(...)` (NÃO só `main()`) APÓS workspace_lock release — direct in-process callers (testes + future skill invokers) também disparam. Falha de mutação swallowed + log_event(phase="foundation", event="pipeline_state_mutation_failed") — Phase 8.1 invariant: state-corruption nunca mascara executor outcome. Schema-correto: `celulas` é DICT keyed by cell_id (não list — plan snippet estava errado, Rule 1 deviation). DONE tratado como ≥image_validated per canonical promotion order. Suite 1468 → 1474 (6 novos TDD tests, zero regressões em 21 existing run_tasks tests). Próximos: 08.2-04 (SUBCOMMANDS wire), 08.2-05 (SKILL.md + E2E).
 - [Phase 8.2-04]: data-model parity para validar+gerar — `lib/orchestration.SUBCOMMANDS["validar"].phases_advanced = ["phase_4_validate"]` e `SUBCOMMANDS["gerar"].phases_advanced = ["phase_5_generate"]` declarados, mirroring 08.1-04 iniciar pattern. Pure data-model edit (+2 lines em SUBCOMMANDS literal); zero mutação em PHASE_ORDER/PHASE_TO_SUBCOMMAND/requires/gate/funções. Documenta no source-of-truth orchestration table o contrato que 08.2-02 (validate_banks.py validar-orchestrator) e 08.2-03 (run_tasks._maybe_finalize_generate gerar-orchestrator) já implementam — audit/status/docs tooling agora introspecta sem reverse-engineering CLI. Singular `phase` field preservado (back-compat preflight/status_table/resume_target). 2 unit tests (presence + exact list value + back-compat singular field) ao lado de `test_iniciar_subcommand_advances_both_phases`. Single commit 27920ed (additive contract — não exigiu RED/GREEN split). Suite 1474 → 1476, zero regressões. ROADMAP Phase 8.2 §SC#5 advanced. Próximo: 08.2-05 (SKILL.md update + tests/orchestration/test_validar_gerar_e2e.py).
 - [Phase 8.2-05]: Phase 8.2 fully landed — SKILL.md `/generate-ad validar` section reescrita em iniciar-style (numbered O-que-faz + canonical CLI `python plugins/nanobanana/skills/generate-ad/scripts/validate_banks.py <ws> [--json] [--trace-id <id>]` + Output JSON shape + Exit codes table); `/generate-ad gerar` step 5 corrigido `scripts/validate.py` → `scripts/validate_image.py` (fecha WIRING_GAP-2 part 2 — naming bug do audit) + step 6 novo documenta `_maybe_finalize_generate` finalize-hook contract para `phase_5_generate`. `tests/orchestration/test_validar_gerar_e2e.py` (4 E2E tests, 616 lines) — Test 1 valida advance phase_4 + flip preflight gerar; Test 2 finalize promove phase_5; Test 3 validar failure mantém gerar bloqueado; Test 4 full chain (iniciar→bootstrap-banks→validar→seed-cells→finalize) termina com 7 phases (research/briefing/matriz/3a/3b/4/5) all completed. Subagentes copy/design stubbed via direct PipelineState transactions (mirrors test_iniciar_e2e.py phase_1_research bootstrap pattern). Suite 1476 → 1480 (zero regressões). Commits 02cb881 (Task 1 SKILL.md) + 5b8fa4d (Task 2 E2E). ROADMAP Phase 8.2 §SC#4 + §SC#6 closed. Phase 9 (E2E acceptance) preflight unblocked.
+- [Phase 8.3-01]: Phase 8.3 §SC#1 prerequisite — `lib.trace_id.resolve_default(workspace, phase) -> str` é o single source of truth para `--trace-id` defaults dos orchestrator scripts. Retorna `f"{trace_id_root}-{phase}"` quando `pipeline_state.json` é legível e carrega `trace_id_root` non-empty string; senão, retorna o legacy literal de `_LEGACY_FALLBACK[phase]`. `_ALLOWED_PHASES` frozenset (8 canonical short tags: research/copy/design/build/generate/validate/validar/iniciar) — ValueError em tag desconhecido fires BEFORE qualquer I/O (catches typos at script boot). `_LEGACY_FALLBACK` preserva cada literal histórico byte-for-byte (`gerar-orchestrator` para generate — Portuguese mismatch documentado, `validar-orchestrator`, `iniciar-orchestrator`). Local import de `PipelineState` dentro de `resolve_default` quebra risco de import cycle via `conventions.py`. Função NUNCA raise em I/O — corrupt JSON, missing file, version mismatch, schema-violating `trace_id_root` (empty/non-string) ALL fall back silently. `run_research_agent.py` refatorado: removeu helper privado `_resolve_trace_id_default(ws)` (22 LOC), importa `resolve_default as _resolve_trace_id_default_lib` + `_LEGACY_FALLBACK as _LIB_TRACE_ID_LEGACY`. Comparação de fallback agora usa `_LIB_TRACE_ID_LEGACY["research"]` em vez de hardcoded `"research-orchestrator"` (drift-proof). 7 novos unit tests em `tests/lib/test_trace_id_resolve_default.py` (happy + 5 fallback + invalid-tag); 6 Phase 5.1 regression tests passam sem mudança. Suite 1480 → 1487. Rule 3 deviation: removido `tests/lib/__init__.py` durante a sessão — criar pacote `tests/lib` shadowed o `lib` canonical (skills/generate-ad/lib), causando 32 collection errors em todo o suite ao resolver `import lib.atomic` para `tests/lib/atomic` (inexistente). Pytest rootdir test collection trabalha sem `__init__.py`. Commits: 966152f (RED) + 35131ae (GREEN) + 7c4f2ad (refactor). Próximo: 08.3-02 wirar build_copy/build_design/build_prompts/run_tasks/validate_image/validate_banks/iniciar ao mesmo helper.
 
 ### Pending Todos
 
@@ -109,6 +111,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-05-07T15:59:11Z
-Stopped at: Phase 8.2 LANDED (5/5 plans). Plan 05 fechou ROADMAP §SC#4 (SKILL.md gerar step 5 → scripts/validate_image.py — WIRING_GAP-2 part 2) + §SC#6 (tests/orchestration/test_validar_gerar_e2e.py com 4 E2E tests cobrindo validar advance + gerar finalize + validar failure + full chain). SKILL.md `/generate-ad validar` rewriten em iniciar-style; `/generate-ad gerar` step 6 novo documenta finalize hook. Suite 1476 → 1480 (+4), zero regressões. 2 commits (02cb881 + 5b8fa4d). Próximo: /gsd-verify-phase 8.2 (executar) → /gsd-plan-phase 9 (E2E acceptance — 1 campanha ômega-3 × 50 conceitos × 4 placements = 200 PNGs validados).
-Resume file: None (Phase 8.2 landed; aguardando verificação + Phase 9 planning)
+Last session: 2026-05-07T16:55:00Z
+Stopped at: Phase 8.3 P01 LANDED (1/3). lib.trace_id.resolve_default(ws, phase) é single source of truth para orchestrator-script `--trace-id` defaults; run_research_agent.py refatorado para chamar o helper compartilhado (zero behaviour change; 6 Phase 5.1 regression tests passam sem mudança). 7 novos unit tests cobrem happy + 5 fallback paths + invalid-tag guard. Suite 1480 → 1487 (+7), zero regressões. 3 commits (966152f RED + 35131ae GREEN + 7c4f2ad refactor). Rule 3 deviation: removido tests/lib/__init__.py para evitar shadow do pacote lib canonical. Próximo: /gsd-execute-phase 8.3 (Plan 02 wirar 7 orchestrator scripts ao mesmo helper).
+Resume file: None (Plan 08.3-01 landed; pronto para Plan 08.3-02)

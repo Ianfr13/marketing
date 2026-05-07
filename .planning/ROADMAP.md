@@ -259,7 +259,7 @@ Plans:
   4. Suite sem regressões
 **Plans**: 3 plans
 Plans:
-- [ ] 08.3-01-PLAN.md — extract resolve_default(ws, phase) into lib/trace_id.py + refactor run_research_agent.py
+- [x] 08.3-01-PLAN.md — extract resolve_default(ws, phase) into lib/trace_id.py + refactor run_research_agent.py
 - [ ] 08.3-02-PLAN.md — wire 7 orchestrator scripts (build_copy, build_design, build_prompts, run_tasks, validate_image, validate_banks, iniciar) to lib helper
 - [ ] 08.3-03-PLAN.md — SKILL.md auto-propagation doc + tests/orchestration/test_trace_id_e2e.py
 
@@ -296,7 +296,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 5.1 → 6 → 7 �
 | 5.1. voice-researcher closure (INSERTED 2026-05-07) | 0/5 | Not started | - |
 | 8.1. iniciar + context.md schema (INSERTED 2026-05-07) | 5/6 | In Progress | - |
 | 8.2. validar + gerar + image validation (INSERTED 2026-05-07) | 0/5 | In Progress | - |
-| 8.3. trace_id propagation (INSERTED 2026-05-07) | 0/3 | Not started | - |
+| 8.3. trace_id propagation (INSERTED 2026-05-07) | 1/3 | In Progress | - |
 | 9. End-to-end validation | 0/TBD | Not started | - |
 
 > Phases 1–4 are pre-existing implementations landed before this roadmap was synthesized.
