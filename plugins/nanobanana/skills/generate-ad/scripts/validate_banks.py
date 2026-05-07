@@ -49,6 +49,8 @@ import yaml  # noqa: E402
 from lib.conventions import now_iso  # noqa: E402
 from lib.logger import log_event  # noqa: E402
 from lib.pipeline_state import PipelineState  # noqa: E402
+# Phase 8.3 closure: trace_id propagation via lib.trace_id.resolve_default — WIRING_GAP-7.
+from lib.trace_id import _LEGACY_FALLBACK, resolve_default  # noqa: E402
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -62,8 +64,6 @@ EXIT_FAIL = 3
 VALIDATE_SPEC = SCRIPT_DIR / "validate_spec.py"
 VALIDATE_COPY = SCRIPT_DIR / "validate_copy_external.py"
 VALIDATE_DESIGN = SCRIPT_DIR / "validate_design_external.py"
-
-DEFAULT_TRACE_ID = "validar-orchestrator"
 
 
 # ---------------------------------------------------------------------------
@@ -240,7 +240,28 @@ def run_validate_banks(
     PipelineState transaction — except when the workspace is missing
     (rc==EXIT_MISSING), where no transaction is attempted.
     """
-    trace = trace_id or DEFAULT_TRACE_ID
+    # Plan 08.3-02 (WIRING_GAP-7): replace the literal DEFAULT_TRACE_ID with
+    # lib.trace_id.resolve_default; legacy fallback "validar-orchestrator"
+    # is sourced from _LEGACY_FALLBACK["validar"] (drift-proof). Audit event
+    # only when workspace already exists (log_event would otherwise mkdir
+    # parents=True it, masking a missing-workspace EXIT_MISSING).
+    if trace_id is not None:
+        trace = trace_id
+    else:
+        trace = resolve_default(workspace, "validar")
+        if (
+            trace == _LEGACY_FALLBACK["validar"]
+            and workspace.exists()
+        ):
+            try:
+                log_event(
+                    workspace, phase="foundation",
+                    event="trace_id_default_fallback",
+                    trace_id=trace,
+                    reason="pipeline_state_unreadable",
+                )
+            except Exception:  # noqa: BLE001
+                pass
     if not workspace.is_dir():
         return EXIT_MISSING
 
@@ -361,7 +382,7 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help=(
             "trace_id propagated into pipeline_state mutations + sub-validator "
-            "invocations (default: validar-orchestrator)"
+            "invocations; defaults to <pipeline_state.trace_id_root>-validar"
         ),
     )
     args = parser.parse_args(argv)
