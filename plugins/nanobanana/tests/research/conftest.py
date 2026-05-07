@@ -38,9 +38,14 @@ FIXTURE_ROOT = Path(__file__).parent / "fixtures"
 # Mock Apify client
 # ---------------------------------------------------------------------------
 
-# Actor ID → fixture path (relative to fixtures/apify_responses/)
+# Actor ID → fixture path (relative to fixtures/apify_responses/).
+# Both reddit ids are mapped: legacy "trudax/reddit-scraper" stays for
+# fixtures/voz_cliente_*.yaml that still reference it as historical metadata
+# while "trudax/reddit-scraper-lite" is the canonical id consumed by ACTORS
+# post Phase 8.5-01 (BUG-1 closure).
 _APIFY_FIXTURE_MAP: dict[str, str] = {
     "trudax/reddit-scraper":             "reddit/standard_subreddit.json",
+    "trudax/reddit-scraper-lite":        "reddit/standard_subreddit.json",
     "viralanalyzer/reclameaqui-scraper": "reclame_aqui/growth_complaints.json",
     "streamers/youtube-scraper":         "youtube/comments_sample.json",
     "epctex/mercadolibre-scraper":       "mercado_livre/extremes_sample.json",
@@ -53,6 +58,7 @@ _APIFY_FIXTURE_MAP: dict[str, str] = {
 # exercise either path. Values approximate lib.research_sources defaults.
 _APIFY_COST_MAP: dict[str, Decimal] = {
     "trudax/reddit-scraper":             Decimal("0.30"),
+    "trudax/reddit-scraper-lite":        Decimal("0.30"),
     "viralanalyzer/reclameaqui-scraper": Decimal("2.50"),
     "streamers/youtube-scraper":         Decimal("0.20"),
     "epctex/mercadolibre-scraper":       Decimal("0.15"),

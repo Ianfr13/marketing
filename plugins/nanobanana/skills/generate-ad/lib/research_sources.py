@@ -16,9 +16,12 @@ This module is import-side-effect-free: no network, no env reads, no disk I/O.
 
 from __future__ import annotations
 
+import functools
+import json
 from decimal import Decimal
+from pathlib import Path
 from types import MappingProxyType
-from typing import Final, Literal, Mapping
+from typing import Any, Final, Literal, Mapping
 
 # ---------------------------------------------------------------------------
 # Profundidade type alias
@@ -31,7 +34,11 @@ Profundidade = Literal["quick", "standard", "deep"]
 # ---------------------------------------------------------------------------
 
 _ACTORS_RAW: dict[str, str] = {
-    "reddit":        "trudax/reddit-scraper",
+    # BUG-1 closure (Phase 8.5-01): "trudax/reddit-scraper" was stale and
+    # returned 404 from Apify Marketplace. Replaced with the canonical
+    # "-lite" variant validated 2026-05-07 (id oAuCIx3ItNrs2okjQ —
+    # SUCCEEDED run gC8VH2zW37gWcClGw).
+    "reddit":        "trudax/reddit-scraper-lite",
     "reclame_aqui":  "viralanalyzer/reclameaqui-scraper",
     "youtube":       "streamers/youtube-scraper",
     "tiktok":        "clockworks/tiktok-scraper",
@@ -194,10 +201,136 @@ def cost_estimate(profundidade: str, channels: set[str]) -> Decimal:
     return total
 
 
+# ---------------------------------------------------------------------------
+# build_actor_input — per-canal Apify run_input contract
+# (Phase 8.5-01 / closes PESQUISAR-GAPS G8 part 1)
+# ---------------------------------------------------------------------------
+
+
+_SCHEMA_PATH: Final[Path] = (
+    Path(__file__).resolve().parents[1]
+    / "references"
+    / "schemas"
+    / "research_actor_input.schema.json"
+)
+
+
+# Per-canal default integer bounds. Briefing values, when present, win.
+_DEFAULTS: Final[Mapping[str, Mapping[str, int]]] = MappingProxyType({
+    "reddit":       MappingProxyType({"minScore": 1, "maxItems": 200}),
+    "youtube":      MappingProxyType({"maxResults": 50}),
+    "tiktok":       MappingProxyType({"maxItems": 100}),
+    "reclame_aqui": MappingProxyType({"maxItems": 50}),
+})
+
+
+@functools.lru_cache(maxsize=1)
+def _validator():
+    """Lazy-load the schema and return a Draft202012Validator (cached).
+
+    Local jsonschema import keeps `lib.research_sources` import-side-effect-
+    free at module load (D5-05) — the validator is only built on first call
+    to `build_actor_input`.
+    """
+    from jsonschema import Draft202012Validator  # type: ignore[import-not-found]
+
+    schema = json.loads(_SCHEMA_PATH.read_text(encoding="utf-8"))
+    return Draft202012Validator(schema)
+
+
+def _require_non_empty_list(briefing: Mapping[str, Any], key: str) -> list[str]:
+    """Pull a non-empty list-of-strings field from briefing or raise."""
+    value = briefing.get(key)
+    if not isinstance(value, list) or not value:
+        raise ValueError(
+            f"build_actor_input: briefing missing or empty required field "
+            f"{key!r} (must be a non-empty list of strings)"
+        )
+    if not all(isinstance(s, str) and s for s in value):
+        raise ValueError(
+            f"build_actor_input: briefing field {key!r} must contain only "
+            f"non-empty strings"
+        )
+    return list(value)
+
+
+def build_actor_input(canal: str, briefing: Mapping[str, Any]) -> dict[str, Any]:
+    """Assemble + validate the Apify run_input dict for ``canal``.
+
+    Uses :data:`ACTORS` to gate ``canal``; raises ``ValueError`` if unknown.
+    Pulls per-canal seed fields from ``briefing`` and applies the per-canal
+    default integer bounds (overridable via the briefing). The assembled
+    dict is then validated against the JSON schema at
+    ``references/schemas/research_actor_input.schema.json`` (Draft 2020-12,
+    additionalProperties:false everywhere). Any validator failure is
+    surfaced as ``ValueError`` carrying the first error path.
+
+    Returned dict is ready to feed::
+
+        client.actor(ACTORS[canal]).call(run_input=build_actor_input(canal, b))
+
+    Closes PESQUISAR-GAPS G8 part 1 (off-topic Reddit dump caused by missing
+    subreddit lock + missing searchLanguage filter) and locks the Phase 9
+    research surface against generic-query drift.
+    """
+    if canal not in ACTORS:
+        raise ValueError(
+            f"build_actor_input: unknown canal {canal!r}; expected one of "
+            f"{sorted(ACTORS)}"
+        )
+    if canal not in _DEFAULTS:
+        raise ValueError(
+            f"build_actor_input: canal {canal!r} has no input contract yet; "
+            f"supported: {sorted(_DEFAULTS)}"
+        )
+
+    defaults = _DEFAULTS[canal]
+    payload: dict[str, Any]
+
+    if canal == "reddit":
+        payload = {
+            "searches":       _require_non_empty_list(briefing, "searches"),
+            "subreddits":     _require_non_empty_list(briefing, "subreddits"),
+            "searchLanguage": "pt",
+            "minScore":       int(briefing.get("minScore", defaults["minScore"])),
+            "maxItems":       int(briefing.get("maxItems", defaults["maxItems"])),
+        }
+    elif canal == "youtube":
+        payload = {
+            "searchQueries": _require_non_empty_list(briefing, "searchQueries"),
+            "language":      "pt",
+            "maxResults":    int(briefing.get("maxResults", defaults["maxResults"])),
+        }
+    elif canal == "tiktok":
+        payload = {
+            "hashtags": _require_non_empty_list(briefing, "hashtags"),
+            "maxItems": int(briefing.get("maxItems", defaults["maxItems"])),
+        }
+    elif canal == "reclame_aqui":
+        payload = {
+            "companies": _require_non_empty_list(briefing, "companies"),
+            "maxItems":  int(briefing.get("maxItems", defaults["maxItems"])),
+        }
+    else:  # pragma: no cover — guarded by the _DEFAULTS membership check above
+        raise ValueError(f"build_actor_input: no branch for canal {canal!r}")
+
+    validator = _validator()
+    errors = list(validator.iter_errors({canal: payload}))
+    if errors:
+        first = errors[0]
+        path = "/".join(str(p) for p in first.absolute_path)
+        raise ValueError(
+            f"build_actor_input: schema validation failed for canal {canal!r} "
+            f"at {path or '<root>'}: {first.message}"
+        )
+    return payload
+
+
 __all__ = [
     "ACTORS",
     "Profundidade",
     "RATE_USD_PER_UNIT",
+    "build_actor_input",
     "cost_estimate",
     "profundidade_volumes",
 ]

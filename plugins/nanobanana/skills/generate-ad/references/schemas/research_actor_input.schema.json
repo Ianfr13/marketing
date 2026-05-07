@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://douravita.com.br/schemas/research_actor_input.schema.json",
+  "title": "Research Actor Input — per-canal Apify run_input contract",
+  "description": "Closes PESQUISAR-GAPS G8 part 1 + BUG-1: every Apify run_input dict produced by lib.research_sources.build_actor_input(canal, briefing) must validate against this schema. Generic queries (no subreddit lock, no language filter, no scoring floor) become structurally impossible. additionalProperties:false at every level prevents drift.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "reddit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["searches", "subreddits", "searchLanguage", "minScore", "maxItems"],
+      "properties": {
+        "searches": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "subreddits": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "searchLanguage": {
+          "const": "pt"
+        },
+        "minScore": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxItems": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        }
+      }
+    },
+    "youtube": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["searchQueries", "language", "maxResults"],
+      "properties": {
+        "searchQueries": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "language": {
+          "const": "pt"
+        },
+        "maxResults": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        }
+      }
+    },
+    "tiktok": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hashtags", "maxItems"],
+      "properties": {
+        "hashtags": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "maxItems": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        }
+      }
+    },
+    "reclame_aqui": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["companies", "maxItems"],
+      "properties": {
+        "companies": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "maxItems": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        }
+      }
+    }
+  }
+}
