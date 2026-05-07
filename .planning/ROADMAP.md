@@ -257,7 +257,11 @@ Plans:
   2. SKILL.md documenta que trace_id é auto-propagado via pipeline_state.trace_id_root; operator não precisa passar `--trace-id` em nenhum subcomando
   3. Teste E2E: `tests/orchestration/test_trace_id_e2e.py` roda fluxo completo (com mocks) e verifica que `grep <trace_id> .log/*.jsonl` retorna eventos das 6 fases na ordem cronológica correta
   4. Suite sem regressões
-**Plans**: TBD
+**Plans**: 3 plans
+Plans:
+- [ ] 08.3-01-PLAN.md — extract resolve_default(ws, phase) into lib/trace_id.py + refactor run_research_agent.py
+- [ ] 08.3-02-PLAN.md — wire 7 orchestrator scripts (build_copy, build_design, build_prompts, run_tasks, validate_image, validate_banks, iniciar) to lib helper
+- [ ] 08.3-03-PLAN.md — SKILL.md auto-propagation doc + tests/orchestration/test_trace_id_e2e.py
 
 ### Phase 9: End-to-end validation
 **Goal**: Validar a métrica de sucesso v1 com uma campanha real: 1 campanha (ômega-3, primeira a usar v2 — D-013/D-048) × 50 conceitos × 4 placements = 200 PNGs validados, executada do zero (research → spec → copy → design → validar → gerar) sem intervenção manual fora dos human gates legítimos.
@@ -292,7 +296,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 5.1 → 6 → 7 �
 | 5.1. voice-researcher closure (INSERTED 2026-05-07) | 0/5 | Not started | - |
 | 8.1. iniciar + context.md schema (INSERTED 2026-05-07) | 5/6 | In Progress | - |
 | 8.2. validar + gerar + image validation (INSERTED 2026-05-07) | 0/5 | In Progress | - |
-| 8.3. trace_id propagation (INSERTED 2026-05-07) | 0/TBD | Not started | - |
+| 8.3. trace_id propagation (INSERTED 2026-05-07) | 0/3 | Not started | - |
 | 9. End-to-end validation | 0/TBD | Not started | - |
 
 > Phases 1–4 are pre-existing implementations landed before this roadmap was synthesized.
