@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Phase 8 verified and marked complete; ready to invoke `/gsd-plan-phase 9` for end-to-end validation.
-last_updated: "2026-05-07T13:25:46.980Z"
-last_activity: 2026-04-30
+stopped_at: Phase 5.1 plan 03 LANDED — phase_1_research status transition + trace_id_root-derived --trace-id default wired in run_research_agent.py finalize. 6 new regression tests; full nanobanana suite 1401 passed. 2 remaining 5.1 plans (04 review-fix doc + 05 verification doc).
+last_updated: "2026-05-07T13:35:37.721Z"
+last_activity: 2026-05-07
 progress:
   total_phases: 13
   completed_phases: 4
   total_plans: 38
-  completed_plans: 35
-  percent: 92
+  completed_plans: 36
+  percent: 95
 ---
 
 # Project State
@@ -70,6 +70,8 @@ Recent operator-locked decisions affecting current work:
 - D-026 (Phase 7): design-writer 500 → 130 invocações (uma por formato × hook × copy_id, não por placement)
 - D-050 (cost): Cost baseline para planning = ORCHESTRATION.md §3 ($66 copy / $150 design / $241 total); reduções via cache medidas pós-implementação
 - [Phase ?]: BL-02 fechado: cost Apify derivado server-side de RATE_USD_PER_UNIT × len(items) — Bypass do hard cap por actor mock/comprometido foi eliminado; actor reply é advisory-only
+- [Phase 5.1-03]: WIRING_GAP-1 fechado — `_on_validator_pass` marca `phase_1_research.status = "completed"` no topo (cobre todos os early-returns de cache_skip_*) via `PipelineState.transaction(holder_label="research-orchestrator")`; `_on_validator_fail` marca `"failed"` apenas no branch retry-exhausted. EXIT_RETRY mantém status intocado.
+- [Phase 5.1-03]: WIRING_GAP-7 (slice research) fechado — `--trace-id` default deriva de `pipeline_state.trace_id_root` com sufixo `-research`; fallback para literal legado `"research-orchestrator"` quando pipeline_state.json é missing/corrupted/version-mismatch (com event `trace_id_default_fallback`). Padrão se estende em Phase 8.3 para copy/design/build/run/validate.
 
 ### Pending Todos
 
@@ -93,6 +95,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-05-07T13:25:35.834Z
-Stopped at: Phase 8 verified and marked complete; ready to invoke `/gsd-plan-phase 9` for end-to-end validation.
+Last session: 2026-05-07T13:34:06Z
+Stopped at: Phase 5.1 plan 03 LANDED — phase_1_research status transition + trace_id_root-derived --trace-id default. Continue with plan 05.1-04 (05-REVIEW-FIX.md authoring) and 05.1-05 (05-VERIFICATION.md authoring) to fully close Phase 5.1.
 Resume file: None
