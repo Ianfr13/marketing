@@ -678,6 +678,236 @@ def test_wr06_research_voice_acquires_workspace_lock_before_write(
     )
 
 
+# ---------------------------------------------------------------------------
+# BL-02 closure (Plan 05.1-02): server-side cost derivation
+# ---------------------------------------------------------------------------
+#
+# Policy after this plan: the Apify charge forwarded to SyncExternalGuard.charge
+# is ALWAYS `RATE_USD_PER_UNIT[canal] × len(items)`. Whatever the actor (or a
+# malicious / mock client) returns in `run["cost_usd"]` is advisory only — used
+# for drift detection, never for billing. This makes the $25 hard cap
+# unspoofable from upstream.
+
+
+class _CostOverrideMockClient:
+    """Apify mock that overrides `run["cost_usd"]` AND can seed the dataset
+    item count, decoupling the actor-reported cost from the real billable
+    leaf-unit count. Used to prove server-side derivation is the sole input
+    to `guard.charge`."""
+
+    def __init__(self, base, *, override_cost, item_count=None):
+        self._base = base
+        self._override_cost = override_cost
+        self._item_count = item_count
+        self._datasets = base._datasets
+        self.charged_total_usd = base.charged_total_usd
+
+    def actor(self, actor_id):
+        real = self._base.actor(actor_id)
+        outer = self
+
+        class _A:
+            def call(self, run_input=None):
+                run = real.call(run_input)
+                run["cost_usd"] = outer._override_cost
+                # Reseed the dataset with exactly N items if requested,
+                # so server-side derivation = rate × N is deterministic.
+                if outer._item_count is not None:
+                    ds_id = run["defaultDatasetId"]
+                    template = (outer._datasets[ds_id][0]
+                                if outer._datasets[ds_id] else
+                                {"id": "tmpl", "title": "stub",
+                                 "selftext": "x" * 60, "score": 1,
+                                 "author": "u", "permalink": "/x"})
+                    seeded = []
+                    for i in range(outer._item_count):
+                        item = dict(template)
+                        item["id"] = f"seed_{i:04d}"
+                        # Keep text long enough to survive MIN_QUOTE_CHARS=40.
+                        item["selftext"] = (
+                            f"seeded item {i} " + "lorem ipsum dolor " * 4
+                        )
+                        item["author"] = f"seeded_user_{i}"
+                        seeded.append(item)
+                    outer._datasets[ds_id] = seeded
+                return run
+
+        return _A()
+
+    def dataset(self, dataset_id):
+        return self._base.dataset(dataset_id)
+
+
+class TestBL02ServerSideCost:
+    """Mock-supplied `cost_usd` cannot influence the budget guard.
+
+    The charge is `RATE_USD_PER_UNIT[canal] × len(items)`, computed from
+    the locked rate table on the server. Drift between actor-reported and
+    server-derived cost is logged as `cost_drift_detected` but the recorded
+    charge is always the server value.
+    """
+
+    def test_mock_cost_usd_is_ignored_in_favor_of_server_derived(
+        self, mock_workspace, mock_apify_client, monkeypatch
+    ):
+        """Inflated mock cost ($99) must NOT determine the charge — the
+        server-derived value (rate × len(items)) is authoritative.
+
+        With reddit @ Decimal("0.0005") per post and 5 seeded items, the
+        recorded charge is 0.0025 — well under the $10 SINGLE_CALL_MAX_USD
+        ceiling, so the run succeeds (no BudgetSanityError) AND the charge
+        is the server value, not $99."""
+        monkeypatch.setenv("APIFY_TOKEN", "tk_test")
+        cfg = _write_config(mock_workspace, ["reddit"], "quick")
+
+        spoof = _CostOverrideMockClient(
+            mock_apify_client,
+            override_cost=Decimal("99.00"),
+            item_count=5,
+        )
+
+        rc = research_voice.main(
+            ["--workspace", str(mock_workspace), "--config", str(cfg),
+             "--trace-id", "test-bl02-server-derived"],
+            apify_client_factory=lambda: spoof,
+            guard_factory=_make_guard_factory(),
+        )
+
+        assert rc == 0, "server-derived cost is sub-ceiling, run must succeed"
+
+        # Server-derived: 0.0005 × 5 = 0.0025 (4-decimal Decimal-string).
+        out = json.loads(
+            (mock_workspace / "research" / "raw" / "reddit.json").read_text()
+        )
+        assert out["cost_usd"] == "0.0025", (
+            f"expected server-derived 0.0025, got {out['cost_usd']!r}"
+        )
+
+        state = json.loads(
+            (mock_workspace / "pipeline_state.json").read_text()
+        )
+        assert Decimal(state["phases"]["phase_1_research"]["cost_usd"]) == \
+            Decimal("0.0025")
+
+        # And the inflated $99 must not have leaked into the budget guard.
+        assert spoof.charged_total_usd != Decimal("99.00")
+
+    def test_negative_mock_cost_usd_does_not_credit_budget(
+        self, mock_workspace, mock_apify_client, monkeypatch
+    ):
+        """Negative actor cost cannot credit the budget — server-side
+        derivation produces a strictly non-negative value."""
+        monkeypatch.setenv("APIFY_TOKEN", "tk_test")
+        cfg = _write_config(mock_workspace, ["youtube"], "quick")
+
+        spoof = _CostOverrideMockClient(
+            mock_apify_client,
+            override_cost=Decimal("-5.00"),
+            item_count=10,
+        )
+
+        rc = research_voice.main(
+            ["--workspace", str(mock_workspace), "--config", str(cfg),
+             "--trace-id", "test-bl02-negative-ignored"],
+            apify_client_factory=lambda: spoof,
+            guard_factory=_make_guard_factory(),
+        )
+
+        assert rc == 0, "negative actor cost is ignored — run must succeed"
+
+        # youtube @ 0.001 × 10 = 0.0100
+        out = json.loads(
+            (mock_workspace / "research" / "raw" / "youtube.json").read_text()
+        )
+        assert out["cost_usd"] == "0.0100", (
+            f"expected server-derived 0.0100, got {out['cost_usd']!r}"
+        )
+
+        state = json.loads(
+            (mock_workspace / "pipeline_state.json").read_text()
+        )
+        recorded = Decimal(state["phases"]["phase_1_research"]["cost_usd"])
+        assert recorded == Decimal("0.0100")
+        assert recorded > 0, "negative actor cost must not produce a credit"
+
+    def test_zero_items_charges_zero(
+        self, mock_workspace, mock_apify_client, monkeypatch
+    ):
+        """When the actor returns no items the server-derived charge is 0
+        regardless of what the actor claims in `run['cost_usd']`."""
+        monkeypatch.setenv("APIFY_TOKEN", "tk_test")
+        cfg = _write_config(mock_workspace, ["reddit"], "quick")
+
+        spoof = _CostOverrideMockClient(
+            mock_apify_client,
+            override_cost=Decimal("3.50"),
+            item_count=0,
+        )
+
+        rc = research_voice.main(
+            ["--workspace", str(mock_workspace), "--config", str(cfg),
+             "--trace-id", "test-bl02-zero-items"],
+            apify_client_factory=lambda: spoof,
+            guard_factory=_make_guard_factory(),
+        )
+
+        assert rc == 0
+        out = json.loads(
+            (mock_workspace / "research" / "raw" / "reddit.json").read_text()
+        )
+        assert out["cost_usd"] == "0.0000", (
+            f"expected 0.0000 with zero items, got {out['cost_usd']!r}"
+        )
+
+        state = json.loads(
+            (mock_workspace / "pipeline_state.json").read_text()
+        )
+        assert Decimal(state["phases"]["phase_1_research"]["cost_usd"]) == \
+            Decimal("0")
+
+    def test_cost_drift_event_emitted_when_actor_disagrees(
+        self, mock_workspace, mock_apify_client, monkeypatch
+    ):
+        """When actor-reported cost diverges from server-derived by >20%,
+        a `cost_drift_detected` audit event is emitted. The recorded charge
+        is still the server-derived value."""
+        monkeypatch.setenv("APIFY_TOKEN", "tk_test")
+        cfg = _write_config(mock_workspace, ["reddit"], "quick")
+
+        # 5 reddit items → server = 0.0025; actor claims 0.10 → drift = 39×.
+        spoof = _CostOverrideMockClient(
+            mock_apify_client,
+            override_cost=Decimal("0.10"),
+            item_count=5,
+        )
+
+        rc = research_voice.main(
+            ["--workspace", str(mock_workspace), "--config", str(cfg),
+             "--trace-id", "test-bl02-drift"],
+            apify_client_factory=lambda: spoof,
+            guard_factory=_make_guard_factory(),
+        )
+
+        assert rc == 0
+
+        from lib.logger import tail
+        events = tail(mock_workspace, phase="research")
+        drift = [e for e in events if e["event"] == "cost_drift_detected"]
+        assert drift, (
+            f"expected cost_drift_detected event, got "
+            f"{[e['event'] for e in events]}"
+        )
+        assert drift[0]["server_derived"] == "0.0025"
+        assert drift[0]["actor_reported"] == "0.10"
+
+        # Recorded charge is still the server value.
+        state = json.loads(
+            (mock_workspace / "pipeline_state.json").read_text()
+        )
+        assert Decimal(state["phases"]["phase_1_research"]["cost_usd"]) == \
+            Decimal("0.0025")
+
+
 def test_worker_runtime_error_is_logged_with_traceback(
     mock_workspace, mock_apify_client, monkeypatch
 ):
