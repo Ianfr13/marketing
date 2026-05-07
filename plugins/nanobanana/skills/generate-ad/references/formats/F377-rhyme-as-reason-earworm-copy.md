@@ -102,7 +102,7 @@ COMPOSITION (poster/zine layout):
 - Headline area (10-65%): the rhyming couplet "{RHYME_LINE_1}" / "{RHYME_LINE_2}" in large bold display typography (Playfair Display Black or Anton), grafite #1A1A1A, each line on its own row, the final rhyming words "{RHYME_WORD_1}" and "{RHYME_WORD_2}" get the SAME visual treatment (either both underlined with a marker stroke in {ACCENT_COLOR}, or both with a highlighter rectangle behind them) to visually link the rhyme
 - Side or below (65-80%): small photorealistic product {PRODUCT_HERO_VISUAL} — casual, natural light, not studio-perfect, DIY poster feel
 - Bottom (80-90%): bold black rectangular CTA button with white caps "{CTA_TEXT}" (e.g., "CONHECER", "QUERO")
-- Bottom (90-98%): small microcopy "{BRAND_TAGLINE}" (e.g., "Suplemento do jeito certo — Douravita")
+- Bottom (90-98%): small microcopy "{BRAND_TAGLINE}" (e.g., "Suplemento do jeito certo — {BRAND_NAME}")
 
 STYLE:
 - Zine / poster aesthetic, tactile, playful, memorable

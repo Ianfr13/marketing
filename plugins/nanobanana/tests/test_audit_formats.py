@@ -20,8 +20,10 @@ import pytest
 
 
 # Locate audit_formats.py under plugins/nanobanana/scripts/
-_REPO_ROOT = Path(__file__).resolve().parents[2]  # marketing/
-_AUDIT_PATH = _REPO_ROOT / "plugins" / "nanobanana" / "scripts"
+# Test file lives at marketing/plugins/nanobanana/tests/test_audit_formats.py
+# parents: [0]=tests, [1]=nanobanana, [2]=plugins, [3]=marketing
+_NB_ROOT = Path(__file__).resolve().parents[1]  # plugins/nanobanana/
+_AUDIT_PATH = _NB_ROOT / "scripts"
 sys.path.insert(0, str(_AUDIT_PATH))
 
 
@@ -160,8 +162,7 @@ def test_audit_violation_includes_snippet(tmp_path, capsys):
 def test_audit_real_formats_dir_is_clean(capsys):
     audit = _import_audit()
     real_dir = (
-        _REPO_ROOT / "plugins" / "nanobanana" / "skills" / "generate-ad"
-        / "references" / "formats"
+        _NB_ROOT / "skills" / "generate-ad" / "references" / "formats"
     )
     if not real_dir.is_dir():
         pytest.skip(f"real formats dir not present: {real_dir}")

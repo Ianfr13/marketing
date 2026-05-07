@@ -106,10 +106,10 @@ Create a warm community-proof ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAM
 COMPOSITION (horizontal community layout):
 - Background: solid {BACKGROUND_COLOR} (#F5F1E8 warm cream OR #0F172A deep navy), with subtle 3% film grain and optional 5% opacity diagonal linen pattern overlay
 - Top 12-18% area: headline "{HEADLINE}" in {HEADLINE_COLOR} bold uppercase, Montserrat Bold, 2 lines max, centered
-- Left 45% width: grid of {AVATAR_COUNT} circular portrait placeholders (5 columns x 4 rows, or 4x3 for tighter), each circle 80-100px diameter with 2px thin gold #D4AF37 border. Use diverse adult faces (ages 45-70 for Douravita target), smiling, varied ethnicities, varied hair colors, photorealistic portrait style, natural soft lighting, slightly muted color grading to unify the grid aesthetically
+- Left 45% width: grid of {AVATAR_COUNT} circular portrait placeholders (5 columns x 4 rows, or 4x3 for tighter), each circle 80-100px diameter with 2px thin gold #D4AF37 border. Use diverse adult faces (ages 45-70 for the brand target audience), smiling, varied ethnicities, varied hair colors, photorealistic portrait style, natural soft lighting, slightly muted color grading to unify the grid aesthetically
 - Right 45% width vertical stack:
   - Giant number "{COMMUNITY_NUMBER}" in gold #D4AF37 or deep green #064E3B ultra-bold condensed sans-serif (Anton / Bebas Neue), occupying 30% of image height
-  - Label below: "{COMMUNITY_LABEL}" (ex: "ALUNOS ATIVOS", "MEMBROS DOURAVITA") in {HEADLINE_COLOR} Inter Bold uppercase letter-spacing wide
+  - Label below: "{COMMUNITY_LABEL}" (ex: "ALUNOS ATIVOS", "MEMBROS DA COMUNIDADE") in {HEADLINE_COLOR} Inter Bold uppercase letter-spacing wide
   - Below label: 3 benefit bullet points "{BENEFIT_1}", "{BENEFIT_2}", "{BENEFIT_3}" each prefixed with a green #10B981 checkmark flat icon
 - Bottom 10%: centered CTA button "{CTA_TEXT}" in solid black #000000 with white bold text, rectangular rounded corners
 

@@ -114,7 +114,7 @@ COMPOSITION (horizontal layout):
 - Below the label: supporting sub-headline "{SUBHEADLINE}" in Inter Regular white at 75% opacity
 - Below sub-headline: small badge with check icon + text "{TRUST_MICRO}" (e.g., "Sem taxa, sem prazo") in Inter SemiBold
 - Bottom center: solid black (or gold metallic #D4AF37) rectangular CTA button with white/black uppercase bold text "{CTA_TEXT}", clean typography
-- Optional small footnote bottom-corner: "{PROGRAM_TERMS}" in tiny white text at 60% opacity (e.g., "Válido para clientes Douravita Rewards")
+- Optional small footnote bottom-corner: "{PROGRAM_TERMS}" in tiny white text at 60% opacity (e.g., "Válido para clientes do programa Rewards")
 
 STYLE:
 - Premium loyalty-program commercial design, positive and aspirational

@@ -113,7 +113,7 @@ COMPOSITION (horizontal authority layout):
   - Expert name "{EXPERT_NAME}" in serif bold #111827 (Playfair Display / EB Garamond), prominent size
   - Below name: credential line "{EXPERT_CREDENTIAL}" (ex: "CRM 12345 · Geriatra · 20 anos de prática") in dark gray #4B5563 Inter Medium letter-spacing
   - Below credential, a quote enclosed in typographic quotation marks: "{QUOTE_TEXT}" in serif italic or Inter Medium italic, 3-5 lines
-  - At bottom-right: small institutional logo mark "{INSTITUTION_LOGO}" (flat vector text "USP", "Harvard Medical", "Douravita Research", etc.) in muted gray
+  - At bottom-right: small institutional logo mark "{INSTITUTION_LOGO}" (flat vector text "USP", "Harvard Medical", "Mayo Clinic", etc.) in muted gray
 - Bottom 12%: CTA button "{CTA_TEXT}" in solid black #000000 with white bold text OR navy #1E3A8A with white, rectangular rounded corners, full-width or centered
 
 STYLE:

@@ -102,7 +102,7 @@ COMPOSITION (declarative belief layout):
 - Background: signature palette for the tribe — {TRIBE_BACKGROUND_COLOR} (e.g., deep black #0A0A0A for serious-fitness, navy #0F1B2D for biohackers, warm cream #F4EFE6 for longevity-55+, off-white with rose accent #FAF0F0 for premium-moms), with 2% texture typical of the tribe (grain for editorial, grid for biohacker, soft paper for longevity)
 - Top 10%: opening element — an oversized quotation mark in a secondary color, or a tribe-specific small icon
 - Headline area (12-65%): declarative belief "{BELIEF_HEADLINE}" in heavy typography (sans-serif bold or display serif depending on tribe), partial caps, 2-4 lines, color with strong contrast, one key word "{KEY_AFFIRMATION}" in tribe-highlight color {HIGHLIGHT_COLOR}
-- Below headline (65-75%): attribution line "{ATTRIBUTION}" (e.g., "— quem treina sério sabe", "— Douravita, feito pra isso") in smaller italic or light weight
+- Below headline (65-75%): attribution line "{ATTRIBUTION}" (e.g., "— quem treina sério sabe", "— {BRAND_NAME}, feito pra isso") in smaller italic or light weight
 - Side or corner (75-85%): small photorealistic product thumbnail {PRODUCT_HERO_VISUAL} — intentionally not the star, just present
 - Bottom (85-92%): discreet CTA "{CTA_TEXT}" (e.g., "Acessar"), low-profile link style or thin-outlined button
 - Bottom (92-98%): tribe microcopy "{TRIBE_MICROCOPY}" (e.g., "Pra quem leva longevidade a sério")
