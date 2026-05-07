@@ -10,6 +10,7 @@ the body describes the visual DNA in prose. Both are needed downstream:
 
 from __future__ import annotations
 
+import re
 import types
 from dataclasses import dataclass
 from pathlib import Path
@@ -26,11 +27,23 @@ class FormatParseError(ValueError):
     """Raised when the .md file exists but lacks valid YAML frontmatter."""
 
 
+# The opening fence ```nano-banana-template ... closing fence ``` delimits the
+# operational template block prompt_builder substitutes against. Phase 8.7-01
+# refactor (Plan 08.7-01) tagged the first base block in every format file with
+# this marker so Format.template can be extracted without dragging human docs
+# or brand-specific examples into the model prompt (RC-2 of PROMPT-BUILDER-RC).
+_TEMPLATE_RE = re.compile(
+    r"^```nano-banana-template[ \t]*\n(.*?)\n```[ \t]*$",
+    re.MULTILINE | re.DOTALL,
+)
+
+
 @dataclass(frozen=True)
 class Format:
     id: str
     frontmatter: Mapping[str, Any]   # read-only view
     body_md: str
+    template: str                    # contents of ```nano-banana-template block
     source_path: Path
 
     def recommended_aspect_ratio(self) -> str:
@@ -82,9 +95,18 @@ def load_format(format_id: str, *, formats_dir: Path) -> Format:
     if "template_version" in fm:
         fm["template_version"] = str(fm["template_version"])
     canonical_id = fm.get("id") or format_id
+    body_clean = body_md.lstrip("\n")
+    match = _TEMPLATE_RE.search(body_clean)
+    if not match:
+        raise FormatParseError(
+            f"{src}: missing required code fence ```nano-banana-template ... ``` "
+            f"(prompt_builder requires explicit template marker — see Phase 8.7 RC-2)"
+        )
+    template = match.group(1).strip()
     return Format(
         id=canonical_id,
         frontmatter=types.MappingProxyType(fm),
-        body_md=body_md.lstrip("\n"),
+        body_md=body_clean,
+        template=template,
         source_path=src,
     )
