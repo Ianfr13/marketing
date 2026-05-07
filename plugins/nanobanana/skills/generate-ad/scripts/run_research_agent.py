@@ -58,7 +58,9 @@ if str(SKILL_DIR) not in sys.path:
 import yaml  # noqa: E402
 
 from lib.atomic import atomic_write_text  # noqa: E402
+from lib.conventions import now_iso  # noqa: E402
 from lib.logger import log_event  # noqa: E402
+from lib.pipeline_state import PipelineState  # noqa: E402
 from lib.research_cache import (  # noqa: E402
     CacheUnsafe,
     RESEARCH_GLOBAL_DIR,
@@ -270,6 +272,31 @@ def _saved_briefing_path(ws: Path) -> Path:
     return ws / "research" / ".partial" / "briefing.json"
 
 
+def _resolve_trace_id_default(ws: Path) -> str:
+    """Derive the default trace_id from pipeline_state.trace_id_root.
+
+    Plan 05.1-03 (WIRING_GAP-7): when --trace-id is not passed, this
+    function derives it from the workspace's `pipeline_state.trace_id_root`
+    with a `-research` suffix (so design/build/run/validate can chain
+    similar suffixes later).
+
+    Returns the legacy literal `"research-orchestrator"` if
+    pipeline_state.json is missing, corrupted, or doesn't carry a
+    `trace_id_root` field. Failures are swallowed — the function never
+    raises; the caller decides how to surface the degraded state via
+    audit events.
+    """
+    legacy = "research-orchestrator"
+    try:
+        state = PipelineState.read(ws).data
+    except Exception:  # noqa: BLE001 — corrupt/missing state must not crash
+        return legacy
+    root = state.get("trace_id_root")
+    if not isinstance(root, str) or not root:
+        return legacy
+    return f"{root}-research"
+
+
 # ---------------------------------------------------------------------------
 # Public main
 # ---------------------------------------------------------------------------
@@ -301,10 +328,32 @@ def main(
         help="day part of workspace path (defaults to today UTC)",
     )
     parser.add_argument(
-        "--trace-id", default="research-orchestrator",
-        help="trace_id propagated into jsonl events",
+        "--trace-id", default=None,
+        help=(
+            "trace_id propagated into jsonl events; defaults to "
+            "<pipeline_state.trace_id_root>-research, falling back to "
+            "'research-orchestrator' if pipeline_state.json is unreadable"
+        ),
     )
     args = parser.parse_args(argv)
+
+    # Plan 05.1-03 (WIRING_GAP-7): resolve --trace-id default from
+    # pipeline_state.trace_id_root with safe fallback.
+    if args.trace_id is None:
+        args.trace_id = _resolve_trace_id_default(args.workspace)
+        if args.trace_id == "research-orchestrator":
+            # Best-effort observability — only emit if the workspace exists.
+            # In _run_bootstrap pre-write the workspace dir might not yet
+            # exist, so silence-on-error.
+            try:
+                log_event(
+                    args.workspace, phase="research",
+                    event="trace_id_default_fallback",
+                    trace_id=args.trace_id,
+                    reason="pipeline_state_unreadable",
+                )
+            except Exception:  # noqa: BLE001
+                pass
 
     if args.mode == "bootstrap":
         return _run_bootstrap(args)
