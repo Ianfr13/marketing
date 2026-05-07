@@ -72,6 +72,8 @@ from lib.external_guard import SyncExternalGuard  # noqa: E402
 from lib.logger import log_event  # noqa: E402
 from lib.pipeline_state import PipelineState  # noqa: E402
 from lib.prompt_safety import wrap_untrusted  # noqa: E402
+# Phase 8.3 closure: trace_id propagation via lib.trace_id.resolve_default — WIRING_GAP-7.
+from lib.trace_id import _LEGACY_FALLBACK, resolve_default  # noqa: E402
 from scripts.generate_format_schemas import parse_format  # noqa: E402
 
 # ---------------------------------------------------------------------------
@@ -958,10 +960,32 @@ def main(argv: list[str] | None = None,
              "<ws>/design_bank/design_briefing.yaml)",
     )
     parser.add_argument(
-        "--trace-id", default="design-orchestrator",
-        help="trace_id propagated into jsonl events",
+        "--trace-id", default=None,
+        help=(
+            "trace_id propagated into jsonl events; defaults to "
+            "<pipeline_state.trace_id_root>-design"
+        ),
     )
     args = parser.parse_args(argv)
+
+    # Plan 08.3-02 (WIRING_GAP-7): resolve --trace-id default via the shared
+    # lib.trace_id.resolve_default helper. Audit event only when the workspace
+    # already exists (log_event would otherwise mkdir(parents=True) it).
+    if args.trace_id is None:
+        args.trace_id = resolve_default(args.workspace, "design")
+        if (
+            args.trace_id == _LEGACY_FALLBACK["design"]
+            and args.workspace.exists()
+        ):
+            try:
+                log_event(
+                    args.workspace, phase="design_build",
+                    event="trace_id_default_fallback",
+                    trace_id=args.trace_id,
+                    reason="pipeline_state_unreadable",
+                )
+            except Exception:  # noqa: BLE001
+                pass
 
     try:
         if args.mode == "bootstrap":

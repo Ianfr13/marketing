@@ -78,6 +78,8 @@ import yaml  # noqa: E402
 
 from lib.atomic import atomic_write_text  # noqa: E402
 from lib.conventions import assert_valid_relative_path, now_iso  # noqa: E402
+# Phase 8.3 closure: trace_id propagation via lib.trace_id.resolve_default — WIRING_GAP-7.
+from lib.trace_id import _LEGACY_FALLBACK, resolve_default  # noqa: E402
 from lib.errors import ConventionViolation  # noqa: E402
 from lib.logger import log_event  # noqa: E402
 from lib.pipeline_state import PipelineState  # noqa: E402
@@ -836,10 +838,35 @@ def main(argv: list[str] | None = None,
         help="campaign workspace path (<root>/<day>/<slug>/)",
     )
     parser.add_argument(
-        "--trace-id", default="copy-orchestrator",
-        help="trace_id propagated into jsonl events",
+        "--trace-id", default=None,
+        help=(
+            "trace_id propagated into jsonl events; defaults to "
+            "<pipeline_state.trace_id_root>-copy"
+        ),
     )
     args = parser.parse_args(argv)
+
+    # Plan 08.3-02 (WIRING_GAP-7): resolve --trace-id default via the shared
+    # lib.trace_id.resolve_default helper. Legacy literal fallback emits an
+    # audit event so degraded observability is visible. The audit event is
+    # ONLY emitted when the workspace dir already exists — log_event would
+    # otherwise mkdir(parents=True) it, masking a missing-workspace exit
+    # downstream.
+    if args.trace_id is None:
+        args.trace_id = resolve_default(args.workspace, "copy")
+        if (
+            args.trace_id == _LEGACY_FALLBACK["copy"]
+            and args.workspace.exists()
+        ):
+            try:
+                log_event(
+                    args.workspace, phase="copy_build",
+                    event="trace_id_default_fallback",
+                    trace_id=args.trace_id,
+                    reason="pipeline_state_unreadable",
+                )
+            except Exception:  # noqa: BLE001
+                pass
 
     try:
         if args.mode == "bootstrap":

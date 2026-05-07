@@ -58,6 +58,8 @@ from lib.conventions import now_iso  # noqa: E402
 from lib.iniciar import IniciarInput, expand_matriz, render_context_md  # noqa: E402
 from lib.logger import log_event  # noqa: E402
 from lib.pipeline_state import PipelineState  # noqa: E402
+# Phase 8.3 closure: trace_id propagation via lib.trace_id.resolve_default — WIRING_GAP-7.
+from lib.trace_id import _LEGACY_FALLBACK, resolve_default  # noqa: E402
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -130,8 +132,9 @@ def _build_parser() -> argparse.ArgumentParser:
                    help="relative path to design_bank.yaml; default: design_bank.yaml")
     p.add_argument("--verify-evidence", action="store_true",
                    help="forward to validate_spec.py: enable C20 evidence-link verification (D-014)")
-    p.add_argument("--trace-id", default="iniciar-orchestrator",
-                   help="trace_id for log_event entries (default: 'iniciar-orchestrator')")
+    p.add_argument("--trace-id", default=None,
+                   help="trace_id propagated into jsonl events; defaults to "
+                        "<pipeline_state.trace_id_root>-iniciar")
     return p
 
 
@@ -361,6 +364,27 @@ def main(argv: list[str] | None = None) -> int:
     args = _build_parser().parse_args(argv)
 
     ws: Path = args.workspace
+
+    # Plan 08.3-02 (WIRING_GAP-7): resolve --trace-id default via the shared
+    # lib.trace_id.resolve_default helper. The audit event is ONLY emitted
+    # when the workspace dir already exists — log_event would otherwise
+    # mkdir(parents=True) it, masking a missing-workspace EXIT_MISSING below.
+    if args.trace_id is None:
+        args.trace_id = resolve_default(ws, "iniciar")
+        if (
+            args.trace_id == _LEGACY_FALLBACK["iniciar"]
+            and ws.exists()
+        ):
+            try:
+                log_event(
+                    ws, phase="foundation",
+                    event="trace_id_default_fallback",
+                    trace_id=args.trace_id,
+                    reason="pipeline_state_unreadable",
+                )
+            except Exception:  # noqa: BLE001
+                pass
+
     if not ws.exists() or not (ws / "pipeline_state.json").exists():
         print(
             f"missing workspace or pipeline_state.json: {ws}",
