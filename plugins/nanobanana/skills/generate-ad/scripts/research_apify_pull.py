@@ -78,6 +78,7 @@ from research_voice import (  # noqa: E402
     EXIT_OK,
     EXIT_RUNTIME,
     _normalize_quote,
+    filter_pt_quotes,
 )
 from classify_quotes import DEFAULT_GUARD_CONFIG  # noqa: E402
 
@@ -167,6 +168,7 @@ def pull_dataset(
             "canal": canal,
             "actor": actor_id,
             "n_brutos": 0,
+            "n_quotes_removidas_idioma": 0,
             "n_aceitos": 0,
             "n_quotes_removidas_lgpd": 0,
             "cost_usd": "0.0000",
@@ -183,11 +185,12 @@ def pull_dataset(
                   removed=0, cost_usd="0.0000")
         return {"canal": canal, "n_kept": 0, "removed": 0, "cost": "0.0000"}
 
-    # Step 5 — normalize + PII strip.
+    # Step 5 — normalize + langdetect (Plan 08.5-03 BUG-7) + PII strip.
     normalized = [
         q for q in (_normalize_quote(canal, it) for it in items) if q is not None
     ]
-    kept, removed = scrub_quotes(normalized)
+    pt_kept, n_idioma_removed = filter_pt_quotes(normalized)
+    kept, removed = scrub_quotes(pt_kept)
     log_event(workspace, phase="research", event="pii_stripped",
               trace_id=trace_id, canal=canal, removed=removed, kept=len(kept))
 
@@ -207,6 +210,7 @@ def pull_dataset(
         "canal": canal,
         "actor": actor_id,
         "n_brutos": n_brutos,
+        "n_quotes_removidas_idioma": n_idioma_removed,
         "n_aceitos": len(kept),
         "n_quotes_removidas_lgpd": removed,
         "cost_usd": f"{cost:.4f}",

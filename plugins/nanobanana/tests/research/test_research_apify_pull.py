@@ -156,6 +156,8 @@ def test_payload_has_all_required_keys(mock_workspace):
     expected_keys = {
         "canal", "actor", "n_brutos", "n_aceitos",
         "n_quotes_removidas_lgpd", "cost_usd", "trace_id", "quotes",
+        # Plan 08.5-03 (BUG-7): pre-PII langdetect drop counter.
+        "n_quotes_removidas_idioma",
     }
     assert set(payload.keys()) == expected_keys, (
         f"missing/extra keys: {expected_keys ^ set(payload.keys())}"

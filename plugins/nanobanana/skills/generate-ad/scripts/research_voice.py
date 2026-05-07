@@ -73,6 +73,14 @@ from lib.logger import log_event  # noqa: E402
 from lib.pii_filter import scrub_quotes  # noqa: E402
 from lib.research_sources import ACTORS, RATE_USD_PER_UNIT, profundidade_volumes  # noqa: E402
 
+# Plan 08.5-03 (BUG-7): hoist langdetect upstream — single source of truth
+# is `classify_quotes.detect_pt_status` (PT_PT_HINTS + DetectorFactory.seed=0).
+# Importing it here lets `filter_pt_quotes` run BEFORE PII strip + Gemini
+# embedding, so non-PT (espanhol/inglês) items are dropped at the scrape
+# boundary instead of after a full embedding pass. classify_quotes still
+# runs detect_pt_status as defense-in-depth (mostly-PT input expected now).
+from classify_quotes import detect_pt_status  # noqa: E402
+
 # ---------------------------------------------------------------------------
 # Module-level constants (D5-12 / D5-04)
 # ---------------------------------------------------------------------------
@@ -193,6 +201,42 @@ def _normalize_quote(canal: str, raw: dict) -> Optional[dict]:
 
 
 # ---------------------------------------------------------------------------
+# Plan 08.5-03 (BUG-7): pre-PII language filter
+# ---------------------------------------------------------------------------
+
+
+def filter_pt_quotes(quotes: list[dict]) -> tuple[list[dict], int]:
+    """Drop non-PT quotes BEFORE PII strip + Gemini embedding.
+
+    Single-pass wrapper over `classify_quotes.detect_pt_status`:
+      - status == "pt" → keep. If `flag == "pt-pt-suspeito"`, mutate
+        `q["flag"]` so the downstream classify_quotes [7] idioma check still
+        observes it (CON-pt-br-only honored — PT-PT survivors flagged but
+        kept).
+      - status in {"non-pt", "unknown"} → drop, count.
+
+    Returns (kept_quotes, n_dropped). Pure — does not log; the calling
+    `run_apify_scrape` decides whether to emit `scrape_yielded_zero` based
+    on the post-PII count.
+
+    Cost note (BUG-7): items dropped here still cost Apify money — server-
+    side derivation is `RATE × len(items)` (raw count). What we save is
+    Gemini embedding cycles in classify_quotes downstream.
+    """
+    kept: list[dict] = []
+    n_dropped = 0
+    for q in quotes:
+        status, flag = detect_pt_status(q.get("texto", ""))
+        if status != "pt":
+            n_dropped += 1
+            continue
+        if flag:
+            q["flag"] = flag
+        kept.append(q)
+    return kept, n_dropped
+
+
+# ---------------------------------------------------------------------------
 # Per-channel scrape (called from the thread pool)
 # ---------------------------------------------------------------------------
 
@@ -259,8 +303,12 @@ def run_apify_scrape(
         q for q in (_normalize_quote(canal, it) for it in items) if q is not None
     ]
 
-    # PII strip BEFORE atomic_write (D5-11).
-    kept, removed = scrub_quotes(normalized)
+    # Plan 08.5-03 (BUG-7): langdetect BEFORE PII strip + Gemini embedding.
+    # Drops non-PT quotes early, saves ~25% Gemini tokens on mixed datasets.
+    pt_kept, n_idioma_removed = filter_pt_quotes(normalized)
+
+    # PII strip BEFORE atomic_write (D5-11) — only on PT-only survivors.
+    kept, removed = scrub_quotes(pt_kept)
     log_event(workspace, phase="research", event="pii_stripped",
               trace_id=trace_id, canal=canal, removed=removed, kept=len(kept))
 
@@ -318,11 +366,31 @@ def run_apify_scrape(
     guard.charge(provider="apify", amount_usd=cost,
                  phase="phase_1_research", trace_id=trace_id)
 
+    # Plan 08.5-03 (BUG-2): zero-result events surface silent scrape failures.
+    # Both are warnings (non-fatal) — the orchestrator merges logs and lets
+    # the operator see config drift instantly when an actor returns garbage.
+    if len(items) > 0 and len(kept) == 0:
+        log_event(
+            workspace, phase="research", event="scrape_yielded_zero",
+            trace_id=trace_id, canal=canal, n_brutos=len(items),
+            n_idioma_removed=n_idioma_removed, n_pii_removed=removed,
+            hint=("all quotes failed langdetect+PII; "
+                  "check actor input or query relevance"),
+        )
+    elif len(items) == 0 and run.get("status") == "SUCCEEDED":
+        log_event(
+            workspace, phase="research", event="scrape_empty_result",
+            trace_id=trace_id, canal=canal, run_id=run.get("id"),
+            hint=("actor returned zero items despite SUCCEEDED status; "
+                  "verify actor_input shape (subreddits, hashtags, etc.)"),
+        )
+
     out_path = workspace / "research" / "raw" / f"{canal}.json"
     payload = {
         "canal": canal,
         "actor": actor_id,
         "n_brutos": len(items),
+        "n_quotes_removidas_idioma": n_idioma_removed,
         "n_aceitos": len(kept),
         "n_quotes_removidas_lgpd": removed,
         "cost_usd": f"{cost:.4f}",
