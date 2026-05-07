@@ -198,7 +198,13 @@ Plans:
   4. `scripts/run_research_agent.py` finalize marca `pipeline_state.phases.phase_1_research.status = "completed"` na transação
   5. `scripts/run_research_agent.py` default --trace-id deriva de `pipeline_state.trace_id_root` quando não passado explicitamente
   6. Suite pytest sem regressões; full suite (~1373) continua verde
-**Plans**: TBD
+**Plans**: 5 plans
+Plans:
+- [ ] 05.1-01-PLAN.md — lib/pii_filter.py BL-01 fix (regex hardening + regression tests)
+- [ ] 05.1-02-PLAN.md — lib/research_sources.py + scripts/research_voice.py BL-02 fix (server-side cost derivation)
+- [ ] 05.1-03-PLAN.md — scripts/run_research_agent.py status transition + trace_id_root-derived default
+- [ ] 05.1-04-PLAN.md — 05-REVIEW-FIX.md authoring (cumulative cross-ref of all 15 findings)
+- [ ] 05.1-05-PLAN.md — 05-VERIFICATION.md authoring (status: passed, 6/6 criteria, full suite evidence)
 
 ### Phase 8.1: `iniciar` subcommand + context.md schema + matriz wiring (INSERTED 2026-05-07)
 **Goal**: Operator roda `/generate-ad iniciar "<slug>"` e termina com `context.md` + matriz_teste validados, com `phase_2_briefing` E `phase_3_matriz` marcados completed. `validate_spec.py` aplica C1–C22. `build_copy.py` lê `context.md`/matriz_teste e expande as células confirmadas pelo humano (não só `briefing-suggestions.yaml`).
@@ -270,7 +276,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 5.1 → 6 → 7 �
 | 6. copy-writer subagent | 0/TBD | Not started | - |
 | 7. design-writer subagent | 11/11 | Complete | 2026-04-30 |
 | 8. End-to-end orchestration | 3/3 | Complete | 2026-04-30 |
-| 5.1. voice-researcher closure (INSERTED 2026-05-07) | 0/TBD | Not started | - |
+| 5.1. voice-researcher closure (INSERTED 2026-05-07) | 0/5 | Not started | - |
 | 8.1. iniciar + context.md schema (INSERTED 2026-05-07) | 0/TBD | Not started | - |
 | 8.2. validar + gerar + image validation (INSERTED 2026-05-07) | 0/TBD | Not started | - |
 | 8.3. trace_id propagation (INSERTED 2026-05-07) | 0/TBD | Not started | - |
