@@ -4,12 +4,12 @@ copy_bank_ref: copy_bank.minimal.yaml
 design_bank_ref: design_bank.minimal.yaml
 criativos:
   - id: F121-v1
-    formato: C57
+    formato: F121
     aspect_ratio: "4:5"
     copy_id: COPY_001
     design_id: DESIGN_001
   - id: F122-v1
-    formato: C51
+    formato: F121
     aspect_ratio: "4:5"
     copy_id: COPY_002
     design_id: DESIGN_002
