@@ -30,6 +30,7 @@ restam para esta milestone.
 - [x] **Phase 8.2: `validar` + `gerar` wiring + image validation** (INSERTED — gap closure 2026-05-07) - Implement `scripts/validate_image.py` canonical messages, `scripts/validate_banks.py` cross-bank validar, `run_tasks.py` finalize, SKILL.md + E2E regression — LANDED 2026-05-07 (suite 1480, +28 tests across 5 plans)
 - [x] **Phase 8.3: cross-phase trace_id propagation** (INSERTED — gap closure 2026-05-07) - Default orchestrator scripts' `--trace-id` to `pipeline_state.trace_id_root`; E2E grep test walks single trace_id research → copy → design → build → generate → validate — LANDED 2026-05-07 (suite 1508, +28 tests across 3 plans)
 - [x] **Phase 8.4: embedding model migration** (INSERTED — Phase 9 prep 2026-05-07) - Migrate hardcoded `gemini-embedding-004` (descontinuado pela Google) → `gemini-embedding-001` em libs, schemas, agent prompts e tests; smoke-test contra API real — LANDED 2026-05-07 (suite 1509, +1 test, real API confirmed 3072-dim)
+- [ ] **Phase 8.5: pesquisar robustness + topic-relevance gate** (INSERTED — Phase 9 prep 2026-05-07) - Fix 15 issues from PESQUISAR-GAPS.md (G1-G8 + BUG-1..7): actor IDs corretos + actor_input schema lockado por canal + ingest-from-dataset CLI + pre-PII language filter + topic-relevance gate via embeddings + bucket_floor_mode flag + cost retroactive registration
 - [ ] **Phase 9: End-to-end validation** - Execute success metric: 1 campanha (ômega-3) × 50 conceitos × 4 placements = 200 PNGs validados, custo dentro do hard cap
 
 ## Phase Details
@@ -278,6 +279,22 @@ Plans:
   6. Smoke-test real: `python -c "from google import genai; client=genai.Client(api_key=os.environ['GEMINI_API_KEY']); r=client.models.embed_content(model='gemini-embedding-001', contents='test'); print(len(r.embeddings[0].values))"` retorna `3072`
 **Plans**: 1 plan
   - [x] 08.4-01-PLAN.md — Bulk-replace embedding-004 across 23 files, verify suite green, add real-API smoke test
+
+### Phase 8.5: pesquisar robustness + topic-relevance gate (INSERTED 2026-05-07)
+**Goal**: `pesquisar` deixa de gerar lixo. Actors corretos com input schema lockado por canal (subreddits, language filter, hashtags, brand whitelists). Topic-relevance gate via embeddings descarta quotes off-topic (Reddit r/Lima_Peru, r/CannedSardines etc.). Ingest CLI permite trazer datasets Apify externos pra workspace quando agent vai off-piste. Phase 9 fica acionável.
+**Depends on**: Phase 8.4
+**Requirements**: REQ-research-agent (formaliza)
+**Gap Closure**: descoberto durante Phase 9 dry-run real — agent rodou Apify com query genérica, retornou 28/31 (90%) items off-topic. Documentado em `.planning/PESQUISAR-GAPS.md` (15 issues: G1-G8 + BUG-1..7).
+**Success Criteria** (what must be TRUE):
+  1. `lib/research_sources.py.ACTORS` tem IDs reais validados via smoke-test (BUG-1: reddit, reclame_aqui, youtube, tiktok, mercado_livre, amazon)
+  2. `research-config.yaml` ou `lib/research_sources.py` tem `actor_input` schema por canal: reddit (subreddits + searchLanguage:pt + minScore + maxItems), youtube (searchQueries em PT-BR + language:pt), tiktok (hashtags), reclame_aqui (companies whitelist) — closes G8 + BUG-1
+  3. Novo `scripts/research_apify_pull.py --dataset-id <id> --canal <canal> --workspace <ws>` materializa um Apify dataset existente em `<ws>/research/raw/<canal>.json` no formato esperado, aplica PII strip, registra cost via `external_guard.charge` retroativamente — closes G1, G6, BUG-3
+  4. Pre-PII langdetect: drops PT-PT/EN/ES quotes ANTES de chamar PII filter (BUG-7)
+  5. Topic-relevance gate em `validate_research_external.py` (ou novo `lib/relevance.py`): cosine vs centróide do nicho ≥ 0.50; se >40% das quotes ficam abaixo, hard-fail com `topic_drift_too_high` — closes G8 + BUG-6
+  6. `bucket_floor_mode: strict | proportional | off` em `briefing.json`; `proportional` escala floors com `min(volume_scraped/target_total, 1.0)` — closes BUG-5
+  7. BUG-2 fix: `research_voice.py` zero-result com `n_brutos > 0 AND n_kept == 0` emite warning event `scrape_yielded_zero`; `n_brutos == 0 AND status == SUCCEEDED` emite `scrape_empty_result`
+  8. Integration test simulando "actor not found" recovery via dataset ingest; topic drift detection test; full suite verde sem regressões
+**Plans**: TBD
 
 ### Phase 9: End-to-end validation
 **Goal**: Validar a métrica de sucesso v1 com uma campanha real: 1 campanha (ômega-3, primeira a usar v2 — D-013/D-048) × 50 conceitos × 4 placements = 200 PNGs validados, executada do zero (research → spec → copy → design → validar → gerar) sem intervenção manual fora dos human gates legítimos.
