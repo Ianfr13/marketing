@@ -29,7 +29,7 @@ restam para esta milestone.
 - [x] **Phase 8.1: `iniciar` subcommand + context.md schema + matriz wiring** (INSERTED — gap closure 2026-05-07) - Implement `scripts/validate_spec.py` + `iniciar` executable producing `context.md` + matriz_teste; advance `phase_2_briefing` + `phase_3_matriz`; rethread `context.md` into `build_copy`
 - [x] **Phase 8.2: `validar` + `gerar` wiring + image validation** (INSERTED — gap closure 2026-05-07) - Implement `scripts/validate_image.py` canonical messages, `scripts/validate_banks.py` cross-bank validar, `run_tasks.py` finalize, SKILL.md + E2E regression — LANDED 2026-05-07 (suite 1480, +28 tests across 5 plans)
 - [x] **Phase 8.3: cross-phase trace_id propagation** (INSERTED — gap closure 2026-05-07) - Default orchestrator scripts' `--trace-id` to `pipeline_state.trace_id_root`; E2E grep test walks single trace_id research → copy → design → build → generate → validate — LANDED 2026-05-07 (suite 1508, +28 tests across 3 plans)
-- [ ] **Phase 8.4: embedding model migration** (INSERTED — Phase 9 prep 2026-05-07) - Migrate hardcoded `gemini-embedding-004` (descontinuado pela Google) → `gemini-embedding-001` em libs, schemas, agent prompts e tests; smoke-test contra API real
+- [x] **Phase 8.4: embedding model migration** (INSERTED — Phase 9 prep 2026-05-07) - Migrate hardcoded `gemini-embedding-004` (descontinuado pela Google) → `gemini-embedding-001` em libs, schemas, agent prompts e tests; smoke-test contra API real — LANDED 2026-05-07 (suite 1509, +1 test, real API confirmed 3072-dim)
 - [ ] **Phase 9: End-to-end validation** - Execute success metric: 1 campanha (ômega-3) × 50 conceitos × 4 placements = 200 PNGs validados, custo dentro do hard cap
 
 ## Phase Details
