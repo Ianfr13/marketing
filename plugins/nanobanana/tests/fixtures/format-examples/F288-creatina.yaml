@@ -1,0 +1,14 @@
+PRODUCT_NAME: Douracard PIX
+PRODUCT_STYLE: fintech-vibrante
+PRODUCT_CATEGORY: conta-digital-pix
+HEADLINE: "PIX em 3 segundos.\nSem taxa. Sem limite."
+TRANSFER_TIME: "3 segundos"
+AMOUNT: "150,00"
+RECIPIENT_NAME: "Maria S."
+BENEFIT_1: "Ilimitado, 24/7"
+BENEFIT_2: "Grátis — sempre"
+TONE: velocidade-confianca
+LANGUAGE: Portuguese (Brazil)
+CTA_TEXT: "Abrir Conta"
+COMPLIANCE_LINE: "PIX via BACEN. Disponível 24/7. Douracard — Instituição autorizada."
+ASPECT_RATIO: "4:5"

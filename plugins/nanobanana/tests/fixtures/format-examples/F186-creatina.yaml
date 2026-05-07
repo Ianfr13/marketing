@@ -1,0 +1,15 @@
+APP_NAME: Longevity Quest
+PRODUCT_CATEGORY: gamified-fitness
+PRODUCT_STYLE: modern-gaming
+PROGRESS_LABEL: "VOCÊ PAROU NO NÍVEL"
+LEVEL_NUMBER: "23"
+XP_CURRENT: "850"
+XP_NEXT: "1000"
+BADGE_COUNT: 3
+HEADLINE: "tá faltando pouco pro nível 24 — volta"
+CTA_TEXT: "CONTINUAR JORNADA"
+CTA_COLOR: "#D4AF37"
+AVATAR_DESC: "mature 55+ warrior silhouette with golden armor"
+TONE: motivational
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "9:16"

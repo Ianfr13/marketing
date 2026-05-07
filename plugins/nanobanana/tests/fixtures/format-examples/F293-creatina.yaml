@@ -1,0 +1,23 @@
+FIRM_NAME: Douravita Wealth (parceria)
+PRODUCT_STYLE: editorial-financeiro
+PRODUCT_CATEGORY: carteira-recomendada
+HEADLINE: "Sua carteira,\ndiversificada."
+SUBHEADLINE: "Alocação sugerida para perfil moderado, revisada trimestralmente pelo time."
+PORTFOLIO_LABEL: "Moderado"
+ALLOC_1_LABEL: "Renda Fixa"
+ALLOC_1_PERCENT: "40"
+ALLOC_2_LABEL: "Ações BR"
+ALLOC_2_PERCENT: "25"
+ALLOC_3_LABEL: "Multimercado"
+ALLOC_3_PERCENT: "15"
+ALLOC_4_LABEL: "Internacional"
+ALLOC_4_PERCENT: "10"
+ALLOC_5_LABEL: "Cripto"
+ALLOC_5_PERCENT: "5"
+ALLOC_6_LABEL: "Caixa"
+ALLOC_6_PERCENT: "5"
+TONE: autoridade-editorial
+LANGUAGE: Portuguese (Brazil)
+CTA_TEXT: "Falar com Assessor"
+DISCLAIMER_LINE: "*Alocação sugestiva. Rent. passada não garante futura. Consulte assessor CVM."
+ASPECT_RATIO: "4:5"

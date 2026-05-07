@@ -1,0 +1,22 @@
+BRAND_NAME: DOURAVITA
+OCCASION_LABEL: Dia das Mães
+OCCASION_TAGLINE: "Para quem cuidou a vida toda — agora é a sua vez"
+VOUCHER_VALUE: "R$ 250"
+VALIDITY_TEXT: "Validade 12 meses"
+PRIMARY_BG_HEX: "#EC4899"
+SECONDARY_BG_HEX: "#F97316"
+FESTIVE_PARTICLE_DESCRIPTION: "soft rose petals drifting"
+TAGLINE_COLOR_HEX: "#FFFFFF"
+FEATURE_1: "Envio por email em minutos"
+FEATURE_2: "Válido para qualquer produto Douravita"
+FEATURE_3: "Ela escolhe o que faz mais sentido"
+CTA_COLOR: "#1A1A2E"
+CTA_TEXT_COLOR: "#FFFFFF"
+CTA_TEXT: "PRESENTEAR MINHA MÃE"
+LEGAL_MICROCOPY: "Validade 12 meses. Envio instantâneo por email."
+MICROCOPY_COLOR: "#FEF3C7"
+PRODUCT_CATEGORY: gift-card
+PRODUCT_STYLE: festive-premium
+TONE: warm-festive
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"

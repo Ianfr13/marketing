@@ -1,0 +1,23 @@
+RESULTS_TOPIC: Prints reais de clientes 55+ da Douravita
+COVER_HEADLINE: "5 PRINTS QUE CHEGARAM ESSA SEMANA"
+COVER_SUBHEADLINE: "Sem edição, sem filtro. Só o que a Carla mandou."
+TOTAL_SLIDES: "7"
+TOTAL_STEPS: "5"
+BRAND_NAME: Douravita
+PRODUCT_CATEGORY: health-supplement
+PRODUCT_STYLE: premium
+TONE: prova-autoridade
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"
+CTA_HEADLINE: "QUE TAL O SEU PRINT SER O PRÓXIMO?"
+CTA_TEXT: "QUERO MEU POTE"
+BIG_NUMBER: "12.000"
+BIG_NUMBER_CAPTION: "brasileiros 55+ já compraram"
+SOCIAL_PROOF_LINE: "83% recompram no 2º mês — auditável no site"
+
+slides:
+  - { n: 2, type: "WhatsApp", quote: "O OMBRO VOLTOU AOS 63", body: "Só passando pra agradecer. Depois de 2 meses acordei sem dor no ombro pela primeira vez em 5 anos.", author: "Carla M.***", ts: "12 abr 2026" }
+  - { n: 3, type: "Instagram DM", quote: "ACORDA SEM DOR", body: "Gente do céu, tô dormindo 7h e acordando sem aquela dor lombar que me seguia desde 2019.", author: "José R.***", ts: "09 abr 2026" }
+  - { n: 4, type: "order dashboard", quote: "83% RECOMPRARAM NO 2º MÊS", body: "Dashboard de recompra do mês de março — métrica interna auditável.", author: "Douravita dash", ts: "01 abr 2026" }
+  - { n: 5, type: "Instagram comment", quote: "NÃO ESPERAVA ESSE RESULTADO", body: "Comprei cético. Tô no terceiro mês e subi 6kg no supino. Aos 57.", author: "Paulo T.***", ts: "06 abr 2026" }
+  - { n: 6, type: "email thread", quote: "E VIROU FÃ", body: "Abri ticket reclamando do atraso no frete. Saí com o pote e um carinho tão grande que virei fã.", author: "Dona Vera***", ts: "15 abr 2026" }

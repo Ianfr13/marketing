@@ -1,0 +1,33 @@
+PRODUCT_NAME: Creatina Douravita 300g
+BRAND_NAME: DOURAVITA
+PRODUCT_CATEGORY: health-supplement
+PRODUCT_STYLE: editorial
+TONE: educacional
+LANGUAGE: Portuguese (Brazil)
+HOOK_HEADLINE: "COMO TOMAR CREATINA CORRETAMENTE"
+HOOK_SUBTEXT: "o guia de 5 passos validado por nutricionistas"
+TOTAL_SLIDES: 7
+slides:
+  - step: 1
+    STEP_TITLE: "DOSE CERTA"
+    STEP_BODY: "5g por dia, todos os dias — sem ciclar nem saturar."
+    STEP_VISUAL: "dosador com pó branco sobre bancada de mármore claro"
+  - step: 2
+    STEP_TITLE: "HORARIO NAO IMPORTA"
+    STEP_BODY: "Manhã, pré-treino, noite — o que importa é a consistência diária."
+    STEP_VISUAL: "relógio de pulso minimalista sobre a mesa"
+  - step: 3
+    STEP_TITLE: "COM AGUA OU SUCO"
+    STEP_BODY: "Qualquer líquido serve. Evite álcool no mesmo copo."
+    STEP_VISUAL: "copo de vidro com água gelada"
+  - step: 4
+    STEP_TITLE: "NAO PRECISA SATURAR"
+    STEP_BODY: "Dose única diária chega ao mesmo resultado em 30 dias."
+    STEP_VISUAL: "calendário com X nos primeiros 30 dias"
+  - step: 5
+    STEP_TITLE: "PUREZA IMPORTA"
+    STEP_BODY: "Creatina monohidratada com laudo de pureza — o resto é marketing."
+    STEP_VISUAL: "pote preto fosco da Creatina Douravita 300g, rótulo dourado"
+RECAP_HEADLINE: "RESUMO DOS 5 PASSOS"
+CTA_TEXT: "QUERO A MINHA"
+ASPECT_RATIO: "4:5"

@@ -1,0 +1,31 @@
+BRAND_NAME: DOURAVITA
+TOPIC: "longevidade depois dos 55"
+TOTAL_QUOTES: 6
+HOOK_HEADLINE: "6 frases sobre envelhecer que deviam ensinar na escola"
+HOOK_TEASER: "SALVE PRA RELER DEPOIS"
+LANGUAGE: Portuguese (Brazil)
+quotes:
+  - n: 1
+    QUOTE_TEXT: "depois dos 55, massa muscular vale mais que dinheiro guardado"
+    QUOTE_AUTHOR: "DR PETER ATTIA"
+    QUOTE_ROLE: "medico longevidade, autor Outlive"
+  - n: 2
+    QUOTE_TEXT: "a sarcopenia e a epidemia silenciosa do brasileiro 55+"
+    QUOTE_AUTHOR: "DRA GABRIELA ANDRADE"
+    QUOTE_ROLE: "geriatra Einstein"
+  - n: 3
+    QUOTE_TEXT: "forca de preensao aos 60 prediz melhor tempo de vida que colesterol"
+    QUOTE_AUTHOR: "ESTUDO PROSPECT-URBAN"
+    QUOTE_ROLE: "coorte 139 mil idosos, Lancet 2015"
+  - n: 4
+    QUOTE_TEXT: "voce nao envelhece — voce perde musculo e chama de envelhecer"
+    QUOTE_AUTHOR: "DR GABRIEL LIMA"
+    QUOTE_ROLE: "geriatra HCor"
+  - n: 5
+    QUOTE_TEXT: "creatina e talvez o suplemento mais subestimado da terceira idade"
+    QUOTE_AUTHOR: "DR JOSE RAWSON"
+    QUOTE_ROLE: "pesquisador Messiah, 30 anos de estudos"
+CLOSING_QUOTE: "nao da pra comprar o corpo de 40 anos. Mas da pra parar de perder o de hoje"
+CLOSING_AUTHOR: "IAN FRANCIO"
+CTA_TEXT: "CONHECER A DOURAVITA"
+ASPECT_RATIO: "4:5"

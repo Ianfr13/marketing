@@ -1,0 +1,19 @@
+PRODUCT_NAME: Curso Longevidade Douravita
+PRODUCT_LABEL: "DOURAVITA"
+COMPETITOR_LABEL: "FACULDADE"
+PRODUCT_CATEGORY: digital-course
+PRODUCT_STYLE: editorial
+HEADLINE: "POR QUE ESCOLHER DOURAVITA?"
+SUBHEADLINE: "Comparativo honesto em 5 critérios"
+CRITERIA_COUNT: "5"
+CRITERIA_LIST: |
+  1. Preço acessível (12x R$ 29 vs milhares por semestre)
+  2. Acesso vitalício às aulas
+  3. Suporte direto com especialistas
+  4. Conteúdo prático para 55+
+  5. Começa hoje — sem vestibular
+CTA_TEXT: "QUERO COMEÇAR"
+DISCLAIMER: "*comparação baseada em cursos públicos equivalentes"
+TONE: confident
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"

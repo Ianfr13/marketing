@@ -1,0 +1,15 @@
+PRODUCT_NAME: CDB Parceiro 130% CDI
+PRODUCT_HERO_VISUAL: premium purple credit card, matte finish with subtle metallic edge, tilted 10 degrees
+PRODUCT_STYLE: fintech-institucional
+PRODUCT_CATEGORY: CDB
+APY_VALUE: "130%"
+APY_UNIT: "do CDI"
+HEADLINE: "Rendimento real.\nLiquidez diária."
+COMPARISON_LINE: "Poupança rende 6,17% a.a. Você deixa dinheiro na mesa todo mês."
+BG_COLOR_HEX: "#6B3FA0"
+CTA_BG_HEX: "#00C27A"
+CTA_TEXT: "Abrir Conta"
+LEGAL_LINE: "CDI base mar/2026. FGC garante até R$ 250 mil por CPF/instituição."
+TONE: institucional-direto
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"

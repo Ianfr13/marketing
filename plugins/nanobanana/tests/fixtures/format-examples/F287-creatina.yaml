@@ -1,0 +1,16 @@
+PRODUCT_NAME: Conta Douracard
+PRODUCT_HERO_VISUAL: premium black credit card with subtle gold accent, tilted 8 degrees, matte finish
+PRODUCT_STYLE: fintech-clean
+PRODUCT_CATEGORY: conta-digital
+HEADLINE: "Conta gratuita.\nSem pegadinha."
+FEE_LABEL_1: "Anuidade do cartão"
+FEE_LABEL_2: "Saque em caixa 24h"
+FEE_LABEL_3: "Transferência TED"
+FEE_LABEL_4: "PIX ilimitado"
+FEE_LABEL_5: "Manutenção mensal"
+FEE_LABEL_6: "Cartão virtual"
+TONE: transparente-direto
+LANGUAGE: Portuguese (Brazil)
+CTA_TEXT: "Abrir Conta"
+DISCLAIMER_LINE: "*Tabela completa em douracard.com.br/tarifas"
+ASPECT_RATIO: "4:5"

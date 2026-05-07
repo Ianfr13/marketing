@@ -1,0 +1,16 @@
+PRODUCT_NAME: Douravita Macro
+PRODUCT_CATEGORY: nutrition-tracking-app
+PRODUCT_STYLE: modern-saas
+HEADLINE: "Foto do prato.\nMacros em 2 segundos."
+CALORIES_CONSUMED: "1.847"
+CALORIES_TARGET: "2.200"
+PROTEIN_G: "48"
+CARBS_G: "62"
+FAT_G: "18"
+FOOD_PLATE: "overhead shot of a brazilian lunch plate with grilled chicken breast, white rice, black beans and sautéed collard greens on a neutral ceramic plate"
+FEATURE_BADGE: "NOVO: IA NUTRICIONAL"
+TONE: tech-simples
+LANGUAGE: Portuguese (Brazil)
+CTA_TEXT: "BAIXAR GRÁTIS"
+ASPECT_RATIO: "4:5"
+DARK_MODE: false

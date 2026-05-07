@@ -1,0 +1,24 @@
+LIFESTYLE_TOPIC: Um dia com creatina Douravita aos 58
+CHARACTER_NAME: Carla
+CHARACTER_DESCRIPTION: "Brazilian woman 58, short gray hair, linen shirt, warm candid smile"
+BRAND_SHORT: "DOURAVITA"
+COVER_HEADLINE: "Um dia com creatina aos 58"
+COVER_SUBHEADLINE: "A rotina de quem descobriu que força é coisa de gente madura"
+TOTAL_SLIDES: "7"
+TOTAL_STEPS: "5"
+BRAND_NAME: Douravita
+PRODUCT_CATEGORY: health-supplement
+PRODUCT_STYLE: premium
+TONE: lifestyle-editorial
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"
+CTA_HEADLINE: "E SE HOJE FOSSE O SEU DIA?"
+CTA_TEXT: "COMEÇAR MEU POTE"
+SOCIAL_PROOF_LINE: "+12 mil brasileiros 55+ começaram a rotina"
+
+slides:
+  - { n: 2, time: "06h47", tag: "DESPERTAR", title: "5g antes do treino", cap: "Virou ritual. A xícara já tem a dose antes do despertador tocar." }
+  - { n: 3, time: "07h52", tag: "PÓS-TREINO", title: "O ombro respondeu", cap: "Três meses atrás eu não levantava o braço sem dor. Hoje levantei 8kg." }
+  - { n: 4, time: "11h15", tag: "HOME OFFICE", title: "Foco que não cai às 11h", cap: "Antes, era café em cima de café. Agora é só a dose da manhã segurando." }
+  - { n: 5, time: "16h30", tag: "CAMINHADA", title: "A volta pelo bairro", cap: "Três quilômetros sem sentar no banco do meio do caminho. Coisa nova." }
+  - { n: 6, time: "22h10", tag: "DORMIR BEM", title: "Acordei sem dor no joelho", cap: "É o detalhe que ninguém anuncia: o dia termina sem dor." }

@@ -1,0 +1,23 @@
+BUNDLE_NAME: Kit Longevidade Douravita
+CREW_COUNT: "3"
+PRODUCT_CATEGORY: health-supplement-bundle
+PRODUCT_STYLE: premium
+ROLE_1_NAME: "A FORÇA"
+ROLE_1_VISUAL_DESCRIPTION: muscular figure in 50s, deep red athletic wear, gold watch
+ROLE_1_POSE: arms crossed confident, chin slightly lifted
+ROLE_1_BENEFIT: "CREATINA 300g — força e memória"
+ROLE_2_NAME: "O FOCO"
+ROLE_2_VISUAL_DESCRIPTION: sharp focused figure in 50s, navy sweater, silver-framed glasses
+ROLE_2_POSE: hand on chin analytical, slight smile
+ROLE_2_BENEFIT: "MULTI 60 CAPS — energia 360"
+ROLE_3_NAME: "O SONO"
+ROLE_3_VISUAL_DESCRIPTION: serene figure in 50s, warm violet robe, calm posture
+ROLE_3_POSE: relaxed hands in pockets, half-closed peaceful eyes
+ROLE_3_BENEFIT: "MAG+ZN — sono profundo"
+ROLE_COLOR_NOTES: role 1 red accent, role 2 gold accent, role 3 violet accent
+HEADLINE: "SEU TIME DOURAVITA"
+SUPPORTING_TEXT: "3 SUPLEMENTOS · 1 PREÇO · R$ 229 (DE R$ 297)"
+CTA_TEXT: "MONTAR MEU TIME"
+TONE: heroic-premium
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"

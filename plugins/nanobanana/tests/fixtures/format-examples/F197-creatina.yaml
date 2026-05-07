@@ -1,0 +1,18 @@
+APP_NAME: Douravita Suplementos
+EVENT_NAME: "HALLOWEEN NA DOURAVITA"
+EVENT_PALETTE: halloween
+BG_TOP: "#581C87"
+BG_BOTTOM: "#0A0A0A"
+EVENT_ACCENT: "#F97316"
+EVENT_MOOD: spooky candlelight with orange rim light
+EVENT_FONT_STYLE: dripping gothic display
+DECOR_ICONS: small pumpkin bottom-left, spiderweb top-right, bat flying top-center
+HEADLINE: "CREATINA PRETO FOSCO\nEDIÇÃO HALLOWEEN"
+HERO_VISUAL_DESCRIPTION: matte-black jar of Douravita creatine with small witch hat accessory, surrounded by floating orange fog, pumpkin beside
+LIMITATION_LABEL: "SÓ ATÉ 31 DE OUTUBRO"
+CTA_TEXT: "PEGAR EDIÇÃO"
+TONE: spooky
+PRODUCT_STYLE: premium
+PRODUCT_CATEGORY: health-supplement
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"

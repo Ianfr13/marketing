@@ -1,0 +1,19 @@
+PRODUCT_NAME: App Douravita Lembrete
+HEADLINE: "Seu suplemento na hora certa,\nem 3 passos"
+STEP_1_ICON: phone with download arrow
+STEP_1_TITLE: "Baixe o app"
+STEP_1_DESC: "Grátis — App Store e Play Store"
+STEP_2_ICON: pill bottle with plus sign
+STEP_2_TITLE: "Cadastre seu suplemento"
+STEP_2_DESC: "Creatina, multi, colágeno — o que você usa"
+STEP_3_ICON: bell alarm with checkmark
+STEP_3_TITLE: "Receba o lembrete"
+STEP_3_DESC: "E marque como 'tomei' com 1 toque"
+BRAND_COLOR: "#1A1A2E"
+ACCENT_COLOR: "#E94560"
+CTA_TEXT: "BAIXAR GRÁTIS"
+TONE: friendly-professional
+PRODUCT_STYLE: minimalist
+PRODUCT_CATEGORY: app
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"

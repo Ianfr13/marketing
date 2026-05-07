@@ -1,0 +1,15 @@
+PRODUCT_NAME: Linha Glass Skin Douravita
+LAYOUT_MODE: step-grid
+LAYOUT_MODE_DESCRIPTION: 2x3 grid of 5 products numbered 01-05, each centered in its cell with a small label underneath
+NUMBER_OF_STEPS: "5"
+STEP_LABEL: "01 Colágeno · 02 Vitamina C · 03 Hialurônico · 04 Ceramidas · 05 FPS"
+HEADLINE: "Rotina Glass Skin\n55+"
+LINE_NAME: "Linha Glass Skin Douravita"
+DECORATIVE_CHARACTERS: "hangul 케이뷰티 (K-beauty)"
+BACKGROUND_COLOR: "#F5D6D0"
+PRODUCT_CATEGORY: beauty-skincare
+PRODUCT_STYLE: milky-pastel
+TONE: soft-ritual
+LANGUAGE: Portuguese (Brazil)
+CTA_TEXT: "Ver rotina completa"
+ASPECT_RATIO: "4:5"

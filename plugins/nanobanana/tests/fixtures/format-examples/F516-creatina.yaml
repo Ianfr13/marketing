@@ -1,0 +1,18 @@
+BENCHMARK_TOOL_NAME: Benchmark de Score de Longevidade Douravita
+HEADLINE: "Voce esta acima ou abaixo\nda media dos brasileiros 55+?"
+LOW_LABEL: "Abaixo da media"
+LOW_VALUE: "45"
+MID_LABEL: "Media (55+)"
+MID_VALUE: "71"
+TOP_LABEL: "Top 10%"
+TOP_VALUE: "89"
+YOU_LABEL: "Voce"
+CONTEXT_LINE: "Faça o teste em 2 minutos e descubra seu score"
+CTA_TEXT: "FAZER MEU BENCHMARK"
+MICROCOPY: "Baseado em 2.847 respostas / Estudo Douravita 2026"
+TONE: rational-competitive
+PRODUCT_CATEGORY: benchmark-tool
+PRODUCT_STYLE: data-viz-clean
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"
+PALETTE_VARIANT: white-clean

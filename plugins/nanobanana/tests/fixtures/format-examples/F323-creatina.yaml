@@ -1,0 +1,23 @@
+PRODUCT_NAME: Multivitamínico Douravita 60 cápsulas
+PRODUCT_HERO_VISUAL: dark amber glass bottle with matte white cap, gold foil label, 60 capsules size
+PRODUCT_CATEGORY: health-supplement
+PRODUCT_STYLE: premium
+WEATHER_CONTEXT: summer heatwave
+WEATHER_ICON_TEXT: "☀"
+WEATHER_DATA: 38°C HOJE EM SP
+PRIMARY_BG_HEX: "#FF6B35"
+SECONDARY_BG_HEX: "#FFD60A"
+ACCENT_HEX: "#FFFFFF"
+LIGHTING_DESCRIPTION: hard high-noon sunlight from above, warm golden hour tone, short sharp shadows
+SHADOW_ANGLE: "60"
+SHADOW_BLUR: "15"
+SHADOW_OPACITY: "40"
+HEADLINE: "CALOR DE 38°\nPEDE ENERGIA DE DENTRO"
+SEASONAL_BENEFIT: "VITAMINAS + MINERAIS\nPARA AGUENTAR O DIA"
+PRICE_LINE: "A partir de R$ 89"
+CTA_COLOR: "#0EA5E9"
+CTA_TEXT: QUERO AGORA
+GEO_MICROCOPY: Frete grátis para Sudeste
+TONE: urgent-relevant
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"

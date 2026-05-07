@@ -1,0 +1,20 @@
+PRODUCT_NAME: Creatina Douravita 300g
+BRAND_NAME: DOURAVITA
+COVER_HEADLINE: "DOURAVITA VS CREATINA GENÉRICA"
+TOTAL_SLIDES: "7"
+TOTAL_CRITERIA: "5"
+PRODUCT_CATEGORY: health-supplement
+PRODUCT_STYLE: premium
+TONE: confiante-justo
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"
+CTA_HEADLINE: "A DIFERENÇA ESTÁ NO DETALHE"
+CTA_TEXT: "QUERO A DOURAVITA"
+CLOSING_LINE: "5 em 5 critérios. A escolha é sua."
+
+criterios:
+  - { n: 2, nome: "PUREZA", brand_val: "99.9% — laudo de lote independente", generic_val: "~90% típico, sem certificação pública" }
+  - { n: 3, nome: "DOSE", brand_val: "5g de creapure por colher (dose correta)", generic_val: "2-3g por colher (meia dose)" }
+  - { n: 4, nome: "ORIGEM", brand_val: "Matéria-prima alemã rastreável", generic_val: "Asiática genérica, origem variável" }
+  - { n: 5, nome: "CERTIFICAÇÃO", brand_val: "ISO 9001 + laudo 3rd party", generic_val: "Apenas registro básico ANVISA" }
+  - { n: 6, nome: "CUSTO POR DOSE", brand_val: "R$ 1,48 por dose de 5g", generic_val: "R$ 1,60 por dose (quando ajusta dose real)" }

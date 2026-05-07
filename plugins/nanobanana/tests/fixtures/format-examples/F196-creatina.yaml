@@ -1,0 +1,15 @@
+APP_NAME: Douravita Lembrete
+HEADLINE: "GASTA MENOS\nBATERIA"
+RESOURCE_ICON: simplified battery silhouette with 80% green fill and lightning bolt
+RESOURCE_LABEL: "MENOS BATERIA"
+SAVING_PERCENT: "-80%"
+COMPARISON_TEXT: "vs. apps de lembrete comuns"
+BG_TOP: "#10B981"
+BG_BOTTOM: "#065F46"
+ACCENT_COLOR: "#FBBF24"
+CTA_TEXT: "BAIXAR GRÁTIS"
+TONE: performance-claim
+PRODUCT_STYLE: minimalist
+PRODUCT_CATEGORY: app
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"

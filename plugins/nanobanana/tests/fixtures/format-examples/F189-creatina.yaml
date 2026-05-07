@@ -1,0 +1,19 @@
+PRODUCT_NAME: Douravita Suplementos
+HEADLINE: "INDIQUE UM AMIGO\nE AMBOS GANHAM R$ 30"
+LABEL_YOU: "VOCÊ GANHA"
+LABEL_FRIEND: "SEU AMIGO GANHA"
+REWARD_YOU: "R$ 30"
+REWARD_FRIEND: "R$ 30 OFF"
+ICON_YOU: wallet with coins
+ICON_FRIEND: gift box with ribbon
+RULE_TEXT: "Válido na primeira compra do indicado acima de R$ 99"
+BG_COLOR_TOP: "#10B981"
+BG_COLOR_BOTTOM: "#047857"
+BRAND_COLOR: "#064E3B"
+ACCENT_COLOR: "#FBBF24"
+CTA_TEXT: "INDICAR AGORA"
+TONE: friendly-trust
+PRODUCT_STYLE: minimalist
+PRODUCT_CATEGORY: health-supplement
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"

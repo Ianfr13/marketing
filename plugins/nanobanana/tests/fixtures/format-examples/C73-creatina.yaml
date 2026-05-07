@@ -1,0 +1,21 @@
+TOPIC: "saúde do brasileiro 55+"
+COVER_HEADLINE: "6 DADOS QUE O BRASILEIRO 55+ PRECISA VER"
+COVER_SUBTITLE: "Salva. Repensa a semana. Passa pra cônjuge."
+TOTAL_STATS: "6"
+TOTAL_SLIDES: "8"
+BRAND_NAME: Douravita
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"
+TONE: relatorio-serio
+CTA_HEADLINE: "AGORA VOCÊ TEM PLANO"
+BRIDGE_COPY: "Os 6 dados apontam pro mesmo protocolo: creatina + sol + força."
+CTA_TEXT: "VER PROTOCOLO"
+CTA_MICRO: "PDF com todas as fontes"
+
+stats:
+  - { n: 2, num: "83", unit: "%", color: "#E94560", label: "VITAMINA D", heading: "Brasileiros 55+ com deficiência de vitamina D", exp: "Falta de sol matinal + síntese reduzida da pele. Afeta energia, humor, ossos.", source: "IBGE + SBE 2024", chart: "horizontal bar 83% coral filled" }
+  - { n: 3, num: "12", unit: "%", color: "#E94560", label: "FORÇA", heading: "Apenas 12% fazem musculação 2x/semana", exp: "Sem estímulo de força, massa magra cai 1% ao ano a partir dos 30. Aos 70, 40% já foi.", source: "Ministério da Saúde 2023", chart: "pie chart 12% green 88% gray" }
+  - { n: 4, num: "3", unit: "g/dia", color: "#10B981", label: "CREATINA", heading: "A dose que reverte sarcopenia inicial em 12 semanas", exp: "Meta-análise de 2023 mostra ganho de força e massa em 55+ com 3g/dia.", source: "PubMed meta-análise 2023", chart: "ascending line chart green" }
+  - { n: 5, num: "40", unit: "%", color: "#E94560", label: "SARCOPENIA", heading: "Brasileiros 70+ com sarcopenia diagnosticada", exp: "Perda funcional acelerada. Queda → fratura → perda de autonomia. Ciclo destrutivo.", source: "SBGG 2023", chart: "4 out of 10 human silhouettes in coral" }
+  - { n: 6, num: "8000", unit: "passos", color: "#10B981", label: "MOVIMENTO", heading: "Mortalidade cai 51% quem anda 8.000 passos/dia aos 60+", exp: "Estudo JAMA com 2.110 adultos 40+. Ponto de inflexão aos 7-8 mil passos.", source: "JAMA 2020", chart: "ascending curve with dot at 8000" }
+  - { n: 7, num: "2", unit: "x", color: "#10B981", label: "SONO", heading: "Quem dorme 7-8h tem 2x mais testosterona aos 55+", exp: "Sono profundo é onde hormônio anabólico é produzido. Menos sono = menos músculo.", source: "Sleep Foundation 2022", chart: "two bars side by side 2x difference" }

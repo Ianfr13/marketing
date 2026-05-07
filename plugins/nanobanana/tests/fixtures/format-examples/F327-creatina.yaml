@@ -1,0 +1,21 @@
+PRODUCT_NAME: Multivitamínico Douravita 60 cápsulas
+PRODUCT_HERO_VISUAL: amber glass bottle with white matte cap, gold foil label, 60 capsules
+PRODUCT_CATEGORY: health-supplement
+PRODUCT_STYLE: premium-warm
+SEGMENT_LABEL: "55+"
+SEGMENT_ICON_DESCRIPTION: "minimal sun-rise icon, single line"
+DISCOUNT_PERCENT: "20"
+PRIMARY_BG_HEX: "#F5E6D3"
+SECONDARY_BG_HEX: "#E8D6B8"
+ACCENT_HEX: "#EF4444"
+HEADLINE_COLOR_HEX: "#0F172A"
+CHIP_BG_HEX: "#0F172A"
+CHIP_TEXT_HEX: "#FFFFFF"
+CTA_COLOR: "#0F172A"
+HEADLINE: "20% PARA QUEM JÁ\nFAZ HISTÓRIA HÁ TEMPO"
+CTA_TEXT: QUERO MEU DESCONTO
+ELIGIBILITY_TEXT: "Válido com CPF para 55+. Ativado automaticamente."
+MICROCOPY_COLOR_HEX: "#374151"
+TONE: warm-respectful
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"

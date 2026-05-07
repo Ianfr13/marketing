@@ -1,0 +1,16 @@
+PLATFORM_NAME: Mercado Bitcoin
+PRODUCT_STYLE: dark-trader
+PRODUCT_CATEGORY: crypto-exchange
+CRYPTO_NAME: Bitcoin
+CRYPTO_TICKER: BTC
+TOKEN_COLOR_HEX: "#F7931A"
+CURRENT_PRICE: "67.832,00"
+CURRENCY_SYMBOL: "US$"
+PERCENT_CHANGE: "12.4"
+TIMEFRAME: "24h"
+HEADLINE: "Bitcoin\nnova máxima histórica."
+TONE: urgencia-fomo
+LANGUAGE: Portuguese (Brazil)
+CTA_TEXT: "Comprar BTC"
+RISK_DISCLAIMER: "Ativos de risco. Rentabilidade passada não é garantia. Consulte a CVM."
+ASPECT_RATIO: "4:5"

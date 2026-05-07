@@ -1,0 +1,24 @@
+TOPIC: Hacks de energia depois dos 55
+COVER_HEADLINE: "7 HACKS DE ENERGIA DEPOIS DOS 55"
+COVER_SUBTITLE: "Salva. Aplica. Sente em 14 dias."
+TOTAL_HACKS: "7"
+TOTAL_SLIDES: "8"
+BRAND_NAME: Douravita
+PRODUCT_CATEGORY: health-supplement
+PRODUCT_STYLE: premium
+TONE: amigo-autoridade
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"
+CTA_HEADLINE: "O HACK SILENCIOSO QUE NINGUÉM COMENTA"
+BRIDGE_COPY: "Todos os 7 hacks ficam mais fortes com 3g de creatina por dia."
+PRODUCT_HERO_VISUAL: matte-black plastic jar of Douravita creatina 300g with gold foil label
+CTA_TEXT: "QUERO MEU POTE"
+SOCIAL_PROOF_LINE: "+12 mil brasileiros 55+ já usam todo dia"
+
+slides:
+  - { n: 2, hack: "01", title: "Acorde e sol na cara por 10 minutos", desc: "Luz natural antes das 9h regula cortisol e melatonina — energia estável até 18h." }
+  - { n: 3, hack: "02", title: "Proteína antes do café", desc: "30g de proteína na primeira hora preserva massa magra, cérebro dispara dopamina." }
+  - { n: 4, hack: "03", title: "Creatina no café da manhã", desc: "3g por dia, na mesma hora. Absorção melhor com carboidrato do café." }
+  - { n: 5, hack: "04", title: "Caminhada de 10 min pós-refeição", desc: "Reduz glicemia em até 30% e limpa a sensação de peso após almoço." }
+  - { n: 6, hack: "05", title: "Magnésio à noite", desc: "Relaxa músculo, melhora sono REM — principal fator de energia do dia seguinte." }
+  - { n: 7, hack: "06", title: "Cafeína cortada após 14h", desc: "Meia-vida em adultos 55+ é de 8h. Café das 15h ainda age às 23h." }

@@ -1,0 +1,17 @@
+PRODUCT_NAME: Plano Douravita Prime
+HEADLINE_ROI: "A CONTA QUE O CARTAO NAO MENTE"
+LABEL_A: "Gasto avulso mensal"
+VALUE_A: "R$99"
+LABEL_B: "Plano Prime mensal"
+VALUE_B: "R$79"
+RESULT_LABEL: "ECONOMIA ANUAL GARANTIDA"
+RESULT_VALUE: "240"
+CURRENCY_SYMBOL: "R$"
+UNIT: "/ano"
+SUB_COPY: "*com 15% off fixo + frete gratis incluso"
+CTA_TEXT: "QUERO ECONOMIZAR"
+TONE: rational-trustworthy
+LANGUAGE: Portuguese (Brazil)
+PRODUCT_STYLE: minimalist
+PRODUCT_CATEGORY: health-supplement
+ASPECT_RATIO: "4:5"

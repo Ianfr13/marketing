@@ -1,0 +1,25 @@
+TOPIC: "escolher creatina"
+COVER_HEADLINE: "COMO ESCOLHER CREATINA EM 5 PASSOS"
+COVER_SUBTITLE: "Sem cair em marca ruim ou dose errada."
+TOTAL_STEPS: "5"
+TOTAL_SLIDES: "8"
+TOTAL_TIME: "7 minutos"
+BRAND_NAME: Douravita
+TONE: didatico-direto
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"
+CTA_HEADLINE: "JÁ SABE — AGORA ESCOLHE"
+BRIDGE_COPY: "A Douravita 300g passa pelos 5 filtros: pureza, dose, sabor, reputação e preço justo."
+CTA_TEXT: "VER CREATINA"
+
+prep_items:
+  - "Saber seu peso atual"
+  - "Ter entre R$ 80 e R$ 180 de orçamento"
+  - "Ler o rótulo calmamente (não pressa)"
+
+steps:
+  - { n: 3, step: "01", title: "Procure o selo de pureza", desc: "Creatinas boas têm selo Creapure ou laudo 99.9%. Sem isso, passa.", bullets: ["Laudo de lote disponível online", "Produto vencido? Descarta."], callout: "Preço baixo sem laudo = resíduo pesado." }
+  - { n: 4, step: "02", title: "Confira a forma: monohidrato", desc: "Monohidrato é o único com estudo robusto. HCL, etil éster — promessas maiores, prova menor.", bullets: ["Rótulo diz 'monohidrato'", "Gramas puras por dose ≥ 3g"], callout: "Ignora versão 'premium' sem evidência." }
+  - { n: 5, step: "03", title: "Calcule a dose por peso", desc: "0.05g por kg/dia. 60kg = 3g. 80kg = 4g. Excesso só desperdiça.", bullets: ["Balança mede scoop", "1 scoop padrão = 3g"], callout: "Não precisa fazer saturação." }
+  - { n: 6, step: "04", title: "Leia 3 reviews longos", desc: "Não a média. Reviews de 2 parágrafos dizem se deu cãibra, sabor, se virou grumo.", bullets: ["Procura review 55+ específico", "Ignora 5 estrelas sem texto"], callout: "Se o único review é do influencer, cuidado." }
+  - { n: 7, step: "05", title: "Preço por grama — não por pote", desc: "R$ 90 / 300g = R$ 0,30/g. Compare assim, não o pote nu.", bullets: ["Calcula mentalmente rápido", "Desconfia do muito barato"], callout: "R$ 0,10/g geralmente é falso." }

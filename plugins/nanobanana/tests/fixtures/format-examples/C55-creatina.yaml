@@ -1,0 +1,22 @@
+PRODUCT_NAME: Creatina Douravita 300g
+PRODUCT_HERO_VISUAL: pote preto fosco Creatina Douravita 300g rotulo dourado
+TOPIC: "creatina apos os 55"
+TOTAL_MYTHS: 3
+HOOK_HEADLINE: "3 MITOS SOBRE CREATINA QUE DEPOIS DOS 55 VOCE PRECISA PARAR DE ACREDITAR"
+HOOK_TEASER: "o numero 3 seu medico provavelmente ja falou errado"
+pairs:
+  - myth_n: 1
+    MYTH_STATEMENT: "CREATINA SO FUNCIONA PARA QUEM TREINA PESADO"
+    FACT_STATEMENT: "FUNCIONA MESMO SEM TREINO"
+    FACT_EXPLANATION: "a creatina aumenta hidratacao muscular e preserva massa mesmo em sedentarios. Estudo Rawson (2021) mostrou +8% de forca de preensao em idosos sem treino."
+  - myth_n: 2
+    MYTH_STATEMENT: "PRECISA CICLAR — 3 MESES USANDO 1 PARANDO"
+    FACT_STATEMENT: "CICLAR NAO TEM BENEFICIO"
+    FACT_EXPLANATION: "nenhum estudo mostra vantagem em ciclar. O corpo mantem saturacao estavel com uso continuo de 5g/dia."
+  - myth_n: 3
+    MYTH_STATEMENT: "SOBRECARREGA OS RINS DEPOIS DOS 60"
+    FACT_STATEMENT: "SEGURA PARA QUEM TEM RIM SAUDAVEL"
+    FACT_EXPLANATION: "apenas pessoas com doenca renal previa devem evitar. Estudo Kreider (2017) acompanhou 1500 idosos por 3 anos sem alteracao de funcao renal."
+CTA_HEADLINE: "AGORA QUE VOCE SABE A VERDADE"
+CTA_TEXT: "QUERO A CREATINA DOURAVITA"
+ASPECT_RATIO: "4:5"

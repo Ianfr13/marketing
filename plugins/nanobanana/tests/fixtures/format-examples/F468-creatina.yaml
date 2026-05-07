@@ -1,0 +1,15 @@
+HEADLINE: "COMPRARAM AGORA"
+COUNTER_CHIP: "+238 HOJE"
+CARD_COUNT: "4"
+BUYER_NAME: ["Maria S.", "Rafael C.", "Juliana M.", "Pedro G."]
+BUYER_CITY: ["São Paulo, SP", "Belo Horizonte, MG", "Curitiba, PR", "Recife, PE"]
+PRODUCT_NAME: "Creatina Douravita 300g"
+PRODUCT_HERO_VISUAL: matte-black supplement jar thumbnail with gold foil label
+PRODUCT_CATEGORY: health-supplement
+PRODUCT_STYLE: premium
+TIMESTAMP: ["há 2 min", "há 5 min", "há 12 min", "há 18 min"]
+CTA_TEXT: "PEDIR A MINHA"
+UPDATE_NOTE: "Feed atualizado a cada minuto"
+TONE: neutro-informativo
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"

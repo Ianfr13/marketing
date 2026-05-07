@@ -1,0 +1,22 @@
+PRODUCT_NAME: Quiz de Suplementacao Douravita
+HEADLINE_WORKFLOW: "DE 45 DIAS PRA 10 MINUTOS"
+BEFORE_STEPS_COUNT: "6"
+BEFORE_STEP_1: "Pesquisar qual suplemento comprar"
+BEFORE_STEP_2: "Comparar 5 marcas no Google"
+BEFORE_STEP_3: "Descobrir dose por idade"
+BEFORE_STEP_4: "Agendar nutri (R$250 consulta)"
+BEFORE_STEP_5: "Comprar no escuro e testar"
+BEFORE_STEP_6: "Ajustar dose apos 30 dias"
+BEFORE_METRIC: "45 dias"
+AFTER_STEPS_COUNT: "3"
+AFTER_STEP_1: "Responder quiz de 2 minutos"
+AFTER_STEP_2: "Receber plano personalizado"
+AFTER_STEP_3: "Comprar com desconto de membro"
+AFTER_METRIC: "10 min"
+SAVINGS_METRIC: "-99% DE TEMPO"
+CTA_TEXT: "FAZER QUIZ GRATIS"
+TONE: rational-efficient
+LANGUAGE: Portuguese (Brazil)
+PRODUCT_STYLE: premium
+PRODUCT_CATEGORY: health-service
+ASPECT_RATIO: "4:5"

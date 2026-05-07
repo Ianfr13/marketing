@@ -1,0 +1,30 @@
+LIST_TOPIC: "5 suplementos essenciais depois dos 55"
+LIST_CATEGORY: "SUPLEMENTOS 55+"
+LIST_SIZE: 5
+HOOK_HEADLINE: "OS 5 SUPLEMENTOS QUE MUDAM O SEU CORPO DEPOIS DOS 55"
+HOOK_TEASER: "o numero 1 quase ninguem toma"
+LANGUAGE: Portuguese (Brazil)
+TONE: autoritario
+items:
+  - rank: 5
+    ITEM_NAME: "MAGNESIO DIMALATO"
+    ITEM_BODY: "energia celular e sono profundo"
+    ITEM_VISUAL: "capsulas brancas de magnesio sobre fundo preto fosco"
+  - rank: 4
+    ITEM_NAME: "COLAGENO TIPO 1"
+    ITEM_BODY: "pele firme e articulacoes lubrificadas"
+    ITEM_VISUAL: "po rosado em dosador de vidro"
+  - rank: 3
+    ITEM_NAME: "VITAMINA D3"
+    ITEM_BODY: "ossos densos e imunidade em alta"
+    ITEM_VISUAL: "gotas douradas em conta-gotas ambar"
+  - rank: 2
+    ITEM_NAME: "OMEGA 3"
+    ITEM_BODY: "coracao protegido e inflamacao em queda"
+    ITEM_VISUAL: "capsulas douradas sobre prato preto"
+CHAMPION_NAME: "CREATINA"
+CHAMPION_BODY: "o unico que reverte perda de massa muscular depois dos 55"
+CHAMPION_VISUAL: "pote preto fosco Creatina Douravita 300g com rotulo dourado"
+RECAP_HEADLINE: "OS 5 QUE VOCE PRECISA"
+CTA_TEXT: "QUERO A CREATINA #1"
+ASPECT_RATIO: "4:5"

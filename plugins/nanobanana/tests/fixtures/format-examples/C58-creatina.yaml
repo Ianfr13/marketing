@@ -1,0 +1,32 @@
+BRAND_NAME: DOURAVITA
+PRODUCT_NAME: "CREATINA 300G"
+PRODUCT_HERO_VISUAL: pote preto fosco cilindrico 300g rotulo dourado foil tampa preta, iluminacao studio soft, fundo creme
+HERO_PROMISE: "o pote que sustenta seu proximo semestre de forca"
+TOTAL_FEATURES: 4
+LANGUAGE: Portuguese (Brazil)
+features:
+  - n: 1
+    FEATURE_NAME: "PUREZA LABORATORIAL"
+    FEATURE_VISUAL_DETAIL: "close-up macro do po branco finissimo no dosador de vidro, textura de cristais visivel, luz lateral 45 graus"
+    FEATURE_BENEFIT: "absorve sem causar gases nem incha barriga — o que creatina ruim sempre faz"
+    TECHNICAL_SPEC: "MONOHIDRATADA 99,9% • LAUDO LOTE-A-LOTE"
+  - n: 2
+    FEATURE_NAME: "ROTULO COM LAUDO"
+    FEATURE_VISUAL_DETAIL: "close-up macro do rotulo dourado com texto de composicao visivel, pequeno QR code destaque"
+    FEATURE_BENEFIT: "escaneia o QR e ve o laudo do SEU lote em 3 segundos"
+    TECHNICAL_SPEC: "LOTE RASTREAVEL • ANVISA RDC 243"
+  - n: 3
+    FEATURE_NAME: "DOSADOR PRECISO"
+    FEATURE_VISUAL_DETAIL: "close-up macro do dosador de 5g em plastico transparente BPA-free, com marcacao visivel"
+    FEATURE_BENEFIT: "5g exatos — sem precisar de balanca nem chute"
+    TECHNICAL_SPEC: "5G RASO • BPA-FREE • REUTILIZAVEL"
+  - n: 4
+    FEATURE_NAME: "LACRE DE SEGURANCA"
+    FEATURE_VISUAL_DETAIL: "close-up macro do lacre metalico branco inviolavel sobre a boca do pote"
+    FEATURE_BENEFIT: "se ja veio violado, nao toma. Simples assim."
+    TECHNICAL_SPEC: "LACRE INVIOLAVEL • SHELF-LIFE 2 ANOS"
+COMPARISON_HEADLINE: "POR QUE A DOURAVITA E DIFERENTE"
+CTA_HEADLINE: "PRONTO PARA SENTIR A DIFERENCA?"
+PRICE: "R$89"
+CTA_TEXT: "QUERO A MINHA"
+ASPECT_RATIO: "4:5"

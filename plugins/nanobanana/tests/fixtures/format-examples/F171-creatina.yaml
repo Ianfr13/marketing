@@ -1,0 +1,18 @@
+PRODUCT_NAME: Douravita Clube
+PRODUCT_CATEGORY: SaaS
+PRODUCT_STYLE: minimalist
+HEADLINE: "Creatina chegando todo mês. Em 3 passos."
+PRODUCT_UI_STEP_1: sign-up screen with email and CPF fields, primary blue button
+PRODUCT_UI_STEP_2: frequency picker with 30/60/90 day options, one option selected with checkmark
+PRODUCT_UI_STEP_3: confirmation screen with green checkmark and next delivery date
+STEP_1_LABEL: "Crie sua conta"
+STEP_2_LABEL: "Escolha a frequência"
+STEP_3_LABEL: "Receba em casa"
+SOCIAL_PROOF: "+8.000 assinantes ativos"
+CTA_TEXT: "ATIVAR MINHA ASSINATURA"
+RISK_REVERSAL: "Cancele quando quiser"
+BG_COLOR: "#F8F9FA"
+ACCENT_COLOR: "#E94560"
+TONE: confident
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"

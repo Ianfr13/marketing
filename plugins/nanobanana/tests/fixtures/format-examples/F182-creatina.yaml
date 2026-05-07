@@ -1,0 +1,16 @@
+APP_NAME: Douravita
+BRAND_NAME: Douravita
+PRODUCT_CATEGORY: health-app
+PRODUCT_STYLE: modern
+FEATURE_NAME: "Agendamento Inteligente"
+FEATURE_UI_DESC: "mobile app screen showing frequency selector with 30/60/90 day options, one highlighted in green with checkmark, plus a 'next delivery: 25 Abr' card below"
+HEADLINE: "Agende sua creatina em 3 toques"
+BENEFIT_LINE: "sem precisar lembrar todo mês"
+CTA_TEXT: "ATIVAR NO APP"
+RELEASE_DATE: "disponível agora"
+BG_COLOR_1: "#6366F1"
+BG_COLOR_2: "#EC4899"
+ACCENT_COLOR: "#FBBF24"
+TONE: exciting
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"

@@ -1,0 +1,23 @@
+BRAND_NAME: Douravita
+PRODUCT_CATEGORY: health-supplement
+PRODUCT_STYLE: catalog-clean
+CATEGORY_NAME: suplementos de longevidade
+CATEGORY_HEADLINE: "LONGEVIDADE 55+"
+CATEGORY_PRODUCT_TYPE: supplement jar or bottle with matte-black packaging and gold label
+CURATION_LINE: "6 escolhidos pra quem passou dos 55"
+PRODUCT_COUNT: "6"
+GRID_ROWS: "3"
+GRID_COLS: "2"
+TOTAL_PRODUCTS: "6"
+REMAINING_COUNT: "12"
+CTA_TEXT: "VER COLEÇÃO COMPLETA"
+TONE: curated-friendly
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"
+# cards a renderizar (6):
+# 1. Creatina 300g — R$ 89 [MAIS VENDIDO]
+# 2. Magnésio Dimalato — R$ 65
+# 3. Colágeno + Vit C — R$ 59 [MAIS VENDIDO]
+# 4. Coenzima Q10 — R$ 72
+# 5. Multivitamínico 55+ — R$ 85
+# 6. Ômega 3 TG — R$ 99

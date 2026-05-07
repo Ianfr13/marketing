@@ -1,0 +1,23 @@
+BRAND_NAME: Douravita
+ROUND_LABEL: "MARÇO/2026"
+MONTH_YEAR: "março, 2026"
+TOTAL_SLIDES: "7"
+TONE: intimo-honesto
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"
+CAPE_CAPTION: "o time que faz sua creatina"
+HERO_PHOTO_DESCRIPTION: "team of 5 brazilians smiling in warehouse afternoon light"
+
+slides:
+  - { n: 2, photo: "group photo 5 people casual lab coats smiling natural", caption: "O time inteiro num sábado de balanço", tag: "03.03.26 — CURITIBA" }
+  - { n: 3, photo: "wide-angle of clean modest supplement packing room", caption: "O cômodo onde tudo acontece", tag: "08.03.26" }
+  - { n: 4, photo: "hand scooping creatine powder into jar under overhead light", caption: "Cada pote passa por aqui", tag: "10.03.26" }
+  - { n: 5, photo: "team taping delivery boxes with handwritten labels, Friday mood", caption: "Sextas a gente escreve à mão", tag: "15.03.26" }
+
+VALUE_PHRASE: "toda semana, sexta de feedback com cliente real"
+VALUE_AUTHOR: "Ian, fundador"
+PRODUCT_BTS_PHOTO: "black Douravita jar on shipping box with handwritten order number on masking tape"
+FINAL_CAPTION: "o pote 2.134 do mês — pronto pra ir"
+CTA_HEADLINE: "quer conhecer o que sai daqui?"
+CTA_TEXT: "VER CREATINA"
+CTA_MICRO: "sem pressa — só se quiser"

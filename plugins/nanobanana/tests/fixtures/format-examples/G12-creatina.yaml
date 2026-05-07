@@ -1,0 +1,33 @@
+BRAND_NAME: Douravita
+PRODUCT_NAME: Creatina Douravita 300g
+PRODUCT_HERO_VISUAL: matte-black plastic jar with gold foil DOURAVITA CREATINA label, 300g, screw-top lid
+GENERIC_COMPETITOR_DESCRIPTOR: the generic drugstore creatina tub that everyone buys out of habit
+SPLIT_DIRECTION: horizontal split (THEM on top, US on bottom)
+DIVIDER_STYLE: clean solid white line 3px thick with subtle drop shadow
+THEM_HEADER: "O QUE VOCÊ COMPRA AÍ"
+THEM_BG_COLOR: dessaturated cool grey
+THEM_BG_HEX: "#D4D7DB"
+THEM_TEXT_COLOR: muted dark grey #4A4E55
+THEM_PRODUCT_DESCRIPTOR: a generic plain white supplement tub with a featureless label reading 'CREATINA MONO' in generic serif font, shot with flat fluorescent supermarket lighting, visible cheap plastic, forgettable
+THEM_PANEL_POSITION: top panel (50% height)
+THEM_BULLETS: |
+  • PUREZA "CONFORME RÓTULO" (sem HPLC)
+  • R$ 159 IMPORTADA OU GENÉRICA BARATA
+  • SEM LOTE RASTREÁVEL
+  • RENDIMENTO INCERTO
+  • SABOR QUÍMICO, DISSOLVE MAL
+US_HEADER: "DOURAVITA 300G"
+US_BG_COLOR: saturated warm gold
+US_BG_HEX: "#D4A017"
+US_TEXT_COLOR: pure white #FFFFFF
+US_PANEL_POSITION: bottom panel (50% height)
+US_BULLETS: |
+  ✓ PUREZA HPLC > 99% TESTADA
+  ✓ R$ 89 DIRETO DO FABRICANTE
+  ✓ LOTE RASTREÁVEL NO SITE
+  ✓ 100 DOSES — 3 MESES GARANTIDOS
+  ✓ DISSOLVE LIMPO NO COPO
+HEADLINE_OVERALL: "CHEGA DE PAGAR PLACEBO."
+CTA_TEXT: "COMPARAR AGORA →"
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"

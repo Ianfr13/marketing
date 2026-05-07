@@ -1,0 +1,22 @@
+PROCESS_TOPIC: Como fabricamos a creatina Douravita
+COVER_HEADLINE: "DA MATÉRIA-PRIMA AO SEU POTE"
+PRODUCT_FINAL_VISUAL: matte-black plastic jar of Douravita creatine 300g with gold foil label
+TOTAL_SLIDES: "7"
+TOTAL_STEPS: "5"
+BRAND_NAME: Douravita
+PRODUCT_CATEGORY: health-supplement
+PRODUCT_STYLE: premium
+TONE: tecnico-confiavel
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"
+CTA_HEADLINE: "E CHEGA NA SUA CASA EM 48H"
+CTA_TEXT: "CONHECER MEU POTE"
+SOCIAL_PROOF_LINE: "+12 mil brasileiros 55+ já confiam"
+CLOSING_PHRASE: "do laboratório até você"
+
+slides:
+  - { n: 2, step: "01", label: "SELEÇÃO", title: "Matéria-prima farmacêutica auditada", exp: "Importamos monohidrato grade farmacêutico da Alemanha, com certificado de origem em cada lote.", proof: "Lote rastreável" }
+  - { n: 3, step: "02", label: "SÍNTESE", title: "Cristalização em reator controlado", exp: "Síntese por cristalização a 180°C com controle contínuo de pH e temperatura.", proof: "Pureza 99.9%" }
+  - { n: 4, step: "03", label: "TESTE", title: "Controle em laboratório independente", exp: "Cada lote é testado por laboratório terceiro certificado ISO, sem conflito de interesse.", proof: "ISO 9001" }
+  - { n: 5, step: "04", label: "ENVASE", title: "Envase em sala limpa classe 10k", exp: "Envasamos em ambiente controlado com selagem de alumínio antifraude.", proof: "Sala limpa" }
+  - { n: 6, step: "05", label: "ENTREGA", title: "Direto para sua casa em 48h", exp: "Logística própria para capitais, parceiros confiáveis para o resto do Brasil.", proof: "48h capital" }

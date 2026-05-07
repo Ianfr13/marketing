@@ -1,0 +1,20 @@
+TOPIC: "sua creatina"
+COVER_HEADLINE: "5 ERROS QUE DESTROEM SUA CREATINA"
+COVER_SUBTITLE: "E ninguém te conta na academia."
+TOTAL_ERRORS: "5"
+TOTAL_SLIDES: "7"
+BRAND_NAME: Douravita
+TONE: direto-coach
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"
+CTA_HEADLINE: "CONSERTA OS 5 DE UMA VEZ"
+BRIDGE_COPY: "O kit Douravita + protocolo corrige tudo: dose certa, horário, produto."
+CTA_TEXT: "QUERO O KIT"
+CTA_MICRO: "protocolo PDF incluso"
+
+errors:
+  - { n: 2, error: "01", title: "Tomar só em dia de treino", why: "Saturação muscular demora 21 dias. Pular dia volta a baseline.", fix: "3g TODO dia, descanso inclusive." }
+  - { n: 3, error: "02", title: "Comprar creatina sem selo de pureza", why: "Monohidrato barato tem chumbo e resíduo. Seu rim agradece.", fix: "Sempre creapure certificada ou laudo de pureza 99.9%." }
+  - { n: 4, error: "03", title: "Esperar efeito em 3 dias", why: "Retenção celular leva 14-21 dias. Quem para antes acha que não funciona.", fix: "Dá 4 semanas. Depois julga." }
+  - { n: 5, error: "04", title: "Misturar com café gelado", why: "Temperatura baixa reduz solubilidade. Creatina que não dissolve não absorve igual.", fix: "Água morna ou leite em temperatura ambiente." }
+  - { n: 6, error: "05", title: "Parar nas férias / viagens", why: "Washout de 2 semanas derruba níveis. Volta do zero.", fix: "Lleva porção pronta em saquinho — 1 scoop dura 7 dias." }

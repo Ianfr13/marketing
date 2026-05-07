@@ -1,0 +1,17 @@
+APP_NAME: Douravita
+PRODUCT_CATEGORY: health-app
+PRODUCT_STYLE: premium
+COUNTER_VALUE: "500.000"
+COUNTER_SUFFIX: "+"
+COUNTER_LABEL: "PESSOAS 55+ NO APP"
+HEADLINE: "O app favorito de quem cuida da longevidade"
+CTA_TEXT: "BAIXAR GRÁTIS"
+AVAILABILITY: "iOS e Android — grátis"
+BG_COLOR_1: "#1A1A2E"
+BG_COLOR_2: "#0F172A"
+ACCENT_1: "#D4AF37"
+ACCENT_2: "#FBBF24"
+CTA_FILL_COLOR: "#D4AF37"
+TONE: proud
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "1:1"

@@ -1,0 +1,20 @@
+PRODUCT_NAME: Douravita Lembrete
+APP_NAME: "DOURAVITA"
+APP_ICON_DESCRIPTION: stylized D letter in white on emerald green gradient, rounded square
+OS_STYLE: iOS
+WALLPAPER_STYLE: dark blurred aerial view of forest at dusk
+TIME_DISPLAY: "08:30"
+DATE_DISPLAY: "Quarta, 24 de Abril"
+TIMESTAMP: "agora"
+NOTIF_TITLE: "Hora da sua creatina"
+NOTIF_BODY: "Bom dia, Ian. 1 scoop com água — rende 3 meses..."
+HEADLINE: "NUNCA MAIS ESQUEÇA\nSEU SUPLEMENTO"
+BRAND_COLOR: "#10B981"
+ACCENT_COLOR: "#FBBF24"
+BRAND_FONT: Montserrat
+CTA_TEXT: "BAIXAR GRÁTIS"
+TONE: curious-native
+PRODUCT_STYLE: minimalist
+PRODUCT_CATEGORY: app
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"

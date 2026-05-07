@@ -1,0 +1,25 @@
+BRAND_NAME: DOURAVITA
+PRODUCT_NAME: "Creatina Douravita 300g"
+TOTAL_QUESTIONS: 5
+HOOK_HEADLINE: "AS 5 PERGUNTAS QUE TODO MUNDO FAZ ANTES DE COMPRAR CREATINA"
+HOOK_SUBTEXT: "respondidas sem enrolacao em 90 segundos"
+LANGUAGE: Portuguese (Brazil)
+questions:
+  - n: 1
+    QUESTION_TEXT: "VAI DAR GAS OU INCHAR?"
+    ANSWER_TEXT: "Nao. Creatina monohidratada de pureza acima de 99% nao causa gases. Gas e incha aparecem quando a creatina tem impurezas mal filtradas — e por isso a Douravita tem laudo lote-a-lote."
+  - n: 2
+    QUESTION_TEXT: "PRECISO CICLAR A CADA 3 MESES?"
+    ANSWER_TEXT: "Nao. Nenhum estudo cientifico mostra vantagem em ciclar. O corpo mantem saturacao estavel com 5g/dia continuos. Ciclar e mito vindo dos anos 90."
+  - n: 3
+    QUESTION_TEXT: "FAZ MAL PRO RIM DEPOIS DOS 60?"
+    ANSWER_TEXT: "Nao — se o rim e saudavel. O estudo Kreider (2017) acompanhou 1500 idosos por 3 anos sem alteracao renal. Quem ja tem doenca renal previa deve conversar com medico antes."
+  - n: 4
+    QUESTION_TEXT: "POSSO TOMAR COM CAFE?"
+    ANSWER_TEXT: "Pode. A antiga teoria de que cafeina cancela creatina foi desmontada em 2021 por meta-analise. Tome quando for mais pratico — o que importa e a consistencia diaria."
+  - n: 5
+    QUESTION_TEXT: "EM QUANTO TEMPO VEJO RESULTADO?"
+    ANSWER_TEXT: "Forca: 2-4 semanas. Massa muscular visivel: 8-12 semanas. Em idosos com sarcopenia, ganho medio foi de 4,2% de massa magra em 12 semanas (Chilibeck 2017)."
+CTA_HEADLINE: "AINDA TEM DUVIDA?"
+CTA_TEXT: "QUERO A CREATINA DOURAVITA"
+ASPECT_RATIO: "4:5"

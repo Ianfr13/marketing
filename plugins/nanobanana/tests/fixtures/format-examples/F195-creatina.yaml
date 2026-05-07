@@ -1,0 +1,13 @@
+APP_NAME: Douravita Lembrete
+APP_SCREEN_DESCRIPTION: clean dashboard showing today's 3 supplement reminders all set, streak "14 dias", no loading spinners
+HEADLINE: "FUNCIONA SEM\nINTERNET"
+WIFI_OFF_ICON_TEXT: "OFFLINE"
+OFFLINE_LABEL: "100% OFFLINE"
+SUBTITLE: "No avião, no sítio, no metrô. Seu lembrete não falha."
+ACCENT_COLOR: "#10B981"
+CTA_TEXT: "BAIXAR GRÁTIS"
+TONE: reliable-tech
+PRODUCT_STYLE: minimalist
+PRODUCT_CATEGORY: app
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"

@@ -1,0 +1,33 @@
+THEME: "sarcopenia aos 55+"
+COVER_HEADLINE: "VOCÊ JÁ ESTÁ PERDENDO MASSA MAGRA?"
+COVER_SUBTITLE: "5 sinais. 1 minuto. Resposta honesta."
+TOTAL_QUESTIONS: "5"
+TOTAL_SLIDES: "8"
+BRAND_NAME: Douravita
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"
+TONE: medico-amigavel
+CTA_HEADLINE: "SEU PROTOCOLO DEPENDE DO PONTO"
+BRIDGE_COPY: "Em qualquer perfil, creatina 3g/dia + 2 treinos de força ajudam."
+CTA_TEXT: "VER MEU PROTOCOLO"
+
+rules:
+  - "Leia a pergunta com calma"
+  - "Se SIM em pelo menos 1 dia por semana, conta 1 ponto"
+  - "Soma tudo no slide 7"
+
+questions:
+  - { n: 3, q: "01", text: "Sente cãibra em pernas ou mãos à noite?", opt: ["SIM 1x/semana ou mais", "NÃO ou raramente"] }
+  - { n: 4, q: "02", text: "Subir 2 lances de escada te deixa ofegante?", opt: ["SIM, sempre", "NÃO, ainda não"] }
+  - { n: 5, q: "03", text: "Tem dificuldade pra levantar de cadeira baixa sem apoiar?", opt: ["SIM, faço com apoio", "NÃO, sem apoio"] }
+  - { n: 6, q: "04", text: "Perde o equilíbrio fácil? Tropeça?", opt: ["SIM, 1x ou mais/mês", "NÃO, estável"] }
+
+reveal:
+  green: "0-1 pt — ATENTO: bom estado. Mantém."
+  yellow: "2-3 pt — ALERTA: sarcopenia inicial. Agir preventivo."
+  coral: "4-5 pt — AGIR: sarcopenia instalada. Protocolo imediato."
+
+recommendations:
+  green: "Creatina 3g/dia + força 2x/semana"
+  yellow: "Creatina + protocolo de 90 dias"
+  coral: "Creatina + consulta profissional + protocolo"

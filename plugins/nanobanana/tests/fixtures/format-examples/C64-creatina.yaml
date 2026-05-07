@@ -1,0 +1,26 @@
+CLIENT_NAME: Marcos Bressan
+CLIENT_FIRST_NAME: Marcos
+CLIENT_AGE: "62"
+CLIENT_CITY: Curitiba
+CLIENT_VISUAL_DESCRIPTION: brazilian man 62 years old short gray hair honest smile navy polo natural window light
+CAPE_TAGLINE: "Depois de 6 meses, voltou a jogar futebol com os netos"
+TOTAL_SLIDES: "8"
+BRAND_NAME: Douravita
+PRODUCT_CATEGORY: health-supplement
+TONE: documental-honesto
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"
+RESULT_NUMBER: "12"
+RESULT_UNIT_LABEL: "KG PERDIDOS EM 6 MESES"
+BEFORE_METRIC: "IMC 32 / 92kg / fadiga diária"
+AFTER_METRIC: "IMC 26 / 80kg / sem cochilar"
+CLIENT_QUOTE: "Eu jurava que era idade. Era só creatina, sol e proteína no café."
+CTA_TEXT: "COMEÇAR AGORA"
+CTA_MICRO: "Kit inicial Douravita — frete grátis"
+
+slides:
+  - { n: 2, phase: "PERFIL", heading: "62 anos, engenheiro aposentado, 3 netos", body: "Marcos acordava às 6h e ia para cama com 40% da energia da juventude. 'Achei que era normal.'" }
+  - { n: 3, phase: "PROBLEMA", heading: "Fadiga crônica e exames normais", body: "Dormia 8h, acordava cansado. Cardiologista liberou. A energia ia embora às 14h todo dia." }
+  - { n: 4, phase: "TENTATIVAS", heading: "Já tinha tentado quase tudo", body: "Multivitamínico genérico, café dobrado, academia 3x semana. Nada mexeu na energia real." }
+  - { n: 5, phase: "SOLUÇÃO", heading: "3g creatina + 30min sol + proteína 30g", body: "Protocolo Douravita: creatina no café, caminhada ao sol logo cedo, ovo antes do pão." }
+  - { n: 6, phase: "EXECUÇÃO", heading: "30 dias: sono. 60 dias: energia. 90 dias: peso.", body: "Primeira semana só melhorou o sono. Depois veio a energia estável. Aos 90 dias, 6kg a menos sem dieta." }

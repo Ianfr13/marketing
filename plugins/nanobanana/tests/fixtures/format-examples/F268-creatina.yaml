@@ -1,0 +1,19 @@
+PRODUCT_NAME: Douravita Pulse Ring
+DEVICE_HERO_VISUAL: "matte black titanium smart ring on white marble surface with subtle reflection, premium finish, soft studio lighting"
+PRODUCT_CATEGORY: smart-ring
+PRODUCT_STYLE: premium-tech
+HEADLINE: "Seu coração,\na cada 3 segundos."
+PRIMARY_METRIC_LABEL: "READINESS"
+PRIMARY_METRIC_VALUE: "87"
+CALLOUT_1_LABEL: "HRV"
+CALLOUT_1_VALUE: "62ms"
+CALLOUT_2_LABEL: "SONO PROFUNDO"
+CALLOUT_2_VALUE: "1h42"
+CALLOUT_3_LABEL: "BPM REPOUSO"
+CALLOUT_3_VALUE: "58"
+FEATURE_BADGE: "NOVO: READINESS SCORE"
+ACCENT_COLOR: "#FF3B30"
+TONE: tech-premium
+LANGUAGE: Portuguese (Brazil)
+CTA_TEXT: "CONHECER A FEATURE"
+ASPECT_RATIO: "4:5"

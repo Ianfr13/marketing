@@ -1,0 +1,16 @@
+APP_NAME: Douravita Lembrete
+VERSION_NUMBER: "v2.0"
+BADGE_TEXT: "NOVA VERSÃO"
+TAGLINE: "Mais rápido. Mais bonito. Mais seu."
+FEATURE_1: "Tema escuro nativo (iOS e Android)"
+FEATURE_2: "Integração com Apple Health e Google Fit"
+FEATURE_3: "Widget de streak na tela inicial"
+BG_TOP: "#10B981"
+BG_BOTTOM: "#064E3B"
+ACCENT_COLOR: "#FBBF24"
+CTA_TEXT: "ATUALIZAR AGORA"
+TONE: tech-celebratory
+PRODUCT_STYLE: minimalist
+PRODUCT_CATEGORY: app
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"

@@ -1,0 +1,24 @@
+APP_NAME: Douravita Lembrete
+HEADLINE: "TOP 5 DA\nSEMANA"
+TROPHY_DESCRIPTION: gold trophy cup with green laurel details, small pill icon engraved on base
+ACHIEVEMENT_LABEL: "MESTRES DO LEMBRETE"
+USERNAME_1: "Ian F."
+POINTS_1: "14 dias"
+USERNAME_2: "Maria S."
+POINTS_2: "13 dias"
+USERNAME_3: "Pedro R."
+POINTS_3: "12 dias"
+USERNAME_4: "Juliana T."
+POINTS_4: "11 dias"
+USERNAME_5: "Carlos M."
+POINTS_5: "10 dias"
+BG_TOP: "#064E3B"
+BG_BOTTOM: "#022C22"
+GOLD_COLOR: "#FBBF24"
+ACCENT_COLOR: "#FBBF24"
+CTA_TEXT: "ENTRAR NO RANKING"
+TONE: premium-gamified
+PRODUCT_STYLE: premium
+PRODUCT_CATEGORY: app
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"

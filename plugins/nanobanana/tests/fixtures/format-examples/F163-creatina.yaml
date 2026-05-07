@@ -1,0 +1,13 @@
+BRAND_NAME: Douravita
+PRODUCT_STYLE: conversational-clean
+PRODUCT_CATEGORY: objection-handler
+FAQ_LABEL: "DÚVIDA DE QUEM JÁ COMPROU"
+QUESTION_TEXT: "Creatina depois dos 55 funciona mesmo?"
+ANSWER_TEXT: "Sim. Estudos de 2024 mostram ganho de força de 12% em 12 semanas."
+BACKGROUND_COLOR: "#F8F9FA"
+ACCENT_COLOR: "#1E40AF"
+CTA_TEXT: "Ver mais respostas"
+CREDENTIAL_TEXT: "Respondido pela Dra. Juliana Lemos (CRN 12345)"
+TONE: direct-warm
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"

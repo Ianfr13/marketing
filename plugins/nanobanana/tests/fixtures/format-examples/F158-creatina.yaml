@@ -1,0 +1,19 @@
+BRAND_NAME: Douravita Club
+PRODUCT_STYLE: corporate-saas
+PRODUCT_CATEGORY: subscription-supplement
+BACKGROUND_COLOR: "#F8F9FA"
+HIGHLIGHT_COLOR: "#1E40AF"
+HEADLINE: "Escolha o plano que cabe na sua longevidade"
+TIER_1_NAME: Essencial
+TIER_1_PRICE: "79"
+TIER_2_NAME: Completo
+TIER_2_PRICE: "129"
+TIER_3_NAME: Premium 55+
+TIER_3_PRICE: "199"
+CURRENCY_SYMBOL: "R$"
+POPULAR_LABEL: "MAIS ESCOLHIDO"
+CTA_TEXT: "Começar agora"
+GUARANTEE_TEXT: "Cancele a qualquer momento • Frete grátis"
+TONE: corporate
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"

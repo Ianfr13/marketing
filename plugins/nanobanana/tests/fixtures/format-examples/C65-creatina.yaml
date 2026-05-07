@@ -1,0 +1,25 @@
+RESOURCE_NAME: Protocolo Creatina 55+
+RESOURCE_TYPE: PDF
+RESOURCE_TYPE_LABEL: "PDF GRATUITO"
+RESOURCE_METADATA: "12 páginas — leitura de 8 min"
+TOTAL_SLIDES: "7"
+BRAND_NAME: Douravita
+TONE: util-direto
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"
+CTA_HEADLINE: "BAIXE O PROTOCOLO COMPLETO"
+CTA_SUBTEXT: "Chega no seu email em 1 minuto."
+CTA_TEXT: "QUERO O PDF"
+SOCIAL_PROOF_LINE: "+3.200 brasileiros 55+ já baixaram"
+
+bullets:
+  - "Dose correta por idade e peso"
+  - "Horário ideal (antes ou depois do treino)"
+  - "Combinações com magnésio e proteína"
+  - "Calendário de 30 dias imprimível"
+  - "O que esperar na semana 1, 4 e 12"
+
+pages:
+  - { n: 3, label: "PÁGINA 2 — DOSE", mockup: "table showing dose by age/weight with filled cells", caption: "Ache sua dose exata em 30 segundos." }
+  - { n: 4, label: "PÁGINA 3 — CALENDÁRIO", mockup: "30-day calendar with filled check circles", caption: "Calendário imprimível — cole na geladeira." }
+  - { n: 5, label: "PÁGINA 7 — CHECKLIST", mockup: "bullet checklist of daily steps with green check boxes", caption: "Rotina completa em 9 passos diários." }

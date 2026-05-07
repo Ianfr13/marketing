@@ -1,0 +1,13 @@
+APP_NAME: "Nubank Caixinhas"
+PRODUCT_STYLE: playful-fintech
+PRODUCT_CATEGORY: fintech
+DREAM_ICON: "airplane with ticket to Paris"
+HEADLINE: "SUA VIAGEM\nESTÁ MAIS PERTO"
+PROGRESS_PERCENT: "67"
+CURRENT_VALUE: "3.350"
+TARGET_VALUE: "5.000"
+CURRENCY_SYMBOL: "R$"
+CTA_TEXT: "CRIAR MINHA CAIXINHA"
+TONE: aspirational
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"

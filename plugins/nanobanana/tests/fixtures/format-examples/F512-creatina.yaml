@@ -1,0 +1,18 @@
+PRODUCT_OR_SERVICE: Creatina Douravita 300g + Multivitamínico 60cps
+HEADLINE: "Quanto voce economiza na assinatura trimestral?"
+INPUT_LABEL_1: "Dose diaria de creatina (g)"
+INPUT_VALUE_1: "5 g"
+INPUT_LABEL_2: "Tempo de uso continuo"
+INPUT_VALUE_2: "12 meses"
+INPUT_LABEL_3: "Plano atual"
+INPUT_VALUE_3: "Compra avulsa"
+RESULT_VALUE: "R$ 2.847"
+RESULT_LABEL: "Economia estimada / ano"
+CTA_TEXT: "CALCULAR MINHA ECONOMIA"
+MICROCOPY: "*baseado em preco medio avulso 2026 vs assinatura trimestral"
+TONE: rational-clear
+PRODUCT_CATEGORY: roi-calculator
+PRODUCT_STYLE: saas-dashboard
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"
+PALETTE_VARIANT: green-gain

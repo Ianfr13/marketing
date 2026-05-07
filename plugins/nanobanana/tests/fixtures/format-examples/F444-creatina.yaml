@@ -1,0 +1,18 @@
+BRAND_NAME: Douravita
+PRODUCT_CATEGORY: health-supplement
+PRODUCT_STYLE: community-premium
+HEADLINE: "SEJA EMBAIXADOR\nDOURAVITA"
+CREATOR_COUNT: "5"
+CREATOR_DEMOGRAPHIC: brazilian adults 55-70 active and vibrant, diverse gender and ethnicity, home studio lifestyle look
+BENEFIT_COUNT: "3"
+SLOT_TAG: "50 VAGAS"
+ACCENT_COLOR: "#FACC15"
+CTA_TEXT: "APLICAR AGORA"
+DEADLINE_LINE: "inscrições até 30 de maio"
+TONE: empowering-community
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"
+# benefícios a renderizar no grid:
+# - COMISSÃO: ATÉ 30%
+# - KIT MENSAL: GRÁTIS
+# - COMUNIDADE: EXCLUSIVA

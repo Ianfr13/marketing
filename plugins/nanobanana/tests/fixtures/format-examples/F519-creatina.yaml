@@ -1,0 +1,16 @@
+BRAND_OR_SERVICE: Atendimento Nutricional Douravita 55+
+AGENT_NAME: "Amanda (Nutri Douravita)"
+AGENT_AVATAR_DESCRIPTION: Brazilian woman early 30s, gentle smile, white lab coat with Douravita pin, soft studio light
+MESSAGE_1_AGENT: "Oi! Vi que voce tem interesse em comecar creatina. Posso te fazer 2 perguntinhas rapidas pra recomendar a dose certa?"
+TIME_1: "14:32"
+MESSAGE_2_USER: "Pode sim, manda"
+MESSAGE_3_AGENT: "Otimo! Qual sua idade e o objetivo principal — energia, forca ou recuperacao?"
+MESSAGE_4_AGENT_QUESTION: "(digitando)"
+RESPONSE_TIME: "3 min"
+CTA_TEXT: "RESPONDER NO WHATSAPP"
+TONE: friendly-consultative
+PRODUCT_CATEGORY: conversational-lead
+PRODUCT_STYLE: whatsapp-mimetic
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "9:16"
+PLATFORM_VARIANT: whatsapp

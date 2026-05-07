@@ -1,0 +1,18 @@
+BRAND_NAME: Douravita
+PRODUCT_NAME: Creatina Douravita 300g
+PRODUCT_CATEGORY: suplementos 55+
+PRODUCT_HERO_VISUAL: matte-black plastic jar with gold foil DOURAVITA CREATINA label, 300g, screw-top lid, premium supplement
+HEADLINE_MAIN: "TODO\nSUPLEMENTO\nPRA 55+\nÉ UMA FARSA.\n(Menos 1.)"
+FONT_STYLE: heavy editorial serif like Playfair Display Black mixed with italic Canela for the key word
+ALIGNMENT: left-aligned
+TEXT_COLOR: pure white #FFFFFF
+EMPHASIS_TYPE: italic-serif-mix + color-swap
+EMPHASIS_TREATMENT: the word 'FARSA' is rendered in saturated red #E63946, in italic heavy serif (Playfair italic), 15% larger than surrounding words; the parenthetical "(Menos 1.)" is in smaller size but bright yellow #FFD60A, feels like a footnote drop
+ACCENT_COLOR: red #E63946 (primary) and yellow #FFD60A (parenthetical)
+PRODUCT_POSITION: lower-right corner, rotated -5 degrees, catching side-light dramatically, casting soft shadow on the black background
+BYLINE: "— Douravita. E a gente prova."
+CTA_TEXT: "VEJA A PROVA →"
+BG_COLOR_NAME: pure black
+BG_HEX: "#0A0A0A"
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"

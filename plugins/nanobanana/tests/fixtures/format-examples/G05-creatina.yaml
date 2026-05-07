@@ -1,0 +1,19 @@
+BRAND_NAME: Douravita
+PRODUCT_NAME: Creatina Douravita 300g
+PRODUCT_HERO_VISUAL: matte-black plastic jar with gold foil DOURAVITA CREATINA label, 300g, open lid with a chrome measuring scoop resting half-inside
+INGREDIENTS_LIST: pure creatine monohydrate powder, a chrome measuring scoop, a clear glass of water, a single lemon slice, a sprig of rosemary
+INGREDIENT_ARRANGEMENT: 10 elements distributed radially — scoop to the upper-right, lemon to the left at mid-height, rosemary above the jar, water glass toward lower-right partially tipped showing splash, powder clouds radiating outward
+INGREDIENT_RENDER_SPEC: |
+  - Pure creatine powder: ultra-fine white powder in suspension, visible individual particles creating a soft cloud behind the jar, slight motion blur streaks
+  - Chrome measuring scoop: polished metal with reflective highlights, partially filled with creatine, mid-spill showing powder trailing from the scoop
+  - Clear glass of water: transparent glass, water tilted mid-splash, visible droplets breaking off
+  - Lemon slice: bright yellow cross-section, translucent segments, a few droplets on the surface
+  - Rosemary sprig: green needle leaves, visible tiny fibers, slight curve suggesting motion
+LIQUID_POWDER_CLAUSE: a prominent cloud of fine creatine powder in suspension radiating outward from the jar opening, individual particles catching the backlight, plus a few isolated water droplets near the splashing glass
+BG_COLOR_NAME: deep warm gold
+BG_HEX: "#D4A017"
+HEADLINE: "SÓ O QUE VOCÊ VÊ."
+SUBHEAD: "CREATINA PURA · 300G · 100 DOSES"
+TEXT_COLOR: solid black #0A0A0A
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"

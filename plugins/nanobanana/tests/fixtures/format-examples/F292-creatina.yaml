@@ -1,0 +1,13 @@
+PLATFORM_NAME: Mercado Bitcoin
+PRODUCT_STYLE: clean-education
+PRODUCT_CATEGORY: crypto-onboarding
+HEADLINE: "Começar em Bitcoin\nem 3 passos simples."
+STEP_1_LABEL: "Baixe o app grátis"
+STEP_2_LABEL: "Confirme CPF em 2 min"
+STEP_3_LABEL: "Compre R$ 10 em BTC"
+VALUE_HIGHLIGHT: "A partir de R$ 10"
+TONE: educacional-amigavel
+LANGUAGE: Portuguese (Brazil)
+CTA_TEXT: "Começar Agora"
+RISK_DISCLAIMER: "Criptoativo de alto risco. Rentabilidade passada não garante futura. Não é recomendação."
+ASPECT_RATIO: "4:5"

@@ -1,0 +1,18 @@
+BRAND_NAME: Douravita Club
+PRODUCT_STYLE: modern-saas
+PRODUCT_CATEGORY: saas-mobile-app
+DEVICE_TYPE: "iPhone 15 Pro"
+APP_NAME: "Douravita Club"
+FEATURE_SHOWCASE: "tela com protocolo personalizado 'Creatina 5g/dia' + calendário semanal com checks verdes e lembrete de próxima dose '20h'"
+FEATURE_LABEL: "lembretes smart"
+HEADLINE: "Seu protocolo de creatina, dentro do seu celular."
+SUBHEADLINE: "Dose certa, hora certa, nunca mais esquece."
+BG_COLOR_1: "#7C3AED"
+BG_COLOR_2: "#3B82F6"
+ACCENT_COLOR: "#FBBF24"
+UI_THEME: light
+CTA_TEXT: "Baixar grátis"
+CREDENTIAL_TEXT: "Grátis para clientes Douravita • Disponível iOS e Android"
+TONE: confident-clean
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"

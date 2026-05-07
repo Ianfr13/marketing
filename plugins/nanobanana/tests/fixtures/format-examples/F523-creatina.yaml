@@ -1,0 +1,17 @@
+PRODUCT_NAME: Douravita Longevidade
+GENERATOR_TYPE: rotina de suplementação personalizada
+PRODUCT_CATEGORY: health-supplement
+PRODUCT_STYLE: modern
+HEADLINE: "QUAL SUA ROTINA IDEAL DEPOIS DOS 55?"
+BADGE_LABEL: "GERADOR GRATUITO"
+INPUT_LABEL_1: "Idade"
+INPUT_EXAMPLE_1: "58 anos"
+INPUT_LABEL_2: "Objetivo"
+INPUT_EXAMPLE_2: "força + energia"
+OUTPUT_LABEL: "Sugestão"
+OUTPUT_EXAMPLE: "CREATINA + MAGNÉSIO"
+MICROCOPY: "Gera o seu em 10 segundos"
+TONE: tech-friendly
+LANGUAGE: Portuguese (Brazil)
+CTA_TEXT: "GERAR MEU PLANO"
+ASPECT_RATIO: "4:5"

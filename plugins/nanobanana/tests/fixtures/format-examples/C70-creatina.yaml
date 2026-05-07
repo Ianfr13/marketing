@@ -1,0 +1,22 @@
+DOMAIN: "saúde depois dos 55"
+MODE: "light"
+ACCENT_COLOR: "#10B981"
+COVER_HEADLINE: "MEU STACK PRA SAÚDE 55+"
+COVER_SUBTITLE: "6 coisas que eu realmente uso todo dia"
+TOTAL_ITEMS: "6"
+TOTAL_SLIDES: "8"
+BRAND_NAME: Douravita
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"
+TONE: curador-honesto
+CTA_HEADLINE: "PDF COM TODOS OS LINKS"
+CTA_SUBTEXT: "6 itens, links diretos, no seu email em 1 min."
+CTA_TEXT: "QUERO O PDF"
+
+items:
+  - { n: 2, item: "01", category: "LIVRO", name: "Outlive — Peter Attia", purpose: "Base da minha cabeça sobre medicina de longevidade.", why: "Não tem papo fofo. É o livro que me fez focar em força." }
+  - { n: 3, item: "02", category: "APP", name: "Strong (treino)", purpose: "Registra progressão de carga e volume.", why: "Sem app, eu esqueço — e treino sem progressão não conta." }
+  - { n: 4, item: "03", category: "HARDWARE", name: "Garmin Vivosmart 5", purpose: "Passos, frequência, sono, estresse.", why: "Uso pra garantir 8.000 passos/dia. Sem meta, não acontece." }
+  - { n: 5, item: "04", category: "ROTINA", name: "Sol + café das 7h", purpose: "Reset de ritmo circadiano.", why: "10 min no sol antes das 9h — mudou minha energia de tarde." }
+  - { n: 6, item: "05", category: "SUPLEMENTO", name: "Magnésio dimalato", purpose: "Suporte a sono e músculo.", why: "À noite, 300mg. Durmo mais profundo, sem cãibra." }
+  - { n: 7, item: "06", category: "SUPLEMENTO", name: "Creatina Douravita 300g", purpose: "Reverte sarcopenia + energia celular.", why: "Criei porque não achei uma 99.9% pura no Brasil. 3g todo dia.", house: true, houseLine: "Criei porque nenhuma no mercado tinha pureza suficiente" }

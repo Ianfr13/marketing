@@ -1,0 +1,31 @@
+BRAND_NAME: DOURAVITA
+PRODUCT_NAME: Creatina Douravita 300g
+LANGUAGE: Portuguese (Brazil)
+TONE: emocional
+TOTAL_CHAPTERS: 6
+SETUP_HEADLINE: "antes da Douravita eu tinha 54 anos e um diagnostico"
+SETUP_VISUAL: "homem 54 anos sentado cozinha iluminacao golden-hour olhando pela janela, expressao pensativa"
+chapters:
+  - n: 2
+    CHAPTER_HEADLINE: "o medico disse que eu tinha perdido 12% da massa"
+    CHAPTER_BODY: "sai do consultorio achando que era o comeco do fim"
+    CHAPTER_VISUAL: "exame de bioimpedancia sobre mesa de consultorio"
+  - n: 3
+    CHAPTER_HEADLINE: "tentei 7 suplementos em 2 anos"
+    CHAPTER_BODY: "gastei milhares, perdi tempo, e o resultado nao vinha"
+    CHAPTER_VISUAL: "potes de suplemento variados dispersos sobre bancada"
+  - n: 4
+    CHAPTER_HEADLINE: "ate entender que a dose certa era a chave"
+    CHAPTER_BODY: "a creatina funciona, mas ninguem ensinava como tomar"
+    CHAPTER_VISUAL: "caderno aberto com anotacoes manuscritas sobre dosagem"
+  - n: 5
+    CHAPTER_HEADLINE: "6 meses depois voltei a brincar com os meus netos"
+    CHAPTER_BODY: "e ai decidi que outros precisavam saber disso"
+    CHAPTER_VISUAL: "homem mais velho rindo com crianca no parque luz de fim de tarde"
+CLIMAX_QUOTE: "descobri que massa muscular depois dos 55 nao e sobre treino pesado — e sobre dar pro corpo o que ele precisa"
+FOUNDER_NAME: "Ian Francio"
+FOUNDER_ROLE: "fundador Douravita"
+CTA_HEADLINE: "e se a sua historia comecasse hoje?"
+CTA_VISUAL: "pote preto fosco Creatina Douravita sobre mesa de madeira rustica com xicara de cafe"
+CTA_TEXT: "QUERO CONHECER A DOURAVITA"
+ASPECT_RATIO: "4:5"

@@ -1,0 +1,22 @@
+BRAND_NAME: Douravita
+PRODUCT_NAME: Creatina Douravita 300g
+PRODUCT_HERO_VISUAL: matte-black plastic jar with gold foil DOURAVITA CREATINA label, 300g, screw-top lid
+BEFORE_STATE_DESCRIPTION: a 58-year-old Brazilian man, silver hair, sitting tired at his kitchen table in the late afternoon, one hand pressed to his forehead, a half-empty coffee cup in front, dim indoor light, looking like he's been fighting fatigue all day
+AFTER_STATE_DESCRIPTION: the same man 30 days later, now standing in a sunny backyard garden holding a watering can, sleeves rolled up, mid-laugh with genuine eye crinkles, energetic and present
+SPLIT_DIRECTION: horizontal split across the middle (BEFORE on top, AFTER on bottom)
+DIVIDER_STYLE: clean straight line with a subtle 1px gold highlight
+BEFORE_SIDE_SETUP: indoor kitchen with half-drawn blinds, fluorescent overhead light, muted blue-grey cast on skin and surfaces
+AFTER_SIDE_SETUP: outdoor garden with golden hour side light from upper-left, warm gold palette across skin, plants, and environment
+MODEL_BEFORE_POSE: seated at kitchen table, hand pressed to forehead, shoulders slumped, tired neutral expression
+MODEL_AFTER_POSE: standing in garden, shoulders back, mid-laugh with eyes crinkled, holding a watering can with flowers nearby
+BEFORE_ENVIRONMENT: kitchen table, half-empty coffee cup, folded newspaper, dim indoor
+AFTER_ENVIRONMENT: backyard garden with yellow flowers, golden afternoon sun, open sky behind
+AFTER_DOMINANT_COLOR: warm gold
+BEFORE_COLOR_PALETTE: muted cool greys, blue-beige, dessaturated skin tones
+BEFORE_LABEL: "DIA 1"
+AFTER_LABEL: "DIA 30"
+BEFORE_LABEL_COLOR: muted white #E5E5E5
+AFTER_LABEL_COLOR: pure white #FFFFFF
+HEADLINE: "30 DIAS MUDARAM TUDO."
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"

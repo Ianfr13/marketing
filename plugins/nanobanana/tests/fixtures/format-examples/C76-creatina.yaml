@@ -1,0 +1,22 @@
+CHECKLIST_TOPIC: Coisas pra fazer antes de começar a treinar depois dos 55
+LIST_TITLE: "COMEÇO DE ROTINA"
+COVER_HEADLINE: "5 COISAS PRA FAZER ANTES DE TREINAR AOS 55+"
+COVER_SUBHEADLINE: "Antes de começar, checa se já fez essas 5."
+TOTAL_SLIDES: "7"
+TOTAL_STEPS: "5"
+BRAND_NAME: Douravita
+PRODUCT_CATEGORY: health-supplement
+PRODUCT_STYLE: premium
+TONE: pratico-didatico
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"
+CTA_HEADLINE: "PRONTO PRA COMEÇAR?"
+CTA_TEXT: "COMEÇAR MEU POTE"
+SOCIAL_PROOF_LINE: "+12 mil brasileiros 55+ já salvaram essa lista"
+
+slides:
+  - { n: 2, step: "01", title: "Faça um check-up com seu médico", desc: "Pressão, glicemia e função renal. Três exames simples liberam o treino sem medo." , icon: "stethoscope line-art" }
+  - { n: 3, step: "02", title: "Meça sua pressão uma vez por semana", desc: "Simples, em casa, no mesmo horário. Acompanhamento mínimo previne o grande susto." , icon: "blood pressure monitor line-art" }
+  - { n: 4, step: "03", title: "Comece com creatina aprovada pela Anvisa", desc: "5g/dia, antes ou depois do treino. Escolha pote com laudo de lote disponível." , icon: "creatine jar with scoop line-art" }
+  - { n: 5, step: "04", title: "Ajuste a hidratação — 35ml/kg", desc: "Pessoa de 70kg = 2,45L de água/dia. Creatina puxa água pra dentro da célula — hidrate." , icon: "water bottle line-art" }
+  - { n: 6, step: "05", title: "Agende 3 treinos semanais no calendário", desc: "Dia e hora escritos. O que não está na agenda não acontece — especialmente depois dos 55." , icon: "calendar with 3 checkmarks line-art" }

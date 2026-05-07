@@ -1,0 +1,27 @@
+STORY_TITLE: "O dia que o sofá perdeu"
+STORY_THEME: "coragem depois dos 60"
+PROTAGONIST_NAME: "Helena Queiroz"
+PROTAGONIST_FIRST_NAME: "Helena"
+PROTAGONIST_AGE: "64"
+TIME_SPAN: "setembro 2024 → abril 2026"
+TOTAL_SLIDES: "8"
+TOTAL_CHAPTERS: "5"
+BRAND_NAME: Douravita
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"
+CTA_HEADLINE: "Seu capítulo I pode começar hoje"
+BRIDGE_COPY: "O protocolo que a Helena seguiu começou com 3g de creatina Douravita todo dia."
+CTA_TEXT: "COMEÇAR MINHA HISTÓRIA"
+CTA_MICRO: "kit inicial + protocolo PDF"
+
+chapters:
+  - { n: 2, roman: "I", heading: "O sofá venceu por 3 anos", photo: "woman reading on couch in afternoon light, warm but still, window curtains drawn", caption: "SETEMBRO/24", narrative: "Helena parou de viajar aos 61. Parou de jogar vôlei de praia aos 62. Aos 64, o sofá e a série viraram contrato silencioso." }
+  - { n: 3, roman: "II", heading: "Uma neta de 6 anos", photo: "little girl pulling adult hand, blurred motion, warm afternoon light, joy", caption: "OUT/24", narrative: "A neta pediu pra pular elástico. Helena disse 'vovó já não pula mais'. A frase saiu e ficou ecoando a semana inteira." }
+  - { n: 4, roman: "III", heading: "O dia em que o exame mudou tudo", photo: "hands holding medical exam paper on a kitchen table, natural light, subtle vulnerability", caption: "DEZ/24 — EXAME", narrative: "Dezembro. Densitometria: osteopenia avançada. O médico falou em 4 anos até fratura provável. Helena saiu do consultório com um papel e uma decisão." }
+  - { n: 5, roman: "IV", heading: "3 gramas. 30 minutos. Todo dia.", photo: "hand measuring creatine powder into morning coffee on kitchen counter", caption: "JAN/25 — COMEÇO", narrative: "Ela começou com 3 coisas simples: creatina no café, 30 minutos de caminhada no sol, 2 treinos de força por semana. Sem pressa. Sem meta de emagrecimento." }
+  - { n: 6, roman: "V", heading: "E o sofá virou pausa, não casa", photo: "helena in park sunset, linen shirt and smile, natural golden hour light", caption: "ABR/26 — HOJE", narrative: "18 meses depois, Helena voltou a viajar. O exame melhorou. Mas o que mais importa é que a neta agora chama ela pra pular." }
+
+KEY_QUOTE: "Achei que 64 era pra diminuir. Era pra começar."
+LESSONS:
+  - "O corpo aos 60+ responde. Só não é mais intuitivo — é intencional."
+  - "Começa pequeno. 3 gramas, 30 minutos. O resto vem."

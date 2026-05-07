@@ -1,0 +1,41 @@
+BRAND_NAME: DOURAVITA
+YEAR: "2025"
+TOPIC: "sarcopenia no brasil 55+"
+HOOK_HEADLINE: "o que os numeros dizem sobre envelhecer no brasil"
+HERO_STAT: "84%"
+HERO_CAPTION: "dos brasileiros 55+ tem perda silenciosa de massa muscular"
+TOTAL_DATA: 4
+LANGUAGE: Portuguese (Brazil)
+data_slides:
+  - n: 1
+    DATA_HEADLINE: "SARCOPENIA E SUB-DIAGNOSTICADA"
+    DATA_STAT: "9 EM 10"
+    DATA_CAPTION: "9 em cada 10 casos de sarcopenia nao sao detectados em consultas de rotina no SUS"
+    DATA_SOURCE: "SBGG 2023"
+    CHART_TYPE: "donut"
+    CHART_DATA: "90% nao diagnosticados (coral) vs 10% diagnosticados (gray)"
+  - n: 2
+    DATA_HEADLINE: "PERDA DE MASSA POR DECADA"
+    DATA_STAT: "-8%"
+    DATA_CAPTION: "queda media de 8% de massa magra a cada decada apos os 50, sem intervencao"
+    DATA_SOURCE: "Rosenberg 1997, atualizado 2021"
+    CHART_TYPE: "line-chart"
+    CHART_DATA: "curva descendente de 100% aos 30 para 70% aos 70"
+  - n: 3
+    DATA_HEADLINE: "CREATINA REVERTE PARCIALMENTE"
+    DATA_STAT: "+4,2%"
+    DATA_CAPTION: "ganho medio de massa em 12 semanas com creatina 5g/dia em idosos"
+    DATA_SOURCE: "Chilibeck et al. 2017"
+    CHART_TYPE: "horizontal-bar"
+    CHART_DATA: "grupo placebo +0,3% vs grupo creatina +4,2%"
+  - n: 4
+    DATA_HEADLINE: "FORCA DE PREENSAO PREDIZ LONGEVIDADE"
+    DATA_STAT: "2,5X"
+    DATA_CAPTION: "risco de mortalidade 2,5x maior em quem tem baixa forca de preensao apos os 60"
+    DATA_SOURCE: "Lancet 2015, PURE Study"
+    CHART_TYPE: "stacked-bar"
+    CHART_DATA: "comparativo coorte alta vs baixa forca de preensao"
+SYNTHESIS_HEADLINE: "o desafio em um grafico"
+CTA_HEADLINE: "o que os dados dizem: agir cedo importa"
+CTA_TEXT: "CONHECER A CREATINA DOURAVITA"
+ASPECT_RATIO: "4:5"

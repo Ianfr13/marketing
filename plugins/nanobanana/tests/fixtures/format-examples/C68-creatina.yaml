@@ -1,0 +1,28 @@
+RECIPE_NAME: "Shake de creatina com café e banana"
+RECIPE_NAME_SHORT: "SHAKE DA MANHÃ"
+SERVINGS: "1"
+TIME_MINUTES: "3"
+DIFFICULTY: "FÁCIL"
+TOTAL_SLIDES: "7"
+TOTAL_STEPS: "3"
+BRAND_NAME: Douravita
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"
+
+ingredients:
+  - "1 shot de café espresso (30ml)"
+  - "1 banana madura"
+  - "200ml de leite de aveia"
+  - "1 scoop (3g) de creatina Douravita"
+  - "1 col. chá de mel (opcional)"
+
+steps:
+  - { n: 3, title: "Meça a creatina", photo: "hand scooping creatine powder into blender", instruction: "1 scoop raso (3g). Não precisa saturar — todo dia é o que conta." }
+  - { n: 4, title: "Junte tudo no liquidificador", photo: "hand pouring espresso into blender with banana and oat milk already there", instruction: "Espresso, banana, leite, creatina e mel (se quiser). Tampa e bate." }
+  - { n: 5, title: "Bata 30 segundos", photo: "blender spinning with smoothie forming, warm kitchen", instruction: "30 segundos em velocidade alta. Sem grumos, cremoso, marromzinho." }
+
+CLOSING_HEADING: "Seu novo café da manhã"
+CLOSING_DESCRIPTION: "3 minutos, 380 kcal, 3g de creatina na rotina."
+PRO_TIP: "Troque o café por cacau puro à noite — creatina funciona igual."
+CTA_HEADLINE: "A CREATINA QUE FAZ ESSE SHAKE"
+CTA_TEXT: "QUERO O POTE"

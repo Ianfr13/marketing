@@ -1,0 +1,20 @@
+OUTCOME: "Mais energia depois dos 55"
+COVER_HEADLINE: "O QUE ESPERAR EM 180 DIAS"
+COVER_SUBTITLE: "Dia por dia, com creatina e 2 hábitos simples"
+TOTAL_TIMEFRAME: "7D — 30D — 90D — 180D"
+TOTAL_SLIDES: "7"
+BRAND_NAME: Douravita
+TONE: planejador-claro
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"
+CTA_HEADLINE: "O RELÓGIO COMEÇA HOJE"
+CTA_TEXT: "COMEÇAR MEU DIA 0"
+SOCIAL_PROOF_LINE: "+12 mil brasileiros 55+ no dia 0 neste mês"
+DISCLAIMER: "Resultados individuais — protocolo não substitui consulta médica"
+
+milestones:
+  - { n: 2, marker: "DIA 0", label: "LINHA DE BASE", title: "Onde você tá agora", happens: ["Energia cai às 14h", "Cochilo inevitável", "Treino curto"], do: ["Anotar baseline de peso e sono", "Foto do dia 0"] }
+  - { n: 3, marker: "DIA 7", label: "PRIMEIRA MUDANÇA", title: "Sono profundo volta primeiro", happens: ["Dorme mais rápido", "Acorda menos na madrugada", "Humor regula"], do: ["Manter 3g creatina todo dia", "Sol 10min antes das 9h"] }
+  - { n: 4, marker: "DIA 30", label: "PRIMEIRO GANHO MENSURÁVEL", title: "Energia chega às 18h firme", happens: ["Sem cochilo de tarde", "Foco sustenta reunião longa", "Proteína matinal vira automática"], do: ["Pesar massa magra", "Aumentar caminhada pra 20min"] }
+  - { n: 5, marker: "DIA 90", label: "CONSOLIDAÇÃO", title: "Corpo já mudou — força sobe", happens: ["Levanta bolsa de compras sem pensar", "Neto no colo sem dor nas costas", "Exame glicose normaliza"], do: ["Manter rotina", "Celebrar marco"] }
+  - { n: 6, marker: "DIA 180", label: "PLATÔ SUSTENTÁVEL", title: "Não precisa mais pensar", happens: ["Tudo virou hábito", "Nova linha de base", "Volta pra esporte antigo"], do: ["Revisar exames", "Contar pra 3 amigos"] }

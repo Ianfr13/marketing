@@ -1,0 +1,20 @@
+PRODUCT_NAME: Creatina Douravita 300g
+COVER_HEADLINE: "O QUE DIZEM +12 MIL CLIENTES"
+AGGREGATE_RATING: "4.8"
+TOTAL_REVIEWS: "2.340"
+TOTAL_REVIEWS_LINE: "em 2.340 avaliações verificadas"
+TOTAL_SLIDES: "7"
+BRAND_NAME: Douravita
+PRODUCT_CATEGORY: health-supplement
+PRODUCT_STYLE: premium
+TONE: humano-autentico
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"
+CTA_HEADLINE: "JUNTE-SE A ELES"
+CTA_TEXT: "QUERO COMEÇAR"
+
+reviews:
+  - { n: 1, name: "Dona Helena", age: "62 anos", city: "Curitiba, PR", appearance: "smiling Brazilian woman in her 60s, silver hair", quote: "Tomei por 90 dias e voltei a caminhar com os netos sem cansar. Não é milagre, é constância.", date: "mar/2026" }
+  - { n: 2, name: "Seu Antônio", age: "68 anos", city: "Recife, PE", appearance: "Brazilian man late 60s warm smile", quote: "O médico disse que minha massa magra aumentou no último exame. Tomo há 6 meses.", date: "fev/2026" }
+  - { n: 3, name: "Marta L.", age: "57 anos", city: "Porto Alegre, RS", appearance: "Brazilian woman 50s, natural confident look", quote: "Comprei desconfiada. Hoje é o suplemento que não falta aqui em casa.", date: "jan/2026" }
+  - { n: 4, name: "Carlos A.", age: "60 anos", city: "São Paulo, SP", appearance: "Brazilian man 60s active outdoorsy", quote: "Treino de força 3x por semana. Aos 60. A creatina me deu o empurrão que faltava pra recuperação.", date: "mar/2026" }

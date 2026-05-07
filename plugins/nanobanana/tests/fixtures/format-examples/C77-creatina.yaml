@@ -1,0 +1,22 @@
+CHOICE_TOPIC: 5 escolhas de quem treina depois dos 55
+COVER_LABEL: "ESTA OU AQUELA?"
+COVER_HEADLINE: "5 ESCOLHAS QUE MUDAM SEU TREINO AOS 55+"
+COVER_SUBHEADLINE: "Deslize e veja qual você vinha fazendo"
+TOTAL_SLIDES: "7"
+TOTAL_STEPS: "5"
+BRAND_NAME: Douravita
+PRODUCT_CATEGORY: health-supplement
+PRODUCT_STYLE: premium
+TONE: decisivo-didatico
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"
+CTA_HEADLINE: "A ESCOLHA CERTA EXISTE"
+CTA_TEXT: "ESCOLHER MEU POTE"
+SOCIAL_PROOF_LINE: "+12 mil brasileiros 55+ escolheram certo"
+
+slides:
+  - { n: 2, step: "01", q: "ESCOLHA 1 — QUAL CREATINA?", a_t: "COM LAUDO", a_d: "Lote rastreável, pureza 99.9%, teste terceiro.", b_t: "SEM LAUDO", b_d: "Preço bom, origem incerta." }
+  - { n: 3, step: "02", q: "ESCOLHA 2 — COMO TOMAR?", a_t: "5G/DIA", a_d: "Dose segura todo dia, sem loading pesado.", b_t: "20G LOADING", b_d: "Fórmula antiga, sobrecarrega rim." }
+  - { n: 4, step: "03", q: "ESCOLHA 3 — QUANDO TOMAR?", a_t: "CONSISTÊNCIA", a_d: "Mesmo horário todo dia, vira ritual.", b_t: "QUANDO LEMBRA", b_d: "Pulou 3 dias, perdeu saturação." }
+  - { n: 5, step: "04", q: "ESCOLHA 4 — DE ONDE VEM?", a_t: "ANVISA", a_d: "Registrada e fiscalizada no Brasil.", b_t: "GRINGA INCERTA", b_d: "Rótulo traduzido, sem controle." }
+  - { n: 6, step: "05", q: "ESCOLHA 5 — E A ÁGUA?", a_t: "35ML/KG", a_d: "2,5L para 70kg, creatina puxa água.", b_t: "QUANDO LEMBRA", b_d: "Cãibra, cabeça pesada, rim ruim." }

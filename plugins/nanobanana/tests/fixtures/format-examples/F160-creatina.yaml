@@ -1,0 +1,20 @@
+BRAND_NAME: Douravita
+PRODUCT_STYLE: modern-startup
+PRODUCT_CATEGORY: lead-magnet-tool
+TOOL_NAME: "Calculadora de Creatina 55+"
+HEADLINE: "Quanto de creatina você realmente precisa?"
+SUBHEADLINE: "Descubra em 30 segundos — baseado em peso e idade."
+BG_COLOR_1: "#10B981"
+BG_COLOR_2: "#06B6D4"
+ACCENT_COLOR: "#1D4ED8"
+HIGHLIGHT_COLOR: "#FBBF24"
+CTA_COLOR: "#000000"
+INPUT_1_LABEL: "Idade"
+INPUT_2_LABEL: "Peso (kg)"
+CALC_BUTTON_LABEL: "Calcular"
+RESULT_PREVIEW: "5.2g/dia"
+CTA_TEXT: "CALCULAR GRÁTIS"
+GUARANTEE_TEXT: "100% grátis • Resultado em 30s"
+TONE: helpful-direct
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"

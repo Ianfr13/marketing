@@ -1,0 +1,15 @@
+APP_NAME: Douravita
+PRODUCT_CATEGORY: health-app
+PRODUCT_STYLE: premium
+TIER_LABEL: "CLUBE PRO"
+HEADLINE: "Desbloqueie tudo que o Clube entrega"
+FEATURE_1: "Entrega expressa em 24h"
+FEATURE_2: "Consulta nutricional por mês"
+FEATURE_3: "Pausar sem perder preço"
+FEATURE_4: "Novos lançamentos em primeira mão"
+PRICE_DISPLAY: "R$ 19,90/mês"
+CTA_TEXT: "VIRAR PRO AGORA"
+RISK_REVERSAL: "Cancele em 1 toque, sem multa"
+TONE: elevated
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"

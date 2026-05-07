@@ -1,0 +1,16 @@
+BRAND_NAME: Douravita
+PRODUCT_STYLE: institutional-trust
+PRODUCT_CATEGORY: compliance-seals-supplement
+COMPLIANCE_LABEL: "CERTIFICADO POR"
+HEADLINE: "O mesmo rigor de um laboratório farmacêutico, no seu suplemento."
+BADGE_COUNT: "4"
+GRID_ARRANGEMENT: "2x2"
+BADGE_LIST: "ANVISA, GMP, ISO 9001, Lote rastreável"
+BADGE_1_NAME: "ANVISA"
+BADGE_1_DESC: "Registro MS 6.7890.0001"
+CONFIRMATION_TEXT: "Auditado trimestralmente • Lote rastreável"
+CTA_TEXT: "Ver certificados completos"
+CTA_COLOR: "#1E40AF"
+TONE: institutional
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"

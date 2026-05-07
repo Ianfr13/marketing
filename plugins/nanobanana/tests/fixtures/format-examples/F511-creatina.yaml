@@ -1,0 +1,17 @@
+QUIZ_TITLE: Descubra seu perfil de longevidade
+QUESTION: "Qual e o seu maior desafio apos os 55?"
+NUM_OPTIONS: 4
+OPTION_1: "Falta de energia durante o dia"
+OPTION_2: "Perda de massa muscular"
+OPTION_3: "Sono ruim e humor oscilante"
+OPTION_4: "Imunidade baixa frequente"
+PROGRESS_PERCENT: 33
+PROGRESS_LABEL: "Pergunta 1 de 3"
+CTA_TEXT: "DESCOBRIR MEU PERFIL"
+MICROCOPY_BOTTOM: "Leva 30 segundos / gratis / sem cadastro no inicio"
+TONE: friendly-curious
+PRODUCT_CATEGORY: interactive-quiz
+PRODUCT_STYLE: flat-mobile-ui
+LANGUAGE: Portuguese (Brazil)
+ASPECT_RATIO: "4:5"
+PALETTE_VARIANT: purple-blue
