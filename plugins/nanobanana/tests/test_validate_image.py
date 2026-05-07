@@ -27,7 +27,8 @@ def test_validate_image_rejects_wrong_dimensions(tmp_path: Path):
     _make_png(p, 1024, 1024)
     result = validate_image(image_path=p, expected_pixels="1080x1350", expected_text=None)
     assert result.ok is False
-    assert any("dimensions" in f.lower() for f in result.failures)
+    # 08.2-01: canonical prefix "AR EXPLICIT:" replaced legacy "dimensions mismatch:"
+    assert any(f.startswith("AR EXPLICIT:") for f in result.failures)
 
 
 def test_validate_image_reports_clear_dimension_diff(tmp_path: Path):

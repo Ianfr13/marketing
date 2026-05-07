@@ -183,7 +183,8 @@ def test_run_tasks_executes_validate_after_generate(tmp_path: Path, monkeypatch)
     tasks = parse_tasks_md((ws / "tasks.md").read_text())
     val_tasks = [t for t in tasks if t.kind == "validate"]
     assert all(t.status == TaskStatus.FAILED for t in val_tasks)
-    assert all("dimensions" in (t.error or "") for t in val_tasks)
+    # 08.2-01: canonical prefix "AR EXPLICIT:" replaced legacy "dimensions mismatch:"
+    assert all("AR EXPLICIT:" in (t.error or "") for t in val_tasks)
 
 
 def test_run_tasks_atomic_write_leaves_no_tmp_files(tmp_path: Path):

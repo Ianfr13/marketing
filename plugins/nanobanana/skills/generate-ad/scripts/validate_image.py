@@ -76,8 +76,10 @@ def validate_image(*, image_path: Path, expected_pixels: str,
         actual_w, actual_h = img.size
     exp_w, exp_h = _parse_pixels(expected_pixels)
     if (actual_w, actual_h) != (exp_w, exp_h):
+        ratio = actual_w / actual_h if actual_h else 0.0
         failures.append(
-            f"dimensions mismatch: got {actual_w}x{actual_h}, expected {expected_pixels}"
+            f"AR EXPLICIT: rendered {actual_w}x{actual_h} (AR ratio {ratio:.3f}), "
+            f"expected {expected_pixels}"
         )
 
     # --- text ---
@@ -86,9 +88,9 @@ def validate_image(*, image_path: Path, expected_pixels: str,
         ocr_low = ocr.lower()
         for needle in expected_text:
             if needle.lower() not in ocr_low:
+                got = ocr[:60]
                 failures.append(
-                    f"text not found in OCR output: {needle!r} "
-                    f"(extracted: {ocr[:120]!r}{'...' if len(ocr) > 120 else ''})"
+                    f"SPELLING ERROR: rendered '{got}', expected '{needle}'"
                 )
 
     # --- palette ---
@@ -100,8 +102,8 @@ def validate_image(*, image_path: Path, expected_pixels: str,
             best = min((_euclidean_rgb(dom, p) for p in palette_rgbs), default=999.0)
             if best > 50.0:
                 failures.append(
-                    f"palette mismatch: dominant color RGB{dom} not near any "
-                    f"palette color (closest distance={best:.0f}, threshold=50)"
+                    f"COLOR DRIFT: dominant RGB{dom} is {best:.0f} away from "
+                    f"nearest palette color (threshold 50)"
                 )
                 break  # one mismatch is enough; don't spam
 
