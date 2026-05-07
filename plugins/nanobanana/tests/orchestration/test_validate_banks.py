@@ -299,6 +299,25 @@ def _bootstrap_full_pass_workspace(tmp_path: Path) -> Path:
     from clean fixtures."""
     ws = _bootstrap_through_iniciar(tmp_path)
 
+    # Drop a briefing.json with a paleta that allows the white/black scheme
+    # the clean design candidate uses. validate_design_external autodiscovers
+    # produto from <ws>/research/briefing.json.
+    research_dir = ws / "research"
+    research_dir.mkdir(exist_ok=True)
+    (research_dir / "briefing.json").write_text(
+        json.dumps({
+            "produto": {
+                "categoria": "suplemento",
+                "paleta": {
+                    "primaria": "#FFFFFF",
+                    "secundaria": "#000000",
+                    "proibidas": [],
+                },
+            },
+        }, ensure_ascii=False),
+        encoding="utf-8",
+    )
+
     # Per-cell artifacts so the 3 external validators have data to read.
     _write_per_cell_copy(ws, "P1_HOOK_AIDA_F121_FEED", [_make_clean_copy_candidate()])
     _write_per_cell_design(
