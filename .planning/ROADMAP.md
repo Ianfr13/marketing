@@ -25,6 +25,10 @@ restam para esta milestone.
 - [x] **Phase 6: copy-writer subagent** - Emit copy_bank.yaml per matrix cell with rastreabilidade obrigatória + ASCII review mockups + prompt-injection defense
 - [x] **Phase 7: design-writer subagent** - Emit color_lock + typography + visual_anchors per (formato × hook × copy_id) — NOT per placement (P0.6/D-026)
 - [x] **Phase 8: End-to-end orchestration** - Wire 3 subagents into ORCHESTRATION.md DAG; expose 8 skill subcommands; replace fixtures with real subagent outputs
+- [ ] **Phase 5.1: voice-researcher closure & status wiring** (INSERTED — gap closure 2026-05-07) - Resolve 05-REVIEW.md BLOCKERs (BL-01 PII regex, BL-02 Apify cost), produce 05-VERIFICATION.md, wire `phase_1_research=completed` and trace_id_root propagation in research orchestrator
+- [ ] **Phase 8.1: `iniciar` subcommand + context.md schema + matriz wiring** (INSERTED — gap closure 2026-05-07) - Implement `scripts/validate_spec.py` + `iniciar` executable producing `context.md` + matriz_teste; advance `phase_2_briefing` + `phase_3_matriz`; rethread `context.md` into `build_copy`
+- [ ] **Phase 8.2: `validar` + `gerar` wiring + image validation** (INSERTED — gap closure 2026-05-07) - Implement `scripts/validate.py` (OCR/AR/histograma); wire `validar` cross-bank validation and `gerar` finalize to advance `phase_4_validate` + `phase_5_generate`
+- [ ] **Phase 8.3: cross-phase trace_id propagation** (INSERTED — gap closure 2026-05-07) - Default orchestrator scripts' `--trace-id` to `pipeline_state.trace_id_root`; E2E grep test walks single trace_id research → copy → design → build → generate → validate
 - [ ] **Phase 9: End-to-end validation** - Execute success metric: 1 campanha (ômega-3) × 50 conceitos × 4 placements = 200 PNGs validados, custo dentro do hard cap
 
 ## Phase Details
@@ -182,6 +186,60 @@ Plans:
 - [x] 08-02-PLAN.md — CLI wrappers + SKILL.md executable wiring (`orchestrate.py`, `external_budget_guard.py`)
 - [x] 08-03-PLAN.md — E2E orchestration regression for all 6 roadmap criteria
 
+### Phase 5.1: voice-researcher closure & status wiring (INSERTED 2026-05-07)
+**Goal**: Phase 5 sai de "landed-without-verification" para "verified". 05-REVIEW.md BLOCKERs fechados, 05-VERIFICATION.md emitido, e o research orchestrator passa a marcar `phase_1_research=completed` e propagar `pipeline_state.trace_id_root` como prefixo de trace_id.
+**Depends on**: Phase 5
+**Requirements**: REQ-research-agent (formaliza), REQ-secrets-management (formaliza)
+**Gap Closure**: closes 05-REVIEW.md BL-01 + BL-02; partially closes WIRING_GAP-1 (research finalize sets phase status); partially closes WIRING_GAP-7 (trace_id default)
+**Success Criteria** (what must be TRUE):
+  1. 05-REVIEW.md BL-01 (PII regex: phone false-negative + RG false-positive) corrigido com testes de regressão
+  2. 05-REVIEW.md BL-02 (Apify cost capture trusts mock-supplied `cost_usd`) corrigido — custo derivado de unit price × actor results
+  3. 05-REVIEW-FIX.md emitido cobrindo todos os BLOCKERs e WARNINGs aplicáveis; 05-VERIFICATION.md emitido com status: passed
+  4. `scripts/run_research_agent.py` finalize marca `pipeline_state.phases.phase_1_research.status = "completed"` na transação
+  5. `scripts/run_research_agent.py` default --trace-id deriva de `pipeline_state.trace_id_root` quando não passado explicitamente
+  6. Suite pytest sem regressões; full suite (~1373) continua verde
+**Plans**: TBD
+
+### Phase 8.1: `iniciar` subcommand + context.md schema + matriz wiring (INSERTED 2026-05-07)
+**Goal**: Operator roda `/generate-ad iniciar "<slug>"` e termina com `context.md` + matriz_teste validados, com `phase_2_briefing` E `phase_3_matriz` marcados completed. `validate_spec.py` aplica C1–C22. `build_copy.py` lê `context.md`/matriz_teste e expande as células confirmadas pelo humano (não só `briefing-suggestions.yaml`).
+**Depends on**: Phase 5.1
+**Requirements**: REQ-context-schema, REQ-skill-subcommands (parcial), REQ-orchestration-DAG (parcial), REQ-copy-agent (rethread)
+**Gap Closure**: closes WIRING_GAP-2 (parte 1 — validate_spec.py), WIRING_GAP-3 (iniciar executable), WIRING_GAP-5 (SUBCOMMANDS["iniciar"] avança ambas fases), FLOW_GAP-4 (build_copy lê context.md)
+**Success Criteria** (what must be TRUE):
+  1. `scripts/validate_spec.py` valida `context.md` frontmatter contra `context.schema.json` (Draft 2020-12, additionalProperties:false em todos os níveis); regras C1–C12 + C20 hard-fail; C13–C19 e C21–C22 honram `defaults.severidade_validacao`; C20 opt-in via `--verify-evidence` (D-014)
+  2. `scripts/iniciar.py` (ou `build_briefing.py`) é o entry point do subcomando `iniciar`; produz `<workspace>/context.md` e matriz_teste expandida; em transação atômica marca `phase_2_briefing.status = "completed"` E `phase_3_matriz.status = "completed"`
+  3. `lib/orchestration.SUBCOMMANDS["iniciar"]` lista ambas as fases (`phase_2_briefing` e `phase_3_matriz`); preflight de `copy` passa após `iniciar` ter rodado
+  4. `scripts/build_copy.py` lê `context.md` + matriz_teste do workspace; decisões operator-confirmadas de funil/persona/oferta/placement/big-idea aparecem na briefing renderizada para o copy-writer
+  5. SKILL.md atualizado: `iniciar` step section aponta para os scripts reais; remove referências a scripts inexistentes
+  6. Testes: `tests/orchestration/test_iniciar_e2e.py` exercita preflight `copy` antes/depois de `iniciar`; `tests/copy/test_build_copy_reads_context.py` verifica rethread; suite cresce sem regressões
+**Plans**: TBD
+
+### Phase 8.2: `validar` + `gerar` wiring + image validation (INSERTED 2026-05-07)
+**Goal**: Operator roda `/generate-ad validar` e `/generate-ad gerar` com fluxo funcional fim-a-fim. `scripts/validate.py` checa cada PNG (OCR PT-BR + AR + histograma); `validar` consolida bancos e marca `phase_4_validate=completed`; `gerar` finalize marca `phase_5_generate=completed`. Preflight do gerar deixa de ser bloqueado.
+**Depends on**: Phase 8.1
+**Requirements**: REQ-image-validation, REQ-skill-subcommands (resto), REQ-orchestration-DAG (resto)
+**Gap Closure**: closes WIRING_GAP-1 (resto — validar/gerar finalize), WIRING_GAP-2 (parte 2 — validate.py), WIRING_GAP-6 (validar implementa cross-bank validation)
+**Success Criteria** (what must be TRUE):
+  1. `scripts/validate.py <png>` checa OCR PT-BR vs text_lock, AR via Pillow, histograma de cor vs color_lock; mismatch produz mensagem injetável ("SPELLING ERROR", "AR EXPLICIT", "COLOR DRIFT") para próxima retentativa
+  2. `validar` subcomando: novo `scripts/validate_banks.py` (ou extensão de orchestrate.py) cruza copy_bank.yaml × design_bank.yaml × context.md, re-roda os 3 validators externos, e em transação marca `phase_4_validate.status = "completed"` quando passar
+  3. `gerar` finalize (em `run_tasks.py` ou wrapper) marca `phase_5_generate.status = "completed"` quando todas as células atingirem `image_validated`
+  4. SKILL.md `gerar` step 5 aponta para o `scripts/validate.py` real
+  5. Preflight da Phase 9 (E2E acceptance) deixa de bloquear pelo `phase_4_validate=pending` ou `phase_5_generate=pending`
+  6. Testes: `tests/orchestration/test_validar_gerar_e2e.py` exercita o fluxo completo após `iniciar`+`copy`+`design`; suite sem regressões
+**Plans**: TBD
+
+### Phase 8.3: cross-phase trace_id propagation (INSERTED 2026-05-07)
+**Goal**: Um único trace_id flui através de research → copy → design → build_prompts → run_tasks → validate, sem operator passar `--trace-id` manualmente. `grep <trace_id> .log/*.jsonl` retorna histórico cronológico end-to-end.
+**Depends on**: Phase 8.2
+**Requirements**: REQ-orchestration-trace_id
+**Gap Closure**: closes WIRING_GAP-7 (resto)
+**Success Criteria** (what must be TRUE):
+  1. `scripts/run_research_agent.py`, `scripts/build_copy.py`, `scripts/build_design.py`, `scripts/build_prompts.py`, `scripts/run_tasks.py`, `scripts/validate.py` default `--trace-id` para um derivado de `pipeline_state.trace_id_root` (com sufixo de fase quando aplicável)
+  2. SKILL.md documenta que trace_id é auto-propagado via pipeline_state.trace_id_root; operator não precisa passar `--trace-id` em nenhum subcomando
+  3. Teste E2E: `tests/orchestration/test_trace_id_e2e.py` roda fluxo completo (com mocks) e verifica que `grep <trace_id> .log/*.jsonl` retorna eventos das 6 fases na ordem cronológica correta
+  4. Suite sem regressões
+**Plans**: TBD
+
 ### Phase 9: End-to-end validation
 **Goal**: Validar a métrica de sucesso v1 com uma campanha real: 1 campanha (ômega-3, primeira a usar v2 — D-013/D-048) × 50 conceitos × 4 placements = 200 PNGs validados, executada do zero (research → spec → copy → design → validar → gerar) sem intervenção manual fora dos human gates legítimos.
 **Depends on**: Phase 8
@@ -198,7 +256,9 @@ Plans:
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9
+Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 5.1 → 6 → 7 → 8 → 8.1 → 8.2 → 8.3 → 9
+
+> Decimal phases 5.1 and 8.1–8.3 inserted on 2026-05-07 from `/gsd-audit-milestone` gap closure (see `.planning/v1.0-MILESTONE-AUDIT.md`).
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
@@ -210,6 +270,10 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 6. copy-writer subagent | 0/TBD | Not started | - |
 | 7. design-writer subagent | 11/11 | Complete | 2026-04-30 |
 | 8. End-to-end orchestration | 3/3 | Complete | 2026-04-30 |
+| 5.1. voice-researcher closure (INSERTED 2026-05-07) | 0/TBD | Not started | - |
+| 8.1. iniciar + context.md schema (INSERTED 2026-05-07) | 0/TBD | Not started | - |
+| 8.2. validar + gerar + image validation (INSERTED 2026-05-07) | 0/TBD | Not started | - |
+| 8.3. trace_id propagation (INSERTED 2026-05-07) | 0/TBD | Not started | - |
 | 9. End-to-end validation | 0/TBD | Not started | - |
 
 > Phases 1–4 are pre-existing implementations landed before this roadmap was synthesized.
