@@ -317,7 +317,7 @@ Plans:
   6. Suite continua verde sem regressões; `google-generativeai` package removido do venv requirements (se possível) — ou flag em pyproject como deprecated/removed
 **Plans**: 1 plan
 Plans:
-- [ ] 08.6-01-PLAN.md — google.genai SDK migration (classify_quotes + validate_copy_external) + classify fallback chain + audit invariant test (BUG-8 + BUG-9 + BUG-11)
+- [x] 08.6-01-PLAN.md — google.genai SDK migration (classify_quotes + validate_copy_external) + classify fallback chain + audit invariant test (BUG-8 + BUG-9 + BUG-11)
 
 ### Phase 9: End-to-end validation
 **Goal**: Validar a métrica de sucesso v1 com uma campanha real: 1 campanha (ômega-3, primeira a usar v2 — D-013/D-048) × 50 conceitos × 4 placements = 200 PNGs validados, executada do zero (research → spec → copy → design → validar → gerar) sem intervenção manual fora dos human gates legítimos.
