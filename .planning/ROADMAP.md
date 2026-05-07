@@ -260,7 +260,7 @@ Plans:
 **Plans**: 3 plans
 Plans:
 - [x] 08.3-01-PLAN.md — extract resolve_default(ws, phase) into lib/trace_id.py + refactor run_research_agent.py
-- [ ] 08.3-02-PLAN.md — wire 7 orchestrator scripts (build_copy, build_design, build_prompts, run_tasks, validate_image, validate_banks, iniciar) to lib helper
+- [x] 08.3-02-PLAN.md — wire 7 orchestrator scripts (build_copy, build_design, build_prompts, run_tasks, validate_image, validate_banks, iniciar) to lib helper
 - [ ] 08.3-03-PLAN.md — SKILL.md auto-propagation doc + tests/orchestration/test_trace_id_e2e.py
 
 ### Phase 9: End-to-end validation
