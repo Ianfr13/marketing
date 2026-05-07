@@ -31,6 +31,7 @@ restam para esta milestone.
 - [x] **Phase 8.3: cross-phase trace_id propagation** (INSERTED — gap closure 2026-05-07) - Default orchestrator scripts' `--trace-id` to `pipeline_state.trace_id_root`; E2E grep test walks single trace_id research → copy → design → build → generate → validate — LANDED 2026-05-07 (suite 1508, +28 tests across 3 plans)
 - [x] **Phase 8.4: embedding model migration** (INSERTED — Phase 9 prep 2026-05-07) - Migrate hardcoded `gemini-embedding-004` (descontinuado pela Google) → `gemini-embedding-001` em libs, schemas, agent prompts e tests; smoke-test contra API real — LANDED 2026-05-07 (suite 1509, +1 test, real API confirmed 3072-dim)
 - [x] **Phase 8.5: pesquisar robustness + topic-relevance gate** (INSERTED — Phase 9 prep 2026-05-07) - Fix 13/15 issues from PESQUISAR-GAPS.md (G1-G3, G5-G6, G8 + BUG-1..3, BUG-5..7); BUG-4 + G7 deferred — LANDED 2026-05-07 (suite 1587, +78 tests across 5 plans)
+- [ ] **Phase 8.6: google-genai SDK sweep + classify model resilience** (INSERTED — Phase 9 hotfix 2026-05-07) - Phase 8.4 escopou só `lib/copy_embeddings.py` mas missou `scripts/classify_quotes.py` e `scripts/validate_copy_external.py` (BUG-8 + BUG-9 detectados em Phase 9 dry-run). Migrar tudo pra `google.genai` + bare model names (sem `models/` prefix) + fallback chain pra classify model (gemini-2.5-flash → flash-latest → 2.5-flash-lite, robusto a 503/404)
 - [ ] **Phase 9: End-to-end validation** - Execute success metric: 1 campanha (ômega-3) × 50 conceitos × 4 placements = 200 PNGs validados, custo dentro do hard cap
 
 ## Phase Details
@@ -301,6 +302,20 @@ Plans:
 - [x] 08.5-03-PLAN.md — pre-PII langdetect + zero-result events (closes BUG-2, BUG-7) **LANDED 2026-05-07** — §SC#4 + §SC#7
 - [x] 08.5-04-PLAN.md — topic-relevance gate via gemini-embedding-001 centroid (closes BUG-6, G8 part 2) **LANDED 2026-05-07** — §SC#5
 - [x] 08.5-05-PLAN.md — bucket_floor_mode opt-in + E2E recovery integration + SKILL.md (closes BUG-5, integration test)
+
+### Phase 8.6: google-genai SDK sweep + classify model resilience (INSERTED 2026-05-07)
+**Goal**: Phase 8.4 migrou só `lib/copy_embeddings.py` para `google.genai`, deixando `scripts/classify_quotes.py` (BUG-8) e `scripts/validate_copy_external.py` (BUG-9) usando o SDK deprecated `google.generativeai`. Phase 9 dry-run quebrou em ambos. Sweep completo + add fallback chain pra classify model (Google deprecated `gemini-2.0-flash` e está overloaded em `gemini-2.5-flash` em windows imprevisíveis).
+**Depends on**: Phase 8.5
+**Requirements**: REQ-research-agent (formaliza), REQ-copy-agent (formaliza)
+**Gap Closure**: descoberto durante Phase 9 dry-run real — `classify_quotes._real_gemini()` → `ModuleNotFoundError: google.generativeai`. Hot-fix inline aplicado em `classify_quotes.py` mas precisa ser formalizado + estendido pra `validate_copy_external.py` + outros locais.
+**Success Criteria** (what must be TRUE):
+  1. Audit: `grep -rln "google.generativeai" plugins/nanobanana/skills/` retorna ZERO matches em código produção (docstrings históricos podem mencionar, mas zero imports/usage)
+  2. `scripts/classify_quotes.py._real_gemini` formalizado com TDD (cobre embed + classify); usa `google.genai` + bare model names (`gemini-embedding-001`, NÃO `models/embedding-001`)
+  3. `scripts/validate_copy_external.py` mesmo migration (BUG-9)
+  4. Classify model resilience (BUG-11): primeira escolha `gemini-2.5-flash` → fallback `gemini-flash-latest` → fallback final `gemini-2.5-flash-lite`. Cada falha (503 UNAVAILABLE / 404 NOT_FOUND) loga audit event e tenta a próxima
+  5. Tests: smoke-test live (skipped sem GEMINI_API_KEY) confirmando os 3 modelos da fallback chain estão respondendo
+  6. Suite continua verde sem regressões; `google-generativeai` package removido do venv requirements (se possível) — ou flag em pyproject como deprecated/removed
+**Plans**: TBD
 
 ### Phase 9: End-to-end validation
 **Goal**: Validar a métrica de sucesso v1 com uma campanha real: 1 campanha (ômega-3, primeira a usar v2 — D-013/D-048) × 50 conceitos × 4 placements = 200 PNGs validados, executada do zero (research → spec → copy → design → validar → gerar) sem intervenção manual fora dos human gates legítimos.
