@@ -65,21 +65,28 @@ Fase 0 — pesquisa de voz do cliente. Invoca subagente `voice-researcher`.
 
 ### `/generate-ad iniciar "<slug>"`
 
-Fases 1+2+3 — briefing humano + estratégia + matriz de teste. Conversacional.
+Fases 1+2+3 — produz `context.md` + matriz de teste (operator-confirmed).
 
-**Pré-requisito:** `voz_cliente.yaml` válido em workspace.
+**Pré-requisito:** `phases.phase_1_research.status = "completed"` em `pipeline_state.json` (rode `pesquisar` primeiro).
 
 **O que faz:**
-1. Carrega `briefing-suggestions.yaml` da pesquisa
-2. Conversa com operador para confirmar:
-   - **Fase 1 (briefing):** funil, persona, oferta, placements, tom
-   - **Fase 2 (estratégia):** big idea, mecanismo único (problema + solução), sofisticação Schwartz, belief shifts
-   - **Fase 3 (matriz teste):** 3-3-3 + PDA — define células `(persona × hook × framework × placement × formato)`
-3. Escreve `workspace/<dia>/<slug>/context.md` (frontmatter YAML completo conforme schema)
-4. Roda `python scripts/validate_spec.py <workspace>/context.md` (regras C1-C12, C20)
-5. Se válido, marca `campanha.status = ready_for_copy`
+1. Operator runs:
+   ```
+   python plugins/nanobanana/skills/generate-ad/scripts/iniciar.py \
+       --workspace <ws> --slug <slug> --funnel bofu --persona <name> \
+       --oferta <name> --hooks "h1,h2,h3" --frameworks "AIDA,PAS" \
+       --formatos "F121,F122" --placements "ig-feed-square,ig-stories" \
+       --big-idea "..." [--severidade hard|warn|off] [--verify-evidence]
+   ```
+   OR `--from-template payload.yaml` para shape não-interativo (mutuamente exclusivo com flags por campo).
+2. Script renderiza `<ws>/context.md` (frontmatter validates against `references/schemas/context.schema.json`) + `<ws>/matriz_teste.yaml` (cells expandidas como produto cartesiano persona × hook × framework × formato × placement).
+3. Script invoca `python plugins/nanobanana/skills/generate-ad/scripts/validate_spec.py <ws>/context.md --matriz <ws>/matriz_teste.yaml --json` internamente — schema rules + C1–C12 hard-fail; C20 opt-in via `--verify-evidence` (D-014); C13–C19+C21–C22 honram `defaults.severidade_validacao` do body `## Defaults`.
+4. On validator pass: `phase_2_briefing.status` AND `phase_3_matriz.status` são marcados `completed` atomicamente em UMA `PipelineState.transaction(holder_label="iniciar-orchestrator")` (ambos ou nenhum).
+5. On validator fail: `phase_2_briefing.status="failed"` em transação separada; `phase_3_matriz` permanece intocado.
 
-**Output:** `workspace/<dia>/<slug>/context.md` validado.
+**Output:** `<ws>/context.md` + `<ws>/matriz_teste.yaml`; preflight de `copy` passa.
+
+**Exit codes:** 0 ok / 1 runtime / 2 missing workspace, missing required flag ou research not yet completed / 3 validator failed.
 
 ### `/generate-ad copy "<slug>"`
 
@@ -88,7 +95,7 @@ Fase 3.5a — preenche `copy_bank.yaml` invocando `copy-writer` em paralelo por 
 **Pré-requisito:** `context.md` validado.
 
 **O que faz:**
-1. Lê `context.md` e expande células da matriz_teste
+1. Lê `<workspace>/context.md` (operator decisions: funil/persona/oferta/big_idea/mecanismo_unico) + `<workspace>/matriz_teste.yaml` (cells); fall back para `research/briefing-suggestions.yaml` apenas quando `context.md`/`matriz_teste.yaml` ausentes (warning event `briefing_legacy_fallback` é emitido com payload `missing`).
 2. Para cada batch de até 8 células, invoca:
    ```
    for cell in batch:
