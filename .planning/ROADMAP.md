@@ -298,7 +298,7 @@ Plans:
 Plans:
 - [ ] 08.5-01-PLAN.md — actor IDs validados + actor_input JSON Schema por canal (closes BUG-1, G8 part 1)
 - [ ] 08.5-02-PLAN.md — scripts/research_apify_pull.py — orphan dataset ingest + retroactive cost (closes G1, G6, BUG-3)
-- [ ] 08.5-03-PLAN.md — pre-PII langdetect + zero-result events (closes BUG-2, BUG-7)
+- [x] 08.5-03-PLAN.md — pre-PII langdetect + zero-result events (closes BUG-2, BUG-7) **LANDED 2026-05-07** — §SC#4 + §SC#7
 - [ ] 08.5-04-PLAN.md — topic-relevance gate via gemini-embedding-001 centroid (closes BUG-6, G8 part 2)
 - [ ] 08.5-05-PLAN.md — bucket_floor_mode opt-in + E2E recovery integration + SKILL.md (closes BUG-5, integration test)
 
