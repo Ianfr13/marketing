@@ -315,7 +315,9 @@ Plans:
   4. Classify model resilience (BUG-11): primeira escolha `gemini-2.5-flash` → fallback `gemini-flash-latest` → fallback final `gemini-2.5-flash-lite`. Cada falha (503 UNAVAILABLE / 404 NOT_FOUND) loga audit event e tenta a próxima
   5. Tests: smoke-test live (skipped sem GEMINI_API_KEY) confirmando os 3 modelos da fallback chain estão respondendo
   6. Suite continua verde sem regressões; `google-generativeai` package removido do venv requirements (se possível) — ou flag em pyproject como deprecated/removed
-**Plans**: TBD
+**Plans**: 1 plan
+Plans:
+- [ ] 08.6-01-PLAN.md — google.genai SDK migration (classify_quotes + validate_copy_external) + classify fallback chain + audit invariant test (BUG-8 + BUG-9 + BUG-11)
 
 ### Phase 9: End-to-end validation
 **Goal**: Validar a métrica de sucesso v1 com uma campanha real: 1 campanha (ômega-3, primeira a usar v2 — D-013/D-048) × 50 conceitos × 4 placements = 200 PNGs validados, executada do zero (research → spec → copy → design → validar → gerar) sem intervenção manual fora dos human gates legítimos.
@@ -352,6 +354,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 5.1 → 6 → 7 �
 | 8.2. validar + gerar + image validation (INSERTED 2026-05-07) | 0/5 | In Progress | - |
 | 8.3. trace_id propagation (INSERTED 2026-05-07) | 1/3 | In Progress | - |
 | 8.5. pesquisar robustness (INSERTED 2026-05-07) | 0/5 | Not started | - |
+| 8.6. google-genai SDK sweep (INSERTED 2026-05-07) | 0/1 | Not started | - |
 | 9. End-to-end validation | 0/TBD | Not started | - |
 
 > Phases 1–4 are pre-existing implementations landed before this roadmap was synthesized.
