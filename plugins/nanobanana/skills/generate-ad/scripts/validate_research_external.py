@@ -1,6 +1,6 @@
 """External validator for voice-researcher subagent output (Plan 05-07).
 
-D5-15: Pure-Python — NO LLM calls. Re-runs the 10 self-validation checks from
+D5-15: Pure-Python core — re-runs the 11 self-validation checks from
 research-agent.spec.md §6 against on-disk artifacts, never trusting the
 subagent's own report. The orchestrator (Plan 09) reads the structured
 events emitted here to decide whether to re-invoke the agent (one-shot,
@@ -9,7 +9,13 @@ on >15% discrepancy).
 D5-16: Idempotent. Running the validator twice yields identical Issue lists
 and the only mutation is appending events to .log/research.jsonl.
 
-The 10 checks (research-agent.spec.md §6, ordered):
+Phase 8.5-04 added the 11th check `topic_drift` — a Gemini-embedding cosine
+gate that catches off-topic scrapes (BUG-6 + G8 part 2). Real Gemini lives
+behind a lazy import inside `_real_gemini_embed` and is only constructed when
+no `gemini_client_factory` is injected — tests pass a mock factory and never
+touch the network.
+
+The 11 checks (research-agent.spec.md §6, ordered):
     [1]  cache_check       — informational only here (cache lookup is the
                               agent's job; validator just records its claim)
     [2]  custo_estimado    — sum(fontes_pesquisadas[*].cost_usd) ≤ $25
@@ -21,6 +27,10 @@ The 10 checks (research-agent.spec.md §6, ordered):
     [8]  cache_integrity   — if cache_safe=true ⇒ no PII (couples [6])
     [9]  schema_valid      — Draft 2020-12 against voz_cliente.schema.json
     [10] cross_canal_dup   — informational; counts dup_of multi-channel quotes
+    [11] topic_drift       — Phase 8.5-04 / closes BUG-6 + G8 part 2.
+                              cosine(quote_emb, briefing_centroid_emb) ≥
+                              relevance_floor; >topic_drift_max_pct% off-topic
+                              hard-fails with `topic_drift_too_high`.
 
 Exit codes:
     0 — ok (no fail-severity issues)
@@ -36,7 +46,7 @@ import sys
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 import yaml
 from jsonschema import Draft202012Validator
@@ -49,6 +59,11 @@ if str(SKILL_DIR) not in sys.path:
 
 from lib.logger import log_event  # noqa: E402
 from lib.pii_filter import contains_pii  # noqa: E402
+
+# §6.11 — topic-drift gate uses the canonical cosine helper from classify_quotes.
+# Re-imported here (not duplicated) so any future change to cosine semantics
+# stays in one place. classify_quotes is itself pure-stdlib; no LLM at import.
+from classify_quotes import cosine as _cosine  # noqa: E402
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -80,6 +95,14 @@ PERSONA_QUOTE_FLOOR = 10
 
 # §6.5 — competitor evidence soft threshold (alert only, does NOT block).
 CONCORRENCIA_EVIDENCE_FLOOR = 10
+
+# §6.11 — topic-drift gate (Phase 8.5-04 / closes BUG-6 + G8 part 2).
+# Lookup order for both defaults: voz_cliente.defaults → briefing.defaults →
+# the constants below. The CLI flags --relevance-floor / --topic-drift-max-pct
+# override everything (ops debug knob).
+DEFAULT_RELEVANCE_FLOOR: Decimal = Decimal("0.50")
+DEFAULT_TOPIC_DRIFT_MAX_PCT: Decimal = Decimal("40")
+EMBEDDING_MODEL: str = "gemini-embedding-001"  # Phase 8.4 lock — DO NOT relax
 
 
 # ---------------------------------------------------------------------------
@@ -358,16 +381,199 @@ def _check_discrepancy(disk_n: int, agent_n: Any, name: str) -> list[Issue]:
 
 
 # ---------------------------------------------------------------------------
+# §6.11 — topic-drift gate (Phase 8.5-04, BUG-6 + G8 part 2)
+# ---------------------------------------------------------------------------
+
+
+def _load_briefing(workspace: Path) -> dict | None:
+    """Load operator briefing.json from <ws>/briefing.json or
+    <ws>/research/briefing.json. Returns None when neither exists OR when
+    the file is corrupt (validator must NEVER crash on a bad briefing —
+    topic_drift just gets info-skipped)."""
+    for candidate in (workspace / "briefing.json", workspace / "research" / "briefing.json"):
+        if candidate.exists():
+            try:
+                return json.loads(candidate.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                return None
+    return None
+
+
+def _resolve_topic_drift_defaults(
+    voz: dict, briefing: dict | None
+) -> tuple[Decimal, Decimal]:
+    """Lookup order: voz.defaults → briefing.defaults → hardcoded constants.
+
+    Each key is resolved INDEPENDENTLY: voz can set only `relevance_floor`
+    while briefing supplies `topic_drift_max_pct` (and vice-versa).
+    """
+    voz_d = voz.get("defaults") or {}
+    bri_d = (briefing or {}).get("defaults") or {}
+    floor_raw = voz_d.get("relevance_floor", bri_d.get("relevance_floor"))
+    max_raw = voz_d.get("topic_drift_max_pct", bri_d.get("topic_drift_max_pct"))
+    floor = Decimal(str(floor_raw)) if floor_raw is not None else DEFAULT_RELEVANCE_FLOOR
+    max_pct = Decimal(str(max_raw)) if max_raw is not None else DEFAULT_TOPIC_DRIFT_MAX_PCT
+    return floor, max_pct
+
+
+def _check_topic_drift(
+    voz: dict,
+    briefing: dict | None,
+    *,
+    relevance_floor: Decimal,
+    topic_drift_max_pct: Decimal,
+    embed_fn: Callable[[str], list[float]],
+) -> list[Issue]:
+    """[11] topic_drift — Phase 8.5-04 / closes BUG-6 + G8 part 2.
+
+    Build a centroid embedding from
+        f"{briefing.nicho} | {briefing.produto.nome} | {briefing.publico_alvo}"
+    Embed each quote's `texto`. Cosine vs centroid; quotes with sim <
+    relevance_floor are off-topic. If pct_off > topic_drift_max_pct →
+    fail Issue with `topic_drift_too_high` in the message; else info Issue
+    with the count for observability.
+
+    Skip-with-info paths (NEVER fail):
+      - briefing is None (no operator briefing on disk)
+      - briefing missing required fields (nicho / produto.nome / publico_alvo)
+      - voz has no quotes_brutas (or empty list)
+    """
+    if briefing is None:
+        return [
+            Issue(
+                check="topic_drift",
+                severity="info",
+                message="briefing.json not present — topic-drift skipped",
+                fixable=False,
+            )
+        ]
+
+    nicho = (briefing.get("nicho") or "").strip()
+    produto = (briefing.get("produto") or {})
+    produto_nome = (produto.get("nome") or "").strip() if isinstance(produto, dict) else ""
+    publico = (briefing.get("publico_alvo") or "").strip()
+    if not (nicho and produto_nome and publico):
+        return [
+            Issue(
+                check="topic_drift",
+                severity="info",
+                message=(
+                    "briefing.json missing required fields "
+                    "(nicho / produto.nome / publico_alvo) — topic-drift skipped"
+                ),
+                fixable=False,
+            )
+        ]
+
+    quotes = voz.get("quotes_brutas") or []
+    if not quotes:
+        return [
+            Issue(
+                check="topic_drift",
+                severity="info",
+                message="quotes_brutas empty — topic-drift skipped",
+                fixable=False,
+            )
+        ]
+
+    centroid_text = f"{nicho} | {produto_nome} | {publico}"
+    centroid_emb = embed_fn(centroid_text)
+
+    off_count = 0
+    total = 0
+    for q in quotes:
+        texto = q.get("texto")
+        if not isinstance(texto, str) or not texto.strip():
+            continue
+        total += 1
+        sim = _cosine(centroid_emb, embed_fn(texto))
+        if Decimal(str(sim)) < relevance_floor:
+            off_count += 1
+
+    if total == 0:
+        return [
+            Issue(
+                check="topic_drift",
+                severity="info",
+                message="quotes_brutas had no usable texto — topic-drift skipped",
+                fixable=False,
+            )
+        ]
+
+    pct_off = (Decimal(off_count) / Decimal(total)) * Decimal("100")
+    if pct_off > topic_drift_max_pct:
+        return [
+            Issue(
+                check="topic_drift",
+                severity="fail",
+                message=(
+                    f"topic_drift_too_high: {off_count}/{total} quotes "
+                    f"({pct_off:.0f}%) below floor {relevance_floor} — "
+                    f"query too generic, re-scope nicho or relock subreddits/hashtags"
+                ),
+            )
+        ]
+    return [
+        Issue(
+            check="topic_drift",
+            severity="info",
+            message=(
+                f"topic_drift: {off_count}/{total} ({pct_off:.0f}%) "
+                f"below floor {relevance_floor}"
+            ),
+            fixable=False,
+        )
+    ]
+
+
+def _real_gemini_embed_factory() -> Any:  # pragma: no cover — real-network path
+    """Build a thin Gemini client exposing `embed_content(*, model, content)`.
+
+    Uses the new `google-genai` SDK (Phase 8.4 lock) — NOT the legacy
+    `google.generativeai`. The lazy import keeps the module-level surface
+    pure-Python (test_validator_is_pure_python regression).
+
+    Raises MissingSecretError when GEMINI_API_KEY is unset.
+    """
+    from lib.api_secrets import require_env
+
+    api_key = require_env("GEMINI_API_KEY")
+    from google import genai  # type: ignore[import-not-found]
+
+    inner = genai.Client(api_key=api_key)
+
+    class _RealGenAI:
+        def embed_content(self, *, model: str, content: str) -> dict:
+            resp = inner.models.embed_content(model=model, contents=content)
+            # New SDK returns `EmbedContentResponse(embeddings=[ContentEmbedding(values=[...])])`.
+            values = list(resp.embeddings[0].values)
+            return {"embedding": values}
+
+    return _RealGenAI()
+
+
+# ---------------------------------------------------------------------------
 # Top-level entry
 # ---------------------------------------------------------------------------
 
 
-def validate_research_external(workspace: Path) -> tuple[list[Issue], dict]:
+def validate_research_external(
+    workspace: Path,
+    *,
+    embed_fn: Callable[[str], list[float]] | None = None,
+    relevance_floor_override: Decimal | None = None,
+    topic_drift_max_pct_override: Decimal | None = None,
+) -> tuple[list[Issue], dict]:
     """Re-run the §6 checks against artifacts under <workspace>/research/.
 
     Args:
         workspace: campaign workspace path; voz_cliente.yaml lives at
             <workspace>/research/voz_cliente.yaml.
+        embed_fn: optional callable[str, list[float]] used by the topic_drift
+            check. When None, the check is info-skipped (no real Gemini call
+            from the pure-Python entrypoint — main() builds the real client).
+        relevance_floor_override / topic_drift_max_pct_override: ops-debug
+            knobs that bypass the voz/briefing defaults precedence chain.
 
     Returns:
         (issues, stats) — issues is a flat list of Issue objects in the
@@ -389,6 +595,9 @@ def validate_research_external(workspace: Path) -> tuple[list[Issue], dict]:
     briefing: dict = {}
     if briefing_path.exists():
         briefing = yaml.safe_load(briefing_path.read_text(encoding="utf-8")) or {}
+
+    # Operator briefing.json (Phase 8.5-04) — separate from briefing-suggestions.yaml.
+    operator_briefing = _load_briefing(workspace)
 
     schema_path = SKILL_DIR / "references" / "schemas" / "voz_cliente.schema.json"
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
@@ -416,6 +625,29 @@ def validate_research_external(workspace: Path) -> tuple[list[Issue], dict]:
     issues += _check_schema(voz, schema)
     # [10] cross-channel dedup (info-only, currently empty)
     issues += _check_cross_canal_dup(voz)
+    # [11] topic_drift (Phase 8.5-04) — only when an embed_fn is provided.
+    if embed_fn is not None:
+        floor, max_pct = _resolve_topic_drift_defaults(voz, operator_briefing)
+        if relevance_floor_override is not None:
+            floor = relevance_floor_override
+        if topic_drift_max_pct_override is not None:
+            max_pct = topic_drift_max_pct_override
+        issues += _check_topic_drift(
+            voz,
+            operator_briefing,
+            relevance_floor=floor,
+            topic_drift_max_pct=max_pct,
+            embed_fn=embed_fn,
+        )
+    else:
+        issues.append(
+            Issue(
+                check="topic_drift",
+                severity="info",
+                message="topic_drift skipped (no embed_fn provided)",
+                fixable=False,
+            )
+        )
 
     # Discrepancy (D5-15) — only if agent self-report exists.
     if agent_report_path.exists():
@@ -448,7 +680,11 @@ def _emit_issue_event(workspace: Path, trace_id: str, issue: Issue) -> None:
     )
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(
+    argv: list[str] | None = None,
+    *,
+    gemini_client_factory: Callable[[], Any] | None = None,
+) -> int:
     parser = argparse.ArgumentParser(
         prog="validate_research_external",
         description="External validator for voice-researcher output (D5-15).",
@@ -457,10 +693,59 @@ def main(argv: list[str] | None = None) -> int:
                         help="campaign workspace dir containing research/")
     parser.add_argument("--trace-id", default="research-validate",
                         help="trace_id propagated into jsonl events")
+    parser.add_argument("--skip-topic-drift", action="store_true",
+                        help="skip Phase 8.5-04 topic-drift gate (CI without GEMINI_API_KEY)")
+    parser.add_argument("--relevance-floor", type=str, default=None,
+                        help="override relevance_floor for topic-drift (Decimal string)")
+    parser.add_argument("--topic-drift-max-pct", type=str, default=None,
+                        help="override topic_drift_max_pct for topic-drift (Decimal string)")
     args = parser.parse_args(argv)
 
+    # Build the embed function for topic_drift, unless skipped.
+    embed_fn: Callable[[str], list[float]] | None = None
+    if not args.skip_topic_drift:
+        try:
+            client = (
+                gemini_client_factory()
+                if gemini_client_factory is not None
+                else _real_gemini_embed_factory()
+            )
+        except Exception as e:  # noqa: BLE001 — missing GEMINI_API_KEY OR import error
+            # Fail-soft: missing Gemini access becomes an info skip; the
+            # operator can re-run with --skip-topic-drift to suppress entirely.
+            print(
+                f"topic-drift gate disabled (could not build Gemini client: {e})",
+                file=sys.stderr,
+            )
+            client = None
+        if client is not None:
+            def _embed(text: str) -> list[float]:
+                resp = client.embed_content(model=EMBEDDING_MODEL, content=text)
+                return list(resp["embedding"])
+            embed_fn = _embed
+
+    floor_override: Decimal | None = None
+    max_override: Decimal | None = None
+    if args.relevance_floor is not None:
+        try:
+            floor_override = Decimal(args.relevance_floor)
+        except (InvalidOperation, ValueError):
+            print(f"invalid --relevance-floor: {args.relevance_floor!r}", file=sys.stderr)
+            return EXIT_RUNTIME
+    if args.topic_drift_max_pct is not None:
+        try:
+            max_override = Decimal(args.topic_drift_max_pct)
+        except (InvalidOperation, ValueError):
+            print(f"invalid --topic-drift-max-pct: {args.topic_drift_max_pct!r}", file=sys.stderr)
+            return EXIT_RUNTIME
+
     try:
-        issues, stats = validate_research_external(args.workspace)
+        issues, stats = validate_research_external(
+            args.workspace,
+            embed_fn=embed_fn,
+            relevance_floor_override=floor_override,
+            topic_drift_max_pct_override=max_override,
+        )
     except FileNotFoundError as e:
         print(f"missing: {e}", file=sys.stderr)
         return EXIT_MISSING

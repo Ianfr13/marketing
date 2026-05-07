@@ -400,15 +400,19 @@ def _mock_embed(text: str) -> list[float]:
     """Deterministic 768-dim embedding using a 10-keyword bag + hash noise.
 
     The first 10 dimensions are 1.0 if the corresponding keyword appears in
-    text (case-insensitive); the remaining 758 are sha256-derived noise in
-    [-0.05, +0.05]. Two omega-3 quotes will share several dimensions = 1.0
-    and align with the centroid (cosine ≥ 0.50). Off-topic quotes share none
-    of the keywords and stay near orthogonal (cosine well under 0.50).
+    text (case-insensitive, accent-stripped); the remaining 758 are
+    sha256-derived noise in [-0.05, +0.05]. On-topic quotes share several
+    keyword dimensions with the centroid (cosine ≥ 0.50). Off-topic quotes
+    share none of the keywords and stay near orthogonal (cosine well under
+    0.50).
     """
     import hashlib
+    import unicodedata
 
-    lower = text.lower()
-    head = [1.0 if kw in lower else 0.0 for kw in _OMEGA_KEYWORDS]
+    # Strip accents so 'ômega' matches 'omega'.
+    norm = unicodedata.normalize("NFKD", text.lower())
+    norm = "".join(c for c in norm if not unicodedata.combining(c))
+    head = [1.0 if kw in norm else 0.0 for kw in _OMEGA_KEYWORDS]
 
     h = hashlib.sha256(text.encode("utf-8")).digest()
     noise: list[float] = []
