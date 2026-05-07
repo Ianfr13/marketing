@@ -310,7 +310,14 @@ def test_build_prompt_color_design_lock_overrides_template_defaults():
 
 # ---------------------------------------------------------------------------
 # Test M — design_lock supplies fundo but NOT fundo_secundario → BG_SECONDARY
-# falls back to template_color_defaults.BG_SECONDARY (F121: #FF6B35)
+# falls back to template_color_defaults.BG_SECONDARY (F121: #FF6B35).
+#
+# Canonical precedence (user-prompt locked):
+#   BG_SECONDARY ← design_lock.fundo_secundario > template_color_defaults.BG_SECONDARY > BG_PRIMARY
+#
+# When the format author declared BG_SECONDARY explicitly, that intent wins
+# over collapsing the gradient to BG_PRIMARY. Only when neither layer
+# provides do we degenerate to the BG_PRIMARY fallback.
 # ---------------------------------------------------------------------------
 def test_build_prompt_color_secondary_falls_back_to_template_default():
     fmt = load_format("F121", formats_dir=FORMATS_DIR)
@@ -323,16 +330,12 @@ def test_build_prompt_color_secondary_falls_back_to_template_default():
         "cta_text": "#FFFFFF",
     }
     out = build_prompt(fmt=fmt, **inputs)
-    # design_lock value rendered (template uses {BG_PRIMARY})
-    assert "#1E3A8A" in out
-    # Per canonical mapping: BG_SECONDARY ← fundo_secundario > BG_PRIMARY > defaults.BG_SECONDARY.
-    # Since fundo_secundario absent, BG_SECONDARY = BG_PRIMARY = #1E3A8A (gradient endpoint same).
-    # F121 template renders "from {BG_PRIMARY} to {BG_SECONDARY}" → both #1E3A8A.
     head, _, tail = out.partition("FORMAT:")
-    # Inspect rendered template (after FORMAT: header) — count #1E3A8A occurrences in body.
-    assert tail.count("#1E3A8A") >= 2, (
-        f"BG_SECONDARY did not fall back to BG_PRIMARY when fundo_secundario absent; "
-        f"tail #1E3A8A count={tail.count('#1E3A8A')}"
+    # design_lock.fundo wins for BG_PRIMARY
+    assert "#1E3A8A" in tail
+    # F121 template_color_defaults.BG_SECONDARY = #FF6B35 wins over BG_PRIMARY fallback
+    assert "#FF6B35" in tail, (
+        "BG_SECONDARY did not fall back to template_color_defaults.BG_SECONDARY"
     )
 
 

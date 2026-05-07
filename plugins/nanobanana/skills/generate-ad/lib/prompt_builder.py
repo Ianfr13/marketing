@@ -100,6 +100,78 @@ def _build_vars_dict(
     }
 
 
+# ---------------------------------------------------------------------------
+# Phase 8.8-02: 12-role color taxonomy (canonical, locked in CONTEXT.md).
+# Universal defaults exist only for roles that have a sane fallback regardless
+# of palette: BADGE_TEXT (always #FFFFFF on darker badges), SHADOW (#000000
+# with opacity controlled separately).
+# ---------------------------------------------------------------------------
+_BADGE_TEXT_DEFAULT = "#FFFFFF"
+_SHADOW_DEFAULT = "#000000"
+
+
+def _build_color_vars(
+    *,
+    design_entry: dict[str, Any],
+    fmt: Format,
+) -> dict[str, str]:
+    """Map design_lock + fmt.template_color_defaults into 12 semantic color placeholders.
+
+    Precedence per role (locked in 08.8-CONTEXT.md):
+      design_lock (operator/agent) > fmt.template_color_defaults (format author)
+      > universal default (only BADGE_TEXT, SHADOW have one).
+
+    Roles whose source value is empty/missing at every level are returned as
+    empty strings — the post-render guard in build_prompt() catches them
+    when the template ACTUALLY uses that placeholder. Roles unused in the
+    template never trip the guard (str.format_map ignores extra keys).
+
+    Legacy color_lock list-shape (Phase 6 back-compat) → drops to fmt defaults
+    for ALL roles (no per-role override extractable from a flat list).
+    """
+    cl_raw = design_entry.get("color_lock") or {}
+    cl: dict[str, str] = cl_raw if isinstance(cl_raw, dict) else {}
+
+    defaults = fmt.template_color_defaults or {}
+
+    def pick(*sources: str) -> str:
+        """Return first non-empty hex among sources (treating '' as missing)."""
+        for v in sources:
+            if v:
+                return v
+        return ""
+
+    bg_primary    = pick(cl.get("fundo", ""), defaults.get("BG_PRIMARY", ""))
+    # BG_SECONDARY precedence (user-prompt canonical): design_lock.fundo_secundario
+    # > template_color_defaults.BG_SECONDARY > bg_primary (gradient endpoint = same color).
+    bg_secondary  = pick(cl.get("fundo_secundario", ""), defaults.get("BG_SECONDARY", ""), bg_primary)
+    text_primary  = pick(cl.get("texto_principal", ""), defaults.get("TEXT_PRIMARY", ""))
+    text_muted    = pick(cl.get("texto_secundario", ""), defaults.get("TEXT_MUTED", ""))
+    cta_bg        = pick(cl.get("cta_bg", ""), defaults.get("CTA_BG", ""))
+    cta_text      = pick(cl.get("cta_text", ""), defaults.get("CTA_TEXT", ""))
+    accent        = pick(cl.get("headline_destaque", ""), cta_bg, defaults.get("ACCENT", ""))
+    border        = pick(cl.get("divisor", ""), defaults.get("BORDER", ""))
+    badge_bg      = pick(cl.get("alert_color", ""), accent, defaults.get("BADGE_BG", ""))
+    badge_text    = pick(cl.get("badge_text", ""), defaults.get("BADGE_TEXT", ""), _BADGE_TEXT_DEFAULT)
+    shadow        = pick(defaults.get("SHADOW", ""), _SHADOW_DEFAULT)
+    highlight     = pick(defaults.get("HIGHLIGHT_BURST", ""), accent)
+
+    return {
+        "BG_PRIMARY":      bg_primary,
+        "BG_SECONDARY":    bg_secondary,
+        "TEXT_PRIMARY":    text_primary,
+        "TEXT_MUTED":      text_muted,
+        "ACCENT":          accent,
+        "CTA_BG":          cta_bg,
+        "CTA_TEXT":        cta_text,
+        "BORDER":          border,
+        "BADGE_BG":        badge_bg,
+        "BADGE_TEXT":      badge_text,
+        "SHADOW":          shadow,
+        "HIGHLIGHT_BURST": highlight,
+    }
+
+
 def _required_var_present(vars_dict: dict[str, str], name: str) -> bool:
     """A var is 'present' for required-checking when the dict has a non-empty entry.
 
@@ -217,6 +289,15 @@ def build_prompt(
         design_entry=design_entry,
         criativo=criativo,
     )
+    # Phase 8.8-02: merge 12-role color taxonomy. design_lock wins over
+    # fmt.template_color_defaults (operator > format author). Color vars are
+    # ADDITIVE under the canonical 17 vars — when a name collides (e.g. the
+    # historical {CTA_TEXT} that maps to the copy CTA STRING in some legacy
+    # F121-style templates), the copy/briefing-derived value wins to preserve
+    # Phase 8.7-02 back-compat. Plan 08.8-01 SUMMARY documents this collision
+    # and chose the "sensible fallback" merge order (canonical vars > color).
+    color_vars = _build_color_vars(design_entry=design_entry, fmt=fmt)
+    vars_dict = {**color_vars, **vars_dict}
 
     # Pre-flight: catch required-but-empty vars BEFORE format_map renders an
     # ambiguous output. Without this, an empty HEADLINE would render as `""`
