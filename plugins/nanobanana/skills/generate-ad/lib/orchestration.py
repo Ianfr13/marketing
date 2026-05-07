@@ -61,7 +61,11 @@ PHASE_TO_SUBCOMMAND: dict[str, str] = dict(PHASE_ORDER)
 
 SUBCOMMANDS: dict[str, dict[str, object]] = {
     "pesquisar": {"phase": "phase_1_research", "requires": []},
-    "iniciar": {"phase": "phase_2_briefing", "requires": ["phase_1_research"]},
+    "iniciar": {
+        "phase": "phase_2_briefing",
+        "phases_advanced": ["phase_2_briefing", "phase_3_matriz"],
+        "requires": ["phase_1_research"],
+    },
     "copy": {
         "phase": "phase_3a_copy",
         "requires": ["phase_1_research", "phase_2_briefing"],
