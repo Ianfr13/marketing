@@ -67,6 +67,60 @@ Spec §11.1 exige report final ao operador (quotes, buckets, personas, custo, al
 
 **Fix:** dispatch protocol precisa ter timeout claro + agent precisa reportar mesmo com falha parcial.
 
+### G8 — Query do agent foi GENÉRICA → 90% dos dados scrapeados são LIXO
+**Evidência (sample do Reddit dataset gC8VH2zW37gWcClGw):** dos 31 items, apenas **3 (9.7%)** mencionam omega/ômega/EPA/DHA/peixe. O resto é off-topic completo:
+
+- `r/desabafos` (8 items, posts existenciais sem relação)
+- `r/cachorros`, `r/ApoioVet` (ração de pet)
+- `r/conselhodecarreira` (5 items sobre vagas PJ R$2.5k)
+- `r/Lima_Peru`, `r/Ticos_TI` — **ESPANHOL** (sem language filter)
+- `r/LooksmaxingAdvice`, `r/COC`, `r/ItalyTourism`, `r/CannedSardines` — **INGLÊS** (idem)
+- `r/saopaulo` (escolas), `r/farialima` (relógio), `r/CentralDosAchados` (bota feminina)
+- `r/ComentariosMelhores` (meta-Reddit)
+
+**Causa raiz:** agent passou query simples tipo `"omega 3"` sem:
+1. **Lock de subreddit**: deveria forçar `subreddits: [r/Suplementacao, r/SaudeBrasil, r/longevidade_br, r/cardio, r/cinquentaplus]`
+2. **Filter de language**: Reddit Scraper Lite tem `searchLanguage` ou similar — não foi setado
+3. **Query mais rica**: `omega 3 OR EPA OR DHA OR óleo de peixe` em PT-BR
+4. **Score floor**: descartar comentários com 0 upvotes (ruído)
+5. **Max items**: provavelmente passou sem limite, scraper jogou os 31 mais recentes globais
+
+**Fix:** `lib/research_sources.py` (ou `research-config.yaml`) deve ter `actor_input` por canal com schema validado:
+
+```yaml
+reddit:
+  actor_id: trudax/reddit-scraper-lite
+  input:
+    searches: ["omega 3", "EPA DHA", "óleo de peixe"]
+    subreddits: ["Suplementacao", "SaudeBrasil", "longevidade_br", "cinquentaplus", "brasil"]
+    searchLanguage: "pt"
+    minScore: 1
+    maxItems: 200
+
+youtube:
+  actor_id: streamers/youtube-scraper
+  input:
+    searchQueries: ["omega 3 idoso brasil", "suplemento 60 anos", "EPA DHA brasileiro"]
+    language: "pt"
+    maxResults: 50
+
+tiktok:
+  actor_id: clockworks/tiktok-scraper
+  input:
+    hashtags: ["omega3", "saude60mais", "suplementonatural"]
+    maxItems: 100
+
+reclame_aqui:
+  actor_id: viralanalyzer/reclameaqui-scraper
+  input:
+    companies: ["vitafor", "centrum", "sundown-naturals", "puravida-suplementos"]
+    maxItems: 50
+```
+
+**Quality gate (dual-layer):**
+- `validate_research_external.py` adiciona check `topic_drift_rate` — % de quotes que NÃO mencionam termos do nicho. Se >40%, hard-fail com `topic_drift_too_high`.
+- Hard-fail rápido em `research_voice.py`: depois do 1º canal scrapeado, sample 10 items, calcula relevance via embedding similarity contra centróide do nicho. Se <30% relevantes, abortar e relatar query inadequada (poupa $$ nos canais subsequentes).
+
 ---
 
 ## 🐛 Bugs no código que o E2E expôs
@@ -98,6 +152,20 @@ Per Phase 5.1 wiring, agent dispatch deve emitir `subagent_invocation` event. `.
 Spec exige ≥60% × {dor:50, desejo:30, objecao:30, prova-social:20, mito:15} = ≥87 quotes balanceadas. Para uma campanha pequena de teste (40 items totais), nunca vai bater. Pipeline halt explícito.
 
 **Fix:** adicionar `defaults.bucket_floor_mode: strict | proportional | off` em `briefing.json` ou `research-config.yaml`. Default fica `strict` (atual); modo `proportional` escala floors com `min(volume_scraped/target_total, 1.0)`.
+
+### BUG-6 — Sem topic-relevance gate (scrapeia LIXO sem perceber)
+Reddit Scraper Lite retornou 31 items, **28 são off-topic** (r/desabafos, r/cachorros, r/Lima_Peru em espanhol, r/CannedSardines em inglês). Pipeline aceitaria todos como input pro classify se chegasse lá.
+
+**Fix:** novo check em `validate_research_external.py` (ou novo `lib/relevance.py`):
+- Calcular embedding do nicho (concatenar `briefing.nicho + briefing.produto.nome + briefing.publico_alvo`)
+- Para cada quote scrapeada, calcular cosine similarity contra esse embedding
+- Floor: cosine ≥ 0.50 mantém, < 0.50 descarta como `off_topic_drift`
+- Se `>40%` das quotes ficam abaixo do floor, hard-fail com mensagem `topic_drift_too_high — query was too generic`
+
+### BUG-7 — Sem language filter pré-PII strip
+Items em espanhol (`r/Lima_Peru`, `r/Ticos_TI`) e inglês (`r/CannedSardines`, `r/LooksmaxingAdvice`) entraram no dataset. `langdetect` é aplicado no `classify_quotes.py` mas **só depois** do PII strip, gastando ciclo de processamento e potencialmente cobrando Gemini embedding por dados que serão descartados.
+
+**Fix:** mover langdetect para o início do `_postprocess_apify_run` em `research_voice.py`, ANTES do PII strip. Drop quotes não-PT antes de qualquer processamento downstream.
 
 ---
 
