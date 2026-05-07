@@ -147,9 +147,22 @@ Fase 3.5b — preenche `design_bank.yaml` invocando `design-writer` por (formato
 
 ### `/generate-ad validar "<slug>"`
 
-Roda `validate_spec.py` com regras estendidas (C1-C22) cruzando context + copy_bank + design_bank.
+Cross-bank validation + 3 external validators + atomic `phase_4_validate` transition.
 
-**Output:** lista de issues por severidade. Se OK, marca `campanha.status = validated`.
+**Pré-requisito:** `phase_3b_design.status = "completed"` em `pipeline_state.json` E `design_bank.yaml.aprovado_por` setado (gate humano — bypass com `--skip-review`).
+
+**O que faz:**
+1. Operator runs:
+   ```
+   python plugins/nanobanana/skills/generate-ad/scripts/validate_banks.py <workspace> [--json] [--trace-id <id>]
+   ```
+2. Re-roda `scripts/validate_spec.py` (context.md + matriz_teste), `scripts/validate_copy_external.py` (cell_*.yaml em copy_bank/) e `scripts/validate_design_external.py` (cell_*.yaml em design_bank/) via subprocess.
+3. Cruza referências: cada `entries[*].cell.copy_id` em `design_bank.yaml` deve existir em `copy_bank.yaml#/entries[*].id` e não estar `revogado`.
+4. Em UMA `PipelineState.transaction(holder_label="validar-orchestrator")`, marca `phase_4_validate.status = "completed"` (todos os checks passaram) ou `"failed"` (qualquer falha). `started` é sticky; `ended` rola a cada run.
+
+**Output:** com `--json`, JSON estruturado `{"valid": bool, "failures": [{"category": "schema|copy_external|design_external|cross_ref", "reason": ...}]}` em stdout. Sem flag, resumo human-readable.
+
+**Exit codes:** 0 ok / 1 runtime / 2 missing workspace (path ausente ou não-dir) / 3 validation failed.
 
 ### `/generate-ad gerar "<slug>"`
 
@@ -162,8 +175,9 @@ Fases 6-9 — pipeline mecânico de geração. **Sem LLM.**
 2. `python scripts/build_tasks.py <workspace>` — gera `tasks.md` granular (1 task por imagem)
 3. Antes de Wavespeed, rode `python scripts/external_budget_guard.py --workspace <workspace> --provider wavespeed --phase phase_5_generate --amount-usd <estimado>`; respeite alert/block e use `--allow-overrun=wavespeed:<usd>` apenas com aprovacao explicita.
 4. `python scripts/run_tasks.py <workspace>` — executor batch, chama Wavespeed para cada prompt, salva PNG, marca `[x]` no tasks.md
-5. `python scripts/validate.py <workspace>` — OCR + color histogram + AR check + PT-BR pós-imagem
-6. Falhas viram retry com instrução adicional injetada no prompt
+5. `python plugins/nanobanana/skills/generate-ad/scripts/validate_image.py --image <png> --expected-pixels <WxH> --expected-text <substr> --expected-palette <hex>` — validador mecânico de imagem: dimensões/AR + OCR PT-BR vs `text_lock` + histograma vs `color_lock`. Falhas emitem `SPELLING ERROR` / `AR EXPLICIT` / `COLOR DRIFT` que `run_tasks.py` injeta na próxima retentativa do prompt.
+6. Quando todas as células atingem `status="image_validated"` (ou `DONE`), o finalize hook em `run_tasks.py` (`_maybe_finalize_generate`) marca atomicamente `phase_5_generate.status = "completed"` em UMA `PipelineState.transaction(holder_label="gerar-orchestrator")`; preflight da Phase 9 (E2E acceptance) deixa de bloquear.
+7. Falhas viram retry com instrução adicional injetada no prompt
 
 ### `/generate-ad status "<slug>"`
 
