@@ -29,8 +29,11 @@ if str(SKILL_DIR) not in sys.path:
 from jsonschema import ValidationError
 
 from lib.atomic import atomic_write_text
+from lib.conventions import now_iso
 from lib.image_provider import ImageProvider, NanoBananaProvider
 from lib.locks import WorkspaceBusyError, workspace_lock
+from lib.logger import log_event
+from lib.pipeline_state import PipelineState
 from lib.tasks_md import Task, TaskStatus, parse_tasks_md, write_tasks_md
 from lib.external_guard import SyncExternalGuard
 from lib.errors import CircuitBreakerOpen
@@ -178,10 +181,18 @@ def run_tasks(*, workspace: Path, provider: ImageProvider, config: dict[str, Any
     if not tasks_path.exists():
         raise FileNotFoundError(f"tasks.md not found in workspace: {tasks_path}")
     with workspace_lock(workspace):
-        return _run_tasks_locked(
+        summary = _run_tasks_locked(
             workspace=workspace, provider=provider, config=config,
             provider_name=provider_name, max_retries=max_retries, validate=validate,
         )
+    # Finalize hook (Phase 8.2-03 — WIRING_GAP-1 gerar half).
+    # Runs AFTER the workspace flock is released (PipelineState.transaction
+    # acquires its own flock on pipeline_state.json). The promotion is
+    # conditional on all cells being ``image_validated``, so a partial-success
+    # run is correctly NOT promoted while a subsequent run that finishes the
+    # remaining cells eventually flips the phase.
+    _maybe_finalize_generate(workspace)
+    return summary
 
 
 def _run_tasks_locked(*, workspace: Path, provider: ImageProvider,
@@ -359,6 +370,68 @@ def _run_tasks_locked(*, workspace: Path, provider: ImageProvider,
         "validated": validated, "validated_failed": validated_failed,
         "generated_skipped_already_exists": generated_skipped_already_exists,
     }
+
+
+def _maybe_finalize_generate(workspace: Path, *, trace_id: str | None = None) -> None:
+    """Promote phase_5_generate to ``completed`` iff every cell is image_validated.
+
+    Closes the gerar half of WIRING_GAP-1 (Phase 8.2-03). Mirrors the atomic
+    transition pattern from ``scripts/iniciar.py`` and ``scripts/validate_banks.py``:
+    one ``PipelineState.transaction(holder_label='gerar-orchestrator')``, sticky
+    ``started``, rolling ``ended``.
+
+    Idempotent: re-running with phase already completed preserves ``started``
+    and rolls ``ended`` forward.
+
+    No-op when ``celulas`` is empty (avoid vacuous-truth promotion via
+    ``all([])``). No-op when at least one cell is below ``image_validated``.
+
+    ``DONE`` is treated as ≥image_validated per the canonical promotion order
+    (drafted → built → generated → image_validated → DONE).
+
+    Failures of the pipeline_state mutation are logged via ``log_event`` and
+    swallowed so they never mask the executor's actual outcome (Phase 8.1
+    invariant).
+    """
+    workspace = Path(workspace)
+    try:
+        with PipelineState.transaction(
+            workspace, holder_label="gerar-orchestrator"
+        ) as txn:
+            celulas = txn.data.get("celulas") or {}
+            # ``celulas`` is canonically a dict keyed by cell_id (schema), but
+            # tolerate a list shape defensively for forward-compat.
+            if isinstance(celulas, dict):
+                cells_iter = celulas.values()
+                empty = len(celulas) == 0
+            else:
+                cells_iter = celulas
+                empty = len(celulas) == 0
+            if empty:
+                return
+            all_validated = all(
+                (c.get("status") if isinstance(c, dict) else None)
+                in ("image_validated", "DONE")
+                for c in cells_iter
+            )
+            if not all_validated:
+                return
+            phases = txn.data.setdefault("phases", {})
+            phase = phases.setdefault("phase_5_generate", {"status": "pending"})
+            ts = now_iso()
+            phase["status"] = "completed"
+            phase.setdefault("started", ts)
+            phase["ended"] = ts
+    except Exception as e:  # noqa: BLE001 — never mask executor outcome
+        log_event(
+            workspace,
+            phase="foundation",
+            event="pipeline_state_mutation_failed",
+            trace_id=trace_id or "gerar-orchestrator",
+            error=str(e),
+            error_type=type(e).__name__,
+            target="phase_5_generate",
+        )
 
 
 def main() -> int:
