@@ -1,0 +1,16 @@
+{
+  "produto": {
+    "nome": "Ômega 3 Douravita 1000mg",
+    "categoria": "health-supplement"
+  },
+  "produto_style": "premium",
+  "produto_hero_visual": "matte navy plastic bottle with gold foil label reading DOURAVITA OMEGA 3, 60 softgel capsules visible, premium supplement aesthetic",
+  "idioma": "Portuguese (Brazil)",
+  "oferta": {
+    "preco_de": "129",
+    "preco_por": "79",
+    "desconto_pct": "39",
+    "moeda": "R$",
+    "scarcity_tag": "FRETE GRÁTIS"
+  }
+}
