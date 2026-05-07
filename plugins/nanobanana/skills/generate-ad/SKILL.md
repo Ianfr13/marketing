@@ -105,6 +105,93 @@ Fase 0 — pesquisa de voz do cliente. Invoca subagente `voice-researcher`.
 - `workspace/<dia>/<slug>/research/research-report.md` (legível)
 - `workspace/<dia>/<slug>/research/briefing-suggestions.yaml` (alimenta Fase 1)
 
+#### Recovery & robustness (Phase 8.5)
+
+Phase 8.5 adicionou cinco linhas de defesa específicas contra os modos de falha
+expostos pelo Phase 9 dry-run em 2026-05-07 (Reddit dataset `gC8VH2zW37gWcClGw`,
+40 items totais, 28 off-topic). Contexto histórico em `.planning/PESQUISAR-GAPS.md`.
+
+1. **Per-canal `actor_input` schema (`build_actor_input`).** `lib/research_sources.build_actor_input(canal, briefing)`
+   constrói o `run_input` Apify e valida contra `references/schemas/research_actor_input.schema.json`
+   ANTES de cada call. Para `reddit`, exige `briefing.subreddits` non-empty
+   e força `searchLanguage="pt"`. Queries genéricas tipo `"omega 3"` sem
+   subreddit lock são estruturalmente impossíveis. Mesmo contrato para
+   `youtube` (search_queries + language=pt), `tiktok` (hashtags),
+   `reclame_aqui` (companies).
+
+2. **Pre-PII `langdetect` em `research_voice.run_apify_scrape`.** Pipeline
+   order: `_normalize_quote → filter_pt_quotes (NEW) → scrub_quotes → embed`.
+   Quotes em espanhol (r/Lima_Peru) ou inglês (r/CannedSardines) caem ANTES
+   de PII strip e ANTES de Gemini embedding (~25% economia em datasets
+   mistos). Eventos `scrape_yielded_zero` e `scrape_empty_result` em
+   `<ws>/.log/research.jsonl` sinalizam config drift instantâneo. Field
+   `n_quotes_removidas_idioma` no payload `<ws>/research/raw/<canal>.json`.
+
+3. **Dataset ingest CLI (`research_apify_pull.py`).** Quando um actor 404
+   (BUG-1) OU quando o subagent foi off-piste e fez chamadas Apify SDK
+   manuais que nunca chegaram a `<ws>/research/raw/`, rode:
+   ```
+   python plugins/nanobanana/skills/generate-ad/scripts/research_apify_pull.py \
+       --workspace <ws> --canal reddit --dataset-id <ds-id>
+   ```
+   Materializa o dataset em shape canônica (mesma de `run_apify_scrape`),
+   aplica PII strip, registra cost retroativo via `SyncExternalGuard`
+   (`RATE_USD_PER_UNIT[canal] × len(items)` — server-derived, BL-02 closure).
+   Idempotente: re-execução emite `cache_hit_local` sem re-cobrar.
+
+4. **Topic-drift gate em `validate_research_external.py` (check `topic_drift`).**
+   11ª check §6 do spec. Centroid embedding via `gemini-embedding-001`
+   (Phase 8.4 lock) sobre `f"{briefing.nicho} | {briefing.produto.nome} | {briefing.publico_alvo}"`.
+   Cada `quote.texto` embebida; cosine vs centroide. Quotes < `relevance_floor`
+   (default 0.50) flagged off-topic. Se `pct_off > topic_drift_max_pct`
+   (default 40%) → fail `topic_drift_too_high` com mensagem actionable
+   ("query too generic — re-scope nicho or relock subreddits/hashtags").
+   Defaults precedence per-key: `voz_cliente.defaults` → `briefing.defaults`
+   → constants. Fail-soft sem `GEMINI_API_KEY` → info-skip via stderr.
+   Flags ops debug: `--skip-topic-drift`, `--relevance-floor`,
+   `--topic-drift-max-pct`.
+
+5. **`bucket_floor_mode` opt-in (Phase 8.5-05 / BUG-5).** `defaults.bucket_floor_mode`
+   no briefing.json (e em `IniciarInput.defaults`) controla a §6.3
+   volume_bucket check:
+   - `strict` (default, back-compat): cada bucket precisa ≥ 60% × target
+     (`{dor:30, desejo:18, objecao:18, prova-social:12, mito:9}`).
+   - `proportional`: floor escala com `min(volume_scraped/target_total, 1.0)`.
+     Para campanhas pequenas (< 87 quotes totais) os floors são proporcionais
+     ao que foi scrapeado; campanhas grandes clampam para strict. Usar
+     quando o volume real for menor que `target_total` (145).
+   - `off`: skip o bucket check inteiro, emite uma issue info. Apenas
+     dev/test — nunca em produção.
+
+   Override via flag CLI:
+   ```
+   python plugins/nanobanana/skills/generate-ad/scripts/validate_research_external.py \
+       --workspace <ws> --bucket-floor-mode proportional
+   ```
+   Precedence: `--bucket-floor-mode` > `voz.defaults.bucket_floor_mode` >
+   `briefing.defaults.bucket_floor_mode` > `strict`.
+
+**Receita de recovery do Phase 9 dry-run** (sequência canônica quando o agent
+quebra parcialmente — exercitada em `tests/research/test_pesquisar_e2e_recovery.py`):
+
+```bash
+# 1. research_voice falha com actor-not-found → exit != 0, raw/ vazio.
+# 2. Recupera datasets órfãos (operador olha Apify console pelos run IDs).
+python .../research_apify_pull.py --workspace <ws> --canal reddit \
+    --dataset-id gC8VH2zW37gWcClGw
+python .../research_apify_pull.py --workspace <ws> --canal reclame_aqui \
+    --dataset-id jfLbrtaI7yz89yV1Z
+
+# 3. classify_quotes + sintese de voz_cliente.yaml (subagent ou manual).
+# 4. Validar — espera-se topic_drift_too_high se query foi genérica:
+python .../validate_research_external.py --workspace <ws>
+
+# 5. Re-escopar query (subagent re-spawn com subreddits locked) E/OU
+#    flipar bucket_floor_mode em briefing.json para campanhas pequenas:
+python .../validate_research_external.py --workspace <ws> \
+    --bucket-floor-mode proportional
+```
+
 ### `/generate-ad iniciar "<slug>"`
 
 Fases 1+2+3 — produz `context.md` + matriz de teste (operator-confirmed).
