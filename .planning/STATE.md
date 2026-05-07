@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Phase 5.1 plan 03 LANDED — phase_1_research status transition + trace_id_root-derived --trace-id default wired in run_research_agent.py finalize. 6 new regression tests; full nanobanana suite 1401 passed. 2 remaining 5.1 plans (04 review-fix doc + 05 verification doc).
-last_updated: "2026-05-07T13:35:37.721Z"
+stopped_at: Phase 8.1 plan 01 LANDED — lib/iniciar.py renderer + matriz expander + 22 C-rule helpers (TDD). 11 new tests; full nanobanana suite 1412 passed. Next: 08.1-02 (validate_spec.py), 08.1-03 (scripts/iniciar.py CLI), 08.1-04 (orchestration.SUBCOMMANDS expansion).
+last_updated: "2026-05-07T14:35:00.000Z"
 last_activity: 2026-05-07
 progress:
   total_phases: 13
-  completed_phases: 4
-  total_plans: 38
-  completed_plans: 36
-  percent: 95
+  completed_phases: 5
+  total_plans: 44
+  completed_plans: 40
+  percent: 91
 ---
 
 # Project State
@@ -25,12 +25,12 @@ See: .planning/PROJECT.md (updated 2026-04-29)
 
 ## Current Position
 
-Phase: 9 of 9 (end to end validation)
-Plan: Not started
-Status: Ready to plan
-Last activity: 2026-04-30
+Phase: 8.1 of 9 (iniciar subcommand + context.md schema)
+Plan: 08.1-01 LANDED → 08.1-02 next (validate_spec.py)
+Status: In progress (1 of 4 plans landed in 08.1)
+Last activity: 2026-05-07
 
-Progress: [████████░░] 89% (8 of 9 phases landed)
+Progress: [█████████░] 91% (8.25 of 9 phases landed)
 
 ## Performance Metrics
 
@@ -95,6 +95,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-05-07T13:34:06Z
-Stopped at: Phase 5.1 plan 03 LANDED — phase_1_research status transition + trace_id_root-derived --trace-id default. Continue with plan 05.1-04 (05-REVIEW-FIX.md authoring) and 05.1-05 (05-VERIFICATION.md authoring) to fully close Phase 5.1.
-Resume file: None
+Last session: 2026-05-07T14:35:00Z
+Stopped at: Phase 8.1 plan 01 LANDED — lib/iniciar.py (IniciarInput, render_context_md, expand_matriz, INCOMPATIBLE_HOOK_PLACEMENT, RULES C01..C22, Issue dataclass, MATRIZ_CELL_ID_RE). 11 new TDD tests; full nanobanana suite 1412 passed (baseline 1401 + 11). Next: 08.1-02 wires lib/iniciar.RULES into scripts/validate_spec.py with severity overrides per defaults.severidade_validacao and the --verify-evidence flag for C20 (D-014).
+Resume file: .planning/phases/08.1-iniciar-and-context-schema/08.1-02-PLAN.md
