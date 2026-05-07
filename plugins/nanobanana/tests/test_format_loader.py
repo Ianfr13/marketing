@@ -167,3 +167,98 @@ def test_f121_template_starts_with_canonical_anchor():
     assert fmt.template.startswith(
         "Create a high-impact Price-Drop Flash Card ad"
     )
+
+
+# ---------------------------------------------------------------------------
+# Phase 8.8-02: Format.template_color_defaults extraction
+# ---------------------------------------------------------------------------
+#
+# Plan 08.8-01 wrote `template_color_defaults` frontmatter (12-role taxonomy,
+# only roles whose hex appears in the template body). Plan 08.8-02 exposes
+# that mapping as a read-only Format field so prompt_builder can use it as
+# the FALLBACK layer when design_lock omits a color role.
+#
+# Precedence (locked in CONTEXT.md): design_lock > template_color_defaults >
+# universal default (only BADGE_TEXT/SHADOW have one).
+
+
+def test_format_template_color_defaults_populated_for_f121():
+    """Test H: F121 (post-08.8-01) exposes the 7-key default palette."""
+    fmt = load_format("F121", formats_dir=FORMATS_DIR)
+    tcd = fmt.template_color_defaults
+    # Plan 08.8-01 wrote 7 keys for F121 (per STATE.md migration audit).
+    assert tcd["BG_PRIMARY"] == "#E63946"
+    assert tcd["BG_SECONDARY"] == "#FF6B35"
+    assert tcd["HIGHLIGHT_BURST"] == "#FFD60A"
+    assert tcd["TEXT_MUTED"] == "#9CA3AF"
+    assert tcd["CTA_BG"] == "#000000"
+    assert tcd["CTA_TEXT"] == "#FFFFFF"
+
+
+def test_format_template_color_defaults_empty_when_absent(tmp_path):
+    """Test I: format file WITHOUT template_color_defaults frontmatter → {}.
+
+    Back-compat: any non-migrated format must load without KeyError. The
+    field defaults to an empty mapping (NOT None — call sites can do
+    `defaults.get(...)` unconditionally).
+    """
+    bare = tmp_path / "BARE-no-tcd.md"
+    bare.write_text(
+        "---\n"
+        "id: BARE\n"
+        "template_version: 2.0\n"
+        "name: No Color Defaults\n"
+        "aspect_ratios:\n"
+        "  \"4:5\": { pixels: \"1080x1350\", recommended: true }\n"
+        "---\n"
+        "\n"
+        "# Bare\n"
+        "\n"
+        "## Prompt Template Nano Banana Pro\n"
+        "\n"
+        "```nano-banana-template\n"
+        "Create an ad for {PRODUCT_NAME} in {ASPECT_RATIO}.\n"
+        "```\n",
+        encoding="utf-8",
+    )
+    fmt = load_format("BARE-no-tcd", formats_dir=tmp_path)
+    assert fmt.template_color_defaults == {}
+
+
+def test_format_template_color_defaults_is_read_only():
+    """Test J: mutating template_color_defaults raises (MappingProxyType)."""
+    fmt = load_format("F121", formats_dir=FORMATS_DIR)
+    with pytest.raises(TypeError):
+        fmt.template_color_defaults["BG_PRIMARY"] = "#000000"
+
+
+def test_format_template_color_defaults_non_hex_value_passes_through(tmp_path):
+    """Test K: format_loader stays neutral on hex-validity.
+
+    A bad value like `BG_PRIMARY: "red"` flows through unchanged — validation
+    of hex shape is the prompt_builder layer's job (substitution time).
+    Format loads cleanly so audit tooling can grep + flag at scan time.
+    """
+    bad = tmp_path / "BADHEX.md"
+    bad.write_text(
+        "---\n"
+        "id: BADHEX\n"
+        "template_version: 2.0\n"
+        "name: Non-hex Default\n"
+        "aspect_ratios:\n"
+        "  \"4:5\": { pixels: \"1080x1350\", recommended: true }\n"
+        "template_color_defaults:\n"
+        "  BG_PRIMARY: red\n"
+        "---\n"
+        "\n"
+        "# Badhex\n"
+        "\n"
+        "## Prompt Template Nano Banana Pro\n"
+        "\n"
+        "```nano-banana-template\n"
+        "Create an ad for {PRODUCT_NAME} in {ASPECT_RATIO}.\n"
+        "```\n",
+        encoding="utf-8",
+    )
+    fmt = load_format("BADHEX", formats_dir=tmp_path)
+    assert fmt.template_color_defaults["BG_PRIMARY"] == "red"
