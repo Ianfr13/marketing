@@ -1,0 +1,26 @@
+slug: omega-3
+pipeline_version: "1.0"
+funnel: bofu
+persona: ana-55
+oferta: trial
+placements:
+  - ig_feed
+  - ig_stories
+hooks:
+  - dor
+  - ganho
+  - prova
+frameworks:
+  - AIDA
+  - PAS
+formatos_familia:
+  - F121
+  - F122
+big_idea: "Energia que volta aos 55 com ômega-3 de pesca direta"
+mecanismo_unico:
+  nome: "EPA+DHA 1:1 forma triglicerídea"
+  por_que_funciona: "absorção 70% maior vs. forma etil-éster, comprovado em ensaio clínico"
+defaults:
+  severidade_validacao: warn
+copy_bank_ref: copy_bank.yaml
+design_bank_ref: design_bank.yaml
