@@ -477,3 +477,244 @@ def test_wr05_schema_load_is_memoised(tmp_path, monkeypatch):
     assert schema_reads["count"] == 1, (
         f"expected single schema read; got {schema_reads['count']}"
     )
+
+
+# ---------------------------------------------------------------------------
+# Phase 5.1 closure: WIRING_GAP-1 (research finalize status) +
+# WIRING_GAP-7 (trace_id_root-derived --trace-id default).
+# ---------------------------------------------------------------------------
+
+
+class TestPhase51StatusTransition:
+    """Plan 05.1-03: finalize must mutate phases.phase_1_research.status
+    inside PipelineState.transaction (mirror of build_copy.py:553-582)."""
+
+    def test_finalize_marks_phase_1_research_completed_on_validator_pass(
+        self, tmp_path: Path, monkeypatch
+    ):
+        briefing = _briefing_json(tmp_path)
+        ws = tmp_path / "ws" / "2026-04-29" / "creatina-test"
+        rra.main([
+            "--mode", "bootstrap",
+            "--workspace", str(ws),
+            "--briefing-json", str(briefing),
+            "--day", "2026-04-29",
+        ])
+        _populate_outputs(ws, cache_safe=False)  # cache_safe=false → save skipped harmlessly
+
+        # Stub cache_save to no-op (we're testing status transition, not cache).
+        monkeypatch.setattr(rra, "cache_save",
+                            lambda slug, data: tmp_path / "fake.yaml")
+
+        rc = rra.main(
+            ["--mode", "finalize", "--workspace", str(ws)],
+            validator_runner=lambda _ws: 0,
+        )
+        assert rc == rra.EXIT_OK
+
+        from lib.pipeline_state import PipelineState
+        state = PipelineState.read(ws).data
+        phase = state["phases"]["phase_1_research"]
+        assert phase["status"] == "completed", (
+            f"expected status=completed; got {phase!r}"
+        )
+        assert isinstance(phase.get("ended"), str) and "T" in phase["ended"], (
+            f"expected ISO-8601 ended timestamp; got {phase.get('ended')!r}"
+        )
+
+    def test_finalize_marks_phase_1_research_failed_on_retry_exhausted(
+        self, tmp_path: Path
+    ):
+        briefing = _briefing_json(tmp_path)
+        ws = tmp_path / "ws" / "2026-04-29" / "creatina-test"
+        rra.main([
+            "--mode", "bootstrap",
+            "--workspace", str(ws),
+            "--briefing-json", str(briefing),
+            "--day", "2026-04-29",
+        ])
+        _populate_outputs(ws)
+
+        # First finalize: validator fails, retry counter bumps to 1, exit 4.
+        rc1 = rra.main(
+            ["--mode", "finalize", "--workspace", str(ws)],
+            validator_runner=lambda _ws: 3,
+        )
+        assert rc1 == rra.EXIT_RETRY
+
+        # After retry-in-flight, status must NOT yet be "failed" — a retry is
+        # still pending. It should remain "pending" or "in_progress".
+        from lib.pipeline_state import PipelineState
+        mid_state = PipelineState.read(ws).data
+        mid_status = mid_state["phases"]["phase_1_research"]["status"]
+        assert mid_status != "failed", (
+            f"retry-in-flight must not be failed; got {mid_status!r}"
+        )
+        assert mid_status != "completed", (
+            f"retry-in-flight must not be completed; got {mid_status!r}"
+        )
+
+        # Second finalize: validator fails again, retry exhausted, exit 3,
+        # status MUST become "failed".
+        rc2 = rra.main(
+            ["--mode", "finalize", "--workspace", str(ws)],
+            validator_runner=lambda _ws: 3,
+        )
+        assert rc2 == rra.EXIT_FAIL
+
+        final_state = PipelineState.read(ws).data
+        phase = final_state["phases"]["phase_1_research"]
+        assert phase["status"] == "failed", (
+            f"expected status=failed after retry exhausted; got {phase!r}"
+        )
+
+    def test_finalize_status_mutation_is_atomic(
+        self, tmp_path: Path, monkeypatch
+    ):
+        """The mutation must go through PipelineState.transaction so the
+        new state passes checksum verification on subsequent .read."""
+        briefing = _briefing_json(tmp_path)
+        ws = tmp_path / "ws" / "2026-04-29" / "creatina-test"
+        rra.main([
+            "--mode", "bootstrap",
+            "--workspace", str(ws),
+            "--briefing-json", str(briefing),
+            "--day", "2026-04-29",
+        ])
+        _populate_outputs(ws, cache_safe=False)
+        monkeypatch.setattr(rra, "cache_save",
+                            lambda slug, data: tmp_path / "fake.yaml")
+
+        # Pre-set status to "in_progress" via a transaction so we can assert
+        # the finalize transition lands on "completed" with valid checksum.
+        from lib.pipeline_state import PipelineState
+        with PipelineState.transaction(ws, holder_label="test-seed") as txn:
+            phases = txn.data.setdefault("phases", {})
+            phases.setdefault("phase_1_research", {"status": "pending"})
+            phases["phase_1_research"]["status"] = "in_progress"
+
+        rc = rra.main(
+            ["--mode", "finalize", "--workspace", str(ws)],
+            validator_runner=lambda _ws: 0,
+        )
+        assert rc == rra.EXIT_OK
+
+        # PipelineState.read raises on checksum mismatch — this confirms
+        # atomic write path was used.
+        state = PipelineState.read(ws).data
+        assert state["phases"]["phase_1_research"]["status"] == "completed"
+
+
+class TestPhase51TraceIdDefault:
+    """Plan 05.1-03: --trace-id default derives from pipeline_state.trace_id_root
+    with a `-research` suffix; explicit --trace-id always wins; missing
+    pipeline_state falls back to the legacy literal."""
+
+    def test_default_trace_id_derives_from_pipeline_state_trace_id_root(
+        self, tmp_path: Path, monkeypatch
+    ):
+        briefing = _briefing_json(tmp_path)
+        ws = tmp_path / "ws" / "2026-04-29" / "creatina-test"
+        rra.main([
+            "--mode", "bootstrap",
+            "--workspace", str(ws),
+            "--briefing-json", str(briefing),
+            "--day", "2026-04-29",
+        ])
+        _populate_outputs(ws, cache_safe=False)
+        monkeypatch.setattr(rra, "cache_save",
+                            lambda slug, data: tmp_path / "fake.yaml")
+
+        from lib.pipeline_state import PipelineState
+        trace_root = PipelineState.read(ws).data["trace_id_root"]
+        assert trace_root, "bootstrap must populate trace_id_root"
+
+        rc = rra.main(
+            ["--mode", "finalize", "--workspace", str(ws)],
+            validator_runner=lambda _ws: 0,
+        )
+        assert rc == rra.EXIT_OK
+
+        from lib.logger import tail
+        events = tail(ws, phase="research")
+        expected = f"{trace_root}-research"
+        matching = [e for e in events if e.get("trace_id") == expected]
+        assert matching, (
+            f"expected at least one event with trace_id={expected!r}; "
+            f"got trace_ids={sorted({e.get('trace_id') for e in events})}"
+        )
+
+    def test_explicit_trace_id_overrides_pipeline_state(
+        self, tmp_path: Path, monkeypatch
+    ):
+        briefing = _briefing_json(tmp_path)
+        ws = tmp_path / "ws" / "2026-04-29" / "creatina-test"
+        rra.main([
+            "--mode", "bootstrap",
+            "--workspace", str(ws),
+            "--briefing-json", str(briefing),
+            "--day", "2026-04-29",
+        ])
+        _populate_outputs(ws, cache_safe=False)
+        monkeypatch.setattr(rra, "cache_save",
+                            lambda slug, data: tmp_path / "fake.yaml")
+
+        from lib.pipeline_state import PipelineState
+        trace_root = PipelineState.read(ws).data["trace_id_root"]
+
+        rc = rra.main(
+            ["--mode", "finalize", "--workspace", str(ws),
+             "--trace-id", "custom-trace-id"],
+            validator_runner=lambda _ws: 0,
+        )
+        assert rc == rra.EXIT_OK
+
+        from lib.logger import tail
+        events = tail(ws, phase="research")
+        # The explicit value must appear; the default-derived form must NOT.
+        custom_hits = [e for e in events if e.get("trace_id") == "custom-trace-id"]
+        derived = f"{trace_root}-research"
+        derived_hits = [e for e in events if e.get("trace_id") == derived]
+        assert custom_hits, (
+            f"expected explicit trace_id=custom-trace-id; got "
+            f"{sorted({e.get('trace_id') for e in events})}"
+        )
+        assert not derived_hits, (
+            f"explicit override must suppress derived default; "
+            f"unexpected events with {derived!r}: {derived_hits}"
+        )
+
+    def test_trace_id_falls_back_when_pipeline_state_missing(
+        self, tmp_path: Path
+    ):
+        """Pre-bootstrap workspace path with no pipeline_state.json — the
+        --trace-id default resolution must NOT crash. We exercise the
+        bootstrap path (which writes its own bootstrap_complete event)
+        and confirm the trace_id used is the legacy literal."""
+        briefing = _briefing_json(tmp_path)
+        # Use a workspace path whose canonical layout would normally bootstrap;
+        # but we will NOT pre-create pipeline_state.json — bootstrap itself
+        # writes it. The scenario we want is the args.workspace dir not
+        # containing pipeline_state.json at the moment --trace-id resolves,
+        # which is exactly what happens during bootstrap mode.
+        ws = tmp_path / "ws" / "2026-04-29" / "creatina-test"
+
+        rc = rra.main([
+            "--mode", "bootstrap",
+            "--workspace", str(ws),
+            "--briefing-json", str(briefing),
+            "--day", "2026-04-29",
+        ])
+        assert rc == rra.EXIT_OK
+
+        from lib.logger import tail
+        events = tail(ws, phase="research")
+        # The bootstrap_complete event was emitted before pipeline_state
+        # could be read for trace_id resolution.
+        boot = [e for e in events if e["event"] == "bootstrap_complete"]
+        assert boot, f"expected bootstrap_complete in {[e['event'] for e in events]}"
+        # Legacy literal fallback (workspace dir didn't yet exist when default
+        # resolved at args-parse time).
+        assert boot[0]["trace_id"] == "research-orchestrator", (
+            f"expected legacy fallback trace_id; got {boot[0]['trace_id']!r}"
+        )
