@@ -334,7 +334,7 @@ Plans:
   6. Suite continua verde sem regressões (current 1599).
 **Plans**: 3 plans
 Plans:
-- [ ] 08.7-01-PLAN.md — format file refactor (separar template operacional de docs/exemplos via marker nano-banana-template) + format_loader.Format.template extraction (432 .md migration)
+- [x] 08.7-01-PLAN.md — format file refactor (separar template operacional de docs/exemplos via marker nano-banana-template) + format_loader.Format.template extraction (432 .md migration) — LANDED 2026-05-07 (suite 1599 → 1606, +7 tests; 432 fences tagged + 432 fixtures extracted; 3 commits 9048cfa+c7e29f1+b2fe44e)
 - [ ] 08.7-02-PLAN.md — prompt_builder.build_prompt() real variable substitution via str.format_map + override-on-top (COPY/DESIGN LOCK no topo, RC-3 fix)
 - [ ] 08.7-03-PLAN.md — audit_formats.py cross-format scan + smoke-test live OCR (1 PNG omega-3) + SKILL.md migration notes
 
@@ -374,7 +374,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 5.1 → 6 → 7 �
 | 8.3. trace_id propagation (INSERTED 2026-05-07) | 1/3 | In Progress | - |
 | 8.5. pesquisar robustness (INSERTED 2026-05-07) | 0/5 | Not started | - |
 | 8.6. google-genai SDK sweep (INSERTED 2026-05-07) | 0/1 | Not started | - |
-| 8.7. prompt_builder substitution (INSERTED 2026-05-07) | 0/3 | Not started | - |
+| 8.7. prompt_builder substitution (INSERTED 2026-05-07) | 1/3 | In progress | 8 min (P01) |
 | 9. End-to-end validation | 0/TBD | Not started | - |
 
 > Phases 1–4 are pre-existing implementations landed before this roadmap was synthesized.
