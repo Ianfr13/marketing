@@ -97,6 +97,11 @@ placements:
     reason: Thumbnail mata a oddity
 default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, crisp studio lighting
   with hard specular highlights and short drop shadow blur 12px 40% opacity
+template_text_defaults:
+  BG_COLOR: 'hot pink #FF4D6D'
+  BRAND_NAME: Douravita
+  ODDITY_DESCRIPTION: a single goldfish swimming impossibly through the air around
+    the bottle
 ---
 
 # Bizarreness Effect / Oddity Standout

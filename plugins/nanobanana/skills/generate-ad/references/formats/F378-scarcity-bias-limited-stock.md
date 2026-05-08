@@ -112,6 +112,11 @@ default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, studio lighting
   hard key light from top-right at 45 degrees, subtle red rim light on opposite side
   for alert mood, soft specular highlights, drop shadow beneath at 45 degrees with
   35% opacity blur, product rotated -8 degrees on Y-axis
+template_text_defaults:
+  BADGE_BG: '#DC2626'
+  BG_PRIMARY_2: '#1E3A8A'
+  STOCK_COUNT: '12'
+  URGENCY_MICROCOPY: últimas unidades — restoque em 30 dias
 ---
 
 # Scarcity Bias / Limited Stock

@@ -115,6 +115,14 @@ default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, slightly tilted
   degrees on Y-axis, hard key light from top-left at 45 degrees, specular highlight
   on surface, drop shadow at 30 degrees angle 14px soft blur 25% opacity, product
   sits inside a lighter yellow circle background for visual separation
+template_text_defaults:
+  BG_PRIMARY: '#FACC15'
+  BRAND_MICRO: Douravita · 2026
+  RHYME_LINE_1: Pega o pote, põe a cápsula
+  RHYME_LINE_2: Pula da cama, sobe a escada
+  TAG_SIGNATURE: '#ÔmegaQueRima'
+  TEXT_PRIMARY: '#1E3A8A'
+  TEXT_PRIMARY_2: '#0A0A0A'
 ---
 
 # Trava-Lingua / Copy com Rima BR

@@ -105,6 +105,10 @@ template_color_defaults:
 default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, shot from {UNUSUAL_ANGLE},
   lit with frontal direct flash producing hard crisp edges, a sharp horizontal drop
   shadow offset 12px to one side at 60% opacity black
+template_text_defaults:
+  INTERRUPT_COLOR: '#FFCE00'
+  KEY_WORD: TRAVADO
+  UNUSUAL_ANGLE: off-center seam between mustard and navy
 ---
 
 # Pattern Interrupt / Thumb Stop

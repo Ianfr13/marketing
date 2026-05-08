@@ -109,6 +109,15 @@ default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL} with editorial l
   (soft key light from upper-left at 45 degrees + gentle rim light from behind), subtle
   drop shadow beneath at 135 degree angle 40px blur 25% opacity, product elevated
   slightly on an invisible pedestal
+template_text_defaults:
+  ACCENT: '#D4AF37'
+  ARTIST_NAME: Edição Aniversário Douravita
+  BG_MODE: dark
+  BORDER: 'thin gold #D4AF37'
+  BRAND_NAME: Douravita
+  CONTEXT_LINE: Edição Numerada · Lote único 2026
+  EDITION_NUMBER: '123'
+  EDITION_TOTAL: '500'
 ---
 
 # Limited Edition / Numbered

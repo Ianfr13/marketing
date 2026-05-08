@@ -104,6 +104,18 @@ template_color_defaults:
 default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, dramatic side-lighting
   with deep shadow, positioned {PRODUCT_POSITION}, rim light separating from background,
   rendered as if it's the "rebel product" standing alone
+template_text_defaults:
+  ACCENT_COLOR: '#F59E0B'
+  ALIGNMENT: left
+  BG_COLOR_NAME: cream
+  BG_HEX: '#F8F4EC'
+  BRAND_NAME: Douravita
+  BYLINE: DOURAVITA · 2026
+  EMPHASIS_TREATMENT: italic + underline on key phrase
+  FONT_STYLE: editorial serif
+  HEADLINE_MAIN: ÔMEGA-3 GENÉRICO ≠ DOURAVITA.
+  PRODUCT_POSITION: right-half
+  TEXT_COLOR: '#0A0A0A'
 ---
 
 # Controversial Take

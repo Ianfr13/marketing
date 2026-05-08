@@ -126,6 +126,18 @@ default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL} positioned to sl
   overlap both columns (product crosses the divider), studio lighting with soft key
   light from top-left at 45 degrees, subtle drop shadow beneath at 45 degrees 22%
   opacity 16px blur
+template_text_defaults:
+  ACCENT: '#F59E0B'
+  ACCENT_2: '#FACC15'
+  BADGE_BG: '#F59E0B'
+  BADGE_TEXT: '#1E3A8A'
+  MSRP_PRICE: '129'
+  OUR_PRICE: '79'
+  SAVINGS: '50'
+  STORE_LABEL: Loja Oficial Douravita
+  TEXT_MUTED: '#94A3B8'
+  TEXT_PRIMARY: '#FFFFFF'
+  TRUST_MICRO: Frete grátis acima de R$ 99
 ---
 
 # Compare-at-Price / MSRP Anchor

@@ -101,6 +101,17 @@ placements:
     reason: Low-res — detalhe de ingredientes perde
 default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, rendered with crisp
   label legibility, occupying 22-28% of the image height
+template_text_defaults:
+  BG_COLOR_NAME: deep navy
+  BG_HEX: '#0F172A'
+  BRAND_NAME: Douravita
+  INGREDIENTS_LIST: amber softgel capsules, fish-oil droplets, micro EPA crystals
+  INGREDIENT_ARRANGEMENT: frozen-burst arc around the bottle
+  INGREDIENT_RENDER_SPEC: macro freeze, droplets glossy, capsules amber translucent
+  LIQUID_POWDER_CLAUSE: fish-oil amber droplets and softgel capsules in suspended
+    motion
+  SUBHEAD: EPA+DHA puro, sem mercúrio, na forma triglicerídea
+  TEXT_COLOR: '#FFFFFF'
 ---
 
 # Ingredient Explosion

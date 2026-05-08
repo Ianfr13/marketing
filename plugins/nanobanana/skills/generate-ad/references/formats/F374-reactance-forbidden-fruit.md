@@ -101,6 +101,14 @@ template_color_defaults:
 default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL} with 80-degree side
   light creating dramatic raking shadow, specular highlight along one edge, long soft
   drop shadow behind, product feels like a jewelry still life
+template_text_defaults:
+  ACCENT: '#D4AF37'
+  EXCLUSIVE_HEADLINE: NÃO É PRA TODO MUNDO.
+  KEY_WORD: EXCLUSIVO
+  RESTRICTION_TAG: MEMBROS DOURAVITA
+  SCARCITY_MICROCOPY: vagas limitadas em 2026
+  SUBHEAD_ITALIC: Para quem leva longevidade a sério
+  TEXT_PRIMARY: '#FFFFFF'
 ---
 
 # Reactance / Forbidden Fruit

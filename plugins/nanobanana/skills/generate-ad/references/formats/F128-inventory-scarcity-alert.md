@@ -118,6 +118,14 @@ template_color_defaults:
 default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, hard studio lighting
   with key light from top-left at 45 degrees for dramatic contrast, subtle specular
   highlight, drop shadow beneath at 45 degrees 35% opacity 20px blur
+template_text_defaults:
+  BADGE_BG: '#F59E0B'
+  BADGE_TEXT: '#1E3A8A'
+  SOLD_PERCENT: '87'
+  TEXT_MUTED: '#94A3B8'
+  TEXT_MUTED_2: '#CBD5E1'
+  TIMESTAMP_MICRO: atualizado há 2h
+  UNITS_LEFT: '12'
 ---
 
 # Inventory Scarcity Alert

@@ -108,6 +108,14 @@ template_color_defaults:
 default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, slight forward tilt
   as if arriving toward viewer, bright frontal key light, short hard drop shadow at
   30 degrees
+template_text_defaults:
+  ACCENT: '#F59E0B'
+  BG_SECONDARY: '#0F172A'
+  CONTEXT_HEADLINE: AGORA OU DEPOIS?
+  DEADLINE_MICROCOPY: começa hoje, sente em 30 dias
+  ENERGY_COLOR: '#FACC15'
+  TEMPORAL_WORD: AGORA
+  TEXT_PRIMARY: '#FFFFFF'
 ---
 
 # Hyperbolic Discounting / Instant Gratification

@@ -103,6 +103,20 @@ default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, positioned as t
   dominant landmark of the scene (treated as a mountain / building / giant object
   within the diorama). Product is life-size relative to camera but massive relative
   to the miniature figures.
+template_text_defaults:
+  BG_COLOR_NAME: warm wood
+  BG_HEX: '#C8A06A'
+  BRAND_NAME: Douravita
+  DIORAMA_SCENE_SENTENCE: a tabletop miniature world where a 60-year-old couple walks
+    toward the Douravita bottle as if it were a landmark
+  DIORAMA_THEME: longevidade ativa 55+
+  MINIATURE_FIGURES_DETAIL: 1:24 scale realistic figures of a 60-year-old couple in
+    walking pose
+  MINIATURE_FIGURES_PLACEMENT: approaching the bottle from front-left, mid-stride
+  SET_MATERIALS: warm wood tabletop, matte paint groundwork, soft pastel sky paper
+  SET_PROPS_DETAIL: tiny park bench, two-tree silhouette, low fence
+  SUBHEAD: Cuide das articulações como quem cuida do caminho
+  TEXT_COLOR: '#FFFFFF'
 ---
 
 # Miniature Diorama World

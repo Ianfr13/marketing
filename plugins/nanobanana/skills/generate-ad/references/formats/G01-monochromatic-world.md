@@ -106,6 +106,14 @@ template_color_defaults:
 default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL} — the product is the
   ONLY element in the frame rendered with its true original colors. Product occupies
   roughly 18% of image height, rendered with crisp label legibility.
+template_text_defaults:
+  BRAND_NAME: Douravita
+  DOMINANT_COLOR_NAME: navy
+  DOMINANT_HEX: '#1E3A8A'
+  MODEL_CLAUSE: no human model — product-only composition
+  MODEL_WARDROBE_CLAUSE: n/a
+  SET_PROPS: matte navy paper backdrop, single thin gold accent line
+  TEXT_PRIMARY: '#FFFFFF'
 ---
 
 # Monochromatic World

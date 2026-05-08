@@ -114,6 +114,17 @@ template_color_defaults:
 default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, isolated on white,
   soft neutral key light from top-left at 45 degrees (5500K), subtle specular, drop
   shadow at 45 degrees angle 20px soft blur 25% opacity
+template_text_defaults:
+  BADGE_BG: '#F59E0B'
+  BADGE_TEXT: '#1E3A8A'
+  BENEFIT_1: 30 dias troca-fácil
+  BENEFIT_2: Frete reverso grátis
+  BENEFIT_3: 100% reembolso
+  GUARANTEE_DAYS: '30'
+  GUARANTEE_SUBTEXT: Se não sentir diferença, devolvemos seu dinheiro
+  HEADLINE_LINE_1: EXPERIMENTE
+  HEADLINE_LINE_2: SEM RISCO
+  LEGAL_NOTE: Conforme CDC art. 49
 ---
 
 # Garantia de Troca / Devolucao Facil

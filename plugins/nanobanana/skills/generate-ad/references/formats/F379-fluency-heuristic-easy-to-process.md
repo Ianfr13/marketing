@@ -114,6 +114,12 @@ template_color_defaults:
 default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft diffuse studio
   lighting from above, minimal specular highlights, soft drop shadow beneath at 90
   degrees with 15% opacity and wide blur, product straight on and centered
+template_text_defaults:
+  BACKGROUND_COLOR: '#F8F8F4'
+  BRAND_NAME: Douravita
+  CTA_COLOR: '#1E3A8A'
+  SUBHEAD: Três passos. Sem complicação. Só ômega-3 puro.
+  TEXT_PRIMARY: '#0A0A0A'
 ---
 
 # Fluency Heuristic / Easy to Process

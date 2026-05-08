@@ -117,6 +117,15 @@ default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, illuminated by 
   moonlight at 4000K from the upper-left, soft ambient bounce in lavender tones, subtle
   gold specular highlight on packaging, long soft drop shadow at 90 degrees 50px blur
   25% opacity
+template_text_defaults:
+  ACCENT: '#F59E0B'
+  BG_SECONDARY: '#0F172A'
+  METRIC_LABEL: SONO PROFUNDO
+  PRODUCT_SHORT: Douravita Ômega-3
+  PRODUTO: Ômega-3 Douravita
+  SLEEP_HOURS: 7,2
+  TEXT_MUTED: '#94A3B8'
+  TEXT_PRIMARY: '#FFFFFF'
 ---
 
 # Sleep Improvement Card

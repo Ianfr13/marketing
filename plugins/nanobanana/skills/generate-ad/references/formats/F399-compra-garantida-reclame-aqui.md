@@ -111,6 +111,13 @@ template_color_defaults:
 default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, clean corporate studio
   lighting from top-left at 45 degrees, soft specular highlights, subtle drop shadow
   beneath at 45 degrees with 15% opacity blur, product straight on
+template_text_defaults:
+  BADGE_BG: '#10B981'
+  BADGE_BG_2: '#F59E0B'
+  BADGE_BG_3: '#3B82F6'
+  RA_SCORE: '9.2'
+  REVIEW_COUNT: '3.847'
+  TEXT_PRIMARY: '#FFFFFF'
 ---
 
 # Compra Garantida / Reclame Aqui

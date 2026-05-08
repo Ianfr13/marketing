@@ -111,6 +111,14 @@ default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft diffused k
   light from top-left at 45 degrees, subtle specular highlights, drop shadow at 60
   degrees with 15% opacity and 30px blur, product occupying 35% of frame width, calm
   commercial look, premium but approachable
+template_text_defaults:
+  ACCENT: '#F59E0B'
+  RATING_SCORE: '4.9'
+  REVIEW_COUNT: '12.847'
+  REVIEW_QUOTE: Voltei a subir escada sem reclamar. — Maria, 62
+  TEXT_MUTED: '#94A3B8'
+  TEXT_PRIMARY: '#FFFFFF'
+  TEXT_PRIMARY_2: '#E2E8F0'
 ---
 
 # Review-First Product Card

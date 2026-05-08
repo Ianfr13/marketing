@@ -118,6 +118,17 @@ default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, vertical pose w
   at 45 degrees, soft fill from opposite side, rim light separating product from background,
   clean specular highlight on top of container, drop shadow directly beneath at 90-degree
   vertical angle with 30px blur and 25% opacity
+template_text_defaults:
+  ACCENT: '#F59E0B'
+  FUNCTIONAL_BENEFIT: EPA+DHA puro absorvido em 30 minutos
+  INGREDIENT_1_LABEL: EPA 660mg
+  INGREDIENT_2_LABEL: DHA 440mg
+  INGREDIENT_3_LABEL: TG-form
+  SEAL_1: Sem mercúrio
+  SEAL_2: Anvisa
+  SEAL_3: Pureza certificada
+  TEXT_PRIMARY: '#FFFFFF'
+  TEXT_PRIMARY_2: '#94A3B8'
 ---
 
 # Supplement / Vitamin Spotlight
