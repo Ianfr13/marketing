@@ -103,6 +103,38 @@ def _build_vars_dict(
 
 
 # ---------------------------------------------------------------------------
+# Phase 9.4 (Plan 09.4-01) — {HERO_SCENE} placeholder
+# ---------------------------------------------------------------------------
+def _resolve_hero_scene(
+    *,
+    design_entry: dict[str, Any],
+    fmt: Format,
+) -> str:
+    """Phase 9.4 cascade for the {HERO_SCENE} placeholder.
+
+    Precedence:
+      1. design_entry.visual_concept.scene_description (designer agent emission)
+      2. fmt.frontmatter.default_hero (format-author fallback)
+      3. empty string (post-render guard surfaces if template uses HERO_SCENE)
+
+    Defensively typed — visual_concept is *not* required by the design_candidate
+    schema (Plan 09.4-01 deferred that change to coordinate with agent-tools.json
+    parity). Reading defensively means existing design_bank entries continue to
+    work unmodified.
+    """
+    vc = design_entry.get("visual_concept") if isinstance(design_entry, dict) else None
+    if isinstance(vc, dict):
+        scene = vc.get("scene_description")
+        if isinstance(scene, str) and scene.strip():
+            return scene
+    fm = fmt.frontmatter or {}
+    default = fm.get("default_hero")
+    if isinstance(default, str) and default.strip():
+        return default
+    return ""
+
+
+# ---------------------------------------------------------------------------
 # Phase 8.8-02: 12-role color taxonomy (canonical, locked in CONTEXT.md).
 # Universal defaults exist only for roles that have a sane fallback regardless
 # of palette: BADGE_TEXT (always #FFFFFF on darker badges), SHADOW (#000000
@@ -364,6 +396,12 @@ def build_prompt(
     hook = copy_entry.get("hook") if isinstance(copy_entry, dict) else None
     color_vars = _build_color_vars(design_entry=design_entry, fmt=fmt, hook=hook)
     vars_dict = {**color_vars, **vars_dict}
+
+    # Phase 9.4: HERO_SCENE cascade — design_entry.visual_concept >
+    # fmt.frontmatter.default_hero > empty (post-render guard surfaces if used).
+    vars_dict["HERO_SCENE"] = _resolve_hero_scene(
+        design_entry=design_entry, fmt=fmt,
+    )
 
     # Pre-flight: catch required-but-empty vars BEFORE format_map renders an
     # ambiguous output. Without this, an empty HEADLINE would render as `""`
