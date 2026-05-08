@@ -104,11 +104,14 @@ def _build_vars_dict(
 
 # ---------------------------------------------------------------------------
 # Phase 9.4 (Plan 09.4-01) — {HERO_SCENE} placeholder
+# Phase 9.4 (Plan 09.4-03) — audit-event when cascade falls back
 # ---------------------------------------------------------------------------
 def _resolve_hero_scene(
     *,
     design_entry: dict[str, Any],
     fmt: Format,
+    ws: Path | None = None,
+    trace_id: str | None = None,
 ) -> str:
     """Phase 9.4 cascade for the {HERO_SCENE} placeholder.
 
@@ -121,6 +124,12 @@ def _resolve_hero_scene(
     schema (Plan 09.4-01 deferred that change to coordinate with agent-tools.json
     parity). Reading defensively means existing design_bank entries continue to
     work unmodified.
+
+    When ``ws`` is provided AND the cascade falls back to default_hero
+    (signaling the design-writer agent didn't emit a visual_concept for this
+    cell), emits a ``hero_scene_fallback_to_default`` audit event on the
+    foundation log channel. This gives operators visibility into how often
+    the new architecture is bypassed vs exercised. Plan 09.4-03 hook.
     """
     vc = design_entry.get("visual_concept") if isinstance(design_entry, dict) else None
     if isinstance(vc, dict):
@@ -130,6 +139,14 @@ def _resolve_hero_scene(
     fm = fmt.frontmatter or {}
     default = fm.get("default_hero")
     if isinstance(default, str) and default.strip():
+        if ws is not None:
+            from .logger import log_event
+            log_event(
+                ws, phase="foundation",
+                event="hero_scene_fallback_to_default",
+                trace_id=trace_id,
+                format_id=fmt.id,
+            )
         return default
     return ""
 
@@ -350,6 +367,8 @@ def build_prompt(
     design_entry: dict[str, Any],
     fmt: Format,
     briefing: dict[str, Any] | None = None,
+    ws: Path | None = None,
+    trace_id: str | None = None,
 ) -> str:
     """Return the final prompt text for one image.
 
@@ -399,8 +418,9 @@ def build_prompt(
 
     # Phase 9.4: HERO_SCENE cascade — design_entry.visual_concept >
     # fmt.frontmatter.default_hero > empty (post-render guard surfaces if used).
+    # Plan 09.4-03: pass ws/trace_id to surface fallback audit events.
     vars_dict["HERO_SCENE"] = _resolve_hero_scene(
-        design_entry=design_entry, fmt=fmt,
+        design_entry=design_entry, fmt=fmt, ws=ws, trace_id=trace_id,
     )
 
     # Pre-flight: catch required-but-empty vars BEFORE format_map renders an
