@@ -122,6 +122,10 @@ template_color_defaults:
   BADGE_TEXT: '#FFFFFF'
   CTA_BG: '#2563EB'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL} positioned to slightly
+  overlap both columns (product crosses the divider), studio lighting with soft key
+  light from top-left at 45 degrees, subtle drop shadow beneath at 45 degrees 22%
+  opacity 16px blur
 ---
 
 # Compare-at-Price / MSRP Anchor
@@ -194,7 +198,7 @@ COMPOSITION (horizontal layout):
 - Right column (yellow side, labeled here):
  - Small uppercase label "{STORE_LABEL}" at top in Inter SemiBold {ACCENT_2}
  - Massive "{CURRENCY_SYMBOL}{OUR_PRICE}" in Montserrat Black ultra-bold {TEXT_PRIMARY}, occupying 30% of column height
-- Center of image: photorealistic hero shot of {PRODUCT_HERO_VISUAL} positioned to slightly overlap both columns (product crosses the divider), studio lighting with soft key light from top-left at 45 degrees, subtle drop shadow beneath at 45 degrees 22% opacity 16px blur
+- Center of image: {HERO_SCENE}
 - Top-right floating badge: circular {BADGE_BG} badge with {BADGE_TEXT} bold text "ECONOMIZE {CURRENCY_SYMBOL}{SAVINGS}", rotated -8 degrees
 - Bottom center: rectangular CTA button in {CTA_BG} (or black) with white uppercase bold text "{CTA_TEXT}", clean typography
 - Optional micro-badge bottom corner: "{TRUST_MICRO}" in tiny gray text

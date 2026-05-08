@@ -112,6 +112,9 @@ template_color_defaults:
   BADGE_BG: '#00C27A'
   TEXT_MUTED_2: '#6B7280'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, tilted 8 degrees,
+  soft key light at 45 degrees from top-left, clean specular highlights, drop shadow
+  beneath at 45 degrees with 25px blur and 20% opacity
 ---
 
 # Split Payment / Parcelamento
@@ -184,7 +187,7 @@ COMPOSITION (horizontal layout):
  - MASSIVE installment value "{CURRENCY_SYMBOL}{INSTALLMENT_VALUE}" in ultra-bold condensed sans-serif (Inter ExtraBold / Neue Haas Grotesk Display Black), graphite or {ACCENT_2}, occupying 45% of image height, flat typography, zero shadow
  - Below or next to the main value: "de {CURRENCY_SYMBOL}{TOTAL_VALUE}" in Inter Regular, {TEXT_MUTED}, 25% smaller, with diagonal strike-through line
  - Green pill badge "SEM JUROS" in verified {BADGE_BG} with white bold uppercase text, positioned adjacent to the installment value
-- Right 40% of frame: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, tilted 8 degrees, soft key light at 45 degrees from top-left, clean specular highlights, drop shadow beneath at 45 degrees with 25px blur and 20% opacity
+- Right 40% of frame: {HERO_SCENE}
 - Top-left: headline "{HEADLINE}" in Inter Bold, graphite, 2 lines max
 - Bottom-right: rounded pill CTA button in black with white bold text "{CTA_TEXT}"
 - Optional bottom strip: 12 small circles in a row, first 1 filled (green), remaining outlined gray — visual progress indicator

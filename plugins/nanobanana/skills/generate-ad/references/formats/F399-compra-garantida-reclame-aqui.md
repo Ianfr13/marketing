@@ -108,6 +108,9 @@ template_color_defaults:
   BADGE_BG_3: '#1E40AF'
   CTA_BG: '#10B981'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, clean corporate studio
+  lighting from top-left at 45 degrees, soft specular highlights, subtle drop shadow
+  beneath at 45 degrees with 15% opacity blur, product straight on
 ---
 
 # Compra Garantida / Reclame Aqui
@@ -174,7 +177,7 @@ Create a Trust Badges / Compra Garantida ad in {ASPECT_RATIO} aspect ratio for {
 COMPOSITION (horizontal layout):
 - Background: flat {BG_PRIMARY} or very subtle light blue gradient {BG_SECONDARY}, zero texture, clean banking aesthetic
 - Top strip (10% of image height): headline "{HEADLINE}" (e.g. "COMPRA 100% SEGURA") in bold {TEXT_PRIMARY} uppercase, Inter Bold style, centered or left-aligned
-- Center-left (30% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, clean corporate studio lighting from top-left at 45 degrees, soft specular highlights, subtle drop shadow beneath at 45 degrees with 15% opacity blur, product straight on
+- Center-left (30% width): {HERO_SCENE}
 - Center-right: vertical stack of 3-4 rectangular trust badges, each with flat icon + label:
  1. Reclame Aqui RA1000 badge ({BADGE_BG} background, gold medal icon, white text "RA1000 • Nota {RA_SCORE}")
  2. Compra Garantida badge ({BADGE_BG_2} rectangle, lock icon, white text "COMPRA GARANTIDA")

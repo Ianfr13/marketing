@@ -105,6 +105,9 @@ template_color_defaults:
   ACCENT: '#FFD60A'
   TEXT_PRIMARY: '#FFD60A'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, slight forward tilt
+  as if arriving toward viewer, bright frontal key light, short hard drop shadow at
+  30 degrees
 ---
 
 # Hyperbolic Discounting / Instant Gratification
@@ -168,7 +171,7 @@ COMPOSITION (now-focused energetic layout):
 - Background: saturated vivid {ENERGY_COLOR} (e.g., {BG_PRIMARY} or electric {BG_SECONDARY}), subtle 2-tone gradient within the same family, 3% film grain, feels fast and fresh
 - Top 30%: massive temporal keyword "{TEMPORAL_WORD}" (e.g., "AGORA", "HOJE", "EM 2H") in white ultra-bold condensed sans-serif (Impact/Anton style), all caps, occupying up to 25% of canvas height, slight motion-forward tilt 4 degrees
 - Just below temporal keyword: context headline "{CONTEXT_HEADLINE}" in white Inter Bold caps, 1-2 lines
-- Middle (40-75%): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, slight forward tilt as if arriving toward viewer, bright frontal key light, short hard drop shadow at 30 degrees
+- Middle (40-75%): {HERO_SCENE}
 - Accent element near product: a small {ACCENT} icon of a clock, a lightning bolt, or an arrow — indicating speed
 - Bottom 15%: prominent CTA rectangular button with {TEXT_PRIMARY} fill and black bold uppercase text "{CTA_TEXT}", rounded corners 8px
 - Bottom 5%: white small microcopy "{DEADLINE_MICROCOPY}" (e.g., "Pedidos até 16h — entrega hoje")

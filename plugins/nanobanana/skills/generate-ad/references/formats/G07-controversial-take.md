@@ -101,6 +101,9 @@ placements:
     reason: Low-res — statement perde legibilidade
 template_color_defaults:
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, dramatic side-lighting
+  with deep shadow, positioned {PRODUCT_POSITION}, rim light separating from background,
+  rendered as if it's the "rebel product" standing alone
 ---
 
 # Controversial Take
@@ -166,7 +169,7 @@ COMPOSITION ({ASPECT_RATIO}):
 - Background: solid {BG_COLOR_NAME} ({BG_HEX}), subtle 4% film grain for editorial/newsprint feel, zero gradient, zero props
 - Dominant (75-80% of image height): manifesto headline "{HEADLINE_MAIN}" rendered in {FONT_STYLE}, {TEXT_COLOR}, {ALIGNMENT} aligned, line-breaks controlled for max rhetorical impact
 - Key word emphasis: {EMPHASIS_TREATMENT}
-- Lower-corner (15-18% of height): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, dramatic side-lighting with deep shadow, positioned {PRODUCT_POSITION}, rim light separating from background, rendered as if it's the "rebel product" standing alone
+- Lower-corner (15-18% of height): {HERO_SCENE}
 - Bottom 6-8%: short byline "{BYLINE}" in smaller clean type (editorial signoff) + CTA "{CTA_TEXT}"
 
 HEADLINE TYPOGRAPHY DETAILS:

@@ -98,6 +98,9 @@ template_color_defaults:
   ACCENT: '#C9A568'
   TEXT_PRIMARY: '#F5F5F0'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL} with 80-degree side
+  light creating dramatic raking shadow, specular highlight along one edge, long soft
+  drop shadow behind, product feels like a jewelry still life
 ---
 
 # Reactance / Forbidden Fruit
@@ -164,7 +167,7 @@ COMPOSITION (exclusive vault layout):
 - Thin 1-2px {ACCENT} line frame inset 40px from all edges
 - Top center (8-14%): small caps restriction tag "{RESTRICTION_TAG}" (e.g., "PRIVADO", "APENAS 100 CONVITES", "NÃO DISPONÍVEL AO PÚBLICO") in gold, tracking wide
 - Headline area (15-45%): large serif headline "{EXCLUSIVE_HEADLINE}" in {TEXT_PRIMARY} or gold, Playfair Display or Didot family, 2-3 lines, tracking generous, the restriction keyword "{KEY_WORD}" in heavier weight or gold
-- Middle-right (45-75%): photorealistic hero shot of {PRODUCT_HERO_VISUAL} with 80-degree side light creating dramatic raking shadow, specular highlight along one edge, long soft drop shadow behind, product feels like a jewelry still life
+- Middle-right (45-75%): {HERO_SCENE}
 - Middle-left (45-75%): italic serif subhead "{SUBHEAD_ITALIC}" — adds context but stays mysterious
 - Bottom (80-90%): outlined CTA rectangle with 1px gold border and gold serif caps text "{CTA_TEXT}" (e.g., "SOLICITAR CONVITE", "ENTRAR NA LISTA")
 - Bottom (90-98%): small warm-white microcopy "{SCARCITY_MICROCOPY}" (e.g., "Lista limitada · encerra em 7 dias")

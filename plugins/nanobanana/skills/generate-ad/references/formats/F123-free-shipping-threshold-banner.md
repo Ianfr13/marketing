@@ -114,6 +114,10 @@ template_color_defaults:
   BG_PRIMARY_3: '#4B5563'
   CTA_BG: '#E94560'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, clean e-commerce
+  lighting with soft key light from top-left at 45 degrees, subtle drop shadow beneath
+  at 45 degrees with 20% opacity 16px blur, product positioned on an invisible flat
+  surface
 ---
 
 # Free Shipping Threshold Banner
@@ -179,7 +183,7 @@ Create a clean Free Shipping Threshold Banner ad in {ASPECT_RATIO} aspect ratio 
 COMPOSITION (horizontal layout):
 - Background: {BG_PRIMARY} with 3% subtle noise texture to prevent JPEG banding
 - Top center: bold uppercase headline "{HEADLINE}" in {TEXT_PRIMARY}, Montserrat Bold style, 2 lines maximum
-- Left side (35% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, clean e-commerce lighting with soft key light from top-left at 45 degrees, subtle drop shadow beneath at 45 degrees with 20% opacity 16px blur, product positioned on an invisible flat surface
+- Left side (35% width): {HERO_SCENE}
 - Right of product: minimalist line-art icon of a delivery truck or shipping box in {ACCENT}, clean vector style, no fill
 - Center-lower (below product): horizontal progress bar full-width, rounded corners (100px radius), {BG_PRIMARY_2} background, filled to {PROGRESS_PERCENT}% with {BG_SECONDARY}, soft inner shadow for depth
 - Directly below bar: supporting text "{MICRO_COPY}" in Inter SemiBold {BG_PRIMARY_3}, centered

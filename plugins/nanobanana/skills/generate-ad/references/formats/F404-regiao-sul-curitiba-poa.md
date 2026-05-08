@@ -111,6 +111,9 @@ template_color_defaults:
   BADGE_BG: '#A02C2C'
   CTA_BG: '#000000'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft cool key light
+  from top-left at 45 degrees (6500K cool), subtle specular highlight, drop shadow
+  at 45 degrees angle 24px soft blur 30% opacity, product upright with minimal tilt
 ---
 
 # Regiao Sul / Curitiba-POA
@@ -173,7 +176,7 @@ Create a Southern-Brazil geo-targeted ad in {ASPECT_RATIO} aspect ratio for {PRO
 COMPOSITION (horizontal layout):
 - Background: deep pine-{BG_PRIMARY} flat color with subtle 8% noise, lower third has faint silhouette of araucaria pine trees or {CITY_LANDMARK}, very low contrast dark silhouette, light cool morning mist gradient at horizon line
 - Top (20% height): headline "{HEADLINE_REGIONAL}" in broken-{TEXT_PRIMARY} grotesque sans-serif bold (Archivo Black / Söhne style), solid flat, sober editorial weight, no decoration
-- Center-left (35% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft cool key light from top-left at 45 degrees (6500K cool), subtle specular highlight, drop shadow at 45 degrees angle 24px soft blur 30% opacity, product upright with minimal tilt
+- Center-left (35% width): {HERO_SCENE}
 - Top-right corner: rectangular (not circular) red-pinhão badge {BADGE_BG} with cream bold text "{REGION_BADGE}" (e.g. "SUL" / "RS" / "PR")
 - Mid-frame horizontal: thin 2px cream line dividing headline from product area (editorial note style)
 - Bottom center: solid {CTA_BG} rectangular CTA button with cream bold text "{CTA_TEXT}"

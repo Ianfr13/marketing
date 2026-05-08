@@ -109,6 +109,9 @@ template_color_defaults:
   BADGE_BG: '#E94560'
   CTA_BG: '#E94560'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, key light from top-left
+  at 45 degrees hard lighting, subtle 2px white rim light on opposite edge to separate
+  from dark background, drop shadow at 45 degrees 24px blur 40% opacity black
 ---
 
 # Exit Intent / Last Offer
@@ -172,7 +175,7 @@ COMPOSITION (horizontal layout):
 - Background: {BG_PRIMARY} with subtle 4% film grain overlay and light radial vignette 10% darker at edges, no banding
 - Top-center (12% height): rectangular badge in {BADGE_BG} containing "{URGENCY_LABEL}" text in white Montserrat Black uppercase condensed, slight -2 degree rotation for energy
 - Just below badge: headline "{HEADLINE}" in white bold uppercase Montserrat, max 2 lines, solid flat white, tight tracking
-- Left-center (38% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, key light from top-left at 45 degrees hard lighting, subtle 2px white rim light on opposite edge to separate from dark background, drop shadow at 45 degrees 24px blur 40% opacity black
+- Left-center (38% width): {HERO_SCENE}
 - Right-center: short subheadline "{SUBHEADLINE}" in white Open Sans, max 3 lines, plus a compact benefit list with simple checkmark bullets in white
 - Bottom: full-width rectangular CTA button in {CTA_BG} with white Montserrat Bold text "{CTA_TEXT}", clean flat color, no icons inside button
 - Just below CTA: tiny reassurance line "{REASSURANCE_TEXT}" in light gray Open Sans

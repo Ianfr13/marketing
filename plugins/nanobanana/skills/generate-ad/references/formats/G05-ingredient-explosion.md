@@ -6,38 +6,101 @@ category: DTC Creative
 subcategory: Visual World
 industry: multi
 ad_type: dtc-creative
-angles: [energy-attention, natural-ingredients, scroll-stop, freshness-claim]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- energy-attention
+- natural-ingredients
+- scroll-stop
+- freshness-claim
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 4
 text_heavy: false
 generation_steps: 1
-best_for: [natural-product-launch, ingredient-showcase, ig_feed, ig_explore, fb_feed]
-avoid_for: [price-driven, bofu-urgency, tech-b2b, digital-only-product]
-event_tags: [product-launch, reformulation, clean-label-campaign]
-
+best_for:
+- natural-product-launch
+- ingredient-showcase
+- ig_feed
+- ig_explore
+- fb_feed
+avoid_for:
+- price-driven
+- bofu-urgency
+- tech-b2b
+- digital-only-product
+event_tags:
+- product-launch
+- reformulation
+- clean-label-campaign
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: centered, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: vertical, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical-explosion }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: centered
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: vertical
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical-explosion
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: yt_masthead,            reason: "16:9 — explosão dinâmica perde força em wide estático" }
-    - { id: gdn_leaderboard,        reason: "728x90 — ingredientes flutuantes ilegíveis em banner" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — zero espaço para explosão de ingredientes" }
-    - { id: taboola_feed_thumbnail, reason: "Native — dinamismo visual destoa editorial" }
-    - { id: fb_right_column,        reason: "Low-res — detalhe de ingredientes perde" }
+  - id: yt_masthead
+    reason: 16:9 — explosão dinâmica perde força em wide estático
+  - id: gdn_leaderboard
+    reason: 728x90 — ingredientes flutuantes ilegíveis em banner
+  - id: gdn_mobile_banner
+    reason: 320x50 — zero espaço para explosão de ingredientes
+  - id: taboola_feed_thumbnail
+    reason: Native — dinamismo visual destoa editorial
+  - id: fb_right_column
+    reason: Low-res — detalhe de ingredientes perde
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, rendered with crisp
+  label legibility, occupying 22-28% of the image height
 ---
 
 # Ingredient Explosion
@@ -107,7 +170,7 @@ THE CONCEPT: the {PRODUCT_NAME} sits at the dead center of the frame. Around it,
 
 COMPOSITION ({ASPECT_RATIO}):
 - Background: flat saturated {BG_COLOR_NAME} ({BG_HEX}), completely solid, subtle 3% film grain — NO gradient, NO texture, NO props
-- Dead center: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, rendered with crisp label legibility, occupying 22-28% of the image height
+- Dead center: {HERO_SCENE}
 - Ingredients exploding outward from behind the product in a radial dispersion pattern — {INGREDIENT_ARRANGEMENT}
 - {LIQUID_POWDER_CLAUSE}
 - Top 10%: headline "{HEADLINE}" in large bold condensed sans-serif (Helvetica Neue Bold or Futura Bold), {TEXT_COLOR}, 7% image height, positioned to not overlap the explosion

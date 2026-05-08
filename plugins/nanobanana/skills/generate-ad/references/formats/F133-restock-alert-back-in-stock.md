@@ -111,6 +111,9 @@ template_color_defaults:
   BG_SECONDARY: '#FAFAFA'
   ACCENT: '#DC2626'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft studio lighting
+  with key light from top-left at 45 degrees, subtle specular highlights, drop shadow
+  beneath at 45 degrees 25% opacity 18px blur
 ---
 
 # Restock Alert / Back in Stock
@@ -174,7 +177,7 @@ Create a confident Restock Alert ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_
 COMPOSITION (horizontal layout):
 - Background: vibrant solid color {BG_COLOR} (default {BG_PRIMARY} for "good news" or {BG_SECONDARY} for stamp vintage feel), with 3% subtle noise overlay, soft radial halo behind the product position
 - Top-right corner: rubber-stamp style "VOLTOU" (or "{STAMP_TEXT}") in distressed display typography, ink color {STAMP_COLOR} (default {ACCENT}), with authentic stamp texture — irregular edges, uneven ink coverage, 85% opacity, rotated -12 degrees, size covering 25% of image width
-- Left-center (40% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft studio lighting with key light from top-left at 45 degrees, subtle specular highlights, drop shadow beneath at 45 degrees 25% opacity 18px blur
+- Left-center (40% width): {HERO_SCENE}
 - Top-left: bold uppercase headline "{HEADLINE}" in white (or dark on light background), Montserrat Black, 2 lines maximum
 - Below headline: italic sub-headline "{SUBHEADLINE}" in Inter Medium Italic, white at 85% opacity
 - Small badge below sub-headline: clock icon + text "{HISTORICAL_SCARCITY}" (e.g., "Esgotou em 4h da última vez") in Inter SemiBold, subtle border

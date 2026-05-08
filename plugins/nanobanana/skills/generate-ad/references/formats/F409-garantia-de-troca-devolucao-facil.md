@@ -111,6 +111,9 @@ template_color_defaults:
   BADGE_TEXT: '#D4A017'
   CTA_BG: '#000000'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, isolated on white,
+  soft neutral key light from top-left at 45 degrees (5500K), subtle specular, drop
+  shadow at 45 degrees angle 20px soft blur 25% opacity
 ---
 
 # Garantia de Troca / Devolucao Facil
@@ -172,7 +175,7 @@ Create a risk-reversal guarantee ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_
 COMPOSITION (horizontal layout):
 - Background: clean {BG_PRIMARY} with very subtle 3% checkmark icon pattern in pale green, optional soft radial gradient white toward {BG_SECONDARY} edges, no heavy texture
 - Top-right corner: massive circular green badge {BADGE_BG} (35% of image width) with white bold text "{GUARANTEE_DAYS} DIAS" on top line and "{GUARANTEE_SUBTEXT}" on lower line (e.g. "PARA TROCAR OU DEVOLVER"), ultra-bold condensed sans-serif inside, thin golden {BADGE_TEXT} border ring, badge rotated -8 degrees, large clean drop shadow beneath badge
-- Center-left (35% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, isolated on white, soft neutral key light from top-left at 45 degrees (5500K), subtle specular, drop shadow at 45 degrees angle 20px soft blur 25% opacity
+- Center-left (35% width): {HERO_SCENE}
 - Top-left: headline "{HEADLINE_LINE_1}" on line one and "{HEADLINE_LINE_2}" on line two in black Montserrat Bold uppercase
 - Mid-left vertical list: 3 benefit lines each with a solid green checkmark icon, text in dark gray Inter SemiBold: "{BENEFIT_1}", "{BENEFIT_2}", "{BENEFIT_3}"
 - Bottom center: solid {CTA_BG} rectangular CTA button with white bold text "{CTA_TEXT}"

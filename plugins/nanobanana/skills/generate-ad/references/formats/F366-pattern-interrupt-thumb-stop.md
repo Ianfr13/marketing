@@ -102,6 +102,9 @@ placements:
 template_color_defaults:
   CTA_BG: '#000000'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, shot from {UNUSUAL_ANGLE},
+  lit with frontal direct flash producing hard crisp edges, a sharp horizontal drop
+  shadow offset 12px to one side at 60% opacity black
 ---
 
 # Pattern Interrupt / Thumb Stop
@@ -159,7 +162,7 @@ Create a scroll-stopping Pattern Interrupt ad in {ASPECT_RATIO} aspect ratio for
 
 COMPOSITION (disruption-first layout):
 - Background: single solid saturated color {INTERRUPT_COLOR} filling 100% of the frame, with 3% film grain overlay to prevent banding, no gradient
-- Off-center (roughly 30% from left OR 70% from left, pick the more unexpected side): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, shot from {UNUSUAL_ANGLE}, lit with frontal direct flash producing hard crisp edges, a sharp horizontal drop shadow offset 12px to one side at 60% opacity black
+- Off-center (roughly 30% from left OR 70% from left, pick the more unexpected side): {HERO_SCENE}
 - Headline "{HEADLINE}" in black ultra-bold condensed sans-serif (Anton/Impact style), all caps, placed so the text touches or overlaps the product edge — one keyword "{KEY_WORD}" is rendered 2x larger than the rest of the headline
 - Bottom corner (not centered): {CTA_BG} rectangular CTA button with white bold text "{CTA_TEXT}", deliberately off-center to break ad-layout convention
 - No decorative elements, no badges, no stars, no icons — the color IS the interrupt

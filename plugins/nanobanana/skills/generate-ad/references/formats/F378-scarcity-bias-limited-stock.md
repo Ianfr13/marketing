@@ -108,6 +108,10 @@ template_color_defaults:
   BADGE_BG: '#EF4444'
   CTA_BG: '#000000'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, studio lighting with
+  hard key light from top-right at 45 degrees, subtle red rim light on opposite side
+  for alert mood, soft specular highlights, drop shadow beneath at 45 degrees with
+  35% opacity blur, product rotated -8 degrees on Y-axis
 ---
 
 # Scarcity Bias / Limited Stock
@@ -169,7 +173,7 @@ Create a high-impact Scarcity / Limited Stock ad in {ASPECT_RATIO} aspect ratio 
 COMPOSITION (horizontal layout):
 - Background: {BG_PRIMARY} solid color with 8% film grain texture overlay, no banding, with a subtle diagonal warning stripe pattern in the top-right corner
 - Top strip (10% of image height): {BG_PRIMARY_2} horizontal banner with bold black uppercase text "{SCARCITY_TAG}" (e.g. EDIÇÃO LIMITADA / ESTOQUE BAIXO), clean Anton typography
-- Center-left (40% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, studio lighting with hard key light from top-right at 45 degrees, subtle red rim light on opposite side for alert mood, soft specular highlights, drop shadow beneath at 45 degrees with 35% opacity blur, product rotated -8 degrees on Y-axis
+- Center-left (40% width): {HERO_SCENE}
 - Center-right: massive stock counter "APENAS {STOCK_COUNT}" in white ultra-bold condensed sans-serif (Anton / Bebas Neue style), the number "{STOCK_COUNT}" occupies 30% of image height, solid flat white
 - Just below counter: smaller white text "UNIDADES RESTANTES" in semibold
 - Top-right corner: circular red badge {BADGE_BG} with bold white text "ÚLTIMAS UNIDADES", rotated -10 degrees, fully contained within safe area

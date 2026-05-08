@@ -111,6 +111,9 @@ template_color_defaults:
   TEXT_PRIMARY: '#0F172A'
   CTA_BG: '#2563EB'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft diffuse studio
+  lighting from above, minimal specular highlights, soft drop shadow beneath at 90
+  degrees with 15% opacity and wide blur, product straight on and centered
 ---
 
 # Fluency Heuristic / Easy to Process
@@ -174,7 +177,7 @@ Create an ultra-minimalist, easy-to-process ad in {ASPECT_RATIO} aspect ratio fo
 
 COMPOSITION:
 - Background: flat solid color {BACKGROUND_COLOR} (default {BG_PRIMARY}), zero texture, zero gradient, zero noise, pure flat surface
-- Center (30% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft diffuse studio lighting from above, minimal specular highlights, soft drop shadow beneath at 90 degrees with 15% opacity and wide blur, product straight on and centered
+- Center (30% width): {HERO_SCENE}
 - Upper area (25% from top): headline "{HEADLINE}" in large bold {TEXT_PRIMARY}, Inter Bold or DM Sans Bold style, single line centered, max 6 words, ample whitespace around it, solid flat color
 - Below product: subhead "{SUBHEAD}" in medium-weight dark gray, Inter Regular, single short line, centered, 40% of headline size
 - Bottom area (15% from bottom): pill-shaped CTA button in {CTA_COLOR} (default {CTA_BG}) with bold white text "{CTA_TEXT}", centered, 40% of image width, clean typography only

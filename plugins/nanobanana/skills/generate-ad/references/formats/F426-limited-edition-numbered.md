@@ -105,6 +105,10 @@ template_color_defaults:
   BORDER: '#C9A86C'
   ACCENT: '#C9A86C'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL} with editorial lighting
+  (soft key light from upper-left at 45 degrees + gentle rim light from behind), subtle
+  drop shadow beneath at 135 degree angle 40px blur 25% opacity, product elevated
+  slightly on an invisible pedestal
 ---
 
 # Limited Edition / Numbered
@@ -167,7 +171,7 @@ Create a premium limited-edition numbered ad in {ASPECT_RATIO} aspect ratio for 
 
 COMPOSITION (horizontal layout):
 - Background: {BG_PRIMARY} (or {BG_SECONDARY} if {BG_MODE} is "light") with 5% fine grain texture, subtle radial glow behind the product, optional faint velvet texture at 6% opacity
-- Center of frame (30-75% vertical): photorealistic hero shot of {PRODUCT_HERO_VISUAL} with editorial lighting (soft key light from upper-left at 45 degrees + gentle rim light from behind), subtle drop shadow beneath at 135 degree angle 40px blur 25% opacity, product elevated slightly on an invisible pedestal
+- Center of frame (30-75% vertical): {HERO_SCENE}
 - Top-left corner: elegant rectangular seal with metallic {BORDER} 1px border, containing "EDIÇÃO LIMITADA" label in serif (Playfair Display uppercase) and numerals "{EDITION_NUMBER}/{EDITION_TOTAL}" in Didot large scale, thin metallic divider between them
 - Below the product (78-85%): product name "{PRODUCT_NAME}" in white Playfair Display Bold (or dark navy if light bg) 40pt, centered
 - Below product name (86-90%): context line "{CONTEXT_LINE}" (e.g., "Aniversário de 10 anos" / "Colaboração com {ARTIST_NAME}") in Inter Regular 18pt, gold accent color, centered

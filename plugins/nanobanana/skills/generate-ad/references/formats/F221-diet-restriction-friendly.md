@@ -108,6 +108,11 @@ template_color_defaults:
   TEXT_PRIMARY: '#064E3B'
   CTA_BG: '#10B981'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, resting on a rustic
+  plate or natural wooden surface, natural daylight 5500K key light from top-left
+  at 45 degrees with large soft diffuser, bright fill eliminating shadows for clean
+  wellness look, contact shadow at 50 degrees with 20% opacity soft blur, colors natural
+  and unsaturated
 ---
 
 # Diet / Restriction Friendly
@@ -170,7 +175,7 @@ Create a clean wellness-focused Diet / Restriction Friendly ad in {ASPECT_RATIO}
 
 COMPOSITION (horizontal layout with badges):
 - Background: soft olive {BG_PRIMARY} (or natural beige {BG_COLOR}) with subtle 3-5% recycled paper texture, no banding
-- Center-left (50% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, resting on a rustic plate or natural wooden surface, natural daylight 5500K key light from top-left at 45 degrees with large soft diffuser, bright fill eliminating shadows for clean wellness look, contact shadow at 50 degrees with 20% opacity soft blur, colors natural and unsaturated
+- Center-left (50% width): {HERO_SCENE}
 - Right column: vertical stack of 4 circular {BADGE_BG} badges with 3px {BADGE_TEXT} borders, diameter ~120px, each badge contains a minimalist {BADGE_TEXT_2} icon at center and a small label beneath — badges represent: {BADGE_1}, {BADGE_2}, {BADGE_3}, {BADGE_4}
 - Top-center: headline "{HEADLINE}" in Poppins SemiBold, {TEXT_PRIMARY}, max 2 lines, lowercase-friendly
 - Beneath the product: product name "{PRODUCT_NAME}" in Playfair Display serif, dark green

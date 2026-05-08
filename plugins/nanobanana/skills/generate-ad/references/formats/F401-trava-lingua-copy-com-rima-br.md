@@ -111,6 +111,10 @@ template_color_defaults:
   TEXT_PRIMARY_2: '#002776'
   CTA_BG: '#000000'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, slightly tilted 10
+  degrees on Y-axis, hard key light from top-left at 45 degrees, specular highlight
+  on surface, drop shadow at 30 degrees angle 14px soft blur 25% opacity, product
+  sits inside a lighter yellow circle background for visual separation
 ---
 
 # Trava-Lingua / Copy com Rima BR
@@ -171,7 +175,7 @@ Create a Brazilian street-poster style Rhyming Copy ad in {ASPECT_RATIO} aspect 
 COMPOSITION (horizontal layout):
 - Background: saturated flat {BG_PRIMARY} with subtle 8% grainy poster texture, slight worn edges to feel like Brazilian lambe-lambe street poster
 - Center-left to center (60% of frame): dominant typography displaying the rhyming headline "{RHYME_LINE_1}" on line one and "{RHYME_LINE_2}" on line two, ultra-bold condensed uppercase sans-serif (Anton / Bebas Neue style), {TEXT_PRIMARY} on most words, with the rhyming end-words highlighted in Brazilian {TEXT_PRIMARY_2}, loose hand-drawn circle around the two rhyming words
-- Right-lower quadrant (25% of frame): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, slightly tilted 10 degrees on Y-axis, hard key light from top-left at 45 degrees, specular highlight on surface, drop shadow at 30 degrees angle 14px soft blur 25% opacity, product sits inside a lighter yellow circle background for visual separation
+- Right-lower quadrant (25% of frame): {HERO_SCENE}
 - Top strip or bottom strip: narrow horizontal black bar with white bold text "{TAG_SIGNATURE}" (hashtag or brand tagline)
 - Bottom-right corner: compact {CTA_BG} rectangular CTA with white bold text "{CTA_TEXT}"
 - Bottom edge: tiny brand lockup "{BRAND_MICRO}" in Montserrat SemiBold black

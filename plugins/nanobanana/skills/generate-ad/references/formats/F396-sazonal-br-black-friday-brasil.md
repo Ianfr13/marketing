@@ -105,6 +105,9 @@ placements:
     reason: Low-res — desconto ilegível em miniatura
 template_color_defaults:
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, studio lighting with
+  hard key light from top-left at 45 degrees, rim light in {ACCENT_COLOR} on the opposite
+  side for thematic mood, drop shadow beneath at 45 degrees with 40% opacity blur
 ---
 
 # Sazonal BR / Black Friday Brasil
@@ -169,7 +172,7 @@ Create a Brazilian seasonal event ad in {ASPECT_RATIO} aspect ratio for {PRODUCT
 COMPOSITION (horizontal layout):
 - Background: saturated {PRIMARY_COLOR} (see palette per event) with 6% film grain texture overlay, decorative flat ornaments of {EVENT_ORNAMENTS} (e.g. yellow confetti for Black Friday, pink flowers for Dia das Mães, pine sprigs for Natal) scattered subtly in corners at 30% opacity
 - Top strip (12% of image height): bold banner with the event name "{EVENT_NAME_DISPLAY}" (e.g. "BLACK FRIDAY 2026" / "DIA DAS MÃES") in massive ultra-bold condensed sans-serif, {ACCENT_COLOR} background with white text or vice-versa
-- Center-left (35% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, studio lighting with hard key light from top-left at 45 degrees, rim light in {ACCENT_COLOR} on the opposite side for thematic mood, drop shadow beneath at 45 degrees with 40% opacity blur
+- Center-left (35% width): {HERO_SCENE}
 - Center-right: massive discount "ATÉ -{DISCOUNT_PERCENT}%\nOFF" in {CONTRAST_COLOR} ultra-bold condensed sans-serif (Anton / Impact style), stacked 2 lines, occupying 35% of image height, solid flat color
 - Below discount: horizontal countdown timer "ACABA EM {HOURS}:{MINUTES}:{SECONDS}" in monospace digital style, same {CONTRAST_COLOR}
 - Ornamental flat icons of {EVENT_ORNAMENTS} around the corners

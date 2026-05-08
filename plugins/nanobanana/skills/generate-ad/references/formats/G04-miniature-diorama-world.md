@@ -6,38 +6,103 @@ category: DTC Creative
 subcategory: Visual World
 industry: multi
 ad_type: dtc-creative
-angles: [curiosity-whimsy, scroll-stop, shareable, storytelling]
-funnel_stages: [tofu, mofu]
-audience_temp: [cold, warm]
+angles:
+- curiosity-whimsy
+- scroll-stop
+- shareable
+- storytelling
+funnel_stages:
+- tofu
+- mofu
+audience_temp:
+- cold
+- warm
 complexity: 4
 text_heavy: false
 generation_steps: 1
-best_for: [scroll-stop, brand-story, shareable-creative, ig_feed, ig_explore]
-avoid_for: [bofu-urgency, flash-sale, b2b-enterprise, corporate-serious]
-event_tags: [product-launch, seasonal-campaign, playful-brand-moment]
-
+best_for:
+- scroll-stop
+- brand-story
+- shareable-creative
+- ig_feed
+- ig_explore
+avoid_for:
+- bofu-urgency
+- flash-sale
+- b2b-enterprise
+- corporate-serious
+event_tags:
+- product-launch
+- seasonal-campaign
+- playful-brand-moment
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: centered, recommended: true }
-  "4:5":  { pixels: "1080x1350", layout: vertical, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical-diorama }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: centered
+    recommended: true
+  '4:5':
+    pixels: 1080x1350
+    layout: vertical
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical-diorama
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,             name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: fb_feed,             name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_explore,          name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080", recommended: true }
-    - { id: ig_stories,          name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_stories,          name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,      name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,      name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network", aspect: "1:1", pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: yt_masthead,            reason: "16:9 wide — diorama precisa profundidade vertical pra escala funcionar" }
-    - { id: gdn_leaderboard,        reason: "728x90 — mini-mundo fica ilegível em banner estreito" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — detalhe do diorama perde totalmente" }
-    - { id: taboola_feed_thumbnail, reason: "Native — whimsy destoa de contexto editorial" }
-    - { id: fb_right_column,        reason: "Low-res — detalhe de miniaturas se perde" }
+  - id: yt_masthead
+    reason: 16:9 wide — diorama precisa profundidade vertical pra escala funcionar
+  - id: gdn_leaderboard
+    reason: 728x90 — mini-mundo fica ilegível em banner estreito
+  - id: gdn_mobile_banner
+    reason: 320x50 — detalhe do diorama perde totalmente
+  - id: taboola_feed_thumbnail
+    reason: Native — whimsy destoa de contexto editorial
+  - id: fb_right_column
+    reason: Low-res — detalhe de miniaturas se perde
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, positioned as the
+  dominant landmark of the scene (treated as a mountain / building / giant object
+  within the diorama). Product is life-size relative to camera but massive relative
+  to the miniature figures.
 ---
 
 # Miniature Diorama World
@@ -110,7 +175,7 @@ SET PROPS: {SET_PROPS_DETAIL}
 
 COMPOSITION ({ASPECT_RATIO}):
 - Background: soft pastel {BG_COLOR_NAME} ({BG_HEX}) with a hint of cyclorama curve — the "sky" of the miniature world. Subtle 3% film grain.
-- Center: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, positioned as the dominant landmark of the scene (treated as a mountain / building / giant object within the diorama). Product is life-size relative to camera but massive relative to the miniature figures.
+- Center: {HERO_SCENE}
 - 3-5 miniature figures distributed around/on/near the product as described: {MINIATURE_FIGURES_PLACEMENT}
 - Set pieces and terrain elements built from real materials: {SET_MATERIALS}
 - Top 10-12%: headline "{HEADLINE}" in friendly medium-bold sans-serif (Futura Medium or Avenir Bold), {TEXT_COLOR}, 7% image height, positioned in the "sky" area so it doesn't overlap figures

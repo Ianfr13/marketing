@@ -103,6 +103,9 @@ template_color_defaults:
   CTA_BG: '#1E40AF'
   BG_PRIMARY_2: '#059669'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft studio lighting
+  from top-left at 45 degrees, minimal specular highlights, soft drop shadow beneath
+  at 45 degrees with 18% opacity blur, product straight on
 ---
 
 # Boleto / Parcelamento Boleto
@@ -168,7 +171,7 @@ Create a Boleto Payment ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 COMPOSITION (horizontal layout):
 - Background: {BG_PRIMARY} with very subtle paper texture (0.5% noise), zero banding, banking-document aesthetic
 - Top strip (10% of image height): light gray horizontal banner with a small flat icon of a boleto document (rectangular paper with barcode lines) on the left and bold dark navy text "BOLETO BANCÁRIO" on the right, Inter Bold style
-- Center-left (35% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft studio lighting from top-left at 45 degrees, minimal specular highlights, soft drop shadow beneath at 45 degrees with 18% opacity blur, product straight on
+- Center-left (35% width): {HERO_SCENE}
 - Center-right: massive parcelamento text "{INSTALLMENT_COUNT}x {CURRENCY_SYMBOL}{INSTALLMENT_VALUE}" in {TEXT_PRIMARY} ultra-bold condensed sans-serif (Anton style), occupying 28% of image height
 - Just below: smaller text "ou {CURRENCY_SYMBOL}{FULL_PRICE} à vista no boleto" in medium gray
 - Below that: a stylized flat horizontal barcode illustration (black vertical lines on white), about 50% of width, abstract and simple, not trying to be a real barcode

@@ -103,6 +103,9 @@ placements:
 template_color_defaults:
   TEXT_PRIMARY: '#FFFFFF'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL} — the product is the
+  ONLY element in the frame rendered with its true original colors. Product occupies
+  roughly 18% of image height, rendered with crisp label legibility.
 ---
 
 # Monochromatic World
@@ -171,7 +174,7 @@ THE CONCEPT: we have built an entire monochromatic universe drenched in saturate
 
 COMPOSITION ({ASPECT_RATIO}):
 - Seamless {DOMINANT_COLOR_NAME} cyclorama backdrop, no visible horizon line, smooth gradient from slightly darker {DOMINANT_COLOR_NAME} at edges to slightly lighter {DOMINANT_COLOR_NAME} at center
-- Center-lower third: photorealistic hero shot of {PRODUCT_HERO_VISUAL} — the product is the ONLY element in the frame rendered with its true original colors. Product occupies roughly 18% of image height, rendered with crisp label legibility.
+- Center-lower third: {HERO_SCENE}
 - {MODEL_CLAUSE}
 - Geometric set pieces in the same saturated {DOMINANT_COLOR_NAME}: {SET_PROPS} (matte finish, varied textures but identical hue)
 - Top 15% of frame: headline "{HEADLINE}" in large bold white sans-serif (Helvetica Neue Black / Futura Bold style), centered, 10% of image height, tracking tight, zero shadow, pure flat {TEXT_PRIMARY} — this is the FIRST thing the eye lands on after the color

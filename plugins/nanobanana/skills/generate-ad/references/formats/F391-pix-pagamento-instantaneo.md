@@ -110,6 +110,9 @@ template_color_defaults:
   TEXT_MUTED_2: '#32BCAD'
   ACCENT: '#32BCAD'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft studio lighting
+  from top-left at 45 degrees, clean specular highlights, drop shadow beneath at 45
+  degrees with 20% opacity blur, product straight on
 ---
 
 # PIX Pagamento Instantâneo
@@ -172,7 +175,7 @@ Create a PIX Payment ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME}.
 COMPOSITION (horizontal layout):
 - Background: soft cyan-to-teal gradient from {BG_PRIMARY} to {BG_SECONDARY} with subtle 4% film grain, or flat {BG_SECONDARY_2} (depending on BACKGROUND_STYLE), banking-app aesthetic
 - Top strip (12% of image height): clean white horizontal banner containing the official PIX logo on the left ({BG_PRIMARY_2} square with stylized white arrows forming the PIX mark) and bold text "PAGUE COM PIX" in {BG_SECONDARY_3} on the right, Inter Bold style
-- Center-left (40% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft studio lighting from top-left at 45 degrees, clean specular highlights, drop shadow beneath at 45 degrees with 20% opacity blur, product straight on
+- Center-left (40% width): {HERO_SCENE}
 - Center-right: large regular price "{CURRENCY_SYMBOL}{REGULAR_PRICE}" in {TEXT_MUTED} with diagonal strike-through, smaller size
 - Right below: massive PIX price "{CURRENCY_SYMBOL}{PIX_PRICE}" in ultra-bold condensed sans-serif (Anton style), {HIGHLIGHT_BURST}, occupying 28% of image height, with {HIGHLIGHT_BURST_2} small rectangular burst behind containing the word "NO PIX" in black bold
 - Top-left: headline "{HEADLINE}" in bold dark navy uppercase, Montserrat Bold, max 2 lines

@@ -112,6 +112,11 @@ template_color_defaults:
   BADGE_TEXT: '#FFFFFF'
   CTA_BG: '#000000'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, tilted 15 degrees
+  on Y-axis suggesting forward motion, hard key light from top-left at 45 degrees,
+  polished specular highlight, drop shadow at 45 degrees angle 14px soft blur 30%
+  opacity, 5-7 horizontal curved motion lines trailing behind the product in slightly
+  darker yellow
 ---
 
 # Entrega Expressa / Loggi
@@ -172,7 +177,7 @@ Create an express-delivery ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME} 
 
 COMPOSITION (horizontal layout):
 - Background: bright flat {BG_PRIMARY} (or {BG_SECONDARY} alternative) with subtle 10% noise and horizontal motion blur streaks emanating from the right side, faint stylized motorcycle courier icon silhouette in low opacity 15% at the lower-background
-- Right-center (40% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, tilted 15 degrees on Y-axis suggesting forward motion, hard key light from top-left at 45 degrees, polished specular highlight, drop shadow at 45 degrees angle 14px soft blur 30% opacity, 5-7 horizontal curved motion lines trailing behind the product in slightly darker yellow
+- Right-center (40% width): {HERO_SCENE}
 - Left-center: massive text "{DELIVERY_TIME}" (e.g. "EM 2 HORAS" or "HOJE MESMO") in black ultra-bold condensed uppercase sans-serif (Anton / Impact style), solid flat black, occupying 40% of image height
 - Top-right corner: circular red badge {BADGE_BG} with {BADGE_TEXT} bold text "{DELIVERY_BADGE}" (e.g. "EXPRESSA" / "LOGGI"), rotated -8 degrees
 - Top-left: secondary headline "{SECONDARY_HEADLINE}" (e.g. "PEÇA ATÉ 16h") in black Montserrat Bold uppercase, max 2 lines

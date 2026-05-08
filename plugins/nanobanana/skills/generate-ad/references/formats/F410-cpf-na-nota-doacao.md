@@ -112,6 +112,9 @@ template_color_defaults:
   ACCENT: '#F5B800'
   CTA_BG: '#000000'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft warm key light
+  from top-left at 45 degrees (4000K), subtle specular, drop shadow at 45 degrees
+  angle 20px soft blur 25% opacity
 ---
 
 # CPF na Nota / Doacao
@@ -174,7 +177,7 @@ Create a purpose-driven cause-related ad in {ASPECT_RATIO} aspect ratio for {PRO
 
 COMPOSITION (horizontal layout):
 - Background: flat {CAUSE_COLOR} (e.g. {BG_PRIMARY} for breast cancer / {BG_SECONDARY} for prostate awareness / {BG_SECONDARY_2} for sustainability), with faint 4% pattern of small cause icons (hearts, ribbons, open hands) in low-opacity white scattered across, subtle 6% noise
-- Left (35% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft warm key light from top-left at 45 degrees (4000K), subtle specular, drop shadow at 45 degrees angle 20px soft blur 25% opacity
+- Left (35% width): {HERO_SCENE}
 - Center: large cause icon (heart / ribbon / hand) in {ACCENT} or white, paired with bold text "{DONATION_STATEMENT}" (e.g. "CPF NA NOTA DOA R$ 2 PARA {CAUSE_NAME}") in white humanist sans-serif bold (Inter / Source Sans)
 - Top-right: headline "{HEADLINE}" (e.g. "SUA COMPRA\nVIRA CAUSA REAL") in white Inter Bold uppercase, max 2 lines
 - Top-strip horizontal band: small institution logo placeholder + "{INSTITUTION_NAME}" in white Inter SemiBold

@@ -117,6 +117,9 @@ template_color_defaults:
   BG_SECONDARY: '#7C3AED'
   CTA_BG: '#D4AF37'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft studio lighting
+  with key light from top-left at 45 degrees, subtle specular highlights, drop shadow
+  beneath at 45 degrees 30% opacity 20px blur, surrounded by 2-3 floating gold coins
 ---
 
 # Cashback / Rewards Value Prop
@@ -182,7 +185,7 @@ Create a premium Cashback / Rewards value-prop ad in {ASPECT_RATIO} aspect ratio
 COMPOSITION (horizontal layout):
 - Background: vibrant gradient from success {BG_PRIMARY} (or premium {BG_SECONDARY}) with 5% subtle noise, gold confetti particles scattered across the composition and 4-6 photorealistic gold coins floating at different depths and angles, some in sharp focus and some with slight motion blur suggesting fall
 - Top center: bold uppercase headline "{HEADLINE}" in white Montserrat Bold, 2 lines maximum
-- Left side (35% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft studio lighting with key light from top-left at 45 degrees, subtle specular highlights, drop shadow beneath at 45 degrees 30% opacity 20px blur, surrounded by 2-3 floating gold coins
+- Left side (35% width): {HERO_SCENE}
 - Center-right: massive percentage "{PERCENT}%" in ultra-bold Montserrat Black white, occupying 40% of image height, slight glow edge for premium feel
 - Directly below the percentage: uppercase label "{REWARDS_LABEL}" (default "DE VOLTA EM CRÉDITOS") in Inter SemiBold white at 90% opacity, centered
 - Below the label: supporting sub-headline "{SUBHEADLINE}" in Inter Regular white at 75% opacity

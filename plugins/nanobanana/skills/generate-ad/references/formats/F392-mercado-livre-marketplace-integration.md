@@ -108,6 +108,9 @@ template_color_defaults:
   BADGE_TEXT: '#FFFFFF'
   CTA_BG: '#3483FA'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft studio lighting
+  from top-left at 45 degrees, minimal specular highlights, soft drop shadow beneath
+  at 45 degrees with 15% opacity blur, product straight on
 ---
 
 # Mercado Livre / Marketplace Integration
@@ -171,7 +174,7 @@ Create a Mercado Livre marketplace ad in {ASPECT_RATIO} aspect ratio for {PRODUC
 COMPOSITION (horizontal layout):
 - Background: solid Mercado Livre {BG_PRIMARY} with 3% film grain for texture, no banding
 - Top strip (10% of image height): white horizontal banner containing the Mercado Livre logo on the left (stylized handshake icon in yellow and navy) and an orange/red badge "MERCADO LÍDER" {BADGE_BG} on the right, clean Inter Bold typography
-- Center-left (40% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft studio lighting from top-left at 45 degrees, minimal specular highlights, soft drop shadow beneath at 45 degrees with 15% opacity blur, product straight on
+- Center-left (40% width): {HERO_SCENE}
 - Upper-right (above price): gold star rating "★★★★★ {RATING}" in orange/gold color followed by gray text "({REVIEW_COUNT} avaliações)", Inter Regular
 - Center-right: massive price "{CURRENCY_SYMBOL}{PRICE}" in ultra-bold condensed sans-serif (Anton / Inter Black), {ACCENT}, occupying 28% of image height
 - Below price: smaller text "{INSTALLMENT_TEXT}" (e.g. "em 12x R$ 10,58 sem juros") in dark navy Inter SemiBold

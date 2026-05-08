@@ -115,6 +115,9 @@ template_color_defaults:
   BADGE_TEXT: '#000000'
   CTA_BG: '#000000'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, hard studio lighting
+  with key light from top-left at 45 degrees for dramatic contrast, subtle specular
+  highlight, drop shadow beneath at 45 degrees 35% opacity 20px blur
 ---
 
 # Inventory Scarcity Alert
@@ -180,7 +183,7 @@ Create a high-urgency Inventory Scarcity Alert ad in {ASPECT_RATIO} aspect ratio
 COMPOSITION (horizontal layout):
 - Background: diagonal gradient from deep alert {BG_PRIMARY} at top to darker {BG_SECONDARY} at bottom, with 5% film grain overlay and soft vignette at corners for alarm mood
 - Top center: bold uppercase headline "{HEADLINE}" in white, Montserrat Bold, 2 lines maximum
-- Left side (35% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, hard studio lighting with key light from top-left at 45 degrees for dramatic contrast, subtle specular highlight, drop shadow beneath at 45 degrees 35% opacity 20px blur
+- Left side (35% width): {HERO_SCENE}
 - Right side: massive number "{UNITS_LEFT}" in ultra-bold Montserrat Black white, occupying 35% of image height, slight text-shadow for depth
 - Directly below the number: uppercase label "UNIDADES RESTANTES" in Inter SemiBold white
 - Below the label: horizontal inventory bar full-width, 20px height, rounded corners, filled {SOLD_PERCENT}% from left with bright alert {TEXT_MUTED} (the sold portion), remaining filled with light peach {TEXT_MUTED_2} (the available portion). Small text above the transition line

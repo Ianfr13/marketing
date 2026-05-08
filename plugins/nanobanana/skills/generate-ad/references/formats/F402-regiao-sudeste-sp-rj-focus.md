@@ -111,6 +111,9 @@ template_color_defaults:
   BADGE_TEXT: '#FFFFFF'
   CTA_BG: '#FFD60A'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, standing on skyline
+  silhouette base, hard key light from top-left at 45 degrees, specular highlight
+  on surface, drop shadow at 45 degrees angle 18px soft blur 35% opacity
 ---
 
 # Regiao Sudeste / SP-RJ Focus
@@ -171,7 +174,7 @@ Create a geo-targeted Southeast-Brazil ad in {ASPECT_RATIO} aspect ratio for {PR
 
 COMPOSITION (horizontal layout):
 - Background: deep night-{BG_PRIMARY} with subtle 10% noise, lower third shows silhouette skyline of {CITY_LANDMARK} (Avenida Paulista buildings for São Paulo / Pão de Açúcar + Corcovado for Rio / Praça da Liberdade for BH), low contrast dark silhouette with small glowing urban lights in warm yellow
-- Left-center (40% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, standing on skyline silhouette base, hard key light from top-left at 45 degrees, specular highlight on surface, drop shadow at 45 degrees angle 18px soft blur 35% opacity
+- Left-center (40% width): {HERO_SCENE}
 - Top-left corner: circular red badge {BADGE_BG} with {BADGE_TEXT} bold text "EXCLUSIVO {CITY_ABBREV}" rotated -8 degrees
 - Top-right: headline "{CITY_NAME}," on line one and "{HEADLINE_LINE_2}" on line two in white ultra-bold condensed uppercase sans-serif (Anton / Impact style), city name at maximum size, second line smaller
 - Bottom center: {CTA_BG} rectangular CTA button with black bold text "{CTA_TEXT}"

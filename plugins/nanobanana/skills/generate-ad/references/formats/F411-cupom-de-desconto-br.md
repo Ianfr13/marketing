@@ -112,6 +112,10 @@ template_color_defaults:
   TEXT_MUTED: '#D93A3A'
   CTA_BG: '#E63946'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, resting naturally
+  on the coupon surface as if it came out of the packaging, soft key light from top-left
+  at 45 degrees, medium specular, drop shadow at 45 degrees angle 16px soft blur 28%
+  opacity
 ---
 
 # Cupom de Desconto BR
@@ -176,7 +180,7 @@ Create a Brazilian discount-coupon ad in {ASPECT_RATIO} aspect ratio for {PRODUC
 
 COMPOSITION (horizontal layout):
 - Background: soft warm paper-textured coupon color (e.g. {BG_PRIMARY} or {BG_SECONDARY}) with 4% natural paper grain, entire frame bordered by a dashed black line simulating a tear-off coupon ticket, small scissor icons in upper corners suggesting "cut here"
-- Left (30% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, resting naturally on the coupon surface as if it came out of the packaging, soft key light from top-left at 45 degrees, medium specular, drop shadow at 45 degrees angle 16px soft blur 28% opacity
+- Left (30% width): {HERO_SCENE}
 - Center-right: massive discount value "{DISCOUNT_VALUE}" (e.g. "10% OFF" or "R$ 20 OFF") in black ultra-bold condensed sans-serif (Impact / Anton style), occupying 30% of image height
 - Below the discount value: highlighted coupon code strip in {BG_PRIMARY_2} background with black monospace uppercase bold text "USE O CÓDIGO: {COUPON_CODE}" (e.g. "PRIMEIRA10"), like a real coupon code bar
 - Top-center: headline "{HEADLINE}" (e.g. "CUPOM EXCLUSIVO") in black Montserrat Bold uppercase

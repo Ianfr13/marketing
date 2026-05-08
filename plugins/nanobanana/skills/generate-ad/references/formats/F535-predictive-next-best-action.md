@@ -104,6 +104,9 @@ template_color_defaults:
   BADGE_BG: '#10B981'
   BG_PRIMARY_2: '#94A3B8'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft key light from
+  top-left at 45 degrees, subtle rim-light cyan on product edge for tech feel, drop
+  shadow beneath at 25 percent opacity
 ---
 
 # Predictive / Next-Best-Action
@@ -172,7 +175,7 @@ COMPOSITION (horizontal layout):
 - Background: deep navy-slate {BG_PRIMARY} with a subtle 1px grid pattern at 5 percent opacity, 3 to 4 percent film grain to prevent banding, faint connected-dots network pattern in soft cyan at 8 percent opacity
 - Top area: small AI spark icon glyph in {ACCENT} next to all-caps tracked label "{RECOMMENDATION_HEADER}" in off-white Inter Bold 20pt with letter-spacing, centered horizontally
 - Center: floating recommendation card mockup in dark slate {ACCENT_2}, rounded corners 20px, soft drop shadow and a faint cyan glow ring at 15 percent opacity, occupying 70 percent of image width
-- Inside card left (35% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft key light from top-left at 45 degrees, subtle rim-light cyan on product edge for tech feel, drop shadow beneath at 25 percent opacity
+- Inside card left (35% width): {HERO_SCENE}
 - Inside card right (65% width): product name "{PRODUCT_NAME}" in white Inter SemiBold 28pt, below it a large green badge "MATCH {MATCH_SCORE}%" in Inter Bold 56pt color {BADGE_BG} with soft glow, below the score three small pill-shaped chips with user attributes "{ATTRIBUTE_CHIPS}" in light gray text on transparent pill background with 1px border
 - Below the card: micro-copy "{SUB_COPY}" in {BG_PRIMARY_2} Inter Medium 16pt, centered
 - Bottom-center: CTA rectangular button in {ACCENT} with dark navy bold text "{CTA_TEXT}", rounded corners 12px, clean typography only, no icon inside button

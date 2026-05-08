@@ -113,6 +113,11 @@ template_color_defaults:
   TEXT_PRIMARY: '#1A1A1A'
   TEXT_PRIMARY_2: '#4B5563'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, vertical pose with
+  slight 5-degree lean for depth, studio lighting with semi-hard key light from top-left
+  at 45 degrees, soft fill from opposite side, rim light separating product from background,
+  clean specular highlight on top of container, drop shadow directly beneath at 90-degree
+  vertical angle with 30px blur and 25% opacity
 ---
 
 # Supplement / Vitamin Spotlight
@@ -176,7 +181,7 @@ Create a premium Supplement Spotlight ad in {ASPECT_RATIO} aspect ratio for {PRO
 
 COMPOSITION (horizontal layout):
 - Background: solid premium {BG_PRIMARY} with subtle radial gradient (5% lighter at center) and 2% film grain, apothecary aesthetic, no banding
-- Left-center (45% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, vertical pose with slight 5-degree lean for depth, studio lighting with semi-hard key light from top-left at 45 degrees, soft fill from opposite side, rim light separating product from background, clean specular highlight on top of container, drop shadow directly beneath at 90-degree vertical angle with 30px blur and 25% opacity
+- Left-center (45% width): {HERO_SCENE}
 - 3 thin callout lines (1.5px, color {ACCENT} burnt gold) extending from product edges (top, middle, base) to small labels with ingredient name and dosage "{INGREDIENT_1_LABEL}", "{INGREDIENT_2_LABEL}", "{INGREDIENT_3_LABEL}" in mono/label typography
 - Top-right: headline "{HEADLINE}" in editorial serif (Söhne Breit style), graphite {TEXT_PRIMARY}, 2 lines
 - Below headline: subheadline "{FUNCTIONAL_BENEFIT}" in Inter Regular, 2 lines, {TEXT_PRIMARY_2}

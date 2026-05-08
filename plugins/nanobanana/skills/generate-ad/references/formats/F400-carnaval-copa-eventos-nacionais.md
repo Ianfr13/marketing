@@ -108,6 +108,10 @@ placements:
     reason: Low-res — detalhes culturais ilegíveis
 template_color_defaults:
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, studio lighting with
+  hard key light from top-left at 45 degrees, rim light in {ACCENT_COLOR} on the opposite
+  side reinforcing the event mood, drop shadow beneath at 45 degrees with 35% opacity
+  blur
 ---
 
 # Carnaval / Copa / Eventos Nacionais
@@ -171,7 +175,7 @@ Create a Brazilian national event themed ad in {ASPECT_RATIO} aspect ratio for {
 COMPOSITION (horizontal layout):
 - Background: saturated {PRIMARY_COLOR} gradient themed for {EVENT_NAME} (see palette per event) with 6% film grain texture, decorative flat cultural ornaments scattered: {EVENT_ORNAMENTS} (e.g. colorful confetti and carnival masks for Carnaval, yellow-and-green flag streamers and soccer ball silhouettes for Copa, red-and-white paper bunting flags and corn illustrations for Festa Junina, Olympic rings silhouette for Olimpíadas), ornaments positioned in corners at 40% opacity
 - Top strip (12% of image height): bold event banner "{EVENT_DISPLAY_NAME}" (e.g. "CARNAVAL 2026 DOURAVITA" / "BRASIL NA COPA") in massive ultra-bold display type, {ACCENT_COLOR} with contrasting text, slight rotation for festive energy
-- Center-left (35% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, studio lighting with hard key light from top-left at 45 degrees, rim light in {ACCENT_COLOR} on the opposite side reinforcing the event mood, drop shadow beneath at 45 degrees with 35% opacity blur
+- Center-left (35% width): {HERO_SCENE}
 - Center-right: connecting copy "{EVENT_COPY}" (e.g. "ENERGIA PRA AGUENTAR\nOS 4 DIAS DE FOLIA" for Carnaval, "FORÇA PARA TORCER\nE TREINAR" for Copa) in bold white or {TEXT_COLOR} uppercase, Montserrat Black, 2-3 stacked lines, occupying 30% of image height
 - Optional event-specific decorative icon near the product (small soccer ball, carnival mask, tiny Brazilian flag, paper lantern) rendered flat
 - Top-left: small event badge "{EVENT_BADGE}" (e.g. "ESPECIAL CARNAVAL" / "EDIÇÃO COPA")

@@ -113,6 +113,10 @@ template_color_defaults:
   BADGE_BG: '#FACC15'
   BADGE_TEXT: '#000000'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, editorial lighting
+  with hard key light from top at 30 degrees creating strong silhouette, subtle rim
+  light on the opposite side, vivid specular highlights on packaging, premium drop
+  shadow beneath at 45 degrees 50% opacity 30px blur for drama
 ---
 
 # New Arrival / Fresh Drop Card
@@ -178,7 +182,7 @@ Create a premium New Arrival Drop Card ad in {ASPECT_RATIO} aspect ratio for the
 COMPOSITION (horizontal layout):
 - Background: dramatic vertical gradient from {BG_PRIMARY} at top to {BG_SECONDARY} at bottom, with 5% film grain, soft radial halo glow behind the product in accent color ({ACCENT_COLOR})
 - Top-left corner: prominent badge "{DROP_LABEL}" (e.g., "NOVO", "JUST DROPPED", "LANÇAMENTO") in Montserrat Black condensed uppercase, colored background ({BADGE_COLOR}, default {BADGE_BG}) with {BADGE_TEXT} text, rotated -8 degrees, tangible card-like appearance with subtle shadow
-- Center-right (45-50% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, editorial lighting with hard key light from top at 30 degrees creating strong silhouette, subtle rim light on the opposite side, vivid specular highlights on packaging, premium drop shadow beneath at 45 degrees 50% opacity 30px blur for drama
+- Center-right (45-50% width): {HERO_SCENE}
 - Upper-right or lower-center: product name headline "{PRODUCT_NAME}" in Playfair Display Bold serif or Montserrat Bold (choose by {STYLE_VARIANT}), large, white text with refined letter-spacing, 1-2 lines maximum
 - Just below product name: supporting text "{SUB_TEXT}" in Inter Medium light gray or white at 70% opacity
 - Bottom center: solid black (or transparent with border) rectangular CTA button with white uppercase bold text "{CTA_TEXT}", clean typography only

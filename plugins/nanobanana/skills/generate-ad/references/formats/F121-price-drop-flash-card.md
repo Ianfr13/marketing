@@ -114,6 +114,10 @@ template_color_defaults:
   BADGE_TEXT: '#FFFFFF'
   CTA_BG: '#000000'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, studio lighting with
+  hard key light from top-left at 45 degrees, subtle specular highlights on surface,
+  drop shadow beneath at 45 degrees with 30% opacity soft blur, product rotated 15
+  degrees on Y-axis for dynamism
 ---
 
 # Price-Drop Flash Card
@@ -175,7 +179,7 @@ Create a high-impact Price-Drop Flash Card ad in {ASPECT_RATIO} aspect ratio for
 
 COMPOSITION (horizontal layout):
 - Background: saturated gradient from {BG_PRIMARY} to {BG_SECONDARY}, with subtle 5% film grain texture overlay, no banding
-- Left-center (40% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, studio lighting with hard key light from top-left at 45 degrees, subtle specular highlights on surface, drop shadow beneath at 45 degrees with 30% opacity soft blur, product rotated 15 degrees on Y-axis for dynamism
+- Left-center (40% width): {HERO_SCENE}
 - Right-center: massive new price "{CURRENCY_SYMBOL}{NEW_PRICE}" in white ultra-bold condensed sans-serif (Impact / Anton style), occupying 35% of image height, solid flat color typography, zero shadow on the text itself, {HIGHLIGHT_BURST} rectangular burst behind the price with 20px margin from edges
 - Just above new price: old price "{CURRENCY_SYMBOL}{OLD_PRICE}" in {TEXT_MUTED}, 40% smaller than new price, single diagonal strike-through line
 - Top-right corner: circular red badge with {BADGE_TEXT} bold text "-{DISCOUNT_PERCENT}% OFF", rotated -8 degrees for energy, fully contained within safe area

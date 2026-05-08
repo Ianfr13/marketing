@@ -112,6 +112,9 @@ template_color_defaults:
   BG_PRIMARY_2: '#F97316'
   CTA_BG: '#000000'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft studio lighting
+  with key light at 45 degrees top-left, subtle specular highlight, gentle drop shadow
+  beneath (25px blur, 15% opacity), product appears celebrated / returning
 ---
 
 # Back in Stock Alert
@@ -177,7 +180,7 @@ Create a "Back in Stock" retargeting ad in {ASPECT_RATIO} aspect ratio for {PROD
 COMPOSITION (horizontal layout):
 - Background: {BG_PRIMARY} with very subtle 3% grain and a large faint green circular spotlight glow behind the product area, no banding
 - Top-center: rectangular {BADGE_BG} solid tag with white Montserrat Black uppercase text "DE VOLTA AO ESTOQUE", kerning wide, minor rotation -3 degrees
-- Center-left (42% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft studio lighting with key light at 45 degrees top-left, subtle specular highlight, gentle drop shadow beneath (25px blur, 15% opacity), product appears celebrated / returning
+- Center-left (42% width): {HERO_SCENE}
 - Right center vertical stack:
   * Product name "{PRODUCT_NAME}" in Inter SemiBold black, 2 lines max
   * Price "{CURRENCY_SYMBOL}{PRICE}" in Inter Bold black large 54pt

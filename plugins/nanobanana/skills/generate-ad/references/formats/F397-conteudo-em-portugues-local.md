@@ -103,6 +103,9 @@ template_color_defaults:
   BG_PRIMARY: '#FEF3C7'
   TEXT_PRIMARY: '#111111'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, warm studio lighting
+  (5200K color temperature) from top-left at 45 degrees, natural specular highlights,
+  drop shadow beneath at 45 degrees with 25% opacity blur, product straight on
 ---
 
 # Conteúdo em Português / Local
@@ -166,7 +169,7 @@ Create a Brazilian-themed localized ad in {ASPECT_RATIO} aspect ratio for {PRODU
 COMPOSITION (horizontal layout):
 - Background: warm {PRIMARY_COLOR} (default creamy {BG_PRIMARY} or green-yellow subtle gradient) with 5% film grain texture, subtle decorative Brazilian cultural element in one corner at 25% opacity (e.g. stylized green palm leaves, abstract outline of the Brazilian flag, soft sunset gradient, tropical fruit silhouette)
 - Top strip (10% of image height): small rectangular badge on the left with a tiny Brazilian flag icon (green with yellow diamond and blue circle) and bold dark text "FEITO NO BRASIL" or "{LOCAL_BADGE}", clean Inter Bold
-- Center-left (35% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, warm studio lighting (5200K color temperature) from top-left at 45 degrees, natural specular highlights, drop shadow beneath at 45 degrees with 25% opacity blur, product straight on
+- Center-left (35% width): {HERO_SCENE}
 - Center-right: massive headline "{HEADLINE}" in bold dark text ({TEXT_COLOR}, default {TEXT_PRIMARY}), mixing uppercase and sentence case in Inter Bold / Montserrat Bold, 3-4 lines max, feels conversational and Brazilian
 - Optional: smaller handwritten-style accent phrase "{LOCAL_EXPRESSION}" (e.g. "pra cuidar do corpo direitinho" / "do jeitinho brasileiro") in Caveat or Kalam font, handwritten feel, in {ACCENT_COLOR}
 - Top-left: small brand "{BRAND_NAME}" in dark text

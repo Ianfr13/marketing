@@ -419,9 +419,22 @@ def build_prompt(
     # Phase 9.4: HERO_SCENE cascade — design_entry.visual_concept >
     # fmt.frontmatter.default_hero > empty (post-render guard surfaces if used).
     # Plan 09.4-03: pass ws/trace_id to surface fallback audit events.
-    vars_dict["HERO_SCENE"] = _resolve_hero_scene(
+    hero_scene_raw = _resolve_hero_scene(
         design_entry=design_entry, fmt=fmt, ws=ws, trace_id=trace_id,
     )
+    # Plan 09.4-03 fix: hero_scene strings may themselves embed canonical
+    # template variables (e.g. default_hero captured pre-migration contains
+    # `{PRODUCT_HERO_VISUAL}`). Substitute those nested placeholders BEFORE
+    # the outer format_map pass so the rendered prompt has zero unresolved
+    # tokens. We do tolerant per-placeholder substitution (only keys present
+    # in vars_dict) — leftover unknown tokens propagate to the outer guard.
+    if hero_scene_raw and "{" in hero_scene_raw:
+        def _sub(match: "re.Match") -> str:
+            name = match.group(1)
+            val = vars_dict.get(name)
+            return val if isinstance(val, str) and val else match.group(0)
+        hero_scene_raw = _PLACEHOLDER_RE.sub(_sub, hero_scene_raw)
+    vars_dict["HERO_SCENE"] = hero_scene_raw
 
     # Pre-flight: catch required-but-empty vars BEFORE format_map renders an
     # ambiguous output. Without this, an empty HEADLINE would render as `""`

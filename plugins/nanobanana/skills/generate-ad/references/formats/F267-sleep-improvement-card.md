@@ -113,6 +113,10 @@ template_color_defaults:
   ACCENT: '#67E8F9'
   CTA_BG: '#A78BFA'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, illuminated by cool
+  moonlight at 4000K from the upper-left, soft ambient bounce in lavender tones, subtle
+  gold specular highlight on packaging, long soft drop shadow at 90 degrees 50px blur
+  25% opacity
 ---
 
 # Sleep Improvement Card
@@ -176,7 +180,7 @@ Create a serene nocturnal sleep-improvement ad in {ASPECT_RATIO} aspect ratio fo
 COMPOSITION (horizontal layout):
 - Background: deep night-sky gradient from {BG_PRIMARY} at edges to slightly lighter midnight {BG_SECONDARY} at center, with subtle star-field texture at 3% opacity, a faint crescent moon silhouette in top-right corner at 15% opacity
 - Top (15% height): headline "{HEADLINE}" in Fraunces or Inter Display sans-serif lowercase, {TEXT_PRIMARY}, two lines maximum
-- Left-center (45% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, illuminated by cool moonlight at 4000K from the upper-left, soft ambient bounce in lavender tones, subtle gold specular highlight on packaging, long soft drop shadow at 90 degrees 50px blur 25% opacity
+- Left-center (45% width): {HERO_SCENE}
 - Right-center (40% width): simplified sleep-stage line graph showing two overlaid curves — upper curve jagged and irregular in {TEXT_MUTED} labeled "SEM {PRODUCT_SHORT}", lower curve smooth and wave-like in {ACCENT} labeled "COM {PRODUCT_SHORT}"
 - Just below the graph: big bold tabular number "{SLEEP_HOURS}H" in Inter Bold white, with smaller uppercase label "{METRIC_LABEL}" beneath in light gray
 - Bottom (15% height): full-width rounded-corner CTA button in soft lavender {CTA_BG} with dark slate Inter Bold lowercase text "{CTA_TEXT}"

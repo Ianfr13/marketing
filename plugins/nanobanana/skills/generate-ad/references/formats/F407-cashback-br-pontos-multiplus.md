@@ -113,6 +113,9 @@ template_color_defaults:
   ACCENT: '#FFD60A'
   CTA_BG: '#FFFFFF'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL} resting on an elevated
+  minimalist platform, soft key light from top-left at 45 degrees, polished specular
+  highlight, drop shadow at 45 degrees angle 18px soft blur 30% opacity
 ---
 
 # Cashback BR / Pontos Multiplus
@@ -173,7 +176,7 @@ Create a cashback-rewards ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME} f
 
 COMPOSITION (horizontal layout):
 - Background: radial gradient from deep {PROGRAM_COLOR_DARK} at edges to brighter {PROGRAM_COLOR_LIGHT} at center (e.g. {BG_PRIMARY} to {BG_SECONDARY} for Esfera, {BG_SECONDARY_2} to {BG_SECONDARY_3} for Livelo), subtle 6% noise texture, faint concentric circles in low opacity white suggesting points/coins floating
-- Left-center (35% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL} resting on an elevated minimalist platform, soft key light from top-left at 45 degrees, polished specular highlight, drop shadow at 45 degrees angle 18px soft blur 30% opacity
+- Left-center (35% width): {HERO_SCENE}
 - Center-right: massive cashback value "{CURRENCY_SYMBOL}{CASHBACK_VALUE}" in {ACCENT} ultra-bold condensed sans-serif (Impact / Anton), occupying 35% of image height, solid flat yellow
 - Just below cashback value: white bold text "DE VOLTA" or "CASHBACK" in Montserrat Bold uppercase
 - Top strip: horizontal band with {PROGRAM_NAME} logo and accompanying text "{HEADLINE_PROGRAM}" (e.g. "GANHE DE VOLTA COM ESFERA")

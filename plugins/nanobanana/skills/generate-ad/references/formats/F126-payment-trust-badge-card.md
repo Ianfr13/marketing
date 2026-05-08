@@ -114,6 +114,9 @@ template_color_defaults:
   BADGE_BG: '#10B981'
   BADGE_TEXT: '#FFFFFF'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, clean e-commerce
+  lighting with soft key light from top-left at 45 degrees, subtle drop shadow beneath
+  at 45 degrees 22% opacity 18px blur
 ---
 
 # Payment Trust Badge Card
@@ -180,7 +183,7 @@ COMPOSITION (horizontal layout):
 - Background: {BG_PRIMARY} with 3% subtle noise texture, or institutional blue gradient from {BG_SECONDARY} to {BG_SECONDARY_2} (choose based on {STYLE_VARIANT})
 - Top center: bold uppercase headline "{HEADLINE}" in {BG_PRIMARY_2} (or white if dark background), Montserrat Bold style, 2 lines maximum
 - Just below headline: sub-headline "{SUBHEADLINE}" in Inter SemiBold, medium gray, centered
-- Left side (35% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, clean e-commerce lighting with soft key light from top-left at 45 degrees, subtle drop shadow beneath at 45 degrees 22% opacity 18px blur
+- Left side (35% width): {HERO_SCENE}
 - Right side: 3x2 or 4x2 grid of rectangular payment badges, each a white card with subtle 1px gray border {BORDER} and soft shadow, containing the official brand logo of: Pix ({BORDER_2}), Visa, Mastercard, Elo, American Express, Mercado Pago
 - Below the badge grid: horizontal green banner {BADGE_BG} with {BADGE_TEXT} bold text "100% COMPRA SEGURA — SSL CRIPTOGRAFADO" and a small white padlock icon on the left
 - Bottom center: rounded rectangle CTA button in {CTA_COLOR} with white uppercase bold text "{CTA_TEXT}", clean typography only

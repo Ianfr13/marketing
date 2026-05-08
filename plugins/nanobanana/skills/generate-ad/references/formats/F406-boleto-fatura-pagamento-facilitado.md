@@ -111,6 +111,10 @@ template_color_defaults:
   BADGE_TEXT: '#FFFFFF'
   CTA_BG: '#000000'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, isolated on white,
+  soft neutral key light from top-left at 45 degrees (5500K neutral), subtle specular
+  highlight, drop shadow at 45 degrees angle 20px soft blur 25% opacity, product centered
+  horizontally
 ---
 
 # Boleto Fatura / Pagamento Facilitado
@@ -174,7 +178,7 @@ Create a payment-options ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAME} hi
 
 COMPOSITION (horizontal layout):
 - Background: clean {BG_PRIMARY} with very subtle 2% grid pattern or soft radial gradient toward {BG_SECONDARY} edges, no noise
-- Top-center (30% height): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, isolated on white, soft neutral key light from top-left at 45 degrees (5500K neutral), subtle specular highlight, drop shadow at 45 degrees angle 20px soft blur 25% opacity, product centered horizontally
+- Top-center (30% height): {HERO_SCENE}
 - Middle (35-45% height zone): large headline "{HEADLINE}" in trust-{TEXT_PRIMARY} sans-serif bold (Inter Bold), centered, banking-clean feel
 - Below headline: horizontal grid of 5-6 payment method icons spaced evenly, each inside a subtle rounded-rectangle card: Pix logo green/teal, Boleto bar-code icon black, Visa blue, Mastercard red+yellow, Elo multi-color, American Express blue — each at actual brand color fidelity
 - Below grid: {BADGE_BG} horizontal pill badge with {BADGE_TEXT} bold text "{PIX_DISCOUNT_TEXT}" (e.g. "5% OFF NO PIX")

@@ -113,6 +113,10 @@ template_color_defaults:
   BADGE_BG: '#E63946'
   CTA_TEXT: '#FFFFFF'
   BADGE_TEXT: '#000000'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, resting on a believable
+  everyday surface (kitchen counter, wooden bench), warm soft key light from top-left
+  at 45 degrees (3500K warm), medium specular highlight, drop shadow at 45 degrees
+  angle 16px soft blur 28% opacity
 ---
 
 # Classe C / Aspiracional
@@ -175,7 +179,7 @@ Create an aspirational "Classe C" Brazilian ad in {ASPECT_RATIO} aspect ratio fo
 
 COMPOSITION (horizontal layout):
 - Background: vibrant flat {BG_PRIMARY} (or {BG_SECONDARY} alternative) with subtle 8% noise, optional soft-focus domestic Brazilian scene (tiled kitchen, small gym, warm living room) blurred bokeh
-- Left (35% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, resting on a believable everyday surface (kitchen counter, wooden bench), warm soft key light from top-left at 45 degrees (3500K warm), medium specular highlight, drop shadow at 45 degrees angle 16px soft blur 28% opacity
+- Left (35% width): {HERO_SCENE}
 - Right-center: massive installment price block "{INSTALLMENTS}x de {CURRENCY_SYMBOL}{INSTALLMENT_VALUE}" in white ultra-bold condensed sans-serif (Impact / Anton style), occupying 35% of image height, with {HIGHLIGHT_BURST} rectangular burst behind it
 - Just below installment block: smaller cash price "ou {CURRENCY_SYMBOL}{CASH_PRICE} à vista" in lighter weight, with thin diagonal strike if there's a discount
 - Top-left: aspirational headline "{HEADLINE}" in white bold uppercase (e.g. "VOCÊ MERECE", "TÁ NA HORA"), Montserrat Bold style, max 2 lines

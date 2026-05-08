@@ -112,6 +112,10 @@ template_color_defaults:
   BADGE_TEXT: '#FFFFFF'
   CTA_BG: '#F7B801'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, small illustrated
+  sun in radiating rays style behind it, hard warm key light from top-left at 45 degrees
+  (4500K warm), specular highlight on surface, drop shadow at 45 degrees angle 18px
+  soft blur 35% opacity
 ---
 
 # Regiao Nordeste / Salvador-Recife
@@ -173,7 +177,7 @@ Create a Northeastern-Brazil geo-targeted ad in {ASPECT_RATIO} aspect ratio for 
 COMPOSITION (horizontal layout):
 - Background: warm ocher {BG_PRIMARY} kraft-paper texture with subtle 12% grain, top and bottom edges bordered by decorative woodcut-style line art (cordel woodcut aesthetic, small illustrated motifs: sun, cactus, caravel, bird)
 - Top area (25% height): headline "{HEADLINE_REGIONAL}" in black ultra-bold slab-serif with slight irregular edges mimicking woodcut print (Alfa Slab One / Ultra style), solid flat black
-- Center-left (35% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, small illustrated sun in radiating rays style behind it, hard warm key light from top-left at 45 degrees (4500K warm), specular highlight on surface, drop shadow at 45 degrees angle 18px soft blur 35% opacity
+- Center-left (35% width): {HERO_SCENE}
 - Right side vertical strip (20% width): geometric Bahian azulejo tile pattern in {BG_PRIMARY_2} and white, decorative repeating motif
 - Top-right corner: circular red badge {BADGE_BG} with {BADGE_TEXT} bold text "{REGION_BADGE}" (e.g. "NORDESTE" / "BA" / "PE") rotated -8 degrees
 - Bottom center: solid black rectangular CTA button with {CTA_BG} bold text "{CTA_TEXT}"

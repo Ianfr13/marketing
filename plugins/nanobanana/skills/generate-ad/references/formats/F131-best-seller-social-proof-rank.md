@@ -122,6 +122,10 @@ template_color_defaults:
   TEXT_PRIMARY_2: '#FACC15'
   TEXT_PRIMARY_3: '#FFB800'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, dramatic studio lighting
+  with hard key light from top at 30 degrees, subtle gold rim light for prestige,
+  specular highlights on the packaging, drop shadow beneath at 45 degrees 40% opacity
+  24px blur
 ---
 
 # Best Seller / Social Proof Rank
@@ -190,7 +194,7 @@ COMPOSITION (horizontal layout):
 - Top-left corner: large circular medal badge, metallic {BADGE_BG} with inner shine and subtle bevel, containing bold white text "Nº {RANK}" (default "Nº 1") in Montserrat Black, rotated -8 degrees, with subtle ribbon graphic
 - Top center: uppercase headline "{HEADLINE}" in bold white Montserrat, 1-2 lines maximum, with a thin gold underline
 - Just below headline: small uppercase label "{CATEGORY_LABEL}" in Inter SemiBold {TEXT_PRIMARY}
-- Center-right (40% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, dramatic studio lighting with hard key light from top at 30 degrees, subtle gold rim light for prestige, specular highlights on the packaging, drop shadow beneath at 45 degrees 40% opacity 24px blur
+- Center-right (40% width): {HERO_SCENE}
 - Right of product: massive rating number "{RATING}" in ultra-bold {TEXT_PRIMARY_2} Montserrat Black, below it 5 gold stars {TEXT_PRIMARY_3} aligned horizontally, below stars micro-text "{REVIEW_COUNT_TEXT}" in white Inter Medium
 - Bottom center: solid black (with gold border) CTA button with gold uppercase bold text "{CTA_TEXT}", clean typography
 - Optional small footnote bottom-corner: "{RANK_SOURCE}" in tiny white text at 60% opacity (e.g., "Fonte: Shopee 2024")

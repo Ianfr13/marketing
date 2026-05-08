@@ -108,6 +108,10 @@ template_color_defaults:
   BORDER: '#E5E7EB'
   TEXT_MUTED: '#6B7280'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL} — credit card, phone
+  showing bank app, or wallet — tilted 8 degrees, soft key light at 45 degrees from
+  top-left, clean specular highlights, drop shadow beneath at 45 degrees with 25px
+  blur and 20% opacity
 ---
 
 # Zero Fee / No Hidden Charges
@@ -176,7 +180,7 @@ COMPOSITION (horizontal layout):
   - Fee name "{FEE_LABEL_N}" in Inter SemiBold, graphite, mid-weight
   - Large green "R$ 0,00" {ACCENT} in Inter ExtraBold on the far right of each row — 20% larger than the fee name
  - Thin horizontal divider between rows in {BORDER}
-- Right 35% of frame: photorealistic hero shot of {PRODUCT_HERO_VISUAL} — credit card, phone showing bank app, or wallet — tilted 8 degrees, soft key light at 45 degrees from top-left, clean specular highlights, drop shadow beneath at 45 degrees with 25px blur and 20% opacity
+- Right 35% of frame: {HERO_SCENE}
 - Bottom-left: black rounded pill CTA button with white bold text "{CTA_TEXT}"
 - Bottom-right: tiny disclaimer "{DISCLAIMER_LINE}" in small {TEXT_MUTED}
 

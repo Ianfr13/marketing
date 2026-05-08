@@ -112,6 +112,9 @@ template_color_defaults:
   ACCENT_2: '#FFD60A'
   CTA_BG: '#6A4C93'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL} with soft white halo
+  glow around it, soft key light from top-left at 45 degrees, polished specular, drop
+  shadow at 45 degrees angle 20px soft blur 30% opacity
 ---
 
 # Compra Coletiva / Groupon BR
@@ -177,7 +180,7 @@ Create a group-buying Brazilian ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_N
 
 COMPOSITION (horizontal layout):
 - Background: gradient from {BG_PRIMARY} to {BG_SECONDARY} diagonal, with subtle 5% silhouette crowd pattern in lighter overlay suggesting "many buyers together", 6% noise
-- Top-center (30% height): photorealistic hero shot of {PRODUCT_HERO_VISUAL} with soft white halo glow around it, soft key light from top-left at 45 degrees, polished specular, drop shadow at 45 degrees angle 20px soft blur 30% opacity
+- Top-center (30% height): {HERO_SCENE}
 - Center area: three horizontal tier bars stacked vertically, each showing a threshold and its discount:
   - Tier 1: "{TIER_1_PEOPLE} PESSOAS → {TIER_1_DISCOUNT}% OFF" — if reached, show green checkmark {ACCENT} and green bar fill; otherwise light purple
  - Tier 2: "{TIER_2_PEOPLE} PESSOAS → {TIER_2_DISCOUNT}% OFF" — highlight with {ACCENT_2} if currently active

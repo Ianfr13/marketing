@@ -114,6 +114,9 @@ template_color_defaults:
   BADGE_TEXT: '#FFFFFF'
   CTA_BG: '#FACC15'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, dramatic hard key
+  light at 45 degrees top, 40% opacity hard shadow (15px blur), subtle red rim light
+  on product edges for alert feel
 ---
 
 # Last Chance / Expiring Offer
@@ -179,7 +182,7 @@ COMPOSITION (horizontal layout, high-urgency):
 - Background: {BG_PRIMARY} with subtle radial gradient glow from {BG_SECONDARY} at the center fading to black, plus 5% film grain texture, no banding, with faint diagonal streak light patterns
 - Top-center: {BADGE_BG} rectangular tag with white Montserrat Black uppercase text "ÚLTIMA CHANCE", kerning tight, 2-3 degree tilt
 - Center: massive countdown timer display "{COUNTDOWN_TIME}" in monospace Druk / Roboto Mono style, rendered in {ACCENT} (or {ACCENT_2}), 88pt size, dominant visual element, with small labels "HORAS : MINUTOS : SEGUNDOS" underneath in Inter Medium white
-- Lower-left (30% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL}, dramatic hard key light at 45 degrees top, 40% opacity hard shadow (15px blur), subtle red rim light on product edges for alert feel
+- Lower-left (30% width): {HERO_SCENE}
 - Lower-right: {ACCENT} price "{CURRENCY_SYMBOL}{NEW_PRICE}" in Inter Black 64pt, with tiny white label "preço de hoje" above it
 - Top-right corner: circular {BADGE_BG} badge with {BADGE_TEXT} bold text "{DEADLINE_TAG}" (e.g. "TERMINA HOJE"), rotated -5 degrees
 - Bottom center: {CTA_BG} rectangular CTA button with black Inter Bold text "{CTA_TEXT}"

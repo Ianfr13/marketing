@@ -6,41 +6,97 @@ category: Lifestyle
 subcategory: Attention & Scroll-Stopping
 industry: multi
 ad_type: static
-angles: [curiosidade, estranhamento, memoria, viral]
-funnel_stages: [tofu]
-audience_temp: [cold]
+angles:
+- curiosidade
+- estranhamento
+- memoria
+- viral
+funnel_stages:
+- tofu
+audience_temp:
+- cold
 complexity: 3
 text_heavy: false
 generation_steps: 1
-best_for: [brand-awareness, scroll-stopping, viral, cold-audience]
-avoid_for: [bofu-direto, luxo-premium, b2b-conservador]
+best_for:
+- brand-awareness
+- scroll-stopping
+- viral
+- cold-audience
+avoid_for:
+- bofu-direto
+- luxo-premium
+- b2b-conservador
 event_tags: []
-
 aspect_ratios:
-  "1:1":  { pixels: "1080x1080", layout: horizontal }
-  "4:5":  { pixels: "1080x1350", layout: horizontal, recommended: true }
-  "9:16": { pixels: "1080x1920", layout: vertical }
-  "16:9": { pixels: "1200x628",  layout: wide, supported: false }
-
+  '1:1':
+    pixels: 1080x1080
+    layout: horizontal
+  '4:5':
+    pixels: 1080x1350
+    layout: horizontal
+    recommended: true
+  '9:16':
+    pixels: 1080x1920
+    layout: vertical
+  '16:9':
+    pixels: 1200x628
+    layout: wide
+    supported: false
 placements:
   supported:
-    - { id: ig_feed,               name: "Instagram Feed",         aspect: "4:5",  pixels: "1080x1350", recommended: true }
-    - { id: ig_stories,            name: "Instagram Stories",      aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_reels_cover,        name: "Instagram Reels Cover",  aspect: "9:16", pixels: "1080x1920" }
-    - { id: ig_explore,            name: "Instagram Explore",      aspect: "1:1",  pixels: "1080x1080" }
-    - { id: fb_feed,               name: "Facebook Feed",          aspect: "4:5",  pixels: "1080x1350" }
-    - { id: fb_stories,            name: "Facebook Stories",       aspect: "9:16", pixels: "1080x1920" }
-    - { id: fb_marketplace,        name: "Facebook Marketplace",   aspect: "1:1",  pixels: "1080x1080" }
-    - { id: meta_audience_network, name: "Meta Audience Network",  aspect: "1:1",  pixels: "1080x1080" }
+  - id: ig_feed
+    name: Instagram Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+    recommended: true
+  - id: ig_stories
+    name: Instagram Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_reels_cover
+    name: Instagram Reels Cover
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: ig_explore
+    name: Instagram Explore
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: fb_feed
+    name: Facebook Feed
+    aspect: '4:5'
+    pixels: 1080x1350
+  - id: fb_stories
+    name: Facebook Stories
+    aspect: '9:16'
+    pixels: 1080x1920
+  - id: fb_marketplace
+    name: Facebook Marketplace
+    aspect: '1:1'
+    pixels: 1080x1080
+  - id: meta_audience_network
+    name: Meta Audience Network
+    aspect: '1:1'
+    pixels: 1080x1080
   unsupported:
-    - { id: taboola_feed_thumbnail, reason: "Native — imagem bizarra quebra tom editorial" }
-    - { id: taboola_feed_square,    reason: "Native — estranhamento viola diretrizes" }
-    - { id: taboola_midarticle,     reason: "Native — idem" }
-    - { id: yt_masthead,            reason: "Wide dilui surpresa visual" }
-    - { id: gdn_leaderboard,        reason: "728x90 — detalhe bizarro ilegível" }
-    - { id: gdn_mobile_banner,      reason: "320x50 — idem" }
-    - { id: gdn_large_mobile,       reason: "320x100 — idem" }
-    - { id: fb_right_column,        reason: "Thumbnail mata a oddity" }
+  - id: taboola_feed_thumbnail
+    reason: Native — imagem bizarra quebra tom editorial
+  - id: taboola_feed_square
+    reason: Native — estranhamento viola diretrizes
+  - id: taboola_midarticle
+    reason: Native — idem
+  - id: yt_masthead
+    reason: Wide dilui surpresa visual
+  - id: gdn_leaderboard
+    reason: 728x90 — detalhe bizarro ilegível
+  - id: gdn_mobile_banner
+    reason: 320x50 — idem
+  - id: gdn_large_mobile
+    reason: 320x100 — idem
+  - id: fb_right_column
+    reason: Thumbnail mata a oddity
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, crisp studio lighting
+  with hard specular highlights and short drop shadow blur 12px 40% opacity
 ---
 
 # Bizarreness Effect / Oddity Standout
@@ -97,7 +153,7 @@ Create a surreal scroll-stopping ad in {ASPECT_RATIO} aspect ratio featuring {PR
 
 COMPOSITION (horizontal layout):
 - Background: solid flat saturated color {BG_COLOR} or impossible two-color gradient, zero texture
-- Center: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, crisp studio lighting with hard specular highlights and short drop shadow blur 12px 40% opacity
+- Center: {HERO_SCENE}
 - Bizarre element: {ODDITY_DESCRIPTION} — floating jar, oversized hand holding product, product surrounded by incongruent objects (fish, clouds, antique clock, dripping honey), impossible physics
 - Lighting contradiction: product lit conventionally while oddity element lit from illogical angle — intentional break of physics
 - Bottom-center or bottom-left: short sober headline "{HEADLINE}" in heavy sans-serif (Druk/Archivo Black style), max 4 words, solid flat color contrasting background

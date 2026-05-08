@@ -107,6 +107,10 @@ template_color_defaults:
   TEXT_MUTED: '#374151'
   CTA_BG: '#E94560'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft diffused key
+  light from top-left at 45 degrees, subtle specular highlights, drop shadow at 60
+  degrees with 15% opacity and 30px blur, product occupying 35% of frame width, calm
+  commercial look, premium but approachable
 ---
 
 # Review-First Product Card
@@ -173,7 +177,7 @@ COMPOSITION (horizontal layout):
 - Top 15%: short headline "{HEADLINE}" in uppercase Montserrat Bold, {TEXT_PRIMARY}, max 6 words, centered
 - 15-40% zone: massive 5-star rating row in vivid golden {ACCENT}, each star solid flat shape, occupying 30% of the frame width; adjacent to the stars, oversized numerical score "{RATING_SCORE}" in Montserrat Black, same navy color, 140pt equivalent
 - Just below stars: text "+{REVIEW_COUNT} avaliações" in {TEXT_PRIMARY_2}, Open Sans Regular, 20pt
-- Center 40-75%: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft diffused key light from top-left at 45 degrees, subtle specular highlights, drop shadow at 60 degrees with 15% opacity and 30px blur, product occupying 35% of frame width, calm commercial look, premium but approachable
+- Center 40-75%: {HERO_SCENE}
 - 75-90%: short review quote "{REVIEW_QUOTE}" in italic Open Sans 20pt, {TEXT_MUTED}, centered, with subtle opening and closing quotation marks
 - Bottom 90-100%: {CTA_BG} rectangular CTA button with white bold text "{CTA_TEXT}", clean typography only, no icon inside button
 

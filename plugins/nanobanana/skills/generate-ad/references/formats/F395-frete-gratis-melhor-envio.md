@@ -108,6 +108,11 @@ template_color_defaults:
   BADGE_TEXT: '#10B981'
   CTA_BG: '#000000'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL} placed next to or
+  inside an open kraft-brown cardboard shipping box {ACCENT}, the box has visible
+  tape and a small stylized shipping label on it, studio lighting with hard key light
+  from top-left at 45 degrees, defined edges, soft drop shadow beneath at 45 degrees
+  with 30% opacity blur
 ---
 
 # Frete Grátis / Melhor Envio
@@ -170,7 +175,7 @@ Create a Free Shipping / Frete Grátis ad in {ASPECT_RATIO} aspect ratio for {PR
 
 COMPOSITION (horizontal layout):
 - Background: saturated gradient from {BG_PRIMARY} to {BG_SECONDARY} with 5% film grain texture, subtle outline illustration of the map of Brazil in very low opacity (10%) centered in the background
-- Center-left (35% width): photorealistic hero shot of {PRODUCT_HERO_VISUAL} placed next to or inside an open kraft-brown cardboard shipping box {ACCENT}, the box has visible tape and a small stylized shipping label on it, studio lighting with hard key light from top-left at 45 degrees, defined edges, soft drop shadow beneath at 45 degrees with 30% opacity blur
+- Center-left (35% width): {HERO_SCENE}
 - Top-right corner: massive circular badge in {BADGE_BG} (or {BADGE_TEXT}) with bold white uppercase text "FRETE GRÁTIS" stacked in two lines, rotated -10 degrees, thick white outline ring around the circle, circle occupies 28% of image width
 - Center-right: massive text "PARA TODO O\nBRASIL" or "{FREE_SHIPPING_CONDITION}" in white ultra-bold condensed sans-serif (Anton / Impact style), stacked 2-3 lines, occupying 30% of image height, solid flat white
 - Top-left: headline "{HEADLINE}" in bold white uppercase, Montserrat Black, max 2 lines

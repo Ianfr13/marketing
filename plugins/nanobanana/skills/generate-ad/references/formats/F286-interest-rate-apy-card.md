@@ -109,6 +109,10 @@ template_color_defaults:
   ACCENT: '#FFFFFF'
   CTA_BG: '#00C27A'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL} — credit card, phone
+  showing bank app, or savings product — tilted 10 degrees for dynamism, soft key
+  light at 45 degrees from top, clean specular highlights, drop shadow beneath at
+  45 degrees with 30px blur and 25% opacity
 ---
 
 # Interest Rate / APY Card
@@ -175,7 +179,7 @@ COMPOSITION (horizontal layout):
 - Background: saturated institutional solid color "{BG_COLOR_HEX}" (default {BG_PRIMARY}), with subtle radial gradient 10% lighter at the center-left, 3% film grain, no banding
 - Center-left (55% width): MASSIVE percentage number "{APY_VALUE}" in ultra-bold condensed sans-serif (Neue Haas Grotesk Display Black / Inter ExtraBold), {ACCENT}, occupying 50-60% of image height, zero shadow, flat typography, "%" sign same weight
 - Just below the number: unit label "{APY_UNIT}" (e.g. "do CDI", "ao ano", "APY") in Inter Bold caixa alta, 30% smaller than the number, white
-- Right 35% of frame: photorealistic hero shot of {PRODUCT_HERO_VISUAL} — credit card, phone showing bank app, or savings product — tilted 10 degrees for dynamism, soft key light at 45 degrees from top, clean specular highlights, drop shadow beneath at 45 degrees with 30px blur and 25% opacity
+- Right 35% of frame: {HERO_SCENE}
 - Top-left (above the number): headline "{HEADLINE}" in Inter Bold uppercase, white, 1-2 lines max
 - Below the big number: comparison line "{COMPARISON_LINE}" in small Inter Regular, white at 70% opacity — e.g. "Poupança rende 6% a.a. Você perde dinheiro."
 - Bottom-right: rounded pill CTA button in "{CTA_BG_HEX}" (default {CTA_BG}) with black or white bold text "{CTA_TEXT}"
