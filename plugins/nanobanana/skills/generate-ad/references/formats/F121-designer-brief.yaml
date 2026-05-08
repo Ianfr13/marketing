@@ -1,0 +1,56 @@
+# F121 Price-Drop Flash Card — Designer Brief
+#
+# Phase 9.4 (Plan 09.4-01) — hand-curated proof-of-life brief for the
+# default fallback format. Validated against
+# references/schemas/designer_brief.schema.json (Draft 2020-12, strict).
+
+format_id: F121
+generated_at: "2026-05-08T00:00:00Z"
+generated_by: human:ian-francio
+human_reviewed: true
+
+mood:
+  - urgent
+  - high-contrast
+  - decisive
+  - value-focused
+
+hero_options:
+  - id: price-drop
+    label: Price drop with strikethrough
+    when_to_use: "Hook is price-drop / curiosity-gap on discount; copy headline emphasizes the new lower price."
+  - id: urgency-stack
+    label: Stack of timer + scarcity badge over product
+    when_to_use: "Hook is curiosity-gap with deadline; copy mentions limited time or stock running out."
+  - id: value-stack
+    label: Product centered with 3 benefit pills around it
+    when_to_use: "Hook is us-vs-them / comparison; copy lists 3 concrete benefits the audience already values."
+
+supporting_elements:
+  optional:
+    - price-tag-strikethrough
+    - countdown-timer-pill
+    - scarcity-badge
+    - benefit-pill
+    - shipping-icon
+  forbidden:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - neon-yellow-explosion
+    - red-burst-starburst-frame
+    - cartoon-3d-cgi-render
+    - mercado-livre-aesthetic
+    - temu-flash-sale-explosion
+
+scene_constraints:
+  must_show_product: true
+  photo_realism: photo
+  text_overlay_max_pct: 35
+  safe_zones_locked: true
+
+examples_to_avoid:
+  - "Mercado Livre flash-sale aesthetic with red and yellow saturation"
+  - "TEMU-style chaotic stickers and exclamation overlays"
+  - "Gibberish product label invented by the model — always anchor to the reference image"
+  - "Cartoon CGI rendering — must read as a real photograph of the actual product"
+  - "Headline shouted in pure white over saturated red without breathing room"

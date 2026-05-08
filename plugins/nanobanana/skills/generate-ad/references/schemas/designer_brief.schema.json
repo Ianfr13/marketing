@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://douravita.com.br/schemas/designer_brief.schema.json",
+  "title": "Designer Brief — per-format visual DNA contract",
+  "description": "Phase 9.4 (Plan 09.4-01) — schema for references/formats/<FORMAT_ID>-designer-brief.yaml. Each brief gives the design-writer agent format-aware constraints (mood, hero options, supporting elements, forbidden patterns, scene constraints) so it can emit a meaningful visual_concept instead of a generic 'photorealistic hero shot'. additionalProperties:false enforces no drift from the contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format_id",
+    "human_reviewed",
+    "mood",
+    "hero_options",
+    "supporting_elements",
+    "scene_constraints",
+    "examples_to_avoid"
+  ],
+  "properties": {
+    "format_id": {
+      "type": "string",
+      "pattern": "^[A-Z]\\d+$",
+      "description": "Format ID (e.g. F121, C51) — must match the file's <FORMAT_ID> stem."
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp when this brief was generated. Optional for hand-curated briefs."
+    },
+    "generated_by": {
+      "type": "string",
+      "description": "Identifier of generator (e.g. 'auto:claude-sonnet-4', 'human:ian-francio')."
+    },
+    "human_reviewed": {
+      "type": "boolean",
+      "description": "True after operator has reviewed/approved. Auto-gen briefs default to false."
+    },
+    "mood": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1,
+      "description": "Tone / atmosphere descriptors (e.g. 'urgent', 'authentic', 'premium-clinical')."
+    },
+    "hero_options": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "when_to_use"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]*$",
+            "description": "Stable identifier the design-writer agent picks (e.g. 'price-drop', 'urgency-stack')."
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Human-readable name for the hero option."
+          },
+          "when_to_use": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Selection guidance — copy hooks / contexts where this hero fits."
+          }
+        }
+      }
+    },
+    "supporting_elements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["optional", "forbidden"],
+      "properties": {
+        "optional": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Elements the agent MAY include (e.g. price-tag, badge, customer-quote)."
+        },
+        "forbidden": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Elements the agent MUST NOT include (e.g. neon-yellow-explosion, gibberish-bottle-label)."
+        }
+      }
+    },
+    "scene_constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "must_show_product",
+        "photo_realism",
+        "text_overlay_max_pct",
+        "safe_zones_locked"
+      ],
+      "properties": {
+        "must_show_product": { "type": "boolean" },
+        "photo_realism": {
+          "type": "string",
+          "enum": ["photo", "stylized", "illustrative", "hybrid"]
+        },
+        "text_overlay_max_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "safe_zones_locked": { "type": "boolean" }
+      }
+    },
+    "examples_to_avoid": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Anti-pattern descriptions (e.g. 'mercado-livre aesthetic', 'temu-flash-sale-explosion')."
+    }
+  }
+}
