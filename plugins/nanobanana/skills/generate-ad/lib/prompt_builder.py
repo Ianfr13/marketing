@@ -5,10 +5,22 @@ template extracted by Plan 08.7-01 (``Format.template`` — only the
 ``​​nano-banana-template`` block, no docs / no example contamination)
 using a vars dict derived from briefing + copy_entry + design_entry + criativo.
 
-COPY_LOCK + DESIGN_LOCK live in an OVERRIDE block at the TOP of the prompt
-(RC-3 fix from PROMPT-BUILDER-RC.md) so the model anchors to operator-locked
-strings instead of the format's embedded examples. Output is validated to
-contain zero raw ``{VARIABLE}`` tokens before return.
+Phase 9.6-01 reorder (anti-AI-look initiative — Google Developers Blog,
+Schmid/Kilpatrick/Fortin canonical narrative-paragraph form):
+
+  1. NARRATIVE PARAGRAPH (when visual_concept.scene_description is set)
+  2. FORMAT header
+  3. Rendered template (post-format_map)
+  4. OVERRIDE block — COPY LOCK + DESIGN LOCK + ANTI-PATTERNS
+
+OVERRIDE moved from TOP (Phase 8.7 RC-3) to BOTTOM (Phase 9.6) — the model
+treats narrative as the scene anchor and OVERRIDE as the most-recent
+instruction, which improves text-rendering fidelity and anti-AI aesthetic.
+ANTI-PATTERNS block (Phase 9.6 NEW) is mandatory and lists 6 visual cliches
+to avoid (rounded corners, Figma mockup, pastel, motivational poster
+lighting, perfect symmetry, watermarks, footer bars).
+
+Output is validated to contain zero raw ``{VARIABLE}`` tokens before return.
 
 Determinism (Phase 3 invariant) is preserved: zero timestamps, zero randomness,
 dict iteration order is insertion-stable on Python 3.7+.
@@ -313,12 +325,47 @@ def _render_typography(typo: dict[str, Any]) -> str:
     ).strip()
 
 
-def _build_override_block(*, copy_entry: dict, design_entry: dict) -> str:
-    """OVERRIDE section that sits at the TOP of the prompt — RC-3 fix.
+# ---------------------------------------------------------------------------
+# Phase 9.6-01: ANTI-PATTERNS block (anti-AI-look initiative)
+# Source: /tmp/designer-research-2026-05-08.md — practitioner anti-AI
+# directives (miraflow.ai, promptaa.com) + CONTEXT lock-in.
+# ---------------------------------------------------------------------------
+_ANTI_PATTERNS_TEXT = (
+    "ANTI-PATTERNS: Avoid: rounded corners on all elements (Figma mockup look), "
+    "pastel colors, generic motivational-poster lighting, perfect symmetry, "
+    "watermarks, footer bars."
+)
 
-    Operator-locked HEADLINE / CTA / palette / typography appear BEFORE any
-    format-spec text, so the model anchors to the locks rather than to
-    docs/examples baked into the format markdown.
+
+def _render_narrative_paragraph(hero_scene: str) -> str:
+    """Phase 9.6-01: Google-canonical narrative paragraph opener.
+
+    When ``hero_scene`` (resolved from design_entry.visual_concept.scene_description
+    or fmt.frontmatter.default_hero) is non-empty, returns it as a single
+    paragraph terminated by a period — the prompt's first anchor before
+    FORMAT header / template / OVERRIDE.
+
+    Empty scene → empty string → caller skips emitting a narrative section.
+
+    Plan 9.6-05 will enrich the narrative via design-writer agent emitting
+    camera/aperture/ISO/anti-AI directives directly inside scene_description.
+    This builder stays minimal & deterministic.
+    """
+    s = (hero_scene or "").strip()
+    if not s:
+        return ""
+    if not s.endswith((".", "!", "?")):
+        s = s + "."
+    return s
+
+
+def _build_override_block(*, copy_entry: dict, design_entry: dict) -> str:
+    """OVERRIDE section — Phase 9.6-01 moves it to BOTTOM (inverts Phase 8.7
+    RC-3 top-placement).
+
+    Operator-locked HEADLINE / CTA / palette / typography + new ANTI-PATTERNS
+    block. Recency-weighted: living at the prompt tail anchors the model on
+    the locks AFTER it has read narrative + format spec.
     """
     text_lock = copy_entry.get("text_lock", {}) or {}
     headline = text_lock.get("headline", "")
@@ -340,7 +387,7 @@ def _build_override_block(*, copy_entry: dict, design_entry: dict) -> str:
     typography = _render_typography(typo)
 
     lines = [
-        "=== OVERRIDE (these values take priority over any defaults in the template below) ===",
+        "=== OVERRIDE (these values take priority over any defaults above) ===",
         "COPY LOCK:",
         f'  HEADLINE (verbatim, mandatory): "{headline}"',
         f'  CTA (verbatim, mandatory): "{cta}"',
@@ -352,10 +399,11 @@ def _build_override_block(*, copy_entry: dict, design_entry: dict) -> str:
     lines.extend([
         "",
         "DESIGN LOCK:",
-        f"  Palette (use these exact hex values, ignore any palette in the template below): {palette}",
+        f"  Palette (use these exact hex values, ignore any palette above): {palette}",
         f"  Typography: {typography}",
-        "=== END OVERRIDE ===",
         "",
+        _ANTI_PATTERNS_TEXT,
+        "=== END OVERRIDE ===",
     ])
     return "\n".join(lines)
 
@@ -372,10 +420,15 @@ def build_prompt(
 ) -> str:
     """Return the final prompt text for one image.
 
-    Output structure (Phase 8.7-02 ordering — RC-3):
-      1. OVERRIDE block (COPY LOCK + DESIGN LOCK)  ← TOP
+    Output structure (Phase 9.6-01 ordering — Google-canonical):
+      1. NARRATIVE PARAGRAPH (when hero_scene resolves non-empty) ← TOP
       2. FORMAT header (id, name, aspect_ratio, pixels)
       3. Rendered template (all {VARIABLES} substituted from vars_dict)
+      4. OVERRIDE block (COPY LOCK + DESIGN LOCK + ANTI-PATTERNS) ← BOTTOM
+
+    Inverts Phase 8.7 RC-3 (which kept OVERRIDE at TOP). The narrative-first
+    layout matches Google Developers Blog canonical guidance and the OVERRIDE
+    at the tail is recency-weighted by the model.
 
     The returned string is GUARANTEED to contain zero raw ``{VARIABLE}``
     placeholders — the post-render guard re-scans and raises
@@ -415,6 +468,32 @@ def build_prompt(
     hook = copy_entry.get("hook") if isinstance(copy_entry, dict) else None
     color_vars = _build_color_vars(design_entry=design_entry, fmt=fmt, hook=hook)
     vars_dict = {**color_vars, **vars_dict}
+
+    # Phase 9.5 hotfix: pass through ALL template_color_defaults keys, even
+    # those outside the 12-role canonical taxonomy (e.g. BG_PRIMARY_2,
+    # ACCENT_2..7, BRAND_PRODUCT_VISUAL). The canonical _build_color_vars
+    # only emits the 12 standard roles; format authors who declare extra
+    # numbered/bespoke color slots in template_color_defaults expect them
+    # to surface in the rendered prompt. Canonical roles already merged
+    # above win — extras are additive last-resort fallbacks.
+    color_defaults_raw = (fmt.frontmatter or {}).get("template_color_defaults") or {}
+    if isinstance(color_defaults_raw, dict):
+        for k, v in color_defaults_raw.items():
+            if k not in vars_dict or not vars_dict.get(k):
+                vars_dict[k] = "" if v is None else str(v)
+
+    # Phase 9.5 hotfix (closes 9.4-04 wiring gap for routed formats):
+    # honour ``template_text_defaults`` from format frontmatter so format
+    # authors can declare canonical fallback values for bespoke text vars
+    # (HEADLINE_WORKFLOW, BEFORE_METRIC, OPEN_LOOP_TEXT, etc.) that aren't
+    # part of the 17-variable canonical contract. Operator/copy-derived
+    # values still win — text_defaults are LAST-resort fallbacks. Each
+    # value is coerced to str defensively. Empty/missing block → no-op.
+    text_defaults_raw = (fmt.frontmatter or {}).get("template_text_defaults") or {}
+    if isinstance(text_defaults_raw, dict):
+        for k, v in text_defaults_raw.items():
+            if k not in vars_dict or not vars_dict.get(k):
+                vars_dict[k] = "" if v is None else str(v)
 
     # Phase 9.4: HERO_SCENE cascade — design_entry.visual_concept >
     # fmt.frontmatter.default_hero > empty (post-render guard surfaces if used).
@@ -469,7 +548,20 @@ def build_prompt(
         f"ASPECT_RATIO: {ar} ({pixels})\n"
     )
 
-    prompt = override_block + header + "\n" + rendered_template
+    # Phase 9.6-01: narrative paragraph rendered from the same hero_scene
+    # that already feeds {HERO_SCENE}. Empty scene → no narrative section
+    # (output starts with FORMAT header — Phase 8.7 back-compat path).
+    narrative = _render_narrative_paragraph(vars_dict.get("HERO_SCENE", ""))
+    narrative_section = (narrative + "\n\n") if narrative else ""
+
+    prompt = (
+        narrative_section
+        + header
+        + "\n"
+        + rendered_template
+        + "\n\n"
+        + override_block
+    )
 
     # Final guard — zero {VARIABLE} raw, no exceptions.
     _validate_no_raw_placeholders(prompt)

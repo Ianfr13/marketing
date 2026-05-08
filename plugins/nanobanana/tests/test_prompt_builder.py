@@ -164,15 +164,20 @@ def test_build_prompt_raises_missing_variable_error():
 
 
 # ---------------------------------------------------------------------------
-# Test 5 — OVERRIDE block precedes FORMAT header (RC-3 fix — locks at top)
+# Test 5 — OVERRIDE block follows FORMAT header
+# Phase 9.6-01 INVERTS the Phase 8.7 RC-3 ordering: narrative paragraph at
+# top, OVERRIDE at bottom (Google-canonical narrative-first form). The
+# OVERRIDE block remains an authoritative anchor — recency-weighted by the
+# model after it has read the format spec.
 # ---------------------------------------------------------------------------
-def test_build_prompt_locks_appear_at_top_not_bottom():
+def test_build_prompt_locks_appear_at_bottom_not_top():
     fmt = load_format("F121", formats_dir=FORMATS_DIR)
     out = build_prompt(fmt=fmt, **_f121_creatina_inputs())
     override_idx = out.index("OVERRIDE")
     format_idx = out.index("FORMAT:")
-    assert override_idx < format_idx, (
-        "OVERRIDE block must precede FORMAT header — RC-3 fix violated"
+    assert override_idx > format_idx, (
+        "Phase 9.6-01: OVERRIDE block must follow the FORMAT/template "
+        "section (narrative-first, OVERRIDE-on-bottom)"
     )
 
 
@@ -196,11 +201,17 @@ def test_build_prompt_design_lock_overrides_format_palette():
     out = build_prompt(fmt=fmt, **_f121_creatina_inputs())
     assert "#1E3A8A" in out
     assert "#F59E0B" in out
-    # Both hexes appear in the OVERRIDE block at the top — split the prompt
-    # at "FORMAT:" and assert the locks live before that boundary.
-    head = out.split("FORMAT:", 1)[0]
-    assert "#1E3A8A" in head
-    assert "#F59E0B" in head
+    # Phase 9.6-01: OVERRIDE moved to bottom. Split the prompt at "FORMAT:"
+    # and assert the locks live AFTER that boundary (in the rendered
+    # template + OVERRIDE region — both contain the operator-locked hexes
+    # via vars_dict substitution).
+    tail = out.split("FORMAT:", 1)[1]
+    assert "#1E3A8A" in tail
+    assert "#F59E0B" in tail
+    # Specifically inside the OVERRIDE region at the bottom.
+    override_region = out.split("=== OVERRIDE", 1)[1]
+    assert "#1E3A8A" in override_region
+    assert "#F59E0B" in override_region
 
 
 # ---------------------------------------------------------------------------

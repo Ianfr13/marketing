@@ -219,16 +219,27 @@ def test_determinism_preserved():
 # Back-compat: legacy color_lock list shape still renders without crash
 # ---------------------------------------------------------------------------
 def test_legacy_color_lock_list_back_compat():
+    """Legacy color_lock list shape (Phase 6) still renders without crash.
+
+    visual_concept stays attached so the narrative paragraph still renders;
+    only the color_lock shape changes to the legacy list form. We assert the
+    Phase 9.6 invariants survive the back-compat path: narrative present,
+    OVERRIDE block present (now at bottom), ANTI-PATTERNS injected, legacy
+    palette still surfaces.
+    """
     fmt = load_format("F121", formats_dir=FORMATS_DIR)
     inputs = _f121_inputs_with_scene("Studio shot of jar")
+    # Mutate only color_lock shape — keep visual_concept so we can assert the
+    # narrative still renders under the back-compat path.
     inputs["design_entry"] = {
         "id": "DESIGN_LEGACY",
         "color_lock": ["#1A1A2E", "#E94560"],
         "typography": {"headline_font": "Inter Bold", "body_font": "Inter Regular"},
+        "visual_concept": {"scene_description": "Studio shot of jar"},
     }
     out = build_prompt(fmt=fmt, **inputs)
-    # OVERRIDE still renders, ANTI-PATTERNS still injected, narrative still
-    # present.
     assert "OVERRIDE" in out
     assert "ANTI-PATTERNS" in out
     assert "Studio shot" in out
+    # Legacy palette joined comma-separated still appears in OVERRIDE region.
+    assert "#1A1A2E" in out
