@@ -417,6 +417,7 @@ def build_prompt(
     briefing: dict[str, Any] | None = None,
     ws: Path | None = None,
     trace_id: str | None = None,
+    reference_images: list[dict[str, str]] | None = None,
 ) -> str:
     """Return the final prompt text for one image.
 
@@ -552,7 +553,14 @@ def build_prompt(
     # that already feeds {HERO_SCENE}. Empty scene → no narrative section
     # (output starts with FORMAT header — Phase 8.7 back-compat path).
     narrative = _render_narrative_paragraph(vars_dict.get("HERO_SCENE", ""))
-    narrative_section = (narrative + "\n\n") if narrative else ""
+
+    # Phase 9.6-02: caption refs (if any) inside the same narrative head so
+    # the model binds each input image to its semantic role before reading
+    # the format spec.
+    refs_caption = _render_reference_captions(reference_images)
+
+    narrative_pieces = [p for p in (narrative, refs_caption) if p]
+    narrative_section = ("\n\n".join(narrative_pieces) + "\n\n") if narrative_pieces else ""
 
     prompt = (
         narrative_section
@@ -576,8 +584,202 @@ def build_prompt(
 # Allowed extensions for reference images (Nano Banana Pro accepts these).
 _REFERENCE_IMAGE_EXTS: frozenset[str] = frozenset({".png", ".jpg", ".jpeg", ".webp"})
 
-# Nano Banana Pro caps simultaneous reference-image inputs at 4.
+# Phase 9.2: legacy foto_referencia/fotos_referencia kept the conservative
+# cap of 4 — preserved for back-compat with the Phase 9.2 sidecar tests.
 _REFERENCE_IMAGE_MAX: int = 4
+
+# Phase 9.6-02: NB2 documented per-call ceiling for reference images is 14.
+_REFERENCE_IMAGE_MAX_V2: int = 14
+
+# Phase 9.6-02: canonical role taxonomy. Closed enum — unknown role raises
+# PromptBuildError so operator typos surface immediately.
+_REFERENCE_ROLES: frozenset[str] = frozenset({
+    "product",
+    "brand_style",
+    "talent",
+    "lifestyle_context",
+    "competitor_anchor",
+})
+
+# Phase 9.6-02: relative locations the auto-discovery walker scans, by role.
+# Walked relative to ``project_root`` with ``produto.slug`` (or slugified
+# ``produto.nome``) plugged in.
+_AUTO_DISCOVERY_RULES: tuple[tuple[str, str], ...] = (
+    # (role, relative-folder-template)
+    ("product", "brand/{slug}"),
+    ("brand_style", "briefing/meta-ads/criativos-drive/{slug}"),
+)
+
+
+def _slugify_produto(produto: dict[str, Any]) -> str:
+    """Phase 9.6-02: derive a folder slug from produto.slug or produto.nome.
+
+    Slug rules: lowercased, ASCII-fold the obvious diacritics we use in
+    PT-BR product names (Ô/ô/é/í/ç/ã/etc.), spaces → hyphens, drop other
+    non [a-z0-9-] chars. Empty → "".
+    """
+    raw = produto.get("slug") or produto.get("nome") or ""
+    if not isinstance(raw, str):
+        return ""
+    s = raw.strip().lower()
+    folds = str.maketrans({
+        "á": "a", "à": "a", "â": "a", "ã": "a",
+        "é": "e", "ê": "e",
+        "í": "i",
+        "ó": "o", "ô": "o", "õ": "o",
+        "ú": "u",
+        "ç": "c",
+    })
+    s = s.translate(folds)
+    out_chars: list[str] = []
+    for ch in s:
+        if ch.isalnum():
+            out_chars.append(ch)
+        elif ch in (" ", "_", "-"):
+            out_chars.append("-")
+    slug = "".join(out_chars)
+    while "--" in slug:
+        slug = slug.replace("--", "-")
+    return slug.strip("-")
+
+
+def extract_reference_images_v2(
+    briefing: dict[str, Any],
+    *,
+    project_root: Path,
+) -> list[dict[str, str]]:
+    """Phase 9.6-02 v2 reference resolver — returns role-tagged entries.
+
+    Sources merged (in this order, dedup by resolved absolute path; the
+    LATER entry in the merged list wins on conflict so manual overrides
+    auto-discovery):
+
+    1. Auto-discovery from ``brand/<slug>/*.{png,jpg,jpeg,webp}`` →
+       role=``product``.
+    2. Auto-discovery from ``briefing/meta-ads/criativos-drive/<slug>/*.*``
+       → role=``brand_style``.
+    3. Manual ``produto.referencias_visuais`` entries (operator-curated).
+
+    Cap: 14 entries (NB2 limit). Exceeded → PromptBuildError.
+
+    Each entry is ``{"path": <absolute path string>, "role": <role>}`` so
+    callers (build_prompt captioning, sidecar serializer) can stay typed
+    without re-resolving.
+
+    Returns ``[]`` when neither schema field nor auto-discovery finds
+    anything — back-compat default.
+    """
+    produto = briefing.get("produto") or {}
+    if not isinstance(produto, dict):
+        return []
+
+    slug = _slugify_produto(produto)
+
+    # Step 1+2: auto-discovery walks. Skip silently when the folder doesn't
+    # exist (operator hasn't curated brand assets yet — back-compat).
+    auto: list[dict[str, str]] = []
+    if slug:
+        for role, tmpl in _AUTO_DISCOVERY_RULES:
+            folder = (project_root / tmpl.format(slug=slug)).resolve()
+            if not folder.is_dir():
+                continue
+            for child in sorted(folder.iterdir()):
+                if not child.is_file():
+                    continue
+                if child.suffix.lower() not in _REFERENCE_IMAGE_EXTS:
+                    continue
+                auto.append({"path": str(child.resolve()), "role": role})
+
+    # Step 3: manual entries. Validate shape + role enum + path traversal +
+    # extension + existence (mirror Phase 9.2 contract).
+    manual_raw = produto.get("referencias_visuais") or []
+    manual: list[dict[str, str]] = []
+    if manual_raw:
+        if not isinstance(manual_raw, list):
+            raise PromptBuildError(
+                "produto.referencias_visuais must be a list of {path, role} entries"
+            )
+        for i, entry in enumerate(manual_raw):
+            if not isinstance(entry, dict):
+                raise PromptBuildError(
+                    f"produto.referencias_visuais[{i}] must be a dict with "
+                    f"keys path+role, got {type(entry).__name__}"
+                )
+            rel_path = entry.get("path")
+            role = entry.get("role")
+            if not isinstance(rel_path, str) or not rel_path:
+                raise PromptBuildError(
+                    f"produto.referencias_visuais[{i}].path must be a non-empty string"
+                )
+            if role not in _REFERENCE_ROLES:
+                raise PromptBuildError(
+                    f"produto.referencias_visuais[{i}].role={role!r} not in "
+                    f"{sorted(_REFERENCE_ROLES)}"
+                )
+            assert_valid_relative_path(rel_path)
+            ext = Path(rel_path).suffix.lower()
+            if ext not in _REFERENCE_IMAGE_EXTS:
+                raise PromptBuildError(
+                    f"produto.referencias_visuais[{i}] extension {ext!r} "
+                    f"not in {sorted(_REFERENCE_IMAGE_EXTS)}"
+                )
+            abs_path = (project_root / rel_path).resolve()
+            if not abs_path.exists():
+                raise PromptBuildError(
+                    f"produto.referencias_visuais[{i}] {rel_path!r}: "
+                    f"not found on disk at {abs_path}"
+                )
+            manual.append({"path": str(abs_path), "role": role})
+
+    # Merge auto then manual. Dedup by resolved absolute path; manual wins
+    # on collision (operator override beats auto-discovery).
+    merged: dict[str, dict[str, str]] = {}
+    for ent in auto:
+        merged[ent["path"]] = ent
+    for ent in manual:
+        merged[ent["path"]] = ent  # overrides auto on duplicate path
+
+    if len(merged) > _REFERENCE_IMAGE_MAX_V2:
+        raise PromptBuildError(
+            f"reference image cap: max {_REFERENCE_IMAGE_MAX_V2} entries "
+            f"(NB2 limit), got {len(merged)}"
+        )
+
+    return list(merged.values())
+
+
+# ---------------------------------------------------------------------------
+# Phase 9.6-02: caption refs in the narrative paragraph emitted by Phase 9.6-01
+# ---------------------------------------------------------------------------
+_ROLE_CAPTION_LABELS: dict[str, str] = {
+    "product": "PRODUCT REFERENCE",
+    "brand_style": "STYLE REFERENCE",
+    "talent": "TALENT REFERENCE",
+    "lifestyle_context": "LIFESTYLE REFERENCE",
+    "competitor_anchor": "COMPETITOR REFERENCE",
+}
+
+
+def _render_reference_captions(refs: list[dict[str, str]] | None) -> str:
+    """Phase 9.6-02: render the captioning paragraph that the model parses to
+    bind each input image to its semantic role.
+
+    Output format (verbatim Google DeepMind multi-image guidance):
+
+      PRODUCT REFERENCE: bottle in image 1.
+      STYLE REFERENCE: lighting/mood from image 2.
+      LIFESTYLE REFERENCE: body language from image 3.
+
+    Returns empty string when no refs — narrative emits nothing.
+    """
+    if not refs:
+        return ""
+    lines: list[str] = []
+    for i, ref in enumerate(refs, start=1):
+        role = ref.get("role", "")
+        label = _ROLE_CAPTION_LABELS.get(role, "REFERENCE")
+        lines.append(f"{label}: see image {i}.")
+    return "\n".join(lines)
 
 
 def extract_reference_images(
