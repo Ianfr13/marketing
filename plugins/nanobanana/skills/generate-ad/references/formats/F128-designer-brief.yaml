@@ -1,0 +1,61 @@
+# F128 Inventory Scarcity Alert — Designer Brief
+#
+# Phase 9.4 (Plan 09.4-02) — priority brief, executor-curated under
+# DESIGNER-ARCHITECTURE.md §3 from the format's Visual DNA.
+# Anchor: F128-inventory-scarcity-alert.md (red-alert mood with stock counter).
+
+format_id: F128
+generated_at: "2026-05-08T00:00:00Z"
+generated_by: "human:claude-opus-4-7"
+human_reviewed: true
+
+mood:
+  - urgent
+  - alert
+  - high-stakes
+  - now-or-never
+
+hero_options:
+  - id: stock-counter-dominant
+    label: "Número '17' (unidades restantes) gigante em Montserrat Black 96pt sobre fundo vermelho gradient #DC2626→#991B1B; pote menor à esquerda iluminado"
+    when_to_use: "hook=urgency / curiosity-gap — número é o protagonista, deadline-mood"
+  - id: progress-bar-depleting
+    label: "Barra de estoque horizontal: 80% preenchida em vermelho #EF4444 (vendido), 20% laranja tênue (resta); pote acima sob luz hard"
+    when_to_use: "hook=pattern-interrupt — visual quantitativo do que sobrou"
+  - id: ultimas-unidades-badge
+    label: "Selo 'ÚLTIMAS UNIDADES' amarelo #FACC15 com borda preta inclinado -8°; pote centro-direita sob luz dramática"
+    when_to_use: "hook=us-vs-them / urgency — apelo de escassez sem precisar de número"
+  - id: vignette-spotlight
+    label: "Pote sob spotlight central, vignette escuro nas bordas, contagem 'RESTAM 17' em branco bold abaixo"
+    when_to_use: "hook=identification — premium-but-scarce, audiência hot mid-funnel"
+
+supporting_elements:
+  optional:
+    - "selo amarelo #FACC15 com borda preta '-X UNIDADES'"
+    - "barra de progresso vermelho #EF4444 sobre laranja tênue #FED7AA"
+    - "vignette escuro nas bordas (alert atmosphere)"
+    - "drop shadow forte sob produto (45°, 20px blur, 35% opacity)"
+    - "ícone de relógio/cronômetro discreto se há countdown"
+    - "rim light sutil no pote para contrast contra fundo vermelho"
+  forbidden:
+    - "neon-yellow-explosion (amarelo é chapado #FACC15, não cartoon glow)"
+    - "red-burst-starburst-frame em volta do número"
+    - "gibberish-bottle-label"
+    - "hallucinated-product-name"
+    - "cartoon-3d-cgi-render — produto é fotográfico real"
+    - "headline em fundo branco limpo — formato é alerta, não announcement neutro"
+    - "fundo verde/azul calmo — formato exige tom vermelho de alerta"
+
+scene_constraints:
+  must_show_product: true
+  photo_realism: photo
+  text_overlay_max_pct: 40
+  safe_zones_locked: true
+
+examples_to_avoid:
+  - "Mercado-Livre flash-sale aesthetic (F121, não F128 — F128 é alarm, não promo)"
+  - "TEMU-flash-sale-explosion atrás da contagem"
+  - "Cartoon-3d-cgi-render do produto sob luz neon"
+  - "Saturated red and yellow gradient com starburst frame"
+  - "Texto da contagem em fonte script/handwritten — Montserrat Black mandatório"
+  - "Pote em pose calma centrada — formato pede luz hard dramática 45° topo-esquerda"

@@ -1,0 +1,59 @@
+# F125 UGC Screenshot Collage — Designer Brief
+#
+# Phase 9.4 (Plan 09.4-02) — priority brief, executor-curated under
+# DESIGNER-ARCHITECTURE.md §3 from the format's Visual DNA.
+# Anchor: F125-ugc-screenshot-collage.md (collage of platform screenshots faking realness).
+
+format_id: F125
+generated_at: "2026-05-08T00:00:00Z"
+generated_by: "human:claude-opus-4-7"
+human_reviewed: true
+
+mood:
+  - authentic
+  - tactile
+  - real-not-staged
+  - paper-collage
+
+hero_options:
+  - id: whatsapp-hero
+    label: "Screenshot WhatsApp dominante (centro 50%) com bolha verde #DCF8C6 e snippet PT-BR; pote pequeno em canto inferior"
+    when_to_use: "hook=social-proof / testimonial — público 55+ confia em WhatsApp"
+  - id: instagram-comment-hero
+    label: "Screenshot de comentário Instagram (avatar + texto) ocupando centro; produto à direita em foto fotográfica"
+    when_to_use: "hook=social-proof / before-after-shock — quote de seguidor real"
+  - id: multi-platform-collage
+    label: "4-5 screenshots de plataformas diferentes (WhatsApp, IG, Shopee, X) em rotação leve -3°/+3°, pote ao centro"
+    when_to_use: "hook=identification / curiosity-gap — saturação de prova social cruzada"
+  - id: shopee-review-hero
+    label: "Screenshot Shopee/ML laranja com 5 estrelas dourado e review 4-6 linhas, pote sobre superfície papel ao lado"
+    when_to_use: "hook=us-vs-them / pattern-interrupt — review de marketplace tem peso DR"
+
+supporting_elements:
+  optional:
+    - "fundo textura papel #FAFAF7 com 5% noise/grão"
+    - "highlights amarelo marcador (#FEF08A) em trechos do texto dos reviews"
+    - "drop shadow card-like em cada screenshot (45°, 12px blur, 15% opacity)"
+    - "rotação aleatória sutil -3° a +3° em screenshots"
+    - "checkmark azul Twitter/X #1DA1F2 onde aplicável"
+    - "fontes nativas de plataforma simuladas (SF Pro, Helvetica, Roboto)"
+  forbidden:
+    - "screenshots em fontes obviamente erradas (Comic Sans, Times)"
+    - "gibberish-text-in-screenshot (texto dentro do screenshot deve ser PT-BR coerente)"
+    - "hallucinated-product-name no texto dos reviews"
+    - "screenshots achatados/sem rotação — vira slide grid, não collage"
+    - "fundo studio profissional limpo — formato pede tátil/papel"
+    - "stock-photo de hands holding phone — quebra a ilusão de screenshot"
+
+scene_constraints:
+  must_show_product: true
+  photo_realism: hybrid
+  text_overlay_max_pct: 50
+  safe_zones_locked: true
+
+examples_to_avoid:
+  - "Screenshot com fonte tipo Open Sans (precisa parecer SF Pro / Helvetica nativa)"
+  - "Cartoon-3d-cgi-render dos screenshots (devem parecer planos como print)"
+  - "Mercado-Livre aesthetic com saturação laranja/vermelho extrema"
+  - "Falso brilho/glare em cima do screenshot — print de tela é fosco"
+  - "Texto dos reviews em outro idioma (sempre PT-BR brasileiro coloquial)"

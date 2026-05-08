@@ -1,0 +1,66 @@
+# F132 Gift-Ready / Occasion Card — Designer Brief
+#
+# Phase 9.4 (Plan 09.4-02) — priority brief, executor-curated under
+# DESIGNER-ARCHITECTURE.md §3 from the format's Visual DNA.
+# Anchor: F132-gift-ready-occasion-card.md (occasion-specific palette, tactile, golden hour).
+
+format_id: F132
+generated_at: "2026-05-08T00:00:00Z"
+generated_by: "human:claude-opus-4-7"
+human_reviewed: true
+
+mood:
+  - warm
+  - intimate
+  - gift-able
+  - editorial-photographic
+
+hero_options:
+  - id: dia-das-maes-flores-secas
+    label: "Pote sobre linho rosa #FFE4E1 com pequenas flores secas e fita dourada #D4AF37; luz natural dourada de janela à direita"
+    when_to_use: "hook=identification — Dia das Mães, audiência mãe/filhos comprando"
+  - id: natal-pinheiro-bokeh
+    label: "Pote em superfície madeira com fita vermelha #B91C1C, ornamento dourado discreto, pinheiro desfocado bokeh f/2.8 ao fundo"
+    when_to_use: "hook=identification / urgency — Natal/Ano Novo"
+  - id: dia-dos-pais-rustico
+    label: "Pote em mármore claro com couro marrom #8B5A3C, marfim, golden hour 5500K; sem fita — masculino austero"
+    when_to_use: "hook=identification — Dia dos Pais, tom rústico-elegante"
+  - id: aniversario-confetti-pastel
+    label: "Pote sobre superfície clara com confetti pastel ao redor (rosa+amarelo+azul-claro); luz suave 6000K"
+    when_to_use: "hook=pattern-interrupt — aniversário genérico, mood festivo leve"
+  - id: kraft-fita-cartao
+    label: "Pote sobre papel kraft #C9A876 com cartão tag escrito à mão e fita de cetim; bokeh leve atrás"
+    when_to_use: "hook=identification / curiosity-gap — qualquer ocasião, presente artesanal"
+
+supporting_elements:
+  optional:
+    - "papel kraft bege #C9A876 ou linho dobrado como superfície"
+    - "fita de cetim ou laço discreto (cor casa com ocasião)"
+    - "cartão tag manuscrito com borda irregular"
+    - "luz natural manhã 5500K golden hour"
+    - "bokeh f/2.8-4 com elemento sazonal desfocado"
+    - "pequenas flores secas / pinheiro / confetti dependendo da ocasião"
+    - "grão de filme 5% para tom editorial"
+  forbidden:
+    - "fundo studio frio neutro chato (formato exige superfície tátil)"
+    - "saturação alta cartoon (formato é -15% saturado, editorial)"
+    - "neon-yellow-explosion ou vermelho-flash-sale aesthetic"
+    - "gibberish-bottle-label"
+    - "hallucinated-product-name"
+    - "cartoon-3d-cgi-render — formato é foto editorial real"
+    - "elementos digitais (badges, selos -X% OFF) — formato é gift, não promo"
+    - "stock-photo de mão modelo americano — público brasileiro"
+
+scene_constraints:
+  must_show_product: true
+  photo_realism: photo
+  text_overlay_max_pct: 25
+  safe_zones_locked: true
+
+examples_to_avoid:
+  - "Mercado-Livre Dia das Mães com vermelho saturado e selo desconto"
+  - "TEMU-style chaotic stickers em cima do gift wrap"
+  - "Cartoon-3d-cgi-render do produto + presente"
+  - "Headline em Montserrat Black caixa alta no centro — formato pede Playfair / script delicada"
+  - "Light flat sem shadows — formato pede sombras orgânicas + bokeh"
+  - "Fundo studio puro branco — formato exige superfície texturizada"

@@ -1,0 +1,62 @@
+# F151 Problem-Agitation-Solution (PAS) Card — Designer Brief
+#
+# Phase 9.4 (Plan 09.4-02) — priority brief, executor-curated under
+# DESIGNER-ARCHITECTURE.md §3 from the format's Visual DNA.
+# Anchor: F151-problem-agitation-solution-card.md (3-block stack with mood-shift).
+
+format_id: F151
+generated_at: "2026-05-08T00:00:00Z"
+generated_by: "human:claude-opus-4-7"
+human_reviewed: true
+
+mood:
+  - rational-empathetic
+  - structured
+  - calm-then-resolved
+  - editorial-narrative
+
+hero_options:
+  - id: three-block-vertical
+    label: "3 blocos empilhados (cinza→rose→menta) com label PROBLEMA/AGITA/SOLUÇÃO; pote aparece apenas no bloco 3 sob luz soft"
+    when_to_use: "hook=pas / problem-agitation — copy linear narrativo"
+  - id: persona-faces-pas
+    label: "Bloco 1 face neutra cinza (problema); bloco 2 face tensa rose-pálido (agitação); bloco 3 face calma com pote em mãos (solução)"
+    when_to_use: "hook=identification / before-after-shock — público 55+ identifica jornada"
+  - id: icon-narrative-stack
+    label: "3 ícones line-art minimalistas (icon-dor → icon-agitacao → icon-solução); produto aparece sob bloco 3 com luz natural"
+    when_to_use: "hook=pas / curiosity-gap — leitura rápida diagrammatic"
+  - id: product-as-resolution
+    label: "Bloco 1 e 2 dominantes em texto/cor; bloco 3 ocupa 50% inferior com pote em destaque + check verde resolution"
+    when_to_use: "hook=pas / us-vs-them — produto entra como release de tensão"
+
+supporting_elements:
+  optional:
+    - "labels PROBLEMA / AGITA / SOLUÇÃO em Montserrat Black 18pt caixa alta com letterspacing 3pt"
+    - "ícones minimalistas line-art (não cartoon)"
+    - "blocos com cantos arredondados 12px"
+    - "transição de paleta cinza→rose→menta-verde indicando shift emocional"
+    - "drop shadow sutil sob pote no bloco 3 (45°, 15px blur, 20% opacity)"
+    - "luz natural soft 5500K no produto"
+  forbidden:
+    - "ícones em formato cartoon ou 3D CGI (devem ser line-art flat)"
+    - "blocos com fundo de mesma cor (precisa shift cromático para funcionar)"
+    - "produto aparecendo nos blocos 1 e 2 (problema/agitação) — produto é resolução, só bloco 3"
+    - "neon-yellow-explosion ou red-burst no bloco 2 (agitação é rose-pálido sutil, não cartoon-rage)"
+    - "gibberish-bottle-label"
+    - "hallucinated-product-name"
+    - "cartoon-3d-cgi-render — formato é editorial-narrativo limpo"
+    - "headlines tipográficos sobrepostos cruzando blocos (cada bloco é self-contained)"
+
+scene_constraints:
+  must_show_product: true
+  photo_realism: photo
+  text_overlay_max_pct: 60
+  safe_zones_locked: true
+
+examples_to_avoid:
+  - "Mercado-Livre PAS com fundo vermelho saturado em todos os blocos"
+  - "TEMU-flash-sale-explosion no bloco solução"
+  - "Cartoon-3d-cgi-render do produto + ícones cartoon"
+  - "Bloco agitação em vermelho saturado puro #FF0000 (deve ser rose-pálido sutil #FEE2E2)"
+  - "Produto fotográfico nos 3 blocos (bloco 1+2 são abstratos, só bloco 3 mostra produto)"
+  - "Headline narrative em script cursive — formato é institucional Montserrat"

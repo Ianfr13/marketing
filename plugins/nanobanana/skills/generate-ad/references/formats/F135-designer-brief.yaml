@@ -1,0 +1,62 @@
+# F135 Competitor Comparison Card — Designer Brief
+#
+# Phase 9.4 (Plan 09.4-02) — priority brief, executor-curated under
+# DESIGNER-ARCHITECTURE.md §3 from the format's Visual DNA.
+# Anchor: F135-competitor-comparison-card.md (two-column us-vs-them table).
+# Substitutes spec's phantom F148 — same comparison family.
+
+format_id: F135
+generated_at: "2026-05-08T00:00:00Z"
+generated_by: "human:claude-opus-4-7"
+human_reviewed: true
+
+mood:
+  - confident
+  - rational
+  - clinical-clean
+  - decisive
+
+hero_options:
+  - id: two-column-table
+    label: "Tabela 2 colunas: esquerda fundo verde-água #D1FAE5 com checkmarks verdes #10B981 e produto Douravita; direita cinza neutro #F3F4F6 com X cinzas e produto-genérico borrado/silhueta"
+    when_to_use: "hook=us-vs-them — comparação direta de marca"
+  - id: side-by-side-products
+    label: "Pote Douravita à esquerda nítido sob soft light; produto-rival à direita silhueta cinza desfocada; entre eles, lista de 4-5 atributos com check vs X"
+    when_to_use: "hook=pattern-interrupt — visual contraste forte"
+  - id: dark-institutional-grid
+    label: "Fundo azul escuro institucional #1A1A2E; coluna Douravita com texto branco e checks verdes; coluna concorrente cinza fading — mood corporate-confident"
+    when_to_use: "hook=founder-authority / us-vs-them — público analítico mid-funnel"
+  - id: badge-versus-frame
+    label: "Selo 'VS' centro; pote Douravita à esquerda em luz natural; pote rival à direita em luz fria flat — sem texto comparativo, apenas atmosfera vs atmosfera"
+    when_to_use: "hook=pattern-interrupt / curiosity-gap — silent-comparison"
+
+supporting_elements:
+  optional:
+    - "checkmarks verdes #10B981 grossos"
+    - "X cinza médio #9CA3AF (não vermelho — vermelho seria agressivo demais)"
+    - "linha divisória vertical 2px #E5E7EB"
+    - "drop shadow sob produto Douravita (45°, 15px blur, 20% opacity)"
+    - "labels em Montserrat SemiBold caixa alta para nomes das colunas"
+    - "produto rival como silhueta genérica (NÃO marca real concorrente)"
+  forbidden:
+    - "marca real de concorrente identificável (legal-risk; usar silhueta genérica)"
+    - "X em vermelho saturado #FF0000 (legalmente agressivo demais)"
+    - "gibberish-bottle-label em qualquer dos potes"
+    - "neon-yellow-explosion ou starburst frames"
+    - "cartoon-3d-cgi-render — produto fotográfico, comparison gráfico"
+    - "hallucinated-product-name no rival (deve ser silhueta sem label)"
+    - "headline em fonte cursive — formato é institucional, Montserrat Bold"
+
+scene_constraints:
+  must_show_product: true
+  photo_realism: photo
+  text_overlay_max_pct: 50
+  safe_zones_locked: true
+
+examples_to_avoid:
+  - "Mercado-Livre comparison style com vermelho/laranja saturado"
+  - "TEMU-flash-sale-explosion ao redor do produto Douravita"
+  - "Cartoon-3d-cgi-render dos potes lado-a-lado"
+  - "Concorrente identificado por nome real ('Vitafor', 'Growth') — risco legal"
+  - "X vermelho-fogo grosso (deve ser cinza neutro ou vermelho suave #EF4444 max)"
+  - "Headline shouting CAPS sobre fundo vermelho — formato é clinical, não promo"

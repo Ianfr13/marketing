@@ -1,0 +1,62 @@
+# F131 Best Seller / Social Proof Rank — Designer Brief
+#
+# Phase 9.4 (Plan 09.4-02) — priority brief, executor-curated under
+# DESIGNER-ARCHITECTURE.md §3 from the format's Visual DNA.
+# Anchor: F131-best-seller-social-proof-rank.md (Nº 1 medal + rating dominant).
+# Substitutes spec's phantom F147 — same social-proof family.
+
+format_id: F131
+generated_at: "2026-05-08T00:00:00Z"
+generated_by: "human:claude-opus-4-7"
+human_reviewed: true
+
+mood:
+  - prestigious
+  - confident
+  - editorial-luxury
+  - earned
+
+hero_options:
+  - id: gold-medal-overlay
+    label: "Medalha dourada metálica 'Nº 1' #D4AF37 com brilho central inclinada -8°; pote sob spotlight em fundo dark gradient"
+    when_to_use: "hook=us-vs-them / social-proof — ranking sobre concorrência"
+  - id: rating-billboard
+    label: "Nota '4.9' em Montserrat Black 144pt amarelo #FACC15; pote menor à esquerda; 5 estrelas douradas e label '+12.000 reviews'"
+    when_to_use: "hook=pattern-interrupt / curiosity-gap — número rating é o gancho"
+  - id: pedestal-spotlight
+    label: "Pote sobre pedestal invisível com spotlight radial dourado atrás; rim light na borda do produto"
+    when_to_use: "hook=identification / founder-authority — premium-positioning"
+  - id: trophy-stack
+    label: "3 selos empilhados: 'Nº 1 vendido', 'Top rated', '+12k clientes'; pote centro-direita iluminado"
+    when_to_use: "hook=secret-reveal / us-vs-them — saturação multipla de prova"
+
+supporting_elements:
+  optional:
+    - "medalha dourada #D4AF37 com brilho central radial"
+    - "5 estrelas douradas #FFB800 preenchidas"
+    - "label 'MAIS VENDIDO' / 'AVALIAÇÃO MÉDIA' em Inter SemiBold caixa alta"
+    - "rim light dourado sutil no pote"
+    - "halo radial dourado atrás do selo"
+    - "spotlight radial centrado atrás do produto"
+  forbidden:
+    - "estrelas em formato cartoon ou clipart (devem ser planas tipográficas)"
+    - "gibberish-bottle-label"
+    - "hallucinated-product-name"
+    - "neon-yellow-explosion ao redor da medalha (amarelo é chapado, não glow)"
+    - "cartoon-3d-cgi-render — produto fotográfico real, medalha gráfica"
+    - "fundo vermelho-laranja saturado de promoção (formato é prestige, não flash-sale)"
+    - "selo com efeito mexicano-fiesta excessivo (é dourado-sóbrio, não party)"
+
+scene_constraints:
+  must_show_product: true
+  photo_realism: photo
+  text_overlay_max_pct: 40
+  safe_zones_locked: true
+
+examples_to_avoid:
+  - "Mercado-Livre badge 'mais vendido' aesthetic (F131 é editorial-luxury, não retail)"
+  - "TEMU-flash-sale-explosion atrás da medalha"
+  - "Cartoon-3d-cgi-render do pote sob luz dramática neon"
+  - "5 estrelas em CGI 3D — devem ser flat tipográficas amarelo dourado"
+  - "Fundo branco hospitalar limpo — formato pede dark gradient ou off-white com acentos dourados"
+  - "Medalha em formato circle-badge clipart — estilo numismático realista"
