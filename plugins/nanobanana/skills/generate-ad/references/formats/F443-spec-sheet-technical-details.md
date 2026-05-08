@@ -119,6 +119,13 @@ default_hero: photorealistic orthographic-style hero of {PRODUCT_HERO_VISUAL}, s
   frontally with hard key light from 45 degrees top-left, crisp shadows beneath (12px
   blur, 40% opacity, 30-degree angle), specular highlights marked, product perfectly
   level on Y axis
+template_text_defaults:
+  FEATURE_TAG: PUREZA CERTIFICADA
+  PRODUCT_CATEGORY_TAG: SUPLEMENTO
+  SPEC_COUNT: '5'
+  SPEC_LABEL: EPA+DHA
+  SPEC_VALUE: 600mg
+  TECHNICAL_NOTE: Triglicerídeo natural — biodisponibilidade superior.
 ---
 
 # Spec Sheet / Technical Details

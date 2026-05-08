@@ -106,6 +106,13 @@ template_color_defaults:
   CTA_TEXT: '#FFFFFF'
 default_hero: subtle photograph or line-art illustration of {PRODUCT_HERO_VISUAL}
   or related editorial still life, moody side-lighting at 60 degrees, muted colors
+template_text_defaults:
+  TAG_LABEL: DOSSIÊ
+  CURIOSITY_HEADLINE: O que 90% dos rótulos de ômega-3 escondem...
+  HIGHLIGHT_WORD: escondem
+  SUBHEAD_HINT: A forma da molécula decide se 30% ou 70% chega na sua célula.
+  CREDENTIAL_MICROCOPY: 'Fonte: análise de 18 marcas brasileiras, 2026.'
+  TOPIC: ômega-3
 ---
 
 # Curiosity Gap / Information Gap

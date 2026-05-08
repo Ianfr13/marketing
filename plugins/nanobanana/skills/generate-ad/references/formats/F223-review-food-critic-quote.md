@@ -113,6 +113,10 @@ template_color_defaults:
 default_hero: photorealistic small product shot "{PRODUCT_HERO_VISUAL}" on the left
   at 25% width with soft 45-degree key light and 20% opacity contact shadow, product
   name "{PRODUCT_NAME}" in Inter SemiBold on the right aligned left
+template_text_defaults:
+  CRITIC_NAME: Editorial Veja Saúde
+  PUBLICATION_NAME: VEJA SAÚDE
+  QUOTE_TEXT: O ômega-3 que definiu a nova geração de suplementos brasileiros.
 ---
 
 # Review / Food Critic Quote

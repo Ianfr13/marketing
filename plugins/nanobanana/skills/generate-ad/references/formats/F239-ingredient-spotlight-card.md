@@ -118,6 +118,19 @@ default_hero: macro editorial photograph of {INGREDIENT_HERO_VISUAL}, natural co
   preserved, hard-but-diffused side light from 45 degrees revealing texture (veins,
   pores, crystal facets), subtle sharp cast shadow below at 45 degrees 15px blur 30%
   opacity, scientific-plate framing
+template_text_defaults:
+  ACCENT_HEX: '#C9A87C'
+  BACKGROUND_COLOR_HEX: '#FAF3E0'
+  BENEFIT_1: EPA 360mg por dose
+  BENEFIT_2: DHA 240mg por dose
+  BENEFIT_3: IFOS 5★ certificado
+  BRAND_NAME: Douravita
+  DOSE_AMOUNT: 1000mg
+  INGREDIENT_NAME: ÔMEGA-3 EPA+DHA
+  INGREDIENT_SCIENTIFIC: Triglicerídeo natural — óleo de peixe selvagem
+  ORIGIN_CERTIFICATION: 'Origem: Noruega — grau farmacêutico'
+  SPOTLIGHT_LABEL_EN: STAR INGREDIENT
+  TEXT_COLOR: '#2A2A2A'
 ---
 
 # Ingredient Spotlight Card

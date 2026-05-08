@@ -85,6 +85,23 @@ template_color_defaults:
   ACCENT: '#E94560'
 default_hero: product hero "{PRODUCT_HERO_VISUAL}" with soft studio lighting 45 degrees,
   occupies 35% width
+template_text_defaults:
+  BRAND_NAME: Douravita
+  BRIDGE_COPY: Veja como evitar e tomar ômega-3 do jeito certo.
+  COVER_HEADLINE: 5 erros que custam o efeito do ômega-3
+  COVER_SUBTITLE: E como corrigir cada um em 30 segundos.
+  CTA_HEADLINE: Quero acertar
+  CTA_MICRO: Link na bio
+  ERROR_EXPLANATION: Tomar em jejum reduz em 60% a absorção.
+  ERROR_NUMBER: '2'
+  ERROR_NUMBER_PADDED: '02'
+  ERROR_TITLE: Tomar ômega em jejum
+  FIX_INSTRUCTION: Tome com sua refeição mais gordurosa do dia.
+  NN: '5'
+  SLIDE_NUMBER: '1'
+  TOPIC: ômega-3
+  TOTAL_ERRORS: '5'
+  TOTAL_SLIDES: '8'
 ---
 
 # Common Mistakes / Errors

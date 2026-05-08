@@ -95,6 +95,22 @@ template_color_defaults:
   BADGE_TEXT: '#10B981'
 default_hero: product hero photograph of {PRODUCT_HERO_VISUAL} with clean studio lighting,
   45-degree key, soft drop shadow
+template_text_defaults:
+  CTA_HEADLINE: Ver a verdade
+  FACT_EXPLANATION: Só EPA+DHA em proporção clínica fazem diferença real.
+  FACT_NUMBER: '1'
+  FACT_STATEMENT: EPA+DHA na proporção 3:2 é o que os estudos usam.
+  HOOK_HEADLINE: 'MITO X VERDADE: ÔMEGA-3 EM 5 SLIDES'
+  HOOK_TEASER: Você vai descobrir o que 90% das marcas escondem.
+  MYTH_NUMBER: '1'
+  MYTH_STATEMENT: Todo ômega-3 serve.
+  NN: '5'
+  SLIDE_COMPOSITION: myth-fact-pair
+  SLIDE_NUMBER: '1'
+  TOPIC: ômega-3
+  TOTAL_FACTS: '5'
+  TOTAL_MYTHS: '5'
+  TOTAL_SLIDES: '10'
 ---
 
 # Myth vs. Fact

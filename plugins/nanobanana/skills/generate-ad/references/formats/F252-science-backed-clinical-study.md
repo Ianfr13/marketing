@@ -117,6 +117,15 @@ template_color_defaults:
   CTA_TEXT: '#FFFFFF'
 default_hero: photorealistic small {PRODUCT_HERO_VISUAL} shot clinically (soft frontal
   light, no dramatic shadow, as if in a product datasheet)
+template_text_defaults:
+  ACCENT_COLOR: '#2563EB'
+  BACKGROUND_COLOR: '#FAFAFA'
+  BORDER: '#D1D5DB'
+  SOURCE_CITATION: Meta-análise 2024, Journal of Lipid Research
+  STAT_NUMBER: '23'
+  STAT_QUALIFIER: redução em
+  STAT_UNIT: '%'
+  STUDY_DETAILS: 12 semanas, 320 adultos 55+, controle randomizado
 ---
 
 # Science-Backed / Clinical Study

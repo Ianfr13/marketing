@@ -113,6 +113,24 @@ template_color_defaults:
 default_hero: portrait photograph of {CLIENT_NAME}, editorial corporate style, soft
   studio key light from top-left at 45 degrees, subtle rim light, professional not
   selfie, rounded 12px corners or circular crop
+template_text_defaults:
+  BORDER: '#E5E7EB'
+  BORDER_2: '#D1D5DB'
+  CASE_HEADLINE: +47% NA RECOMPRA EM 90 DIAS
+  CLIENT_COMPANY: São Paulo, SP
+  CLIENT_NAME: Marina, 62
+  CLIENT_ROLE: Cliente Douravita há 6 meses
+  INDUSTRY: saúde 55+
+  METRIC_1_LABEL: RECOMPRA
+  METRIC_1_VALUE: +47%
+  METRIC_2_LABEL: DIAS
+  METRIC_2_VALUE: '90'
+  METRIC_3_LABEL: SATISFAÇÃO
+  METRIC_3_VALUE: 9,2/10
+  METRIC_N_LABEL: EFICÁCIA
+  METRIC_N_VALUE: 92%
+  QUOTE: Antes eu vivia esquecendo nomes. Hoje, minhas reuniões correm soltas.
+  TEXT_MUTED_2: '#9CA3AF'
 ---
 
 # Case Study Snapshot Card

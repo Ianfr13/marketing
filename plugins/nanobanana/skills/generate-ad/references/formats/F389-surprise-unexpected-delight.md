@@ -98,6 +98,10 @@ template_color_defaults:
 default_hero: photorealistic product hero {PRODUCT_HERO_VISUAL} in the act of {DELIGHT_MOMENT}
   — jar bursting with gold confetti, capsule half-open revealing sparkling interior,
   gift box mid-reveal
+template_text_defaults:
+  BG_COLOR: '#FFD7BA'
+  BRAND_NAME: Douravita
+  DELIGHT_MOMENT: abrir o pote e ver o brilho dourado das cápsulas premium
 ---
 
 # Surprise / Unexpected Delight

@@ -106,6 +106,14 @@ template_color_defaults:
   CTA_TEXT: '#FFFFFF'
 default_hero: small product hero shot of {PRODUCT_HERO_VISUAL}, clean catalog lighting,
   label crisp and legible — serves as visual credibility
+template_text_defaults:
+  BG_COLOR_NAME: warning yellow
+  BG_HEX: '#FFD60A'
+  BRAND_NAME: Douravita
+  HEADLINE_COLOR: '#0A0A0A'
+  HEADLINE_MAIN: ESSE ÔMEGA ESTÁ ERRADO.
+  HIGHLIGHT_TREATMENT: circle
+  SUBHEADLINE: A diferença molecular que decide se o ômega absorve.
 ---
 
 # Curiosity Gap Hook

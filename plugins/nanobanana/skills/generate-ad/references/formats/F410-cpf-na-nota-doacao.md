@@ -116,6 +116,13 @@ template_color_defaults:
 default_hero: photorealistic hero shot of {PRODUCT_HERO_VISUAL}, soft warm key light
   from top-left at 45 degrees (4000K), subtle specular, drop shadow at 45 degrees
   angle 20px soft blur 25% opacity
+template_text_defaults:
+  CAUSE_COLOR: '#EF7CA4'
+  CAUSE_NAME: Coração Saudável 55+
+  DONATION_STATEMENT: Cada compra apoia o programa Coração Saudável.
+  INSTITUTION_NAME: Instituto Coração Brasil
+  INSTITUTION_SHORT: ICB
+  TRANSPARENCY_NOTE: 100% do valor doado vai para exames preventivos.
 ---
 
 # CPF na Nota / Doacao

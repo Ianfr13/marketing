@@ -85,6 +85,24 @@ template_color_defaults:
   ACCENT: '#10B981'
 default_hero: illustrative hero visual "{PRODUCT_FINAL_VISUAL}" photographed on clean
   neutral surface, studio lighting 45 degrees from top-left, soft shadow beneath
+template_text_defaults:
+  BRAND_NAME: Douravita
+  CLOSING_PHRASE: Pureza certificada do mar à sua mesa.
+  COVER_HEADLINE: Como o ômega-3 Douravita chega ao seu pote
+  CTA_HEADLINE: Conheça o processo
+  MICRO_PROOF: Auditado IFOS 5★
+  NN: '4'
+  PHASE_LABEL: PROCESSO | ETAPA
+  PROCESS_TOPIC: purificação do óleo de peixe selvagem
+  SLIDE_NUMBER: '1'
+  SOCIAL_PROOF_LINE: +120 mil brasileiros 55+ confiam.
+  STEP_DESCRIPTION: Captura sustentável de peixes selvagens em águas certificadas.
+  STEP_NUMBER: '1'
+  STEP_NUMBER_PADDED: '01'
+  STEP_TITLE: Captura selvagem
+  STEP_VISUAL: boat-at-sea
+  TOTAL_SLIDES: '6'
+  TOTAL_STEPS: '4'
 ---
 
 # Process / Workflow Carousel

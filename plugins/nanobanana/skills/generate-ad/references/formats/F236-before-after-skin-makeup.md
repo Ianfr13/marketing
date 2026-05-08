@@ -112,6 +112,18 @@ template_color_defaults:
   TEXT_PRIMARY: '#2A2A2A'
 default_hero: small product miniature {PRODUCT_HERO_VISUAL}, 10% of image width, soft
   shadow
+template_text_defaults:
+  AFTER_CONDITION: às 18h ainda na ativa
+  AFTER_LABEL_EN: AFTER
+  AFTER_SKIN_NOTE: expressão alerta, postura ereta
+  BEFORE_CONDITION: às 14h cansado
+  BEFORE_LABEL_EN: BEFORE
+  BEFORE_SKIN_NOTE: expressão pesada, ombros baixos
+  BORDER: '#FFFFFF'
+  BRAND_ACCENT_HEX: '#C9A87C'
+  DURATION_TAG: 30 DIAS
+  MODEL_DESCRIPTION: homem brasileiro 60 anos, cabelo grisalho, sorriso natural
+  RESULT_HEADLINE: ENERGIA QUE DURA O DIA INTEIRO
 ---
 
 # Before/After Skin/Makeup
