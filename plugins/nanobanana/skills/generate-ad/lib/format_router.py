@@ -62,12 +62,47 @@ FALLBACK_FORMAT: str = "F121"
 ROUTER_SENTINEL: str = "__router__"
 
 
+_VALID_STAGES = ("tofu", "mofu", "bofu")
+
+
 def _format_exists(format_id: str, formats_dir: Path) -> bool:
     """True iff ``references/formats/<format_id>-*.md`` (or .md) exists."""
     matches = list(formats_dir.glob(f"{format_id}-*.md"))
     if not matches:
         matches = list(formats_dir.glob(f"{format_id}.md"))
     return bool(matches)
+
+
+def _format_primary_stage(format_id: str, formats_dir: Path) -> str | None:
+    """Read ``funnel_stage_primary`` from format frontmatter (None if absent).
+
+    Lightweight — does not require a template fence (Phase 9.7-03 helper).
+    Lazy-imports yaml inside the function so format_router stays importable
+    in environments where the audit toolchain is unavailable.
+    """
+    import yaml  # local — avoid pulling yaml into top-level surface
+    matches = list(formats_dir.glob(f"{format_id}-*.md"))
+    if not matches:
+        matches = list(formats_dir.glob(f"{format_id}.md"))
+    if not matches:
+        return None
+    text = matches[0].read_text(encoding="utf-8-sig").replace("\r\n", "\n")
+    if not text.startswith("---\n"):
+        return None
+    try:
+        _, fm_block, _body = text.split("---\n", 2)
+    except ValueError:
+        return None
+    try:
+        fm = yaml.safe_load(fm_block) or {}
+    except yaml.YAMLError:
+        return None
+    val = fm.get("funnel_stage_primary") if isinstance(fm, dict) else None
+    if isinstance(val, str):
+        s = val.strip().lower()
+        if s in _VALID_STAGES:
+            return s
+    return None
 
 
 def validate_table(formats_dir: Path) -> None:
@@ -96,6 +131,7 @@ def resolve(
     *,
     override: str | None = None,
     formats_dir: Path,
+    stage_filter: str | None = None,
 ) -> tuple[str, str]:
     """Resolve a hook to a concrete format ID.
 
@@ -105,15 +141,31 @@ def resolve(
     * ``"router"`` — table lookup found an existing candidate.
     * ``"fallback"`` — hook unknown OR no candidate exists; degraded to
       :data:`FALLBACK_FORMAT`.
+
+    Phase 9.7-03 ``stage_filter`` (one of ``"tofu" | "mofu" | "bofu" | None``):
+    when set, candidates are pre-filtered by ``funnel_stage_primary`` (the
+    field written by Plan 9.7-02). If the filter empties the candidate
+    list, fall back to :data:`FALLBACK_FORMAT`. Raises ``ValueError`` for
+    stages outside the known set. ``None`` (default) preserves Phase 9.1
+    behaviour exactly.
     """
+    if stage_filter is not None and stage_filter not in _VALID_STAGES:
+        raise ValueError(
+            f"stage_filter must be one of {_VALID_STAGES!r} or None, "
+            f"got {stage_filter!r}"
+        )
     if override is not None:
         return override, "override"
     candidates = HOOK_TO_FORMAT_FAMILY.get(hook)
     if not candidates:
         return FALLBACK_FORMAT, "fallback"
     for fmt_id in candidates:
-        if _format_exists(fmt_id, formats_dir):
-            return fmt_id, "router"
+        if not _format_exists(fmt_id, formats_dir):
+            continue
+        if stage_filter is not None:
+            if _format_primary_stage(fmt_id, formats_dir) != stage_filter:
+                continue
+        return fmt_id, "router"
     return FALLBACK_FORMAT, "fallback"
 
 

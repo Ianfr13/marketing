@@ -69,6 +69,36 @@ class Format:
         return px
 
 
+_VALID_STAGES = ("tofu", "mofu", "bofu")
+
+
+def filter_by_funnel_stage(stage: str, *, formats_dir: Path) -> list[Format]:
+    """Return all formats whose ``funnel_stage_primary`` matches ``stage``.
+
+    The result is sorted by canonical id ascending. Formats lacking the
+    ``funnel_stage_primary`` frontmatter key (the 56 deferred low-confidence
+    entries from Plan 9.7-01) are silently skipped — operator review will
+    re-tag them in a future audit pass.
+
+    Raises ``ValueError`` for stages outside ``{"tofu", "mofu", "bofu"}``.
+    """
+    if stage not in _VALID_STAGES:
+        raise ValueError(
+            f"funnel stage must be one of {_VALID_STAGES!r}, got {stage!r}"
+        )
+    out: list[Format] = []
+    for md_path in sorted(formats_dir.glob("*.md")):
+        try:
+            fmt = load_format(md_path.stem, formats_dir=formats_dir)
+        except (FormatNotFound, FormatParseError):
+            continue
+        primary = fmt.frontmatter.get("funnel_stage_primary")
+        if isinstance(primary, str) and primary.strip().lower() == stage:
+            out.append(fmt)
+    out.sort(key=lambda f: f.id)
+    return out
+
+
 def load_format(format_id: str, *, formats_dir: Path) -> Format:
     """Load a format template by id.
 
