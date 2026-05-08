@@ -2,9 +2,9 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: Phase 8.8 LANDED (P03 fechou) — 5-hook live smoke 5/5 azul Douravita confirmado ($0.20 spend; PNGs 726-781KB em /tmp/phase-08.8-03-smoke/); pre-flight prompt-text gate (#1E3A8A presente + #E63946/#FF6B35 ausentes + zero creatina) passou em todos os 5 hooks; SKILL.md ganhou seção '### Phase 8.8: hex placeholderize' com 12-role taxonomy table + workflow; ROADMAP.md Phase 8.8 [x] LANDED com 3/3 plans + §SC#1-#6 fechados. Suite 1641 passed + 3 skipped (excluindo 5 gated smoke = 1644 collected total + 5 = 1649 com smoke). Zero regressões. Phase 9 (E2E acceptance) unblocked from design_lock consistency perspective.
+status: Phase 9.7 LANDED (5/5 plans) — funnel-stage catalog audit + heuristic + migration + filter API + router stage_filter + router-level integration smoke. 24/24 hook×stage cells resolve consistently with 0 architectural bugs. 376/432 formats now carry funnel_stage_primary frontmatter. Visual smoke deferred to Phase 9.8 under explicit Stop-condition pivot (catalog has only 2 MOFU formats with brief + HERO_SCENE; 30-PNG smoke needs ≥10/stage). Cost $0.00 vs $1.50 cap. Phase 9.6 8-format misclassification regression eliminated (F128, F378, F374, F370, F409, F399, F426, F127 all flip to BOFU primary with conf ≥0.75).
 stopped_at: "Phase 8.8 LANDED — 5/5 PNGs ômega-3 com fundo azul Douravita gerados via Nano Banana Pro ($0.04 cada × 5 = $0.20 total, 116.82s). Hooks: before-after, curiosity-gap, pas, social-proof, us-vs-them. Same design_lock azul (#1E3A8A → #3B82F6 gradient + #F59E0B gold CTA + #FFFFFF text + #DC2626 alert badge). Pre-flight regex em prompt rendered confirma 3 invariants em paralelo antes de spend: (1) #1E3A8A propagated, (2) F121 defaults #E63946/#FF6B35 absent post-08.8-01 placeholderize, (3) zero creatina (Phase 8.7 invariant). Test gated @pytest.mark.smoke + skipif(no GEMINI_API_KEY) — CI safe. SMOKE_REUSE_PNG semântica para iteração local sem spend. OCR step skipped (precedente Phase 8.7-03: easyocr→torch SIGILL CPUs sem AVX2); PNGs persistidos em /tmp/phase-08.8-03-smoke/ para human review. SKILL.md ### Phase 8.8: hex placeholderize com 12-role table (BG_PRIMARY/BG_SECONDARY/TEXT_PRIMARY/TEXT_MUTED/ACCENT/CTA_BG/CTA_TEXT/BORDER/BADGE_BG/BADGE_TEXT/HIGHLIGHT_BURST/SHADOW), source priority chain por papel, universal defaults (BADGE_TEXT=#FFFFFF, SHADOW=#000000), workflow autor de novo format (placeholders + template_color_defaults frontmatter + audit), migration command (refactor_format_hex.py heuristic 5-layer), audit invariant (--check-hex default ON Phase 8.8+ — falha CI em hex dentro de template; preserva hex em Visual DNA / Variações / Compliance docs). ROADMAP.md Phase 8.8 marker [x] LANDED + plans 02/03 [x] + progress table 3/3 Complete 2026-05-08. 2 deviations Rule 1-2 (provider param name output vs output_path; baseline test count 1641 vs plan-stated 1631 — stale planning estimate). Auto-approve checkpoint Task 2 per orchestrator pre-aprovou: all 5 PNGs >700KB (above 100KB threshold), pre-flight 5/5 PASS. 2 commits (5c07bc2 test+live + 3b58984 docs). Total Phase 8.8 commits across 3 plans: 10 (3 em 01 + 5 em 02 + 2 em 03). Próximo: /gsd-verify-phase 8.8 e iniciar planning de Phase 9 (E2E acceptance run, 200 PNGs ômega-3)."
-last_updated: "2026-05-08T00:05:00.000Z"
+last_updated: "2026-05-08T18:00:00.000Z"
 last_activity: 2026-05-08
 progress:
   total_phases: 18
@@ -25,9 +25,9 @@ See: .planning/PROJECT.md (updated 2026-04-29)
 
 ## Current Position
 
-Phase: 8.8 of 9 (format hex placeholderize for design_lock honors) — **LANDED** (3/3 plans)
-Plan: 08.8-03 LANDED → 5/5 PNGs azul Douravita confirmed live ($0.20); SKILL.md + ROADMAP closed
-Status: Phase 8.8 LANDED — todos os §SC#1-#6 fechados; Phase 9 (E2E acceptance) unblocked from design_lock consistency perspective
+Phase: 9.7 (Funnel-stage catalog audit + 30-PNG smoke) — **LANDED architecture; visual smoke deferred to 9.8** (5/5 plans)
+Plan: 9.7-05 LANDED → final smoke report; 0 architectural bugs across 24/24 hook×stage cells; $0.00 spend vs $1.50 cap
+Status: Phase 9.7 LANDED — §SC#1-#7 closed (architecture); §SC#8 (visual smoke) deferred to Phase 9.8 under explicit Stop-condition pivot due to catalog brief+HERO_SCENE sparseness (only 2 MOFU formats eligible)
 Last activity: 2026-05-08
 
 Progress: [██████████] 100%
