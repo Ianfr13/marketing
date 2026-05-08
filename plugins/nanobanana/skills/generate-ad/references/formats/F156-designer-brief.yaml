@@ -1,0 +1,57 @@
+# F156 Before/After Workflow — Designer Brief
+#
+# Phase 9.4 follow-up — hand-curated brief for the before-after hook
+# router target. Mirrors F121 structure; validated against
+# references/schemas/designer_brief.schema.json.
+
+format_id: F156
+generated_at: "2026-05-08T13:30:00Z"
+generated_by: human:ian-francio
+human_reviewed: true
+
+mood:
+  - transformative
+  - evidential
+  - relief-after-friction
+  - clean-honest
+
+hero_options:
+  - id: split-before-after
+    label: Vertical or horizontal split — left=BEFORE state, right=AFTER state, product on the divider
+    when_to_use: "Hook is before-after with a concrete sensory difference; copy headline names the before state vs the after state."
+  - id: stacked-timeline
+    label: Three-stage stack — DAY 1 / DAY 30 / DAY 90 with product as the constant
+    when_to_use: "Hook is before-after on a long horizon; copy mentions weeks or months of consistent use."
+  - id: hand-comparison
+    label: Two hands held side-by-side — one tense/painful, one relaxed; product placed between them
+    when_to_use: "Hook is before-after on physical sensation (joint stiffness, energy, sleep); persona is 55+."
+
+supporting_elements:
+  optional:
+    - dessaturated-before-half
+    - vivid-after-half
+    - subtle-divider-line
+    - light-halo-behind-product
+    - timeline-ticks
+    - persona-aged-55-plus-hand
+  forbidden:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - cartoon-3d-cgi-render
+    - mercado-livre-aesthetic
+    - clinical-white-lab-coat
+    - americanized-young-stock-model
+    - dramatic-medical-x-ray-imagery
+
+scene_constraints:
+  must_show_product: true
+  photo_realism: photo
+  text_overlay_max_pct: 30
+  safe_zones_locked: true
+
+examples_to_avoid:
+  - "Identical bottles on both sides with only color tint differing — nothing about the persona's state changes"
+  - "Generic stock-photo American hands; the persona must read as a 55+ Brazilian"
+  - "Cartoon emojis (😴 → 😄) over the split — must be photographic, not iconographic"
+  - "Forced primary-color saturation on the AFTER half — keep both halves in the same lighting tone, only mood/texture differs"
+  - "Clinical white lab coat or hospital aesthetic — Douravita is a longevity brand, not pharma"

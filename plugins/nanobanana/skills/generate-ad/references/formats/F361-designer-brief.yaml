@@ -1,0 +1,58 @@
+# F361 Zeigarnik Effect / Open Loop — Designer Brief
+#
+# Phase 9.4 follow-up — hand-curated brief for the curiosity-gap hook
+# router target. Mirrors F121 structure; validated against
+# references/schemas/designer_brief.schema.json.
+
+format_id: F361
+generated_at: "2026-05-08T13:30:00Z"
+generated_by: human:ian-francio
+human_reviewed: true
+
+mood:
+  - intriguing
+  - unresolved-tension
+  - elegant-incompletion
+  - leaning-in
+
+hero_options:
+  - id: half-revealed-product
+    label: Product partially obscured — half in shadow, half in light, viewer's eye fills the gap
+    when_to_use: "Hook is curiosity-gap on the product itself; copy headline asks 'what is this?' or hints at a hidden detail."
+  - id: cropped-mid-gesture
+    label: Persona caught mid-action (about to take a capsule, mid-sip) — moment frozen before resolution
+    when_to_use: "Hook is curiosity-question with a behavioral payoff; copy headline implies a 'before they figured it out' moment."
+  - id: opened-but-not-shown
+    label: Product opened (cap off, capsule emerging) but the contents are out-of-frame; reflective surface hints at color
+    when_to_use: "Hook is curiosity-gap on what's inside / formulation; copy promises a reveal in the body or landing page."
+
+supporting_elements:
+  optional:
+    - high-contrast-shadow
+    - selective-rim-light
+    - mid-action-blur-trail
+    - asymmetric-composition
+    - hand-entering-frame-edge
+    - empty-negative-space-as-pause
+  forbidden:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - clear-full-product-reveal
+    - explicit-answer-in-image
+    - giant-question-mark-graphic
+    - clickbait-thumbnail-aesthetic
+    - mercado-livre-aesthetic
+    - cartoon-mystery-magnifier
+
+scene_constraints:
+  must_show_product: true
+  photo_realism: photo
+  text_overlay_max_pct: 25
+  safe_zones_locked: true
+
+examples_to_avoid:
+  - "Giant cartoon question mark or red arrow pointing at the product — tells, doesn't show"
+  - "Full clean studio reveal of the bottle — kills the curiosity loop the headline opens"
+  - "Magnifying glass over a label — clichéd mystery aesthetic, looks like a low-tier YouTube thumbnail"
+  - "Persona staring directly at camera with shock face — too on-the-nose, breaks the fourth wall the format relies on"
+  - "Heavy text overlay explaining the gap — let the visual do the work; the body copy completes the loop"
