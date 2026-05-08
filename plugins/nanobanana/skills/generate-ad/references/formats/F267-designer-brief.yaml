@@ -1,0 +1,40 @@
+format_id: F267
+human_reviewed: true
+mood:
+- calm
+- restorative
+- night-mood
+- soft
+hero_options:
+- id: bedside-night-scene
+  label: Product on a bedside set under warm lamp light with a soft moon/silk-pillow
+    background
+  when_to_use: Hook is before-after or curiosity-gap on sleep/recovery; copy speaks
+    to rest.
+- id: morning-after-portrait
+  label: Warm portrait of a rested 55+ user with the product on the nightstand in
+    soft focus
+  when_to_use: Hook is social-proof or testimonial; copy quotes a 'finally slept'
+    moment.
+supporting_elements:
+  optional:
+  - warm-lamp-light
+  - soft-pillow-texture
+  - night-blue-gradient
+  - moon-soft-glow
+  - morning-window-light
+  forbidden:
+  - clinical-cold-light
+  - exaggerated-sleep-graphics-zzz
+  - cartoon-3d-cgi-render
+  - gibberish-bottle-label
+  - stock-pharmaceutical-imagery
+scene_constraints:
+  must_show_product: true
+  photo_realism: photo
+  text_overlay_max_pct: 30
+  safe_zones_locked: true
+examples_to_avoid:
+- Cartoon Zzz graphics — keep mood, not clipart
+- Cold clinical pharmacy lighting — must be warm and restorative
+- Stock pharmaceutical visuals

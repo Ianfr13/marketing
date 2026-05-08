@@ -1,0 +1,38 @@
+format_id: F383
+human_reviewed: true
+mood:
+- surreal
+- deadpan
+- scroll-stopping
+- bizarre
+hero_options:
+- id: floating-product
+  label: Product floating in hot-pink void with one impossible element
+  when_to_use: Hook is curiosity-gap or pattern-interrupt; copy is dry/quiet so the
+    image carries the weirdness.
+- id: scale-mismatch
+  label: Product at impossible scale (giant capsule next to tiny figure or vice-versa)
+  when_to_use: Hook is before-after or us-vs-them; the size mismatch dramatizes the
+    claim.
+supporting_elements:
+  optional:
+  - solid-color-flood-background
+  - single-oddity-prop
+  - deadpan-headline-band
+  - brand-mark-corner
+  forbidden:
+  - cluttered-background
+  - multiple-competing-oddities
+  - neon-explosion-effects
+  - cartoon-3d-cgi-render
+  - gibberish-bottle-label
+scene_constraints:
+  must_show_product: true
+  photo_realism: photo
+  text_overlay_max_pct: 25
+  safe_zones_locked: true
+examples_to_avoid:
+- Multiple weird elements competing for attention — the rule is ONE oddity
+- Photorealistic noisy background — must be clean solid color
+- Cartoon 3D rendering — read as a real photograph of a surreal scene
+- Headline screaming in caps over the oddity — keep text deadpan

@@ -1,0 +1,37 @@
+format_id: F401
+human_reviewed: true
+mood:
+- playful
+- regional-brazilian
+- warm
+- wordplay-led
+hero_options:
+- id: typographic-hero
+  label: Product staged with the trava-língua / rhyme set as oversized typographic
+    hero
+  when_to_use: Hook is humor / curiosity-gap; the wordplay IS the campaign.
+- id: warm-portrait-with-quote
+  label: Warm Brazilian portrait of a 55+ user holding the product with the rhyme
+    as a speech-bubble quote
+  when_to_use: Hook is social-proof or testimonial; copy quotes the user.
+supporting_elements:
+  optional:
+  - bold-portuguese-typography
+  - speech-bubble
+  - warm-color-palette-yellow-orange
+  - natural-light-portrait
+  forbidden:
+  - english-typography-only
+  - cold-clinical-aesthetic
+  - cartoon-3d-cgi-render
+  - gibberish-bottle-label
+  - stock-stereotyped-imagery
+scene_constraints:
+  must_show_product: true
+  photo_realism: photo
+  text_overlay_max_pct: 45
+  safe_zones_locked: true
+examples_to_avoid:
+- English-only typography — wordplay must be PT-BR
+- Stereotyped 'tropical' aesthetic — keep it grounded and modern
+- Cartoon CGI — must read as authentic Brazilian editorial

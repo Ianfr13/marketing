@@ -1,0 +1,38 @@
+format_id: F374
+human_reviewed: true
+mood:
+- exclusive
+- selective
+- premium
+- boundary-led
+hero_options:
+- id: members-only-frame
+  label: Product behind a thin gold/black 'members only' frame with subtle velvet
+    rope or seal
+  when_to_use: Hook is exclusivity / reactance; copy says 'not for everyone'.
+- id: selection-criteria-card
+  label: Product with a small selection-criteria card stating who qualifies
+  when_to_use: Hook is us-vs-them or curiosity-gap; copy lists who the product is
+    NOT for.
+supporting_elements:
+  optional:
+  - gold-line-frame
+  - wax-seal-prop
+  - velvet-rope-prop
+  - selection-card
+  - spot-light
+  forbidden:
+  - luxury-cliche-champagne-glasses
+  - cartoon-3d-cgi-render
+  - neon-explosion
+  - gibberish-bottle-label
+  - stock-vip-pass-imagery
+scene_constraints:
+  must_show_product: true
+  photo_realism: photo
+  text_overlay_max_pct: 35
+  safe_zones_locked: true
+examples_to_avoid:
+- Champagne / red-carpet luxury cliches
+- VIP-pass stock graphic frames
+- Cartoon CGI rendering

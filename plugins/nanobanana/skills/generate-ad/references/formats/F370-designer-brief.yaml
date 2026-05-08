@@ -1,0 +1,36 @@
+format_id: F370
+human_reviewed: true
+mood:
+- instant
+- now-framing
+- brisk
+- decisive
+hero_options:
+- id: now-vs-later-split
+  label: 'Split frame: today''s product hero on left, smaller faded ''later'' state
+    on right'
+  when_to_use: Hook is curiosity-gap or us-vs-them on time-preference.
+- id: instant-action-burst
+  label: Product with an 'agora' action band and a forward-motion arrow
+  when_to_use: Hook is curiosity-gap; copy stresses act-now framing.
+supporting_elements:
+  optional:
+  - forward-arrow-graphic
+  - now-action-band
+  - split-frame-divider
+  - fade-effect-on-later-state
+  forbidden:
+  - fake-countdown-timer
+  - neon-explosion
+  - cartoon-3d-cgi-render
+  - gibberish-bottle-label
+  - temu-flash-sale-aesthetic
+scene_constraints:
+  must_show_product: true
+  photo_realism: photo
+  text_overlay_max_pct: 35
+  safe_zones_locked: true
+examples_to_avoid:
+- Fake countdown pressure with no real deadline
+- TEMU flash-sale aesthetic
+- Cartoon CGI

@@ -1,0 +1,39 @@
+format_id: G01
+human_reviewed: true
+mood:
+- minimalist
+- monochromatic
+- premium
+- design-led
+hero_options:
+- id: monochrome-tone-on-tone
+  label: Product on a tone-on-tone monochrome set, single accent color from product
+    palette
+  when_to_use: Hook is curiosity-gap or premium positioning; copy is short and the
+    image carries refinement.
+- id: shadow-graphic
+  label: Product casting a long graphic shadow on a flat monochrome backdrop
+  when_to_use: Hook is before-after or pattern-interrupt; the shadow becomes a visual
+    signature.
+supporting_elements:
+  optional:
+  - single-accent-color
+  - long-graphic-shadow
+  - negative-space
+  - subtle-gradient
+  - fine-grain-texture
+  forbidden:
+  - multi-color-clutter
+  - neon-explosion
+  - cartoon-3d-cgi-render
+  - stock-gradient-rainbow
+  - gibberish-bottle-label
+scene_constraints:
+  must_show_product: true
+  photo_realism: photo
+  text_overlay_max_pct: 20
+  safe_zones_locked: true
+examples_to_avoid:
+- Mixing 3+ colors — discipline is ONE family of hue
+- Loud headline that breaks the monochrome mood
+- Cartoon 3D render — must be a real-feeling editorial still

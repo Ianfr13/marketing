@@ -1,0 +1,39 @@
+format_id: G07
+human_reviewed: true
+mood:
+- provocative
+- contrarian
+- editorial
+- thumb-stopping
+hero_options:
+- id: controversial-quote-card
+  label: Product centered with a contrarian short quote in big editorial type next
+    to it
+  when_to_use: Hook is curiosity-gap or us-vs-them; the quote is the bait.
+- id: x-vs-check-split
+  label: 'Split frame: red X over a competitor concept on left, green check over the
+    product on right'
+  when_to_use: Hook is myth-busting / us-vs-them; copy explicitly contrasts a popular
+    belief vs the product.
+supporting_elements:
+  optional:
+  - editorial-headline-band
+  - quote-marks-typographic
+  - red-x-mark
+  - green-check-mark
+  - neutral-set
+  forbidden:
+  - clickbait-tabloid-aesthetic
+  - cartoon-3d-cgi-render
+  - neon-explosion
+  - gibberish-bottle-label
+  - fake-news-frame
+scene_constraints:
+  must_show_product: true
+  photo_realism: photo
+  text_overlay_max_pct: 40
+  safe_zones_locked: true
+examples_to_avoid:
+- Tabloid clickbait aesthetic with red banners and shouting caps
+- Quote that makes unsubstantiated medical claims
+- Cartoon render — must read as editorial photography

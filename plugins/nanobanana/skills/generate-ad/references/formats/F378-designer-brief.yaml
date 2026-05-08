@@ -1,0 +1,36 @@
+format_id: F378
+human_reviewed: true
+mood:
+- scarce
+- urgent
+- credible
+- limited
+hero_options:
+- id: low-stock-counter
+  label: Product with a believable low-stock counter pill and a thin urgency band
+  when_to_use: Hook is curiosity-gap or us-vs-them with a true scarcity claim.
+- id: boxed-quantity-hero
+  label: Product staged with a small visible inventory box behind it (last units visual)
+  when_to_use: Hook is social-proof + scarcity; copy confirms quantity.
+supporting_elements:
+  optional:
+  - low-stock-pill
+  - subtle-urgency-band
+  - inventory-box-prop
+  - warm-spot-light
+  forbidden:
+  - fake-countdown-pressure
+  - shouting-red-burst-frame
+  - neon-explosion
+  - cartoon-3d-cgi-render
+  - gibberish-bottle-label
+  - temu-flash-sale-aesthetic
+scene_constraints:
+  must_show_product: true
+  photo_realism: photo
+  text_overlay_max_pct: 35
+  safe_zones_locked: true
+examples_to_avoid:
+- TEMU/Mercado Livre flash-sale red explosion aesthetic
+- Fake countdown numbers with no operator-confirmed scarcity
+- Cartoon CGI rendering

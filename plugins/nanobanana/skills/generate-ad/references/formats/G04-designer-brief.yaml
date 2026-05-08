@@ -1,0 +1,38 @@
+format_id: G04
+human_reviewed: true
+mood:
+- miniature
+- playful
+- tilt-shift
+- wonder
+hero_options:
+- id: diorama-figure
+  label: Tilt-shift diorama with miniature figures interacting with the (real-scale)
+    product
+  when_to_use: Hook is curiosity-gap, social-proof, or storytelling; copy is narrative.
+- id: miniature-landscape
+  label: Product as a landmark in a tabletop miniature landscape
+  when_to_use: Hook is journey/before-after; the miniature world dramatizes the claim's
+    scale.
+supporting_elements:
+  optional:
+  - tilt-shift-blur
+  - miniature-figures
+  - matte-paint-set
+  - soft-key-light
+  - pastel-set-palette
+  forbidden:
+  - cartoon-3d-cgi-render
+  - claymation-look
+  - stock-toy-photography
+  - gibberish-bottle-label
+  - neon-explosion
+scene_constraints:
+  must_show_product: true
+  photo_realism: photo
+  text_overlay_max_pct: 20
+  safe_zones_locked: true
+examples_to_avoid:
+- CGI 3D render look — must read as real tabletop photography
+- Miniatures so small the product disappears — product must remain dominant
+- Cluttered diorama with too many props

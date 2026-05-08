@@ -1,0 +1,37 @@
+format_id: F366
+human_reviewed: true
+mood:
+- scroll-stopping
+- high-contrast
+- pattern-interrupt
+- bold
+hero_options:
+- id: color-block-clash
+  label: Product against a clashing color-block field that breaks the feed's visual
+    rhythm
+  when_to_use: Hook is curiosity-gap or pattern-interrupt; copy is short.
+- id: off-grid-product
+  label: Product placed deliberately off-axis with strong negative space and a single
+    contrasting accent
+  when_to_use: Hook is curiosity-gap; the asymmetry creates the stop.
+supporting_elements:
+  optional:
+  - high-contrast-color-block
+  - single-accent-shape
+  - thick-typography-band
+  - negative-space
+  forbidden:
+  - beige-Instagram-aesthetic
+  - stock-gradient-blur
+  - cartoon-3d-cgi-render
+  - neon-explosion
+  - gibberish-bottle-label
+scene_constraints:
+  must_show_product: true
+  photo_realism: photo
+  text_overlay_max_pct: 30
+  safe_zones_locked: true
+examples_to_avoid:
+- Soft beige Instagram aesthetic — must clash with the feed
+- Multiple competing accents — pick ONE pattern-break
+- Cartoon CGI — must be photographic

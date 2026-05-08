@@ -1,0 +1,37 @@
+format_id: F426
+human_reviewed: true
+mood:
+- collectible
+- scarce
+- numbered
+- premium
+hero_options:
+- id: numbered-edition-card
+  label: Product with a numbered edition card ('123 / 500') and a wax-style seal
+  when_to_use: Hook is exclusivity / scarcity; copy mentions edition numbering.
+- id: limited-batch-shelf
+  label: Product front-and-center on a shelf showing a small finite batch in soft
+    focus behind
+  when_to_use: Hook is social-proof + scarcity.
+supporting_elements:
+  optional:
+  - numbered-edition-card
+  - wax-seal-prop
+  - small-batch-shelf
+  - spot-light
+  - premium-paper-texture
+  forbidden:
+  - fake-edition-numbering
+  - cartoon-3d-cgi-render
+  - neon-explosion
+  - gibberish-bottle-label
+  - temu-flash-sale-aesthetic
+scene_constraints:
+  must_show_product: true
+  photo_realism: photo
+  text_overlay_max_pct: 30
+  safe_zones_locked: true
+examples_to_avoid:
+- Fake numbering with no real limited run
+- TEMU/Mercado Livre flash-sale aesthetic
+- Cartoon CGI

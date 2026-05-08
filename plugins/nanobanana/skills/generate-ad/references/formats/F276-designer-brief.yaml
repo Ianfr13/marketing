@@ -1,0 +1,38 @@
+format_id: F276
+human_reviewed: true
+mood:
+- clinical
+- trustworthy
+- supplement-hero
+- credible
+hero_options:
+- id: clinical-hero-shot
+  label: Product on neutral clinical set with a soft top-light and rim-light, capsules
+    and label visible
+  when_to_use: Hook is curiosity-gap or social-proof on quality / purity claims.
+- id: ingredient-callout
+  label: Product centered with 3 callout pills pointing to softgel/EPA/DHA details
+  when_to_use: Hook is us-vs-them; copy enumerates concrete ingredient differentiators.
+supporting_elements:
+  optional:
+  - neutral-clinical-set
+  - callout-pills
+  - softgel-capsules-staged
+  - rim-light
+  - anvisa-seal-corner
+  forbidden:
+  - medical-doctor-stock-photo
+  - lab-coat-actor
+  - cartoon-3d-cgi-render
+  - neon-explosion
+  - gibberish-bottle-label
+  - exaggerated-cure-claims
+scene_constraints:
+  must_show_product: true
+  photo_realism: photo
+  text_overlay_max_pct: 30
+  safe_zones_locked: true
+examples_to_avoid:
+- Stock 'doctor recommending' visuals — Brazilian regulation forbids
+- Cartoon CGI render — must read as a real product still
+- Exaggerated cure imagery (heart-pulse-glowing-organ) — keep clinical, not fantastical

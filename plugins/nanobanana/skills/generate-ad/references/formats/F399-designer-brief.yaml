@@ -1,0 +1,36 @@
+format_id: F399
+human_reviewed: true
+mood:
+- brazilian-trust
+- credible
+- social-proof
+- warm
+hero_options:
+- id: reclame-aqui-seal
+  label: Product with a credible Brazilian trust seal (e.g. 'compra garantida') corner
+    band
+  when_to_use: Hook is social-proof; copy quotes a Brazilian trust signal.
+- id: user-testimonial-card
+  label: Product with a Brazilian 55+ user testimonial card and small profile photo
+  when_to_use: Hook is testimonial / social-proof.
+supporting_elements:
+  optional:
+  - trust-seal-band
+  - testimonial-card
+  - small-profile-photo
+  - warm-set-light
+  forbidden:
+  - fake-trust-badges
+  - cartoon-3d-cgi-render
+  - stock-foreign-testimonial
+  - neon-explosion
+  - gibberish-bottle-label
+scene_constraints:
+  must_show_product: true
+  photo_realism: photo
+  text_overlay_max_pct: 40
+  safe_zones_locked: true
+examples_to_avoid:
+- Foreign-stock testimonial photography (must be Brazilian-feeling)
+- Fake trust badges
+- Cartoon CGI

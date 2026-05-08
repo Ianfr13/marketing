@@ -1,0 +1,38 @@
+format_id: F379
+human_reviewed: true
+mood:
+- clean
+- easy-to-process
+- high-fluency
+- trustworthy
+hero_options:
+- id: clean-product-on-white
+  label: Product centered on clean off-white set with a single short claim in highly
+    legible type
+  when_to_use: Hook is curiosity-gap or pattern-interrupt where simplicity itself
+    becomes the differentiator.
+- id: three-icon-row
+  label: Product hero with a row of 3 simple icons + 3 short benefit pills below
+  when_to_use: Hook is us-vs-them or social-proof; copy lists three benefits.
+supporting_elements:
+  optional:
+  - clean-set
+  - soft-shadow
+  - rounded-typography
+  - three-benefit-row
+  - subtle-grid
+  forbidden:
+  - cluttered-stickers
+  - rainbow-gradient
+  - cartoon-3d-cgi-render
+  - neon-explosion
+  - gibberish-bottle-label
+scene_constraints:
+  must_show_product: true
+  photo_realism: photo
+  text_overlay_max_pct: 30
+  safe_zones_locked: true
+examples_to_avoid:
+- Information overload — fluency means LESS, not MORE
+- Decorative serifs that hurt legibility
+- Cartoon render — must read as polished e-commerce photography

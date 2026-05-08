@@ -1,0 +1,40 @@
+format_id: G05
+human_reviewed: true
+mood:
+- explosive
+- ingredient-forward
+- high-energy
+- vivid
+hero_options:
+- id: ingredient-burst
+  label: Product center surrounded by hero ingredients suspended mid-air in a frozen
+    burst
+  when_to_use: Hook is curiosity-gap or social-proof on ingredient quality; copy emphasizes
+    purity or composition.
+- id: split-explosion
+  label: Product half-cut showing a cross-section while ingredients explode outward
+    from it
+  when_to_use: Hook is us-vs-them or before-after on formula; copy compares ingredients
+    vs competitors.
+supporting_elements:
+  optional:
+  - macro-droplets
+  - fish-oil-amber-droplets
+  - frozen-motion-particles
+  - rim-light
+  - color-graded-background
+  forbidden:
+  - chaotic-overlap-of-objects
+  - neon-yellow-explosion
+  - cartoon-3d-cgi-render
+  - gibberish-bottle-label
+  - fake-ingredient-mockups
+scene_constraints:
+  must_show_product: true
+  photo_realism: photo
+  text_overlay_max_pct: 20
+  safe_zones_locked: true
+examples_to_avoid:
+- Cluttered explosion with no focal hierarchy — product must remain dominant
+- Generic stock food spray imagery — ingredients must match the actual formula
+- Cartoon CGI burst effects — must look like a high-speed real photograph

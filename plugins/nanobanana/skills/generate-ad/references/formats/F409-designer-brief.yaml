@@ -1,0 +1,36 @@
+format_id: F409
+human_reviewed: true
+mood:
+- trustworthy
+- reassuring
+- guarantee-led
+- calm
+hero_options:
+- id: guarantee-seal-hero
+  label: Product with a clean guarantee seal (X dias / troca-fácil) at corner
+  when_to_use: Hook is us-vs-them or social-proof; copy emphasizes risk reversal.
+- id: open-box-trust
+  label: Product with an open shipping box and a return-label hint nearby
+  when_to_use: Hook is curiosity-gap or social-proof for first-time buyers worried
+    about return.
+supporting_elements:
+  optional:
+  - guarantee-seal-circular
+  - return-label-prop
+  - open-box-prop
+  - calm-neutral-set
+  forbidden:
+  - over-promise-100-percent-guarantee
+  - cartoon-3d-cgi-render
+  - stock-money-back-clipart
+  - neon-explosion
+  - gibberish-bottle-label
+scene_constraints:
+  must_show_product: true
+  photo_realism: photo
+  text_overlay_max_pct: 30
+  safe_zones_locked: true
+examples_to_avoid:
+- Stock money-back-guarantee clipart seals
+- Over-promise wording — must reflect actual policy
+- Cartoon CGI
