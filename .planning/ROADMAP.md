@@ -468,7 +468,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 5.1 → 6 → 7 �
 | 9.1. Angle→Format routing fix (INSERTED 2026-05-08) | 1/1 | Complete | 2026-05-08 |
 | 9.2. Reference image injection (INSERTED 2026-05-08) | 1/1 | Complete | 2026-05-08 |
 | 9.3. Premium palette pack (INSERTED 2026-05-08) | 1/1 | Complete | 2026-05-08 |
-| 9.4. Format-aware Designer Brief (INSERTED 2026-05-08) | 0/TBD | Not started | - |
+| 9.4. Format-aware Designer Brief (INSERTED 2026-05-08) | 1/4 | Foundation | 2026-05-08 |
 | 9.5. Acceptance smoke re-run (INSERTED 2026-05-08) | 0/TBD | Not started | - |
 
 > Phases 1–4 are pre-existing implementations landed before this roadmap was synthesized.
