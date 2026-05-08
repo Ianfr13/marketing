@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Sequence
 
 import yaml
@@ -293,17 +294,43 @@ def expand_matriz(
     Cells whose ``(hook, placement)`` pair is in ``INCOMPATIBLE_HOOK_PLACEMENT``
     carry ``incompatible=True`` and a populated reason. All other cells carry
     ``incompatible=False`` and ``incompatible_reason=None``.
+
+    Phase 9.1 router integration: when ``formatos_familia`` is the singleton
+    sentinel ``["__router__"]`` (see :data:`format_router.ROUTER_SENTINEL`),
+    each hook's format is derived from
+    :func:`format_router.derive_formatos_per_hook` and the cell receives an
+    extra ``formato_router`` field carrying the uppercase F-id. The
+    ``formato_familia`` field stores the lowercased form to satisfy
+    ``MATRIZ_CELL_ID_RE``. Operator-supplied lists (anything other than the
+    sentinel) preserve legacy override behaviour.
     """
+    # Phase 9.1: optional router-driven derivation.
+    from .format_router import ROUTER_SENTINEL, derive_formatos_per_hook
+
+    formats_dir = (
+        Path(__file__).resolve().parent.parent / "references" / "formats"
+    )
+    use_router = list(formatos_familia) == [ROUTER_SENTINEL]
+    router_map: dict[str, str] = (
+        derive_formatos_per_hook(list(hooks), formats_dir=formats_dir)
+        if use_router else {}
+    )
+
     cells: list[dict[str, Any]] = []
     for persona in personas:
         for hook in hooks:
+            if use_router:
+                resolved_uc = router_map[hook]
+                effective_formatos = [resolved_uc.lower()]
+            else:
+                effective_formatos = list(formatos_familia)
             for framework in frameworks:
-                for formato in formatos_familia:
+                for formato in effective_formatos:
                     for placement in placements:
                         cid = _cell_id(persona, hook, framework, formato, placement)
                         incompat = (hook, placement) in INCOMPATIBLE_HOOK_PLACEMENT
                         reason = _INCOMPAT_REASONS.get((hook, placement)) if incompat else None
-                        cells.append({
+                        cell = {
                             "id": cid,
                             "persona": persona,
                             "hook": hook,
@@ -312,7 +339,10 @@ def expand_matriz(
                             "placement": placement,
                             "incompatible": incompat,
                             "incompatible_reason": reason,
-                        })
+                        }
+                        if use_router:
+                            cell["formato_router"] = router_map[hook]
+                        cells.append(cell)
     return cells
 
 
