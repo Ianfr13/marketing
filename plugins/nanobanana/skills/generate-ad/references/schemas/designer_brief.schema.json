@@ -109,6 +109,11 @@
       "type": "array",
       "items": { "type": "string", "minLength": 1 },
       "description": "Anti-pattern descriptions (e.g. 'mercado-livre aesthetic', 'temu-flash-sale-explosion')."
+    },
+    "source_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{16,64}$",
+      "description": "Phase 9.4-02 idempotency: sha256 (or shortened hex) of source format .md + schema version when this brief was generated. Skip regeneration if matches current source — saves Claude SDK calls in batch reruns."
     }
   }
 }
