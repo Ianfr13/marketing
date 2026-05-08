@@ -93,7 +93,7 @@ def test_run_tasks_retries_on_provider_failure(tmp_path: Path):
     class FlakyProvider:
         def __init__(self):
             self.calls = 0
-        def generate(self, *, prompt, aspect_ratio, output):
+        def generate(self, *, prompt, aspect_ratio, output, reference_images=None):
             self.calls += 1
             from lib.image_provider import MockImageProvider, GenerationResult
             if self.calls == 1:
@@ -121,7 +121,7 @@ def test_run_tasks_marks_failed_after_max_retries_exceeded(tmp_path: Path):
     }
 
     class AlwaysFailsProvider:
-        def generate(self, *, prompt, aspect_ratio, output):
+        def generate(self, *, prompt, aspect_ratio, output, reference_images=None):
             raise RuntimeError("permanent")
 
     summary = run_tasks(workspace=ws, provider=AlwaysFailsProvider(), config=config,
@@ -146,7 +146,7 @@ def test_run_tasks_stops_on_circuit_breaker_open(tmp_path: Path):
     }
 
     class AlwaysFailsProvider:
-        def generate(self, *, prompt, aspect_ratio, output):
+        def generate(self, *, prompt, aspect_ratio, output, reference_images=None):
             raise RuntimeError("boom")
 
     # First invocation: 1 failure → breaker opens → second task aborted
@@ -242,7 +242,7 @@ def test_run_tasks_breaker_mid_retry_leaves_task_pending(tmp_path: Path):
     }
 
     class FailsAlwaysProvider:
-        def generate(self, *, prompt, aspect_ratio, output):
+        def generate(self, *, prompt, aspect_ratio, output, reference_images=None):
             raise RuntimeError("transient fail")
 
     summary = run_tasks(workspace=ws, provider=FailsAlwaysProvider(), config=config,
@@ -451,7 +451,7 @@ def test_run_tasks_breaker_preserves_provider_error_message(tmp_path: Path, caps
     }
 
     class FailsAlwaysProvider:
-        def generate(self, *, prompt, aspect_ratio, output):
+        def generate(self, *, prompt, aspect_ratio, output, reference_images=None):
             raise RuntimeError("API down: borked widgets")
 
     run_tasks(workspace=ws, provider=FailsAlwaysProvider(), config=config,

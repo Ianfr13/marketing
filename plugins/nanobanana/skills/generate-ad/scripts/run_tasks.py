@@ -99,6 +99,31 @@ def _load_prompt(workspace: Path, criativo_id: str) -> str:
     return p.read_text(encoding="utf-8")
 
 
+def _load_reference_images(workspace: Path, criativo_id: str) -> list[Path]:
+    """Read prompts/<criativo_id>.refs.json sidecar, return absolute Paths.
+
+    Phase 9.2 (Plan 09.2-01): the sidecar is always written by build_prompts;
+    a missing sidecar means an older workspace produced before 9.2 — return
+    empty list for back-compat. Malformed JSON or non-list payload is fatal
+    so silent drift can't occur.
+    """
+    import json as _json
+
+    assert_valid_criativo_id(criativo_id)
+    prompts_dir = (workspace / "prompts").resolve()
+    p = (prompts_dir / f"{criativo_id}.refs.json").resolve()
+    assert_contained(p, prompts_dir, f"refs sidecar for {criativo_id!r}")
+    if not p.exists():
+        return []
+    payload = _json.loads(p.read_text(encoding="utf-8"))
+    if not isinstance(payload, dict):
+        raise ValueError(f"refs sidecar {p}: payload not a mapping")
+    refs = payload.get("reference_images", [])
+    if not isinstance(refs, list):
+        raise ValueError(f"refs sidecar {p}: reference_images not a list")
+    return [Path(r) for r in refs]
+
+
 def _output_path(workspace: Path, criativo_id: str) -> Path:
     """Resolve output PNG path with traversal guard.
 
@@ -271,6 +296,16 @@ def _run_tasks_locked(*, workspace: Path, provider: ImageProvider,
             last_provider_err: str | None = None
             breaker_caused_exit = False
             prompt = _load_prompt(workspace, t.criativo_id)
+            # Phase 9.2: load reference images sidecar (empty list if absent).
+            try:
+                ref_images = _load_reference_images(workspace, t.criativo_id)
+            except (ValueError, OSError) as e:
+                tasks[i] = Task(kind=t.kind, criativo_id=t.criativo_id,
+                                status=TaskStatus.FAILED,
+                                error=f"refs sidecar invalid: {e}")
+                failed += 1
+                atomic_write_text(tasks_path, write_tasks_md(tasks))
+                continue
             criativo = criativo_by_id.get(t.criativo_id)
             if criativo is None:
                 tasks[i] = Task(kind=t.kind, criativo_id=t.criativo_id,
@@ -284,7 +319,10 @@ def _run_tasks_locked(*, workspace: Path, provider: ImageProvider,
                 attempts += 1
                 try:
                     with guard.rate_limit_sync(provider_name):
-                        result = provider.generate(prompt=prompt, aspect_ratio=ar, output=out_path)
+                        result = provider.generate(
+                            prompt=prompt, aspect_ratio=ar, output=out_path,
+                            reference_images=ref_images,
+                        )
                     guard.charge(provider=provider_name, amount_usd=result.cost_usd,
                                  phase="phase_5_generate", trace_id=None)
                     tasks[i] = Task(kind=t.kind, criativo_id=t.criativo_id, status=TaskStatus.DONE)

@@ -17,8 +17,10 @@ dict iteration order is insertion-stable on Python 3.7+.
 from __future__ import annotations
 
 import re
+from pathlib import Path
 from typing import Any
 
+from .conventions import assert_valid_relative_path
 from .format_loader import Format
 
 
@@ -338,3 +340,106 @@ def build_prompt(
     _validate_no_raw_placeholders(prompt)
 
     return prompt
+
+
+# ---------------------------------------------------------------------------
+# Phase 9.2 — reference image injection (Plan 09.2-01)
+# ---------------------------------------------------------------------------
+
+# Allowed extensions for reference images (Nano Banana Pro accepts these).
+_REFERENCE_IMAGE_EXTS: frozenset[str] = frozenset({".png", ".jpg", ".jpeg", ".webp"})
+
+# Nano Banana Pro caps simultaneous reference-image inputs at 4.
+_REFERENCE_IMAGE_MAX: int = 4
+
+
+def extract_reference_images(
+    briefing: dict[str, Any],
+    *,
+    project_root: Path,
+    ws: Path | None = None,
+    trace_id: str | None = None,
+) -> list[Path]:
+    """Resolve briefing.produto.foto[s]_referencia into absolute Path objects.
+
+    Contract:
+    - ``foto_referencia`` (str) is shorthand for one-element ``fotos_referencia``.
+    - Both keys present simultaneously → :class:`PromptBuildError`.
+    - Each path passes :func:`lib.conventions.assert_valid_relative_path`
+      (D-040 traversal protection).
+    - Extension must be one of png/jpg/jpeg/webp (case-insensitive).
+    - File must exist on disk under ``project_root``.
+    - Max 4 entries (Nano Banana Pro cap).
+    - When ``ws`` is supplied, emits one ``reference_images_extracted``
+      audit-event on the ``foundation`` log channel with ``{count, paths}``.
+
+    Returns: list of resolved absolute Path objects (order-preserving). Empty
+    list when no reference fields are present — back-compat default.
+    """
+    produto = briefing.get("produto") or {}
+    if not isinstance(produto, dict):
+        return []
+
+    singular = produto.get("foto_referencia")
+    plural = produto.get("fotos_referencia")
+
+    if singular is not None and plural is not None:
+        raise PromptBuildError(
+            "produto.foto_referencia and produto.fotos_referencia cannot coexist"
+        )
+
+    raw_paths: list[str]
+    if singular is not None:
+        if not isinstance(singular, str):
+            raise PromptBuildError(
+                f"produto.foto_referencia must be a string, got {type(singular).__name__}"
+            )
+        raw_paths = [singular]
+    elif plural is not None:
+        if not isinstance(plural, list) or not all(isinstance(p, str) for p in plural):
+            raise PromptBuildError(
+                "produto.fotos_referencia must be a list of strings"
+            )
+        raw_paths = list(plural)
+    else:
+        return []
+
+    if len(raw_paths) > _REFERENCE_IMAGE_MAX:
+        raise PromptBuildError(
+            f"reference image cap: max {_REFERENCE_IMAGE_MAX} entries, "
+            f"got {len(raw_paths)}"
+        )
+
+    resolved: list[Path] = []
+    for rel in raw_paths:
+        # D-040 path traversal guard. Raises ConventionViolation on absolute /
+        # parent-traversing paths.
+        assert_valid_relative_path(rel)
+
+        ext = Path(rel).suffix.lower()
+        if ext not in _REFERENCE_IMAGE_EXTS:
+            raise PromptBuildError(
+                f"reference image {rel!r}: extension {ext!r} not in "
+                f"{sorted(_REFERENCE_IMAGE_EXTS)}"
+            )
+
+        abs_path = (project_root / rel).resolve()
+        if not abs_path.exists():
+            raise PromptBuildError(
+                f"reference image {rel!r}: not found on disk at {abs_path}"
+            )
+        resolved.append(abs_path)
+
+    if ws is not None:
+        from .logger import log_event
+
+        log_event(
+            ws,
+            phase="foundation",
+            event="reference_images_extracted",
+            trace_id=trace_id,
+            count=len(resolved),
+            paths=[str(p) for p in resolved],
+        )
+
+    return resolved

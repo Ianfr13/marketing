@@ -26,7 +26,11 @@ if str(SKILL_DIR) not in sys.path:
 
 from lib.atomic import atomic_write_text
 from lib.format_loader import load_format
-from lib.prompt_builder import build_prompt, PromptBuildError
+from lib.prompt_builder import (
+    PromptBuildError,
+    build_prompt,
+    extract_reference_images,
+)
 # Phase 8.3 closure: trace_id propagation via lib.trace_id.resolve_default — WIRING_GAP-7.
 from lib.trace_id import resolve_default
 from lib.validation import (
@@ -183,6 +187,30 @@ def main() -> int:
             print(f"[error] {e}", file=sys.stderr)
             return 2
         atomic_write_text(out_path, text)
+
+        # Phase 9.2: refs sidecar — always write, empty list when no refs.
+        # project_root is the workspace itself (briefing.json paths are
+        # relative to where the briefing lives).
+        try:
+            refs = extract_reference_images(
+                briefing_dict, project_root=args.workspace
+            )
+        except PromptBuildError as e:
+            print(f"[error] criativo {cid!r}: {e}", file=sys.stderr)
+            return 2
+        refs_payload = {
+            "criativo_id": cid,
+            "reference_images": [str(p) for p in refs],
+        }
+        refs_path = (out_dir / f"{cid}.refs.json").resolve()
+        try:
+            _assert_contained(refs_path, out_dir.resolve(),
+                              f"refs sidecar for {cid!r}")
+        except ValueError as e:
+            print(f"[error] {e}", file=sys.stderr)
+            return 2
+        atomic_write_text(refs_path, json.dumps(refs_payload, indent=2) + "\n")
+
         written += 1
 
     print(f"[build_prompts] wrote {written} prompt(s) to {out_dir}")

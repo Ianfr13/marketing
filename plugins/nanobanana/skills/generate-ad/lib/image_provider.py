@@ -30,7 +30,14 @@ class GenerationResult:
 
 
 class ImageProvider(Protocol):
-    def generate(self, *, prompt: str, aspect_ratio: str, output: Path) -> GenerationResult: ...
+    def generate(
+        self,
+        *,
+        prompt: str,
+        aspect_ratio: str,
+        output: Path,
+        reference_images: list[Path] | None = None,
+    ) -> GenerationResult: ...
 
 
 def _write_minimal_png(path: Path) -> None:
@@ -57,9 +64,19 @@ class MockImageProvider:
         self.cost_per_call = cost_per_call
         self.fail_next = fail_next
         self.call_count = 0
+        # Phase 9.2: record reference_images per call for test introspection.
+        self.last_refs: list[Path] = []
 
-    def generate(self, *, prompt: str, aspect_ratio: str, output: Path) -> GenerationResult:
+    def generate(
+        self,
+        *,
+        prompt: str,
+        aspect_ratio: str,
+        output: Path,
+        reference_images: list[Path] | None = None,
+    ) -> GenerationResult:
         self.call_count += 1
+        self.last_refs = list(reference_images) if reference_images else []
         if self.fail_next:
             self.fail_next = False
             raise RuntimeError("simulated provider failure")
@@ -83,7 +100,14 @@ class NanoBananaProvider:
         self.env_file = env_file
         self.temperature = temperature
 
-    def generate(self, *, prompt: str, aspect_ratio: str, output: Path) -> GenerationResult:
+    def generate(
+        self,
+        *,
+        prompt: str,
+        aspect_ratio: str,
+        output: Path,
+        reference_images: list[Path] | None = None,
+    ) -> GenerationResult:
         import time as _t
         t0 = _t.monotonic()
         cmd = [
@@ -93,6 +117,11 @@ class NanoBananaProvider:
             "--output", str(output),
             "--temperature", str(self.temperature),
         ]
+        # Phase 9.2: thread one --reference-image flag per supplied path so
+        # generate.py can attach them to the SDK image_input contract.
+        if reference_images:
+            for ref in reference_images:
+                cmd += ["--reference-image", str(ref)]
         if self.env_file:
             cmd += ["--env-file", self.env_file]
         res = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
