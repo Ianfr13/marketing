@@ -1,0 +1,55 @@
+# Phase 9.3 (Plan 09.3-01) — named palette packs.
+#
+# Two packs ship: 'urgency' (current production aesthetic — high-saturation
+# blue + amber CTA) and 'premium' (azul-noite + dourado champanhe + creme
+# off-white) for the 55+ premium-supplement positioning.
+#
+# Each role pair below MUST satisfy WCAG 2.1 AAA (contrast ≥ 7.0) on the
+# critical readability surfaces:
+#   - TEXT_PRIMARY vs BG_PRIMARY  (headline)
+#   - CTA_TEXT     vs CTA_BG      (CTA button)
+#   - BADGE_TEXT   vs BADGE_BG    (badge)
+# Enforced by tests/test_palettes_aaa.py.
+#
+# Selection precedence (lib.palette_selector):
+#   design_lock.color_lock > format.frontmatter.tone > hook heuristic > default
+
+palettes:
+  urgency:
+    BG_PRIMARY:      "#1E3A8A"   # navy
+    BG_SECONDARY:    "#3B82F6"   # bright blue
+    ACCENT:          "#F59E0B"   # amber
+    HIGHLIGHT_BURST: "#FFD60A"   # neon yellow
+    CTA_BG:          "#F59E0B"   # amber (AAA with black text)
+    CTA_TEXT:        "#000000"   # 9.78 vs amber
+    TEXT_PRIMARY:    "#FFFFFF"   # 10.36 vs navy
+    TEXT_SECONDARY:  "#F3F4F6"
+    TEXT_MUTED:      "#9CA3AF"
+    BADGE_BG:        "#FFD60A"   # neon yellow
+    BADGE_TEXT:      "#000000"   # 14.88 vs neon-yellow
+    BORDER:          "#1E3A8A"
+  premium:
+    BG_PRIMARY:      "#0F1B3D"   # azul-noite profundo
+    BG_SECONDARY:    "#1E3A8A"   # gradiente sutil
+    ACCENT:          "#C9A86A"   # dourado champanhe
+    HIGHLIGHT_BURST: "#D4B872"   # champanhe claro
+    CTA_BG:          "#C9A86A"   # champanhe
+    CTA_TEXT:        "#0F1B3D"   # 7.47 vs champanhe
+    TEXT_PRIMARY:    "#F5F1E8"   # creme off-white, 14.97 vs azul-noite
+    TEXT_SECONDARY:  "#D8D2C4"
+    TEXT_MUTED:      "#8B8478"
+    BADGE_BG:        "#C9A86A"
+    BADGE_TEXT:      "#0F1B3D"   # 7.47 vs champanhe
+    BORDER:          "#C9A86A"
+
+default_palette: urgency
+
+hook_to_palette:
+  pas:                 urgency
+  curiosity-gap:       urgency
+  curiosity-question:  urgency
+  us-vs-them:          urgency
+  comparison:          urgency
+  social-proof:        premium
+  testimonial:         premium
+  before-after:        premium
