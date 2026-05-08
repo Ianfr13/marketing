@@ -206,6 +206,15 @@ def mock_design_yaml(
                 "requires_disclaimer": False,
             },
             "confianca": "high",
+            "visual_concept": {
+                "hero_id": "default-hero",
+                "scene_description": (
+                    "Premium Douravita centro do frame com soft editorial light, "
+                    "drop shadow sutil 45 graus, fundo off-white limpo."
+                ),
+                "supporting_elements_used": [],
+                "avoided": [],
+            },
         },
         "diagnostico": {
             "paleta_consumida": list(cl.values()),

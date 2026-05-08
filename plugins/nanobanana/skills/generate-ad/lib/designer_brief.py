@@ -112,3 +112,105 @@ def load_designer_brief(
 def has_designer_brief(format_id: str, *, formats_dir: Path) -> bool:
     """Cheap existence check — does NOT validate. For caller branching."""
     return _brief_path(format_id, formats_dir=formats_dir).exists()
+
+
+# ---------------------------------------------------------------------------
+# Phase 9.4 (Plan 09.4-04) — brief → agent-prompt injection helper
+# ---------------------------------------------------------------------------
+
+
+def inject_brief_into_prompt(brief: dict[str, Any] | None) -> str:
+    """Render a markdown block describing the format brief for the design-writer
+    agent's prompt. The orchestrator splices this into the agent's system prompt
+    before generation so the agent can choose a hero_id from hero_options[].id
+    that matches the cell's hook + headline, then emit a specific
+    scene_description grounded in the brief's mood + supporting_elements.
+
+    Returns a non-empty string even when brief is None — operators can splice
+    unconditionally without branching.
+    """
+    if brief is None:
+        return (
+            "## Format Designer Brief\n"
+            "\n"
+            "_no designer brief available for this format_ — fall back to format\n"
+            "frontmatter `default_hero` (or generic photographic principles when\n"
+            "default_hero is also absent).\n"
+            "\n"
+            "Even without a brief you MUST emit a `visual_concept` object with\n"
+            "fields `hero_id` (kebab-snake), `scene_description` (1-3 sentences,\n"
+            "30-1000 chars), `supporting_elements_used` (list), `avoided` (list).\n"
+        )
+
+    lines: list[str] = ["## Format Designer Brief", ""]
+    fid = brief.get("format_id", "?")
+    lines.append(f"Format ID: **{fid}**")
+    lines.append("")
+
+    mood = brief.get("mood") or []
+    if mood:
+        lines.append("**Mood:** " + ", ".join(str(m) for m in mood))
+        lines.append("")
+
+    lines.append("### hero_options")
+    lines.append("")
+    lines.append("Pick `visual_concept.hero_id` from one of these `id`s based on")
+    lines.append("the cell's hook + headline (use `when_to_use` as guidance):")
+    lines.append("")
+    for h in brief.get("hero_options") or []:
+        lines.append(f"- **`{h.get('id', '?')}`** — {h.get('label', '')}")
+        lines.append(f"  - when_to_use: {h.get('when_to_use', '')}")
+    lines.append("")
+
+    se = brief.get("supporting_elements") or {}
+    optional = se.get("optional") or []
+    forbidden = se.get("forbidden") or []
+    lines.append("### supporting_elements (optional)")
+    lines.append("")
+    lines.append("Use a subset of these in `supporting_elements_used`:")
+    for o in optional:
+        lines.append(f"- {o}")
+    lines.append("")
+    lines.append("### supporting_elements (forbidden)")
+    lines.append("")
+    lines.append("These MUST stay out of the scene. Confirm absence in `avoided`:")
+    for f in forbidden:
+        lines.append(f"- {f}")
+    lines.append("")
+
+    sc = brief.get("scene_constraints") or {}
+    lines.append("### scene_constraints")
+    lines.append("")
+    lines.append(f"- must_show_product: {sc.get('must_show_product')}")
+    lines.append(f"- photo_realism: {sc.get('photo_realism')}")
+    lines.append(f"- text_overlay_max_pct: {sc.get('text_overlay_max_pct')}")
+    lines.append(f"- safe_zones_locked: {sc.get('safe_zones_locked')}")
+    lines.append("")
+
+    examples = brief.get("examples_to_avoid") or []
+    if examples:
+        lines.append("### examples_to_avoid (cookie-cutter scenes)")
+        lines.append("")
+        for e in examples:
+            lines.append(f"- {e}")
+        lines.append("")
+
+    lines.append("### Emission contract — MANDATORY")
+    lines.append("")
+    lines.append(
+        "You MUST emit a `visual_concept` object inside `design` with:"
+    )
+    lines.append(
+        "- `hero_id` — exactly one of the `id`s above (kebab-snake)"
+    )
+    lines.append(
+        "- `scene_description` — 1-3 specific sentences (30-1000 chars)"
+        " rendering the chosen hero for THIS particular cell"
+    )
+    lines.append(
+        "- `supporting_elements_used` — subset of optional you actually used"
+    )
+    lines.append(
+        "- `avoided` — subset of forbidden you confirmed you kept out"
+    )
+    return "\n".join(lines)

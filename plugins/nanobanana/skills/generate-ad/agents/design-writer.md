@@ -114,6 +114,57 @@ com claim científico:
 - Se evidência tipo `autoridade`: prefira composição com slot para nome/credencial
 - Se headline NÃO cita número: ignore mecanismo_unico, foque no hook
 
+### §0.7 Format Designer Brief Injection (Plan 09.4-04)
+
+Antes de gerar, o orquestrador carrega
+`references/formats/<FORMAT_ID>-designer-brief.yaml` (quando existe) e injeta
+seu conteúdo neste prompt como uma seção `## Format Designer Brief`. Quando
+presente, ela fornece:
+
+- `hero_options[]` — N opções de cena distintas pra esse formato, cada uma com
+  `id` (kebab-snake), `label` legível, e `when_to_use` (guidance: para quais
+  hooks/headlines essa cena cabe melhor)
+- `supporting_elements.optional[]` — props que VOCÊ PODE usar
+- `supporting_elements.forbidden[]` — props que VOCÊ NÃO PODE usar (regras de
+  marca Douravita ou anti-patterns observados em runs anteriores)
+- `scene_constraints` — `must_show_product`, `photo_realism`,
+  `text_overlay_max_pct`, `safe_zones_locked`
+- `examples_to_avoid[]` — cenas clichê que renders anteriores defaultaram
+
+**Sua obrigação (mandatory, required, obrigatório):**
+
+Você DEVE emitir, dentro de `design`, um objeto `visual_concept` com 4 campos:
+
+- **`hero_id`** — exatamente um dos `hero_options[].id` do brief (kebab-snake;
+  pattern `^[a-z][a-z0-9_-]*$`). Escolha matching o `when_to_use` ao hook +
+  headline DA célula que está processando. Não invente `hero_id` que não exista
+  no brief.
+- **`scene_description`** — 1-3 sentenças específicas (30-1000 chars) renderizando
+  o `hero_id` escolhido para ESSA célula. NÃO genérico ("photorealistic hero shot
+  of premium suplemento"). Use vocabulário concreto: posição, iluminação, props
+  do `supporting_elements.optional`, mood. O texto vai substituir o placeholder
+  `{HERO_SCENE}` no template do formato.
+- **`supporting_elements_used`** — array de strings, subset de
+  `supporting_elements.optional` que você de fato usou na cena.
+- **`avoided`** — array de strings, subset de `supporting_elements.forbidden`
+  que você confirmou ter mantido fora da cena.
+
+**Quando o brief NÃO existe** (formato sem `*-designer-brief.yaml` companion):
+
+Você ainda DEVE emitir `visual_concept` (campo obrigatório no schema). Use:
+
+- `hero_id`: `"default-hero"` (fallback; orquestrador entende como modo legacy)
+- `scene_description`: derive do `default_hero` no frontmatter do `<FORMAT_ID>.md`
+  ou, na ausência dele, descreva uma hero shot fotográfica padrão para o
+  produto + categoria
+- `supporting_elements_used` e `avoided`: arrays vazios (sem brief, sem subset)
+
+**Por que isso existe:** Phase 9 entregou 20 PNGs visualmente idênticos
+(F121×20) porque o template hardcodava "photorealistic hero shot of premium
+suplemento" — design-writer só pintava paleta/typography, hero scene era
+sempre a mesma cena. `visual_concept` força uma cena específica por célula,
+transformando o agent em diretor visual real (não só pintor de cores).
+
 ### §0.6 Mapa de recursos (consulte sob demanda)
 
 Você tem acesso a Read sobre os arquivos abaixo. NÃO carregue tudo — leia apenas o que for relevante

@@ -103,6 +103,15 @@ def _valid_design_block() -> dict:
         },
         "flags": {},
         "confianca": "high",
+        "visual_concept": {
+            "hero_id": "default-hero",
+            "scene_description": (
+                "Premium Douravita centered with soft editorial light, "
+                "subtle drop shadow at 45 degrees, off-white surface."
+            ),
+            "supporting_elements_used": [],
+            "avoided": [],
+        },
     }
 
 
