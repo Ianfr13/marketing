@@ -92,3 +92,23 @@ def test_color_vars_back_compat_no_hook_kwarg() -> None:
     fmt = _fake_format(defaults={"BG_PRIMARY": "#111111", "TEXT_PRIMARY": "#FFFFFF"})
     cols = _build_color_vars(design_entry={}, fmt=fmt)
     assert cols["BG_PRIMARY"] == "#111111"
+
+
+def test_color_vars_unknown_hook_falls_through_to_default_palette() -> None:
+    """Unknown hook still picks the default (urgency) palette."""
+    from lib.prompt_builder import _build_color_vars
+
+    fmt = _fake_format()
+    urgency = get_palette_colors("urgency")
+    cols = _build_color_vars(design_entry={}, fmt=fmt, hook="zzz-unknown")
+    assert cols["BG_PRIMARY"] == urgency["BG_PRIMARY"]
+
+
+def test_color_vars_premium_accent_appears_in_resolved_map() -> None:
+    """Smoke — premium hex (#C9A86A) flows through to ACCENT slot."""
+    from lib.prompt_builder import _build_color_vars
+
+    fmt = _fake_format(tone="premium")
+    cols = _build_color_vars(design_entry={}, fmt=fmt, hook="testimonial")
+    assert cols["ACCENT"] == "#C9A86A"
+    assert cols["BG_PRIMARY"] == "#0F1B3D"

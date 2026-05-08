@@ -116,12 +116,20 @@ def _build_color_vars(
     *,
     design_entry: dict[str, Any],
     fmt: Format,
+    hook: str | None = None,
 ) -> dict[str, str]:
-    """Map design_lock + fmt.template_color_defaults into 12 semantic color placeholders.
+    """Map design_lock + palette + fmt.template_color_defaults into 12 semantic color placeholders.
 
-    Precedence per role (locked in 08.8-CONTEXT.md):
-      design_lock (operator/agent) > fmt.template_color_defaults (format author)
-      > universal default (only BADGE_TEXT, SHADOW have one).
+    Precedence per role (Phase 9.3 cascade extending 08.8-CONTEXT.md):
+      1. design_lock.color_lock (operator/agent override)
+      2. named palette via format.frontmatter.tone
+      3. named palette via hook heuristic (Phase 9.3)
+      4. fmt.template_color_defaults (format author / Phase 8.8 inline)
+      5. universal default (only BADGE_TEXT, SHADOW have one)
+
+    The ``hook`` kwarg is OPTIONAL: callers (legacy build_prompt path) that
+    don't supply a hook get exact Phase 8.8 behavior — design_lock > inline
+    defaults — preserving back-compat for every existing format.
 
     Roles whose source value is empty/missing at every level are returned as
     empty strings — the post-render guard in build_prompt() catches them
@@ -134,6 +142,29 @@ def _build_color_vars(
     cl_raw = design_entry.get("color_lock") or {}
     cl: dict[str, str] = cl_raw if isinstance(cl_raw, dict) else {}
 
+    # Phase 9.3: layer named palette between design_lock and inline defaults.
+    # Only consulted when tone or hook produces a resolvable name AND the
+    # caller passed a hook (back-compat: hook=None and no tone → skip).
+    palette: dict[str, str] = {}
+    tone = (fmt.frontmatter or {}).get("tone")
+    if tone is not None or hook is not None:
+        from .palette_selector import (
+            get_palette_colors,
+            load_palettes,
+            select_palette,
+        )
+
+        try:
+            available = load_palettes()
+            palette_name = select_palette(
+                hook=hook, tone=tone, palettes=available
+            )
+            palette = get_palette_colors(palette_name, palettes=available)
+        except (FileNotFoundError, KeyError, ValueError):
+            # Drift / missing yaml — fall through to inline defaults so an
+            # unrelated palette outage never breaks render of stable formats.
+            palette = {}
+
     defaults = fmt.template_color_defaults or {}
 
     def pick(*sources: str) -> str:
@@ -143,20 +174,49 @@ def _build_color_vars(
                 return v
         return ""
 
-    bg_primary    = pick(cl.get("fundo", ""), defaults.get("BG_PRIMARY", ""))
+    # Phase 9.3: palette layer sits between design_lock (cl) and inline
+    # template_color_defaults. When palette is empty (no hook + no tone),
+    # behavior collapses to Phase 8.8 cascade — full back-compat.
+    bg_primary    = pick(cl.get("fundo", ""),
+                         palette.get("BG_PRIMARY", ""),
+                         defaults.get("BG_PRIMARY", ""))
     # BG_SECONDARY precedence (user-prompt canonical): design_lock.fundo_secundario
-    # > template_color_defaults.BG_SECONDARY > bg_primary (gradient endpoint = same color).
-    bg_secondary  = pick(cl.get("fundo_secundario", ""), defaults.get("BG_SECONDARY", ""), bg_primary)
-    text_primary  = pick(cl.get("texto_principal", ""), defaults.get("TEXT_PRIMARY", ""))
-    text_muted    = pick(cl.get("texto_secundario", ""), defaults.get("TEXT_MUTED", ""))
-    cta_bg        = pick(cl.get("cta_bg", ""), defaults.get("CTA_BG", ""))
-    cta_text      = pick(cl.get("cta_text", ""), defaults.get("CTA_TEXT", ""))
-    accent        = pick(cl.get("headline_destaque", ""), cta_bg, defaults.get("ACCENT", ""))
-    border        = pick(cl.get("divisor", ""), defaults.get("BORDER", ""))
-    badge_bg      = pick(cl.get("alert_color", ""), accent, defaults.get("BADGE_BG", ""))
-    badge_text    = pick(cl.get("badge_text", ""), defaults.get("BADGE_TEXT", ""), _BADGE_TEXT_DEFAULT)
+    # > palette > template_color_defaults.BG_SECONDARY > bg_primary.
+    bg_secondary  = pick(cl.get("fundo_secundario", ""),
+                         palette.get("BG_SECONDARY", ""),
+                         defaults.get("BG_SECONDARY", ""),
+                         bg_primary)
+    text_primary  = pick(cl.get("texto_principal", ""),
+                         palette.get("TEXT_PRIMARY", ""),
+                         defaults.get("TEXT_PRIMARY", ""))
+    text_muted    = pick(cl.get("texto_secundario", ""),
+                         palette.get("TEXT_MUTED", ""),
+                         defaults.get("TEXT_MUTED", ""))
+    cta_bg        = pick(cl.get("cta_bg", ""),
+                         palette.get("CTA_BG", ""),
+                         defaults.get("CTA_BG", ""))
+    cta_text      = pick(cl.get("cta_text", ""),
+                         palette.get("CTA_TEXT", ""),
+                         defaults.get("CTA_TEXT", ""))
+    accent        = pick(cl.get("headline_destaque", ""),
+                         palette.get("ACCENT", ""),
+                         cta_bg,
+                         defaults.get("ACCENT", ""))
+    border        = pick(cl.get("divisor", ""),
+                         palette.get("BORDER", ""),
+                         defaults.get("BORDER", ""))
+    badge_bg      = pick(cl.get("alert_color", ""),
+                         palette.get("BADGE_BG", ""),
+                         accent,
+                         defaults.get("BADGE_BG", ""))
+    badge_text    = pick(cl.get("badge_text", ""),
+                         palette.get("BADGE_TEXT", ""),
+                         defaults.get("BADGE_TEXT", ""),
+                         _BADGE_TEXT_DEFAULT)
     shadow        = pick(defaults.get("SHADOW", ""), _SHADOW_DEFAULT)
-    highlight     = pick(defaults.get("HIGHLIGHT_BURST", ""), accent)
+    highlight     = pick(palette.get("HIGHLIGHT_BURST", ""),
+                         defaults.get("HIGHLIGHT_BURST", ""),
+                         accent)
 
     return {
         "BG_PRIMARY":      bg_primary,
@@ -298,7 +358,11 @@ def build_prompt(
     # F121-style templates), the copy/briefing-derived value wins to preserve
     # Phase 8.7-02 back-compat. Plan 08.8-01 SUMMARY documents this collision
     # and chose the "sensible fallback" merge order (canonical vars > color).
-    color_vars = _build_color_vars(design_entry=design_entry, fmt=fmt)
+    # Phase 9.3: extract hook from copy_entry (set by upstream copy/iniciar
+    # pipeline). When absent, palette resolution is bypassed → Phase 8.8
+    # cascade preserved.
+    hook = copy_entry.get("hook") if isinstance(copy_entry, dict) else None
+    color_vars = _build_color_vars(design_entry=design_entry, fmt=fmt, hook=hook)
     vars_dict = {**color_vars, **vars_dict}
 
     # Pre-flight: catch required-but-empty vars BEFORE format_map renders an
