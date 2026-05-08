@@ -1,0 +1,16 @@
+{
+  "per_provider": {
+    "nano-banana-pro": {
+      "target": "1.50",
+      "hard_cap": "1.50"
+    }
+  },
+  "concorrencia_externa": {
+    "nano-banana-pro": 1
+  },
+  "circuit_breaker": {
+    "failures": 5,
+    "window_sec": 120,
+    "open_for_sec": 60
+  }
+}

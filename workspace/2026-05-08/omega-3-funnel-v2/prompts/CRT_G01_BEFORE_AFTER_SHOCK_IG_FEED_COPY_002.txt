@@ -1,0 +1,49 @@
+mid-aged Brazilian woman (58) at her kitchen counter holding the Douravita ômega-3 bottle in mid-action of opening the cap, warm morning light from the window, a glass of water and an open recipe book on the counter — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic.
+
+FORMAT: G01 — Monochromatic World
+ASPECT_RATIO: 4:5 (1080x1350)
+
+You are a world-class advertising art director and commercial photographer creating a bold, conceptual Monochromatic World advertisement for Douravita. This is a high-budget editorial campaign shoot with full set design, wardrobe styling, and art direction — NOT a generic product shot.
+
+THE CONCEPT: we have built an entire monochromatic universe drenched in saturated navy (#1E3A8A). The set, the backdrop, the props, n/a, the lighting gel — everything exists in this single navy world. The ONLY visual contrast in the entire frame comes from (a) the product packaging itself, and (b) the white headline text. No other bright colors are allowed to intrude.
+
+COMPOSITION (4:5):
+- Seamless navy cyclorama backdrop, no visible horizon line, smooth gradient from slightly darker navy at edges to slightly lighter navy at center
+- Center-lower third: mid-aged Brazilian woman (58) at her kitchen counter holding the Douravita ômega-3 bottle in mid-action of opening the cap, warm morning light from the window, a glass of water and an open recipe book on the counter — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic
+- no human model — product-only composition
+- Geometric set pieces in the same saturated navy: matte navy paper backdrop, single thin gold accent line (matte finish, varied textures but identical hue)
+- Top 15% of frame: headline "PAREI DE TOMAR ÔMEGA. VOLTEI A SENTIR TUDO DE NOVO." in large bold white sans-serif (Helvetica Neue Black / Futura Bold style), centered, 10% of image height, tracking tight, zero shadow, pure flat #FFFFFF — this is the FIRST thing the eye lands on after the color
+- Bottom 8%: small CTA text "Não quero voltar" in white, 3% image height, centered
+
+LIGHTING:
+- Large soft box 45-degree high-front at 5600K, gelled with subtle navy wash to unify all shadow areas into the color world
+- 3:1 key-to-fill ratio — dramatic but legible shadows
+- Specular highlight on product packaging to keep it sharp and differentiated from the colored set
+
+COLOR DISCIPLINE (non-negotiable):
+- 95% of the frame is saturated navy
+- The only exceptions are the product's original packaging colors and the white headline / CTA text
+- Human skin (if model present) retains natural tone but is subtly color-cast by the gel — unified look
+- ZERO other bright colors. No red, no blue, no green intrusions unless the product itself contains them
+- Subtle 3% film grain on backdrop to prevent compression banding
+
+HYPERREAL TEXTURES:
+- Visible weave on fabric drapes, matte powder finish on geometric set pieces, fingertip skin pores on model hands if visible, crisp label typography on product, tiny condensation beads if product is refrigerated
+
+ANTI-GENERIC DIRECTIVE:
+This should NOT look like a generic lifestyle photo or a product-on-table shot. It should look like a bold OLLY / Glossier / Liquid Death campaign — the kind of image that a creative director at a top DTC agency would approve, the kind that makes someone stop scrolling, screenshot it, and send it to a friend. Text must be crisp, perfectly legible, spelled correctly in Portuguese (Brazil).
+
+Aspect ratio: 4:5
+
+=== OVERRIDE (these values take priority over any defaults above) ===
+COPY LOCK:
+  HEADLINE (verbatim, mandatory): "PAREI DE TOMAR ÔMEGA. VOLTEI A SENTIR TUDO DE NOVO."
+  CTA (verbatim, mandatory): "Não quero voltar"
+  SUBHEADLINE (verbatim): "Inflamação silenciosa devolveu rigidez no joelho em 3 semanas."
+
+DESIGN LOCK:
+  Palette (use these exact hex values, ignore any palette above): #1E3A8A, #FFFFFF, #F59E0B, #1E3A8A
+  Typography: headline=primaria black uppercase; sub=secundaria regular sentence
+
+ANTI-PATTERNS: Avoid: rounded corners on all elements (Figma mockup look), pastel colors, generic motivational-poster lighting, perfect symmetry, watermarks, footer bars.
+=== END OVERRIDE ===

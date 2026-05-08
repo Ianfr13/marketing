@@ -1,0 +1,46 @@
+navy Douravita bottle on a clean off-white background with a circular gold #F59E0B 'PRIMEIROS 200' badge rotated -5 degrees in the upper-right, mid-action of a small ribbon being attached to the bottle, soft warm 45-degree top-left key light — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic.
+
+FORMAT: F374 — Reactance / Forbidden Fruit
+ASPECT_RATIO: 4:5 (1080x1350)
+
+Create a premium Reactance / Forbidden Fruit ad in 4:5 aspect ratio for Ômega-3 Douravita.
+
+COMPOSITION (exclusive vault layout):
+- Background: #1E3A8A with 3% film grain and subtle radial vignette (center slightly brighter)
+- Thin 1-2px #F59E0B line frame inset 40px from all edges
+- Top center (8-14%): small caps restriction tag "MEMBROS DOURAVITA" (e.g., "PRIVADO", "APENAS 100 CONVITES", "NÃO DISPONÍVEL AO PÚBLICO") in gold, tracking wide
+- Headline area (15-45%): large serif headline "NÃO É PRA TODO MUNDO." in #FFFFFF or gold, Playfair Display or Didot family, 2-3 lines, tracking generous, the restriction keyword "EXCLUSIVO" in heavier weight or gold
+- Middle-right (45-75%): navy Douravita bottle on a clean off-white background with a circular gold #F59E0B 'PRIMEIROS 200' badge rotated -5 degrees in the upper-right, mid-action of a small ribbon being attached to the bottle, soft warm 45-degree top-left key light — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic
+- Middle-left (45-75%): italic serif subhead "Para quem leva longevidade a sério" — adds context but stays mysterious
+- Bottom (80-90%): outlined CTA rectangle with 1px gold border and gold serif caps text "Entrar nos 200" (e.g., "SOLICITAR CONVITE", "ENTRAR NA LISTA")
+- Bottom (90-98%): small warm-white microcopy "vagas limitadas em 2026" (e.g., "Lista limitada · encerra em 7 dias")
+
+STYLE:
+- Premium vault aesthetic — feels like an invitation to a private club, not a retail ad
+- Deep shadows, minimal light, warmth only in gold accents
+- All text correct spelling mandatory, serif typography across all elements
+- Product photography editorial still-life, not studio-bright
+- Output text in Portuguese (Brazil)
+
+LAYER PRIORITY (if model must crop, keep in this order):
+1. Restriction tag
+2. Headline
+3. Product hero
+4. CTA
+5. Subhead italic
+6. Scarcity microcopy (can be cropped)
+
+Aspect ratio: 4:5
+
+=== OVERRIDE (these values take priority over any defaults above) ===
+COPY LOCK:
+  HEADLINE (verbatim, mandatory): "FRETE GRÁTIS PARA OS PRIMEIROS 200."
+  CTA (verbatim, mandatory): "Entrar nos 200"
+  SUBHEADLINE (verbatim): "Cada pote inclui guia de absorção 55+. 200 unidades. Brasil inteiro."
+
+DESIGN LOCK:
+  Palette (use these exact hex values, ignore any palette above): #1E3A8A, #FFFFFF, #F59E0B, #1E3A8A
+  Typography: headline=primaria black uppercase; sub=secundaria regular sentence
+
+ANTI-PATTERNS: Avoid: rounded corners on all elements (Figma mockup look), pastel colors, generic motivational-poster lighting, perfect symmetry, watermarks, footer bars.
+=== END OVERRIDE ===

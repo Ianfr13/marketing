@@ -1,0 +1,62 @@
+minimal editorial product still-life: navy Douravita bottle on a deep blue silk surface with soft 45-degree key light, a faint percentage ribbon graphic floating, mid-action subtle camera tilt to add motion — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic.
+
+FORMAT: G05 — Ingredient Explosion
+ASPECT_RATIO: 4:5 (1080x1350)
+
+You are a world-class advertising art director and commercial photographer creating a bold, conceptual Ingredient Explosion advertisement for Douravita. This is a high-budget high-speed studio shoot — think Athletic Greens, Huel, Olipop, Graza olive oil, Recess, Poppi campaigns.
+
+THE CONCEPT: the Ômega-3 Douravita sits at the dead center of the frame. Around it, its real ingredients — amber softgel capsules, fish-oil droplets, micro EPA crystals — are exploding outward in a dynamic, floating composition, frozen in mid-air by a 1/4000s high-speed flash. The scene communicates "this product is made of REAL things" in 0.5 seconds.
+
+COMPOSITION (4:5):
+- Background: flat saturated deep navy (#0F172A), completely solid, subtle 3% film grain — NO gradient, NO texture, NO props
+- Dead center: minimal editorial product still-life: navy Douravita bottle on a deep blue silk surface with soft 45-degree key light, a faint percentage ribbon graphic floating, mid-action subtle camera tilt to add motion — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic
+- Ingredients exploding outward from behind the product in a radial dispersion pattern — frozen-burst arc around the bottle
+- fish-oil amber droplets and softgel capsules in suspended motion
+- Top 10%: headline "QUANDO 92% VOLTAM A COMPRAR, ALGO ESTÁ CERTO." in large bold condensed sans-serif (Helvetica Neue Bold or Futura Bold), #FFFFFF, 7% image height, positioned to not overlap the explosion
+- Bottom 7%: subheadline "EPA+DHA puro, sem mercúrio, na forma triglicerídea" listing key ingredients in caps, smaller weight, + minimal CTA
+
+INGREDIENTS (render each with hyperreal detail):
+macro freeze, droplets glossy, capsules amber translucent
+
+LIGHTING:
+- High-speed studio strobe frozen at 1/4000s: sharp, bright, zero motion blur
+- Key light: strong frontal strobe from upper-left at 45 degrees
+- Rim light: back-right at -10 degrees, creating separation of ingredients from background
+- Minimal shadow on background (ingredients are in suspension, not on a surface)
+- Color temp 5500K neutral — ingredients must appear in true color
+
+HYPERREAL TEXTURES:
+- Fruits: visible pulp, seeds, water droplets on skin, realistic specular highlights
+- Grains/seeds: individual grain detail, natural surface texture
+- Leaves: veins visible, realistic edge detail, slight curl
+- Powder: individual particles in suspension, slight blur-streak to imply motion
+- Liquid: droplets with realistic light refraction, non-uniform sizes
+- Product packaging: label sharp and crisp, correctly spelled branding
+
+REFERENCE IMAGE 1 (must follow if provided): This is the ACTUAL product. Reproduce the packaging with photographic accuracy — exact label, colors, logo, typography.
+
+COLOR DISCIPLINE:
+- Background is ONE solid saturated color that contrasts with the ingredients
+- Ingredients in their true natural colors, slightly enhanced saturation (10-15% boost)
+- Product in true packaging colors
+- No third-color intrusions
+
+ANTI-GENERIC DIRECTIVE:
+This is NOT a flat-lay ingredient shot. This is NOT a product-on-wood-board shot. The ingredients must be CAUGHT IN MID-AIR, physically exploding outward, frozen by high-speed flash. If it looks like a still-life, push it toward dynamism. The energy of the explosion is what sells "real ingredients inside."
+
+Text crisp, legible, correctly spelled in Portuguese (Brazil).
+
+Aspect ratio: 4:5
+
+=== OVERRIDE (these values take priority over any defaults above) ===
+COPY LOCK:
+  HEADLINE (verbatim, mandatory): "QUANDO 92% VOLTAM A COMPRAR, ALGO ESTÁ CERTO."
+  CTA (verbatim, mandatory): "Quero entender"
+  SUBHEADLINE (verbatim): "Ômega-3 Douravita: 9 em cada 10 clientes recompram nos primeiros 60 dias."
+
+DESIGN LOCK:
+  Palette (use these exact hex values, ignore any palette above): #1E3A8A, #FFFFFF, #F59E0B, #1E3A8A
+  Typography: headline=primaria black uppercase; sub=secundaria regular sentence
+
+ANTI-PATTERNS: Avoid: rounded corners on all elements (Figma mockup look), pastel colors, generic motivational-poster lighting, perfect symmetry, watermarks, footer bars.
+=== END OVERRIDE ===

@@ -1,0 +1,297 @@
+research_run_id: VR-2026-05-07-omega-3
+research_data: '2026-05-07'
+pipeline_version: '2.0'
+cache_safe: false
+fontes_pesquisadas:
+- canal: reddit
+  n_quotes: 16
+  subreddits:
+  - r/brasil
+  - r/cachorros
+  - r/ApoioVet
+- canal: reclame_aqui
+  n_quotes: 3
+  marcas:
+  - vitafor
+quotes_brutas:
+- id: Q01
+  texto: Vitafor não entrega pedido no prazo e atendimento não resolve
+  canal: reclame_aqui
+  url_origem: https://www.reclameaqui.com.br/vitafor/vitafor-nao-entrega-pedido-no-prazo-e-atendimento-nao-resolve_R9eNGUVQMeh-Wwlk/
+  sentimento: dor
+  score_qualidade: 0
+  autor_origem_hash: reclame_aqui/****
+- id: Q02
+  texto: Pagamento não autorizado via cartão de crédito - ação incorreta e sem aviso
+    prévio do atendimento
+  canal: reclame_aqui
+  url_origem: https://www.reclameaqui.com.br/vitafor/pagamento-nao-autorizado-via-cartao-de-credito-acao-incorreta-e-sem-aviso-previo-do-atendimento_tzoJQSkO2aeGbpsv/
+  sentimento: dor
+  score_qualidade: 0
+  autor_origem_hash: reclame_aqui/****
+- id: Q03
+  texto: Moonwatch que o diga... mas o Oriente 3 estrelas todo idoso tem, até mais
+    que technos e omega ahahahahaha se você é um idoso e não tem um desses... você
+    é apenas um menino Ahahahaha
+  canal: reddit
+  url_origem: https://www.reddit.com/r/farialima/comments/z9smmt/technos_tecn3_a_empresa_mais_barata_da_bolsa/iykm1qk/
+  sentimento: dor
+  score_qualidade: 0
+  autor_origem_hash: reddit/0b9c5933
+- id: Q04
+  texto: Ta faltando anunciante de omega 3 super faturado? Acho uma puta sacanagem
+    o que esses programas religiosos fazem com seus espectadores empurrando um monte
+    de ~~porcarias~~ suplementos com preços inflados, de baixa qualidade e muitas
+    vezes sem efetividade comprovada. Aproveitam da igenuidade do público alvo que
+    geralmente são idosos com pouca orientação sobre o assunto. E no fim, quando tento
+    desmentir a funcionalidade disso tudo ainda saio por errado no consultório, afinal,
+    quem é um estranho de
+  canal: reddit
+  url_origem: https://www.reddit.com/r/brasil/comments/1kmv9iq/tv_católica_sai_do_ar_e_pede_ajuda_para_pagar/msfq7d8/
+  sentimento: dor
+  score_qualidade: 0
+  autor_origem_hash: reddit/54fb9115
+- id: Q05
+  texto: 'As vezes é melhor nem fazer as contas kkkk eu tenho 3 e um deles é sênior
+    bem sênior (adotei a mais de 5 anos e ele ja era idoso)
+
+
+    Como ele fica direto doente, tipo quase todo mês...chuto que só com ele vai fácil
+    uns 500/600 reais mensais (Ração Formula Natural Senior + Tapete higienico e fralda
+    + Remédios (coração, pulmão, omega 3, entre outros) + plano petlove de 160 reais
+    (já gastou praticamente tudo desse ano) + consulta + fisio/acupuntura (tento fazer
+    pelo menos 2x por mês).
+
+
+    Os outros dois'
+  canal: reddit
+  url_origem: https://www.reddit.com/r/ApoioVet/comments/1l2b8d5/custo_para_manter_um_doguinho/mvw49w8/
+  sentimento: dor
+  score_qualidade: 0
+  autor_origem_hash: reddit/83de744f
+- id: Q06
+  texto: 'Compra aqueles molhos que deixam a ração melhor. E mistura umas carninhas
+    também!
+
+
+    Ela já tá comendo ração de idoso? Aqueles rações com omega 3 ajudam bastante,
+    mas começa dar omega 3 em caps também. As de humano mesmo.
+
+
+    Eu dou a ração Gran Plus para os daqui de casa, tem bastante omega 3 nela. E a
+    maioria é cachorro velho. Tenho uma gata velha com felv que ela só come se toma
+    injeção b12, de dexametasona. É minutos e ela fica muito disperta e faminta.'
+  canal: reddit
+  url_origem: https://www.reddit.com/r/cachorros/comments/1n2wdk9/sinto_que_minha_cadela_vai_partir_em_breve/nbia9ck/
+  sentimento: prova-social
+  score_qualidade: 0
+  autor_origem_hash: reddit/cb452c21
+- id: Q07
+  texto: 'Nao sei se voce tem experiencia real ou repete tudo que lê na Internet feito
+    uma maritaca.... mas em casa temos um omega 2004, um jimny 2014 de trilha e uma
+    m240 17 tudo que dá..., todos importados e com 10 anos pra mais, a que deu mais
+    trabalho ate hj foi a bm, mas tbm é a mais mexida.
+
+
+    Importante é n ser liso e fazer gambiarra ou comprar carro de liso que faz gambiarra
+    que tu n fica na mao mas nem ferrando... inclusive o omega (o idoso) acabou de
+    chegar de uma viagem de 700km sem nenhum proble'
+  canal: reddit
+  url_origem: https://www.reddit.com/r/carros/comments/1qbxhb1/anúncio_que_encontrei_no_marketplace_2008_kia/nzfsq1f/
+  sentimento: prova-social
+  score_qualidade: 0
+  autor_origem_hash: reddit/811da4eb
+- id: Q08
+  texto: O comentário é melhor que o post? O post do u/mineclair01 se encaixa no r/ComentariosMelhores?
+    Se sim, dê **upvote** nesse comentário; senão, **dê downvote**. 4 downvotes após
+    6 horas da postagem irá notificar a moderação!
+  canal: reddit
+  url_origem: https://www.reddit.com/r/ComentariosMelhores/comments/1t6ehsh/kkkkkkkkkkkkkk_ai_cara/okgudpx/
+  sentimento: prova-social
+  score_qualidade: 0
+  autor_origem_hash: reddit/c9a4f0ed
+- id: Q09
+  texto: 'Falou e não falou nada kk. Definições muito rasas e que se chocam entre
+    si, não tem por que classificar dessa forma.
+
+
+    Eu mesmo já me apaixonei por uma garota feia, e que falava estranho, mas eu gostava
+    dela.'
+  canal: reddit
+  url_origem: https://www.reddit.com/r/desabafos/comments/1t6f3ok/no_mundo_da_atratividade_acredito_que_existam/okh13fn/
+  sentimento: objecao
+  score_qualidade: 0
+  autor_origem_hash: reddit/71057226
+- id: Q10
+  texto: pj com 2,5k é quase clt fantasiado mano espera coisa melhor se puder mercado
+    tá cruel pra arrumar trampo decente
+  canal: reddit
+  url_origem: https://www.reddit.com/r/conselhodecarreira/comments/1t6f7xx/assistente_operacional_logistico_pj_por_25k_é/okh1m0y/
+  sentimento: dor
+  score_qualidade: 0
+  autor_origem_hash: reddit/0e09e2c7
+- id: Q11
+  texto: 'Eu te amaldiçoo Descartes, filósofos cartesianos e racionalistas '
+  canal: reddit
+  url_origem: https://www.reddit.com/r/desabafos/comments/1t6f3ok/no_mundo_da_atratividade_acredito_que_existam/okh2mr9/
+  sentimento: dor
+  score_qualidade: 0
+  autor_origem_hash: reddit/ecc3ad6d
+- id: Q12
+  texto: Poderia citar exemplos de pessoas assim?
+  canal: reddit
+  url_origem: https://www.reddit.com/r/desabafos/comments/1t6f3ok/no_mundo_da_atratividade_acredito_que_existam/okh4foz/
+  sentimento: prova-social
+  score_qualidade: 0
+  autor_origem_hash: reddit/02e2dbdd
+- id: Q13
+  texto: Interessante, eu concordo com a sua classificação.
+  canal: reddit
+  url_origem: https://www.reddit.com/r/desabafos/comments/1t6f3ok/no_mundo_da_atratividade_acredito_que_existam/okhlktm/
+  sentimento: prova-social
+  score_qualidade: 0
+  autor_origem_hash: reddit/1b95b237
+- id: Q14
+  texto: "Achadinho Shopee: Bota Feminina Vittal Couro Legítimo Luisa Calce Fácil\
+    \ \n\nPegue o seu na Shopee: https://s.shopee.com.br/60OFbrsYil\n\n Seja Bem-vindo\
+    \ a Loja Oficial da Vittal Calçados na Shopee.\n------------------------------------------------------------------------------------------------\n\
+    \nÉ o calçado perfeito para quem busca conforto e estilo. Feita com couro legítimo\
+    \ de alta qualidade, garante durabilidade e resistência. Seu fechamento em elástico\
+    \ proporciona praticidade e ajuste perfeito aos"
+  canal: reddit
+  url_origem: https://www.reddit.com/r/CentralDosAchados/comments/1t6ei84/bota_feminina_vittal_couro_legítimo_luisa_calce/
+  sentimento: desejo
+  score_qualidade: 0
+  autor_origem_hash: reddit/f93537be
+- id: Q15
+  texto: 'Recentemente trouxe aqui as melhores escolas da cidade e da Zona Leste de
+    acordo com o ENEM. Hoje estarei trazendo o mesmo ranking só que agora com as escolas
+    da Zona Oeste.
+
+
+    Os dados apresentados são de acordo com a edição de 2024, os números de 2025 ainda
+    não foram divulgados. A relação foi organizada por este site aqui: https://microdados.evolucional.com.br/microdados/ranking-enem-2024
+    . Como são muitas escolas, vou reunir aqui apenas as 30 primeiras colocadas. A
+    nota é a média entre as áreas'
+  canal: reddit
+  url_origem: https://www.reddit.com/r/saopaulo/comments/1t6enwu/melhores_escolas_da_zona_oeste_de_são_paulo/
+  sentimento: prova-social
+  score_qualidade: 0
+  autor_origem_hash: reddit/014dd749
+- id: Q16
+  texto: '
+
+
+    Feias, Salientes, Bonitas, Gostosas e Lindas. 
+
+
+    \*Feias são só feias mesmo, mais ou menos feias, mas numa escala numérica, são
+    consideradas feias pela maioria. 
+
+
+    \*Salientes, são pessoas que estão entre o vale das feias e bonitas, geralmente
+    aqui se encontram as pessoas que conseguem atrair até pessoas mais bonitas que
+    elas, deixando pessoas mais bonitas que elas sem conseguir entender o porquê.
+    São um tipo magnético de pessoas, com senso de humor e inteligência. 
+
+
+    \*Bonitas. Aqui é que começa'
+  canal: reddit
+  url_origem: https://www.reddit.com/r/desabafos/comments/1t6f3ok/no_mundo_da_atratividade_acredito_que_existam/
+  sentimento: dor
+  score_qualidade: 0
+  autor_origem_hash: reddit/77bccb79
+- id: Q17
+  texto: 'me inscrevi para essa vaga de assistente operacional logístico com uma puta
+    expectativa por ser PJ, cresci o olho pensando que no mínimo me pagariam pouco
+    mais de 3 mil, visto que eu não teria outros benefícios de CLT. fui contatado
+    pelo RH, que me informou serem uma start-up, até aí okay, então me passaram que
+    a escala é 6x1, salário de 2090 reais e ajuda de custo de 500 reais. nunca trabalhei
+    no regime PJ/MEI, não sei o que considerar. sou estudante de contábeis, estou
+    no 1°período do curso e '
+  canal: reddit
+  url_origem: https://www.reddit.com/r/conselhodecarreira/comments/1t6f7xx/assistente_operacional_logistico_pj_por_25k_é/
+  sentimento: dor
+  score_qualidade: 0
+  autor_origem_hash: reddit/a35bd5e8
+- id: Q18
+  texto: 'Oi, pessoal,
+
+
+    Próximo ano, eu completo 30 anos, e gostaria de manter minha tradição de passar
+    meu aniversário viajando. Para isso, pesquisei alguns destinos para ir sozinha
+    e decidir ir para a Itália.
+
+
+    Minhas férias estão programadas para os dias 07 a 18/04/27 e a ideia é ir em voo
+    direto pela ItaAirways saindo do Rio de Janeiro.
+
+
+    Esse é o roteiro que estou pensando em seguir:
+
+
+    🔹 Dia 1–3: Roma
+
+
+    Coliseu, Vaticano, Trastevere
+
+
+    🔹 Dia 4–6: Sul (base em Nápoles ou Sorrento)
+
+
+    1 dia Pompeia
+
+
+    1 dia Capr'
+  canal: reddit
+  url_origem: https://www.reddit.com/r/ItalyTourism/comments/1t6fex5/viagem_itália_2027_saindo_do_rj/
+  sentimento: dor
+  score_qualidade: 0
+  autor_origem_hash: reddit/807259bc
+vocabulario:
+  sintomas:
+  - dor articular
+  - memória ruim
+  - cansaço crônico
+  - esquecimento
+  - rigidez matinal
+  beneficios:
+  - mais disposição
+  - menos inflamação
+  - melhor foco
+  - saúde do coração
+  marcas_concorrentes:
+  - Vitafor
+  - Centrum
+  - Sundown
+  - Puravida
+  barreiras:
+  - preço alto
+  - sabor de peixe
+  - tamanho da cápsula
+  - duvida da pureza
+metaforas_recorrentes:
+- óleo no motor (lubrificar articulações)
+- incêndio silencioso (inflamação crônica)
+- fonte da juventude (vitalidade)
+- memória de elefante (cognição preservada)
+objecoes_mapeadas:
+- id: OBJ-01
+  texto: Custo mensal alto
+  contramedida: Comparar preço do tratamento médico de inflamação
+- id: OBJ-02
+  texto: Dúvida sobre pureza/mercúrio
+  contramedida: Certificado IFOS + óleo selvagem rastreado
+- id: OBJ-03
+  texto: Cápsula grande, difícil engolir
+  contramedida: Versão softgel pequena 1000mg
+- id: OBJ-04
+  texto: Já tomei e não senti diferença
+  contramedida: Dose efetiva é 2g EPA+DHA/dia, marcas baratas têm 300mg
+competidores_atacaveis:
+- marca: Vitafor
+  fraqueza: Reclamações de não entrega + atendimento ruim (Reclame Aqui)
+- marca: Sundown Naturals
+  fraqueza: Importado, fórmula genérica, sem certificação de pureza
+- marca: Centrum
+  fraqueza: Multivitamínico generalista, dose de ômega-3 muito baixa (~200mg)

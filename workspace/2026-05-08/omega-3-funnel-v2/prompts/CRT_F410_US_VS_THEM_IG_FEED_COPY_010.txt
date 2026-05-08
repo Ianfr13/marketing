@@ -1,0 +1,48 @@
+navy Douravita bottle centered on a rose-october #EF7CA4 cause-tinted background with a subtle pattern of small heart icons at 4% opacity, warm 4000K key light at 45 degrees top-left, mid-action of a hand placing a golden heart symbol next to the bottle — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic.
+
+FORMAT: F410 — CPF na Nota / Doacao
+ASPECT_RATIO: 4:5 (1080x1350)
+
+Create a purpose-driven cause-related ad in 4:5 aspect ratio for Ômega-3 Douravita linking purchase to donation for Coração Saudável 55+.
+
+COMPOSITION (horizontal layout):
+- Background: flat #EF7CA4 (e.g. #1E3A8A for breast cancer / #2B72B8 for prostate awareness / #2E8B57 for sustainability), with faint 4% pattern of small cause icons (hearts, ribbons, open hands) in low-opacity white scattered across, subtle 6% noise
+- Left (35% width): navy Douravita bottle centered on a rose-october #EF7CA4 cause-tinted background with a subtle pattern of small heart icons at 4% opacity, warm 4000K key light at 45 degrees top-left, mid-action of a hand placing a golden heart symbol next to the bottle — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic
+- Center: large cause icon (heart / ribbon / hand) in #F59E0B or white, paired with bold text "Cada compra apoia o programa Coração Saudável." (e.g. "CPF NA NOTA DOA R$ 2 PARA Coração Saudável 55+") in white humanist sans-serif bold (Inter / Source Sans)
+- Top-right: headline "ÔMEGA QUE DEVOLVE: PARA VOCÊ E PARA O CORAÇÃO DOS 55+." (e.g. "SUA COMPRA\nVIRA CAUSA REAL") in white Inter Bold uppercase, max 2 lines
+- Top-strip horizontal band: small institution logo placeholder + "Instituto Coração Brasil" in white Inter SemiBold
+- Top-right corner: circular white badge with cause color bold text "PARCERIA ICB", rotated -8 degrees
+- Bottom center: solid #F59E0B rectangular CTA button with white bold text "Comprar com causa"
+- Bottom micro-text: "*100% do valor doado vai para exames preventivos." (e.g. "doações auditadas mensalmente em douravita.com.br/impacto") in white Inter Regular
+
+STYLE:
+- Warm, purpose-forward, non-agressive — acolhedor not pushy
+- Emotion signaled by cause color and icon, not by shock imagery
+- All text solid flat colors with correct spelling mandatory
+- Only hero product has photographic lighting — cause elements flat
+- No performative imagery (children crying, hospital beds) — abstract symbolic only
+- Output text in Portuguese (Brazil)
+
+LAYER PRIORITY (if model must crop, keep in this order):
+1. Cause icon + donation statement
+2. Product hero
+3. Headline
+4. Institution name strip
+5. Partnership badge
+6. CTA
+7. Transparency micro-text
+
+Aspect ratio: 4:5
+
+=== OVERRIDE (these values take priority over any defaults above) ===
+COPY LOCK:
+  HEADLINE (verbatim, mandatory): "ÔMEGA QUE DEVOLVE: PARA VOCÊ E PARA O CORAÇÃO DOS 55+."
+  CTA (verbatim, mandatory): "Comprar com causa"
+  SUBHEADLINE (verbatim): "Cada compra apoia o programa Coração Saudável — saúde + propósito."
+
+DESIGN LOCK:
+  Palette (use these exact hex values, ignore any palette above): #1E3A8A, #FFFFFF, #F59E0B, #1E3A8A
+  Typography: headline=primaria black uppercase; sub=secundaria regular sentence
+
+ANTI-PATTERNS: Avoid: rounded corners on all elements (Figma mockup look), pastel colors, generic motivational-poster lighting, perfect symmetry, watermarks, footer bars.
+=== END OVERRIDE ===

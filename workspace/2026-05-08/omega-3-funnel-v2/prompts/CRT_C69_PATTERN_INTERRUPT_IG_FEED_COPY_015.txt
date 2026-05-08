@@ -1,0 +1,39 @@
+no scene — error-list cover slide on an off-white #FAFAF5 background with 4% grain, giant Montserrat Black 200pt coral numeral '2' centered with imperfect hand-drawn red X stamp overlay at slight 4-degree rotation, navy Douravita bottle peeks in the lower-right corner — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic.
+
+FORMAT: C69 — Common Mistakes / Errors
+ASPECT_RATIO: 4:5 (1080x1350)
+
+Create slide 1 of 8 for a Common Mistakes carousel about ômega-3 in 4:5 aspect ratio.
+
+COMPOSITION:
+- Full-bleed background: warm charcoal #FAFAFA with 5% grain and subtle red vignette on edges
+- Top-center label "CUIDADO" in #1E3A8A Inter Bold uppercase 24pt letter-spacing +3
+- Below label: headline "5 erros que custam o efeito do ômega-3" in white Montserrat Black 56pt max 3 lines
+- Center: massive hand-drawn style red "X" stamp "5" in Montserrat Black 200pt #1E3A8A with subtle texture imperfect edges, slight 4-degree rotation — the number doubles as dramatic visual
+- Below X: subtitle "E como corrigir cada um em 30 segundos." in white Inter Regular 24pt 80% max 2 lines
+- Bottom-center: coral arrow ">" with caption "corrige antes de perder resultado" Inter Medium 18pt white 80%
+- Top-right: counter "1/8" white 60%
+- Bottom-left: "Douravita" Inter Regular 14pt white 60%
+
+STYLE: editorial awareness poster, urgent but not hostile, Output text in Portuguese (Brazil), correct spelling mandatory
+
+LAYER PRIORITY:
+1. X stamp number
+2. Cover headline
+3. Cuidado label
+4. Subtitle
+5. Swipe indicator
+6. Brand/counter
+
+=== OVERRIDE (these values take priority over any defaults above) ===
+COPY LOCK:
+  HEADLINE (verbatim, mandatory): "ERRO #2: TOMAR ÔMEGA EM JEJUM."
+  CTA (verbatim, mandatory): "Corrigir agora"
+  SUBHEADLINE (verbatim): "Sem gordura, a absorção cai 60%. A Douravita junta seu cuidado e sua refeição."
+
+DESIGN LOCK:
+  Palette (use these exact hex values, ignore any palette above): #FAFAFA, #1A1A1A, #1E3A8A, #FFFFFF
+  Typography: headline=primaria black uppercase; sub=secundaria regular sentence
+
+ANTI-PATTERNS: Avoid: rounded corners on all elements (Figma mockup look), pastel colors, generic motivational-poster lighting, perfect symmetry, watermarks, footer bars.
+=== END OVERRIDE ===

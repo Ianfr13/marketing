@@ -1,0 +1,50 @@
+editorial corporate portrait of a 62-year-old Brazilian woman with grey hair and warm smile against a soft off-white #FAFAFA background with subtle 3% noise, soft 45-degree top-left key light with subtle rim, mid-action of her looking just past the camera with confidence, the navy Douravita bottle subtle on the right — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic.
+
+FORMAT: F154 — Case Study Snapshot Card
+ASPECT_RATIO: 4:5 (1080x1350)
+
+Create a professional Case Study Snapshot Card ad in 4:5 aspect ratio featuring Marina, 62 from São Paulo, SP.
+
+COMPOSITION (horizontal layout inside central card):
+- Background: #FAFAFA with 3% grain, no banding
+- Optional top 10%: headline "+47% NA RECOMPRA EM 90 DIAS" in Montserrat Bold uppercase #1A1A1A, max 6 words
+- Central 75% height: white card #FFFFFF with 16px rounded corners, soft drop shadow at 90 degrees 12% opacity 20px blur, subtle 1px border #E5E7EB
+- Inside card top: small rounded pill label "CASE saúde 55+" in dark navy letterspaced text, plus placeholder client logo slot on the right
+- Inside card left (30% width): editorial corporate portrait of a 62-year-old Brazilian woman with grey hair and warm smile against a soft off-white #FAFAFA background with subtle 3% noise, soft 45-degree top-left key light with subtle rim, mid-action of her looking just past the camera with confidence, the navy Douravita bottle subtle on the right — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic
+- Next to photo (right of photo): client name "Marina, 62" in Inter Bold 20pt black, role "Cliente Douravita há 6 meses, São Paulo, SP" in Inter Regular 16pt #6B7280 below
+- Middle area: pull quote "Antes eu vivia esquecendo nomes. Hoje, minhas reuniões correm soltas." in Playfair Display Italic 22pt or elegant serif italic #374151, between open-close quotation marks, max 3 lines
+- Horizontal divider 1px light gray
+- Bottom of card: three metrics displayed in a row with equal widths, each showing value "92%" in Montserrat Black 56pt #1E3A8A and label "EFICÁCIA" in Inter Medium 16pt uppercase letterspaced medium gray underneath
+- Bottom 10%: #1E3A8A rectangular CTA button with white bold text "Ler o caso"
+
+STYLE:
+- Editorial B2B case study aesthetic, trustworthy and data-driven
+- Photographic portrait in journalistic style, not stock photo
+- Flat UI for card and metrics, high contrast typography
+- All numbers formatted properly, all text with correct spelling mandatory
+- Mobile-first legibility, high density of info but clean hierarchy
+- Output text in Portuguese (Brazil)
+
+LAYER PRIORITY (if model must crop, keep in this order):
+1. Three metrics with big green numbers
+2. Client portrait
+3. Quote
+4. Client name and role
+5. Case label
+6. CTA
+7. Headline
+
+Aspect ratio: 4:5
+
+=== OVERRIDE (these values take priority over any defaults above) ===
+COPY LOCK:
+  HEADLINE (verbatim, mandatory): "+47% NA RECOMPRA EM 90 DIAS"
+  CTA (verbatim, mandatory): "Ler o caso"
+  SUBHEADLINE (verbatim): "'Antes eu vivia esquecendo nomes. Hoje, minhas reuniões correm soltas.' — Marina, 62, São Paulo"
+
+DESIGN LOCK:
+  Palette (use these exact hex values, ignore any palette above): #FAFAFA, #1A1A1A, #1E3A8A, #FFFFFF
+  Typography: headline=primaria black uppercase; sub=secundaria regular sentence
+
+ANTI-PATTERNS: Avoid: rounded corners on all elements (Figma mockup look), pastel colors, generic motivational-poster lighting, perfect symmetry, watermarks, footer bars.
+=== END OVERRIDE ===

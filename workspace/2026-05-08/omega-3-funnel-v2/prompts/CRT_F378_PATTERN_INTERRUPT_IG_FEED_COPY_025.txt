@@ -1,0 +1,48 @@
+navy Douravita ômega-3 bottle centered on a deep blue #1E3A8A solid background with a thin gold countdown timer pill above showing '12:00:00' in mono Bold, mid-action of the seconds digit transitioning, sharp 45-degree key light — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic.
+
+FORMAT: F378 — Scarcity Bias / Limited Stock
+ASPECT_RATIO: 4:5 (1080x1350)
+
+Create a high-impact Scarcity / Limited Stock ad in 4:5 aspect ratio for Ômega-3 Douravita.
+
+COMPOSITION (horizontal layout):
+- Background: #1E3A8A solid color with 8% film grain texture overlay, no banding, with a subtle diagonal warning stripe pattern in the top-right corner
+- Top strip (10% of image height): #FACC15 horizontal banner with bold black uppercase text "FRETE GRÁTIS" (e.g. EDIÇÃO LIMITADA / ESTOQUE BAIXO), clean Anton typography
+- Center-left (40% width): navy Douravita ômega-3 bottle centered on a deep blue #1E3A8A solid background with a thin gold countdown timer pill above showing '12:00:00' in mono Bold, mid-action of the seconds digit transitioning, sharp 45-degree key light — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic
+- Center-right: massive stock counter "APENAS 12" in white ultra-bold condensed sans-serif (Anton / Bebas Neue style), the number "12" occupies 30% of image height, solid flat white
+- Just below counter: smaller white text "UNIDADES RESTANTES" in semibold
+- Top-right corner: circular red badge #F59E0B with bold white text "ÚLTIMAS UNIDADES", rotated -10 degrees, fully contained within safe area
+- Top-left: headline "ÚLTIMAS 12h DE 39% OFF." in bold white uppercase, max 2 lines, Montserrat Black style, solid flat white
+- Bottom strip (full width): #F59E0B rectangular CTA button with bold white text "Quero o desconto", clean typography, no icon
+- Optional micro-text above CTA: "últimas unidades — restoque em 30 dias" in yellow small caps
+
+STYLE:
+- Clean high-contrast commercial design, alert and urgent mood, mobile-first legibility
+- All text elements use solid flat colors with correct spelling mandatory
+- Only the product has photographic lighting — all UI elements are flat
+- Editorial polish, no stock-photo feel
+- Scroll-stopping: stock counter readable at Instagram thumbnail size
+- Output text in Portuguese (Brazil)
+
+LAYER PRIORITY (if model must crop, keep in this order):
+1. Product hero
+2. Stock counter
+3. Scarcity top strip
+4. Headline
+5. CTA
+6. Circular badge (can be cropped)
+
+Aspect ratio: 4:5
+
+=== OVERRIDE (these values take priority over any defaults above) ===
+COPY LOCK:
+  HEADLINE (verbatim, mandatory): "ÚLTIMAS 12h DE 39% OFF."
+  CTA (verbatim, mandatory): "Quero o desconto"
+  SUBHEADLINE (verbatim): "Pureza certificada, EPA+DHA na proporção dos estudos, frete grátis."
+
+DESIGN LOCK:
+  Palette (use these exact hex values, ignore any palette above): #1E3A8A, #FFFFFF, #F59E0B, #1E3A8A
+  Typography: headline=primaria black uppercase; sub=secundaria regular sentence
+
+ANTI-PATTERNS: Avoid: rounded corners on all elements (Figma mockup look), pastel colors, generic motivational-poster lighting, perfect symmetry, watermarks, footer bars.
+=== END OVERRIDE ===

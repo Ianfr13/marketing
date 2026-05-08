@@ -1,0 +1,50 @@
+navy Douravita ômega-3 bottle centered on a deep blue gradient #1E3A8A background with a stack of three small benefit pills floating beside it (12% sempre, frete grátis, lote prioritário), mid-action of a pill snapping into place, sharp 45-degree key light — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic.
+
+FORMAT: F399 — Compra Garantida / Reclame Aqui
+ASPECT_RATIO: 4:5 (1080x1350)
+
+Create a Trust Badges / Compra Garantida ad in 4:5 aspect ratio for Ômega-3 Douravita.
+
+COMPOSITION (horizontal layout):
+- Background: flat #1E3A8A or very subtle light blue gradient #EFF6FF, zero texture, clean banking aesthetic
+- Top strip (10% of image height): headline "RESTOQUE PERMANENTE: 12% OFF SEMPRE." (e.g. "COMPRA 100% SEGURA") in bold #FFFFFF uppercase, Inter Bold style, centered or left-aligned
+- Center-left (30% width): navy Douravita ômega-3 bottle centered on a deep blue gradient #1E3A8A background with a stack of three small benefit pills floating beside it (12% sempre, frete grátis, lote prioritário), mid-action of a pill snapping into place, sharp 45-degree key light — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic
+- Center-right: vertical stack of 3-4 rectangular trust badges, each with flat icon + label:
+ 1. Reclame Aqui RA1000 badge (#F59E0B background, gold medal icon, white text "RA1000 • Nota 9.2")
+ 2. Compra Garantida badge (#10B981 rectangle, lock icon, white text "COMPRA GARANTIDA")
+ 3. Site Blindado / SSL badge (#1E40AF, shield icon, white text "SITE BLINDADO • SSL")
+  4. Google Reviews badge (white background with google colors, "★★★★★ 4.9 (3.847 avaliações)")
+- Below stack of badges: small dark navy text "Nota 9.2/10 no Reclame Aqui"
+- Bottom center: green rectangular CTA button #F59E0B with bold white text "Quero ser fixo" (e.g. COMPRAR COM SEGURANÇA)
+- Thin bottom strip: dark gray small text "7 dias pra arrependimento • Dinheiro de volta • SSL 256 bits"
+
+STYLE:
+- Corporate trust aesthetic, clean, bank-formal
+- All text elements use solid flat colors with correct spelling mandatory
+- Only the product has photographic lighting — all UI elements are flat
+- Badges are rectangular with crisp edges, medals and shields rendered as flat icons
+- Feels official, reduces purchase anxiety
+- Output text in Portuguese (Brazil)
+
+LAYER PRIORITY (if model must crop, keep in this order):
+1. Trust badges stack
+2. Product hero
+3. Headline
+4. CTA
+5. Rating details
+6. Guarantee microtext (can be cropped)
+
+Aspect ratio: 4:5
+
+=== OVERRIDE (these values take priority over any defaults above) ===
+COPY LOCK:
+  HEADLINE (verbatim, mandatory): "RESTOQUE PERMANENTE: 12% OFF SEMPRE."
+  CTA (verbatim, mandatory): "Quero ser fixo"
+  SUBHEADLINE (verbatim): "Virou cliente fixo? Nunca paga preço cheio. Frete grátis em todas as reposições."
+
+DESIGN LOCK:
+  Palette (use these exact hex values, ignore any palette above): #1E3A8A, #FFFFFF, #F59E0B, #1E3A8A
+  Typography: headline=primaria black uppercase; sub=secundaria regular sentence
+
+ANTI-PATTERNS: Avoid: rounded corners on all elements (Figma mockup look), pastel colors, generic motivational-poster lighting, perfect symmetry, watermarks, footer bars.
+=== END OVERRIDE ===

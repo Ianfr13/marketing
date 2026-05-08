@@ -1,0 +1,43 @@
+elderly Brazilian man (63) sitting on the edge of a bed in soft morning light through linen curtains, navy Douravita ômega-3 bottle on the nightstand, mid-action of him stretching his shoulder with a relieved smile — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic.
+
+FORMAT: F366 — Pattern Interrupt / Thumb Stop
+ASPECT_RATIO: 4:5 (1080x1350)
+
+Create a scroll-stopping Pattern Interrupt ad in 4:5 aspect ratio for Ômega-3 Douravita.
+
+COMPOSITION (disruption-first layout):
+- Background: single solid saturated color #FFCE00 filling 100% of the frame, with 3% film grain overlay to prevent banding, no gradient
+- Off-center (roughly 30% from left OR 70% from left, pick the more unexpected side): elderly Brazilian man (63) sitting on the edge of a bed in soft morning light through linen curtains, navy Douravita ômega-3 bottle on the nightstand, mid-action of him stretching his shoulder with a relieved smile — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic
+- Headline "ANTES: TRAVADO. AGORA: SOLTO." in black ultra-bold condensed sans-serif (Anton/Impact style), all caps, placed so the text touches or overlaps the product edge — one keyword "TRAVADO" is rendered 2x larger than the rest of the headline
+- Bottom corner (not centered): #F59E0B rectangular CTA button with white bold text "Quero ver", deliberately off-center to break ad-layout convention
+- No decorative elements, no badges, no stars, no icons — the color IS the interrupt
+
+STYLE:
+- Cyber-maximalist flatness, almost glitch-y, reads as "accident" not "design"
+- Feels like a poster ripped from a zine and pasted in the feed
+- Correct spelling mandatory on all text elements
+- Product kept photorealistic as the only "normal" element amid the color chaos
+- Must stop the thumb at Instagram feed thumbnail size (~200px tall)
+- Output text in Portuguese (Brazil)
+
+LAYER PRIORITY (if model must crop, keep in this order):
+1. Background saturated color
+2. Product hero
+3. Headline with keyword emphasis
+4. CTA
+5. Sombra dura (can be cropped)
+
+Aspect ratio: 4:5
+
+=== OVERRIDE (these values take priority over any defaults above) ===
+COPY LOCK:
+  HEADLINE (verbatim, mandatory): "ANTES: TRAVADO. AGORA: SOLTO."
+  CTA (verbatim, mandatory): "Quero ver"
+  SUBHEADLINE (verbatim): "30 dias com ômega-3 puro Douravita e voltei a subir escada sem reclamar."
+
+DESIGN LOCK:
+  Palette (use these exact hex values, ignore any palette above): #1E3A8A, #FFFFFF, #F59E0B, #1E3A8A
+  Typography: headline=primaria black uppercase; sub=secundaria regular sentence
+
+ANTI-PATTERNS: Avoid: rounded corners on all elements (Figma mockup look), pastel colors, generic motivational-poster lighting, perfect symmetry, watermarks, footer bars.
+=== END OVERRIDE ===

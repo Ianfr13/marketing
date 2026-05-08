@@ -1,0 +1,39 @@
+{
+  "canal": "reclame_aqui",
+  "actor": "viralanalyzer/reclameaqui-scraper",
+  "n_brutos": 3,
+  "n_quotes_removidas_idioma": 0,
+  "n_aceitos": 3,
+  "n_quotes_removidas_lgpd": 0,
+  "cost_usd": "0.1500",
+  "trace_id": "omega-3-2026-05-07T20:02:02.949Z-research",
+  "quotes": [
+    {
+      "id": null,
+      "texto": "Vitafor não entrega pedido no prazo e atendimento não resolve",
+      "autor_origem": "reclame_aqui/****",
+      "canal": "reclame_aqui",
+      "url_original": "https://www.reclameaqui.com.br/vitafor/vitafor-nao-entrega-pedido-no-prazo-e-atendimento-nao-resolve_R9eNGUVQMeh-Wwlk/",
+      "engagement": 0,
+      "raw_id": "R9eNGUVQMeh-Wwlk"
+    },
+    {
+      "id": null,
+      "texto": "Pagamento não autorizado via cartão de crédito - ação incorreta e sem aviso prévio do atendimento",
+      "autor_origem": "reclame_aqui/****",
+      "canal": "reclame_aqui",
+      "url_original": "https://www.reclameaqui.com.br/vitafor/pagamento-nao-autorizado-via-cartao-de-credito-acao-incorreta-e-sem-aviso-previo-do-atendimento_tzoJQSkO2aeGbpsv/",
+      "engagement": 0,
+      "raw_id": "tzoJQSkO2aeGbpsv"
+    },
+    {
+      "id": null,
+      "texto": "Pedido não enviado, prazo descumprido e atendimento evasivo  Pedido n #***** Vitafor",
+      "autor_origem": "reclame_aqui/****",
+      "canal": "reclame_aqui",
+      "url_original": "https://www.reclameaqui.com.br/vitafor/pedido-nao-enviado-prazo-descumprido-e-atendimento-evasivo-pedido-n-vitafor_XL0-KtBmXBvEJL_r/",
+      "engagement": 0,
+      "raw_id": "XL0-KtBmXBvEJL_r"
+    }
+  ]
+}

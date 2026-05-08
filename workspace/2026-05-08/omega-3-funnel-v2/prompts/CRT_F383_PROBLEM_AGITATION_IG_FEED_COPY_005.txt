@@ -1,0 +1,43 @@
+editorial still-life of a glass dish containing a few golden ômega-3 capsules with a single drop of water reflecting the navy Douravita bottle in the background, mid-action of the drop hitting a capsule, warm 4500K side key light from 60 degrees — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic.
+
+FORMAT: F383 — Bizarreness Effect / Oddity Standout
+ASPECT_RATIO: 4:5 (1080x1350)
+
+Create a surreal scroll-stopping ad in 4:5 aspect ratio featuring Ômega-3 Douravita in a bizarre and unexpected scene.
+
+COMPOSITION (horizontal layout):
+- Background: solid flat saturated color hot pink #FF4D6D or impossible two-color gradient, zero texture
+- Center: editorial still-life of a glass dish containing a few golden ômega-3 capsules with a single drop of water reflecting the navy Douravita bottle in the background, mid-action of the drop hitting a capsule, warm 4500K side key light from 60 degrees — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic
+- Bizarre element: a single goldfish swimming impossibly through the air around the bottle — floating jar, oversized hand holding product, product surrounded by incongruent objects (fish, clouds, antique clock, dripping honey), impossible physics
+- Lighting contradiction: product lit conventionally while oddity element lit from illogical angle — intentional break of physics
+- Bottom-center or bottom-left: short sober headline "SEU CÉREBRO ESTÁ COM SEDE." in heavy sans-serif (Druk/Archivo Black style), max 4 words, solid flat color contrasting background
+- Bottom-right: brand mark "Douravita" small 6% width
+
+STYLE:
+- Surreal editorial photography, Maurizio Cattelan / Magritte / MSCHF reference
+- Maximum color saturation, hyper-clean, zero photorealistic noise in background
+- The oddity must be visually clear within 0.3 seconds of scroll
+- Tone is deadpan — image is weird but text is dry/quiet, contrast creates tension
+- All text elements use solid flat colors with correct spelling mandatory
+- Output text in Portuguese (Brazil)
+
+LAYER PRIORITY (if model must crop, keep in this order):
+1. Product hero
+2. Oddity element
+3. Headline
+4. Brand mark
+
+Aspect ratio: 4:5
+
+=== OVERRIDE (these values take priority over any defaults above) ===
+COPY LOCK:
+  HEADLINE (verbatim, mandatory): "SEU CÉREBRO ESTÁ COM SEDE."
+  CTA (verbatim, mandatory): "Hidratar minha mente"
+  SUBHEADLINE (verbatim): "Falta de DHA explica esquecimento, foco curto e cansaço mental aos 55+."
+
+DESIGN LOCK:
+  Palette (use these exact hex values, ignore any palette above): #1E3A8A, #FFFFFF, #F59E0B, #1E3A8A
+  Typography: headline=primaria black uppercase; sub=secundaria regular sentence
+
+ANTI-PATTERNS: Avoid: rounded corners on all elements (Figma mockup look), pastel colors, generic motivational-poster lighting, perfect symmetry, watermarks, footer bars.
+=== END OVERRIDE ===

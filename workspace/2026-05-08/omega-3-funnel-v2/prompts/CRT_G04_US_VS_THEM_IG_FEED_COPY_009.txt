@@ -1,0 +1,58 @@
+two ômega-3 bottles side by side on a clean off-white surface — generic competitor on the left (slight blur, label withheld), navy Douravita bottle on the right in sharp focus, soft 45-degree top-left key light, mid-action subtle gradient transition between halves — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic.
+
+FORMAT: G04 — Miniature Diorama World
+ASPECT_RATIO: 4:5 (1080x1350)
+
+You are a world-class advertising art director and commercial photographer creating a bold, conceptual Miniature Diorama World advertisement for Douravita. This is a high-budget tabletop set-design shoot — think OLLY's mini-beach ad, Heinz's miniature train around a ketchup bottle, Weetabix's tiny construction workers building on top of a biscuit.
+
+THE CONCEPT: we have built a physical tabletop diorama at 1:20 scale around the Ômega-3 Douravita. a tabletop miniature world where a 60-year-old couple walks toward the Douravita bottle as if it were a landmark. Everything in the scene except the product is miniature — the people are tiny figures about 3-5cm tall, handcrafted with detail.
+
+DIORAMA THEME: longevidade ativa 55+
+MINIATURE FIGURES: 1:24 scale realistic figures of a 60-year-old couple in walking pose
+SET PROPS: tiny park bench, two-tree silhouette, low fence
+
+COMPOSITION (4:5):
+- Background: soft pastel warm wood (#C8A06A) with a hint of cyclorama curve — the "sky" of the miniature world. Subtle 3% film grain.
+- Center: two ômega-3 bottles side by side on a clean off-white surface — generic competitor on the left (slight blur, label withheld), navy Douravita bottle on the right in sharp focus, soft 45-degree top-left key light, mid-action subtle gradient transition between halves — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic
+- 3-5 miniature figures distributed around/on/near the product as described: approaching the bottle from front-left, mid-stride
+- Set pieces and terrain elements built from real materials: warm wood tabletop, matte paint groundwork, soft pastel sky paper
+- Top 10-12%: headline "NEM TODO ÔMEGA É IGUAL." in friendly medium-bold sans-serif (Futura Medium or Avenir Bold), #FFFFFF, 7% image height, positioned in the "sky" area so it doesn't overlap figures
+- Bottom 6-8%: tiny subheadline "Cuide das articulações como quem cuida do caminho" + minimal CTA
+
+LIGHTING:
+- Warm directional sunlight at 30-45 degrees from upper-left or upper-right, 4800K
+- Soft shadows (diffused golden-hour feel), not harsh
+- Subtle tilt-shift lens simulation: sharp focus on the central miniature action, slight blur on edges — amplifies the "miniature world" effect
+- Color grading: slightly saturated, warm, cheerful — NOT dramatic or dark
+
+HYPERREAL TEXTURES:
+- Every miniature figure has visible clothing details, tiny facial features, proper hair, correct scale proportions
+- Set materials look like real-world materials at miniature scale: fine sand grains, real moss fibers, tiny leaves, woven thread for clothing
+- Product packaging rendered at photorealistic full detail — label legible, branding crisp
+- Ômega-3 Douravita label text correctly spelled with photographic accuracy
+
+REFERENCE IMAGE 1 (must follow if provided): This is the ACTUAL product. Reproduce the packaging exactly — colors, logo, label text — as a life-size object in the miniature world.
+
+COLOR DISCIPLINE:
+- Scene palette: warm wood + product's true colors + coordinated tonal clothing on miniatures
+- No jarring colors that break the "one world" feel
+
+ANTI-GENERIC DIRECTIVE:
+This should NOT look like a CGI cartoon scene. It should look like an actual tabletop diorama built by a hobbyist with tiny handcrafted figures and real materials, photographed for a premium ad. If it looks like a Pixar render, push it toward photorealism. The joy of this format is that the scene ALMOST looks real — that's the magic.
+
+Text crisp, legible, spelled correctly in Portuguese (Brazil).
+
+Aspect ratio: 4:5
+
+=== OVERRIDE (these values take priority over any defaults above) ===
+COPY LOCK:
+  HEADLINE (verbatim, mandatory): "NEM TODO ÔMEGA É IGUAL."
+  CTA (verbatim, mandatory): "Conhecer a diferença"
+  SUBHEADLINE (verbatim): "Triglicerídeo natural absorve 70% mais que éster etílico — e 90% das marcas não conta."
+
+DESIGN LOCK:
+  Palette (use these exact hex values, ignore any palette above): #1E3A8A, #FFFFFF, #F59E0B, #1E3A8A
+  Typography: headline=primaria black uppercase; sub=secundaria regular sentence
+
+ANTI-PATTERNS: Avoid: rounded corners on all elements (Figma mockup look), pastel colors, generic motivational-poster lighting, perfect symmetry, watermarks, footer bars.
+=== END OVERRIDE ===

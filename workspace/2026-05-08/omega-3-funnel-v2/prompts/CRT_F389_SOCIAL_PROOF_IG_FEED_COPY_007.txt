@@ -1,0 +1,42 @@
+navy Douravita ômega-3 bottle centered on a peach pastel background #FFD7BA with frozen golden confetti pieces suspended mid-air around it, soft 3-point studio lighting, sparkle highlights on the bottle's gold-foil label — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic.
+
+FORMAT: F389 — Surprise / Unexpected Delight
+ASPECT_RATIO: 4:5 (1080x1350)
+
+Create a surprise-delight commercial ad in 4:5 aspect ratio featuring Ômega-3 Douravita in a abrir o pote e ver o brilho dourado das cápsulas premium.
+
+COMPOSITION (centered delight reveal):
+- Background: pastel flat color #FFD7BA (soft peach / mint / baby blue), 3% grain overlay
+- Center 60%: navy Douravita ômega-3 bottle centered on a peach pastel background #FFD7BA with frozen golden confetti pieces suspended mid-air around it, soft 3-point studio lighting, sparkle highlights on the bottle's gold-foil label — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic
+- Surrounding: suspended particles / confetti / stars in primary colors #F59E0B #FFD60A #6B8E23, mid-motion freeze
+- Soft 3-point studio light, diffused shadows blur 18px 25% opacity, specular highlights on particles
+- Bottom 15%: short surprised headline "120 MIL BRASILEIROS 55+ JÁ TROCARAM." in rounded sans-serif (Nunito Bold) 44pt, centered, solid dark color #FFFFFF
+- Bottom-right corner: brand mark "Douravita" 5% width
+
+STYLE:
+- Commercial delight photography, Mailchimp / Poppi / Liquid Death visual language
+- Pastel-first palette with primary accents, mid-motion freeze feel (1/4000s)
+- Playful but premium, never cheap
+- All text elements use solid flat colors with correct spelling mandatory
+- Output text in Portuguese (Brazil)
+
+LAYER PRIORITY (if model must crop, keep in this order):
+1. Product hero in delight moment
+2. Surrounding particles/confetti
+3. Headline
+4. Brand mark
+
+Aspect ratio: 4:5
+
+=== OVERRIDE (these values take priority over any defaults above) ===
+COPY LOCK:
+  HEADLINE (verbatim, mandatory): "120 MIL BRASILEIROS 55+ JÁ TROCARAM."
+  CTA (verbatim, mandatory): "Faço parte"
+  SUBHEADLINE (verbatim): "Ômega-3 puro com pureza certificada — sem mercúrio, sem oxidação, sem promessa vazia."
+
+DESIGN LOCK:
+  Palette (use these exact hex values, ignore any palette above): #1E3A8A, #FFFFFF, #F59E0B, #1E3A8A
+  Typography: headline=primaria black uppercase; sub=secundaria regular sentence
+
+ANTI-PATTERNS: Avoid: rounded corners on all elements (Figma mockup look), pastel colors, generic motivational-poster lighting, perfect symmetry, watermarks, footer bars.
+=== END OVERRIDE ===

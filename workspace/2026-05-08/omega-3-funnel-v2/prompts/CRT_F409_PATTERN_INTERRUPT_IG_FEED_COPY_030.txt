@@ -1,0 +1,45 @@
+navy Douravita bottle on a clean industrial off-white surface with a subtle 'LOTE FEV/26' stamp graphic in muted red on the lower-left, mid-action of a calendar page flipping from February to April, soft warm 45-degree top-left key light — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic.
+
+FORMAT: F409 — Garantia de Troca / Devolucao Facil
+ASPECT_RATIO: 4:5 (1080x1350)
+
+Create a risk-reversal guarantee ad in 4:5 aspect ratio for Ômega-3 Douravita.
+
+COMPOSITION (horizontal layout):
+- Background: clean #1E3A8A with very subtle 3% checkmark icon pattern in pale green, optional soft radial gradient white toward #EAF7EE edges, no heavy texture
+- Top-right corner: massive circular green badge #F59E0B (35% of image width) with white bold text "30 DIAS" on top line and "Se não sentir diferença, devolvemos seu dinheiro" on lower line (e.g. "PARA TROCAR OU DEVOLVER"), ultra-bold condensed sans-serif inside, thin golden #D4A017 border ring, badge rotated -8 degrees, large clean drop shadow beneath badge
+- Center-left (35% width): navy Douravita bottle on a clean industrial off-white surface with a subtle 'LOTE FEV/26' stamp graphic in muted red on the lower-left, mid-action of a calendar page flipping from February to April, soft warm 45-degree top-left key light — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic
+- Top-left: headline "EXPERIMENTE" on line one and "SEM RISCO" on line two in black Montserrat Bold uppercase
+- Mid-left vertical list: 3 benefit lines each with a solid green checkmark icon, text in dark gray Inter SemiBold: "30 dias troca-fácil", "Frete reverso grátis", "100% reembolso"
+- Bottom center: solid #F59E0B rectangular CTA button with white bold text "Pular a fila"
+- Bottom micro-text: "*Conforme CDC art. 49" (e.g. "conforme CDC Art. 49") in medium gray Inter Regular
+
+STYLE:
+- Trust-forward, institutional-clean aesthetic
+- Guarantee badge is the dominant visual anchor — it must communicate "safety" at thumbnail size
+- All text solid flat colors with correct spelling mandatory
+- Only hero product has photographic lighting — badge/text flat
+- Output text in Portuguese (Brazil)
+
+LAYER PRIORITY (if model must crop, keep in this order):
+1. Guarantee badge with "DIAS"
+2. Product hero
+3. Headline
+4. Benefit list
+5. CTA
+6. Legal micro-text
+
+Aspect ratio: 4:5
+
+=== OVERRIDE (these values take priority over any defaults above) ===
+COPY LOCK:
+  HEADLINE (verbatim, mandatory): "LOTE FEVEREIRO — EXAUSTO EM ABRIL."
+  CTA (verbatim, mandatory): "Pular a fila"
+  SUBHEADLINE (verbatim): "Reposição prioritária para clientes fixos. Demais: lista de espera de 14 dias."
+
+DESIGN LOCK:
+  Palette (use these exact hex values, ignore any palette above): #1E3A8A, #FFFFFF, #F59E0B, #1E3A8A
+  Typography: headline=primaria black uppercase; sub=secundaria regular sentence
+
+ANTI-PATTERNS: Avoid: rounded corners on all elements (Figma mockup look), pastel colors, generic motivational-poster lighting, perfect symmetry, watermarks, footer bars.
+=== END OVERRIDE ===

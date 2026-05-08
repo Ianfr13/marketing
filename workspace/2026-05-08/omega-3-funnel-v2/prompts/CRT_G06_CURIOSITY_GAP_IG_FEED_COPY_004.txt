@@ -1,0 +1,63 @@
+no scene — typography-as-hero on warning yellow #FFD60A solid background with a massive black ultra-bold condensed headline occupying 60% of the canvas height; small navy Douravita bottle as a 15% catalog-clean cutout in the lower-right corner — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic.
+
+FORMAT: G06 — Curiosity Gap Hook
+ASPECT_RATIO: 4:5 (1080x1350)
+
+You are a world-class advertising art director and commercial photographer creating a bold, conceptual Curiosity Gap Hook advertisement for Douravita. This is a direct-response-style editorial ad — think Mailchimp's weird headlines, The Hustle newsletter covers, Morning Brew's curiosity-driven ads, Tim Ferriss podcast thumbnails.
+
+THE CONCEPT: the ENTIRE ad is dominated by a provocative headline that opens a loop in the viewer's mind — they MUST click to close the gap. The product plays a supporting role, visible in a corner as proof the ad is legit, but the text is the hero.
+
+COMPOSITION (4:5):
+- Background: solid saturated warning yellow (#FFD60A), subtle 2% film grain to feel editorial, no gradient, no props, no distractions
+- Top/Center (55-65% of image height): massive headline "ESSE ÔMEGA ESTÁ ERRADO." in ultra-bold condensed sans-serif (Impact / Helvetica Neue Black / Anton style), tracking tight, color #0A0A0A, centered or left-aligned
+- Highlight treatment on key word: circle — this draws the eye to the "curiosity trigger" word or number within the headline
+- Lower-right or lower-left corner (15-20% of image height): no scene — typography-as-hero on warning yellow #FFD60A solid background with a massive black ultra-bold condensed headline occupying 60% of the canvas height; small navy Douravita bottle as a 15% catalog-clean cutout in the lower-right corner — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic
+- Bottom 10%: subheadline "A diferença molecular que decide se o ômega absorve." in smaller clean sans-serif (Inter SemiBold), same color as main headline or slightly lighter — partially resolves the gap but teases the full answer
+- Bottom edge: clear CTA "Ler agora" in contrasting color pill/bar — the "close the loop" button
+
+HIGHLIGHT TREATMENTS (choose per `HIGHLIGHT_TYPE`):
+- "circled": hand-drawn imperfect circle around the key word in accent #F59E0B or #FFD60A, slightly off-center, rough marker texture
+- "underlined": wavy hand-drawn underline in accent color beneath the key word
+- "color-swap": the key word rendered in accent color while rest is base color
+- "crossed-out": strike-through on a word with replacement word above (for myth-busting headlines)
+- "number-burst": if headline contains a specific number, render that number 20% larger than surrounding text in accent color
+
+TYPOGRAPHY RULES:
+- Headline max 2 lines, each line 3-7 words
+- NO body copy in the image body — everything lives in the headline + subheadline
+- Number or stat in headline must be SPECIFIC ("6 ingredientes", "97%", "R$ XX") — vague numbers kill curiosity
+- Correct spelling non-negotiable in Portuguese (Brazil)
+
+LIGHTING (for product only):
+- Clean catalog lighting on product: soft key from upper-front at 30 degrees, minimal shadow, color temp 5200K
+- Product color true to packaging
+- Product sits flat on the solid color background (no separate surface)
+
+REFERENCE IMAGE 1 (must follow if provided): This is the ACTUAL product. Reproduce the packaging with photographic accuracy in the small corner shot.
+
+COLOR DISCIPLINE:
+- Background: ONE solid color
+- Headline text: ONE color (high contrast to bg)
+- Accent highlight color: ONE additional color (used ONLY on the highlight treatment)
+- Product: true packaging colors
+- Total unique colors in frame: max 4
+
+ANTI-GENERIC DIRECTIVE:
+This should NOT look like a generic "banner ad" or a product-photo-with-text. The text is a HEADLINE, editorial-weight, confident enough that the product shrinks to a supporting role. If the product dominates, shrink it. The curiosity MUST be the star.
+
+Text crisp, legible, spelled correctly in Portuguese (Brazil). Zero typos.
+
+Aspect ratio: 4:5
+
+=== OVERRIDE (these values take priority over any defaults above) ===
+COPY LOCK:
+  HEADLINE (verbatim, mandatory): "ESSE ÔMEGA ESTÁ ERRADO. AGORA ENTENDA POR QUÊ."
+  CTA (verbatim, mandatory): "Ler agora"
+  SUBHEADLINE (verbatim): "A diferença entre triglicerídeo e éster etílico decide se seu corpo absorve."
+
+DESIGN LOCK:
+  Palette (use these exact hex values, ignore any palette above): #1E3A8A, #FFFFFF, #F59E0B, #1E3A8A
+  Typography: headline=primaria black uppercase; sub=secundaria regular sentence
+
+ANTI-PATTERNS: Avoid: rounded corners on all elements (Figma mockup look), pastel colors, generic motivational-poster lighting, perfect symmetry, watermarks, footer bars.
+=== END OVERRIDE ===

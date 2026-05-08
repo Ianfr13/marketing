@@ -1,0 +1,46 @@
+orthographic-style technical product photograph of the navy Douravita ômega-3 bottle on a technical off-white #F8F9FA background with a subtle 0.5px technical grid at 5% opacity, hard key light at 45 degrees top-left with sharp 30-degree shadow at 12px blur 40% opacity, mid-action of a thin cyan callout line being drawn from the bottle to the spec block — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic.
+
+FORMAT: F443 — Spec Sheet / Technical Details
+ASPECT_RATIO: 4:5 (1080x1350)
+
+Create a technical spec-sheet ad in 4:5 aspect ratio for Ômega-3 Douravita.
+
+COMPOSITION (horizontal datasheet layout):
+- Background: clean #FAFAFA with a very subtle technical grid pattern (0.5px lines every 60px, 5% opacity), no banding
+- Top-center: headline "Ômega-3 Douravita | SUPLEMENTO" in Inter Bold #1A1A1A
+- Left 45%: orthographic-style technical product photograph of the navy Douravita ômega-3 bottle on a technical off-white #F8F9FA background with a subtle 0.5px technical grid at 5% opacity, hard key light at 45 degrees top-left with sharp 30-degree shadow at 12px blur 40% opacity, mid-action of a thin cyan callout line being drawn from the bottle to the spec block — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic
+- Thin 1px dark-gray lead lines extending from specific points on the product to labels on the right side (blueprint/technical callout style)
+- Right 55%: structured spec grid with 5 rows, each row has: small monochrome icon on the left, IBM Plex Mono label in medium gray "EPA+DHA" stacked above Inter Bold navy value "600mg"
+- Top-right corner: rectangular #1E3A8A badge with dark navy bold text "PUREZA CERTIFICADA", sharp corners
+- Bottom center: #1E3A8A rectangular CTA button with white Inter Bold text "Ver ficha"
+- Bottom-right: tiny monospace disclaimer "Triglicerídeo natural — biodisponibilidade superior." in IBM Plex Mono 10pt gray 60% opacity
+
+STYLE:
+- Clean technical documentation aesthetic, datasheet from a premium brand (Apple / Dyson / Theragun engineering page)
+- High contrast between product and typography, mobile-first legibility
+- All text elements use solid flat colors with correct spelling mandatory
+- Only the product has photographic lighting — all UI elements, lead lines, and icons are flat vector
+- Output text in Portuguese (Brazil)
+
+LAYER PRIORITY (if model must crop, keep in this order):
+1. Product hero
+2. Spec grid (right side)
+3. Headline
+4. Feature tag badge
+5. CTA
+6. Technical note disclaimer
+
+Aspect ratio: 4:5
+
+=== OVERRIDE (these values take priority over any defaults above) ===
+COPY LOCK:
+  HEADLINE (verbatim, mandatory): "FICHA TÉCNICA: 1000mg POR CÁPSULA, 60 SOFTGELS, IFOS 5★."
+  CTA (verbatim, mandatory): "Ver ficha"
+  SUBHEADLINE (verbatim): "Triglicerídeo natural, óleo de peixe selvagem, embalagem com proteção UV."
+
+DESIGN LOCK:
+  Palette (use these exact hex values, ignore any palette above): #FAFAFA, #1A1A1A, #1E3A8A, #FFFFFF
+  Typography: headline=primaria black uppercase; sub=secundaria regular sentence
+
+ANTI-PATTERNS: Avoid: rounded corners on all elements (Figma mockup look), pastel colors, generic motivational-poster lighting, perfect symmetry, watermarks, footer bars.
+=== END OVERRIDE ===

@@ -1,0 +1,54 @@
+navy Douravita bottle on a clean off-white surface with a faint horizontal price-anchor line graphic in the background, the strikethrough R$129 in muted gray and the new R$79 in bold gold #F59E0B, soft 45-degree top-left key light — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic.
+
+FORMAT: F127 — Compare-at-Price / MSRP Anchor
+ASPECT_RATIO: 4:5 (1080x1350)
+
+Create a clean Compare-at-Price anchor ad in 4:5 aspect ratio for Ômega-3 Douravita.
+
+COMPOSITION (horizontal layout):
+- Background: vertical split in two equal columns. Left column #1E3A8A, right column #FACC15. Subtle 2px vertical divider between them, or soft gradient shadow to separate visually. Add 3% noise overlay to prevent banding
+- Top center (spanning both columns): bold uppercase headline "R$79 EM VEZ DE R$129 — VOCÊ ECONOMIZA R$50." in #FFFFFF, Montserrat Bold style, 2 lines maximum
+- Left column (gray side, labeled MSRP):
+ - Small uppercase label "MSRP / MERCADO" at top in Inter SemiBold #F59E0B
+ - Large strikethrough price "R$129" in Montserrat Bold #6B7280 with bold diagonal strike line
+- Right column (yellow side, labeled here):
+ - Small uppercase label "Loja Oficial Douravita" at top in Inter SemiBold #0A0A0A
+ - Massive "R$79" in Montserrat Black ultra-bold #FFFFFF, occupying 30% of column height
+- Center of image: navy Douravita bottle on a clean off-white surface with a faint horizontal price-anchor line graphic in the background, the strikethrough R$129 in muted gray and the new R$79 in bold gold #F59E0B, soft 45-degree top-left key light — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic
+- Top-right floating badge: circular #F59E0B badge with #FFFFFF bold text "ECONOMIZE R$50", rotated -8 degrees
+- Bottom center: rectangular CTA button in #F59E0B (or black) with white uppercase bold text "Aproveitar a âncora", clean typography
+- Optional micro-badge bottom corner: "Frete grátis acima de R$ 99" in tiny gray text
+
+STYLE:
+- Clean e-commerce design with strong price-anchor contrast
+- All typography uses solid flat colors with correct spelling mandatory
+- Only the hero product has photographic lighting — columns and UI elements stay flat
+- Product must visually "bridge" both columns to show "same product, different price"
+- Commercial photography polish, no stock-photo feel
+- Scroll-stopping: readable at Instagram thumbnail size (~200px tall)
+- Clear visual hierarchy: headline → product → price comparison → CTA
+- Output text in Portuguese (Brazil)
+
+LAYER PRIORITY (if model must crop, keep in this order):
+1. Product hero (centered, bridges columns)
+2. Our price (massive right side)
+3. MSRP price (strikethrough left)
+4. Savings badge
+5. Headline
+6. CTA
+7. Trust micro-badge (can be cropped)
+
+Aspect ratio: 4:5
+
+=== OVERRIDE (these values take priority over any defaults above) ===
+COPY LOCK:
+  HEADLINE (verbatim, mandatory): "R$79 EM VEZ DE R$129 — VOCÊ ECONOMIZA R$50."
+  CTA (verbatim, mandatory): "Aproveitar a âncora"
+  SUBHEADLINE (verbatim): "O preço-âncora é da concorrência premium. A pureza, da Douravita."
+
+DESIGN LOCK:
+  Palette (use these exact hex values, ignore any palette above): #1E3A8A, #FFFFFF, #F59E0B, #1E3A8A
+  Typography: headline=primaria black uppercase; sub=secundaria regular sentence
+
+ANTI-PATTERNS: Avoid: rounded corners on all elements (Figma mockup look), pastel colors, generic motivational-poster lighting, perfect symmetry, watermarks, footer bars.
+=== END OVERRIDE ===

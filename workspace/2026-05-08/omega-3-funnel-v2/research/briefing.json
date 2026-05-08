@@ -1,0 +1,48 @@
+{
+  "campanha_slug": "omega-3-v4",
+  "nicho": "suplementos de ômega-3 para brasileiros 55+",
+  "produto": {
+    "nome": "Ômega-3 Douravita",
+    "categoria": "suplemento",
+    "marca": "Douravita",
+    "paleta": {
+      "primaria": "#1E3A8A",
+      "secundaria": "#F59E0B",
+      "proibidas": [
+        "#FF0000",
+        "#000000"
+      ]
+    },
+    "hero_visual": "matte navy blue plastic bottle with gold foil label reading DOURAVITA / OMEGA 3 / 1000mg / 60 SOFTGEL CAPSULES, dark blue cap, premium supplement aesthetic",
+    "style": "premium",
+    "foto_referencia": "brand/omega-3/pote-frente.png",
+    "referencias_visuais": [
+      {
+        "path": "brand/omega-3/pote-frente.png",
+        "role": "product"
+      }
+    ]
+  },
+  "publico_alvo": "Brasileiros 55+ preocupados com saúde cardiovascular, memória, foco mental e articulações; valorizam pureza/qualidade do óleo de peixe; descrentes de promessas exageradas",
+  "profundidade": "standard",
+  "funil": "tofu",
+  "defaults": {
+    "bucket_floor_mode": "proportional",
+    "relevance_floor": 0.45,
+    "topic_drift_max_pct": 50
+  },
+  "operator_decisions": {
+    "big_idea": "Inflamação silenciosa atrás de articulação dura, esquecimento e cansaço — ômega-3 puro como solução clínica natural",
+    "mecanismo_unico": "EPA+DHA de óleo de peixe selvagem com pureza certificada (sem mercúrio, sem oxidação)"
+  },
+  "oferta": {
+    "preco_de": "129",
+    "preco_por": "79",
+    "desconto_pct": "39",
+    "moeda": "R$",
+    "scarcity_tag": "FRETE GRÁTIS"
+  },
+  "render": {
+    "resolution": "2K"
+  }
+}

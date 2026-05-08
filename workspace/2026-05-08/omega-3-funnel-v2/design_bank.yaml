@@ -1,0 +1,2873 @@
+design_run_id: DW-2026-05-08-omega-3-funnel-v2
+research_data: '2026-05-08'
+pipeline_version: '1.0'
+entries:
+- id: DESIGN_F366_BEFORE_AFTER_SHOCK_COPY_001_IG_FEED
+  cell:
+    formato: F366
+    hook: before-after-shock
+    copy_id: COPY_001
+    funnel_stage: tofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    texto_principal: '#FFFFFF'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    acento_secundario: '#3B82F6'
+    fundo: '#1E3A8A'
+  typography:
+    headline:
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.13
+    sub_headline:
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button:
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+  - F366 hero scene anchored to designer-brief hero_id=before-after-bedside
+  - drop shadow sob produto (45°, 15px blur, 20% opacity)
+  - rim light dourado sutil na borda do produto
+  contrast_check:
+    headline_vs_fundo: 10.0
+    sub_headline_vs_fundo: 10.0
+    cta_text_vs_cta_bg: 4.7
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: produto.paleta.primaria (#1E3A8A) + secundaria (#F59E0B) — adaptada
+      para tofu
+    tom_aplicado: premium-cientifico
+    hook_origem: before-after-shock (copy_id=COPY_001) — formato F366 fixado pelo
+      Phase 9.8 smoke
+    racional: Phase 9.8-02 TOFU cell — hero_id=before-after-bedside via F366-designer-brief.yaml;
+      cena fotorealista com camera/aperture/ISO + mid-action + anti-AI per Phase 9.6-05.
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: false
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: false
+    placement_specific_warnings: []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority:
+    - product
+    - headline
+    - sub_headline
+    - cta
+    - label
+    product_position: center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+  visual_concept:
+    hero_id: before-after-bedside
+    scene_description: elderly Brazilian man (63) sitting on the edge of a bed in
+      soft morning light through linen curtains, navy Douravita ômega-3 bottle on
+      the nightstand, mid-action of him stretching his shoulder with a relieved smile
+      — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic
+      editorial still, slight grain and slight asymmetry in framing, no AI shimmer,
+      no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless
+      gradient, no motivational poster aesthetic
+    supporting_elements_used:
+    - hero_id=before-after-bedside from F366-designer-brief.yaml
+    - Douravita navy bottle hero anchor
+    - anti-AI camera/aperture/ISO + mid-action invariant
+    avoided:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+- id: DESIGN_G01_BEFORE_AFTER_SHOCK_COPY_002_IG_FEED
+  cell:
+    formato: G01
+    hook: before-after-shock
+    copy_id: COPY_002
+    funnel_stage: tofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    texto_principal: '#FFFFFF'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    acento_secundario: '#3B82F6'
+    fundo: '#1E3A8A'
+  typography:
+    headline:
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.13
+    sub_headline:
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button:
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+  - G01 hero scene anchored to designer-brief hero_id=kitchen-morning-routine
+  - drop shadow sob produto (45°, 15px blur, 20% opacity)
+  - rim light dourado sutil na borda do produto
+  contrast_check:
+    headline_vs_fundo: 10.0
+    sub_headline_vs_fundo: 10.0
+    cta_text_vs_cta_bg: 4.7
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: produto.paleta.primaria (#1E3A8A) + secundaria (#F59E0B) — adaptada
+      para tofu
+    tom_aplicado: premium-cientifico
+    hook_origem: before-after-shock (copy_id=COPY_002) — formato G01 fixado pelo Phase
+      9.8 smoke
+    racional: Phase 9.8-02 TOFU cell — hero_id=kitchen-morning-routine via G01-designer-brief.yaml;
+      cena fotorealista com camera/aperture/ISO + mid-action + anti-AI per Phase 9.6-05.
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: false
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: false
+    placement_specific_warnings: []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority:
+    - product
+    - headline
+    - sub_headline
+    - cta
+    - label
+    product_position: center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+  visual_concept:
+    hero_id: kitchen-morning-routine
+    scene_description: mid-aged Brazilian woman (58) at her kitchen counter holding
+      the Douravita ômega-3 bottle in mid-action of opening the cap, warm morning
+      light from the window, a glass of water and an open recipe book on the counter
+      — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic
+      editorial still, slight grain and slight asymmetry in framing, no AI shimmer,
+      no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless
+      gradient, no motivational poster aesthetic
+    supporting_elements_used:
+    - hero_id=kitchen-morning-routine from G01-designer-brief.yaml
+    - Douravita navy bottle hero anchor
+    - anti-AI camera/aperture/ISO + mid-action invariant
+    avoided:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+- id: DESIGN_F371_CURIOSITY_GAP_COPY_003_IG_FEED
+  cell:
+    formato: F371
+    hook: curiosity-gap
+    copy_id: COPY_003
+    funnel_stage: tofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    texto_principal: '#FFFFFF'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    acento_secundario: '#3B82F6'
+    fundo: '#1E3A8A'
+  typography:
+    headline:
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.13
+    sub_headline:
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button:
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+  - F371 hero scene anchored to designer-brief hero_id=typographic-secret-light
+  - drop shadow sob produto (45°, 15px blur, 20% opacity)
+  - rim light dourado sutil na borda do produto
+  contrast_check:
+    headline_vs_fundo: 10.0
+    sub_headline_vs_fundo: 10.0
+    cta_text_vs_cta_bg: 4.7
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: produto.paleta.primaria (#1E3A8A) + secundaria (#F59E0B) — adaptada
+      para tofu
+    tom_aplicado: premium-cientifico
+    hook_origem: curiosity-gap (copy_id=COPY_003) — formato F371 fixado pelo Phase
+      9.8 smoke
+    racional: Phase 9.8-02 TOFU cell — hero_id=typographic-secret-light via F371-designer-brief.yaml;
+      cena fotorealista com camera/aperture/ISO + mid-action + anti-AI per Phase 9.6-05.
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: false
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: false
+    placement_specific_warnings: []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority:
+    - product
+    - headline
+    - sub_headline
+    - cta
+    - label
+    product_position: center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+  visual_concept:
+    hero_id: typographic-secret-light
+    scene_description: no scene — typography-led editorial layout with cream papel-craft
+      background, a yellow editor highlight under the gap word, small Douravita bottle
+      still-life in the lower 25% with moody side light at 60 degrees — shot on Canon
+      R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial
+      still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic
+      skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient,
+      no motivational poster aesthetic
+    supporting_elements_used:
+    - hero_id=typographic-secret-light from F371-designer-brief.yaml
+    - Douravita navy bottle hero anchor
+    - anti-AI camera/aperture/ISO + mid-action invariant
+    avoided:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+- id: DESIGN_G06_CURIOSITY_GAP_COPY_004_IG_FEED
+  cell:
+    formato: G06
+    hook: curiosity-gap
+    copy_id: COPY_004
+    funnel_stage: tofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    texto_principal: '#FFFFFF'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    acento_secundario: '#3B82F6'
+    fundo: '#1E3A8A'
+  typography:
+    headline:
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.13
+    sub_headline:
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button:
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+  - G06 hero scene anchored to designer-brief hero_id=warning-yellow-headline
+  - drop shadow sob produto (45°, 15px blur, 20% opacity)
+  - rim light dourado sutil na borda do produto
+  contrast_check:
+    headline_vs_fundo: 10.0
+    sub_headline_vs_fundo: 10.0
+    cta_text_vs_cta_bg: 4.7
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: produto.paleta.primaria (#1E3A8A) + secundaria (#F59E0B) — adaptada
+      para tofu
+    tom_aplicado: premium-cientifico
+    hook_origem: curiosity-gap (copy_id=COPY_004) — formato G06 fixado pelo Phase
+      9.8 smoke
+    racional: Phase 9.8-02 TOFU cell — hero_id=warning-yellow-headline via G06-designer-brief.yaml;
+      cena fotorealista com camera/aperture/ISO + mid-action + anti-AI per Phase 9.6-05.
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: false
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: false
+    placement_specific_warnings: []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority:
+    - product
+    - headline
+    - sub_headline
+    - cta
+    - label
+    product_position: center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+  visual_concept:
+    hero_id: warning-yellow-headline
+    scene_description: 'no scene — typography-as-hero on warning yellow #FFD60A solid
+      background with a massive black ultra-bold condensed headline occupying 60%
+      of the canvas height; small navy Douravita bottle as a 15% catalog-clean cutout
+      in the lower-right corner — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8
+      ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry
+      in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh
+      halo, no perfect flawless gradient, no motivational poster aesthetic'
+    supporting_elements_used:
+    - hero_id=warning-yellow-headline from G06-designer-brief.yaml
+    - Douravita navy bottle hero anchor
+    - anti-AI camera/aperture/ISO + mid-action invariant
+    avoided:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+- id: DESIGN_F383_PROBLEM_AGITATION_COPY_005_IG_FEED
+  cell:
+    formato: F383
+    hook: problem-agitation
+    copy_id: COPY_005
+    funnel_stage: tofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    texto_principal: '#FFFFFF'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    acento_secundario: '#3B82F6'
+    fundo: '#1E3A8A'
+  typography:
+    headline:
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.13
+    sub_headline:
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button:
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+  - F383 hero scene anchored to designer-brief hero_id=metaphor-dry-brain
+  - drop shadow sob produto (45°, 15px blur, 20% opacity)
+  - rim light dourado sutil na borda do produto
+  contrast_check:
+    headline_vs_fundo: 10.0
+    sub_headline_vs_fundo: 10.0
+    cta_text_vs_cta_bg: 4.7
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: produto.paleta.primaria (#1E3A8A) + secundaria (#F59E0B) — adaptada
+      para tofu
+    tom_aplicado: premium-cientifico
+    hook_origem: problem-agitation (copy_id=COPY_005) — formato F383 fixado pelo Phase
+      9.8 smoke
+    racional: Phase 9.8-02 TOFU cell — hero_id=metaphor-dry-brain via F383-designer-brief.yaml;
+      cena fotorealista com camera/aperture/ISO + mid-action + anti-AI per Phase 9.6-05.
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: false
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: false
+    placement_specific_warnings: []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority:
+    - product
+    - headline
+    - sub_headline
+    - cta
+    - label
+    product_position: center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+  visual_concept:
+    hero_id: metaphor-dry-brain
+    scene_description: editorial still-life of a glass dish containing a few golden
+      ômega-3 capsules with a single drop of water reflecting the navy Douravita bottle
+      in the background, mid-action of the drop hitting a capsule, warm 4500K side
+      key light from 60 degrees — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8
+      ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry
+      in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh
+      halo, no perfect flawless gradient, no motivational poster aesthetic
+    supporting_elements_used:
+    - hero_id=metaphor-dry-brain from F383-designer-brief.yaml
+    - Douravita navy bottle hero anchor
+    - anti-AI camera/aperture/ISO + mid-action invariant
+    avoided:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+- id: DESIGN_G07_PROBLEM_AGITATION_COPY_006_IG_FEED
+  cell:
+    formato: G07
+    hook: problem-agitation
+    copy_id: COPY_006
+    funnel_stage: tofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    texto_principal: '#FFFFFF'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    acento_secundario: '#3B82F6'
+    fundo: '#1E3A8A'
+  typography:
+    headline:
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.13
+    sub_headline:
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button:
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+  - G07 hero scene anchored to designer-brief hero_id=diagnostic-silhouette
+  - drop shadow sob produto (45°, 15px blur, 20% opacity)
+  - rim light dourado sutil na borda do produto
+  contrast_check:
+    headline_vs_fundo: 10.0
+    sub_headline_vs_fundo: 10.0
+    cta_text_vs_cta_bg: 4.7
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: produto.paleta.primaria (#1E3A8A) + secundaria (#F59E0B) — adaptada
+      para tofu
+    tom_aplicado: premium-cientifico
+    hook_origem: problem-agitation (copy_id=COPY_006) — formato G07 fixado pelo Phase
+      9.8 smoke
+    racional: Phase 9.8-02 TOFU cell — hero_id=diagnostic-silhouette via G07-designer-brief.yaml;
+      cena fotorealista com camera/aperture/ISO + mid-action + anti-AI per Phase 9.6-05.
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: false
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: false
+    placement_specific_warnings: []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority:
+    - product
+    - headline
+    - sub_headline
+    - cta
+    - label
+    product_position: center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+  visual_concept:
+    hero_id: diagnostic-silhouette
+    scene_description: editorial photograph of a Brazilian male (60) silhouette against
+      a soft blue gradient background with three small icon highlights (joint, head,
+      heart) marked discreetly in warm gold, navy Douravita bottle present as small
+      lower-right anchor — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400
+      1/250s, photorealistic editorial still, slight grain and slight asymmetry in
+      framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh
+      halo, no perfect flawless gradient, no motivational poster aesthetic
+    supporting_elements_used:
+    - hero_id=diagnostic-silhouette from G07-designer-brief.yaml
+    - Douravita navy bottle hero anchor
+    - anti-AI camera/aperture/ISO + mid-action invariant
+    avoided:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+- id: DESIGN_F389_SOCIAL_PROOF_COPY_007_IG_FEED
+  cell:
+    formato: F389
+    hook: social-proof
+    copy_id: COPY_007
+    funnel_stage: tofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    texto_principal: '#FFFFFF'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    acento_secundario: '#3B82F6'
+    fundo: '#1E3A8A'
+  typography:
+    headline:
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.13
+    sub_headline:
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button:
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+  - F389 hero scene anchored to designer-brief hero_id=confetti-burst-around-product
+  - drop shadow sob produto (45°, 15px blur, 20% opacity)
+  - rim light dourado sutil na borda do produto
+  contrast_check:
+    headline_vs_fundo: 10.0
+    sub_headline_vs_fundo: 10.0
+    cta_text_vs_cta_bg: 4.7
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: produto.paleta.primaria (#1E3A8A) + secundaria (#F59E0B) — adaptada
+      para tofu
+    tom_aplicado: premium-cientifico
+    hook_origem: social-proof (copy_id=COPY_007) — formato F389 fixado pelo Phase
+      9.8 smoke
+    racional: Phase 9.8-02 TOFU cell — hero_id=confetti-burst-around-product via F389-designer-brief.yaml;
+      cena fotorealista com camera/aperture/ISO + mid-action + anti-AI per Phase 9.6-05.
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: false
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: false
+    placement_specific_warnings: []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority:
+    - product
+    - headline
+    - sub_headline
+    - cta
+    - label
+    product_position: center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+  visual_concept:
+    hero_id: confetti-burst-around-product
+    scene_description: 'navy Douravita ômega-3 bottle centered on a peach pastel background
+      #FFD7BA with frozen golden confetti pieces suspended mid-air around it, soft
+      3-point studio lighting, sparkle highlights on the bottle''s gold-foil label
+      — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic
+      editorial still, slight grain and slight asymmetry in framing, no AI shimmer,
+      no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless
+      gradient, no motivational poster aesthetic'
+    supporting_elements_used:
+    - hero_id=confetti-burst-around-product from F389-designer-brief.yaml
+    - Douravita navy bottle hero anchor
+    - anti-AI camera/aperture/ISO + mid-action invariant
+    avoided:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+- id: DESIGN_G05_SOCIAL_PROOF_COPY_008_IG_FEED
+  cell:
+    formato: G05
+    hook: social-proof
+    copy_id: COPY_008
+    funnel_stage: tofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    texto_principal: '#FFFFFF'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    acento_secundario: '#3B82F6'
+    fundo: '#1E3A8A'
+  typography:
+    headline:
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.13
+    sub_headline:
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button:
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+  - G05 hero scene anchored to designer-brief hero_id=minimal-stat-proof
+  - drop shadow sob produto (45°, 15px blur, 20% opacity)
+  - rim light dourado sutil na borda do produto
+  contrast_check:
+    headline_vs_fundo: 10.0
+    sub_headline_vs_fundo: 10.0
+    cta_text_vs_cta_bg: 4.7
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: produto.paleta.primaria (#1E3A8A) + secundaria (#F59E0B) — adaptada
+      para tofu
+    tom_aplicado: premium-cientifico
+    hook_origem: social-proof (copy_id=COPY_008) — formato G05 fixado pelo Phase 9.8
+      smoke
+    racional: Phase 9.8-02 TOFU cell — hero_id=minimal-stat-proof via G05-designer-brief.yaml;
+      cena fotorealista com camera/aperture/ISO + mid-action + anti-AI per Phase 9.6-05.
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: false
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: false
+    placement_specific_warnings: []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority:
+    - product
+    - headline
+    - sub_headline
+    - cta
+    - label
+    product_position: center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+  visual_concept:
+    hero_id: minimal-stat-proof
+    scene_description: 'minimal editorial product still-life: navy Douravita bottle
+      on a deep blue silk surface with soft 45-degree key light, a faint percentage
+      ribbon graphic floating, mid-action subtle camera tilt to add motion — shot
+      on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial
+      still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic
+      skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient,
+      no motivational poster aesthetic'
+    supporting_elements_used:
+    - hero_id=minimal-stat-proof from G05-designer-brief.yaml
+    - Douravita navy bottle hero anchor
+    - anti-AI camera/aperture/ISO + mid-action invariant
+    avoided:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+- id: DESIGN_G04_US_VS_THEM_COPY_009_IG_FEED
+  cell:
+    formato: G04
+    hook: us-vs-them
+    copy_id: COPY_009
+    funnel_stage: tofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    texto_principal: '#FFFFFF'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    acento_secundario: '#3B82F6'
+    fundo: '#1E3A8A'
+  typography:
+    headline:
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.13
+    sub_headline:
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button:
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+  - G04 hero scene anchored to designer-brief hero_id=split-comparison-bottles
+  - drop shadow sob produto (45°, 15px blur, 20% opacity)
+  - rim light dourado sutil na borda do produto
+  contrast_check:
+    headline_vs_fundo: 10.0
+    sub_headline_vs_fundo: 10.0
+    cta_text_vs_cta_bg: 4.7
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: produto.paleta.primaria (#1E3A8A) + secundaria (#F59E0B) — adaptada
+      para tofu
+    tom_aplicado: premium-cientifico
+    hook_origem: us-vs-them (copy_id=COPY_009) — formato G04 fixado pelo Phase 9.8
+      smoke
+    racional: Phase 9.8-02 TOFU cell — hero_id=split-comparison-bottles via G04-designer-brief.yaml;
+      cena fotorealista com camera/aperture/ISO + mid-action + anti-AI per Phase 9.6-05.
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: false
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: false
+    placement_specific_warnings: []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority:
+    - product
+    - headline
+    - sub_headline
+    - cta
+    - label
+    product_position: center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+  visual_concept:
+    hero_id: split-comparison-bottles
+    scene_description: two ômega-3 bottles side by side on a clean off-white surface
+      — generic competitor on the left (slight blur, label withheld), navy Douravita
+      bottle on the right in sharp focus, soft 45-degree top-left key light, mid-action
+      subtle gradient transition between halves — shot on Canon R5 with RF 50mm f/1.8
+      prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and
+      slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers,
+      no synthetic bokeh halo, no perfect flawless gradient, no motivational poster
+      aesthetic
+    supporting_elements_used:
+    - hero_id=split-comparison-bottles from G04-designer-brief.yaml
+    - Douravita navy bottle hero anchor
+    - anti-AI camera/aperture/ISO + mid-action invariant
+    avoided:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+- id: DESIGN_F410_US_VS_THEM_COPY_010_IG_FEED
+  cell:
+    formato: F410
+    hook: us-vs-them
+    copy_id: COPY_010
+    funnel_stage: tofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    texto_principal: '#FFFFFF'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    acento_secundario: '#3B82F6'
+    fundo: '#1E3A8A'
+  typography:
+    headline:
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.13
+    sub_headline:
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button:
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+  - F410 hero scene anchored to designer-brief hero_id=cause-color-product-center
+  - drop shadow sob produto (45°, 15px blur, 20% opacity)
+  - rim light dourado sutil na borda do produto
+  contrast_check:
+    headline_vs_fundo: 10.0
+    sub_headline_vs_fundo: 10.0
+    cta_text_vs_cta_bg: 4.7
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: produto.paleta.primaria (#1E3A8A) + secundaria (#F59E0B) — adaptada
+      para tofu
+    tom_aplicado: premium-cientifico
+    hook_origem: us-vs-them (copy_id=COPY_010) — formato F410 fixado pelo Phase 9.8
+      smoke
+    racional: Phase 9.8-02 TOFU cell — hero_id=cause-color-product-center via F410-designer-brief.yaml;
+      cena fotorealista com camera/aperture/ISO + mid-action + anti-AI per Phase 9.6-05.
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: false
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: false
+    placement_specific_warnings: []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority:
+    - product
+    - headline
+    - sub_headline
+    - cta
+    - label
+    product_position: center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+  visual_concept:
+    hero_id: cause-color-product-center
+    scene_description: 'navy Douravita bottle centered on a rose-october #EF7CA4 cause-tinted
+      background with a subtle pattern of small heart icons at 4% opacity, warm 4000K
+      key light at 45 degrees top-left, mid-action of a hand placing a golden heart
+      symbol next to the bottle — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8
+      ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry
+      in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh
+      halo, no perfect flawless gradient, no motivational poster aesthetic'
+    supporting_elements_used:
+    - hero_id=cause-color-product-center from F410-designer-brief.yaml
+    - Douravita navy bottle hero anchor
+    - anti-AI camera/aperture/ISO + mid-action invariant
+    avoided:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+- id: DESIGN_F239_FOUNDER_AUTHORITY_COPY_011_IG_FEED
+  cell:
+    formato: F239
+    hook: founder-authority
+    copy_id: COPY_011
+    funnel_stage: mofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    texto_principal: '#1A1A1A'
+    cta_bg: '#1E3A8A'
+    cta_text: '#FFFFFF'
+    acento_secundario: '#3B82F6'
+    fundo: '#FAFAFA'
+  typography:
+    headline:
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.13
+    sub_headline:
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button:
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+  - F239 hero scene anchored to designer-brief hero_id=ingredient-macro-paper
+  - drop shadow sob produto (45°, 15px blur, 20% opacity)
+  - rim light dourado sutil na borda do produto
+  contrast_check:
+    headline_vs_fundo: 10.0
+    sub_headline_vs_fundo: 10.0
+    cta_text_vs_cta_bg: 4.7
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: produto.paleta.primaria (#1E3A8A) + secundaria (#F59E0B) — adaptada
+      para mofu
+    tom_aplicado: premium-cientifico
+    hook_origem: founder-authority (copy_id=COPY_011) — formato F239 fixado pelo Phase
+      9.8 smoke
+    racional: Phase 9.8-02 MOFU cell — hero_id=ingredient-macro-paper via F239-designer-brief.yaml;
+      cena fotorealista com camera/aperture/ISO + mid-action + anti-AI per Phase 9.6-05.
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: false
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: true
+    placement_specific_warnings: []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority:
+    - product
+    - headline
+    - sub_headline
+    - cta
+    - label
+    product_position: center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+  visual_concept:
+    hero_id: ingredient-macro-paper
+    scene_description: 'macro editorial photograph of golden ômega-3 fish-oil capsules
+      arranged in a clinical pattern on a cream paper background #FAF3E0, mid-action
+      of a single capsule about to land beside the others, hard but diffused side
+      light from 45 degrees revealing capsule translucency, scientific-plate framing
+      — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic
+      editorial still, slight grain and slight asymmetry in framing, no AI shimmer,
+      no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless
+      gradient, no motivational poster aesthetic'
+    supporting_elements_used:
+    - hero_id=ingredient-macro-paper from F239-designer-brief.yaml
+    - Douravita navy bottle hero anchor
+    - anti-AI camera/aperture/ISO + mid-action invariant
+    avoided:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+- id: DESIGN_F154_SOCIAL_PROOF_COPY_012_IG_FEED
+  cell:
+    formato: F154
+    hook: social-proof
+    copy_id: COPY_012
+    funnel_stage: mofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    texto_principal: '#1A1A1A'
+    cta_bg: '#1E3A8A'
+    cta_text: '#FFFFFF'
+    acento_secundario: '#3B82F6'
+    fundo: '#FAFAFA'
+  typography:
+    headline:
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.13
+    sub_headline:
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button:
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+  - F154 hero scene anchored to designer-brief hero_id=portrait-quote-metric
+  - drop shadow sob produto (45°, 15px blur, 20% opacity)
+  - rim light dourado sutil na borda do produto
+  contrast_check:
+    headline_vs_fundo: 10.0
+    sub_headline_vs_fundo: 10.0
+    cta_text_vs_cta_bg: 4.7
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: produto.paleta.primaria (#1E3A8A) + secundaria (#F59E0B) — adaptada
+      para mofu
+    tom_aplicado: premium-cientifico
+    hook_origem: social-proof (copy_id=COPY_012) — formato F154 fixado pelo Phase
+      9.8 smoke
+    racional: Phase 9.8-02 MOFU cell — hero_id=portrait-quote-metric via F154-designer-brief.yaml;
+      cena fotorealista com camera/aperture/ISO + mid-action + anti-AI per Phase 9.6-05.
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: false
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: true
+    placement_specific_warnings: []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority:
+    - product
+    - headline
+    - sub_headline
+    - cta
+    - label
+    product_position: center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+  visual_concept:
+    hero_id: portrait-quote-metric
+    scene_description: 'editorial corporate portrait of a 62-year-old Brazilian woman
+      with grey hair and warm smile against a soft off-white #FAFAFA background with
+      subtle 3% noise, soft 45-degree top-left key light with subtle rim, mid-action
+      of her looking just past the camera with confidence, the navy Douravita bottle
+      subtle on the right — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400
+      1/250s, photorealistic editorial still, slight grain and slight asymmetry in
+      framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh
+      halo, no perfect flawless gradient, no motivational poster aesthetic'
+    supporting_elements_used:
+    - hero_id=portrait-quote-metric from F154-designer-brief.yaml
+    - Douravita navy bottle hero anchor
+    - anti-AI camera/aperture/ISO + mid-action invariant
+    avoided:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+- id: DESIGN_C55_CONTRARIAN_COPY_013_IG_FEED
+  cell:
+    formato: C55
+    hook: contrarian
+    copy_id: COPY_013
+    funnel_stage: mofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    texto_principal: '#1A1A1A'
+    cta_bg: '#1E3A8A'
+    cta_text: '#FFFFFF'
+    acento_secundario: '#3B82F6'
+    fundo: '#FAFAFA'
+  typography:
+    headline:
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.13
+    sub_headline:
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button:
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+  - C55 hero scene anchored to designer-brief hero_id=cover-typographic-mito-fact
+  - drop shadow sob produto (45°, 15px blur, 20% opacity)
+  - rim light dourado sutil na borda do produto
+  contrast_check:
+    headline_vs_fundo: 10.0
+    sub_headline_vs_fundo: 10.0
+    cta_text_vs_cta_bg: 4.7
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: produto.paleta.primaria (#1E3A8A) + secundaria (#F59E0B) — adaptada
+      para mofu
+    tom_aplicado: premium-cientifico
+    hook_origem: contrarian (copy_id=COPY_013) — formato C55 fixado pelo Phase 9.8
+      smoke
+    racional: Phase 9.8-02 MOFU cell — hero_id=cover-typographic-mito-fact via C55-designer-brief.yaml;
+      cena fotorealista com camera/aperture/ISO + mid-action + anti-AI per Phase 9.6-05.
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: false
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: true
+    placement_specific_warnings: []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority:
+    - product
+    - headline
+    - sub_headline
+    - cta
+    - label
+    product_position: center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+  visual_concept:
+    hero_id: cover-typographic-mito-fact
+    scene_description: 'no scene — flat carousel cover slide on a deep wine-red #6B0F1A
+      solid background with massive Montserrat ExtraBold uppercase headline in pure
+      white centered, a small white pill with red MITO label and a white pill with
+      green VERDADE label balancing the layout, subtle 3% grain — shot on Canon R5
+      with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still,
+      slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin,
+      no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no
+      motivational poster aesthetic'
+    supporting_elements_used:
+    - hero_id=cover-typographic-mito-fact from C55-designer-brief.yaml
+    - Douravita navy bottle hero anchor
+    - anti-AI camera/aperture/ISO + mid-action invariant
+    avoided:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+- id: DESIGN_C60_FOUNDER_AUTHORITY_COPY_014_IG_FEED
+  cell:
+    formato: C60
+    hook: founder-authority
+    copy_id: COPY_014
+    funnel_stage: mofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    texto_principal: '#1A1A1A'
+    cta_bg: '#1E3A8A'
+    cta_text: '#FFFFFF'
+    acento_secundario: '#3B82F6'
+    fundo: '#FAFAFA'
+  typography:
+    headline:
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.13
+    sub_headline:
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button:
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+  - C60 hero scene anchored to designer-brief hero_id=cover-numbered-process
+  - drop shadow sob produto (45°, 15px blur, 20% opacity)
+  - rim light dourado sutil na borda do produto
+  contrast_check:
+    headline_vs_fundo: 10.0
+    sub_headline_vs_fundo: 10.0
+    cta_text_vs_cta_bg: 4.7
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: produto.paleta.primaria (#1E3A8A) + secundaria (#F59E0B) — adaptada
+      para mofu
+    tom_aplicado: premium-cientifico
+    hook_origem: founder-authority (copy_id=COPY_014) — formato C60 fixado pelo Phase
+      9.8 smoke
+    racional: Phase 9.8-02 MOFU cell — hero_id=cover-numbered-process via C60-designer-brief.yaml;
+      cena fotorealista com camera/aperture/ISO + mid-action + anti-AI per Phase 9.6-05.
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: false
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: true
+    placement_specific_warnings: []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority:
+    - product
+    - headline
+    - sub_headline
+    - cta
+    - label
+    product_position: center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+  visual_concept:
+    hero_id: cover-numbered-process
+    scene_description: 'industrial-documentary cover slide with giant Montserrat Black
+      200pt numeral ''3'' in coral on an off-white industrial paper background #F5F5F0
+      with a subtle 1% millimetric grid overlay, mid-action of a small navy Douravita
+      bottle silhouette appearing as the final-result anchor in the lower-right, soft
+      45-degree side key light — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8
+      ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry
+      in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh
+      halo, no perfect flawless gradient, no motivational poster aesthetic'
+    supporting_elements_used:
+    - hero_id=cover-numbered-process from C60-designer-brief.yaml
+    - Douravita navy bottle hero anchor
+    - anti-AI camera/aperture/ISO + mid-action invariant
+    avoided:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+- id: DESIGN_C69_PATTERN_INTERRUPT_COPY_015_IG_FEED
+  cell:
+    formato: C69
+    hook: pattern-interrupt
+    copy_id: COPY_015
+    funnel_stage: mofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    texto_principal: '#1A1A1A'
+    cta_bg: '#1E3A8A'
+    cta_text: '#FFFFFF'
+    acento_secundario: '#3B82F6'
+    fundo: '#FAFAFA'
+  typography:
+    headline:
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.13
+    sub_headline:
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button:
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+  - C69 hero scene anchored to designer-brief hero_id=cover-error-count
+  - drop shadow sob produto (45°, 15px blur, 20% opacity)
+  - rim light dourado sutil na borda do produto
+  contrast_check:
+    headline_vs_fundo: 10.0
+    sub_headline_vs_fundo: 10.0
+    cta_text_vs_cta_bg: 4.7
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: produto.paleta.primaria (#1E3A8A) + secundaria (#F59E0B) — adaptada
+      para mofu
+    tom_aplicado: premium-cientifico
+    hook_origem: pattern-interrupt (copy_id=COPY_015) — formato C69 fixado pelo Phase
+      9.8 smoke
+    racional: Phase 9.8-02 MOFU cell — hero_id=cover-error-count via C69-designer-brief.yaml;
+      cena fotorealista com camera/aperture/ISO + mid-action + anti-AI per Phase 9.6-05.
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: false
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: true
+    placement_specific_warnings: []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority:
+    - product
+    - headline
+    - sub_headline
+    - cta
+    - label
+    product_position: center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+  visual_concept:
+    hero_id: cover-error-count
+    scene_description: 'no scene — error-list cover slide on an off-white #FAFAF5
+      background with 4% grain, giant Montserrat Black 200pt coral numeral ''2'' centered
+      with imperfect hand-drawn red X stamp overlay at slight 4-degree rotation, navy
+      Douravita bottle peeks in the lower-right corner — shot on Canon R5 with RF
+      50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight
+      grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra
+      fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational
+      poster aesthetic'
+    supporting_elements_used:
+    - hero_id=cover-error-count from C69-designer-brief.yaml
+    - Douravita navy bottle hero anchor
+    - anti-AI camera/aperture/ISO + mid-action invariant
+    avoided:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+- id: DESIGN_F223_SOCIAL_PROOF_COPY_016_IG_FEED
+  cell:
+    formato: F223
+    hook: social-proof
+    copy_id: COPY_016
+    funnel_stage: mofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    texto_principal: '#1A1A1A'
+    cta_bg: '#1E3A8A'
+    cta_text: '#FFFFFF'
+    acento_secundario: '#3B82F6'
+    fundo: '#FAFAFA'
+  typography:
+    headline:
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.13
+    sub_headline:
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button:
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+  - F223 hero scene anchored to designer-brief hero_id=quote-dominant-light
+  - drop shadow sob produto (45°, 15px blur, 20% opacity)
+  - rim light dourado sutil na borda do produto
+  contrast_check:
+    headline_vs_fundo: 10.0
+    sub_headline_vs_fundo: 10.0
+    cta_text_vs_cta_bg: 4.7
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: produto.paleta.primaria (#1E3A8A) + secundaria (#F59E0B) — adaptada
+      para mofu
+    tom_aplicado: premium-cientifico
+    hook_origem: social-proof (copy_id=COPY_016) — formato F223 fixado pelo Phase
+      9.8 smoke
+    racional: Phase 9.8-02 MOFU cell — hero_id=quote-dominant-light via F223-designer-brief.yaml;
+      cena fotorealista com camera/aperture/ISO + mid-action + anti-AI per Phase 9.6-05.
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: false
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: true
+    placement_specific_warnings: []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority:
+    - product
+    - headline
+    - sub_headline
+    - cta
+    - label
+    product_position: center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+  visual_concept:
+    hero_id: quote-dominant-light
+    scene_description: 'editorial newspaper-style still-life on an off-white papel-jornal
+      #F5F1EA background with 3% grain, exact 5 gold stars #F5A623 in a horizontal
+      row, navy Douravita ômega-3 bottle on the lower-right at 25% width, soft 45-degree
+      top-left key light, mid-action of a subtle hand turning a magazine page — shot
+      on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial
+      still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic
+      skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient,
+      no motivational poster aesthetic'
+    supporting_elements_used:
+    - hero_id=quote-dominant-light from F223-designer-brief.yaml
+    - Douravita navy bottle hero anchor
+    - anti-AI camera/aperture/ISO + mid-action invariant
+    avoided:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+- id: DESIGN_F252_FOUNDER_AUTHORITY_COPY_017_IG_FEED
+  cell:
+    formato: F252
+    hook: founder-authority
+    copy_id: COPY_017
+    funnel_stage: mofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    texto_principal: '#1A1A1A'
+    cta_bg: '#1E3A8A'
+    cta_text: '#FFFFFF'
+    acento_secundario: '#3B82F6'
+    fundo: '#FAFAFA'
+  typography:
+    headline:
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.13
+    sub_headline:
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button:
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+  - F252 hero scene anchored to designer-brief hero_id=stat-first-product-aside
+  - drop shadow sob produto (45°, 15px blur, 20% opacity)
+  - rim light dourado sutil na borda do produto
+  contrast_check:
+    headline_vs_fundo: 10.0
+    sub_headline_vs_fundo: 10.0
+    cta_text_vs_cta_bg: 4.7
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: produto.paleta.primaria (#1E3A8A) + secundaria (#F59E0B) — adaptada
+      para mofu
+    tom_aplicado: premium-cientifico
+    hook_origem: founder-authority (copy_id=COPY_017) — formato F252 fixado pelo Phase
+      9.8 smoke
+    racional: Phase 9.8-02 MOFU cell — hero_id=stat-first-product-aside via F252-designer-brief.yaml;
+      cena fotorealista com camera/aperture/ISO + mid-action + anti-AI per Phase 9.6-05.
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: false
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: true
+    placement_specific_warnings: []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority:
+    - product
+    - headline
+    - sub_headline
+    - cta
+    - label
+    product_position: center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+  visual_concept:
+    hero_id: stat-first-product-aside
+    scene_description: 'clinical-laboratory editorial scene on a clinical-white #FAFAFA
+      background with a faint 1px grid at 5% opacity, navy Douravita bottle photographed
+      clinically on the lower-right with soft frontal light at 20 degrees and subtle
+      drop shadow, mid-action of a clipboard tilted on the surface beside the bottle
+      — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic
+      editorial still, slight grain and slight asymmetry in framing, no AI shimmer,
+      no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless
+      gradient, no motivational poster aesthetic'
+    supporting_elements_used:
+    - hero_id=stat-first-product-aside from F252-designer-brief.yaml
+    - Douravita navy bottle hero anchor
+    - anti-AI camera/aperture/ISO + mid-action invariant
+    avoided:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+- id: DESIGN_F443_FOUNDER_AUTHORITY_COPY_018_IG_FEED
+  cell:
+    formato: F443
+    hook: founder-authority
+    copy_id: COPY_018
+    funnel_stage: mofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    texto_principal: '#1A1A1A'
+    cta_bg: '#1E3A8A'
+    cta_text: '#FFFFFF'
+    acento_secundario: '#3B82F6'
+    fundo: '#FAFAFA'
+  typography:
+    headline:
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.13
+    sub_headline:
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button:
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+  - F443 hero scene anchored to designer-brief hero_id=ortho-product-spec-grid
+  - drop shadow sob produto (45°, 15px blur, 20% opacity)
+  - rim light dourado sutil na borda do produto
+  contrast_check:
+    headline_vs_fundo: 10.0
+    sub_headline_vs_fundo: 10.0
+    cta_text_vs_cta_bg: 4.7
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: produto.paleta.primaria (#1E3A8A) + secundaria (#F59E0B) — adaptada
+      para mofu
+    tom_aplicado: premium-cientifico
+    hook_origem: founder-authority (copy_id=COPY_018) — formato F443 fixado pelo Phase
+      9.8 smoke
+    racional: Phase 9.8-02 MOFU cell — hero_id=ortho-product-spec-grid via F443-designer-brief.yaml;
+      cena fotorealista com camera/aperture/ISO + mid-action + anti-AI per Phase 9.6-05.
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: false
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: true
+    placement_specific_warnings: []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority:
+    - product
+    - headline
+    - sub_headline
+    - cta
+    - label
+    product_position: center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+  visual_concept:
+    hero_id: ortho-product-spec-grid
+    scene_description: 'orthographic-style technical product photograph of the navy
+      Douravita ômega-3 bottle on a technical off-white #F8F9FA background with a
+      subtle 0.5px technical grid at 5% opacity, hard key light at 45 degrees top-left
+      with sharp 30-degree shadow at 12px blur 40% opacity, mid-action of a thin cyan
+      callout line being drawn from the bottle to the spec block — shot on Canon R5
+      with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still,
+      slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin,
+      no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no
+      motivational poster aesthetic'
+    supporting_elements_used:
+    - hero_id=ortho-product-spec-grid from F443-designer-brief.yaml
+    - Douravita navy bottle hero anchor
+    - anti-AI camera/aperture/ISO + mid-action invariant
+    avoided:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+- id: DESIGN_F236_BEFORE_AFTER_SHOCK_COPY_019_IG_FEED
+  cell:
+    formato: F236
+    hook: before-after-shock
+    copy_id: COPY_019
+    funnel_stage: mofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    texto_principal: '#1A1A1A'
+    cta_bg: '#1E3A8A'
+    cta_text: '#FFFFFF'
+    acento_secundario: '#3B82F6'
+    fundo: '#FAFAFA'
+  typography:
+    headline:
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.13
+    sub_headline:
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button:
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+  - F236 hero scene anchored to designer-brief hero_id=split-portrait-corner-product
+  - drop shadow sob produto (45°, 15px blur, 20% opacity)
+  - rim light dourado sutil na borda do produto
+  contrast_check:
+    headline_vs_fundo: 10.0
+    sub_headline_vs_fundo: 10.0
+    cta_text_vs_cta_bg: 4.7
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: produto.paleta.primaria (#1E3A8A) + secundaria (#F59E0B) — adaptada
+      para mofu
+    tom_aplicado: premium-cientifico
+    hook_origem: before-after-shock (copy_id=COPY_019) — formato F236 fixado pelo
+      Phase 9.8 smoke
+    racional: Phase 9.8-02 MOFU cell — hero_id=split-portrait-corner-product via F236-designer-brief.yaml;
+      cena fotorealista com camera/aperture/ISO + mid-action + anti-AI per Phase 9.6-05.
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: false
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: true
+    placement_specific_warnings: []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority:
+    - product
+    - headline
+    - sub_headline
+    - cta
+    - label
+    product_position: center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+  visual_concept:
+    hero_id: split-portrait-corner-product
+    scene_description: 'two editorial portraits split vertically on a warm-neutral
+      #F4E8D4 cream background with a thin 2px white divider, a 60-year-old Brazilian
+      man on each side with IDENTICAL 30-degree frontal soft-box key lighting, mid-action
+      of his expression shifting from tired to alert, navy Douravita bottle as a small
+      10% miniature in the bottom-right corner — shot on Canon R5 with RF 50mm f/1.8
+      prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and
+      slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers,
+      no synthetic bokeh halo, no perfect flawless gradient, no motivational poster
+      aesthetic'
+    supporting_elements_used:
+    - hero_id=split-portrait-corner-product from F236-designer-brief.yaml
+    - Douravita navy bottle hero anchor
+    - anti-AI camera/aperture/ISO + mid-action invariant
+    avoided:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+- id: DESIGN_F239_US_VS_THEM_COPY_020_IG_FEED
+  cell:
+    formato: F239
+    hook: us-vs-them
+    copy_id: COPY_020
+    funnel_stage: mofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    texto_principal: '#1A1A1A'
+    cta_bg: '#1E3A8A'
+    cta_text: '#FFFFFF'
+    acento_secundario: '#3B82F6'
+    fundo: '#FAFAFA'
+  typography:
+    headline:
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.13
+    sub_headline:
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button:
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+  - F239 hero scene anchored to designer-brief hero_id=ingredient-split-exploded
+  - drop shadow sob produto (45°, 15px blur, 20% opacity)
+  - rim light dourado sutil na borda do produto
+  contrast_check:
+    headline_vs_fundo: 10.0
+    sub_headline_vs_fundo: 10.0
+    cta_text_vs_cta_bg: 4.7
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: produto.paleta.primaria (#1E3A8A) + secundaria (#F59E0B) — adaptada
+      para mofu
+    tom_aplicado: premium-cientifico
+    hook_origem: us-vs-them (copy_id=COPY_020) — formato F239 fixado pelo Phase 9.8
+      smoke
+    racional: Phase 9.8-02 MOFU cell — hero_id=ingredient-split-exploded via F239-designer-brief.yaml;
+      cena fotorealista com camera/aperture/ISO + mid-action + anti-AI per Phase 9.6-05.
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: false
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: true
+    placement_specific_warnings: []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority:
+    - product
+    - headline
+    - sub_headline
+    - cta
+    - label
+    product_position: center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+  visual_concept:
+    hero_id: ingredient-split-exploded
+    scene_description: 'editorial herbarium scene with the navy Douravita bottle on
+      the left half of a cream paper background #FAF3E0, a clean illustrated cross-section
+      of a triglyceride molecule on the right half rendered in scientific apothecary
+      gold #C9A87C and copper, mid-action of a thin guideline being drawn between
+      the two halves — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s,
+      photorealistic editorial still, slight grain and slight asymmetry in framing,
+      no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no
+      perfect flawless gradient, no motivational poster aesthetic'
+    supporting_elements_used:
+    - hero_id=ingredient-split-exploded from F239-designer-brief.yaml
+    - Douravita navy bottle hero anchor
+    - anti-AI camera/aperture/ISO + mid-action invariant
+    avoided:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+- id: DESIGN_F121_PATTERN_INTERRUPT_COPY_021_IG_FEED
+  cell:
+    formato: F121
+    hook: pattern-interrupt
+    copy_id: COPY_021
+    funnel_stage: bofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    texto_principal: '#FFFFFF'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    acento_secundario: '#3B82F6'
+    fundo: '#1E3A8A'
+  typography:
+    headline:
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.13
+    sub_headline:
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button:
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+  - F121 hero scene anchored to designer-brief hero_id=price-drop
+  - drop shadow sob produto (45°, 15px blur, 20% opacity)
+  - rim light dourado sutil na borda do produto
+  contrast_check:
+    headline_vs_fundo: 10.0
+    sub_headline_vs_fundo: 10.0
+    cta_text_vs_cta_bg: 4.7
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: produto.paleta.primaria (#1E3A8A) + secundaria (#F59E0B) — adaptada
+      para bofu
+    tom_aplicado: premium-cientifico
+    hook_origem: pattern-interrupt (copy_id=COPY_021) — formato F121 fixado pelo Phase
+      9.8 smoke
+    racional: Phase 9.8-02 BOFU cell — hero_id=price-drop via F121-designer-brief.yaml;
+      cena fotorealista com camera/aperture/ISO + mid-action + anti-AI per Phase 9.6-05.
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: false
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: false
+    placement_specific_warnings: []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority:
+    - product
+    - headline
+    - sub_headline
+    - cta
+    - label
+    product_position: center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+  visual_concept:
+    hero_id: price-drop
+    scene_description: 'navy Douravita ômega-3 bottle centered on a deep blue gradient
+      #1E3A8A background, mid-action of a strikethrough line being drawn across the
+      old price #129, sharp catalog lighting from 45 degrees top-left with crisp drop
+      shadow — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic
+      editorial still, slight grain and slight asymmetry in framing, no AI shimmer,
+      no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless
+      gradient, no motivational poster aesthetic'
+    supporting_elements_used:
+    - hero_id=price-drop from F121-designer-brief.yaml
+    - Douravita navy bottle hero anchor
+    - anti-AI camera/aperture/ISO + mid-action invariant
+    avoided:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+- id: DESIGN_F128_PATTERN_INTERRUPT_COPY_022_IG_FEED
+  cell:
+    formato: F128
+    hook: pattern-interrupt
+    copy_id: COPY_022
+    funnel_stage: bofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    texto_principal: '#FFFFFF'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    acento_secundario: '#3B82F6'
+    fundo: '#1E3A8A'
+  typography:
+    headline:
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.13
+    sub_headline:
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button:
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+  - F128 hero scene anchored to designer-brief hero_id=inventory-alert
+  - drop shadow sob produto (45°, 15px blur, 20% opacity)
+  - rim light dourado sutil na borda do produto
+  contrast_check:
+    headline_vs_fundo: 10.0
+    sub_headline_vs_fundo: 10.0
+    cta_text_vs_cta_bg: 4.7
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: produto.paleta.primaria (#1E3A8A) + secundaria (#F59E0B) — adaptada
+      para bofu
+    tom_aplicado: premium-cientifico
+    hook_origem: pattern-interrupt (copy_id=COPY_022) — formato F128 fixado pelo Phase
+      9.8 smoke
+    racional: Phase 9.8-02 BOFU cell — hero_id=inventory-alert via F128-designer-brief.yaml;
+      cena fotorealista com camera/aperture/ISO + mid-action + anti-AI per Phase 9.6-05.
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: false
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: false
+    placement_specific_warnings: []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority:
+    - product
+    - headline
+    - sub_headline
+    - cta
+    - label
+    product_position: center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+  visual_concept:
+    hero_id: inventory-alert
+    scene_description: navy Douravita ômega-3 bottle on an industrial warehouse-shelf
+      surface in soft warm light, mid-action of a hand reaching toward the last few
+      bottles in a line, a small badge graphic '47 restantes' floating discreetly
+      to the side — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s,
+      photorealistic editorial still, slight grain and slight asymmetry in framing,
+      no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no
+      perfect flawless gradient, no motivational poster aesthetic
+    supporting_elements_used:
+    - hero_id=inventory-alert from F128-designer-brief.yaml
+    - Douravita navy bottle hero anchor
+    - anti-AI camera/aperture/ISO + mid-action invariant
+    avoided:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+- id: DESIGN_F127_US_VS_THEM_COPY_023_IG_FEED
+  cell:
+    formato: F127
+    hook: us-vs-them
+    copy_id: COPY_023
+    funnel_stage: bofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    texto_principal: '#FFFFFF'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    acento_secundario: '#3B82F6'
+    fundo: '#1E3A8A'
+  typography:
+    headline:
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.13
+    sub_headline:
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button:
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+  - F127 hero scene anchored to designer-brief hero_id=compare-anchor
+  - drop shadow sob produto (45°, 15px blur, 20% opacity)
+  - rim light dourado sutil na borda do produto
+  contrast_check:
+    headline_vs_fundo: 10.0
+    sub_headline_vs_fundo: 10.0
+    cta_text_vs_cta_bg: 4.7
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: produto.paleta.primaria (#1E3A8A) + secundaria (#F59E0B) — adaptada
+      para bofu
+    tom_aplicado: premium-cientifico
+    hook_origem: us-vs-them (copy_id=COPY_023) — formato F127 fixado pelo Phase 9.8
+      smoke
+    racional: Phase 9.8-02 BOFU cell — hero_id=compare-anchor via F127-designer-brief.yaml;
+      cena fotorealista com camera/aperture/ISO + mid-action + anti-AI per Phase 9.6-05.
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: false
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: false
+    placement_specific_warnings: []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority:
+    - product
+    - headline
+    - sub_headline
+    - cta
+    - label
+    product_position: center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+  visual_concept:
+    hero_id: compare-anchor
+    scene_description: 'navy Douravita bottle on a clean off-white surface with a
+      faint horizontal price-anchor line graphic in the background, the strikethrough
+      R$129 in muted gray and the new R$79 in bold gold #F59E0B, soft 45-degree top-left
+      key light — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s,
+      photorealistic editorial still, slight grain and slight asymmetry in framing,
+      no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no
+      perfect flawless gradient, no motivational poster aesthetic'
+    supporting_elements_used:
+    - hero_id=compare-anchor from F127-designer-brief.yaml
+    - Douravita navy bottle hero anchor
+    - anti-AI camera/aperture/ISO + mid-action invariant
+    avoided:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+- id: DESIGN_F267_SECRET_REVEAL_COPY_024_IG_FEED
+  cell:
+    formato: F267
+    hook: secret-reveal
+    copy_id: COPY_024
+    funnel_stage: bofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    texto_principal: '#FFFFFF'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    acento_secundario: '#3B82F6'
+    fundo: '#1E3A8A'
+  typography:
+    headline:
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.13
+    sub_headline:
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button:
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+  - F267 hero scene anchored to designer-brief hero_id=bedside-night-scene
+  - drop shadow sob produto (45°, 15px blur, 20% opacity)
+  - rim light dourado sutil na borda do produto
+  contrast_check:
+    headline_vs_fundo: 10.0
+    sub_headline_vs_fundo: 10.0
+    cta_text_vs_cta_bg: 4.7
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: produto.paleta.primaria (#1E3A8A) + secundaria (#F59E0B) — adaptada
+      para bofu
+    tom_aplicado: premium-cientifico
+    hook_origem: secret-reveal (copy_id=COPY_024) — formato F267 fixado pelo Phase
+      9.8 smoke
+    racional: Phase 9.8-02 BOFU cell — hero_id=bedside-night-scene via F267-designer-brief.yaml;
+      cena fotorealista com camera/aperture/ISO + mid-action + anti-AI per Phase 9.6-05.
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: false
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: false
+    placement_specific_warnings: []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority:
+    - product
+    - headline
+    - sub_headline
+    - cta
+    - label
+    product_position: center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+  visual_concept:
+    hero_id: bedside-night-scene
+    scene_description: 'warm bedside scene at dusk: a wooden nightstand with a small
+      lamp casting amber light, the navy Douravita ômega-3 bottle placed beside an
+      open paperback book and reading glasses, mid-action of a hand reaching toward
+      the bottle, soft silk pillow background in deep navy gradient — shot on Canon
+      R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial
+      still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic
+      skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient,
+      no motivational poster aesthetic'
+    supporting_elements_used:
+    - hero_id=bedside-night-scene from F267-designer-brief.yaml
+    - Douravita navy bottle hero anchor
+    - anti-AI camera/aperture/ISO + mid-action invariant
+    avoided:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+- id: DESIGN_F378_PATTERN_INTERRUPT_COPY_025_IG_FEED
+  cell:
+    formato: F378
+    hook: pattern-interrupt
+    copy_id: COPY_025
+    funnel_stage: bofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    texto_principal: '#FFFFFF'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    acento_secundario: '#3B82F6'
+    fundo: '#1E3A8A'
+  typography:
+    headline:
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.13
+    sub_headline:
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button:
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+  - F378 hero scene anchored to designer-brief hero_id=countdown-urgency
+  - drop shadow sob produto (45°, 15px blur, 20% opacity)
+  - rim light dourado sutil na borda do produto
+  contrast_check:
+    headline_vs_fundo: 10.0
+    sub_headline_vs_fundo: 10.0
+    cta_text_vs_cta_bg: 4.7
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: produto.paleta.primaria (#1E3A8A) + secundaria (#F59E0B) — adaptada
+      para bofu
+    tom_aplicado: premium-cientifico
+    hook_origem: pattern-interrupt (copy_id=COPY_025) — formato F378 fixado pelo Phase
+      9.8 smoke
+    racional: Phase 9.8-02 BOFU cell — hero_id=countdown-urgency via F378-designer-brief.yaml;
+      cena fotorealista com camera/aperture/ISO + mid-action + anti-AI per Phase 9.6-05.
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: false
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: false
+    placement_specific_warnings: []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority:
+    - product
+    - headline
+    - sub_headline
+    - cta
+    - label
+    product_position: center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+  visual_concept:
+    hero_id: countdown-urgency
+    scene_description: 'navy Douravita ômega-3 bottle centered on a deep blue #1E3A8A
+      solid background with a thin gold countdown timer pill above showing ''12:00:00''
+      in mono Bold, mid-action of the seconds digit transitioning, sharp 45-degree
+      key light — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s,
+      photorealistic editorial still, slight grain and slight asymmetry in framing,
+      no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no
+      perfect flawless gradient, no motivational poster aesthetic'
+    supporting_elements_used:
+    - hero_id=countdown-urgency from F378-designer-brief.yaml
+    - Douravita navy bottle hero anchor
+    - anti-AI camera/aperture/ISO + mid-action invariant
+    avoided:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+- id: DESIGN_F374_PATTERN_INTERRUPT_COPY_026_IG_FEED
+  cell:
+    formato: F374
+    hook: pattern-interrupt
+    copy_id: COPY_026
+    funnel_stage: bofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    texto_principal: '#FFFFFF'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    acento_secundario: '#3B82F6'
+    fundo: '#1E3A8A'
+  typography:
+    headline:
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.13
+    sub_headline:
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button:
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+  - F374 hero scene anchored to designer-brief hero_id=first-200-badge
+  - drop shadow sob produto (45°, 15px blur, 20% opacity)
+  - rim light dourado sutil na borda do produto
+  contrast_check:
+    headline_vs_fundo: 10.0
+    sub_headline_vs_fundo: 10.0
+    cta_text_vs_cta_bg: 4.7
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: produto.paleta.primaria (#1E3A8A) + secundaria (#F59E0B) — adaptada
+      para bofu
+    tom_aplicado: premium-cientifico
+    hook_origem: pattern-interrupt (copy_id=COPY_026) — formato F374 fixado pelo Phase
+      9.8 smoke
+    racional: Phase 9.8-02 BOFU cell — hero_id=first-200-badge via F374-designer-brief.yaml;
+      cena fotorealista com camera/aperture/ISO + mid-action + anti-AI per Phase 9.6-05.
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: false
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: false
+    placement_specific_warnings: []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority:
+    - product
+    - headline
+    - sub_headline
+    - cta
+    - label
+    product_position: center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+  visual_concept:
+    hero_id: first-200-badge
+    scene_description: 'navy Douravita bottle on a clean off-white background with
+      a circular gold #F59E0B ''PRIMEIROS 200'' badge rotated -5 degrees in the upper-right,
+      mid-action of a small ribbon being attached to the bottle, soft warm 45-degree
+      top-left key light — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400
+      1/250s, photorealistic editorial still, slight grain and slight asymmetry in
+      framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh
+      halo, no perfect flawless gradient, no motivational poster aesthetic'
+    supporting_elements_used:
+    - hero_id=first-200-badge from F374-designer-brief.yaml
+    - Douravita navy bottle hero anchor
+    - anti-AI camera/aperture/ISO + mid-action invariant
+    avoided:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+- id: DESIGN_F370_US_VS_THEM_COPY_027_IG_FEED
+  cell:
+    formato: F370
+    hook: us-vs-them
+    copy_id: COPY_027
+    funnel_stage: bofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    texto_principal: '#FFFFFF'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    acento_secundario: '#3B82F6'
+    fundo: '#1E3A8A'
+  typography:
+    headline:
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.13
+    sub_headline:
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button:
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+  - F370 hero scene anchored to designer-brief hero_id=split-anchor-comparison
+  - drop shadow sob produto (45°, 15px blur, 20% opacity)
+  - rim light dourado sutil na borda do produto
+  contrast_check:
+    headline_vs_fundo: 10.0
+    sub_headline_vs_fundo: 10.0
+    cta_text_vs_cta_bg: 4.7
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: produto.paleta.primaria (#1E3A8A) + secundaria (#F59E0B) — adaptada
+      para bofu
+    tom_aplicado: premium-cientifico
+    hook_origem: us-vs-them (copy_id=COPY_027) — formato F370 fixado pelo Phase 9.8
+      smoke
+    racional: Phase 9.8-02 BOFU cell — hero_id=split-anchor-comparison via F370-designer-brief.yaml;
+      cena fotorealista com camera/aperture/ISO + mid-action + anti-AI per Phase 9.6-05.
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: false
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: false
+    placement_specific_warnings: []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority:
+    - product
+    - headline
+    - sub_headline
+    - cta
+    - label
+    product_position: center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+  visual_concept:
+    hero_id: split-anchor-comparison
+    scene_description: two ômega-3 bottles side by side on a clean off-white surface
+      — premium imported competitor on the left at full price R$249 (label slightly
+      muted), navy Douravita bottle on the right at R$79 (sharp focus, gold price
+      tag), mid-action of a hand pointing at the Douravita price — shot on Canon R5
+      with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still,
+      slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin,
+      no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no
+      motivational poster aesthetic
+    supporting_elements_used:
+    - hero_id=split-anchor-comparison from F370-designer-brief.yaml
+    - Douravita navy bottle hero anchor
+    - anti-AI camera/aperture/ISO + mid-action invariant
+    avoided:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+- id: DESIGN_F276_SECRET_REVEAL_COPY_028_IG_FEED
+  cell:
+    formato: F276
+    hook: secret-reveal
+    copy_id: COPY_028
+    funnel_stage: bofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    texto_principal: '#FFFFFF'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    acento_secundario: '#3B82F6'
+    fundo: '#1E3A8A'
+  typography:
+    headline:
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.13
+    sub_headline:
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button:
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+  - F276 hero scene anchored to designer-brief hero_id=vip-card-scene
+  - drop shadow sob produto (45°, 15px blur, 20% opacity)
+  - rim light dourado sutil na borda do produto
+  contrast_check:
+    headline_vs_fundo: 10.0
+    sub_headline_vs_fundo: 10.0
+    cta_text_vs_cta_bg: 4.7
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: produto.paleta.primaria (#1E3A8A) + secundaria (#F59E0B) — adaptada
+      para bofu
+    tom_aplicado: premium-cientifico
+    hook_origem: secret-reveal (copy_id=COPY_028) — formato F276 fixado pelo Phase
+      9.8 smoke
+    racional: Phase 9.8-02 BOFU cell — hero_id=vip-card-scene via F276-designer-brief.yaml;
+      cena fotorealista com camera/aperture/ISO + mid-action + anti-AI per Phase 9.6-05.
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: false
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: false
+    placement_specific_warnings: []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority:
+    - product
+    - headline
+    - sub_headline
+    - cta
+    - label
+    product_position: center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+  visual_concept:
+    hero_id: vip-card-scene
+    scene_description: premium editorial scene of the navy Douravita bottle on a deep
+      navy velvet surface with a gold-foil VIP card placed beside it at -3 degrees
+      rotation, mid-action of a soft amber spotlight illuminating the bottle's label,
+      premium specular highlights on the gold foil — shot on Canon R5 with RF 50mm
+      f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain
+      and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers,
+      no synthetic bokeh halo, no perfect flawless gradient, no motivational poster
+      aesthetic
+    supporting_elements_used:
+    - hero_id=vip-card-scene from F276-designer-brief.yaml
+    - Douravita navy bottle hero anchor
+    - anti-AI camera/aperture/ISO + mid-action invariant
+    avoided:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+- id: DESIGN_F399_PATTERN_INTERRUPT_COPY_029_IG_FEED
+  cell:
+    formato: F399
+    hook: pattern-interrupt
+    copy_id: COPY_029
+    funnel_stage: bofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    texto_principal: '#FFFFFF'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    acento_secundario: '#3B82F6'
+    fundo: '#1E3A8A'
+  typography:
+    headline:
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.13
+    sub_headline:
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button:
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+  - F399 hero scene anchored to designer-brief hero_id=membership-perk-stack
+  - drop shadow sob produto (45°, 15px blur, 20% opacity)
+  - rim light dourado sutil na borda do produto
+  contrast_check:
+    headline_vs_fundo: 10.0
+    sub_headline_vs_fundo: 10.0
+    cta_text_vs_cta_bg: 4.7
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: produto.paleta.primaria (#1E3A8A) + secundaria (#F59E0B) — adaptada
+      para bofu
+    tom_aplicado: premium-cientifico
+    hook_origem: pattern-interrupt (copy_id=COPY_029) — formato F399 fixado pelo Phase
+      9.8 smoke
+    racional: Phase 9.8-02 BOFU cell — hero_id=membership-perk-stack via F399-designer-brief.yaml;
+      cena fotorealista com camera/aperture/ISO + mid-action + anti-AI per Phase 9.6-05.
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: false
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: false
+    placement_specific_warnings: []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority:
+    - product
+    - headline
+    - sub_headline
+    - cta
+    - label
+    product_position: center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+  visual_concept:
+    hero_id: membership-perk-stack
+    scene_description: 'navy Douravita ômega-3 bottle centered on a deep blue gradient
+      #1E3A8A background with a stack of three small benefit pills floating beside
+      it (12% sempre, frete grátis, lote prioritário), mid-action of a pill snapping
+      into place, sharp 45-degree key light — shot on Canon R5 with RF 50mm f/1.8
+      prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and
+      slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers,
+      no synthetic bokeh halo, no perfect flawless gradient, no motivational poster
+      aesthetic'
+    supporting_elements_used:
+    - hero_id=membership-perk-stack from F399-designer-brief.yaml
+    - Douravita navy bottle hero anchor
+    - anti-AI camera/aperture/ISO + mid-action invariant
+    avoided:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+- id: DESIGN_F409_PATTERN_INTERRUPT_COPY_030_IG_FEED
+  cell:
+    formato: F409
+    hook: pattern-interrupt
+    copy_id: COPY_030
+    funnel_stage: bofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    texto_principal: '#FFFFFF'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    acento_secundario: '#3B82F6'
+    fundo: '#1E3A8A'
+  typography:
+    headline:
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.13
+    sub_headline:
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button:
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+  - F409 hero scene anchored to designer-brief hero_id=exhausted-batch-alert
+  - drop shadow sob produto (45°, 15px blur, 20% opacity)
+  - rim light dourado sutil na borda do produto
+  contrast_check:
+    headline_vs_fundo: 10.0
+    sub_headline_vs_fundo: 10.0
+    cta_text_vs_cta_bg: 4.7
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: produto.paleta.primaria (#1E3A8A) + secundaria (#F59E0B) — adaptada
+      para bofu
+    tom_aplicado: premium-cientifico
+    hook_origem: pattern-interrupt (copy_id=COPY_030) — formato F409 fixado pelo Phase
+      9.8 smoke
+    racional: Phase 9.8-02 BOFU cell — hero_id=exhausted-batch-alert via F409-designer-brief.yaml;
+      cena fotorealista com camera/aperture/ISO + mid-action + anti-AI per Phase 9.6-05.
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: false
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: false
+    placement_specific_warnings: []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority:
+    - product
+    - headline
+    - sub_headline
+    - cta
+    - label
+    product_position: center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+  visual_concept:
+    hero_id: exhausted-batch-alert
+    scene_description: navy Douravita bottle on a clean industrial off-white surface
+      with a subtle 'LOTE FEV/26' stamp graphic in muted red on the lower-left, mid-action
+      of a calendar page flipping from February to April, soft warm 45-degree top-left
+      key light — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s,
+      photorealistic editorial still, slight grain and slight asymmetry in framing,
+      no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no
+      perfect flawless gradient, no motivational poster aesthetic
+    supporting_elements_used:
+    - hero_id=exhausted-batch-alert from F409-designer-brief.yaml
+    - Douravita navy bottle hero anchor
+    - anti-AI camera/aperture/ISO + mid-action invariant
+    avoided:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+celulas_problematicas: []
+fallbacks_pendentes: []

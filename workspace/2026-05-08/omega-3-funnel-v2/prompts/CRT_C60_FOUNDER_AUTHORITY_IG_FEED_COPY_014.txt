@@ -1,0 +1,37 @@
+industrial-documentary cover slide with giant Montserrat Black 200pt numeral '3' in coral on an off-white industrial paper background #F5F5F0 with a subtle 1% millimetric grid overlay, mid-action of a small navy Douravita bottle silhouette appearing as the final-result anchor in the lower-right, soft 45-degree side key light — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic.
+
+FORMAT: C60 — Process / Workflow Carousel
+ASPECT_RATIO: 4:5 (1080x1350)
+
+Create slide 1 of 6 for a Process/Workflow carousel about purificação do óleo de peixe selvagem in 4:5 aspect ratio.
+
+COMPOSITION:
+- Full-bleed background: #FAFAFA with radial gradient 15% lighter center, subtle 4% film grain and 1% micro-grid overlay
+- Top-center label "PROCESSO EM 4 ETAPAS" in Inter Bold uppercase 22pt, #1E3A8A, letter-spacing +3
+- Center headline "Como o ômega-3 Douravita chega ao seu pote" in white Montserrat Bold uppercase 54pt, max 3 lines
+- Below headline: industrial-documentary cover slide with giant Montserrat Black 200pt numeral '3' in coral on an off-white industrial paper background #F5F5F0 with a subtle 1% millimetric grid overlay, mid-action of a small navy Douravita bottle silhouette appearing as the final-result anchor in the lower-right, soft 45-degree side key light — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic
+- Bottom-center: small coral arrow "<—" with "deslize e veja" caption Inter Medium 18pt white 80%
+- Top-right corner: slide counter "1/6" Inter Medium white 60% opacity
+- Bottom-left: "Douravita" brand mark Inter Regular 14pt white 60% opacity
+
+STYLE: documentary editorial, clean industrial feel, Output text in Portuguese (Brazil)
+
+LAYER PRIORITY:
+1. Cover headline
+2. Product visual
+3. Process label
+4. Swipe indicator
+5. Brand/counter
+
+=== OVERRIDE (these values take priority over any defaults above) ===
+COPY LOCK:
+  HEADLINE (verbatim, mandatory): "ETAPA 3 DE 4: ENVASE EM ATMOSFERA INERTE."
+  CTA (verbatim, mandatory): "Ver o processo"
+  SUBHEADLINE (verbatim): "Sem oxidação, sem mercúrio, sem promessa vazia — assim a Douravita garante o ômega."
+
+DESIGN LOCK:
+  Palette (use these exact hex values, ignore any palette above): #FAFAFA, #1A1A1A, #1E3A8A, #FFFFFF
+  Typography: headline=primaria black uppercase; sub=secundaria regular sentence
+
+ANTI-PATTERNS: Avoid: rounded corners on all elements (Figma mockup look), pastel colors, generic motivational-poster lighting, perfect symmetry, watermarks, footer bars.
+=== END OVERRIDE ===

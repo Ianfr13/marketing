@@ -1,0 +1,69 @@
+editorial photograph of a Brazilian male (60) silhouette against a soft blue gradient background with three small icon highlights (joint, head, heart) marked discreetly in warm gold, navy Douravita bottle present as small lower-right anchor — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic.
+
+FORMAT: G07 — Controversial Take
+ASPECT_RATIO: 4:5 (1080x1350)
+
+You are a world-class advertising art director and commercial photographer creating a bold, conceptual Controversial Take advertisement for Douravita. This is a manifesto-style ad — think Dove's "Real Beauty" campaign typography, Patagonia's "Don't Buy This Jacket", Cards Against Humanity's black-and-white rebellion.
+
+THE CONCEPT: a provocative contrarian statement dominates the ad. The headline directly challenges conventional wisdom in the suplemento category. It's confident enough to polarize — people either nod in agreement or rage-comment. Both drive distribution.
+
+COMPOSITION (4:5):
+- Background: solid cream (#F8F4EC), subtle 4% film grain for editorial/newsprint feel, zero gradient, zero props
+- Dominant (75-80% of image height): manifesto headline "ÔMEGA-3 GENÉRICO ≠ DOURAVITA." rendered in editorial serif, #0A0A0A, left aligned, line-breaks controlled for max rhetorical impact
+- Key word emphasis: italic + underline on key phrase
+- Lower-corner (15-18% of height): editorial photograph of a Brazilian male (60) silhouette against a soft blue gradient background with three small icon highlights (joint, head, heart) marked discreetly in warm gold, navy Douravita bottle present as small lower-right anchor — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic
+- Bottom 6-8%: short byline "DOURAVITA · 2026" in smaller clean type (editorial signoff) + CTA "Apagar o fogo"
+
+HEADLINE TYPOGRAPHY DETAILS:
+- Font: editorial serif (options: "heavy editorial serif like Playfair Display Black", "political sans-serif like Helvetica Neue Black", "newspaper serif like Canela", "stencil military like Bureau Grotesque")
+- If left == "left-aligned": manifesto-style, feels like personal letter
+- If left == "centered": feels like political poster / outdoor billboard
+- Leading tight (1.05-1.10) for density
+- Tracking: 0 or -2% (not too loose — manifesto feels compressed)
+
+EMPHASIS TREATMENTS (choose per `EMPHASIS_TYPE`):
+- "color-swap": the key word or phrase rendered in accent color (#F59E0B) while rest is base color
+- "italic-serif-mix": the key word in italic serif, rest in sans-serif — adds rhetorical weight
+- "crossed-out": word with strike-through and replacement word beside/below (myth-busting)
+- "underlined-hand": hand-drawn underline in accent color beneath the key word
+- "size-burst": key word 1.3x larger than surrounding text in same color
+
+LIGHTING (product):
+- Dramatic side-lighting from upper-right at 60 degrees, key-to-fill ratio 5:1
+- Deep shadow on the opposite side, editorial/noir feel
+- Rim light at -10 degrees from back to separate product from saturated background
+- Color temp 4600K slight warm cast
+
+HYPERREAL TEXTURES:
+- Product packaging rendered sharp, label fully legible — the rebel product is REAL, not conceptual
+- Film grain on background evokes newsprint / editorial magazine
+- Headline typography crisp, zero aliasing, perfect kerning
+
+REFERENCE IMAGE 1 (must follow if provided): This is the ACTUAL product. Reproduce packaging with photographic accuracy in the small corner hero shot.
+
+COLOR DISCIPLINE:
+- Background: ONE solid color
+- Text: ONE color + ONE accent color on the emphasis
+- Product: true packaging colors
+- Total unique colors: max 4
+- No ornamental graphics, no icons, no illustrations — just typography + product + accent
+
+ANTI-GENERIC DIRECTIVE:
+This should NOT look like a quote-card Instagram post. This should NOT look like a motivational slide. It should look like an editorial manifesto — the kind of ad that makes half the people angry and the other half say "FINALLY someone said it". If the headline could appear on any brand's generic quote card, rewrite until it's uniquely confrontational to THIS category.
+
+Text crisp, legible, spelled correctly in Portuguese (Brazil). Zero typos in the manifesto — ONE typo destroys credibility.
+
+Aspect ratio: 4:5
+
+=== OVERRIDE (these values take priority over any defaults above) ===
+COPY LOCK:
+  HEADLINE (verbatim, mandatory): "INFLAMAÇÃO SILENCIOSA."
+  CTA (verbatim, mandatory): "Apagar o fogo"
+  SUBHEADLINE (verbatim): "Articulação dura, memória curta e cansaço — três sinais do mesmo fogo interno."
+
+DESIGN LOCK:
+  Palette (use these exact hex values, ignore any palette above): #1E3A8A, #FFFFFF, #F59E0B, #1E3A8A
+  Typography: headline=primaria black uppercase; sub=secundaria regular sentence
+
+ANTI-PATTERNS: Avoid: rounded corners on all elements (Figma mockup look), pastel colors, generic motivational-poster lighting, perfect symmetry, watermarks, footer bars.
+=== END OVERRIDE ===

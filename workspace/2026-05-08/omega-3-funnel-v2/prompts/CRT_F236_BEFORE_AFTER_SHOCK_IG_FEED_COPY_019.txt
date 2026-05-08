@@ -1,0 +1,49 @@
+two editorial portraits split vertically on a warm-neutral #F4E8D4 cream background with a thin 2px white divider, a 60-year-old Brazilian man on each side with IDENTICAL 30-degree frontal soft-box key lighting, mid-action of his expression shifting from tired to alert, navy Douravita bottle as a small 10% miniature in the bottom-right corner — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic.
+
+FORMAT: F236 — Before/After Skin/Makeup
+ASPECT_RATIO: 4:5 (1080x1350)
+
+Create a photorealistic before/after beauty comparison static ad in 4:5 aspect ratio for Ômega-3 Douravita.
+
+COMPOSITION (vertical split lado-a-lado):
+- Background: #FAFAFA photographic backdrop with subtle 3% grain, identical on both halves
+- Vertical split down the middle with thin 2px #FFFFFF divider line
+- LEFT HALF (before state): photorealistic portrait of homem brasileiro 60 anos, cabelo grisalho, sorriso natural shown with às 14h cansado — natural skin texture visible, pores present, expressão pesada, ombros baixos, no makeup or minimal, neutral expression, key light from 30 degrees frontal soft-box
+- RIGHT HALF (after state): SAME model, SAME lighting, SAME camera distance, SAME angle, SAME framing — but now showing às 18h ainda na ativa — expressão alerta, postura ereta, subtle glow, slightly brighter tone (+5 brightness max), still natural texture
+- Top-left of left half: pill label "ANTES" (BEFORE) small #1E3A8A rounded rectangle with white text Inter SemiBold caps
+- Top-right of right half: pill label "DEPOIS" (AFTER) in brand color #C9A87C rounded rectangle with white text
+- Dead center overlapping the divider: small duration tag "30 DIAS" white text on #1E3A8A rounded pill
+- Bottom center: headline "ENERGIA QUE DURA O DIA INTEIRO" in elegant serif Cormorant Light, charcoal #1A1A1A, 1 line
+- Bottom-right corner: two editorial portraits split vertically on a warm-neutral #F4E8D4 cream background with a thin 2px white divider, a 60-year-old Brazilian man on each side with IDENTICAL 30-degree frontal soft-box key lighting, mid-action of his expression shifting from tired to alert, navy Douravita bottle as a small 10% miniature in the bottom-right corner — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic
+- Bottom-left: small brand wordmark same charcoal
+
+STYLE:
+- Editorial beauty-documentary aesthetic — NOT glossy retouched ad
+- Both portraits must be the SAME person, zero face-swap look, identical bone structure
+- Skin remains textured and human on both sides — the "after" is subtle improvement, not fantasy
+- Lighting, framing, color temperature IDENTICAL in both halves
+- All text solid flat color, correct spelling mandatory
+- Output text in Portuguese (Brazil)
+
+LAYER PRIORITY (if model must crop, keep in this order):
+1. Both portraits (same weight)
+2. Before/after labels
+3. Duration tag
+4. Result headline
+5. Product miniature
+6. Wordmark
+
+Aspect ratio: 4:5
+
+=== OVERRIDE (these values take priority over any defaults above) ===
+COPY LOCK:
+  HEADLINE (verbatim, mandatory): "ANTES: 14h CANSADO. DEPOIS: 18h NA ATIVA."
+  CTA (verbatim, mandatory): "Ver transformação"
+  SUBHEADLINE (verbatim): "Energia mental sustentada após 30 dias com ômega-3 puro Douravita."
+
+DESIGN LOCK:
+  Palette (use these exact hex values, ignore any palette above): #FAFAFA, #1A1A1A, #1E3A8A, #FFFFFF
+  Typography: headline=primaria black uppercase; sub=secundaria regular sentence
+
+ANTI-PATTERNS: Avoid: rounded corners on all elements (Figma mockup look), pastel colors, generic motivational-poster lighting, perfect symmetry, watermarks, footer bars.
+=== END OVERRIDE ===

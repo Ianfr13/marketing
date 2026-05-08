@@ -1,0 +1,49 @@
+clinical-laboratory editorial scene on a clinical-white #FAFAFA background with a faint 1px grid at 5% opacity, navy Douravita bottle photographed clinically on the lower-right with soft frontal light at 20 degrees and subtle drop shadow, mid-action of a clipboard tilted on the surface beside the bottle — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic.
+
+FORMAT: F252 — Science-Backed / Clinical Study
+ASPECT_RATIO: 4:5 (1080x1350)
+
+Create a Science-Backed Clinical Study ad in 4:5 aspect ratio for Ômega-3 Douravita.
+
+COMPOSITION (data-centric clean layout):
+- Background: clinical clean #FAFAFA solid color, optional extremely subtle grid overlay (1px lines every 100px in #FAFAFA)
+- Top-left or top-center: small uppercase monospace tag "ESTUDO CLÍNICO" in blue #2563EB
+- Main stage: giant statistic number "23%" centered or slightly left, in serif typography (Freight Big / GT Super style) bold, color #2563EB, occupying 35-40% of canvas height
+- Below number: qualifying text "redução em" in Inter SemiBold, charcoal #1A1A1A, 2 lines max
+- Horizontal thin divider line 1px #D1D5DB
+- Below divider: study details line "12 semanas, 320 adultos 55+, controle randomizado" in monospace Inter regular, small, spaced with dots (example: "n=248 · estudo randomizado duplo-cego · 90 dias")
+- Right side or bottom-right: clinical-laboratory editorial scene on a clinical-white #FAFAFA background with a faint 1px grid at 5% opacity, navy Douravita bottle photographed clinically on the lower-right with soft frontal light at 20 degrees and subtle drop shadow, mid-action of a clipboard tilted on the surface beside the bottle — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic
+- Bottom: citation "Meta-análise 2024, Journal of Lipid Research" in very small italic serif (example: "Journal of Nutrition, 2024 · DOI: 10.XXXX/XX")
+- Bottom-right: text link CTA "Ver o estudo" in underlined blue (not a filled button)
+
+STYLE:
+- Clinical editorial aesthetic, feels like a medical journal or pharmaceutical fact sheet
+- All typography flat, precise, with correct spelling mandatory
+- No emojis, no exclamation, no pop saturation
+- Photograph the product under soft uniform lighting — no dramatic shadow
+- Convey authority through precision, not aggression
+- Feels like a peer-reviewed paper visual summary
+- Output text in Portuguese (Brazil)
+
+LAYER PRIORITY (if model must crop, keep in this order):
+1. Giant statistic number
+2. Qualifying text
+3. Study details line
+4. ESTUDO CLÍNICO tag
+5. Product shot
+6. Citation source
+
+Aspect ratio: 4:5
+
+=== OVERRIDE (these values take priority over any defaults above) ===
+COPY LOCK:
+  HEADLINE (verbatim, mandatory): "ESTUDO CLÍNICO: 23% DE REDUÇÃO EM TRIGLICÉRIDES EM 12 SEMANAS."
+  CTA (verbatim, mandatory): "Ver o estudo"
+  SUBHEADLINE (verbatim): "Meta-análise 2024: ômega-3 de qualidade clínica reduz triglicérides em adultos 55+."
+
+DESIGN LOCK:
+  Palette (use these exact hex values, ignore any palette above): #FAFAFA, #1A1A1A, #1E3A8A, #FFFFFF
+  Typography: headline=primaria black uppercase; sub=secundaria regular sentence
+
+ANTI-PATTERNS: Avoid: rounded corners on all elements (Figma mockup look), pastel colors, generic motivational-poster lighting, perfect symmetry, watermarks, footer bars.
+=== END OVERRIDE ===

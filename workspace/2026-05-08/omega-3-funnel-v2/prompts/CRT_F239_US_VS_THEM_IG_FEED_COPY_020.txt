@@ -1,0 +1,51 @@
+editorial herbarium scene with the navy Douravita bottle on the left half of a cream paper background #FAF3E0, a clean illustrated cross-section of a triglyceride molecule on the right half rendered in scientific apothecary gold #C9A87C and copper, mid-action of a thin guideline being drawn between the two halves — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic.
+
+FORMAT: F239 — Ingredient Spotlight Card
+ASPECT_RATIO: 4:5 (1080x1350)
+
+Create an editorial ingredient-spotlight static ad in 4:5 aspect ratio for Ômega-3 Douravita, featuring ÔMEGA-3 EPA+DHA as the hero.
+
+COMPOSITION (horizontal scientific-editorial layout):
+- Background: #FAF3E0 with 5-8% fine-art paper grain texture, editorial botanical-laboratory aesthetic
+- Left half (50% width): editorial herbarium scene with the navy Douravita bottle on the left half of a cream paper background #FAF3E0, a clean illustrated cross-section of a triglyceride molecule on the right half rendered in scientific apothecary gold #C9A87C and copper, mid-action of a thin guideline being drawn between the two halves — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic
+- Right half (50% width): ingredient info card:
+  - Top: tiny mono label "INGREDIENTE ESTRELA" (STAR INGREDIENT) in #C9A87C
+  - Hero name: "ÔMEGA-3 EPA+DHA" in Playfair Display Bold 60pt, #2A2A2A
+ - Sub-name italic: "Triglicerídeo natural — óleo de peixe selvagem" in Cormorant Italic 24pt, #6B6B6B
+  - Dose block: "1000mg" in IBM Plex Mono Bold 48pt, #C9A87C, with label "por dose" ("per serving") below in mono 14pt
+  - Three benefit bullets: "• EPA 360mg por dose" / "• DHA 240mg por dose" / "• IFOS 5★ certificado" in Inter Medium 18pt, #2A2A2A, short (max 6 words each)
+  - Origin footer: "Origem: Noruega — grau farmacêutico" small mono 14pt, gray
+- Top-right circular seal: "STAR INGREDIENT" badge in #C9A87C with #2A2A2A text, rotated -5 degrees, apothecary aesthetic
+- Bottom-center: Douravita wordmark small, refined, #C9A87C
+
+STYLE:
+- Scientific-editorial herbarium aesthetic, magazine-research-column feel
+- Ingredient photographed macro, rich in texture detail — like plate from a botanical book or pharmacology manual
+- Typography hierarchy strong: hero name dominates, dose is second focus, bullets supporting
+- Paper grain visible and intentional — reinforces "trust document"
+- All text solid flat color, correct spelling mandatory
+- Output text in Portuguese (Brazil)
+
+LAYER PRIORITY (if model must crop, keep in this order):
+1. Ingredient hero photograph
+2. Ingredient name (hero)
+3. Dose block
+4. Benefit bullets
+5. Scientific sub-name
+6. Origin / certification footer
+7. Spotlight seal
+
+Aspect ratio: 4:5
+
+=== OVERRIDE (these values take priority over any defaults above) ===
+COPY LOCK:
+  HEADLINE (verbatim, mandatory): "TRIGLICERÍDEO NATURAL X ÉSTER ETÍLICO."
+  CTA (verbatim, mandatory): "Comparar formas"
+  SUBHEADLINE (verbatim): "A diferença molecular que decide se 30% ou 70% do ômega chega na sua célula."
+
+DESIGN LOCK:
+  Palette (use these exact hex values, ignore any palette above): #FAFAFA, #1A1A1A, #1E3A8A, #FFFFFF
+  Typography: headline=primaria black uppercase; sub=secundaria regular sentence
+
+ANTI-PATTERNS: Avoid: rounded corners on all elements (Figma mockup look), pastel colors, generic motivational-poster lighting, perfect symmetry, watermarks, footer bars.
+=== END OVERRIDE ===

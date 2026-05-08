@@ -1,0 +1,44 @@
+no scene — typography-led editorial layout with cream papel-craft background, a yellow editor highlight under the gap word, small Douravita bottle still-life in the lower 25% with moody side light at 60 degrees — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic.
+
+FORMAT: F371 — Curiosity Gap / Information Gap
+ASPECT_RATIO: 4:5 (1080x1350)
+
+Create an editorial Curiosity Gap ad in 4:5 aspect ratio for Ômega-3 Douravita (or ômega-3 angle).
+
+COMPOSITION (magazine-article layout):
+- Background: paper #1E3A8A with 5% subtle paper grain texture, mimicking a real printed page
+- Top 8%: small all-caps tag "DOSSIÊ" (e.g., "ESTUDO RECENTE", "DOSSIÊ", "NENHUM MÉDICO CONTOU") in #F59E0B with a small hairline underline
+- Headline area (10-60%): large editorial serif headline "O que 90% dos rótulos de ômega-3 escondem..." in grafite #FFFFFF (Playfair Display / Publico style), 2 to 3 lines, ending with dramatic ellipsis "..." — one key word "escondem" has a #E8C547 highlighter mark behind it
+- Side/corner element (60-75%): no scene — typography-led editorial layout with cream papel-craft background, a yellow editor highlight under the gap word, small Douravita bottle still-life in the lower 25% with moody side light at 60 degrees — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic
+- Subhead (75-85%): italic serif hint "A forma da molécula decide se 30% ou 70% chega na sua célula." (one line, does NOT reveal the answer)
+- CTA (85-92%): simple outlined link-style CTA with text "Quero descobrir" (e.g., "CONTINUAR LENDO") and a small right arrow, no heavy button
+- Bottom (92-100%): small gray credential microcopy "Fonte: análise de 18 marcas brasileiras, 2026." (e.g., source, study name, doctor name)
+
+STYLE:
+- Editorial, magazine, dossier — reads as journalism, not advertising
+- Moody still-life photography if product present, not studio-bright
+- All text correct spelling mandatory, ellipsis deliberately open
+- Never reveal the answer — the gap is the asset
+- Output text in Portuguese (Brazil)
+
+LAYER PRIORITY (if model must crop, keep in this order):
+1. Headline with ellipsis
+2. Highlight word with yellow marker
+3. Subhead italic
+4. CTA link with arrow
+5. Credential microcopy (can be cropped)
+
+Aspect ratio: 4:5
+
+=== OVERRIDE (these values take priority over any defaults above) ===
+COPY LOCK:
+  HEADLINE (verbatim, mandatory): "O QUE 90% DOS ÔMEGAS ESCONDEM?"
+  CTA (verbatim, mandatory): "Quero descobrir"
+  SUBHEADLINE (verbatim): "A forma da molécula muda tudo. Veja o detalhe que sua marca não declara."
+
+DESIGN LOCK:
+  Palette (use these exact hex values, ignore any palette above): #1E3A8A, #FFFFFF, #F59E0B, #1E3A8A
+  Typography: headline=primaria black uppercase; sub=secundaria regular sentence
+
+ANTI-PATTERNS: Avoid: rounded corners on all elements (Figma mockup look), pastel colors, generic motivational-poster lighting, perfect symmetry, watermarks, footer bars.
+=== END OVERRIDE ===

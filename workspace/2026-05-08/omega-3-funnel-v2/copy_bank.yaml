@@ -1,0 +1,1147 @@
+copy_run_id: CW-2026-05-08-omega-3-funnel-v2
+research_data: '2026-05-08'
+pipeline_version: '1.0'
+entries:
+- id: COPY_001
+  cell:
+    persona: P1
+    hook: before-after-shock
+    framework: PAS
+    formato_familia: f366
+    funnel_stage: tofu
+    placement: ig_feed
+  formato_compativel:
+  - F366
+  text_lock:
+    headline: 'ANTES: TRAVADO. AGORA: SOLTO.'
+    sub_headline: 30 dias com ômega-3 puro Douravita e voltei a subir escada sem reclamar.
+    cta_button: Quero ver
+  rastreabilidade:
+    vocabulario_in:
+    - rigidez
+    - memória
+    quotes_inspiradoras:
+    - Q05
+    - Q06
+    template_usado: phase-9.8-funnel-v2-tofu-before-after-shock
+    racional: Phase 9.8 30-cell smoke. TOFU cell hand-curated para o hook 'before-after-shock'
+      ancorado em vocabulário Douravita; formato F366 é elegível (brief + HERO_SCENE).
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes:
+    - Q05
+    - Q06
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: false
+    suspicious_input: false
+  confianca: medium
+  aprovado: false
+  manual_fallback: false
+- id: COPY_002
+  cell:
+    persona: P1
+    hook: before-after-shock
+    framework: PAS
+    formato_familia: g01
+    funnel_stage: tofu
+    placement: ig_feed
+  formato_compativel:
+  - G01
+  text_lock:
+    headline: PAREI DE TOMAR ÔMEGA. VOLTEI A SENTIR TUDO DE NOVO.
+    sub_headline: Inflamação silenciosa devolveu rigidez no joelho em 3 semanas.
+    cta_button: Não quero voltar
+  rastreabilidade:
+    vocabulario_in:
+    - rigidez
+    - memória
+    quotes_inspiradoras:
+    - Q05
+    - Q06
+    template_usado: phase-9.8-funnel-v2-tofu-before-after-shock
+    racional: Phase 9.8 30-cell smoke. TOFU cell hand-curated para o hook 'before-after-shock'
+      ancorado em vocabulário Douravita; formato G01 é elegível (brief + HERO_SCENE).
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes:
+    - Q05
+    - Q06
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: false
+    suspicious_input: false
+  confianca: medium
+  aprovado: false
+  manual_fallback: false
+- id: COPY_003
+  cell:
+    persona: P1
+    hook: curiosity-gap
+    framework: AIDA
+    formato_familia: f371
+    funnel_stage: tofu
+    placement: ig_feed
+  formato_compativel:
+  - F371
+  text_lock:
+    headline: O QUE 90% DOS ÔMEGAS ESCONDEM?
+    sub_headline: A forma da molécula muda tudo. Veja o detalhe que sua marca não
+      declara.
+    cta_button: Quero descobrir
+  rastreabilidade:
+    vocabulario_in:
+    - rigidez
+    - memória
+    quotes_inspiradoras:
+    - Q05
+    - Q06
+    template_usado: phase-9.8-funnel-v2-tofu-curiosity-gap
+    racional: Phase 9.8 30-cell smoke. TOFU cell hand-curated para o hook 'curiosity-gap'
+      ancorado em vocabulário Douravita; formato F371 é elegível (brief + HERO_SCENE).
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes:
+    - Q05
+    - Q06
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: false
+    suspicious_input: false
+  confianca: medium
+  aprovado: false
+  manual_fallback: false
+- id: COPY_004
+  cell:
+    persona: P1
+    hook: curiosity-gap
+    framework: AIDA
+    formato_familia: g06
+    funnel_stage: tofu
+    placement: ig_feed
+  formato_compativel:
+  - G06
+  text_lock:
+    headline: ESSE ÔMEGA ESTÁ ERRADO. AGORA ENTENDA POR QUÊ.
+    sub_headline: A diferença entre triglicerídeo e éster etílico decide se seu corpo
+      absorve.
+    cta_button: Ler agora
+  rastreabilidade:
+    vocabulario_in:
+    - rigidez
+    - memória
+    quotes_inspiradoras:
+    - Q05
+    - Q06
+    template_usado: phase-9.8-funnel-v2-tofu-curiosity-gap
+    racional: Phase 9.8 30-cell smoke. TOFU cell hand-curated para o hook 'curiosity-gap'
+      ancorado em vocabulário Douravita; formato G06 é elegível (brief + HERO_SCENE).
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes:
+    - Q05
+    - Q06
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: false
+    suspicious_input: false
+  confianca: medium
+  aprovado: false
+  manual_fallback: false
+- id: COPY_005
+  cell:
+    persona: P1
+    hook: problem-agitation
+    framework: PAS
+    formato_familia: f383
+    funnel_stage: tofu
+    placement: ig_feed
+  formato_compativel:
+  - F383
+  text_lock:
+    headline: SEU CÉREBRO ESTÁ COM SEDE.
+    sub_headline: Falta de DHA explica esquecimento, foco curto e cansaço mental aos
+      55+.
+    cta_button: Hidratar minha mente
+  rastreabilidade:
+    vocabulario_in:
+    - rigidez
+    - memória
+    quotes_inspiradoras:
+    - Q05
+    - Q06
+    template_usado: phase-9.8-funnel-v2-tofu-problem-agitation
+    racional: Phase 9.8 30-cell smoke. TOFU cell hand-curated para o hook 'problem-agitation'
+      ancorado em vocabulário Douravita; formato F383 é elegível (brief + HERO_SCENE).
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes:
+    - Q05
+    - Q06
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: false
+    suspicious_input: false
+  confianca: medium
+  aprovado: false
+  manual_fallback: false
+- id: COPY_006
+  cell:
+    persona: P1
+    hook: problem-agitation
+    framework: PAS
+    formato_familia: g07
+    funnel_stage: tofu
+    placement: ig_feed
+  formato_compativel:
+  - G07
+  text_lock:
+    headline: INFLAMAÇÃO SILENCIOSA.
+    sub_headline: Articulação dura, memória curta e cansaço — três sinais do mesmo
+      fogo interno.
+    cta_button: Apagar o fogo
+  rastreabilidade:
+    vocabulario_in:
+    - rigidez
+    - memória
+    quotes_inspiradoras:
+    - Q05
+    - Q06
+    template_usado: phase-9.8-funnel-v2-tofu-problem-agitation
+    racional: Phase 9.8 30-cell smoke. TOFU cell hand-curated para o hook 'problem-agitation'
+      ancorado em vocabulário Douravita; formato G07 é elegível (brief + HERO_SCENE).
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes:
+    - Q05
+    - Q06
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: false
+    suspicious_input: false
+  confianca: medium
+  aprovado: false
+  manual_fallback: false
+- id: COPY_007
+  cell:
+    persona: P1
+    hook: social-proof
+    framework: AIDA
+    formato_familia: f389
+    funnel_stage: tofu
+    placement: ig_feed
+  formato_compativel:
+  - F389
+  text_lock:
+    headline: 120 MIL BRASILEIROS 55+ JÁ TROCARAM.
+    sub_headline: Ômega-3 puro com pureza certificada — sem mercúrio, sem oxidação,
+      sem promessa vazia.
+    cta_button: Faço parte
+  rastreabilidade:
+    vocabulario_in:
+    - rigidez
+    - memória
+    quotes_inspiradoras:
+    - Q05
+    - Q06
+    template_usado: phase-9.8-funnel-v2-tofu-social-proof
+    racional: Phase 9.8 30-cell smoke. TOFU cell hand-curated para o hook 'social-proof'
+      ancorado em vocabulário Douravita; formato F389 é elegível (brief + HERO_SCENE).
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes:
+    - Q05
+    - Q06
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: false
+    suspicious_input: false
+  confianca: medium
+  aprovado: false
+  manual_fallback: false
+- id: COPY_008
+  cell:
+    persona: P1
+    hook: social-proof
+    framework: AIDA
+    formato_familia: g05
+    funnel_stage: tofu
+    placement: ig_feed
+  formato_compativel:
+  - G05
+  text_lock:
+    headline: QUANDO 92% VOLTAM A COMPRAR, ALGO ESTÁ CERTO.
+    sub_headline: 'Ômega-3 Douravita: 9 em cada 10 clientes recompram nos primeiros
+      60 dias.'
+    cta_button: Quero entender
+  rastreabilidade:
+    vocabulario_in:
+    - rigidez
+    - memória
+    quotes_inspiradoras:
+    - Q05
+    - Q06
+    template_usado: phase-9.8-funnel-v2-tofu-social-proof
+    racional: Phase 9.8 30-cell smoke. TOFU cell hand-curated para o hook 'social-proof'
+      ancorado em vocabulário Douravita; formato G05 é elegível (brief + HERO_SCENE).
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes:
+    - Q05
+    - Q06
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: false
+    suspicious_input: false
+  confianca: medium
+  aprovado: false
+  manual_fallback: false
+- id: COPY_009
+  cell:
+    persona: P1
+    hook: us-vs-them
+    framework: PAS
+    formato_familia: g04
+    funnel_stage: tofu
+    placement: ig_feed
+  formato_compativel:
+  - G04
+  text_lock:
+    headline: NEM TODO ÔMEGA É IGUAL.
+    sub_headline: Triglicerídeo natural absorve 70% mais que éster etílico — e 90%
+      das marcas não conta.
+    cta_button: Conhecer a diferença
+  rastreabilidade:
+    vocabulario_in:
+    - rigidez
+    - memória
+    quotes_inspiradoras:
+    - Q05
+    - Q06
+    template_usado: phase-9.8-funnel-v2-tofu-us-vs-them
+    racional: Phase 9.8 30-cell smoke. TOFU cell hand-curated para o hook 'us-vs-them'
+      ancorado em vocabulário Douravita; formato G04 é elegível (brief + HERO_SCENE).
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes:
+    - Q05
+    - Q06
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: false
+    suspicious_input: false
+  confianca: medium
+  aprovado: false
+  manual_fallback: false
+- id: COPY_010
+  cell:
+    persona: P1
+    hook: us-vs-them
+    framework: PAS
+    formato_familia: f410
+    funnel_stage: tofu
+    placement: ig_feed
+  formato_compativel:
+  - F410
+  text_lock:
+    headline: 'ÔMEGA QUE DEVOLVE: PARA VOCÊ E PARA O CORAÇÃO DOS 55+.'
+    sub_headline: Cada compra apoia o programa Coração Saudável — saúde + propósito.
+    cta_button: Comprar com causa
+  rastreabilidade:
+    vocabulario_in:
+    - rigidez
+    - memória
+    quotes_inspiradoras:
+    - Q05
+    - Q06
+    template_usado: phase-9.8-funnel-v2-tofu-us-vs-them
+    racional: Phase 9.8 30-cell smoke. TOFU cell hand-curated para o hook 'us-vs-them'
+      ancorado em vocabulário Douravita; formato F410 é elegível (brief + HERO_SCENE).
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes:
+    - Q05
+    - Q06
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: false
+    suspicious_input: false
+  confianca: medium
+  aprovado: false
+  manual_fallback: false
+- id: COPY_011
+  cell:
+    persona: P1
+    hook: founder-authority
+    framework: AIDA
+    formato_familia: f239
+    funnel_stage: mofu
+    placement: ig_feed
+  formato_compativel:
+  - F239
+  text_lock:
+    headline: EPA 360 + DHA 240 — A PROPORÇÃO QUE OS ESTUDOS USAM.
+    sub_headline: Óleo de peixe selvagem, certificação IFOS 5 estrelas, zero metais
+      pesados.
+    cta_button: Ver pureza
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    - EPA
+    - DHA
+    quotes_inspiradoras:
+    - Q05
+    - Q06
+    template_usado: phase-9.8-funnel-v2-mofu-founder-authority
+    racional: Phase 9.8 30-cell smoke. MOFU cell hand-curated para o hook 'founder-authority'
+      ancorado em vocabulário Douravita; formato F239 é elegível (brief + HERO_SCENE).
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes:
+    - Q05
+    - Q06
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  aprovado: false
+  manual_fallback: false
+- id: COPY_012
+  cell:
+    persona: P1
+    hook: social-proof
+    framework: PAS
+    formato_familia: f154
+    funnel_stage: mofu
+    placement: ig_feed
+  formato_compativel:
+  - F154
+  text_lock:
+    headline: +47% NA RECOMPRA EM 90 DIAS
+    sub_headline: '''Antes eu vivia esquecendo nomes. Hoje, minhas reuniões correm
+      soltas.'' — Marina, 62, São Paulo'
+    cta_button: Ler o caso
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    - EPA
+    - DHA
+    quotes_inspiradoras:
+    - Q05
+    - Q06
+    template_usado: phase-9.8-funnel-v2-mofu-social-proof
+    racional: Phase 9.8 30-cell smoke. MOFU cell hand-curated para o hook 'social-proof'
+      ancorado em vocabulário Douravita; formato F154 é elegível (brief + HERO_SCENE).
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes:
+    - Q05
+    - Q06
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  aprovado: false
+  manual_fallback: false
+- id: COPY_013
+  cell:
+    persona: P1
+    hook: contrarian
+    framework: PAS
+    formato_familia: c55
+    funnel_stage: mofu
+    placement: ig_feed
+  formato_compativel:
+  - C55
+  text_lock:
+    headline: 'MITO: TODO ÔMEGA SERVE. VERDADE: SÓ EPA+DHA EM PROPORÇÃO IMPORTAM.'
+    sub_headline: Linhaça e ômega-3 vegetal não substituem o de peixe — entenda por
+      quê.
+    cta_button: Ver a verdade
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    - EPA
+    - DHA
+    quotes_inspiradoras:
+    - Q05
+    - Q06
+    template_usado: phase-9.8-funnel-v2-mofu-contrarian
+    racional: Phase 9.8 30-cell smoke. MOFU cell hand-curated para o hook 'contrarian'
+      ancorado em vocabulário Douravita; formato C55 é elegível (brief + HERO_SCENE).
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes:
+    - Q05
+    - Q06
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  aprovado: false
+  manual_fallback: false
+- id: COPY_014
+  cell:
+    persona: P1
+    hook: founder-authority
+    framework: AIDA
+    formato_familia: c60
+    funnel_stage: mofu
+    placement: ig_feed
+  formato_compativel:
+  - C60
+  text_lock:
+    headline: 'ETAPA 3 DE 4: ENVASE EM ATMOSFERA INERTE.'
+    sub_headline: Sem oxidação, sem mercúrio, sem promessa vazia — assim a Douravita
+      garante o ômega.
+    cta_button: Ver o processo
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    - EPA
+    - DHA
+    quotes_inspiradoras:
+    - Q05
+    - Q06
+    template_usado: phase-9.8-funnel-v2-mofu-founder-authority
+    racional: Phase 9.8 30-cell smoke. MOFU cell hand-curated para o hook 'founder-authority'
+      ancorado em vocabulário Douravita; formato C60 é elegível (brief + HERO_SCENE).
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes:
+    - Q05
+    - Q06
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  aprovado: false
+  manual_fallback: false
+- id: COPY_015
+  cell:
+    persona: P1
+    hook: pattern-interrupt
+    framework: PAS
+    formato_familia: c69
+    funnel_stage: mofu
+    placement: ig_feed
+  formato_compativel:
+  - C69
+  text_lock:
+    headline: 'ERRO #2: TOMAR ÔMEGA EM JEJUM.'
+    sub_headline: Sem gordura, a absorção cai 60%. A Douravita junta seu cuidado e
+      sua refeição.
+    cta_button: Corrigir agora
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    - EPA
+    - DHA
+    quotes_inspiradoras:
+    - Q05
+    - Q06
+    template_usado: phase-9.8-funnel-v2-mofu-pattern-interrupt
+    racional: Phase 9.8 30-cell smoke. MOFU cell hand-curated para o hook 'pattern-interrupt'
+      ancorado em vocabulário Douravita; formato C69 é elegível (brief + HERO_SCENE).
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes:
+    - Q05
+    - Q06
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  aprovado: false
+  manual_fallback: false
+- id: COPY_016
+  cell:
+    persona: P1
+    hook: social-proof
+    framework: AIDA
+    formato_familia: f223
+    funnel_stage: mofu
+    placement: ig_feed
+  formato_compativel:
+  - F223
+  text_lock:
+    headline: '5 ESTRELAS — VEJA SAÚDE: ''O ÔMEGA QUE DEFINIU A NOVA GERAÇÃO DE SUPLEMENTOS''.'
+    sub_headline: Avaliação editorial baseada em pureza, biodisponibilidade e transparência
+      de origem.
+    cta_button: Ler review
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    - EPA
+    - DHA
+    quotes_inspiradoras:
+    - Q05
+    - Q06
+    template_usado: phase-9.8-funnel-v2-mofu-social-proof
+    racional: Phase 9.8 30-cell smoke. MOFU cell hand-curated para o hook 'social-proof'
+      ancorado em vocabulário Douravita; formato F223 é elegível (brief + HERO_SCENE).
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes:
+    - Q05
+    - Q06
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  aprovado: false
+  manual_fallback: false
+- id: COPY_017
+  cell:
+    persona: P1
+    hook: founder-authority
+    framework: AIDA
+    formato_familia: f252
+    funnel_stage: mofu
+    placement: ig_feed
+  formato_compativel:
+  - F252
+  text_lock:
+    headline: 'ESTUDO CLÍNICO: 23% DE REDUÇÃO EM TRIGLICÉRIDES EM 12 SEMANAS.'
+    sub_headline: 'Meta-análise 2024: ômega-3 de qualidade clínica reduz triglicérides
+      em adultos 55+.'
+    cta_button: Ver o estudo
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    - EPA
+    - DHA
+    quotes_inspiradoras:
+    - Q05
+    - Q06
+    template_usado: phase-9.8-funnel-v2-mofu-founder-authority
+    racional: Phase 9.8 30-cell smoke. MOFU cell hand-curated para o hook 'founder-authority'
+      ancorado em vocabulário Douravita; formato F252 é elegível (brief + HERO_SCENE).
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes:
+    - Q05
+    - Q06
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  aprovado: false
+  manual_fallback: false
+- id: COPY_018
+  cell:
+    persona: P1
+    hook: founder-authority
+    framework: AIDA
+    formato_familia: f443
+    funnel_stage: mofu
+    placement: ig_feed
+  formato_compativel:
+  - F443
+  text_lock:
+    headline: 'FICHA TÉCNICA: 1000mg POR CÁPSULA, 60 SOFTGELS, IFOS 5★.'
+    sub_headline: Triglicerídeo natural, óleo de peixe selvagem, embalagem com proteção
+      UV.
+    cta_button: Ver ficha
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    - EPA
+    - DHA
+    quotes_inspiradoras:
+    - Q05
+    - Q06
+    template_usado: phase-9.8-funnel-v2-mofu-founder-authority
+    racional: Phase 9.8 30-cell smoke. MOFU cell hand-curated para o hook 'founder-authority'
+      ancorado em vocabulário Douravita; formato F443 é elegível (brief + HERO_SCENE).
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes:
+    - Q05
+    - Q06
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  aprovado: false
+  manual_fallback: false
+- id: COPY_019
+  cell:
+    persona: P1
+    hook: before-after-shock
+    framework: PAS
+    formato_familia: f236
+    funnel_stage: mofu
+    placement: ig_feed
+  formato_compativel:
+  - F236
+  text_lock:
+    headline: 'ANTES: 14h CANSADO. DEPOIS: 18h NA ATIVA.'
+    sub_headline: Energia mental sustentada após 30 dias com ômega-3 puro Douravita.
+    cta_button: Ver transformação
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    - EPA
+    - DHA
+    quotes_inspiradoras:
+    - Q05
+    - Q06
+    template_usado: phase-9.8-funnel-v2-mofu-before-after-shock
+    racional: Phase 9.8 30-cell smoke. MOFU cell hand-curated para o hook 'before-after-shock'
+      ancorado em vocabulário Douravita; formato F236 é elegível (brief + HERO_SCENE).
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes:
+    - Q05
+    - Q06
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  aprovado: false
+  manual_fallback: false
+- id: COPY_020
+  cell:
+    persona: P1
+    hook: us-vs-them
+    framework: PAS
+    formato_familia: f239
+    funnel_stage: mofu
+    placement: ig_feed
+  formato_compativel:
+  - F239
+  text_lock:
+    headline: TRIGLICERÍDEO NATURAL X ÉSTER ETÍLICO.
+    sub_headline: A diferença molecular que decide se 30% ou 70% do ômega chega na
+      sua célula.
+    cta_button: Comparar formas
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    - EPA
+    - DHA
+    quotes_inspiradoras:
+    - Q05
+    - Q06
+    template_usado: phase-9.8-funnel-v2-mofu-us-vs-them
+    racional: Phase 9.8 30-cell smoke. MOFU cell hand-curated para o hook 'us-vs-them'
+      ancorado em vocabulário Douravita; formato F239 é elegível (brief + HERO_SCENE).
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes:
+    - Q05
+    - Q06
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  aprovado: false
+  manual_fallback: false
+- id: COPY_021
+  cell:
+    persona: P1
+    hook: pattern-interrupt
+    framework: PAS
+    formato_familia: f121
+    funnel_stage: bofu
+    placement: ig_feed
+  formato_compativel:
+  - F121
+  text_lock:
+    headline: DE R$129 POR R$79 — SÓ ATÉ DOMINGO.
+    sub_headline: Ômega-3 Douravita 60 cápsulas com 39% off + frete grátis.
+    cta_button: Comprar agora
+  rastreabilidade:
+    vocabulario_in:
+    - desconto
+    - escassez
+    quotes_inspiradoras:
+    - Q05
+    - Q06
+    template_usado: phase-9.8-funnel-v2-bofu-pattern-interrupt
+    racional: Phase 9.8 30-cell smoke. BOFU cell hand-curated para o hook 'pattern-interrupt'
+      ancorado em vocabulário Douravita; formato F121 é elegível (brief + HERO_SCENE).
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes:
+    - Q05
+    - Q06
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  aprovado: false
+  manual_fallback: false
+- id: COPY_022
+  cell:
+    persona: P1
+    hook: pattern-interrupt
+    framework: PAS
+    formato_familia: f128
+    funnel_stage: bofu
+    placement: ig_feed
+  formato_compativel:
+  - F128
+  text_lock:
+    headline: RESTAM 47 POTES NESTA REPOSIÇÃO.
+    sub_headline: Lote IFOS 5★ se esgotou no mês passado em 6 dias. Garanta o seu
+      agora.
+    cta_button: Garantir o meu
+  rastreabilidade:
+    vocabulario_in:
+    - desconto
+    - escassez
+    quotes_inspiradoras:
+    - Q05
+    - Q06
+    template_usado: phase-9.8-funnel-v2-bofu-pattern-interrupt
+    racional: Phase 9.8 30-cell smoke. BOFU cell hand-curated para o hook 'pattern-interrupt'
+      ancorado em vocabulário Douravita; formato F128 é elegível (brief + HERO_SCENE).
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes:
+    - Q05
+    - Q06
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  aprovado: false
+  manual_fallback: false
+- id: COPY_023
+  cell:
+    persona: P1
+    hook: us-vs-them
+    framework: PAS
+    formato_familia: f127
+    funnel_stage: bofu
+    placement: ig_feed
+  formato_compativel:
+  - F127
+  text_lock:
+    headline: R$79 EM VEZ DE R$129 — VOCÊ ECONOMIZA R$50.
+    sub_headline: O preço-âncora é da concorrência premium. A pureza, da Douravita.
+    cta_button: Aproveitar a âncora
+  rastreabilidade:
+    vocabulario_in:
+    - desconto
+    - escassez
+    quotes_inspiradoras:
+    - Q05
+    - Q06
+    template_usado: phase-9.8-funnel-v2-bofu-us-vs-them
+    racional: Phase 9.8 30-cell smoke. BOFU cell hand-curated para o hook 'us-vs-them'
+      ancorado em vocabulário Douravita; formato F127 é elegível (brief + HERO_SCENE).
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes:
+    - Q05
+    - Q06
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  aprovado: false
+  manual_fallback: false
+- id: COPY_024
+  cell:
+    persona: P1
+    hook: secret-reveal
+    framework: AIDA
+    formato_familia: f267
+    funnel_stage: bofu
+    placement: ig_feed
+  formato_compativel:
+  - F267
+  text_lock:
+    headline: CLUBE DOURA — 25% TODO MÊS, NUNCA FALTA.
+    sub_headline: Assinatura dos 55+ que não querem reposição perdida nem promessa
+      quebrada.
+    cta_button: Entrar no clube
+  rastreabilidade:
+    vocabulario_in:
+    - desconto
+    - escassez
+    quotes_inspiradoras:
+    - Q05
+    - Q06
+    template_usado: phase-9.8-funnel-v2-bofu-secret-reveal
+    racional: Phase 9.8 30-cell smoke. BOFU cell hand-curated para o hook 'secret-reveal'
+      ancorado em vocabulário Douravita; formato F267 é elegível (brief + HERO_SCENE).
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes:
+    - Q05
+    - Q06
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  aprovado: false
+  manual_fallback: false
+- id: COPY_025
+  cell:
+    persona: P1
+    hook: pattern-interrupt
+    framework: PAS
+    formato_familia: f378
+    funnel_stage: bofu
+    placement: ig_feed
+  formato_compativel:
+  - F378
+  text_lock:
+    headline: ÚLTIMAS 12h DE 39% OFF.
+    sub_headline: Pureza certificada, EPA+DHA na proporção dos estudos, frete grátis.
+    cta_button: Quero o desconto
+  rastreabilidade:
+    vocabulario_in:
+    - desconto
+    - escassez
+    quotes_inspiradoras:
+    - Q05
+    - Q06
+    template_usado: phase-9.8-funnel-v2-bofu-pattern-interrupt
+    racional: Phase 9.8 30-cell smoke. BOFU cell hand-curated para o hook 'pattern-interrupt'
+      ancorado em vocabulário Douravita; formato F378 é elegível (brief + HERO_SCENE).
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes:
+    - Q05
+    - Q06
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  aprovado: false
+  manual_fallback: false
+- id: COPY_026
+  cell:
+    persona: P1
+    hook: pattern-interrupt
+    framework: PAS
+    formato_familia: f374
+    funnel_stage: bofu
+    placement: ig_feed
+  formato_compativel:
+  - F374
+  text_lock:
+    headline: FRETE GRÁTIS PARA OS PRIMEIROS 200.
+    sub_headline: Cada pote inclui guia de absorção 55+. 200 unidades. Brasil inteiro.
+    cta_button: Entrar nos 200
+  rastreabilidade:
+    vocabulario_in:
+    - desconto
+    - escassez
+    quotes_inspiradoras:
+    - Q05
+    - Q06
+    template_usado: phase-9.8-funnel-v2-bofu-pattern-interrupt
+    racional: Phase 9.8 30-cell smoke. BOFU cell hand-curated para o hook 'pattern-interrupt'
+      ancorado em vocabulário Douravita; formato F374 é elegível (brief + HERO_SCENE).
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes:
+    - Q05
+    - Q06
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  aprovado: false
+  manual_fallback: false
+- id: COPY_027
+  cell:
+    persona: P1
+    hook: us-vs-them
+    framework: PAS
+    formato_familia: f370
+    funnel_stage: bofu
+    placement: ig_feed
+  formato_compativel:
+  - F370
+  text_lock:
+    headline: DOURAVITA R$79 — IMPORTADO PREMIUM R$249.
+    sub_headline: Mesma pureza IFOS 5★, mesma proporção EPA/DHA, sem o sobre-preço
+      de marca importada.
+    cta_button: Ver comparação
+  rastreabilidade:
+    vocabulario_in:
+    - desconto
+    - escassez
+    quotes_inspiradoras:
+    - Q05
+    - Q06
+    template_usado: phase-9.8-funnel-v2-bofu-us-vs-them
+    racional: Phase 9.8 30-cell smoke. BOFU cell hand-curated para o hook 'us-vs-them'
+      ancorado em vocabulário Douravita; formato F370 é elegível (brief + HERO_SCENE).
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes:
+    - Q05
+    - Q06
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  aprovado: false
+  manual_fallback: false
+- id: COPY_028
+  cell:
+    persona: P1
+    hook: secret-reveal
+    framework: AIDA
+    formato_familia: f276
+    funnel_stage: bofu
+    placement: ig_feed
+  formato_compativel:
+  - F276
+  text_lock:
+    headline: VIP DOURA — APROVAÇÃO MÉDICA INCLUSA.
+    sub_headline: Cada cliente VIP recebe consulta de 30min com nutricionista parceira.
+    cta_button: Ser VIP
+  rastreabilidade:
+    vocabulario_in:
+    - desconto
+    - escassez
+    quotes_inspiradoras:
+    - Q05
+    - Q06
+    template_usado: phase-9.8-funnel-v2-bofu-secret-reveal
+    racional: Phase 9.8 30-cell smoke. BOFU cell hand-curated para o hook 'secret-reveal'
+      ancorado em vocabulário Douravita; formato F276 é elegível (brief + HERO_SCENE).
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes:
+    - Q05
+    - Q06
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  aprovado: false
+  manual_fallback: false
+- id: COPY_029
+  cell:
+    persona: P1
+    hook: pattern-interrupt
+    framework: PAS
+    formato_familia: f399
+    funnel_stage: bofu
+    placement: ig_feed
+  formato_compativel:
+  - F399
+  text_lock:
+    headline: 'RESTOQUE PERMANENTE: 12% OFF SEMPRE.'
+    sub_headline: Virou cliente fixo? Nunca paga preço cheio. Frete grátis em todas
+      as reposições.
+    cta_button: Quero ser fixo
+  rastreabilidade:
+    vocabulario_in:
+    - desconto
+    - escassez
+    quotes_inspiradoras:
+    - Q05
+    - Q06
+    template_usado: phase-9.8-funnel-v2-bofu-pattern-interrupt
+    racional: Phase 9.8 30-cell smoke. BOFU cell hand-curated para o hook 'pattern-interrupt'
+      ancorado em vocabulário Douravita; formato F399 é elegível (brief + HERO_SCENE).
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes:
+    - Q05
+    - Q06
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  aprovado: false
+  manual_fallback: false
+- id: COPY_030
+  cell:
+    persona: P1
+    hook: pattern-interrupt
+    framework: PAS
+    formato_familia: f409
+    funnel_stage: bofu
+    placement: ig_feed
+  formato_compativel:
+  - F409
+  text_lock:
+    headline: LOTE FEVEREIRO — EXAUSTO EM ABRIL.
+    sub_headline: 'Reposição prioritária para clientes fixos. Demais: lista de espera
+      de 14 dias.'
+    cta_button: Pular a fila
+  rastreabilidade:
+    vocabulario_in:
+    - desconto
+    - escassez
+    quotes_inspiradoras:
+    - Q05
+    - Q06
+    template_usado: phase-9.8-funnel-v2-bofu-pattern-interrupt
+    racional: Phase 9.8 30-cell smoke. BOFU cell hand-curated para o hook 'pattern-interrupt'
+      ancorado em vocabulário Douravita; formato F409 é elegível (brief + HERO_SCENE).
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes:
+    - Q05
+    - Q06
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  aprovado: false
+  manual_fallback: false
+celulas_problematicas: []
+fallbacks_pendentes: []

@@ -1,0 +1,48 @@
+editorial newspaper-style still-life on an off-white papel-jornal #F5F1EA background with 3% grain, exact 5 gold stars #F5A623 in a horizontal row, navy Douravita ômega-3 bottle on the lower-right at 25% width, soft 45-degree top-left key light, mid-action of a subtle hand turning a magazine page — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic.
+
+FORMAT: F223 — Review / Food Critic Quote
+ASPECT_RATIO: 4:5 (1080x1350)
+
+Create an editorial Review / Food Critic Quote ad in 4:5 aspect ratio for Ômega-3 Douravita.
+
+COMPOSITION (quote-dominant layout):
+- Background: #FAFAFA with subtle 3% newsprint grain texture, no banding
+- Top area (8-18%): five #1E3A8A stars centered, each star ~60px, evenly spaced
+- Upper-center: giant decorative opening quotation mark in #1A1A1A at 20% opacity, approx 200pt, positioned above the quote text
+- Center (25-55%): main quote "O ômega-3 que definiu a nova geração de suplementos brasileiros." in Playfair Display italic serif, dark charcoal #1A1A1A, 54pt, line-height 1.2, centered, max 4 lines
+- Below quote: closing decorative quotation mark mirroring the opening, same light gray and opacity
+- Below quotation: attribution "— Editorial Veja Saúde, VEJA SAÚDE" in Inter Medium uppercase with 0.1em letter-spacing, #6B6B6B, smaller size
+- Below attribution: thin horizontal rule line in medium gray
+- Bottom area (75-92%): editorial newspaper-style still-life on an off-white papel-jornal #F5F1EA background with 3% grain, exact 5 gold stars #F5A623 in a horizontal row, navy Douravita ômega-3 bottle on the lower-right at 25% width, soft 45-degree top-left key light, mid-action of a subtle hand turning a magazine page — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic
+- Bottom strip (92-98%): CTA "Ler review" in Inter SemiBold uppercase, underlined, charcoal color, NOT a button
+
+STYLE:
+- Editorial newspaper / food magazine pull-quote aesthetic
+- Typography is HERO — product photo is secondary visual proof
+- All text elements use solid flat colors with correct spelling mandatory
+- Restrained, prestigious, NOT promotional
+- Quote reads like a genuine review excerpt, not marketing copy
+- Output text in Portuguese (Brazil)
+
+LAYER PRIORITY (if model must crop, keep in this order):
+1. Quote text
+2. Five stars
+3. Attribution
+4. Product hero photo
+5. Product name
+6. CTA link
+
+Aspect ratio: 4:5
+
+=== OVERRIDE (these values take priority over any defaults above) ===
+COPY LOCK:
+  HEADLINE (verbatim, mandatory): "5 ESTRELAS — VEJA SAÚDE: 'O ÔMEGA QUE DEFINIU A NOVA GERAÇÃO DE SUPLEMENTOS'."
+  CTA (verbatim, mandatory): "Ler review"
+  SUBHEADLINE (verbatim): "Avaliação editorial baseada em pureza, biodisponibilidade e transparência de origem."
+
+DESIGN LOCK:
+  Palette (use these exact hex values, ignore any palette above): #FAFAFA, #1A1A1A, #1E3A8A, #FFFFFF
+  Typography: headline=primaria black uppercase; sub=secundaria regular sentence
+
+ANTI-PATTERNS: Avoid: rounded corners on all elements (Figma mockup look), pastel colors, generic motivational-poster lighting, perfect symmetry, watermarks, footer bars.
+=== END OVERRIDE ===

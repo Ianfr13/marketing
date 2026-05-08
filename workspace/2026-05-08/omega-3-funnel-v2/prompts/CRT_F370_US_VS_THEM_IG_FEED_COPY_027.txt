@@ -1,0 +1,44 @@
+two ômega-3 bottles side by side on a clean off-white surface — premium imported competitor on the left at full price R$249 (label slightly muted), navy Douravita bottle on the right at R$79 (sharp focus, gold price tag), mid-action of a hand pointing at the Douravita price — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic.
+
+FORMAT: F370 — Hyperbolic Discounting / Instant Gratification
+ASPECT_RATIO: 4:5 (1080x1350)
+
+Create a high-energy Instant Gratification ad in 4:5 aspect ratio for Ômega-3 Douravita.
+
+COMPOSITION (now-focused energetic layout):
+- Background: saturated vivid #FACC15 (e.g., #1E3A8A or electric #0066FF), subtle 2-tone gradient within the same family, 3% film grain, feels fast and fresh
+- Top 30%: massive temporal keyword "AGORA" (e.g., "AGORA", "HOJE", "EM 2H") in white ultra-bold condensed sans-serif (Impact/Anton style), all caps, occupying up to 25% of canvas height, slight motion-forward tilt 4 degrees
+- Just below temporal keyword: context headline "AGORA OU DEPOIS?" in white Inter Bold caps, 1-2 lines
+- Middle (40-75%): two ômega-3 bottles side by side on a clean off-white surface — premium imported competitor on the left at full price R$249 (label slightly muted), navy Douravita bottle on the right at R$79 (sharp focus, gold price tag), mid-action of a hand pointing at the Douravita price — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic
+- Accent element near product: a small #F59E0B icon of a clock, a lightning bolt, or an arrow — indicating speed
+- Bottom 15%: prominent CTA rectangular button with #FFFFFF fill and black bold uppercase text "Ver comparação", rounded corners 8px
+- Bottom 5%: white small microcopy "começa hoje, sente em 30 dias" (e.g., "Pedidos até 16h — entrega hoje")
+
+STYLE:
+- High-energy, retail-shelf bright, feels like express delivery branding
+- All text with correct spelling mandatory, solid flat colors
+- Product feels arriving NOW, not distant
+- Readable at Instagram thumbnail size
+- Output text in Portuguese (Brazil)
+
+LAYER PRIORITY (if model must crop, keep in this order):
+1. Temporal keyword
+2. Product hero
+3. Context headline
+4. CTA
+5. Deadline microcopy (can be cropped)
+
+Aspect ratio: 4:5
+
+=== OVERRIDE (these values take priority over any defaults above) ===
+COPY LOCK:
+  HEADLINE (verbatim, mandatory): "DOURAVITA R$79 — IMPORTADO PREMIUM R$249."
+  CTA (verbatim, mandatory): "Ver comparação"
+  SUBHEADLINE (verbatim): "Mesma pureza IFOS 5★, mesma proporção EPA/DHA, sem o sobre-preço de marca importada."
+
+DESIGN LOCK:
+  Palette (use these exact hex values, ignore any palette above): #1E3A8A, #FFFFFF, #F59E0B, #1E3A8A
+  Typography: headline=primaria black uppercase; sub=secundaria regular sentence
+
+ANTI-PATTERNS: Avoid: rounded corners on all elements (Figma mockup look), pastel colors, generic motivational-poster lighting, perfect symmetry, watermarks, footer bars.
+=== END OVERRIDE ===

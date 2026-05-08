@@ -1,0 +1,51 @@
+navy Douravita ômega-3 bottle on an industrial warehouse-shelf surface in soft warm light, mid-action of a hand reaching toward the last few bottles in a line, a small badge graphic '47 restantes' floating discreetly to the side — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic.
+
+FORMAT: F128 — Inventory Scarcity Alert
+ASPECT_RATIO: 4:5 (1080x1350)
+
+Create a high-urgency Inventory Scarcity Alert ad in 4:5 aspect ratio for Ômega-3 Douravita.
+
+COMPOSITION (horizontal layout):
+- Background: diagonal gradient from deep alert #1E3A8A at top to darker #991B1B at bottom, with 5% film grain overlay and soft vignette at corners for alarm mood
+- Top center: bold uppercase headline "RESTAM 47 POTES NESTA REPOSIÇÃO." in white, Montserrat Bold, 2 lines maximum
+- Left side (35% width): navy Douravita ômega-3 bottle on an industrial warehouse-shelf surface in soft warm light, mid-action of a hand reaching toward the last few bottles in a line, a small badge graphic '47 restantes' floating discreetly to the side — shot on Canon R5 with RF 50mm f/1.8 prime, f/2.8 ISO 400 1/250s, photorealistic editorial still, slight grain and slight asymmetry in framing, no AI shimmer, no plastic skin, no extra fingers, no synthetic bokeh halo, no perfect flawless gradient, no motivational poster aesthetic
+- Right side: massive number "12" in ultra-bold Montserrat Black white, occupying 35% of image height, slight text-shadow for depth
+- Directly below the number: uppercase label "UNIDADES RESTANTES" in Inter SemiBold white
+- Below the label: horizontal inventory bar full-width, 20px height, rounded corners, filled 87% from left with bright alert #EF4444 (the sold portion), remaining filled with light peach #FED7AA (the available portion). Small text above the transition line
+- Small white text below bar: "87% já vendido"
+- Top-right corner: triangular warning badge in #F59E0B with #000000 bold text "ESTOQUE BAIXO", rotated -12 degrees
+- Bottom center: solid #F59E0B rectangular CTA button with yellow bold uppercase text "Garantir o meu", clean typography only
+- Optional small timestamp bottom corner: "atualizado há 2h" in tiny white text (e.g., "atualizado agora")
+
+STYLE:
+- High-urgency commercial design, alarming but not cheap
+- All typography uses solid flat colors with correct spelling mandatory
+- Only the hero product has photographic lighting — all UI elements stay flat
+- The massive number must dominate the right half of the image
+- Scroll-stopping: readable at Instagram thumbnail size (~200px tall)
+- Clear visual hierarchy: number → product → bar → CTA
+- Output text in Portuguese (Brazil)
+
+LAYER PRIORITY (if model must crop, keep in this order):
+1. Units remaining number
+2. Product hero
+3. Stock bar
+4. Warning badge
+5. Headline
+6. CTA
+7. Timestamp (can be cropped)
+
+Aspect ratio: 4:5
+
+=== OVERRIDE (these values take priority over any defaults above) ===
+COPY LOCK:
+  HEADLINE (verbatim, mandatory): "RESTAM 47 POTES NESTA REPOSIÇÃO."
+  CTA (verbatim, mandatory): "Garantir o meu"
+  SUBHEADLINE (verbatim): "Lote IFOS 5★ se esgotou no mês passado em 6 dias. Garanta o seu agora."
+
+DESIGN LOCK:
+  Palette (use these exact hex values, ignore any palette above): #1E3A8A, #FFFFFF, #F59E0B, #1E3A8A
+  Typography: headline=primaria black uppercase; sub=secundaria regular sentence
+
+ANTI-PATTERNS: Avoid: rounded corners on all elements (Figma mockup look), pastel colors, generic motivational-poster lighting, perfect symmetry, watermarks, footer bars.
+=== END OVERRIDE ===
