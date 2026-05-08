@@ -214,3 +214,94 @@ def inject_brief_into_prompt(brief: dict[str, Any] | None) -> str:
         "- `avoided` — subset of forbidden you confirmed you kept out"
     )
     return "\n".join(lines)
+
+
+# ---------------------------------------------------------------------------
+# Phase 9.6-05: scene_description anti-AI-directive soft-validator
+# Source: /tmp/designer-research-2026-05-08.md (miraflow.ai + promptaa.com).
+# ---------------------------------------------------------------------------
+import re as _re
+
+# Camera-body / lens markers. We require ANY ONE of:
+#   "shot on", "captured on/with", or a known body name (Sony, Canon, ...)
+# AND a focal-length marker like "50mm", "35 mm", "85mm".
+_RE_CAMERA_BODY = _re.compile(
+    r"\b(shot on|captured (?:on|with)|sony|canon|nikon|fuji[a-z]*|leica|hasselblad)\b",
+    _re.IGNORECASE,
+)
+_RE_LENS_FOCAL = _re.compile(r"\b\d{2,3}\s*mm\b", _re.IGNORECASE)
+
+# Aperture (f/X.X or f / X) AND ISO number.
+_RE_APERTURE = _re.compile(r"\bf\s*/\s*\d", _re.IGNORECASE)
+_RE_ISO = _re.compile(r"\bISO\s*\d+", _re.IGNORECASE)
+
+# Mid-action / imperfection / asymmetry markers.
+_RE_MID_ACTION = _re.compile(
+    r"\b(mid[- ]action|mid[- ]stride|environmental imperfection|"
+    r"slight asymmetry|imperfect|imperfection|asymmetr[a-z]*)\b",
+    _re.IGNORECASE,
+)
+
+# Negative-aesthetic suffix — "Avoid:" clause with at least one anti-pattern
+# keyword. We accept any of a small list since operators may abbreviate.
+_RE_AVOID_CLAUSE = _re.compile(r"\bAvoid:\s*", _re.IGNORECASE)
+_AVOID_KEYWORDS = (
+    "perfect", "flawless", "well-lit", "well lit",
+    "gradient overlay", "rounded", "motivational", "beautiful",
+)
+
+
+def validate_scene_description(scene: str) -> list[str]:
+    """Phase 9.6-05: soft-validator for anti-AI directives in scene_description.
+
+    Returns a list of warning messages — one per missing directive
+    category. Empty list means the scene includes all 4 anti-AI categories.
+
+    Categories:
+        1. Camera + lens (e.g. "shot on Sony A7IV with 50mm prime")
+        2. Aperture + ISO (e.g. "f/1.4, ISO 400")
+        3. Mid-action + imperfection (e.g. "mid-stride, slight asymmetry")
+        4. Negative-aesthetic suffix (e.g. "Avoid: perfect, flawless,
+           gradient overlay, motivational poster aesthetic.")
+
+    Pure function. Soft gate (warnings only) — caller decides whether to
+    log them or block. The design pipeline never raises on missing
+    directives during rollout — Phase 9.6-05 is documentation + visibility.
+    """
+    s = scene or ""
+    warnings: list[str] = []
+
+    if not (_RE_CAMERA_BODY.search(s) and _RE_LENS_FOCAL.search(s)):
+        warnings.append(
+            "missing camera+lens directive (e.g. 'shot on Sony A7IV with "
+            "50mm f/1.4 prime')"
+        )
+    if not (_RE_APERTURE.search(s) and _RE_ISO.search(s)):
+        warnings.append(
+            "missing aperture+ISO directive (e.g. 'f/1.4, ISO 400, slight "
+            "grain')"
+        )
+    if not _RE_MID_ACTION.search(s):
+        warnings.append(
+            "missing mid-action / imperfection directive (e.g. "
+            "'subject mid-action, environmental imperfection, slight asymmetry')"
+        )
+
+    avoid_match = _RE_AVOID_CLAUSE.search(s)
+    if not avoid_match:
+        warnings.append(
+            "missing negative-aesthetic 'Avoid:' suffix (e.g. 'Avoid: perfect, "
+            "flawless, well-lit, generic gradient overlays, rounded UI cards, "
+            "motivational poster aesthetic.')"
+        )
+    else:
+        # Sanity check: Avoid: clause must mention at least one of the canonical
+        # anti-pattern keywords; otherwise it's a stub.
+        tail = s[avoid_match.end():].lower()
+        if not any(kw in tail for kw in _AVOID_KEYWORDS):
+            warnings.append(
+                "negative-aesthetic 'Avoid:' clause present but missing "
+                f"anti-pattern keywords ({list(_AVOID_KEYWORDS)})"
+            )
+
+    return warnings
