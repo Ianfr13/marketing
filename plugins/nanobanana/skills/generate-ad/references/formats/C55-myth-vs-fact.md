@@ -93,6 +93,8 @@ template_color_defaults:
   TEXT_PRIMARY_2: '#1A1A2E'
   BADGE_BG: '#DC2626'
   BADGE_TEXT: '#10B981'
+default_hero: product hero photograph of {PRODUCT_HERO_VISUAL} with clean studio lighting,
+  45-degree key, soft drop shadow
 ---
 
 # Myth vs. Fact
@@ -223,7 +225,7 @@ SLIDE_COMPOSITION:
 SLIDE_COMPOSITION:
 - Background: cream #F5F1E8 with grain
 - Top 18%: headline "{CTA_HEADLINE}" in navy Montserrat Black uppercase, example "AGORA QUE VOCE SABE..."
-- Center 20-65%: product hero photograph of {PRODUCT_HERO_VISUAL} with clean studio lighting, 45-degree key, soft drop shadow
+- Center 20-65%: {HERO_SCENE}
 - Bottom 20%: navy rectangular CTA button full-width with cream uppercase text "{CTA_TEXT}"
 - Below CTA: small "SALVE ESTE POST" bookmark text in graphite
 ```

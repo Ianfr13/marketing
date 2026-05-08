@@ -1,0 +1,62 @@
+# C55 Myth-vs-Fact Carousel — Designer Brief
+#
+# Phase 9.8 (Plan 09.8-01) — hand-curated MOFU brief. Validated against
+# references/schemas/designer_brief.schema.json (Draft 2020-12, strict).
+#
+# Visual DNA: pure flat-design typography carousel. No photography
+# anywhere except the final product / CTA slide. Bi-color palette —
+# vermelho-vinho for MITO slides, verde-musgo for VERDADE slides.
+# Headline-as-design — typography IS the visual.
+
+format_id: C55
+generated_at: "2026-05-08T00:00:00Z"
+generated_by: human:ian-francio
+human_reviewed: true
+
+mood:
+  - declarative
+  - bold-typographic
+  - educational
+  - confidence-building
+
+hero_options:
+  - id: cover-typographic-mito-fact
+    label: Cover slide with bold MITO/FATO tag and statement, no photo
+    when_to_use: "Carousel cover where the visual is pure typography on a saturated solid background — the headline drives the scroll-stop with no product imagery."
+  - id: product-final-slide
+    label: Product hero shot on neutral background for the closing CTA slide
+    when_to_use: "Last slide of the carousel where the product finally appears, photographed clean on cream or charcoal background to anchor the brand."
+  - id: split-mito-fact-comparison
+    label: Vertical split slide with MITO on the left half and VERDADE on the right
+    when_to_use: "Mid-carousel slide that puts the false statement and the corrected fact side-by-side; both halves keep their saturated background colors."
+
+supporting_elements:
+  optional:
+    - mito-pill-red-on-white
+    - verdade-pill-green-on-white
+    - giant-x-mark-graphic
+    - giant-check-mark-graphic
+    - solid-saturated-background
+    - subtle-3pct-grain
+    - product-anchor-final-slide
+  forbidden:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+    - photographic-mid-slide
+    - cartoon-emoji-explosion
+    - rainbow-gradient-bg
+    - cartoon-3d-cgi-render
+
+scene_constraints:
+  must_show_product: true
+  photo_realism: photo
+  text_overlay_max_pct: 80
+  safe_zones_locked: true
+
+examples_to_avoid:
+  - "Stock photo of a doctor pointing at a clipboard — this format is typography-only, no people on mid slides"
+  - "Mercado Livre red-burst stickers around the MITO tag — the pill must stay clean on solid color"
+  - "Rainbow gradient background — palette must be a single saturated color per slide (vinho or verde)"
+  - "Mid-slide product photo competing with the typography — product appears only on the final CTA slide"
+  - "Chaotic emoji or dingbat overlays around the headline — keep typography pure and dominant"

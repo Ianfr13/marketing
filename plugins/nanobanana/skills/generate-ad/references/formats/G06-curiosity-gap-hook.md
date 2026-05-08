@@ -104,6 +104,8 @@ template_color_defaults:
   ACCENT: '#E63946'
   ACCENT_2: '#FFD60A'
   CTA_TEXT: '#FFFFFF'
+default_hero: small product hero shot of {PRODUCT_HERO_VISUAL}, clean catalog lighting,
+  label crisp and legible — serves as visual credibility
 ---
 
 # Curiosity Gap Hook
@@ -168,7 +170,7 @@ COMPOSITION ({ASPECT_RATIO}):
 - Background: solid saturated {BG_COLOR_NAME} ({BG_HEX}), subtle 2% film grain to feel editorial, no gradient, no props, no distractions
 - Top/Center (55-65% of image height): massive headline "{HEADLINE_MAIN}" in ultra-bold condensed sans-serif (Impact / Helvetica Neue Black / Anton style), tracking tight, color {HEADLINE_COLOR}, centered or left-aligned
 - Highlight treatment on key word: {HIGHLIGHT_TREATMENT} — this draws the eye to the "curiosity trigger" word or number within the headline
-- Lower-right or lower-left corner (15-20% of image height): small product hero shot of {PRODUCT_HERO_VISUAL}, clean catalog lighting, label crisp and legible — serves as visual credibility
+- Lower-right or lower-left corner (15-20% of image height): {HERO_SCENE}
 - Bottom 10%: subheadline "{SUBHEADLINE}" in smaller clean sans-serif (Inter SemiBold), same color as main headline or slightly lighter — partially resolves the gap but teases the full answer
 - Bottom edge: clear CTA "{CTA_TEXT}" in contrasting color pill/bar — the "close the loop" button
 

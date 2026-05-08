@@ -115,6 +115,10 @@ template_color_defaults:
   BADGE_BG: '#00D4FF'
   CTA_BG: '#0052FF'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic orthographic-style hero of {PRODUCT_HERO_VISUAL}, shot
+  frontally with hard key light from 45 degrees top-left, crisp shadows beneath (12px
+  blur, 40% opacity, 30-degree angle), specular highlights marked, product perfectly
+  level on Y axis
 ---
 
 # Spec Sheet / Technical Details
@@ -180,7 +184,7 @@ Create a technical spec-sheet ad in {ASPECT_RATIO} aspect ratio for {PRODUCT_NAM
 COMPOSITION (horizontal datasheet layout):
 - Background: clean {BG_PRIMARY} with a very subtle technical grid pattern (0.5px lines every 60px, 5% opacity), no banding
 - Top-center: headline "{PRODUCT_NAME} | {PRODUCT_CATEGORY_TAG}" in Inter Bold {TEXT_PRIMARY}
-- Left 45%: photorealistic orthographic-style hero of {PRODUCT_HERO_VISUAL}, shot frontally with hard key light from 45 degrees top-left, crisp shadows beneath (12px blur, 40% opacity, 30-degree angle), specular highlights marked, product perfectly level on Y axis
+- Left 45%: {HERO_SCENE}
 - Thin 1px dark-gray lead lines extending from specific points on the product to labels on the right side (blueprint/technical callout style)
 - Right 55%: structured spec grid with {SPEC_COUNT} rows, each row has: small monochrome icon on the left, IBM Plex Mono label in medium gray "{SPEC_LABEL}" stacked above Inter Bold navy value "{SPEC_VALUE}"
 - Top-right corner: rectangular {BADGE_BG} badge with dark navy bold text "{FEATURE_TAG}", sharp corners

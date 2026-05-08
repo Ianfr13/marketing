@@ -1,0 +1,64 @@
+# G06 Curiosity Gap Hook — Designer Brief
+#
+# Phase 9.8 (Plan 09.8-01) — hand-curated TOFU brief. Validated against
+# references/schemas/designer_brief.schema.json (Draft 2020-12, strict).
+#
+# Visual DNA: typography-as-hero. Background is a single solid high-
+# contrast color (warning-yellow #FFD60A, deep-black #0A0A0A, or pure
+# white #FAFAFA). Headline occupies 50-70% of canvas height in ultra-
+# bold condensed sans (Impact, Anton, Helvetica Neue Black). Product
+# is small, in the lower corner, catalog-clean — visual credibility, not
+# the star.
+
+format_id: G06
+generated_at: "2026-05-08T00:00:00Z"
+generated_by: human:ian-francio
+human_reviewed: true
+
+mood:
+  - declarative-shouting
+  - typographic-dominant
+  - high-contrast-bold
+  - scroll-stop-direct
+
+hero_options:
+  - id: warning-yellow-headline
+    label: Warning-yellow background with massive black ultra-bold condensed headline
+    when_to_use: "Hook is warning / 'cuidado' / 'pare antes de comprar'; #FFD60A solid background, headline in Impact or Anton black at 50-70% canvas height, product as small 15% catalog-clean cutout in the lower corner."
+  - id: black-headline-white-pop
+    label: Deep-black background with broken-white headline + accent-red highlight word
+    when_to_use: "Hook is declarative-secret / 'a verdade sobre…'; #0A0A0A background, headline white with one #E63946 highlighted keyword (circled or underlined), product anchor in lower corner."
+  - id: white-paper-editorial
+    label: Pure-white newspaper-style background with serif-italic mix typography
+    when_to_use: "Hook is editorial-curiosity / 'descobri esse erro lendo…'; #FAFAFA background, headline mixes ultra-bold sans for primary text and serif italic for one curiosity word; product in corner."
+
+supporting_elements:
+  optional:
+    - ultra-bold-condensed-sans
+    - serif-italic-keyword-mix
+    - circled-or-underlined-keyword
+    - small-catalog-product-corner
+    - 2pct-film-grain
+    - newspaper-paper-texture
+    - solid-saturated-background
+  forbidden:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+    - rainbow-gradient-bg
+    - flash-sale-burst
+    - cartoon-3d-cgi-render
+    - photographic-mid-canvas
+
+scene_constraints:
+  must_show_product: true
+  photo_realism: photo
+  text_overlay_max_pct: 75
+  safe_zones_locked: true
+
+examples_to_avoid:
+  - "Rainbow gradient background — palette is ONE saturated color (yellow, black, or white), never gradient"
+  - "Photographic person mid-canvas competing with the headline — product stays small in the lower corner only"
+  - "Mercado Livre red-burst replacing the highlighted keyword — keep highlight as circle or underline, not burst"
+  - "Cartoon 3D-CGI bubble around the keyword — typography is flat editorial, not comic-book"
+  - "Gibberish bottle label on the corner product — anchor to the verified product reference image"

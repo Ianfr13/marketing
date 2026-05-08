@@ -1,0 +1,63 @@
+# F389 Surprise / Unexpected Delight Card — Designer Brief
+#
+# Phase 9.8 (Plan 09.8-01) — hand-curated TOFU brief. Validated against
+# references/schemas/designer_brief.schema.json (Draft 2020-12, strict).
+#
+# Visual DNA: pastel-delight aesthetic. Background in unexpected pastel
+# (peach #FFD7BA, mint #C8E6C9, baby-blue #B5D4FF). Product centered with
+# a "delight moment" mid-action — confetti burst, sparkles, capsule
+# half-open revealing color. Soft 3-point studio lighting, rounded sans
+# typography (Nunito, DM Sans). Mood is alegre-leve, never aggressive.
+
+format_id: F389
+generated_at: "2026-05-08T00:00:00Z"
+generated_by: human:ian-francio
+human_reviewed: true
+
+mood:
+  - alegre-leve
+  - pastel-delight
+  - playful-premium
+  - surprise-warm
+
+hero_options:
+  - id: confetti-burst-around-product
+    label: Product centered with frozen confetti burst suspended mid-air around it
+    when_to_use: "Hook is surprise / unexpected-bonus / brinde-grátis; small primary-color confetti pieces (#FF6B35, #FFD60A, #6B8E23) frozen in 3D space around the product on a pastel pastel background."
+  - id: capsule-half-open-reveal
+    label: Capsule or jar half-open revealing a sparkling or colorful interior
+    when_to_use: "Hook is curiosity-revelation / 'o que tem dentro'; the product is mid-action of opening, with sparkle or color spilling out, suggesting the hidden value."
+  - id: jumping-product-mid-action
+    label: Product photographed mid-jump or mid-tilt, frozen by fast shutter
+    when_to_use: "Hook is brincadeira / movimento / 'pula de alegria'; product captured mid-action against pastel background — feels candid, not stock."
+
+supporting_elements:
+  optional:
+    - frozen-confetti-3d-suspended
+    - pastel-saturated-background
+    - rounded-sans-typography
+    - soft-3-point-studio-light
+    - drop-shadow-18px-25pct
+    - sparkle-highlight-particles
+    - 3pct-grain-subtle
+  forbidden:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+    - aggressive-saturated-neon
+    - flash-sale-burst
+    - cartoon-3d-cgi-render
+    - chaotic-emoji-overlay
+
+scene_constraints:
+  must_show_product: true
+  photo_realism: photo
+  text_overlay_max_pct: 35
+  safe_zones_locked: true
+
+examples_to_avoid:
+  - "Aggressive saturated neon background — palette stays pastel-soft (peach, mint, baby-blue), never neon"
+  - "Mercado Livre flash-sale starburst behind the product — delight is gentle, not commercial-shouty"
+  - "Cartoon 3D-CGI confetti with rounded edges and unrealistic plastic look — confetti must be real photographic paper pieces"
+  - "Chaotic emoji overlay around the product — surprise comes from real photography mid-action, not emoji decoration"
+  - "Gibberish bottle label or invented brand name on the half-open product — anchor to the real product reference"

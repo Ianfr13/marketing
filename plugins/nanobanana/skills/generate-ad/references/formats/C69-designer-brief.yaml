@@ -1,0 +1,63 @@
+# C69 Common Mistakes Errors Carousel — Designer Brief
+#
+# Phase 9.8 (Plan 09.8-01) — hand-curated MOFU brief. Validated against
+# references/schemas/designer_brief.schema.json (Draft 2020-12, strict).
+#
+# Visual DNA: educational alert aesthetic. Coral-alerta accent (#E94560)
+# for "errado", verde calm-fix (#10B981) for "certo". Off-white slightly
+# grainy paper background creates tension. Giant numbers, hand-drawn red
+# X stamps, calm green checks. Product appears on the cover and final
+# CTA slide only.
+
+format_id: C69
+generated_at: "2026-05-08T00:00:00Z"
+generated_by: human:ian-francio
+human_reviewed: true
+
+mood:
+  - alert-educational
+  - corrective
+  - confidence-restoring
+  - tension-but-helpful
+
+hero_options:
+  - id: cover-error-count
+    label: Cover slide with giant coral numeral + "X ERROS QUE CUSTAM CARO" headline
+    when_to_use: "Carousel cover that signals an error-count list; coral '5' or '7' dominates with imperfect stamp texture; product peeks in lower corner."
+  - id: error-vs-fix-split
+    label: Mid-slide with red X over the wrong action and green check over the corrected action
+    when_to_use: "Mid-list slide with the typical 'this not that' pairing; both halves on off-white background with subtle horizontal coral 1px divider."
+  - id: product-final-cta
+    label: Product hero on charcoal background with coral accent for the closing slide
+    when_to_use: "Last slide closing the carousel with a strong CTA; product photographed clean against #2C2C2C with coral wordmark accent."
+
+supporting_elements:
+  optional:
+    - giant-coral-numeral
+    - imperfect-x-stamp-overlay
+    - calm-green-check-graphic
+    - error-fix-horizontal-divider
+    - off-white-4pct-grain
+    - charcoal-cta-final-slide
+    - tracked-uppercase-error-label
+  forbidden:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+    - hostile-aggressive-shouty
+    - flash-sale-burst
+    - rainbow-gradient-bg
+    - cartoon-3d-cgi-render
+
+scene_constraints:
+  must_show_product: true
+  photo_realism: photo
+  text_overlay_max_pct: 70
+  safe_zones_locked: true
+
+examples_to_avoid:
+  - "Hostile shouty aesthetic with ALL CAPS RED on red — must stay calm-corrective, coral on off-white"
+  - "Mercado Livre alert burst replacing the X stamp — keep the X imperfect and hand-drawn"
+  - "Stock photo of a person facepalming — typography drives, no stock people on mid slides"
+  - "Cartoon 3D-CGI rendering of a 'wrong vs right' character — must read as flat editorial design"
+  - "Gibberish error-message text imitating a software dialog — keep all copy verified Portuguese"

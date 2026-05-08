@@ -110,6 +110,9 @@ template_color_defaults:
   ACCENT_2: '#1A1A1A'
   TEXT_MUTED: '#6B6B6B'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic small product shot "{PRODUCT_HERO_VISUAL}" on the left
+  at 25% width with soft 45-degree key light and 20% opacity contact shadow, product
+  name "{PRODUCT_NAME}" in Inter SemiBold on the right aligned left
 ---
 
 # Review / Food Critic Quote
@@ -181,7 +184,7 @@ COMPOSITION (quote-dominant layout):
 - Below quote: closing decorative quotation mark mirroring the opening, same light gray and opacity
 - Below quotation: attribution "— {CRITIC_NAME}, {PUBLICATION_NAME}" in Inter Medium uppercase with 0.1em letter-spacing, {TEXT_MUTED}, smaller size
 - Below attribution: thin horizontal rule line in medium gray
-- Bottom area (75-92%): photorealistic small product shot "{PRODUCT_HERO_VISUAL}" on the left at 25% width with soft 45-degree key light and 20% opacity contact shadow, product name "{PRODUCT_NAME}" in Inter SemiBold on the right aligned left
+- Bottom area (75-92%): {HERO_SCENE}
 - Bottom strip (92-98%): CTA "{CTA_TEXT}" in Inter SemiBold uppercase, underlined, charcoal color, NOT a button
 
 STYLE:

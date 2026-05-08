@@ -1,0 +1,63 @@
+# F371 Curiosity Gap / Information Gap Card — Designer Brief
+#
+# Phase 9.8 (Plan 09.8-01) — hand-curated TOFU brief. Validated against
+# references/schemas/designer_brief.schema.json (Draft 2020-12, strict).
+#
+# Visual DNA: editorial article / dossier aesthetic. Bege papel-craft
+# (#F4EFE6) or off-black (#1A1A1A). Headline in serif editorial
+# (Playfair / Publico / Georgia). Yellow editor highlight (#E8C547)
+# under the gap word. Moody side-lit product still-life if shown.
+# Reads as "open loop" — must trigger the click to close the gap.
+
+format_id: F371
+generated_at: "2026-05-08T00:00:00Z"
+generated_by: human:ian-francio
+human_reviewed: true
+
+mood:
+  - editorial-mysterious
+  - dossier-craft
+  - open-loop-intrigue
+  - secret-revealed-soon
+
+hero_options:
+  - id: typographic-secret-light
+    label: Bege papel-craft background with serif editorial headline and yellow highlight under gap word
+    when_to_use: "Hook is curiosity-gap / 'ninguém te contou' / 'segredo que…'; typography is the entire visual; product appears as a small editorial still-life in the lower 25% with moody side light."
+  - id: dossier-dark-redacted
+    label: Off-black dossier background with cream serif headline and partial-redacted block over the gap
+    when_to_use: "Hook is dossier-secret / 'o que escondem'; a redacted black bar (or pixelated block) covers the gap word, suggesting hidden information; product hint barely visible in the corner."
+  - id: still-life-secret-product
+    label: Moody editorial still-life of the product with serif headline overlay
+    when_to_use: "Hook is product-secret / 'descobri quando eu…'; product is photographed in soft 60-degree side light with long shadow, headline floats above with the yellow-highlighted gap word."
+
+supporting_elements:
+  optional:
+    - yellow-editor-highlight
+    - serif-editorial-headline
+    - papel-craft-5pct-grain
+    - dramatic-ellipsis-large
+    - dotted-border-mystery
+    - moody-side-light-60deg
+    - subtle-editorial-marks
+  forbidden:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+    - clickbait-shouty-aesthetic
+    - rainbow-gradient-bg
+    - flash-sale-burst
+    - cartoon-3d-cgi-render
+
+scene_constraints:
+  must_show_product: false
+  photo_realism: photo
+  text_overlay_max_pct: 65
+  safe_zones_locked: true
+
+examples_to_avoid:
+  - "Clickbait shouty aesthetic with red arrows pointing at the gap word — must read as editorial, not Buzzfeed"
+  - "Mercado Livre flash-sale stickers replacing the yellow editor highlight — palette stays editorial neutral"
+  - "Gibberish redacted text ('▓▓▓▓ ▓▓▓▓ ▓▓▓▓') filling the canvas — restraint is the contract; one gap word, not many"
+  - "Cartoon emoji or thinking-face overlay near the headline — typography drives the curiosity, not emoji"
+  - "Stock photo of a person with a 'mind-blown' expression — typography-only or moody still-life, never stock people"

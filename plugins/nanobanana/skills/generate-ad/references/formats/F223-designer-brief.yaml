@@ -1,0 +1,62 @@
+# F223 Review / Food-Critic Quote Card — Designer Brief
+#
+# Phase 9.8 (Plan 09.8-01) — hand-curated MOFU brief. Validated against
+# references/schemas/designer_brief.schema.json (Draft 2020-12, strict).
+#
+# Visual DNA: editorial newspaper / Michelin-style review aesthetic.
+# Giant decorative quote marks, serif italic citation, exact 5 stars,
+# attribution to a real critic + outlet. Off-white jornal background or
+# premium black variant. Product is secondary — quote is the hero.
+
+format_id: F223
+generated_at: "2026-05-08T00:00:00Z"
+generated_by: human:ian-francio
+human_reviewed: true
+
+mood:
+  - editorial-authoritative
+  - newspaper-credible
+  - premium-quoted
+  - testimonial-elegant
+
+hero_options:
+  - id: quote-dominant-light
+    label: Off-white newspaper background with serif italic quote dominating the canvas
+    when_to_use: "Hook is review / authority-quote / press-mention; the quote and attribution are the entire visual; product appears as a small editorial still-life in the lower third."
+  - id: quote-dominant-dark
+    label: Premium black background with broken-white serif quote
+    when_to_use: "Hook is premium-positioning / luxury-review; the quote is set in cream typography over editorial black for fine-dining or premium-supplement positioning."
+  - id: stars-first-quote-aside
+    label: Exact 5 gold stars top, quote below, attribution + small product still-life lower
+    when_to_use: "Hook leads with the rating itself ('5 estrelas, Veja Comer & Beber'); stars are the immediate visual gut, quote provides the substance."
+
+supporting_elements:
+  optional:
+    - giant-decorative-quote-marks
+    - exact-five-gold-stars
+    - serif-italic-large-citation
+    - critic-name-tracked-uppercase
+    - outlet-wine-red-accent
+    - paper-newspaper-3pct-grain
+    - faint-horizontal-rule
+  forbidden:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+    - fake-critic-name
+    - more-than-five-stars
+    - flash-sale-burst
+    - cartoon-3d-cgi-render
+
+scene_constraints:
+  must_show_product: true
+  photo_realism: photo
+  text_overlay_max_pct: 65
+  safe_zones_locked: true
+
+examples_to_avoid:
+  - "Invented food-critic name or fake outlet logo — every attribution must come from verified press copy"
+  - "More than 5 stars or partial-fill hearts — must be exactly 5 solid gold stars, never 6 or 4.5"
+  - "Mercado Livre red-burst around the rating — palette stays editorial paper or premium black"
+  - "Gibberish quote with random fake testimonial words — quote must be a real, verified citation"
+  - "Cartoon speech bubble around the citation — typography is editorial-italic, not comic-book"

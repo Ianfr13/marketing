@@ -1,0 +1,62 @@
+# C60 Process Workflow Carousel — Designer Brief
+#
+# Phase 9.8 (Plan 09.8-01) — hand-curated MOFU brief. Validated against
+# references/schemas/designer_brief.schema.json (Draft 2020-12, strict).
+#
+# Visual DNA: industrial-documentary aesthetic. Numbered process steps
+# in giant Montserrat Black numerals on off-white industrial paper with
+# a 1% mille-grid overlay. Product appears as the "final result" hero on
+# the last slide. Lighting evokes "well-lit factory floor", not clinical.
+
+format_id: C60
+generated_at: "2026-05-08T00:00:00Z"
+generated_by: human:ian-francio
+human_reviewed: true
+
+mood:
+  - industrial-documentary
+  - methodical
+  - process-credible
+  - technical-clean
+
+hero_options:
+  - id: cover-numbered-process
+    label: Cover slide with giant step number + process headline + final-result product silhouette
+    when_to_use: "Carousel cover that signals 'we have a system / 4-step process'; the product appears as a small anchor at the bottom or in cutout silhouette to tease the result."
+  - id: product-final-result
+    label: Product photographed as the final-step deliverable on neutral industrial surface
+    when_to_use: "Final slide showing the finished result; documentary lighting (45-degree side key, soft directional shadows, drop shadow 18px blur 25%); reads as 'fábrica bem-iluminada'."
+  - id: step-icon-flat
+    label: Mid-step slide with flat icon or pictogram representing the action verb
+    when_to_use: "Intermediate slide describing one step (mistura, envase, lote) where a flat industrial pictogram (gear, beaker, conveyor) communicates faster than a photo."
+
+supporting_elements:
+  optional:
+    - giant-numeral-200pt
+    - industrial-step-tag-uppercase
+    - millimetric-grid-1pct
+    - radial-gradient-cover
+    - drop-shadow-18px-25pct
+    - process-progress-header
+    - navy-cta-slide
+  forbidden:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+    - cartoon-3d-cgi-render
+    - clinical-stark-white
+    - flash-sale-burst
+    - selfie-aesthetic
+
+scene_constraints:
+  must_show_product: true
+  photo_realism: photo
+  text_overlay_max_pct: 60
+  safe_zones_locked: true
+
+examples_to_avoid:
+  - "Pure clinical-stark-white hospital lab look — must read as documentary factory, not hospital"
+  - "Gibberish equipment labels in the background — keep machinery generic or accurately branded"
+  - "Mercado Livre red-burst over the step number — palette stays navy/coral/green industrial"
+  - "Cartoon 3D-CGI factory render — every photographic slide must be real macro or product photography"
+  - "Selfie-style operator photo — workers (if shown) are documentary editorial, not influencer"

@@ -114,6 +114,10 @@ placements:
     reason: Low-res destrói tipografia científica
 template_color_defaults:
   TEXT_MUTED: '#6B6B6B'
+default_hero: macro editorial photograph of {INGREDIENT_HERO_VISUAL}, natural color
+  preserved, hard-but-diffused side light from 45 degrees revealing texture (veins,
+  pores, crystal facets), subtle sharp cast shadow below at 45 degrees 15px blur 30%
+  opacity, scientific-plate framing
 ---
 
 # Ingredient Spotlight Card
@@ -180,7 +184,7 @@ Create an editorial ingredient-spotlight static ad in {ASPECT_RATIO} aspect rati
 
 COMPOSITION (horizontal scientific-editorial layout):
 - Background: {BACKGROUND_COLOR_HEX} with 5-8% fine-art paper grain texture, editorial botanical-laboratory aesthetic
-- Left half (50% width): macro editorial photograph of {INGREDIENT_HERO_VISUAL}, natural color preserved, hard-but-diffused side light from 45 degrees revealing texture (veins, pores, crystal facets), subtle sharp cast shadow below at 45 degrees 15px blur 30% opacity, scientific-plate framing
+- Left half (50% width): {HERO_SCENE}
 - Right half (50% width): ingredient info card:
   - Top: tiny mono label "INGREDIENTE ESTRELA" ({SPOTLIGHT_LABEL_EN}) in {ACCENT_HEX}
   - Hero name: "{INGREDIENT_NAME}" in Playfair Display Bold 60pt, {TEXT_COLOR}

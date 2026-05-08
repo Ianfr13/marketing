@@ -1,0 +1,62 @@
+# F154 Case-Study Snapshot Card — Designer Brief
+#
+# Phase 9.8 (Plan 09.8-01) — hand-curated MOFU brief. Validated against
+# references/schemas/designer_brief.schema.json (Draft 2020-12, strict).
+#
+# Visual DNA: editorial-corporate B2B / D2C trust card. Numbered metric
+# (e.g. "+47% recompra em 90 dias") leads, supported by an editorial
+# portrait of the customer/expert and a verbatim quote. Off-white
+# background with a single white card. Reads as "real result document".
+
+format_id: F154
+generated_at: "2026-05-08T00:00:00Z"
+generated_by: human:ian-francio
+human_reviewed: true
+
+mood:
+  - editorial-corporate
+  - credible
+  - clean-trustworthy
+  - results-driven
+
+hero_options:
+  - id: portrait-quote-metric
+    label: Editorial portrait of the customer + verbatim quote + headline metric
+    when_to_use: "Hook is authority / case-study / social-proof; copy quotes a real customer or expert and pairs the quote with a hard number (% improvement, days to result)."
+  - id: metric-first-portrait-aside
+    label: Big metric centered, smaller portrait card to the side
+    when_to_use: "Hook leads with the number itself (e.g. '+47% recompra em 90 dias'); the portrait is supporting evidence rather than the main subject."
+  - id: product-result-portrait
+    label: Customer holding/using the product, candid editorial style
+    when_to_use: "Hook centers on transformation / before-after-light; the portrait is more lifestyle than corporate (still editorial, never stock)."
+
+supporting_elements:
+  optional:
+    - white-card-rounded-16px
+    - drop-shadow-soft
+    - metric-pill-green-accent
+    - quote-mark-serif-large
+    - role-company-line-muted
+    - subtle-3pct-noise-bg
+    - cta-button-solid-black
+  forbidden:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+    - selfie-aesthetic
+    - stock-photo-handshake
+    - linkedin-cliche-pose
+    - cartoon-3d-cgi-render
+
+scene_constraints:
+  must_show_product: false
+  photo_realism: photo
+  text_overlay_max_pct: 55
+  safe_zones_locked: true
+
+examples_to_avoid:
+  - "LinkedIn-cliche pose: arms crossed, fake smile, against a blue gradient — must look like a real editorial portrait, not stock"
+  - "Selfie aesthetic with phone camera flatness — use editorial 45-degree key light with rim"
+  - "Quote text wrapped in giant cartoon speech bubble — keep typography editorial, not comic-book"
+  - "Mercado Livre or sales-page badge stack on top of the card — ruins the credibility contract"
+  - "Invented company name or fake credential overlay — every text element must come from verified copy"

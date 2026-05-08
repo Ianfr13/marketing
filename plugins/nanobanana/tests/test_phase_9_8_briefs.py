@@ -31,7 +31,7 @@ SKILL_ROOT = Path(__file__).resolve().parent.parent / "skills" / "generate-ad"
 FORMATS_DIR = SKILL_ROOT / "references" / "formats"
 
 # Hand-curated picks per Phase 9.8-01 plan.
-MOFU_NEW_BRIEFS = ["F239", "F154", "C55", "C60", "C69", "F223", "F252", "F443"]
+MOFU_NEW_BRIEFS = ["F239", "F154", "C55", "C60", "C69", "F223", "F252", "F443", "F236"]
 TOFU_NEW_BRIEFS = ["F410", "F371", "F389", "G06"]
 ALL_NEW_BRIEFS = MOFU_NEW_BRIEFS + TOFU_NEW_BRIEFS
 

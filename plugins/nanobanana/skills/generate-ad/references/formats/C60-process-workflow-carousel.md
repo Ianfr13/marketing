@@ -83,6 +83,8 @@ placements:
 template_color_defaults:
   BG_PRIMARY: '#1A1A2E'
   ACCENT: '#10B981'
+default_hero: illustrative hero visual "{PRODUCT_FINAL_VISUAL}" photographed on clean
+  neutral surface, studio lighting 45 degrees from top-left, soft shadow beneath
 ---
 
 # Process / Workflow Carousel
@@ -168,7 +170,7 @@ COMPOSITION:
 - Full-bleed background: {BG_PRIMARY} with radial gradient 15% lighter center, subtle 4% film grain and 1% micro-grid overlay
 - Top-center label "PROCESSO EM {TOTAL_STEPS} ETAPAS" in Inter Bold uppercase 22pt, {ACCENT}, letter-spacing +3
 - Center headline "{COVER_HEADLINE}" in white Montserrat Bold uppercase 54pt, max 3 lines
-- Below headline: illustrative hero visual "{PRODUCT_FINAL_VISUAL}" photographed on clean neutral surface, studio lighting 45 degrees from top-left, soft shadow beneath
+- Below headline: {HERO_SCENE}
 - Bottom-center: small coral arrow "<—" with "deslize e veja" caption Inter Medium 18pt white 80%
 - Top-right corner: slide counter "1/{TOTAL_SLIDES}" Inter Medium white 60% opacity
 - Bottom-left: "{BRAND_NAME}" brand mark Inter Regular 14pt white 60% opacity

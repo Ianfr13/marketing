@@ -110,6 +110,9 @@ template_color_defaults:
   ACCENT: '#059669'
   CTA_BG: '#000000'
   CTA_TEXT: '#FFFFFF'
+default_hero: portrait photograph of {CLIENT_NAME}, editorial corporate style, soft
+  studio key light from top-left at 45 degrees, subtle rim light, professional not
+  selfie, rounded 12px corners or circular crop
 ---
 
 # Case Study Snapshot Card
@@ -181,7 +184,7 @@ COMPOSITION (horizontal layout inside central card):
 - Optional top 10%: headline "{CASE_HEADLINE}" in Montserrat Bold uppercase {TEXT_PRIMARY}, max 6 words
 - Central 75% height: white card {BORDER} with 16px rounded corners, soft drop shadow at 90 degrees 12% opacity 20px blur, subtle 1px border {BORDER_2}
 - Inside card top: small rounded pill label "CASE {INDUSTRY}" in dark navy letterspaced text, plus placeholder client logo slot on the right
-- Inside card left (30% width): portrait photograph of {CLIENT_NAME}, editorial corporate style, soft studio key light from top-left at 45 degrees, subtle rim light, professional not selfie, rounded 12px corners or circular crop
+- Inside card left (30% width): {HERO_SCENE}
 - Next to photo (right of photo): client name "{CLIENT_NAME}" in Inter Bold 20pt black, role "{CLIENT_ROLE}, {CLIENT_COMPANY}" in Inter Regular 16pt {TEXT_MUTED} below
 - Middle area: pull quote "{QUOTE}" in Playfair Display Italic 22pt or elegant serif italic {TEXT_MUTED_2}, between open-close quotation marks, max 3 lines
 - Horizontal divider 1px light gray

@@ -1,0 +1,63 @@
+# F443 Spec Sheet Technical Details Card — Designer Brief
+#
+# Phase 9.8 (Plan 09.8-01) — hand-curated MOFU brief. Validated against
+# references/schemas/designer_brief.schema.json (Draft 2020-12, strict).
+#
+# Visual DNA: technical document aesthetic with subtle 0.5px grid
+# overlay. Product photographed orthographic-style with sharp 30-degree
+# shadow. Spec labels in IBM Plex Mono Medium, spec values in Inter
+# Bold. Cyan or orange callout accents. Off-white technical or navy-noite
+# dark mode.
+
+format_id: F443
+generated_at: "2026-05-08T00:00:00Z"
+generated_by: human:ian-francio
+human_reviewed: true
+
+mood:
+  - technical-document
+  - spec-sheet-credible
+  - engineering-clean
+  - data-dense-readable
+
+hero_options:
+  - id: ortho-product-spec-grid
+    label: Orthographic product on left + spec grid table on right with mono labels
+    when_to_use: "Hook is technical-spec / authority / engineering-detail; the product is photographed front-on with sharp 30-degree shadow and labeled callouts pointing to features."
+  - id: dark-mode-tech-callouts
+    label: Navy-noite dark background with cyan callout lines + bright product
+    when_to_use: "Hook is premium-tech / nootropic / performance positioning; product pops against #0A2540 with cyan #00D4FF callout lines connecting features to spec values."
+  - id: feature-callout-arrows
+    label: Product center with thin arrow callouts radiating to numbered spec values
+    when_to_use: "Hook centers feature-by-feature breakdown ('5 motivos para escolher X'); arrows connect product features to spec values in a radial pattern."
+
+supporting_elements:
+  optional:
+    - 0-5px-technical-grid-5pct
+    - mono-spec-labels-uppercase
+    - cyan-callout-accent
+    - orange-callout-accent
+    - sharp-product-shadow-30deg
+    - thin-arrow-callouts
+    - dark-mode-navy-noite
+  forbidden:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+    - fake-certification-logo
+    - flash-sale-burst
+    - cartoon-3d-cgi-render
+    - chaotic-emoji-overlay
+
+scene_constraints:
+  must_show_product: true
+  photo_realism: photo
+  text_overlay_max_pct: 55
+  safe_zones_locked: true
+
+examples_to_avoid:
+  - "Invented certification logo (ISO, INMETRO) without the brand owning the cert — every badge must be verified"
+  - "Mercado Livre red-burst over the spec block — palette stays technical (off-white + navy + cyan/orange)"
+  - "Gibberish spec value (e.g. '500 megahertz of fish oil') — every numeric spec must come from verified data"
+  - "Cartoon 3D-CGI exploded-view diagram — must read as real orthographic product photography with overlays"
+  - "Chaotic emoji icons replacing the technical pictograms — keep iconography line-art and minimal"

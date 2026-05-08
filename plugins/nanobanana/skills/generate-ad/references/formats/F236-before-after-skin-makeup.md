@@ -110,6 +110,8 @@ template_color_defaults:
   ACCENT: '#8B8B8B'
   BADGE_BG: '#1A1A1A'
   TEXT_PRIMARY: '#2A2A2A'
+default_hero: small product miniature {PRODUCT_HERO_VISUAL}, 10% of image width, soft
+  shadow
 ---
 
 # Before/After Skin/Makeup
@@ -179,7 +181,7 @@ COMPOSITION (vertical split lado-a-lado):
 - Top-right of right half: pill label "DEPOIS" ({AFTER_LABEL_EN}) in brand color {BRAND_ACCENT_HEX} rounded rectangle with white text
 - Dead center overlapping the divider: small duration tag "{DURATION_TAG}" white text on {BADGE_BG} rounded pill
 - Bottom center: headline "{RESULT_HEADLINE}" in elegant serif Cormorant Light, charcoal {TEXT_PRIMARY}, 1 line
-- Bottom-right corner: small product miniature {PRODUCT_HERO_VISUAL}, 10% of image width, soft shadow
+- Bottom-right corner: {HERO_SCENE}
 - Bottom-left: small brand wordmark same charcoal
 
 STYLE:

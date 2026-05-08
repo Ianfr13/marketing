@@ -104,6 +104,8 @@ template_color_defaults:
   TEXT_PRIMARY: '#2A2A2A'
   TEXT_PRIMARY_2: '#E8C547'
   CTA_TEXT: '#FFFFFF'
+default_hero: subtle photograph or line-art illustration of {PRODUCT_HERO_VISUAL}
+  or related editorial still life, moody side-lighting at 60 degrees, muted colors
 ---
 
 # Curiosity Gap / Information Gap
@@ -168,7 +170,7 @@ COMPOSITION (magazine-article layout):
 - Background: paper {BG_PRIMARY} with 5% subtle paper grain texture, mimicking a real printed page
 - Top 8%: small all-caps tag "{TAG_LABEL}" (e.g., "ESTUDO RECENTE", "DOSSIÊ", "NENHUM MÉDICO CONTOU") in {BADGE_BG} with a small hairline underline
 - Headline area (10-60%): large editorial serif headline "{CURIOSITY_HEADLINE}" in grafite {TEXT_PRIMARY} (Playfair Display / Publico style), 2 to 3 lines, ending with dramatic ellipsis "..." — one key word "{HIGHLIGHT_WORD}" has a {TEXT_PRIMARY_2} highlighter mark behind it
-- Side/corner element (60-75%): subtle photograph or line-art illustration of {PRODUCT_HERO_VISUAL} or related editorial still life, moody side-lighting at 60 degrees, muted colors
+- Side/corner element (60-75%): {HERO_SCENE}
 - Subhead (75-85%): italic serif hint "{SUBHEAD_HINT}" (one line, does NOT reveal the answer)
 - CTA (85-92%): simple outlined link-style CTA with text "{CTA_TEXT}" (e.g., "CONTINUAR LENDO") and a small right arrow, no heavy button
 - Bottom (92-100%): small gray credential microcopy "{CREDENTIAL_MICROCOPY}" (e.g., source, study name, doctor name)

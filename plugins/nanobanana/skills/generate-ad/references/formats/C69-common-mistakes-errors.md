@@ -83,6 +83,8 @@ placements:
 template_color_defaults:
   BG_PRIMARY: '#2C2C2C'
   ACCENT: '#E94560'
+default_hero: product hero "{PRODUCT_HERO_VISUAL}" with soft studio lighting 45 degrees,
+  occupies 35% width
 ---
 
 # Common Mistakes / Errors
@@ -223,7 +225,7 @@ COMPOSITION:
 - Top label "RESUMO DOS 5 ERROS" in coral #E94560 Inter Bold uppercase 22pt letter-spacing +3
 - Below label: headline "{CTA_HEADLINE}" in white Montserrat Bold 48pt max 3 lines
 - Center-left: small numbered list of 5 error titles in white Inter SemiBold 22pt, each preceded by small coral X icon
-- Center-right: product hero "{PRODUCT_HERO_VISUAL}" with soft studio lighting 45 degrees, occupies 35% width
+- Center-right: {HERO_SCENE}
 - Below: bridge copy "{BRIDGE_COPY}" in white Inter Regular 22pt 80% max 3 lines
 - Rectangular green #10B981 CTA button with white bold text "{CTA_TEXT}", 45% width, 8px rounded corners
 - Below CTA: micro line "{CTA_MICRO}" in white 70% Inter Regular 18pt

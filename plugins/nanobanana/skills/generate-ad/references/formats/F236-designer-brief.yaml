@@ -1,0 +1,63 @@
+# F236 Before-After Skin/Makeup Card — Designer Brief
+#
+# Phase 9.8 (Plan 09.8-01) — hand-curated MOFU brief. Validated against
+# references/schemas/designer_brief.schema.json (Draft 2020-12, strict).
+#
+# Visual DNA: editorial transformation aesthetic. Two portraits split
+# vertically (or diagonally) with IDENTICAL lighting, framing, distance.
+# Warm-neutral background (#F4E8D4 cream, #ECE0D1 sand, or photographic
+# gray #E8E8E8) — never saturated. Product miniature occupies only 10%
+# of canvas in the corner. Truth-telling: no retouching beyond reality.
+
+format_id: F236
+generated_at: "2026-05-08T00:00:00Z"
+generated_by: human:ian-francio
+human_reviewed: true
+
+mood:
+  - editorial-transformation
+  - truthful-credible
+  - warm-neutral
+  - clinical-portrait
+
+hero_options:
+  - id: split-portrait-corner-product
+    label: Two identical-light portraits split vertically + small product miniature in corner
+    when_to_use: "Hook is transformation / before-after / 30-dias; the two portraits are the dominant visual with identical 30-degree frontal soft-box key light; product appears as a 10% miniature in the bottom-right corner."
+  - id: diagonal-split-product-aside
+    label: Diagonal before-after split with product mid-line on the divider
+    when_to_use: "Hook is reveal / 'a hora exata da virada'; the diagonal divider creates motion; product sits on the divider line as the visual pivot between before and after states."
+  - id: timeline-stack-product
+    label: Vertical timeline stack of multiple checkpoints with product in lower corner
+    when_to_use: "Hook is process-over-time / '7-14-30 dias'; multiple smaller portraits stacked with mono duration tags; product anchors the bottom corner as the constant variable."
+
+supporting_elements:
+  optional:
+    - thin-white-divider-2-3px
+    - antes-depois-tracked-uppercase
+    - mono-duration-tag
+    - small-product-miniature-corner
+    - warm-neutral-seamless-bg
+    - 3pct-photographic-grain
+    - gold-or-terracotta-accent
+  forbidden:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+    - heavy-retouch-airbrush
+    - mismatched-lighting-sides
+    - flash-sale-burst
+    - cartoon-3d-cgi-render
+
+scene_constraints:
+  must_show_product: true
+  photo_realism: photo
+  text_overlay_max_pct: 30
+  safe_zones_locked: true
+
+examples_to_avoid:
+  - "Mismatched lighting between before and after — both halves MUST share key-light angle, soft-box, and distance"
+  - "Heavy retouch airbrush on the after-portrait — credibility demands real skin, real pores, modest improvement"
+  - "Saturated red or yellow background — palette stays warm-neutral cream/sand/gray, never competes with skin"
+  - "Mercado Livre red-burst over the depois label — keep typography editorial, accent in gold or terracotta"
+  - "Gibberish bottle label or invented brand name on the corner product — anchor to verified product reference"

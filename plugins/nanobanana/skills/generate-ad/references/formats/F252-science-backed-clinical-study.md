@@ -115,6 +115,8 @@ template_color_defaults:
   TEXT_PRIMARY: '#1A1A1A'
   BORDER: '#D1D5DB'
   CTA_TEXT: '#FFFFFF'
+default_hero: photorealistic small {PRODUCT_HERO_VISUAL} shot clinically (soft frontal
+  light, no dramatic shadow, as if in a product datasheet)
 ---
 
 # Science-Backed / Clinical Study
@@ -185,7 +187,7 @@ COMPOSITION (data-centric clean layout):
 - Below number: qualifying text "{STAT_QUALIFIER}" in Inter SemiBold, charcoal {TEXT_PRIMARY}, 2 lines max
 - Horizontal thin divider line 1px {BORDER}
 - Below divider: study details line "{STUDY_DETAILS}" in monospace Inter regular, small, spaced with dots (example: "n=248 · estudo randomizado duplo-cego · 90 dias")
-- Right side or bottom-right: photorealistic small {PRODUCT_HERO_VISUAL} shot clinically (soft frontal light, no dramatic shadow, as if in a product datasheet)
+- Right side or bottom-right: {HERO_SCENE}
 - Bottom: citation "{SOURCE_CITATION}" in very small italic serif (example: "Journal of Nutrition, 2024 · DOI: 10.XXXX/XX")
 - Bottom-right: text link CTA "{CTA_TEXT}" in underlined blue (not a filled button)
 

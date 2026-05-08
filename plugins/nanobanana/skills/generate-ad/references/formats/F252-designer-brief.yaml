@@ -1,0 +1,62 @@
+# F252 Science-Backed Clinical Study Card — Designer Brief
+#
+# Phase 9.8 (Plan 09.8-01) — hand-curated MOFU brief. Validated against
+# references/schemas/designer_brief.schema.json (Draft 2020-12, strict).
+#
+# Visual DNA: clinical-laboratory aesthetic. Big serif statistic
+# ("47%" in Freight Big Bold) is the hero, supported by a small clean
+# product shot and a "ESTUDO CLÍNICO" mono badge. Palette: clinical
+# white + deep blue + signal blue/green. Low-saturation, high-credibility.
+
+format_id: F252
+generated_at: "2026-05-08T00:00:00Z"
+generated_by: human:ian-francio
+human_reviewed: true
+
+mood:
+  - clinical-credible
+  - low-saturation-precise
+  - science-authoritative
+  - lab-clean
+
+hero_options:
+  - id: stat-first-product-aside
+    label: Big serif statistic centered + small clinical product shot bottom-right
+    when_to_use: "Hook leads with the percentage / study finding ('47% redução em 8 semanas'); the number is the hero, product is supporting evidence."
+  - id: split-study-vs-control
+    label: Two-column comparison with control on left, treated on right + product mid-bottom
+    when_to_use: "Hook compares treated-vs-control or before/after measurement; both halves use clinical white with subtle 1px guide grid in #E5E7EB."
+  - id: badge-product-stat-ribbon
+    label: Mono 'ESTUDO CLÍNICO' badge top + product center + statistic ribbon below
+    when_to_use: "Hook centers the clinical-validation claim itself; the badge legitimizes, the product centers, the stat ribbon underlines the result."
+
+supporting_elements:
+  optional:
+    - mono-clinical-badge-uppercase
+    - serif-statistic-bold-large
+    - signal-blue-accent
+    - signal-green-accent
+    - 1px-grid-100px-guides
+    - source-citation-small-mono
+    - drop-shadow-25px-10pct-direct
+  forbidden:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+    - fake-study-doi
+    - high-saturation-warm-tones
+    - flash-sale-burst
+    - cartoon-3d-cgi-render
+
+scene_constraints:
+  must_show_product: true
+  photo_realism: photo
+  text_overlay_max_pct: 50
+  safe_zones_locked: true
+
+examples_to_avoid:
+  - "Fabricated DOI or invented journal name in the citation — every study reference must come from verified copy"
+  - "High-saturation warm tones (orange/red) — palette stays clinical blue + green + white"
+  - "Mercado Livre badge or flash-sale burst — credibility contract demands lab-clean visuals only"
+  - "Cartoon clipboard-with-checkmark icon — replace with real photographic product shot or flat data viz"
+  - "Gibberish bottle label or invented active ingredient name — anchor every text element to verified product data"

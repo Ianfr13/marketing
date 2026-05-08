@@ -1,0 +1,63 @@
+# F410 CPF na Nota Doação Card — Designer Brief
+#
+# Phase 9.8 (Plan 09.8-01) — hand-curated TOFU brief. Validated against
+# references/schemas/designer_brief.schema.json (Draft 2020-12, strict).
+#
+# Visual DNA: solidarity-cause aesthetic, BR-specific. Background tinted
+# by cause month (rosa-outubro, azul-novembro, verde-esperança). Subtle
+# pattern of cause icons (heart, ribbon, hand) in low-opacity overlay.
+# Product photographed clean with warm 4000K key light. Tone is solidário,
+# never aggressive.
+
+format_id: F410
+generated_at: "2026-05-08T00:00:00Z"
+generated_by: human:ian-francio
+human_reviewed: true
+
+mood:
+  - solidario
+  - acolhedor
+  - cause-aware-br
+  - warm-credible
+
+hero_options:
+  - id: cause-color-product-center
+    label: Cause-tinted background with product centered + cause icon pattern overlay
+    when_to_use: "Hook is causa-social / outubro-rosa / dia-mundial; background takes the cause color (#EF7CA4 / #2B72B8 / #2E8B57); product is photographed warm-clean in the center with cause-icon pattern at 4% opacity."
+  - id: cpf-receipt-mockup
+    label: Mockup of the CPF-na-nota receipt with the donation amount highlighted
+    when_to_use: "Hook is mecânica-de-doação / 'como funciona o CPF na nota'; the visual centers a clean receipt mockup showing the donation line, with the product as a small anchor in the corner."
+  - id: heart-symbol-product-pair
+    label: Stylized heart or ribbon symbol pairs with the product on the cause-tinted background
+    when_to_use: "Hook is símbolo-da-causa / awareness; symbol and product share visual weight (50-50), reinforcing the brand-causa pairing without commercial pressure."
+
+supporting_elements:
+  optional:
+    - cause-icon-pattern-4pct-opacity
+    - golden-yellow-symbol-accent
+    - ong-logo-respected
+    - donation-amount-condensed-bold
+    - warm-4000k-key-light
+    - solid-cta-black-button
+    - 6pct-grain-noise
+  forbidden:
+    - gibberish-bottle-label
+    - hallucinated-product-name
+    - mercado-livre-aesthetic
+    - aggressive-shouty-cta
+    - fake-ong-name
+    - flash-sale-burst
+    - cartoon-3d-cgi-render
+
+scene_constraints:
+  must_show_product: true
+  photo_realism: photo
+  text_overlay_max_pct: 50
+  safe_zones_locked: true
+
+examples_to_avoid:
+  - "Aggressive shouty CTA ('DOE AGORA!!!') — solidarity tone is warm and humanist, not flash-sale"
+  - "Fabricated ONG name or invented cause logo — every institutional reference must be verified and approved"
+  - "Mercado Livre red-burst on the donation amount — palette stays single-cause-color + warm typography"
+  - "Cartoon 3D-CGI heart or ribbon — symbol must be clean vector or warm flat illustration"
+  - "Gibberish bottle label or invented product name — anchor product imagery to the real reference photo"
