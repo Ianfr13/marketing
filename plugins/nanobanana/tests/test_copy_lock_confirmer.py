@@ -61,15 +61,16 @@ def test_pass_through_when_no_api_key(tmp_path: Path, monkeypatch):
 
 
 def test_diacritics_preserved_in_round_trip(tmp_path: Path):
-    inp = ["ÔMEGA-3 PURO", "creatina é fácil", "saúde até o fim"]
+    inp = ["ÔMEGA-3 PURO", "creatina é fácil", "ação de saúde", "máximo até o fim"]
     factory = _MockFactory(
         response=json.dumps({"confirmed": inp}, ensure_ascii=False)
     )
     out = _confirm(inp, workspace=tmp_path, gemini_factory=factory)
     assert out == inp
-    # Verify each diacritic survived
+    # Each diacritic listed below appears in at least one of the input
+    # strings — round-trip must surface them all unmodified.
     full = "".join(out)
-    for ch in "Ôéíçãú":
+    for ch in "Ôéáçãú":
         assert ch in full, f"diacritic {ch!r} dropped from round-trip"
 
 

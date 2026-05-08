@@ -418,6 +418,7 @@ def build_prompt(
     ws: Path | None = None,
     trace_id: str | None = None,
     reference_images: list[dict[str, str]] | None = None,
+    text_lock_confirmed: dict[str, str] | None = None,
 ) -> str:
     """Return the final prompt text for one image.
 
@@ -559,7 +560,13 @@ def build_prompt(
     # the format spec.
     refs_caption = _render_reference_captions(reference_images)
 
-    narrative_pieces = [p for p in (narrative, refs_caption) if p]
+    # Phase 9.6-03: text-lock directives — confirmed PT-BR strings injected
+    # as `Render the text "..." exactly as written.` lines. Caller (typically
+    # build_prompts.py wiring copy_lock_confirmer output) hands in a flat
+    # role→string map; builder is pure.
+    text_directives = _render_text_lock_directives(text_lock_confirmed)
+
+    narrative_pieces = [p for p in (narrative, refs_caption, text_directives) if p]
     narrative_section = ("\n\n".join(narrative_pieces) + "\n\n") if narrative_pieces else ""
 
     prompt = (
@@ -758,6 +765,26 @@ _ROLE_CAPTION_LABELS: dict[str, str] = {
     "lifestyle_context": "LIFESTYLE REFERENCE",
     "competitor_anchor": "COMPETITOR REFERENCE",
 }
+
+
+def _render_text_lock_directives(
+    confirmed: dict[str, str] | None,
+) -> str:
+    """Phase 9.6-03: render `Render the text "<v>" exactly as written.` lines.
+
+    ``confirmed`` is a flat str→str map of copy-role → diacritic-confirmed
+    string (typically headline / cta_button / sub_headline / body). Empty
+    or None map → empty output. Roles are emitted in dict-insertion order
+    so the operator can prioritize visually.
+    """
+    if not confirmed:
+        return ""
+    lines: list[str] = []
+    for _role, value in confirmed.items():
+        if not isinstance(value, str) or not value:
+            continue
+        lines.append(f'Render the text "{value}" exactly as written.')
+    return "\n".join(lines)
 
 
 def _render_reference_captions(refs: list[dict[str, str]] | None) -> str:
