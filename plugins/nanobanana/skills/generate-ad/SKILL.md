@@ -446,6 +446,75 @@ cd plugins/nanobanana && pytest tests/test_prompt_builder_smoke_live.py -v -m sm
 4. Rode `python plugins/nanobanana/scripts/audit_formats.py` antes de commit
    — exit 1 indica contamination que vazaria para o modelo.
 
+### Phase 8.8: hex placeholderize (color taxonomy)
+
+Phase 8.7 fechou cross-product LEAK (Creatina vs Ômega 3); Phase 8.8 fecha
+**inconsistência de fundo**: dry-run #2 mostrou que 4/5 hooks ômega-3 saíram
+com fundo F121 default (vermelho/laranja) ignorando o `design_lock` azul
+Douravita (#1E3A8A) — só 1/5 (PAS) honrou a paleta. Fix: substituir todo hex
+literal **dentro** de blocos `nano-banana-template` por um dos 12 placeholders
+semânticos abaixo, que o `prompt_builder` resolve em runtime via cascade
+`design_lock > template_color_defaults > universal default`.
+
+**12 papéis canônicos:**
+
+| Placeholder         | Source priority                                                   | Default fallback |
+|---------------------|-------------------------------------------------------------------|------------------|
+| `{BG_PRIMARY}`      | `design_lock.fundo` → `template_color_defaults.BG_PRIMARY`        | (required)       |
+| `{BG_SECONDARY}`    | `design_lock.fundo_secundario` → `template_color_defaults.BG_SECONDARY` → `{BG_PRIMARY}` | (collapses gradient) |
+| `{TEXT_PRIMARY}`    | `design_lock.texto_principal` → `template_color_defaults.TEXT_PRIMARY` | (required)       |
+| `{TEXT_MUTED}`      | `design_lock.texto_secundario` → `template_color_defaults.TEXT_MUTED` | (required if used) |
+| `{ACCENT}`          | `design_lock.headline_destaque` → `design_lock.cta_bg` → `template_color_defaults.ACCENT` | (required if used) |
+| `{CTA_BG}`          | `design_lock.cta_bg` → `template_color_defaults.CTA_BG`           | (required)       |
+| `{CTA_TEXT}`        | `design_lock.cta_text` → `template_color_defaults.CTA_TEXT`       | (required; canonical copy CTA wins on legacy F121-style name collision) |
+| `{BORDER}`          | `design_lock.divisor` → `template_color_defaults.BORDER`          | (required if used) |
+| `{BADGE_BG}`        | `design_lock.alert_color` → `{ACCENT}` → `template_color_defaults.BADGE_BG` | (required if used) |
+| `{BADGE_TEXT}`      | `design_lock.badge_text` → `template_color_defaults.BADGE_TEXT`   | `#FFFFFF`        |
+| `{HIGHLIGHT_BURST}` | `template_color_defaults.HIGHLIGHT_BURST` → `{ACCENT}`             | (required if used) |
+| `{SHADOW}`          | `template_color_defaults.SHADOW`                                   | `#000000`        |
+
+`design_lock` (operator/agent) sempre vence sobre `template_color_defaults`
+(format author). Universal defaults (`BADGE_TEXT=#FFFFFF`, `SHADOW=#000000`)
+existem só para os papéis com fallback sensato independente da paleta.
+
+**Workflow para autor de novo format:**
+
+1. Escrever o template usando placeholders semânticos, NÃO hex literal
+   (ex: `Background: saturated gradient from {BG_PRIMARY} to {BG_SECONDARY}`).
+2. Adicionar `template_color_defaults: { BG_PRIMARY: "#XXXXXX", ... }` no
+   frontmatter listando o hex sensato para CADA placeholder usado no template.
+3. Rodar `python plugins/nanobanana/scripts/audit_formats.py --check-hex`
+   — exit 0 quando o template está limpo de literais; exit 1 lista violações.
+
+**Migração de format existente com hex hardcoded:**
+
+```bash
+python plugins/nanobanana/scripts/refactor_format_hex.py --formats-dir <path>
+```
+
+Idempotente (segundo-run reporta 0 mudanças). Heurística cobre 5 layers:
+positional CTA bg-vs-text disambiguation, lexicon (CTA/badge/border/etc.),
+gradient pair detection, segment-level color-name fallback, ACCENT catch-all.
+Casos ambíguos viram `{ACCENT}` em vez de continuar como hex literal.
+
+**Audit invariant:**
+
+`audit_formats.py --check-hex` (default ON Phase 8.8+) falha CI se algum hex
+sobrar **dentro** de bloco template. Hex **fora** do template (Visual DNA,
+Variações A/B, Compliance docs) é documentação intencional e é preservado
+byte-identical pelo migrator — só o que vai para o modelo é placeholderizado.
+
+**Smoke-test live (Phase 8.8 §SC#4):**
+
+```bash
+cd plugins/nanobanana && pytest tests/test_hex_placeholderize_smoke_live.py -v -m smoke
+```
+
+5 PNGs (~$0.20) com SAME `design_lock` azul Douravita × 5 hooks distintos.
+Pre-flight prompt-text gate aborta spend se `#1E3A8A` ausente OU `#E63946`/
+`#FF6B35` (defaults F121 pre-08.8) leakam. Phase 8.8-03 confirmou 5/5 azul:
+PNGs em `/tmp/phase-08.8-03-smoke/smoke_<hook>.png`.
+
 ## Recovery de erros comuns
 
 | Erro | Ação |
