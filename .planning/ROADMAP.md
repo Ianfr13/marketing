@@ -438,13 +438,29 @@ Plans:
   6. Suite verde sem regressões; trace_id grep-able end-to-end (Phase 8.3 invariant)
 **Plans**: TBD
 
+### Phase 9.6: Anti-AI-look prompt rewrite (INSERTED 2026-05-08)
+**Goal**: Phase 9.5 smoke gerou 20 PNGs com bug "feio AI-made" — typos PT-BR ("Douvarita", "eshondido"), aesthetic Figma-mockup, layouts genéricos. Research em `/tmp/designer-research-2026-05-08.md` (Google docs + JumpFly + Miraflow + Apiyi + GDELT) identificou 5 fixes copy-pasteable. Phase 9.6 implementa os 5 como plans atômicos.
+**Depends on**: Phase 9.5
+**Requirements**: REQ-design-agent (formaliza), REQ-deterministic-build_prompts (formaliza)
+**Gap Closure**: descoberto durante Phase 9.5 acceptance — output passou criteria automatizadas (5/5 formats, $0.80) mas falhou human review por aesthetic AI-look + typos.
+**Success Criteria** (what must be TRUE):
+  1. `prompt_builder.build_prompt()` emite prompt em **narrative paragraph** (não tag-soup key:value). Template tipo "A photorealistic [shot] of [subject], [action], in [environment]. Illuminated by [lighting], [mood] atmosphere. Captured with [camera/lens] at f/X, ISO Y, slight grain. [text_directive]." (Google official)
+  2. Reference image conditioning é mandatory — sempre ≥1 ref passed com role explícito ("PRODUCT REFERENCE", "STYLE REFERENCE", "TALENT REFERENCE"). Pipeline coleta de `briefing/meta-ads/criativos-drive/` + `brand/<produto>/`. Cap NB2: 14 refs.
+  3. Two-step text rendering: pre-pass `lib/copy_lock_confirmer.py` confirma PT-BR spelling com diacritics via Gemini chat; image_prompt injeta em double-quotes verbatim. Mata "Douvarita"/"eshondido" typos.
+  4. Default render resolution: 2K (1920x1920 ou similar por aspect). 1K só pra preview/no-text. Verbatim GDELT empirical: "Increasing the rendering resolution from 1K to 2K or 4K appears to resolve all of the textual rendering issues".
+  5. Camera/lens/ISO + mid-action stack injetado em todo scene_description: "Subject mid-action, environmental imperfection, slight asymmetry. Avoid: perfect, flawless, beautiful, well-lit." (Miraflow + Promptaa)
+  6. Re-roll 5 PNGs ômega-3 (1 por hook) no workspace `2026-05-08/omega-3-v3/`. Visual diff vs 9.5 baseline confirma: zero typos, aesthetic mais natural, identidade visual coerente.
+  7. Suite verde sem regressões.
+**Plans**: TBD
+
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 5.1 → 6 → 7 → 8 → 8.1 → 8.2 → 8.3 → 8.4 → 8.5 → 8.6 → 8.7 → 8.8 → 9 → 9.1 → 9.2 → 9.3 → 9.4 → 9.5
+Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 5.1 → 6 → 7 → 8 → 8.1 → 8.2 → 8.3 → 8.4 → 8.5 → 8.6 → 8.7 → 8.8 → 9 → 9.1 → 9.2 → 9.3 → 9.4 → 9.5 → 9.6
 
 > Decimal phases 5.1 and 8.1–8.3 inserted on 2026-05-07 from `/gsd-audit-milestone` gap closure (see `.planning/v1.0-MILESTONE-AUDIT.md`).
 > Decimal phases 9.1–9.5 inserted on 2026-05-08 from designer-quality gap closure (see `.planning/DESIGNER-ARCHITECTURE.md` + 5 root-causes documented in Phase 9 retrospective).
+> Decimal phase 9.6 inserted on 2026-05-08 after Phase 9.5 human review failed for "AI-made look" — 5 fixes from external research at `/tmp/designer-research-2026-05-08.md`.
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
@@ -469,7 +485,8 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 5.1 → 6 → 7 �
 | 9.2. Reference image injection (INSERTED 2026-05-08) | 1/1 | Complete | 2026-05-08 |
 | 9.3. Premium palette pack (INSERTED 2026-05-08) | 1/1 | Complete | 2026-05-08 |
 | 9.4. Format-aware Designer Brief (INSERTED 2026-05-08) | 4/4 | Complete | 2026-05-08 |
-| 9.5. Acceptance smoke re-run (INSERTED 2026-05-08) | 1/2 | Awaiting operator | 2026-05-08 |
+| 9.5. Acceptance smoke re-run (INSERTED 2026-05-08) | 2/2 | human_needed (live run done; operator visual review pending) | 2026-05-08 |
+| 9.6. Anti-AI-look prompt rewrite (INSERTED 2026-05-08) | 0/5 | Not started | - |
 
 > Phases 1–4 are pre-existing implementations landed before this roadmap was synthesized.
 > They are checked-off as historical context — recover their plans from
