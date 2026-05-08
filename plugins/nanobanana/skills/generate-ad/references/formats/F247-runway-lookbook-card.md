@@ -41,6 +41,7 @@ placements:
     - { id: gdn_large_mobile,       reason: "320x100 — idem" }
     - { id: fb_marketplace,         reason: "Contexto marketplace contradiz posicionamento editorial" }
     - { id: fb_right_column,        reason: "Low-res desktop — mata textura de tecido" }
+funnel_stage_primary: tofu
 ---
 
 # Runway / Lookbook Card

@@ -38,6 +38,7 @@ placements:
     - { id: gdn_mobile_banner,      reason: "320x50 — split é impossível no espaço" }
     - { id: taboola_feed_thumbnail, reason: "Native — before/after percebido como clickbait agressivo" }
     - { id: fb_right_column,        reason: "Low-res — detalhe de 2 estados comprimido demais" }
+funnel_stage_primary: mofu
 ---
 
 # Before/After Transformation (DTC)

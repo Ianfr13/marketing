@@ -13,6 +13,7 @@ angles:
 - confianca
 funnel_stages:
 - mofu
+funnel_stage_primary: bofu
 audience_temp:
 - cold
 - warm

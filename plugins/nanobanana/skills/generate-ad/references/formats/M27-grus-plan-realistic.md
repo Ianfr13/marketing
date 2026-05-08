@@ -39,6 +39,7 @@ placements:
     - { id: gdn_mobile_banner,      reason: "320x50 — idem mobile" }
     - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
     - { id: yt_masthead,            reason: "16:9 — grid quadrado 2x2 não adapta bem" }
+funnel_stage_primary: tofu
 ---
 
 # Gru's Plan (Realistic)

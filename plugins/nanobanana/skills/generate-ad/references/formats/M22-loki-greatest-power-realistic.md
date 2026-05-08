@@ -39,6 +39,7 @@ placements:
     - { id: gdn_mobile_banner,      reason: "320x50 — sem espaço para 2 balões de fala" }
     - { id: gdn_large_mobile,       reason: "320x100 — idem mobile banner" }
     - { id: yt_masthead,            reason: "16:9 — meme é portrait/square-first" }
+funnel_stage_primary: tofu
 ---
 
 # Loki Greatest Power (Realistic)

@@ -13,6 +13,7 @@ angles:
 - reconquista
 funnel_stages:
 - bofu
+funnel_stage_primary: bofu
 audience_temp:
 - warm
 complexity: 2

@@ -13,6 +13,7 @@ angles:
 - 24h
 funnel_stages:
 - bofu
+funnel_stage_primary: bofu
 audience_temp:
 - hot
 - warm

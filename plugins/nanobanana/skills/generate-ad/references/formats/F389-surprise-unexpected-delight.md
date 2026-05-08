@@ -13,6 +13,7 @@ angles:
 - viral
 funnel_stages:
 - tofu
+funnel_stage_primary: tofu
 audience_temp:
 - cold
 complexity: 3

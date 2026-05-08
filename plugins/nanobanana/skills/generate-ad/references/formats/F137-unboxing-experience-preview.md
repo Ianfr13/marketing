@@ -40,6 +40,7 @@ placements:
     - { id: gdn_mobile_banner,      reason: "320x50 — sem espaco para cena de unboxing" }
     - { id: gdn_large_mobile,       reason: "320x100 — idem" }
     - { id: fb_right_column,        reason: "Low-res desktop — perde textura e brilho premium" }
+funnel_stage_primary: bofu
 ---
 
 # Unboxing Experience Preview

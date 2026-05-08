@@ -42,6 +42,7 @@ placements:
     - { id: gdn_leaderboard,        reason: "728x90 — impossível enquadrar GRWM" }
     - { id: gdn_mobile_banner,      reason: "320x50 — idem" }
     - { id: gdn_large_mobile,       reason: "320x100 — idem" }
+funnel_stage_primary: tofu
 ---
 
 # Get Ready With Me (GRWM)

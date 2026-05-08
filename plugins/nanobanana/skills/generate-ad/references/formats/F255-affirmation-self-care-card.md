@@ -41,6 +41,7 @@ placements:
     - { id: gdn_large_mobile,       reason: "320x100 — idem" }
     - { id: gdn_leaderboard,        reason: "728x90 — idem" }
     - { id: fb_right_column,        reason: "Low-res — tipografia perde quality" }
+funnel_stage_primary: tofu
 ---
 
 # Affirmation / Self-Care Card

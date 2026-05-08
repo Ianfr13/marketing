@@ -13,6 +13,7 @@ angles:
 - kit
 funnel_stages:
 - bofu
+funnel_stage_primary: bofu
 audience_temp:
 - hot
 complexity: 3

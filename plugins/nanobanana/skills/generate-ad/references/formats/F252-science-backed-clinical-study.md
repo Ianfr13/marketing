@@ -15,6 +15,7 @@ angles:
 funnel_stages:
 - mofu
 - bofu
+funnel_stage_primary: mofu
 audience_temp:
 - cold
 - warm

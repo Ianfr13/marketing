@@ -39,6 +39,7 @@ placements:
     - { id: gdn_leaderboard,        reason: "728x90 — estreito para elemento icônico central" }
     - { id: gdn_mobile_banner,      reason: "320x50 — pequeno demais para signature visual" }
     - { id: fb_right_column,        reason: "Low-res desktop — detalhe da marca se perde" }
+funnel_stage_primary: tofu
 ---
 
 # Mere Exposure / Familiarity Building

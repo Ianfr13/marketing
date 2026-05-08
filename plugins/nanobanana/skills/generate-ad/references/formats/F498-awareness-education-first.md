@@ -14,6 +14,7 @@ angles:
 - myth-busting
 funnel_stages:
 - tofu
+funnel_stage_primary: mofu
 audience_temp:
 - cold
 complexity: 2

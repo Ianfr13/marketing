@@ -13,6 +13,7 @@ angles:
 - share-worthy
 funnel_stages:
 - tofu
+funnel_stage_primary: tofu
 audience_temp:
 - cold
 - warm

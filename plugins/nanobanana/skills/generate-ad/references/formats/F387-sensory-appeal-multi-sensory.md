@@ -39,6 +39,7 @@ placements:
     - { id: gdn_mobile_banner,     reason: "320x50 — idem" }
     - { id: gdn_large_mobile,      reason: "320x100 — idem" }
     - { id: fb_right_column,       reason: "Thumbnail mata o detalhe sensorial" }
+funnel_stage_primary: tofu
 ---
 
 # Sensory Appeal / Multi-Sensory

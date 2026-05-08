@@ -13,6 +13,7 @@ angles:
 - ecossistema
 funnel_stages:
 - mofu
+funnel_stage_primary: mofu
 audience_temp:
 - warm
 complexity: 2

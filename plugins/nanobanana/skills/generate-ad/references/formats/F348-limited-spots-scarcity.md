@@ -13,6 +13,7 @@ angles:
 - limite-real
 funnel_stages:
 - bofu
+funnel_stage_primary: bofu
 audience_temp:
 - warm
 - hot

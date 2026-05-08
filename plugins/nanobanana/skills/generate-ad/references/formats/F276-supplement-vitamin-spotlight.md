@@ -15,6 +15,7 @@ funnel_stages:
 - tofu
 - mofu
 - bofu
+funnel_stage_primary: bofu
 audience_temp:
 - cold
 - warm

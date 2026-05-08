@@ -17,6 +17,7 @@ angles:
 funnel_stages:
 - tofu
 - mofu
+funnel_stage_primary: tofu
 complexity: 3
 text_heavy: true
 generation_steps: 1

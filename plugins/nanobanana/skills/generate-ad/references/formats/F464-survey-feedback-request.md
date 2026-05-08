@@ -14,6 +14,7 @@ angles:
 funnel_stages:
 - bofu
 - pos-venda
+funnel_stage_primary: bofu
 audience_temp:
 - hot
 complexity: 2

@@ -42,6 +42,7 @@ placements:
     - { id: gdn_mobile_banner,      reason: "320x50 — impossível" }
     - { id: gdn_large_mobile,       reason: "320x100 — idem" }
     - { id: fb_right_column,        reason: "Low-res destrói logos de imprensa" }
+funnel_stage_primary: mofu
 ---
 
 # Press / As Seen In

@@ -37,6 +37,7 @@ placements:
     - { id: gdn_mobile_banner,      reason: "320x50 — ilegível" }
     - { id: gdn_large_mobile,       reason: "320x100 — ilegível" }
     - { id: yt_masthead,            reason: "16:9 — meme cartão vertical não ancora em wide" }
+funnel_stage_primary: bofu
 ---
 
 # UNO Draw 25 (Realistic)

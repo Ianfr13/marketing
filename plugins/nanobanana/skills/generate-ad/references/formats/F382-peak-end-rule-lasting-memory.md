@@ -38,6 +38,7 @@ placements:
     - { id: gdn_mobile_banner,     reason: "320x50 — micro-momento ilegível" }
     - { id: gdn_large_mobile,      reason: "320x100 — idem" }
     - { id: fb_right_column,       reason: "Thumbnail mata emoção do pico" }
+funnel_stage_primary: tofu
 ---
 
 # Peak-End Rule / Lasting Memory

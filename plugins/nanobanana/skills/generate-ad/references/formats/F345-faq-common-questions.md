@@ -13,6 +13,7 @@ angles:
 - trust-building
 funnel_stages:
 - mofu
+funnel_stage_primary: bofu
 audience_temp:
 - warm
 complexity: 2

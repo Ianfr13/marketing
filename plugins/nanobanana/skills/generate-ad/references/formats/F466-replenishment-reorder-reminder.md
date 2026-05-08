@@ -17,6 +17,7 @@ angles:
 funnel_stages:
 - bofu
 - pos-venda
+funnel_stage_primary: bofu
 complexity: 2
 text_heavy: false
 generation_steps: 1

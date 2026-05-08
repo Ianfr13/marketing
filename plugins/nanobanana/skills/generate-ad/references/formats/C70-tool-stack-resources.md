@@ -37,6 +37,7 @@ placements:
     - { id: taboola_feed_thumbnail, reason: "Native single-image" }
     - { id: gdn_leaderboard,    reason: "Banners estáticos" }
     - { id: gdn_mobile_banner,  reason: "Idem GDN" }
+funnel_stage_primary: tofu
 ---
 
 # Tool Stack / Resources
