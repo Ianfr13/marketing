@@ -369,12 +369,82 @@ Plans:
   6. Total de testes pytest ≥ 166 + novos testes E2E adicionados durante Phases 5–8; sem regressões
 **Plans**: TBD
 
+### Phase 9.1: Angle→Format routing fix (INSERTED 2026-05-08)
+**Goal**: Phase 9 acceptance gerou 20 PNGs em que TODOS os 5 ângulos (PAS, before/after, social-proof, us-vs-them, curiosity-gap) foram renderizados como **F121 price-drop** — o "-39% OFF" + R$129→R$79 grita em cada peça, mesmo onde preço NÃO é o hook. Fix: introduzir mapping explícito hook→format-family para que cada ângulo selecione um format apropriado.
+**Depends on**: Phase 9
+**Requirements**: REQ-deterministic-build_prompts (formaliza), REQ-design-agent (formaliza)
+**Gap Closure**: descoberto post-Phase-9 (DESIGNER-ARCHITECTURE.md root-cause #1) — `design_bank/cell_F121_*.yaml` mostra 5 ângulos × 1 format. PNGs visualmente idênticos.
+**Success Criteria** (what must be TRUE):
+  1. `lib/format_router.py` (novo) mapeia hook → família de format com tabela explícita; mínimo 5 famílias cobertas (PAS, before-after, testimonial/social-proof, comparison/us-vs-them, curiosity-question)
+  2. `build_prompts` consulta router quando copy_entry tem hook mas não tem `formato_override`; fallback explícito + audit-event no JSONL log
+  3. Smoke 5 cells (1 por hook) → 5 formats DIFERENTES (não 5× F121); pipeline_state grava format escolhido por cell
+  4. Tests cobrem cada mapping + fallback path + override path + tabela compartilhada testável
+  5. Suite verde sem regressões
+**Plans**: TBD
+
+### Phase 9.2: Reference image injection (INSERTED 2026-05-08)
+**Goal**: Bottle label foi alucinado em todos os 20 PNGs de Phase 9 ("Profisssio rianon do premium rengla-3", "Photoprealertium premium", "Subsule specular highlights"). Causa: nenhuma imagem real do pote ômega-3 é passada como reference ao Nano Banana. Fix: prompt_builder aceita `reference_images=[Path]` e o provider passa adiante via SDK.
+**Depends on**: Phase 9.1
+**Requirements**: REQ-deterministic-build_prompts (formaliza), REQ-image-validation (formaliza)
+**Gap Closure**: descoberto post-Phase-9 (root-cause #4) — 6/6 PNGs amostrados têm rótulo gibberish diferente.
+**Success Criteria** (what must be TRUE):
+  1. Brand asset path (foto real do pote) declarado em `briefing.json` (`produto.foto_referencia: brand/<file>`); validado por `assert_valid_relative_path` (D-040)
+  2. `lib/prompt_builder.build_prompt()` aceita `reference_images: list[Path]`; valida cada path traversal-safe; passa lista adiante no contrato do provider
+  3. `run_tasks.NanoBananaProvider` envia imagens conforme contrato Wavespeed/Nano Banana SDK
+  4. Smoke live 1 PNG ômega-3: rótulo legível "ÔMEGA-3" + "DOURAVITA" via inspeção visual ou OCR (custo ≤ $0.10)
+  5. Tests cobrem valid path / missing path / multiple reference images / traversal rejection
+  6. Suite verde sem regressões
+**Plans**: TBD
+
+### Phase 9.3: Premium palette pack (INSERTED 2026-05-08)
+**Goal**: Defaults atuais (#1E3A8A azul saturado flat + #F59E0B amarelo neon + badge vermelho R$79) parecem banner de Mercado Livre — não premium 55+. Adicionar pacote "premium" (gradiente sofisticado + dourado champanhe + creme off-white) selecionável por `format.tone` ou heurística por hook.
+**Depends on**: Phase 9.2
+**Requirements**: REQ-design-agent (formaliza)
+**Gap Closure**: descoberto post-Phase-9 (root-cause #5) — paleta força urgency em todos hooks, inclui testimonial/social-proof onde premium tone seria mais apropriado.
+**Success Criteria** (what must be TRUE):
+  1. `references/template_color_defaults.yaml` ganha 2 paletas nomeadas: `urgency` (atual, retrocompatível) e `premium` (novo)
+  2. Paleta selecionada via `format.tone: premium|urgency` (declarado no front-matter do format.md) ou heurística default por hook (testimonial+social-proof → premium; price-drop+curiosity-gap → urgency)
+  3. design-writer pode override via `color_lock`; precedência mantida `design_lock > template_defaults > universal-default` (Phase 8.8 invariant)
+  4. Smoke 1 PNG por paleta → ambos AAA-passing em contrast_check; visualmente distintos
+  5. Tests cobrem seleção de paleta + precedência + AAA invariant
+  6. Suite verde sem regressões
+**Plans**: TBD
+
+### Phase 9.4: Format-aware Designer Brief (INSERTED 2026-05-08)
+**Goal**: Implementação completa de DESIGNER-ARCHITECTURE.md (commit 8a61212) — designer ganha agência real. design-writer agent emite `visual_concept` mandatório por cell; format `.md` ganha `{HERO_SCENE}` placeholder substituído pelo concept; auto-gen 432 designer-briefs + human-review 10 priority formats.
+**Depends on**: Phase 9.3
+**Requirements**: REQ-design-agent
+**Gap Closure**: descoberto post-Phase-9 (root-causes #2 e #3) — `visual_anchors` é dead-letter; format hardcoded vence em todo render. Mesmo format = mesma scene SEMPRE.
+**Success Criteria** (what must be TRUE):
+  1. Schema `references/schemas/designer_brief.schema.json` definido; 432 briefs auto-gerados em `references/formats/<FORMAT_ID>-designer-brief.yaml`; 10 priority formats human-reviewed (`human_reviewed: true`)
+  2. design-writer agent extension: emite `visual_concept` (campo mandatório) baseado em format brief + cell context (hook + headline + persona); schema design_candidate atualizado
+  3. format templates ganham `{HERO_SCENE}` placeholder; `prompt_builder` substitui por `design.visual_concept` (ou fallback `format.default_hero` se ausente)
+  4. Smoke 5 formats × 1 hook → 5 PNGs visualmente distintos (não cookie-cutter); inspeção humana confirma diversidade de cena
+  5. `examples_to_avoid` no brief é injetado no system prompt do agent (negative anchor)
+  6. Tests cobrem brief loading + visual_concept emission + placeholder substitution + fallback path
+  7. Suite verde sem regressões
+**Plans**: TBD
+
+### Phase 9.5: Acceptance smoke re-run (INSERTED 2026-05-08)
+**Goal**: Re-rodar 20 PNGs ômega-3 (5 hooks × 4 placements) com toda a stack 9.1-9.4 plugada. Aceite final: PNGs visualmente distintos por hook, rótulo do pote legível, paleta apropriada por hook, scene única por cell.
+**Depends on**: Phase 9.4
+**Requirements**: (acceptance run — exercita 9.1-9.4 em conjunto)
+**Success Criteria** (what must be TRUE):
+  1. 20 PNGs gerados em `workspace/<dia>/omega-3/output/`; cada `pipeline_state.celulas[*].status == image_validated`
+  2. Visual diff vs Phase 9 baseline (commit e3ea985): ≥4/5 hooks renderizam scene-archetype distinta (não 5× layout price-drop)
+  3. Rótulo do pote legível em ≥18/20 PNGs (contém "ÔMEGA-3" ou "DOURAVITA" via inspeção visual; sem gibberish do tipo "Profisssio rianon")
+  4. Custo total externo ≤ $5 (vs $3.92 baseline Phase 9)
+  5. Operator review approval registrado em `campaign-report.md`
+  6. Suite verde sem regressões; trace_id grep-able end-to-end (Phase 8.3 invariant)
+**Plans**: TBD
+
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 5.1 → 6 → 7 → 8 → 8.1 → 8.2 → 8.3 → 9
+Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 5.1 → 6 → 7 → 8 → 8.1 → 8.2 → 8.3 → 8.4 → 8.5 → 8.6 → 8.7 → 8.8 → 9 → 9.1 → 9.2 → 9.3 → 9.4 → 9.5
 
 > Decimal phases 5.1 and 8.1–8.3 inserted on 2026-05-07 from `/gsd-audit-milestone` gap closure (see `.planning/v1.0-MILESTONE-AUDIT.md`).
+> Decimal phases 9.1–9.5 inserted on 2026-05-08 from designer-quality gap closure (see `.planning/DESIGNER-ARCHITECTURE.md` + 5 root-causes documented in Phase 9 retrospective).
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
@@ -394,7 +464,12 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 5.1 → 6 → 7 �
 | 8.6. google-genai SDK sweep (INSERTED 2026-05-07) | 0/1 | Not started | - |
 | 8.7. prompt_builder substitution (INSERTED 2026-05-07) | 3/3 | Complete | 2026-05-07 |
 | 8.8. format hex placeholderize (INSERTED 2026-05-07) | 3/3 | Complete | 2026-05-08 |
-| 9. End-to-end validation | 0/TBD | Not started | - |
+| 9. End-to-end validation | 0/TBD | Complete | 2026-05-08 |
+| 9.1. Angle→Format routing fix (INSERTED 2026-05-08) | 0/TBD | Not started | - |
+| 9.2. Reference image injection (INSERTED 2026-05-08) | 0/TBD | Not started | - |
+| 9.3. Premium palette pack (INSERTED 2026-05-08) | 0/TBD | Not started | - |
+| 9.4. Format-aware Designer Brief (INSERTED 2026-05-08) | 0/TBD | Not started | - |
+| 9.5. Acceptance smoke re-run (INSERTED 2026-05-08) | 0/TBD | Not started | - |
 
 > Phases 1–4 are pre-existing implementations landed before this roadmap was synthesized.
 > They are checked-off as historical context — recover their plans from
