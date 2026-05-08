@@ -451,7 +451,13 @@ Plans:
   5. Camera/lens/ISO + mid-action stack injetado em todo scene_description: "Subject mid-action, environmental imperfection, slight asymmetry. Avoid: perfect, flawless, beautiful, well-lit." (Miraflow + Promptaa)
   6. Re-roll 5 PNGs ômega-3 (1 por hook) no workspace `2026-05-08/omega-3-v3/`. Visual diff vs 9.5 baseline confirma: zero typos, aesthetic mais natural, identidade visual coerente.
   7. Suite verde sem regressões.
-**Plans**: TBD
+**Plans**:
+- [x] 09.6-01-PLAN.md — narrative paragraph prompt + OVERRIDE-on-bottom + ANTI-PATTERNS (LANDED 2026-05-08, commits 502239c→8ae464b)
+- [x] 09.6-02-PLAN.md — multi-reference image conditioning + role taxonomy (LANDED 2026-05-08, commits 5814454→1e46427)
+- [x] 09.6-03-PLAN.md — two-step PT-BR text rendering (copy_lock_confirmer) (LANDED 2026-05-08, commits 5b2c201→0d19f3d)
+- [x] 09.6-04-PLAN.md — default 2K render resolution (LANDED 2026-05-08, commits 97748fe→eb711f7)
+- [x] 09.6-05-PLAN.md — anti-AI directives in scene_description + agent §0.9 (LANDED 2026-05-08, commits 5cd5c50→40d49da)
+- [x] 09.6-06-PLAN.md — live re-roll 5 PNGs + visual diff (LANDED-WITH-RESIDUAL 2026-05-08, $0.20 spend, 2/5 typos remain — Phase 9.6 marked human_needed for visual review). PNGs at /tmp/phase-09.6-06-smoke/, visual diff at /tmp/9.6-visual-diff.png.
 
 ## Progress
 
@@ -486,7 +492,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 5.1 → 6 → 7 �
 | 9.3. Premium palette pack (INSERTED 2026-05-08) | 1/1 | Complete | 2026-05-08 |
 | 9.4. Format-aware Designer Brief (INSERTED 2026-05-08) | 4/4 | Complete | 2026-05-08 |
 | 9.5. Acceptance smoke re-run (INSERTED 2026-05-08) | 2/2 | human_needed (live run done; operator visual review pending) | 2026-05-08 |
-| 9.6. Anti-AI-look prompt rewrite (INSERTED 2026-05-08) | 0/5 | Not started | - |
+| 9.6. Anti-AI-look prompt rewrite (INSERTED 2026-05-08) | 6/6 | Complete (human_needed for visual review) | 2026-05-08 |
 
 > Phases 1–4 are pre-existing implementations landed before this roadmap was synthesized.
 > They are checked-off as historical context — recover their plans from
