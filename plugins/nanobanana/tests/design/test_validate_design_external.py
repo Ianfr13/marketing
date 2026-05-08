@@ -100,6 +100,15 @@ def make_candidate(**overrides: Any) -> dict:
                 "anti_redundancia_intra_campanha": True,
             },
             "confianca": "high",
+            "visual_concept": {
+                "hero_id": "default-hero",
+                "scene_description": (
+                    "Premium Douravita centered with soft editorial light, "
+                    "subtle drop shadow, off-white surface, no clipart."
+                ),
+                "supporting_elements_used": [],
+                "avoided": [],
+            },
         },
         "diagnostico": {
             "tempo_gerar_segundos": 12,
@@ -138,6 +147,18 @@ def write_cell_yaml(ws: Path, cell_id: str, candidate: dict) -> Path:
     path = cell_dir / f"cell_{cell_id}.yaml"
     path.write_text(
         yaml.safe_dump(candidate, sort_keys=False, allow_unicode=True),
+        encoding="utf-8",
+    )
+    return path
+
+
+def write_briefing(ws: Path, produto: dict) -> Path:
+    """Drop a briefing.json under <ws>/research/ for main() autodiscovery."""
+    research_dir = ws / "research"
+    research_dir.mkdir(parents=True, exist_ok=True)
+    path = research_dir / "briefing.json"
+    path.write_text(
+        json.dumps({"produto": produto}, ensure_ascii=False),
         encoding="utf-8",
     )
     return path
@@ -750,6 +771,7 @@ def test_stats_cells_failed_sorted_unique(ws: Path) -> None:
 def test_main_exit_code_0_clean(ws: Path) -> None:
     cand = make_candidate()
     write_cell_yaml(ws, "M1", cand)
+    write_briefing(ws, default_produto())
     code = vde.main(["--workspace", str(ws), "--trace-id", "t-ok"])
     assert code == vde.EXIT_OK
 
@@ -758,6 +780,7 @@ def test_main_exit_code_3_on_fail(ws: Path) -> None:
     cand = make_candidate()
     cand["design"].pop("color_lock")
     write_cell_yaml(ws, "M2", cand)
+    write_briefing(ws, default_produto())
     code = vde.main(["--workspace", str(ws), "--trace-id", "t-fail"])
     assert code == vde.EXIT_FAIL
 
@@ -783,6 +806,7 @@ def test_main_writes_cells_failed_json(ws: Path) -> None:
     )
     write_cell_yaml(ws, "A", cell_a)
     write_cell_yaml(ws, "B", cell_b)
+    write_briefing(ws, default_produto())
     code = vde.main(["--workspace", str(ws), "--trace-id", "t-cf"])
     assert code == vde.EXIT_FAIL
     cells_failed_path = ws / "design_bank" / ".partial" / "cells_failed.json"
@@ -794,6 +818,7 @@ def test_main_writes_cells_failed_json(ws: Path) -> None:
 def test_main_cells_failed_json_empty_on_clean(ws: Path) -> None:
     cand = make_candidate()
     write_cell_yaml(ws, "OK", cand)
+    write_briefing(ws, default_produto())
     code = vde.main(["--workspace", str(ws), "--trace-id", "t-clean"])
     assert code == vde.EXIT_OK
     cells_failed_path = ws / "design_bank" / ".partial" / "cells_failed.json"

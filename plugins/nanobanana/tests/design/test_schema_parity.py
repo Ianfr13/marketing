@@ -414,6 +414,15 @@ def candidate_minimal() -> dict:
                 "anti_redundancia_intra_campanha": True,
             },
             "confianca": "high",
+            "visual_concept": {
+                "hero_id": "default-hero",
+                "scene_description": (
+                    "Premium suplemento Douravita centro do frame com soft "
+                    "diffused light editorial e drop shadow sutil 45 graus."
+                ),
+                "supporting_elements_used": [],
+                "avoided": [],
+            },
         },
         "diagnostico": {
             "tempo_gerar_segundos": 12,

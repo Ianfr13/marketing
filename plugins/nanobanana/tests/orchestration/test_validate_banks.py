@@ -229,6 +229,15 @@ def _make_clean_design_candidate(**overrides: Any) -> dict:
                 "anti_redundancia_intra_campanha": True,
             },
             "confianca": "high",
+            "visual_concept": {
+                "hero_id": "default-hero",
+                "scene_description": (
+                    "Premium Douravita centered with soft editorial light, "
+                    "subtle drop shadow, off-white surface, no clipart."
+                ),
+                "supporting_elements_used": [],
+                "avoided": [],
+            },
         },
         "diagnostico": {
             "tempo_gerar_segundos": 12,

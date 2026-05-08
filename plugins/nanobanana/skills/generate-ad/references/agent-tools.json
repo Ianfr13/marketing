@@ -423,8 +423,8 @@
         },
         "design": {
           "type": "object",
-          "required": ["color_lock", "typography", "visual_anchors", "contrast_check", "rastreabilidade", "self_validation", "confianca"],
-          "description": "P0.6 fix: composition e safe_zones removidos. Vêm determinísticamente do <formato>.schema.json. Design emite apenas paleta+typography+visual_anchors.",
+          "required": ["color_lock", "typography", "visual_anchors", "contrast_check", "rastreabilidade", "self_validation", "confianca", "visual_concept"],
+          "description": "P0.6 fix: composition e safe_zones removidos. Vêm determinísticamente do <formato>.schema.json. Design emite apenas paleta+typography+visual_anchors+visual_concept (Plan 09.4-04).",
           "additionalProperties": false,
           "properties": {
             "color_lock": {
@@ -516,7 +516,36 @@
                 "suspicious_input": {"type": "boolean"}
               }
             },
-            "confianca": {"type": "string", "enum": ["high", "medium", "low"]}
+            "confianca": {"type": "string", "enum": ["high", "medium", "low"]},
+            "visual_concept": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["hero_id", "scene_description", "supporting_elements_used", "avoided"],
+              "description": "Plan 09.4-04: per-cell visual concept emitted by design-writer. Drives the {HERO_SCENE} placeholder substitution in prompt_builder.",
+              "properties": {
+                "hero_id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]*$",
+                  "description": "Stable id from format brief's hero_options[].id (matches designer_brief schema)"
+                },
+                "scene_description": {
+                  "type": "string",
+                  "minLength": 30,
+                  "maxLength": 1000,
+                  "description": "1-3 sentence specific scene description rendering the chosen hero_id for THIS cell"
+                },
+                "supporting_elements_used": {
+                  "type": "array",
+                  "items": {"type": "string"},
+                  "description": "Subset of brief.supporting_elements.optional actually used"
+                },
+                "avoided": {
+                  "type": "array",
+                  "items": {"type": "string"},
+                  "description": "Subset of brief.supporting_elements.forbidden the agent confirmed it avoided"
+                }
+              }
+            }
           }
         },
         "diagnostico": {
