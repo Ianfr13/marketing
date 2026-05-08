@@ -459,10 +459,25 @@ Plans:
 - [x] 09.6-05-PLAN.md — anti-AI directives in scene_description + agent §0.9 (LANDED 2026-05-08, commits 5cd5c50→40d49da)
 - [x] 09.6-06-PLAN.md — live re-roll 5 PNGs + visual diff (LANDED-WITH-RESIDUAL 2026-05-08, $0.20 spend, 2/5 typos remain — Phase 9.6 marked human_needed for visual review). PNGs at /tmp/phase-09.6-06-smoke/, visual diff at /tmp/9.6-visual-diff.png.
 
+### Phase 9.7: Funnel-stage catalog audit + 30-PNG smoke (INSERTED 2026-05-08)
+**Goal**: Phase 9.6 smoke "10 MOFU" inflated — 8/10 picks eram BOFU disfarçados (F128 inventory-scarcity, F378 scarcity-bias, F374 forbidden-fruit, etc.) porque catálogo dos 432 formats declara `funnel_stages: [mofu, bofu]` como default preguiçoso. Audit dos 432, infer `funnel_stage_primary` de subcategory + intent, e smoke 30 PNGs cobrindo 10 puro-TOFU + 10 puro-MOFU (educacional/credibilidade) + 10 puro-BOFU. Confirma cobertura semântica do funil end-to-end.
+**Depends on**: Phase 9.6
+**Requirements**: REQ-design-agent (formaliza), REQ-format-catalog (formaliza)
+**Gap Closure**: descoberto post-Phase-9.6 smoke — operator review revelou pickagem MOFU = BOFU disfarçado. Catalog tag inflation é root cause estrutural.
+**Success Criteria** (what must be TRUE):
+  1. Audit script `scripts/audit_funnel_stages.py` classifica cada um dos 432 formats em primary funnel stage (heurísticas: subcategory keyword match + intent keyword match em frontmatter/title); produz CSV `references/formats-funnel-audit.csv` com format_id, current_stages, primary_inferred, confidence, evidence
+  2. Schema additive: `funnel_stage_primary: tofu|mofu|bofu` no format frontmatter, populado via migration script
+  3. Re-pick: 10 puro-TOFU (awareness/curiosity/scroll-stop), 10 puro-MOFU (myth-vs-fact, faq, process-workflow, ingredient-breakdown, expert authority — educacional NÃO urgência), 10 puro-BOFU (urgency/scarcity/risk-reversal/exclusivity)
+  4. Smoke 30 PNGs ômega-3 em `workspace/2026-05-08/omega-3-funnel/` com stack 9.1-9.6 completo. Cost cap $1.50.
+  5. Visual diff grid 6×5 (3 stages × 2 rows × 5 cols) em `/tmp/funnel-stages-grid.png`, labeled by stage+format ID
+  6. 30/30 formats distintos rendered; zero F121 fallback; visual_concept emitido por todas
+  7. Suite verde sem regressões; tests cobrem audit script + primary stage inference + filter por primary stage
+**Plans**: TBD
+
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 5.1 → 6 → 7 → 8 → 8.1 → 8.2 → 8.3 → 8.4 → 8.5 → 8.6 → 8.7 → 8.8 → 9 → 9.1 → 9.2 → 9.3 → 9.4 → 9.5 → 9.6
+Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 5.1 → 6 → 7 → 8 → 8.1 → 8.2 → 8.3 → 8.4 → 8.5 → 8.6 → 8.7 → 8.8 → 9 → 9.1 → 9.2 → 9.3 → 9.4 → 9.5 → 9.6 → 9.7
 
 > Decimal phases 5.1 and 8.1–8.3 inserted on 2026-05-07 from `/gsd-audit-milestone` gap closure (see `.planning/v1.0-MILESTONE-AUDIT.md`).
 > Decimal phases 9.1–9.5 inserted on 2026-05-08 from designer-quality gap closure (see `.planning/DESIGNER-ARCHITECTURE.md` + 5 root-causes documented in Phase 9 retrospective).
@@ -493,6 +508,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 5.1 → 6 → 7 �
 | 9.4. Format-aware Designer Brief (INSERTED 2026-05-08) | 4/4 | Complete | 2026-05-08 |
 | 9.5. Acceptance smoke re-run (INSERTED 2026-05-08) | 2/2 | human_needed (live run done; operator visual review pending) | 2026-05-08 |
 | 9.6. Anti-AI-look prompt rewrite (INSERTED 2026-05-08) | 6/6 | Complete (human_needed for visual review) | 2026-05-08 |
+| 9.7. Funnel-stage catalog audit + 30-PNG smoke (INSERTED 2026-05-08) | 0/TBD | Not started | - |
 
 > Phases 1–4 are pre-existing implementations landed before this roadmap was synthesized.
 > They are checked-off as historical context — recover their plans from
