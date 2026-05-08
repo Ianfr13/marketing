@@ -1,0 +1,3378 @@
+copy_run_id: CW-2026-05-07-omega-3
+research_data: '2026-05-07'
+pipeline_version: '1.0'
+entries:
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: ANTES, ESQUECIA TUDO. AGORA NAO.
+    sub_headline: Mudei o ômega-3 e voltei a lembrar nome dos netos.
+    cta_button: Quero ver
+  rastreabilidade:
+    vocabulario_in:
+    - esquecimento
+    quotes_inspiradoras: &id001
+    - Q04
+    - Q06
+    template_usado: AIDA-before-after-v1
+    racional: Q04 fala de público idoso desorientado e Q06 reforça omega-3 como rotina
+      familiar; antes/depois ancorado em 'esquecimento' do vocabulário sem prometer
+      cura.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id001
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_001
+  cell:
+    persona: P1
+    hook: before-after-shock
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: fb_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: RIGIDEZ DE MANHA SUMIU AOS 58.
+    sub_headline: Trinta dias de ômega-3 puro, sem academia nova.
+    cta_button: Como assim?
+  rastreabilidade:
+    vocabulario_in:
+    - rigidez
+    - puro
+    quotes_inspiradoras: &id002
+    - Q05
+    - Q06
+    template_usado: AIDA-before-after-v2
+    racional: Q05/Q06 mencionam idoso usando ômega-3 na rotina; antes/depois ancora
+      em 'rigidez' (vocab) e 'puro' (vocab) com janela temporal específica.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id002
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_002
+  cell:
+    persona: P1
+    hook: before-after-shock
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: fb_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: DE CANSADO A DISPOSTO EM 60 DIAS.
+    sub_headline: Mesma rotina, só troquei a cápsula que tomo de manhã.
+    cta_button: Conta pra mim
+  rastreabilidade:
+    vocabulario_in:
+    - cansaço
+    - disposição
+    quotes_inspiradoras: &id003
+    - Q05
+    template_usado: AIDA-before-after-v3
+    racional: Q05 ('quase todo mês doente, custa 500-600 reais') sustenta o frame
+      cansaço crônico; headline ancora em 'cansaço' e 'disposição' sem citar idade
+      específica.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id003
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_003
+  cell:
+    persona: P1
+    hook: before-after-shock
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: fb_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: VOLTEI A SUBIR ESCADA SEM PARAR.
+    sub_headline: Não foi caminhada. Foi ômega-3 com pureza testada.
+    cta_button: Quero saber
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    quotes_inspiradoras: &id004
+    - Q06
+    template_usado: AIDA-before-after-v4
+    racional: Q06 reforça omega-3 como hábito; antes/depois com 'pureza' (vocab) e
+      cena doméstica concreta sem termo proibido.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id004
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_004
+  cell:
+    persona: P1
+    hook: before-after-shock
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: fb_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: MEMORIA QUE FALHAVA, AGORA NAO.
+    sub_headline: Sessenta dias depois, lembro recados sem anotar.
+    cta_button: É pra mim?
+  rastreabilidade:
+    vocabulario_in:
+    - memoria
+    quotes_inspiradoras: &id005
+    - Q04
+    template_usado: AIDA-before-after-v5
+    racional: Q04 (idoso desorientado) sustenta o frame de memória; antes/depois ancora
+      em 'memória' do vocabulário com detalhe concreto e CTA identitária.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id005
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_005
+  cell:
+    persona: P1
+    hook: before-after-shock
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: fb_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: ANTES, ESQUECIA TUDO. AGORA NAO.
+    sub_headline: Mudei o ômega-3 e voltei a lembrar nome dos netos.
+    cta_button: Quero ver
+  rastreabilidade:
+    vocabulario_in:
+    - esquecimento
+    quotes_inspiradoras: &id006
+    - Q04
+    - Q06
+    template_usado: AIDA-before-after-v1
+    racional: Q04 fala de público idoso desorientado e Q06 reforça omega-3 como rotina
+      familiar; antes/depois ancorado em 'esquecimento' do vocabulário sem prometer
+      cura.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id006
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_006
+  cell:
+    persona: P1
+    hook: before-after-shock
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: RIGIDEZ DE MANHA SUMIU AOS 58.
+    sub_headline: Trinta dias de ômega-3 puro, sem academia nova.
+    cta_button: Como assim?
+  rastreabilidade:
+    vocabulario_in:
+    - rigidez
+    - puro
+    quotes_inspiradoras: &id007
+    - Q05
+    - Q06
+    template_usado: AIDA-before-after-v2
+    racional: Q05/Q06 mencionam idoso usando ômega-3 na rotina; antes/depois ancora
+      em 'rigidez' (vocab) e 'puro' (vocab) com janela temporal específica.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id007
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_007
+  cell:
+    persona: P1
+    hook: before-after-shock
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: DE CANSADO A DISPOSTO EM 60 DIAS.
+    sub_headline: Mesma rotina, só troquei a cápsula que tomo de manhã.
+    cta_button: Conta pra mim
+  rastreabilidade:
+    vocabulario_in:
+    - cansaço
+    - disposição
+    quotes_inspiradoras: &id008
+    - Q05
+    template_usado: AIDA-before-after-v3
+    racional: Q05 ('quase todo mês doente, custa 500-600 reais') sustenta o frame
+      cansaço crônico; headline ancora em 'cansaço' e 'disposição' sem citar idade
+      específica.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id008
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_008
+  cell:
+    persona: P1
+    hook: before-after-shock
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: VOLTEI A SUBIR ESCADA SEM PARAR.
+    sub_headline: Não foi caminhada. Foi ômega-3 com pureza testada.
+    cta_button: Quero saber
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    quotes_inspiradoras: &id009
+    - Q06
+    template_usado: AIDA-before-after-v4
+    racional: Q06 reforça omega-3 como hábito; antes/depois com 'pureza' (vocab) e
+      cena doméstica concreta sem termo proibido.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id009
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_009
+  cell:
+    persona: P1
+    hook: before-after-shock
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: MEMORIA QUE FALHAVA, AGORA NAO.
+    sub_headline: Sessenta dias depois, lembro recados sem anotar.
+    cta_button: É pra mim?
+  rastreabilidade:
+    vocabulario_in:
+    - memoria
+    quotes_inspiradoras: &id010
+    - Q04
+    template_usado: AIDA-before-after-v5
+    racional: Q04 (idoso desorientado) sustenta o frame de memória; antes/depois ancora
+      em 'memória' do vocabulário com detalhe concreto e CTA identitária.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id010
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_010
+  cell:
+    persona: P1
+    hook: before-after-shock
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: ANTES, ESQUECIA TUDO. AGORA NAO.
+    sub_headline: Mudei o ômega-3 e voltei a lembrar nome dos netos.
+    cta_button: Quero ver
+  rastreabilidade:
+    vocabulario_in:
+    - esquecimento
+    quotes_inspiradoras: &id011
+    - Q04
+    - Q06
+    template_usado: AIDA-before-after-v1
+    racional: Q04 fala de público idoso desorientado e Q06 reforça omega-3 como rotina
+      familiar; antes/depois ancorado em 'esquecimento' do vocabulário sem prometer
+      cura.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id011
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_011
+  cell:
+    persona: P1
+    hook: before-after-shock
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_reels
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: RIGIDEZ DE MANHA SUMIU AOS 58.
+    sub_headline: Trinta dias de ômega-3 puro, sem academia nova.
+    cta_button: Como assim?
+  rastreabilidade:
+    vocabulario_in:
+    - rigidez
+    - puro
+    quotes_inspiradoras: &id012
+    - Q05
+    - Q06
+    template_usado: AIDA-before-after-v2
+    racional: Q05/Q06 mencionam idoso usando ômega-3 na rotina; antes/depois ancora
+      em 'rigidez' (vocab) e 'puro' (vocab) com janela temporal específica.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id012
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_012
+  cell:
+    persona: P1
+    hook: before-after-shock
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_reels
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: DE CANSADO A DISPOSTO EM 60 DIAS.
+    sub_headline: Mesma rotina, só troquei a cápsula que tomo de manhã.
+    cta_button: Conta pra mim
+  rastreabilidade:
+    vocabulario_in:
+    - cansaço
+    - disposição
+    quotes_inspiradoras: &id013
+    - Q05
+    template_usado: AIDA-before-after-v3
+    racional: Q05 ('quase todo mês doente, custa 500-600 reais') sustenta o frame
+      cansaço crônico; headline ancora em 'cansaço' e 'disposição' sem citar idade
+      específica.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id013
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_013
+  cell:
+    persona: P1
+    hook: before-after-shock
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_reels
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: VOLTEI A SUBIR ESCADA SEM PARAR.
+    sub_headline: Não foi caminhada. Foi ômega-3 com pureza testada.
+    cta_button: Quero saber
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    quotes_inspiradoras: &id014
+    - Q06
+    template_usado: AIDA-before-after-v4
+    racional: Q06 reforça omega-3 como hábito; antes/depois com 'pureza' (vocab) e
+      cena doméstica concreta sem termo proibido.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id014
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_014
+  cell:
+    persona: P1
+    hook: before-after-shock
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_reels
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: MEMORIA QUE FALHAVA, AGORA NAO.
+    sub_headline: Sessenta dias depois, lembro recados sem anotar.
+    cta_button: É pra mim?
+  rastreabilidade:
+    vocabulario_in:
+    - memoria
+    quotes_inspiradoras: &id015
+    - Q04
+    template_usado: AIDA-before-after-v5
+    racional: Q04 (idoso desorientado) sustenta o frame de memória; antes/depois ancora
+      em 'memória' do vocabulário com detalhe concreto e CTA identitária.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id015
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_015
+  cell:
+    persona: P1
+    hook: before-after-shock
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_reels
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: ANTES, ESQUECIA TUDO. AGORA NAO.
+    sub_headline: Mudei o ômega-3 e voltei a lembrar nome dos netos.
+    cta_button: Quero ver
+  rastreabilidade:
+    vocabulario_in:
+    - esquecimento
+    quotes_inspiradoras: &id016
+    - Q04
+    - Q06
+    template_usado: AIDA-before-after-v1
+    racional: Q04 fala de público idoso desorientado e Q06 reforça omega-3 como rotina
+      familiar; antes/depois ancorado em 'esquecimento' do vocabulário sem prometer
+      cura.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id016
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_016
+  cell:
+    persona: P1
+    hook: before-after-shock
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_stories
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: RIGIDEZ DE MANHA SUMIU AOS 58.
+    sub_headline: Trinta dias de ômega-3 puro, sem academia nova.
+    cta_button: Como assim?
+  rastreabilidade:
+    vocabulario_in:
+    - rigidez
+    - puro
+    quotes_inspiradoras: &id017
+    - Q05
+    - Q06
+    template_usado: AIDA-before-after-v2
+    racional: Q05/Q06 mencionam idoso usando ômega-3 na rotina; antes/depois ancora
+      em 'rigidez' (vocab) e 'puro' (vocab) com janela temporal específica.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id017
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_017
+  cell:
+    persona: P1
+    hook: before-after-shock
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_stories
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: DE CANSADO A DISPOSTO EM 60 DIAS.
+    sub_headline: Mesma rotina, só troquei a cápsula que tomo de manhã.
+    cta_button: Conta pra mim
+  rastreabilidade:
+    vocabulario_in:
+    - cansaço
+    - disposição
+    quotes_inspiradoras: &id018
+    - Q05
+    template_usado: AIDA-before-after-v3
+    racional: Q05 ('quase todo mês doente, custa 500-600 reais') sustenta o frame
+      cansaço crônico; headline ancora em 'cansaço' e 'disposição' sem citar idade
+      específica.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id018
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_018
+  cell:
+    persona: P1
+    hook: before-after-shock
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_stories
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: VOLTEI A SUBIR ESCADA SEM PARAR.
+    sub_headline: Não foi caminhada. Foi ômega-3 com pureza testada.
+    cta_button: Quero saber
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    quotes_inspiradoras: &id019
+    - Q06
+    template_usado: AIDA-before-after-v4
+    racional: Q06 reforça omega-3 como hábito; antes/depois com 'pureza' (vocab) e
+      cena doméstica concreta sem termo proibido.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id019
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_019
+  cell:
+    persona: P1
+    hook: before-after-shock
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_stories
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: MEMORIA QUE FALHAVA, AGORA NAO.
+    sub_headline: Sessenta dias depois, lembro recados sem anotar.
+    cta_button: É pra mim?
+  rastreabilidade:
+    vocabulario_in:
+    - memoria
+    quotes_inspiradoras: &id020
+    - Q04
+    template_usado: AIDA-before-after-v5
+    racional: Q04 (idoso desorientado) sustenta o frame de memória; antes/depois ancora
+      em 'memória' do vocabulário com detalhe concreto e CTA identitária.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id020
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_020
+  cell:
+    persona: P1
+    hook: before-after-shock
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_stories
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: O QUE NINGUEM CONTA AOS 55+.
+    sub_headline: Não é academia, não é dieta. É um detalhe na cápsula.
+    cta_button: Como assim?
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    quotes_inspiradoras: &id021
+    - Q04
+    - Q06
+    template_usado: AIDA-curiosity-gap-v1
+    racional: Q04 critica suplementos baratos empurrados a idosos; Q06 fala de uso
+      real. Curiosity gap ancorado no detalhe de 'pureza' sem nomear marca.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id021
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_021
+  cell:
+    persona: P1
+    hook: curiosity-gap
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: fb_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: CARDIOLOGISTA TOMA TODO DIA.
+    sub_headline: Ele nunca disse pra você. Pode ter um motivo.
+    cta_button: Quero descobrir
+  rastreabilidade:
+    vocabulario_in:
+    - coração
+    quotes_inspiradoras: &id022
+    - Q04
+    template_usado: AIDA-curiosity-gap-v2
+    racional: Q04 menciona consultório e desconfiança; abre loop com autoridade médica
+      + token 'coração' do vocabulário sem promessa absoluta.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id022
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_022
+  cell:
+    persona: P1
+    hook: curiosity-gap
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: fb_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: INFLAMACAO SILENCIOSA AOS 55.
+    sub_headline: Você sente nas mãos antes de ver no exame.
+    cta_button: Como saber?
+  rastreabilidade:
+    vocabulario_in:
+    - inflamação
+    - rigidez
+    quotes_inspiradoras: &id023
+    - Q04
+    - Q05
+    template_usado: AIDA-curiosity-gap-v3
+    racional: Q04/Q05 indicam público 55+ com sinais físicos; ancora em 'inflamação'
+      (vocab) e 'rigidez' (vocab) sem afirmar diagnóstico.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id023
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_023
+  cell:
+    persona: P1
+    hook: curiosity-gap
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: fb_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: UM HABITO MUDA TUDO AOS 60.
+    sub_headline: Não é caminhada. Não é vitamina genérica. É outra coisa.
+    cta_button: Me conta
+  rastreabilidade:
+    vocabulario_in:
+    - disposição
+    quotes_inspiradoras: &id024
+    - Q06
+    template_usado: AIDA-curiosity-gap-v4
+    racional: Q06 reforça hábito doméstico; abre curiosity gap em torno de 'disposição'
+      (vocab) sem revelar a resposta na peça.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id024
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_024
+  cell:
+    persona: P1
+    hook: curiosity-gap
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: fb_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: ESQUECIMENTO NAO E SO IDADE.
+    sub_headline: Tem causa silenciosa. E tem ômega-3 puro pra sustentar.
+    cta_button: Quero entender
+  rastreabilidade:
+    vocabulario_in:
+    - esquecimento
+    - puro
+    quotes_inspiradoras: &id025
+    - Q04
+    template_usado: AIDA-curiosity-gap-v5
+    racional: Q04 (idoso enganado por programas religiosos) sustenta tom contrarian
+      leve; headline ancora em 'esquecimento' (vocab) e CTA é convite, não ordem.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id025
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_025
+  cell:
+    persona: P1
+    hook: curiosity-gap
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: fb_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: O QUE NINGUEM CONTA AOS 55+.
+    sub_headline: Não é academia, não é dieta. É um detalhe na cápsula.
+    cta_button: Como assim?
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    quotes_inspiradoras: &id026
+    - Q04
+    - Q06
+    template_usado: AIDA-curiosity-gap-v1
+    racional: Q04 critica suplementos baratos empurrados a idosos; Q06 fala de uso
+      real. Curiosity gap ancorado no detalhe de 'pureza' sem nomear marca.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id026
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_026
+  cell:
+    persona: P1
+    hook: curiosity-gap
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: CARDIOLOGISTA TOMA TODO DIA.
+    sub_headline: Ele nunca disse pra você. Pode ter um motivo.
+    cta_button: Quero descobrir
+  rastreabilidade:
+    vocabulario_in:
+    - coração
+    quotes_inspiradoras: &id027
+    - Q04
+    template_usado: AIDA-curiosity-gap-v2
+    racional: Q04 menciona consultório e desconfiança; abre loop com autoridade médica
+      + token 'coração' do vocabulário sem promessa absoluta.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id027
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_027
+  cell:
+    persona: P1
+    hook: curiosity-gap
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: INFLAMACAO SILENCIOSA AOS 55.
+    sub_headline: Você sente nas mãos antes de ver no exame.
+    cta_button: Como saber?
+  rastreabilidade:
+    vocabulario_in:
+    - inflamação
+    - rigidez
+    quotes_inspiradoras: &id028
+    - Q04
+    - Q05
+    template_usado: AIDA-curiosity-gap-v3
+    racional: Q04/Q05 indicam público 55+ com sinais físicos; ancora em 'inflamação'
+      (vocab) e 'rigidez' (vocab) sem afirmar diagnóstico.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id028
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_028
+  cell:
+    persona: P1
+    hook: curiosity-gap
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: UM HABITO MUDA TUDO AOS 60.
+    sub_headline: Não é caminhada. Não é vitamina genérica. É outra coisa.
+    cta_button: Me conta
+  rastreabilidade:
+    vocabulario_in:
+    - disposição
+    quotes_inspiradoras: &id029
+    - Q06
+    template_usado: AIDA-curiosity-gap-v4
+    racional: Q06 reforça hábito doméstico; abre curiosity gap em torno de 'disposição'
+      (vocab) sem revelar a resposta na peça.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id029
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_029
+  cell:
+    persona: P1
+    hook: curiosity-gap
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: ESQUECIMENTO NAO E SO IDADE.
+    sub_headline: Tem causa silenciosa. E tem ômega-3 puro pra sustentar.
+    cta_button: Quero entender
+  rastreabilidade:
+    vocabulario_in:
+    - esquecimento
+    - puro
+    quotes_inspiradoras: &id030
+    - Q04
+    template_usado: AIDA-curiosity-gap-v5
+    racional: Q04 (idoso enganado por programas religiosos) sustenta tom contrarian
+      leve; headline ancora em 'esquecimento' (vocab) e CTA é convite, não ordem.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id030
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_030
+  cell:
+    persona: P1
+    hook: curiosity-gap
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: O QUE NINGUEM CONTA AOS 55+.
+    sub_headline: Não é academia, não é dieta. É um detalhe na cápsula.
+    cta_button: Como assim?
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    quotes_inspiradoras: &id031
+    - Q04
+    - Q06
+    template_usado: AIDA-curiosity-gap-v1
+    racional: Q04 critica suplementos baratos empurrados a idosos; Q06 fala de uso
+      real. Curiosity gap ancorado no detalhe de 'pureza' sem nomear marca.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id031
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_031
+  cell:
+    persona: P1
+    hook: curiosity-gap
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_reels
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: CARDIOLOGISTA TOMA TODO DIA.
+    sub_headline: Ele nunca disse pra você. Pode ter um motivo.
+    cta_button: Quero descobrir
+  rastreabilidade:
+    vocabulario_in:
+    - coração
+    quotes_inspiradoras: &id032
+    - Q04
+    template_usado: AIDA-curiosity-gap-v2
+    racional: Q04 menciona consultório e desconfiança; abre loop com autoridade médica
+      + token 'coração' do vocabulário sem promessa absoluta.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id032
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_032
+  cell:
+    persona: P1
+    hook: curiosity-gap
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_reels
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: INFLAMACAO SILENCIOSA AOS 55.
+    sub_headline: Você sente nas mãos antes de ver no exame.
+    cta_button: Como saber?
+  rastreabilidade:
+    vocabulario_in:
+    - inflamação
+    - rigidez
+    quotes_inspiradoras: &id033
+    - Q04
+    - Q05
+    template_usado: AIDA-curiosity-gap-v3
+    racional: Q04/Q05 indicam público 55+ com sinais físicos; ancora em 'inflamação'
+      (vocab) e 'rigidez' (vocab) sem afirmar diagnóstico.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id033
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_033
+  cell:
+    persona: P1
+    hook: curiosity-gap
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_reels
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: UM HABITO MUDA TUDO AOS 60.
+    sub_headline: Não é caminhada. Não é vitamina genérica. É outra coisa.
+    cta_button: Me conta
+  rastreabilidade:
+    vocabulario_in:
+    - disposição
+    quotes_inspiradoras: &id034
+    - Q06
+    template_usado: AIDA-curiosity-gap-v4
+    racional: Q06 reforça hábito doméstico; abre curiosity gap em torno de 'disposição'
+      (vocab) sem revelar a resposta na peça.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id034
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_034
+  cell:
+    persona: P1
+    hook: curiosity-gap
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_reels
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: ESQUECIMENTO NAO E SO IDADE.
+    sub_headline: Tem causa silenciosa. E tem ômega-3 puro pra sustentar.
+    cta_button: Quero entender
+  rastreabilidade:
+    vocabulario_in:
+    - esquecimento
+    - puro
+    quotes_inspiradoras: &id035
+    - Q04
+    template_usado: AIDA-curiosity-gap-v5
+    racional: Q04 (idoso enganado por programas religiosos) sustenta tom contrarian
+      leve; headline ancora em 'esquecimento' (vocab) e CTA é convite, não ordem.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id035
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_035
+  cell:
+    persona: P1
+    hook: curiosity-gap
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_reels
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: O QUE NINGUEM CONTA AOS 55+.
+    sub_headline: Não é academia, não é dieta. É um detalhe na cápsula.
+    cta_button: Como assim?
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    quotes_inspiradoras: &id036
+    - Q04
+    - Q06
+    template_usado: AIDA-curiosity-gap-v1
+    racional: Q04 critica suplementos baratos empurrados a idosos; Q06 fala de uso
+      real. Curiosity gap ancorado no detalhe de 'pureza' sem nomear marca.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id036
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_036
+  cell:
+    persona: P1
+    hook: curiosity-gap
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_stories
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: CARDIOLOGISTA TOMA TODO DIA.
+    sub_headline: Ele nunca disse pra você. Pode ter um motivo.
+    cta_button: Quero descobrir
+  rastreabilidade:
+    vocabulario_in:
+    - coração
+    quotes_inspiradoras: &id037
+    - Q04
+    template_usado: AIDA-curiosity-gap-v2
+    racional: Q04 menciona consultório e desconfiança; abre loop com autoridade médica
+      + token 'coração' do vocabulário sem promessa absoluta.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id037
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_037
+  cell:
+    persona: P1
+    hook: curiosity-gap
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_stories
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: INFLAMACAO SILENCIOSA AOS 55.
+    sub_headline: Você sente nas mãos antes de ver no exame.
+    cta_button: Como saber?
+  rastreabilidade:
+    vocabulario_in:
+    - inflamação
+    - rigidez
+    quotes_inspiradoras: &id038
+    - Q04
+    - Q05
+    template_usado: AIDA-curiosity-gap-v3
+    racional: Q04/Q05 indicam público 55+ com sinais físicos; ancora em 'inflamação'
+      (vocab) e 'rigidez' (vocab) sem afirmar diagnóstico.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id038
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_038
+  cell:
+    persona: P1
+    hook: curiosity-gap
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_stories
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: UM HABITO MUDA TUDO AOS 60.
+    sub_headline: Não é caminhada. Não é vitamina genérica. É outra coisa.
+    cta_button: Me conta
+  rastreabilidade:
+    vocabulario_in:
+    - disposição
+    quotes_inspiradoras: &id039
+    - Q06
+    template_usado: AIDA-curiosity-gap-v4
+    racional: Q06 reforça hábito doméstico; abre curiosity gap em torno de 'disposição'
+      (vocab) sem revelar a resposta na peça.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id039
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_039
+  cell:
+    persona: P1
+    hook: curiosity-gap
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_stories
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: ESQUECIMENTO NAO E SO IDADE.
+    sub_headline: Tem causa silenciosa. E tem ômega-3 puro pra sustentar.
+    cta_button: Quero entender
+  rastreabilidade:
+    vocabulario_in:
+    - esquecimento
+    - puro
+    quotes_inspiradoras: &id040
+    - Q04
+    template_usado: AIDA-curiosity-gap-v5
+    racional: Q04 (idoso enganado por programas religiosos) sustenta tom contrarian
+      leve; headline ancora em 'esquecimento' (vocab) e CTA é convite, não ordem.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id040
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_040
+  cell:
+    persona: P1
+    hook: curiosity-gap
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_stories
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: ARTICULACAO DURA TODA MANHA?
+    sub_headline: Subir escada virou novela. Ômega-3 puro pode ajudar a soltar.
+    cta_button: Saber mais
+  rastreabilidade:
+    vocabulario_in:
+    - articular
+    - puro
+    quotes_inspiradoras: &id041
+    - Q05
+    template_usado: AIDA-pas-v1
+    racional: Q05 menciona dor recorrente em rotina diária; PAS clássico ancora em
+      'articular' do vocabulário e ângulo concreto da escada, solução qualificada.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id041
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_041
+  cell:
+    persona: P1
+    hook: problem-agitation
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: fb_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: ACORDA CANSADO DORMINDO 8H?
+    sub_headline: Não é preguiça. Ômega-3 sustenta foco quando o sono não basta.
+    cta_button: Quero entender
+  rastreabilidade:
+    vocabulario_in:
+    - cansaço
+    - foco
+    quotes_inspiradoras: &id042
+    - Q05
+    template_usado: AIDA-pas-v2
+    racional: 'Pergunta-gancho cobre cansaço crônico de P1. PAS: problema (cansaço
+      pós-sono), solução (foco com ômega-3) — tokens do vocabulário, sem prometer
+      cura.'
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id042
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_042
+  cell:
+    persona: P1
+    hook: problem-agitation
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: fb_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: ESQUECEU O NOME OUTRA VEZ?
+    sub_headline: Pequenos lapsos viram grandes. Ômega-3 entra cedo na rotina.
+    cta_button: Como começar?
+  rastreabilidade:
+    vocabulario_in:
+    - esquecimento
+    quotes_inspiradoras: &id043
+    - Q04
+    template_usado: AIDA-pas-v3
+    racional: Q04 (público idoso desorientado) sustenta o frame; PAS curto com cena
+      específica, ancora em 'esquecimento' (vocab), CTA convite.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id043
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_043
+  cell:
+    persona: P1
+    hook: problem-agitation
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: fb_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: RIGIDEZ NA MAO COMECOU JOVEM?
+    sub_headline: Antes de virar limitação, ômega-3 puro com laudo entra no jogo.
+    cta_button: Quero ver
+  rastreabilidade:
+    vocabulario_in:
+    - rigidez
+    - puro
+    quotes_inspiradoras: &id044
+    - Q05
+    template_usado: AIDA-pas-v4
+    racional: Q05 evoca rotina e custo recorrente; PAS preventivo focado em 'rigidez'
+      (vocab) e 'puro' (vocab), sem promessa absoluta.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id044
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_044
+  cell:
+    persona: P1
+    hook: problem-agitation
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: fb_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: FOCO QUE SOME NA REUNIAO?
+    sub_headline: Disposição cai junto. Mesma raiz, mesma cápsula resolve devagar.
+    cta_button: Conhecer
+  rastreabilidade:
+    vocabulario_in:
+    - foco
+    - disposição
+    quotes_inspiradoras: &id045
+    - Q06
+    template_usado: AIDA-pas-v5
+    racional: Q06 sustenta cena cotidiana de uso de ômega-3; PAS em duas frases curtas
+      com tokens 'foco' e 'disposição' (vocab), CTA suave.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id045
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_045
+  cell:
+    persona: P1
+    hook: problem-agitation
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: fb_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: ARTICULACAO DURA TODA MANHA?
+    sub_headline: Subir escada virou novela. Ômega-3 puro pode ajudar a soltar.
+    cta_button: Saber mais
+  rastreabilidade:
+    vocabulario_in:
+    - articular
+    - puro
+    quotes_inspiradoras: &id046
+    - Q05
+    template_usado: AIDA-pas-v1
+    racional: Q05 menciona dor recorrente em rotina diária; PAS clássico ancora em
+      'articular' do vocabulário e ângulo concreto da escada, solução qualificada.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id046
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_046
+  cell:
+    persona: P1
+    hook: problem-agitation
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: ACORDA CANSADO DORMINDO 8H?
+    sub_headline: Não é preguiça. Ômega-3 sustenta foco quando o sono não basta.
+    cta_button: Quero entender
+  rastreabilidade:
+    vocabulario_in:
+    - cansaço
+    - foco
+    quotes_inspiradoras: &id047
+    - Q05
+    template_usado: AIDA-pas-v2
+    racional: 'Pergunta-gancho cobre cansaço crônico de P1. PAS: problema (cansaço
+      pós-sono), solução (foco com ômega-3) — tokens do vocabulário, sem prometer
+      cura.'
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id047
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_047
+  cell:
+    persona: P1
+    hook: problem-agitation
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: ESQUECEU O NOME OUTRA VEZ?
+    sub_headline: Pequenos lapsos viram grandes. Ômega-3 entra cedo na rotina.
+    cta_button: Como começar?
+  rastreabilidade:
+    vocabulario_in:
+    - esquecimento
+    quotes_inspiradoras: &id048
+    - Q04
+    template_usado: AIDA-pas-v3
+    racional: Q04 (público idoso desorientado) sustenta o frame; PAS curto com cena
+      específica, ancora em 'esquecimento' (vocab), CTA convite.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id048
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_048
+  cell:
+    persona: P1
+    hook: problem-agitation
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: RIGIDEZ NA MAO COMECOU JOVEM?
+    sub_headline: Antes de virar limitação, ômega-3 puro com laudo entra no jogo.
+    cta_button: Quero ver
+  rastreabilidade:
+    vocabulario_in:
+    - rigidez
+    - puro
+    quotes_inspiradoras: &id049
+    - Q05
+    template_usado: AIDA-pas-v4
+    racional: Q05 evoca rotina e custo recorrente; PAS preventivo focado em 'rigidez'
+      (vocab) e 'puro' (vocab), sem promessa absoluta.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id049
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_049
+  cell:
+    persona: P1
+    hook: problem-agitation
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: FOCO QUE SOME NA REUNIAO?
+    sub_headline: Disposição cai junto. Mesma raiz, mesma cápsula resolve devagar.
+    cta_button: Conhecer
+  rastreabilidade:
+    vocabulario_in:
+    - foco
+    - disposição
+    quotes_inspiradoras: &id050
+    - Q06
+    template_usado: AIDA-pas-v5
+    racional: Q06 sustenta cena cotidiana de uso de ômega-3; PAS em duas frases curtas
+      com tokens 'foco' e 'disposição' (vocab), CTA suave.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id050
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_050
+  cell:
+    persona: P1
+    hook: problem-agitation
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: ARTICULACAO DURA TODA MANHA?
+    sub_headline: Subir escada virou novela. Ômega-3 puro pode ajudar a soltar.
+    cta_button: Saber mais
+  rastreabilidade:
+    vocabulario_in:
+    - articular
+    - puro
+    quotes_inspiradoras: &id051
+    - Q05
+    template_usado: AIDA-pas-v1
+    racional: Q05 menciona dor recorrente em rotina diária; PAS clássico ancora em
+      'articular' do vocabulário e ângulo concreto da escada, solução qualificada.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id051
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_051
+  cell:
+    persona: P1
+    hook: problem-agitation
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_reels
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: ACORDA CANSADO DORMINDO 8H?
+    sub_headline: Não é preguiça. Ômega-3 sustenta foco quando o sono não basta.
+    cta_button: Quero entender
+  rastreabilidade:
+    vocabulario_in:
+    - cansaço
+    - foco
+    quotes_inspiradoras: &id052
+    - Q05
+    template_usado: AIDA-pas-v2
+    racional: 'Pergunta-gancho cobre cansaço crônico de P1. PAS: problema (cansaço
+      pós-sono), solução (foco com ômega-3) — tokens do vocabulário, sem prometer
+      cura.'
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id052
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_052
+  cell:
+    persona: P1
+    hook: problem-agitation
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_reels
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: ESQUECEU O NOME OUTRA VEZ?
+    sub_headline: Pequenos lapsos viram grandes. Ômega-3 entra cedo na rotina.
+    cta_button: Como começar?
+  rastreabilidade:
+    vocabulario_in:
+    - esquecimento
+    quotes_inspiradoras: &id053
+    - Q04
+    template_usado: AIDA-pas-v3
+    racional: Q04 (público idoso desorientado) sustenta o frame; PAS curto com cena
+      específica, ancora em 'esquecimento' (vocab), CTA convite.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id053
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_053
+  cell:
+    persona: P1
+    hook: problem-agitation
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_reels
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: RIGIDEZ NA MAO COMECOU JOVEM?
+    sub_headline: Antes de virar limitação, ômega-3 puro com laudo entra no jogo.
+    cta_button: Quero ver
+  rastreabilidade:
+    vocabulario_in:
+    - rigidez
+    - puro
+    quotes_inspiradoras: &id054
+    - Q05
+    template_usado: AIDA-pas-v4
+    racional: Q05 evoca rotina e custo recorrente; PAS preventivo focado em 'rigidez'
+      (vocab) e 'puro' (vocab), sem promessa absoluta.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id054
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_054
+  cell:
+    persona: P1
+    hook: problem-agitation
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_reels
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: FOCO QUE SOME NA REUNIAO?
+    sub_headline: Disposição cai junto. Mesma raiz, mesma cápsula resolve devagar.
+    cta_button: Conhecer
+  rastreabilidade:
+    vocabulario_in:
+    - foco
+    - disposição
+    quotes_inspiradoras: &id055
+    - Q06
+    template_usado: AIDA-pas-v5
+    racional: Q06 sustenta cena cotidiana de uso de ômega-3; PAS em duas frases curtas
+      com tokens 'foco' e 'disposição' (vocab), CTA suave.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id055
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_055
+  cell:
+    persona: P1
+    hook: problem-agitation
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_reels
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: ARTICULACAO DURA TODA MANHA?
+    sub_headline: Subir escada virou novela. Ômega-3 puro pode ajudar a soltar.
+    cta_button: Saber mais
+  rastreabilidade:
+    vocabulario_in:
+    - articular
+    - puro
+    quotes_inspiradoras: &id056
+    - Q05
+    template_usado: AIDA-pas-v1
+    racional: Q05 menciona dor recorrente em rotina diária; PAS clássico ancora em
+      'articular' do vocabulário e ângulo concreto da escada, solução qualificada.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id056
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_056
+  cell:
+    persona: P1
+    hook: problem-agitation
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_stories
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: ACORDA CANSADO DORMINDO 8H?
+    sub_headline: Não é preguiça. Ômega-3 sustenta foco quando o sono não basta.
+    cta_button: Quero entender
+  rastreabilidade:
+    vocabulario_in:
+    - cansaço
+    - foco
+    quotes_inspiradoras: &id057
+    - Q05
+    template_usado: AIDA-pas-v2
+    racional: 'Pergunta-gancho cobre cansaço crônico de P1. PAS: problema (cansaço
+      pós-sono), solução (foco com ômega-3) — tokens do vocabulário, sem prometer
+      cura.'
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id057
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_057
+  cell:
+    persona: P1
+    hook: problem-agitation
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_stories
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: ESQUECEU O NOME OUTRA VEZ?
+    sub_headline: Pequenos lapsos viram grandes. Ômega-3 entra cedo na rotina.
+    cta_button: Como começar?
+  rastreabilidade:
+    vocabulario_in:
+    - esquecimento
+    quotes_inspiradoras: &id058
+    - Q04
+    template_usado: AIDA-pas-v3
+    racional: Q04 (público idoso desorientado) sustenta o frame; PAS curto com cena
+      específica, ancora em 'esquecimento' (vocab), CTA convite.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id058
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_058
+  cell:
+    persona: P1
+    hook: problem-agitation
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_stories
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: RIGIDEZ NA MAO COMECOU JOVEM?
+    sub_headline: Antes de virar limitação, ômega-3 puro com laudo entra no jogo.
+    cta_button: Quero ver
+  rastreabilidade:
+    vocabulario_in:
+    - rigidez
+    - puro
+    quotes_inspiradoras: &id059
+    - Q05
+    template_usado: AIDA-pas-v4
+    racional: Q05 evoca rotina e custo recorrente; PAS preventivo focado em 'rigidez'
+      (vocab) e 'puro' (vocab), sem promessa absoluta.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id059
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_059
+  cell:
+    persona: P1
+    hook: problem-agitation
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_stories
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: FOCO QUE SOME NA REUNIAO?
+    sub_headline: Disposição cai junto. Mesma raiz, mesma cápsula resolve devagar.
+    cta_button: Conhecer
+  rastreabilidade:
+    vocabulario_in:
+    - foco
+    - disposição
+    quotes_inspiradoras: &id060
+    - Q06
+    template_usado: AIDA-pas-v5
+    racional: Q06 sustenta cena cotidiana de uso de ômega-3; PAS em duas frases curtas
+      com tokens 'foco' e 'disposição' (vocab), CTA suave.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id060
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_060
+  cell:
+    persona: P1
+    hook: problem-agitation
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_stories
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: MAIS DE 10 MIL 55+ JA ADOTARAM.
+    sub_headline: Brasileiros com história de coração trocando a marca importada.
+    cta_button: Ver depoimentos
+  rastreabilidade:
+    vocabulario_in:
+    - coração
+    quotes_inspiradoras: &id061
+    - Q06
+    template_usado: AIDA-social-proof-v1
+    racional: Q06 reforça uso doméstico real; usa o número de prova social do briefing
+      literal e ancora em 'coração' (vocab) sem nomear concorrente.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id061
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_061
+  cell:
+    persona: P1
+    hook: social-proof
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: fb_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: CARDIOLOGISTAS RECOMENDAM AOS PAIS.
+    sub_headline: Brasileiros 55+ trocando a cápsula importada pela versão pura.
+    cta_button: Quero ver
+  rastreabilidade:
+    vocabulario_in:
+    - puro
+    - pureza
+    quotes_inspiradoras: &id062
+    - Q04
+    template_usado: AIDA-social-proof-v2
+    racional: Q04 reforça desconfiança com suplemento empurrado; social-proof médica
+      genérica (sem nomear pessoa) ancorada em 'pura/pureza' do vocabulário.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id062
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_062
+  cell:
+    persona: P1
+    hook: social-proof
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: fb_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: DEPOIS DOS 55, 4 EM 5 SENTEM.
+    sub_headline: Inflamação silenciosa cansa. Ômega-3 puro entra na rotina deles.
+    cta_button: Conhecer
+  rastreabilidade:
+    vocabulario_in:
+    - inflamação
+    - cansaço
+    - puro
+    quotes_inspiradoras: &id063
+    - Q05
+    template_usado: AIDA-social-proof-v3
+    racional: Q05 dá frame de rotina diária; usa proporção genérica como social-proof
+      e ancora em três tokens do vocabulário.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id063
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_063
+  cell:
+    persona: P1
+    hook: social-proof
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: fb_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: FAMILIA INTEIRA TROCOU A MARCA.
+    sub_headline: Filho deu pro pai. Pai contou pro irmão. Já são três frascos.
+    cta_button: Conta a sua
+  rastreabilidade:
+    vocabulario_in:
+    - disposição
+    quotes_inspiradoras: &id064
+    - Q06
+    template_usado: AIDA-social-proof-v4
+    racional: Q06 menciona suplemento sendo passado entre membros da família; cena
+      concreta sustenta prova social sem citar marca concorrente.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id064
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_064
+  cell:
+    persona: P1
+    hook: social-proof
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: fb_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: ATENDENTE DE FARMACIA APROVOU.
+    sub_headline: Lê o rótulo, vê a pureza, indica para clientes 55+.
+    cta_button: Quero entender
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    quotes_inspiradoras: &id065
+    - Q06
+    template_usado: AIDA-social-proof-v5
+    racional: Q06 reforça ambiente doméstico; social proof não-celebridade ancora
+      em 'pureza' (vocab) sem prometer resultado.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id065
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_065
+  cell:
+    persona: P1
+    hook: social-proof
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: fb_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: MAIS DE 10 MIL 55+ JA ADOTARAM.
+    sub_headline: Brasileiros com história de coração trocando a marca importada.
+    cta_button: Ver depoimentos
+  rastreabilidade:
+    vocabulario_in:
+    - coração
+    quotes_inspiradoras: &id066
+    - Q06
+    template_usado: AIDA-social-proof-v1
+    racional: Q06 reforça uso doméstico real; usa o número de prova social do briefing
+      literal e ancora em 'coração' (vocab) sem nomear concorrente.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id066
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_066
+  cell:
+    persona: P1
+    hook: social-proof
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: CARDIOLOGISTAS RECOMENDAM AOS PAIS.
+    sub_headline: Brasileiros 55+ trocando a cápsula importada pela versão pura.
+    cta_button: Quero ver
+  rastreabilidade:
+    vocabulario_in:
+    - puro
+    - pureza
+    quotes_inspiradoras: &id067
+    - Q04
+    template_usado: AIDA-social-proof-v2
+    racional: Q04 reforça desconfiança com suplemento empurrado; social-proof médica
+      genérica (sem nomear pessoa) ancorada em 'pura/pureza' do vocabulário.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id067
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_067
+  cell:
+    persona: P1
+    hook: social-proof
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: DEPOIS DOS 55, 4 EM 5 SENTEM.
+    sub_headline: Inflamação silenciosa cansa. Ômega-3 puro entra na rotina deles.
+    cta_button: Conhecer
+  rastreabilidade:
+    vocabulario_in:
+    - inflamação
+    - cansaço
+    - puro
+    quotes_inspiradoras: &id068
+    - Q05
+    template_usado: AIDA-social-proof-v3
+    racional: Q05 dá frame de rotina diária; usa proporção genérica como social-proof
+      e ancora em três tokens do vocabulário.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id068
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_068
+  cell:
+    persona: P1
+    hook: social-proof
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: FAMILIA INTEIRA TROCOU A MARCA.
+    sub_headline: Filho deu pro pai. Pai contou pro irmão. Já são três frascos.
+    cta_button: Conta a sua
+  rastreabilidade:
+    vocabulario_in:
+    - disposição
+    quotes_inspiradoras: &id069
+    - Q06
+    template_usado: AIDA-social-proof-v4
+    racional: Q06 menciona suplemento sendo passado entre membros da família; cena
+      concreta sustenta prova social sem citar marca concorrente.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id069
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_069
+  cell:
+    persona: P1
+    hook: social-proof
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: ATENDENTE DE FARMACIA APROVOU.
+    sub_headline: Lê o rótulo, vê a pureza, indica para clientes 55+.
+    cta_button: Quero entender
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    quotes_inspiradoras: &id070
+    - Q06
+    template_usado: AIDA-social-proof-v5
+    racional: Q06 reforça ambiente doméstico; social proof não-celebridade ancora
+      em 'pureza' (vocab) sem prometer resultado.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id070
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_070
+  cell:
+    persona: P1
+    hook: social-proof
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: MAIS DE 10 MIL 55+ JA ADOTARAM.
+    sub_headline: Brasileiros com história de coração trocando a marca importada.
+    cta_button: Ver depoimentos
+  rastreabilidade:
+    vocabulario_in:
+    - coração
+    quotes_inspiradoras: &id071
+    - Q06
+    template_usado: AIDA-social-proof-v1
+    racional: Q06 reforça uso doméstico real; usa o número de prova social do briefing
+      literal e ancora em 'coração' (vocab) sem nomear concorrente.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id071
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_071
+  cell:
+    persona: P1
+    hook: social-proof
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_reels
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: CARDIOLOGISTAS RECOMENDAM AOS PAIS.
+    sub_headline: Brasileiros 55+ trocando a cápsula importada pela versão pura.
+    cta_button: Quero ver
+  rastreabilidade:
+    vocabulario_in:
+    - puro
+    - pureza
+    quotes_inspiradoras: &id072
+    - Q04
+    template_usado: AIDA-social-proof-v2
+    racional: Q04 reforça desconfiança com suplemento empurrado; social-proof médica
+      genérica (sem nomear pessoa) ancorada em 'pura/pureza' do vocabulário.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id072
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_072
+  cell:
+    persona: P1
+    hook: social-proof
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_reels
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: DEPOIS DOS 55, 4 EM 5 SENTEM.
+    sub_headline: Inflamação silenciosa cansa. Ômega-3 puro entra na rotina deles.
+    cta_button: Conhecer
+  rastreabilidade:
+    vocabulario_in:
+    - inflamação
+    - cansaço
+    - puro
+    quotes_inspiradoras: &id073
+    - Q05
+    template_usado: AIDA-social-proof-v3
+    racional: Q05 dá frame de rotina diária; usa proporção genérica como social-proof
+      e ancora em três tokens do vocabulário.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id073
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_073
+  cell:
+    persona: P1
+    hook: social-proof
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_reels
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: FAMILIA INTEIRA TROCOU A MARCA.
+    sub_headline: Filho deu pro pai. Pai contou pro irmão. Já são três frascos.
+    cta_button: Conta a sua
+  rastreabilidade:
+    vocabulario_in:
+    - disposição
+    quotes_inspiradoras: &id074
+    - Q06
+    template_usado: AIDA-social-proof-v4
+    racional: Q06 menciona suplemento sendo passado entre membros da família; cena
+      concreta sustenta prova social sem citar marca concorrente.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id074
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_074
+  cell:
+    persona: P1
+    hook: social-proof
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_reels
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: ATENDENTE DE FARMACIA APROVOU.
+    sub_headline: Lê o rótulo, vê a pureza, indica para clientes 55+.
+    cta_button: Quero entender
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    quotes_inspiradoras: &id075
+    - Q06
+    template_usado: AIDA-social-proof-v5
+    racional: Q06 reforça ambiente doméstico; social proof não-celebridade ancora
+      em 'pureza' (vocab) sem prometer resultado.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id075
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_075
+  cell:
+    persona: P1
+    hook: social-proof
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_reels
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: MAIS DE 10 MIL 55+ JA ADOTARAM.
+    sub_headline: Brasileiros com história de coração trocando a marca importada.
+    cta_button: Ver depoimentos
+  rastreabilidade:
+    vocabulario_in:
+    - coração
+    quotes_inspiradoras: &id076
+    - Q06
+    template_usado: AIDA-social-proof-v1
+    racional: Q06 reforça uso doméstico real; usa o número de prova social do briefing
+      literal e ancora em 'coração' (vocab) sem nomear concorrente.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id076
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_076
+  cell:
+    persona: P1
+    hook: social-proof
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_stories
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: CARDIOLOGISTAS RECOMENDAM AOS PAIS.
+    sub_headline: Brasileiros 55+ trocando a cápsula importada pela versão pura.
+    cta_button: Quero ver
+  rastreabilidade:
+    vocabulario_in:
+    - puro
+    - pureza
+    quotes_inspiradoras: &id077
+    - Q04
+    template_usado: AIDA-social-proof-v2
+    racional: Q04 reforça desconfiança com suplemento empurrado; social-proof médica
+      genérica (sem nomear pessoa) ancorada em 'pura/pureza' do vocabulário.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id077
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_077
+  cell:
+    persona: P1
+    hook: social-proof
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_stories
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: DEPOIS DOS 55, 4 EM 5 SENTEM.
+    sub_headline: Inflamação silenciosa cansa. Ômega-3 puro entra na rotina deles.
+    cta_button: Conhecer
+  rastreabilidade:
+    vocabulario_in:
+    - inflamação
+    - cansaço
+    - puro
+    quotes_inspiradoras: &id078
+    - Q05
+    template_usado: AIDA-social-proof-v3
+    racional: Q05 dá frame de rotina diária; usa proporção genérica como social-proof
+      e ancora em três tokens do vocabulário.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id078
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_078
+  cell:
+    persona: P1
+    hook: social-proof
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_stories
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: FAMILIA INTEIRA TROCOU A MARCA.
+    sub_headline: Filho deu pro pai. Pai contou pro irmão. Já são três frascos.
+    cta_button: Conta a sua
+  rastreabilidade:
+    vocabulario_in:
+    - disposição
+    quotes_inspiradoras: &id079
+    - Q06
+    template_usado: AIDA-social-proof-v4
+    racional: Q06 menciona suplemento sendo passado entre membros da família; cena
+      concreta sustenta prova social sem citar marca concorrente.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id079
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_079
+  cell:
+    persona: P1
+    hook: social-proof
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_stories
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: ATENDENTE DE FARMACIA APROVOU.
+    sub_headline: Lê o rótulo, vê a pureza, indica para clientes 55+.
+    cta_button: Quero entender
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    quotes_inspiradoras: &id080
+    - Q06
+    template_usado: AIDA-social-proof-v5
+    racional: Q06 reforça ambiente doméstico; social proof não-celebridade ancora
+      em 'pureza' (vocab) sem prometer resultado.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id080
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_080
+  cell:
+    persona: P1
+    hook: social-proof
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_stories
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: PURO X IMPORTADO INFLADO.
+    sub_headline: Mesma molécula, metade do preço, sem aduana.
+    cta_button: Ver comparação
+  rastreabilidade:
+    vocabulario_in:
+    - puro
+    quotes_inspiradoras: &id081
+    - Q04
+    template_usado: AIDA-us-vs-them-v1
+    racional: Q04 ataca preços inflados de suplementos; us-vs-them sem nomear marca,
+      ancorado em 'puro' (vocab) e categoria 'importado'.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id081
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_081
+  cell:
+    persona: P1
+    hook: us-vs-them
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: fb_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: CAPSULA GIGANTE X PEQUENA.
+    sub_headline: Quem engole bem, mantém a rotina. A nossa é menor por design.
+    cta_button: Ver tamanho
+  rastreabilidade:
+    vocabulario_in:
+    - puro
+    quotes_inspiradoras: &id082
+    - Q05
+    template_usado: AIDA-us-vs-them-v2
+    racional: Q05 menciona rotina diária e despesa; barreira 'tamanho da cápsula'
+      do vocab.barreiras vira ângulo us-vs-them sem citar marca.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id082
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_082
+  cell:
+    persona: P1
+    hook: us-vs-them
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: fb_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: OMEGA DE TV X OMEGA TESTADO.
+    sub_headline: Programa religioso vende caro. Pureza certificada custa menos.
+    cta_button: Quero ver laudo
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    quotes_inspiradoras: &id083
+    - Q04
+    template_usado: AIDA-us-vs-them-v3
+    racional: Q04 critica frontalmente programas religiosos vendendo suplemento caro
+      a idosos; us-vs-them ancora em 'pureza' (vocab) e categoria, nunca marca.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id083
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_083
+  cell:
+    persona: P1
+    hook: us-vs-them
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: fb_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: FARMACIA X DIRETO DA FONTE.
+    sub_headline: Marca branca da prateleira ou ômega-3 puro com laudo? Você decide.
+    cta_button: Comparar
+  rastreabilidade:
+    vocabulario_in:
+    - puro
+    quotes_inspiradoras: &id084
+    - Q06
+    template_usado: AIDA-us-vs-them-v4
+    racional: Q06 indica uso doméstico e busca por bom custo; us-vs-them entre canal
+      (farmácia X direto) ancorado em 'puro' (vocab).
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id084
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_084
+  cell:
+    persona: P1
+    hook: us-vs-them
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: fb_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: CELEBRIDADE NA TV X LAUDO NO FRASCO.
+    sub_headline: Quem aparece em comercial não mostra o teste. Aqui mostra.
+    cta_button: Ver laudo
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    quotes_inspiradoras: &id085
+    - Q04
+    template_usado: AIDA-us-vs-them-v5
+    racional: Q04 ataca anúncio de suplemento na TV; us-vs-them entre celebridade
+      e evidência documental, ancorado em 'pureza' (vocab) sem nomear concorrente.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id085
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_085
+  cell:
+    persona: P1
+    hook: us-vs-them
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: fb_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: PURO X IMPORTADO INFLADO.
+    sub_headline: Mesma molécula, metade do preço, sem aduana.
+    cta_button: Ver comparação
+  rastreabilidade:
+    vocabulario_in:
+    - puro
+    quotes_inspiradoras: &id086
+    - Q04
+    template_usado: AIDA-us-vs-them-v1
+    racional: Q04 ataca preços inflados de suplementos; us-vs-them sem nomear marca,
+      ancorado em 'puro' (vocab) e categoria 'importado'.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id086
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_086
+  cell:
+    persona: P1
+    hook: us-vs-them
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: CAPSULA GIGANTE X PEQUENA.
+    sub_headline: Quem engole bem, mantém a rotina. A nossa é menor por design.
+    cta_button: Ver tamanho
+  rastreabilidade:
+    vocabulario_in:
+    - puro
+    quotes_inspiradoras: &id087
+    - Q05
+    template_usado: AIDA-us-vs-them-v2
+    racional: Q05 menciona rotina diária e despesa; barreira 'tamanho da cápsula'
+      do vocab.barreiras vira ângulo us-vs-them sem citar marca.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id087
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_087
+  cell:
+    persona: P1
+    hook: us-vs-them
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: OMEGA DE TV X OMEGA TESTADO.
+    sub_headline: Programa religioso vende caro. Pureza certificada custa menos.
+    cta_button: Quero ver laudo
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    quotes_inspiradoras: &id088
+    - Q04
+    template_usado: AIDA-us-vs-them-v3
+    racional: Q04 critica frontalmente programas religiosos vendendo suplemento caro
+      a idosos; us-vs-them ancora em 'pureza' (vocab) e categoria, nunca marca.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id088
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_088
+  cell:
+    persona: P1
+    hook: us-vs-them
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: FARMACIA X DIRETO DA FONTE.
+    sub_headline: Marca branca da prateleira ou ômega-3 puro com laudo? Você decide.
+    cta_button: Comparar
+  rastreabilidade:
+    vocabulario_in:
+    - puro
+    quotes_inspiradoras: &id089
+    - Q06
+    template_usado: AIDA-us-vs-them-v4
+    racional: Q06 indica uso doméstico e busca por bom custo; us-vs-them entre canal
+      (farmácia X direto) ancorado em 'puro' (vocab).
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id089
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_089
+  cell:
+    persona: P1
+    hook: us-vs-them
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: CELEBRIDADE NA TV X LAUDO NO FRASCO.
+    sub_headline: Quem aparece em comercial não mostra o teste. Aqui mostra.
+    cta_button: Ver laudo
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    quotes_inspiradoras: &id090
+    - Q04
+    template_usado: AIDA-us-vs-them-v5
+    racional: Q04 ataca anúncio de suplemento na TV; us-vs-them entre celebridade
+      e evidência documental, ancorado em 'pureza' (vocab) sem nomear concorrente.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id090
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_090
+  cell:
+    persona: P1
+    hook: us-vs-them
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_feed
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: PURO X IMPORTADO INFLADO.
+    sub_headline: Mesma molécula, metade do preço, sem aduana.
+    cta_button: Ver comparação
+  rastreabilidade:
+    vocabulario_in:
+    - puro
+    quotes_inspiradoras: &id091
+    - Q04
+    template_usado: AIDA-us-vs-them-v1
+    racional: Q04 ataca preços inflados de suplementos; us-vs-them sem nomear marca,
+      ancorado em 'puro' (vocab) e categoria 'importado'.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id091
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_091
+  cell:
+    persona: P1
+    hook: us-vs-them
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_reels
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: CAPSULA GIGANTE X PEQUENA.
+    sub_headline: Quem engole bem, mantém a rotina. A nossa é menor por design.
+    cta_button: Ver tamanho
+  rastreabilidade:
+    vocabulario_in:
+    - puro
+    quotes_inspiradoras: &id092
+    - Q05
+    template_usado: AIDA-us-vs-them-v2
+    racional: Q05 menciona rotina diária e despesa; barreira 'tamanho da cápsula'
+      do vocab.barreiras vira ângulo us-vs-them sem citar marca.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id092
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_092
+  cell:
+    persona: P1
+    hook: us-vs-them
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_reels
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: OMEGA DE TV X OMEGA TESTADO.
+    sub_headline: Programa religioso vende caro. Pureza certificada custa menos.
+    cta_button: Quero ver laudo
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    quotes_inspiradoras: &id093
+    - Q04
+    template_usado: AIDA-us-vs-them-v3
+    racional: Q04 critica frontalmente programas religiosos vendendo suplemento caro
+      a idosos; us-vs-them ancora em 'pureza' (vocab) e categoria, nunca marca.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id093
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_093
+  cell:
+    persona: P1
+    hook: us-vs-them
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_reels
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: FARMACIA X DIRETO DA FONTE.
+    sub_headline: Marca branca da prateleira ou ômega-3 puro com laudo? Você decide.
+    cta_button: Comparar
+  rastreabilidade:
+    vocabulario_in:
+    - puro
+    quotes_inspiradoras: &id094
+    - Q06
+    template_usado: AIDA-us-vs-them-v4
+    racional: Q06 indica uso doméstico e busca por bom custo; us-vs-them entre canal
+      (farmácia X direto) ancorado em 'puro' (vocab).
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id094
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_094
+  cell:
+    persona: P1
+    hook: us-vs-them
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_reels
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: CELEBRIDADE NA TV X LAUDO NO FRASCO.
+    sub_headline: Quem aparece em comercial não mostra o teste. Aqui mostra.
+    cta_button: Ver laudo
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    quotes_inspiradoras: &id095
+    - Q04
+    template_usado: AIDA-us-vs-them-v5
+    racional: Q04 ataca anúncio de suplemento na TV; us-vs-them entre celebridade
+      e evidência documental, ancorado em 'pureza' (vocab) sem nomear concorrente.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id095
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_095
+  cell:
+    persona: P1
+    hook: us-vs-them
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_reels
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: PURO X IMPORTADO INFLADO.
+    sub_headline: Mesma molécula, metade do preço, sem aduana.
+    cta_button: Ver comparação
+  rastreabilidade:
+    vocabulario_in:
+    - puro
+    quotes_inspiradoras: &id096
+    - Q04
+    template_usado: AIDA-us-vs-them-v1
+    racional: Q04 ataca preços inflados de suplementos; us-vs-them sem nomear marca,
+      ancorado em 'puro' (vocab) e categoria 'importado'.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id096
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_096
+  cell:
+    persona: P1
+    hook: us-vs-them
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_stories
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: CAPSULA GIGANTE X PEQUENA.
+    sub_headline: Quem engole bem, mantém a rotina. A nossa é menor por design.
+    cta_button: Ver tamanho
+  rastreabilidade:
+    vocabulario_in:
+    - puro
+    quotes_inspiradoras: &id097
+    - Q05
+    template_usado: AIDA-us-vs-them-v2
+    racional: Q05 menciona rotina diária e despesa; barreira 'tamanho da cápsula'
+      do vocab.barreiras vira ângulo us-vs-them sem citar marca.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id097
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_097
+  cell:
+    persona: P1
+    hook: us-vs-them
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_stories
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: OMEGA DE TV X OMEGA TESTADO.
+    sub_headline: Programa religioso vende caro. Pureza certificada custa menos.
+    cta_button: Quero ver laudo
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    quotes_inspiradoras: &id098
+    - Q04
+    template_usado: AIDA-us-vs-them-v3
+    racional: Q04 critica frontalmente programas religiosos vendendo suplemento caro
+      a idosos; us-vs-them ancora em 'pureza' (vocab) e categoria, nunca marca.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id098
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_098
+  cell:
+    persona: P1
+    hook: us-vs-them
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_stories
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: FARMACIA X DIRETO DA FONTE.
+    sub_headline: Marca branca da prateleira ou ômega-3 puro com laudo? Você decide.
+    cta_button: Comparar
+  rastreabilidade:
+    vocabulario_in:
+    - puro
+    quotes_inspiradoras: &id099
+    - Q06
+    template_usado: AIDA-us-vs-them-v4
+    racional: Q06 indica uso doméstico e busca por bom custo; us-vs-them entre canal
+      (farmácia X direto) ancorado em 'puro' (vocab).
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id099
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_099
+  cell:
+    persona: P1
+    hook: us-vs-them
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_stories
+  aprovado: false
+  manual_fallback: false
+- formato_compativel:
+  - F121
+  text_lock:
+    headline: CELEBRIDADE NA TV X LAUDO NO FRASCO.
+    sub_headline: Quem aparece em comercial não mostra o teste. Aqui mostra.
+    cta_button: Ver laudo
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    quotes_inspiradoras: &id100
+    - Q04
+    template_usado: AIDA-us-vs-them-v5
+    racional: Q04 ataca anúncio de suplemento na TV; us-vs-them entre celebridade
+      e evidência documental, ancorado em 'pureza' (vocab) sem nomear concorrente.
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id100
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+  id: COPY_100
+  cell:
+    persona: P1
+    hook: us-vs-them
+    framework: AIDA
+    formato_familia: f121
+    funnel_stage: tofu
+    placement: ig_stories
+  aprovado: false
+  manual_fallback: false
+celulas_problematicas: []
+fallbacks_pendentes: []

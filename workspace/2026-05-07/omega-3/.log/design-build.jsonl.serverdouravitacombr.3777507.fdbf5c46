@@ -1,0 +1,6 @@
+{"ts": "2026-05-07T20:53:44.174Z", "seq": 1, "phase": "design_build", "event": "cell_briefing_written", "trace_id": "omega-3-2026-05-07T20:02:02.949Z-design", "cell_id": "F121_before-after_COPY_001"}
+{"ts": "2026-05-07T20:53:44.191Z", "seq": 2, "phase": "design_build", "event": "cell_briefing_written", "trace_id": "omega-3-2026-05-07T20:02:02.949Z-design", "cell_id": "F121_curiosity-gap_COPY_021"}
+{"ts": "2026-05-07T20:53:44.208Z", "seq": 3, "phase": "design_build", "event": "cell_briefing_written", "trace_id": "omega-3-2026-05-07T20:02:02.949Z-design", "cell_id": "F121_pas_COPY_041"}
+{"ts": "2026-05-07T20:53:44.224Z", "seq": 4, "phase": "design_build", "event": "cell_briefing_written", "trace_id": "omega-3-2026-05-07T20:02:02.949Z-design", "cell_id": "F121_social-proof_COPY_061"}
+{"ts": "2026-05-07T20:53:44.241Z", "seq": 5, "phase": "design_build", "event": "cell_briefing_written", "trace_id": "omega-3-2026-05-07T20:02:02.949Z-design", "cell_id": "F121_us-vs-them_COPY_081"}
+{"ts": "2026-05-07T20:53:44.241Z", "seq": 6, "phase": "design_build", "event": "bootstrap_complete", "trace_id": "omega-3-2026-05-07T20:02:02.949Z-design", "n_cells": 5, "n_written": 5}

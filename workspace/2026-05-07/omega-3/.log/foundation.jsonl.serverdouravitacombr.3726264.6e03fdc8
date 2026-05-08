@@ -1,0 +1,1 @@
+{"ts": "2026-05-07T20:04:51.213Z", "seq": 1, "phase": "foundation", "event": "external_budget.charged", "trace_id": "research-classify", "provider": "gemini", "amount_usd": "0.0050", "call_phase": "phase_1_research"}

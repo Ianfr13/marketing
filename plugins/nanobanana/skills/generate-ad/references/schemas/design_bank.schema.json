@@ -51,37 +51,105 @@
           "cell": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["formato", "hook", "copy_id", "funnel_stage", "placement"],
+            "required": [
+              "formato",
+              "hook",
+              "copy_id",
+              "funnel_stage",
+              "placement"
+            ],
             "properties": {
-              "formato": {"type": "string"},
-              "hook": {"type": "string"},
-              "copy_id": {"type": "string", "pattern": "^COPY_\\d+$"},
-              "funnel_stage": {"type": "string"},
+              "formato": {
+                "type": "string"
+              },
+              "hook": {
+                "type": "string"
+              },
+              "copy_id": {
+                "type": "string",
+                "pattern": "^COPY_\\d+$"
+              },
+              "funnel_stage": {
+                "type": "string"
+              },
               "placement": {
                 "type": "string",
-                "enum": ["ig_feed", "ig_stories", "ig_reels", "ig_square", "fb_feed", "fb_marketplace", "tiktok", "yt_shorts"]
+                "enum": [
+                  "ig_feed",
+                  "ig_stories",
+                  "ig_reels",
+                  "ig_square",
+                  "fb_feed",
+                  "fb_marketplace",
+                  "tiktok",
+                  "yt_shorts"
+                ]
               },
               "aspect_ratio": {
                 "type": "string",
-                "enum": ["1:1", "4:5", "9:16", "16:9"]
+                "enum": [
+                  "1:1",
+                  "4:5",
+                  "9:16",
+                  "16:9"
+                ]
               }
             }
           },
           "color_lock": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["fundo", "texto_principal", "cta_bg", "cta_text"],
+            "required": [
+              "fundo",
+              "texto_principal",
+              "cta_bg",
+              "cta_text"
+            ],
             "properties": {
-              "fundo": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
-              "texto_principal": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
-              "cta_bg": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
-              "cta_text": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
-              "preco_destaque": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
-              "acento_secundario": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
-              "headline_destaque": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
-              "split_left_bg": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
-              "split_right_bg": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
-              "stat_destaque": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}
+              "fundo": {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$"
+              },
+              "texto_principal": {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$"
+              },
+              "cta_bg": {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$"
+              },
+              "cta_text": {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$"
+              },
+              "preco_destaque": {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$"
+              },
+              "acento_secundario": {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$"
+              },
+              "headline_destaque": {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$"
+              },
+              "split_left_bg": {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$"
+              },
+              "split_right_bg": {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$"
+              },
+              "stat_destaque": {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$"
+              },
+              "fundo_secundario": {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$"
+              }
             }
           },
           "typography": {
@@ -90,7 +158,9 @@
           },
           "visual_anchors": {
             "type": "array",
-            "items": {"type": "string"},
+            "items": {
+              "type": "string"
+            },
             "minItems": 0,
             "maxItems": 6
           },
@@ -108,25 +178,51 @@
           },
           "confianca": {
             "type": "string",
-            "enum": ["high", "medium", "low"]
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
           },
           "composition": {
             "type": "object",
             "description": "D7-08: composition determinística mergeada do format_schema.composition[<AR>] no consolidado. PRESENTE aqui (post-merge); PROIBIDA em design_candidate.schema.json (pre-merge, P0.6/D7-11).",
             "additionalProperties": true,
-            "required": ["layer_priority", "product_position", "headline_position"],
+            "required": [
+              "layer_priority",
+              "product_position",
+              "headline_position"
+            ],
             "properties": {
               "layer_priority": {
                 "type": "array",
-                "items": {"type": "string"},
+                "items": {
+                  "type": "string"
+                },
                 "minItems": 1
               },
-              "product_position": {"type": "string"},
-              "headline_position": {"type": "string"},
-              "safe_top_px": {"type": "integer", "minimum": 0},
-              "safe_bottom_px": {"type": "integer", "minimum": 0},
-              "safe_left_px": {"type": "integer", "minimum": 0},
-              "safe_right_px": {"type": "integer", "minimum": 0}
+              "product_position": {
+                "type": "string"
+              },
+              "headline_position": {
+                "type": "string"
+              },
+              "safe_top_px": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "safe_bottom_px": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "safe_left_px": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "safe_right_px": {
+                "type": "integer",
+                "minimum": 0
+              }
             }
           },
           "aprovado": {
@@ -145,11 +241,21 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["cell_id", "motivo", "sugestao_orquestrador"],
+        "required": [
+          "cell_id",
+          "motivo",
+          "sugestao_orquestrador"
+        ],
         "properties": {
-          "cell_id": {"type": "string"},
-          "motivo": {"type": "string"},
-          "sugestao_orquestrador": {"type": "string"}
+          "cell_id": {
+            "type": "string"
+          },
+          "motivo": {
+            "type": "string"
+          },
+          "sugestao_orquestrador": {
+            "type": "string"
+          }
         }
       }
     },
@@ -158,10 +264,17 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["cell_id"],
+        "required": [
+          "cell_id"
+        ],
         "properties": {
-          "cell_id": {"type": "string"},
-          "tentativas": {"type": "integer", "minimum": 1}
+          "cell_id": {
+            "type": "string"
+          },
+          "tentativas": {
+            "type": "integer",
+            "minimum": 1
+          }
         }
       }
     }

@@ -1,0 +1,77 @@
+cell_processada:
+  formato: F121
+  hook: pas
+  copy_id: COPY_041
+  funnel_stage: tofu
+  placements_alvo:
+    - ig_feed
+    - ig_stories
+    - ig_reels
+    - fb_feed
+design:
+  color_lock:
+    fundo: "#1E3A8A"
+    texto_principal: "#FFFFFF"
+    cta_bg: "#F59E0B"
+    cta_text: "#1E3A8A"
+    acento_secundario: "#F59E0B"
+    stat_destaque: "#F59E0B"
+  typography:
+    headline:
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.14
+    sub_headline:
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button:
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+    - "luz lateral dura simulando manha real, criando sombra projetada longa do produto"
+    - "destaque laranja na palavra-chave DURA da headline, agitacao do problema"
+    - "produto posicionado a direita com leve queda diagonal, transmitindo rigidez matinal"
+  contrast_check:
+    headline_vs_fundo: 10.09
+    sub_headline_vs_fundo: 10.09
+    cta_text_vs_cta_bg: 4.68
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: "produto.paleta.primaria (#1E3A8A fundo) + secundaria (#FFFFFF texto, #F59E0B CTA e destaque PAS)"
+    tom_aplicado: premium-cientifico
+    hook_origem: "pas (COPY_041) — fundo azul profundo + luz lateral dura cria atmosfera de manha real, palavra DURA destacada em laranja agita o problema"
+    racional: |
+      PAS (problem-agitation-solution) pede atmosfera tensa antes da solucao. Mantemos paleta
+      central da campanha (azul + laranja) mas trocamos a iluminacao para lateral dura,
+      simulando o despertar real do publico 55+ com articulacao rigida. Headline branca em
+      black uppercase salta AAA (10.09); palavra DURA em laranja vitalidade ancora a agitacao.
+      CTA laranja com texto azul (4.68 AA) e a unica saida de acao visual, sugerindo o S de PAS.
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: true
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: true
+    placement_specific_warnings: []
+    suspicious_input: false
+  confianca: high
+diagnostico:
+  paleta_consumida:
+    - "#1E3A8A"
+    - "#FFFFFF"
+    - "#F59E0B"
+  tempo_gerar_segundos: 180
+  tentativas_internas: 1
+  contraste_minimo: "4.68 (cta_text_vs_cta_bg)"

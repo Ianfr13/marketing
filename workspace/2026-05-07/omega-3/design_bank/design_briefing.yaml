@@ -1,0 +1,21 @@
+cells:
+- formato: F121
+  copy_id: COPY_001
+  hook: before-after
+  persona: p1-cardiovascular
+- formato: F121
+  copy_id: COPY_021
+  hook: curiosity-gap
+  persona: p1-cardiovascular
+- formato: F121
+  copy_id: COPY_041
+  hook: pas
+  persona: p1-cardiovascular
+- formato: F121
+  copy_id: COPY_061
+  hook: social-proof
+  persona: p1-cardiovascular
+- formato: F121
+  copy_id: COPY_081
+  hook: us-vs-them
+  persona: p1-cardiovascular

@@ -1,0 +1,43 @@
+=== OVERRIDE (these values take priority over any defaults in the template below) ===
+COPY LOCK:
+  HEADLINE (verbatim, mandatory): "MAIS DE 10 MIL 55+ JA ADOTARAM."
+  CTA (verbatim, mandatory): "Ver depoimentos"
+  SUBHEADLINE (verbatim): "Brasileiros com história de coração trocando a marca importada."
+
+DESIGN LOCK:
+  Palette (use these exact hex values, ignore any palette in the template below): #FFFFFF, #1E3A8A, #F59E0B, #1E3A8A
+  Typography: headline=primaria black uppercase; sub=secundaria regular sentence
+=== END OVERRIDE ===
+FORMAT: F121 — Price-Drop Flash Card
+ASPECT_RATIO: 4:5 (1080x1350)
+
+Create a high-impact Price-Drop Flash Card ad in 4:5 aspect ratio for Ômega-3 Douravita.
+
+COMPOSITION (horizontal layout):
+- Background: saturated gradient from #FFFFFF to #3B82F6, with subtle 5% film grain texture overlay, no banding
+- Left-center (40% width): photorealistic hero shot of premium photorealistic suplemento packaging, studio lighting with hard key light from top-left at 45 degrees, subtle specular highlights on surface, drop shadow beneath at 45 degrees with 30% opacity soft blur, product rotated 15 degrees on Y-axis for dynamism
+- Right-center: massive new price "R$79" in white ultra-bold condensed sans-serif (Impact / Anton style), occupying 35% of image height, solid flat color typography, zero shadow on the text itself, #FFD60A rectangular burst behind the price with 20px margin from edges
+- Just above new price: old price "R$129" in #9CA3AF, 40% smaller than new price, single diagonal strike-through line
+- Top-right corner: circular red badge with #FFFFFF bold text "-39% OFF", rotated -8 degrees for energy, fully contained within safe area
+- Top-left: headline "MAIS DE 10 MIL 55+ JA ADOTARAM." in white bold uppercase, max 2 lines, Montserrat Bold style, solid flat white
+- Bottom center: #F59E0B rectangular CTA button with white bold text "Ver depoimentos", clean typography only, no icon inside button
+- Optional bottom strip: thin black bar with bright yellow text "FRETE GRÁTIS"
+
+STYLE:
+- Clean minimalist commercial design, high contrast, mobile-first legibility
+- All text elements use solid flat colors with correct spelling mandatory
+- Only the hero product has photographic lighting — all UI elements are flat
+- Custom photography style, editorial polish, no stock-photo feel
+- Product must look premium despite aggressive discount framing
+- Scroll-stopping: readable at Instagram thumbnail size (~200px tall)
+- Output text in Portuguese (Brazil)
+
+LAYER PRIORITY (if model must crop, keep in this order):
+1. Product hero
+2. New price with yellow burst
+3. Discount badge
+4. Headline
+5. CTA
+6. Scarcity tag (can be cropped)
+
+Aspect ratio: 4:5

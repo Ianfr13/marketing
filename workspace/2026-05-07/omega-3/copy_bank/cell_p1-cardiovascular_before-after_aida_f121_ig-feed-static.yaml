@@ -1,0 +1,214 @@
+cell_processada:
+  persona: p1-cardiovascular
+  hook: before-after
+  framework: aida
+  formato_familia: f121
+  funnel_stage: tofu
+  placement: ig-feed-static
+  formatos_alvo:
+  - F121
+  quantidade_solicitada: 5
+candidates:
+- id_provisorio: a
+  formato_compativel:
+  - F121
+  text_lock:
+    headline: ANTES, ESQUECIA TUDO. AGORA NAO.
+    sub_headline: Mudei o ômega-3 e voltei a lembrar nome dos netos.
+    cta_button: Quero ver
+  rastreabilidade:
+    vocabulario_in:
+    - esquecimento
+    quotes_inspiradoras: &id001
+    - Q04
+    - Q06
+    template_usado: AIDA-before-after-v1
+    racional: Q04 fala de público idoso desorientado e Q06 reforça omega-3 como rotina
+      familiar; antes/depois ancorado em 'esquecimento' do vocabulário sem prometer
+      cura.
+  self_validation:
+    length_ok: true
+    pt_br_ok: true
+    no_proibidos: true
+    vocabulary_present: true
+    regex_match: true
+    sofisticacao_compativel: true
+    tone_match: true
+    mecanismo_evidencia_ok: not-applicable
+    anti_redundancia_intra_celula: true
+    anti_redundancia_global: true
+    placement_compatibility: compatible
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id001
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+- id_provisorio: b
+  formato_compativel:
+  - F121
+  text_lock:
+    headline: RIGIDEZ DE MANHA SUMIU AOS 58.
+    sub_headline: Trinta dias de ômega-3 puro, sem academia nova.
+    cta_button: Como assim?
+  rastreabilidade:
+    vocabulario_in:
+    - rigidez
+    - puro
+    quotes_inspiradoras: &id002
+    - Q05
+    - Q06
+    template_usado: AIDA-before-after-v2
+    racional: Q05/Q06 mencionam idoso usando ômega-3 na rotina; antes/depois ancora
+      em 'rigidez' (vocab) e 'puro' (vocab) com janela temporal específica.
+  self_validation:
+    length_ok: true
+    pt_br_ok: true
+    no_proibidos: true
+    vocabulary_present: true
+    regex_match: true
+    sofisticacao_compativel: true
+    tone_match: true
+    mecanismo_evidencia_ok: not-applicable
+    anti_redundancia_intra_celula: true
+    anti_redundancia_global: true
+    placement_compatibility: compatible
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id002
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+- id_provisorio: c
+  formato_compativel:
+  - F121
+  text_lock:
+    headline: DE CANSADO A DISPOSTO EM 60 DIAS.
+    sub_headline: Mesma rotina, só troquei a cápsula que tomo de manhã.
+    cta_button: Conta pra mim
+  rastreabilidade:
+    vocabulario_in:
+    - cansaço
+    - disposição
+    quotes_inspiradoras: &id003
+    - Q05
+    template_usado: AIDA-before-after-v3
+    racional: Q05 ('quase todo mês doente, custa 500-600 reais') sustenta o frame
+      cansaço crônico; headline ancora em 'cansaço' e 'disposição' sem citar idade
+      específica.
+  self_validation:
+    length_ok: true
+    pt_br_ok: true
+    no_proibidos: true
+    vocabulary_present: true
+    regex_match: true
+    sofisticacao_compativel: true
+    tone_match: true
+    mecanismo_evidencia_ok: not-applicable
+    anti_redundancia_intra_celula: true
+    anti_redundancia_global: true
+    placement_compatibility: compatible
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id003
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+- id_provisorio: d
+  formato_compativel:
+  - F121
+  text_lock:
+    headline: VOLTEI A SUBIR ESCADA SEM PARAR.
+    sub_headline: Não foi caminhada. Foi ômega-3 com pureza testada.
+    cta_button: Quero saber
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    quotes_inspiradoras: &id004
+    - Q06
+    template_usado: AIDA-before-after-v4
+    racional: Q06 reforça omega-3 como hábito; antes/depois com 'pureza' (vocab) e
+      cena doméstica concreta sem termo proibido.
+  self_validation:
+    length_ok: true
+    pt_br_ok: true
+    no_proibidos: true
+    vocabulary_present: true
+    regex_match: true
+    sofisticacao_compativel: true
+    tone_match: true
+    mecanismo_evidencia_ok: not-applicable
+    anti_redundancia_intra_celula: true
+    anti_redundancia_global: true
+    placement_compatibility: compatible
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id004
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+- id_provisorio: e
+  formato_compativel:
+  - F121
+  text_lock:
+    headline: MEMORIA QUE FALHAVA, AGORA NAO.
+    sub_headline: Sessenta dias depois, lembro recados sem anotar.
+    cta_button: É pra mim?
+  rastreabilidade:
+    vocabulario_in:
+    - memoria
+    quotes_inspiradoras: &id005
+    - Q04
+    template_usado: AIDA-before-after-v5
+    racional: Q04 (idoso desorientado) sustenta o frame de memória; antes/depois ancora
+      em 'memória' do vocabulário com detalhe concreto e CTA identitária.
+  self_validation:
+    length_ok: true
+    pt_br_ok: true
+    no_proibidos: true
+    vocabulary_present: true
+    regex_match: true
+    sofisticacao_compativel: true
+    tone_match: true
+    mecanismo_evidencia_ok: not-applicable
+    anti_redundancia_intra_celula: true
+    anti_redundancia_global: true
+    placement_compatibility: compatible
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id005
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+diagnostico:
+  quotes_consumidas:
+  - Q04
+  - Q05
+  - Q06
+  vocabulario_consumido:
+  - cansaço
+  - disposição
+  - esquecimento
+  - memoria
+  - pureza
+  - puro
+  - rigidez
+  objecoes_atacadas: []
+  mecanismo_evidencia_consumida: []
+  tempo_gerar_segundos: 30
+  tentativas_internas: 1

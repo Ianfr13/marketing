@@ -5,22 +5,50 @@
   "description": "Draft 7 mirror of agent-tools.json#/design_writer/input_schema for Python local validation. Sync verified by tests/design/test_schema_parity.py — drift between this file and the agent-tools source IS the regression risk for Phase 7. P0.6 (D7-11): composition is PROHIBITED in the design block (additionalProperties:false + composition NOT in properties). Composition vem determinísticamente do <formato>.schema.json#/composition.<AR> e é mergeada por build_design.py post-build.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["cell_processada", "design", "diagnostico"],
+  "required": [
+    "cell_processada",
+    "design",
+    "diagnostico"
+  ],
   "properties": {
     "cell_processada": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["formato", "hook", "copy_id", "funnel_stage", "placements_alvo"],
+      "required": [
+        "formato",
+        "hook",
+        "copy_id",
+        "funnel_stage",
+        "placements_alvo"
+      ],
       "properties": {
-        "formato": {"type": "string"},
-        "hook": {"type": "string"},
-        "copy_id": {"type": "string", "pattern": "^COPY_\\d+$"},
-        "funnel_stage": {"type": "string"},
+        "formato": {
+          "type": "string"
+        },
+        "hook": {
+          "type": "string"
+        },
+        "copy_id": {
+          "type": "string",
+          "pattern": "^COPY_\\d+$"
+        },
+        "funnel_stage": {
+          "type": "string"
+        },
         "placements_alvo": {
           "type": "array",
           "items": {
             "type": "string",
-            "enum": ["ig_feed", "ig_stories", "ig_reels", "ig_square", "fb_feed", "fb_marketplace", "tiktok", "yt_shorts"]
+            "enum": [
+              "ig_feed",
+              "ig_stories",
+              "ig_reels",
+              "ig_square",
+              "fb_feed",
+              "fb_marketplace",
+              "tiktok",
+              "yt_shorts"
+            ]
           },
           "minItems": 1
         }
@@ -44,66 +72,190 @@
           "type": "object",
           "description": "P0.1: papéis de cor restritos a um conjunto fechado conhecido. additionalProperties:false impede agente inventar 'border_color', 'gradient_start', etc.",
           "additionalProperties": false,
-          "required": ["fundo", "texto_principal", "cta_bg", "cta_text"],
+          "required": [
+            "fundo",
+            "texto_principal",
+            "cta_bg",
+            "cta_text"
+          ],
           "properties": {
-            "fundo": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
-            "texto_principal": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
-            "cta_bg": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
-            "cta_text": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
-            "preco_destaque": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
-            "acento_secundario": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
-            "headline_destaque": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
-            "split_left_bg": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
-            "split_right_bg": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
-            "stat_destaque": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}
+            "fundo": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            "texto_principal": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            "cta_bg": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            "cta_text": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            "preco_destaque": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            "acento_secundario": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            "headline_destaque": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            "split_left_bg": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            "split_right_bg": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            "stat_destaque": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            "fundo_secundario": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            }
           }
         },
         "typography": {
           "type": "object",
-          "required": ["headline", "cta_button"],
+          "required": [
+            "headline",
+            "cta_button"
+          ],
           "properties": {
             "headline": {
               "type": "object",
-              "required": ["role", "weight", "case", "size_relative"],
+              "required": [
+                "role",
+                "weight",
+                "case",
+                "size_relative"
+              ],
               "properties": {
-                "role": {"type": "string", "enum": ["primaria", "secundaria", "handwritten"]},
-                "weight": {"type": "string", "enum": ["regular", "medium", "bold", "black"]},
-                "case": {"type": "string", "enum": ["uppercase", "title", "sentence", "lowercase"]},
-                "size_relative": {"type": "number", "minimum": 0.02, "maximum": 0.35}
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "primaria",
+                    "secundaria",
+                    "handwritten"
+                  ]
+                },
+                "weight": {
+                  "type": "string",
+                  "enum": [
+                    "regular",
+                    "medium",
+                    "bold",
+                    "black"
+                  ]
+                },
+                "case": {
+                  "type": "string",
+                  "enum": [
+                    "uppercase",
+                    "title",
+                    "sentence",
+                    "lowercase"
+                  ]
+                },
+                "size_relative": {
+                  "type": "number",
+                  "minimum": 0.02,
+                  "maximum": 0.35
+                }
               }
             },
-            "sub_headline": {"type": "object"},
-            "cta_button": {"type": "object"}
+            "sub_headline": {
+              "type": "object"
+            },
+            "cta_button": {
+              "type": "object"
+            }
           }
         },
         "visual_anchors": {
           "type": "array",
           "description": "P0.6: efeitos visuais (halo, sombra, glow). Composition real vem do schema do formato.",
-          "items": {"type": "string", "minLength": 5},
+          "items": {
+            "type": "string",
+            "minLength": 5
+          },
           "minItems": 0,
           "maxItems": 6
         },
         "contrast_check": {
           "type": "object",
-          "required": ["headline_vs_fundo", "cta_text_vs_cta_bg", "todos_passam", "nivel"],
+          "required": [
+            "headline_vs_fundo",
+            "cta_text_vs_cta_bg",
+            "todos_passam",
+            "nivel"
+          ],
           "properties": {
-            "headline_vs_fundo": {"type": "number", "minimum": 4.5},
-            "sub_headline_vs_fundo": {"type": "number"},
-            "cta_text_vs_cta_bg": {"type": "number", "minimum": 4.5},
-            "preco_destaque_vs_fundo": {"type": "number"},
-            "todos_passam": {"type": "boolean", "const": true},
-            "nivel": {"type": "string", "enum": ["AA", "AAA"]}
+            "headline_vs_fundo": {
+              "type": "number",
+              "minimum": 4.5
+            },
+            "sub_headline_vs_fundo": {
+              "type": "number"
+            },
+            "cta_text_vs_cta_bg": {
+              "type": "number",
+              "minimum": 4.5
+            },
+            "preco_destaque_vs_fundo": {
+              "type": "number"
+            },
+            "todos_passam": {
+              "type": "boolean",
+              "const": true
+            },
+            "nivel": {
+              "type": "string",
+              "enum": [
+                "AA",
+                "AAA"
+              ]
+            }
           }
         },
         "rastreabilidade": {
           "type": "object",
-          "required": ["paleta_origem", "tom_aplicado", "hook_origem", "racional"],
+          "required": [
+            "paleta_origem",
+            "tom_aplicado",
+            "hook_origem",
+            "racional"
+          ],
           "properties": {
-            "paleta_origem": {"type": "string"},
-            "tom_aplicado": {"type": "string"},
-            "hook_origem": {"type": "string"},
-            "design_global_referencia": {"type": ["string", "null"]},
-            "racional": {"type": "string", "minLength": 80}
+            "paleta_origem": {
+              "type": "string"
+            },
+            "tom_aplicado": {
+              "type": "string"
+            },
+            "hook_origem": {
+              "type": "string"
+            },
+            "design_global_referencia": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "racional": {
+              "type": "string",
+              "minLength": 80
+            }
           }
         },
         "self_validation": {
@@ -118,36 +270,91 @@
             "anti_redundancia_intra_campanha"
           ],
           "properties": {
-            "paleta_dentro_do_permitido": {"type": "boolean", "const": true},
-            "paleta_evita_proibidas": {"type": "boolean", "const": true},
-            "contraste_minimo_AA": {"type": "boolean", "const": true},
-            "contraste_AAA": {"type": "boolean"},
-            "schema_formato_respeitado": {"type": "boolean", "const": true},
-            "safe_zones_aplicadas": {"type": "boolean", "const": true},
-            "composition_AR_correto": {"type": "boolean", "const": true},
-            "anti_redundancia_intra_campanha": {"type": "boolean"}
+            "paleta_dentro_do_permitido": {
+              "type": "boolean",
+              "const": true
+            },
+            "paleta_evita_proibidas": {
+              "type": "boolean",
+              "const": true
+            },
+            "contraste_minimo_AA": {
+              "type": "boolean",
+              "const": true
+            },
+            "contraste_AAA": {
+              "type": "boolean"
+            },
+            "schema_formato_respeitado": {
+              "type": "boolean",
+              "const": true
+            },
+            "safe_zones_aplicadas": {
+              "type": "boolean",
+              "const": true
+            },
+            "composition_AR_correto": {
+              "type": "boolean",
+              "const": true
+            },
+            "anti_redundancia_intra_campanha": {
+              "type": "boolean"
+            }
           }
         },
         "flags": {
           "type": "object",
           "properties": {
-            "requires_anvisa_seal": {"type": "boolean"},
-            "requires_disclaimer": {"type": "boolean"},
-            "placement_specific_warnings": {"type": "array", "items": {"type": "string"}},
-            "suspicious_input": {"type": "boolean"}
+            "requires_anvisa_seal": {
+              "type": "boolean"
+            },
+            "requires_disclaimer": {
+              "type": "boolean"
+            },
+            "placement_specific_warnings": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "suspicious_input": {
+              "type": "boolean"
+            }
           }
         },
-        "confianca": {"type": "string", "enum": ["high", "medium", "low"]}
+        "confianca": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        }
       }
     },
     "diagnostico": {
       "type": "object",
-      "required": ["tempo_gerar_segundos", "tentativas_internas", "contraste_minimo"],
+      "required": [
+        "tempo_gerar_segundos",
+        "tentativas_internas",
+        "contraste_minimo"
+      ],
       "properties": {
-        "paleta_consumida": {"type": "array", "items": {"type": "string"}},
-        "tempo_gerar_segundos": {"type": "integer"},
-        "tentativas_internas": {"type": "integer"},
-        "contraste_minimo": {"type": "string"}
+        "paleta_consumida": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tempo_gerar_segundos": {
+          "type": "integer"
+        },
+        "tentativas_internas": {
+          "type": "integer"
+        },
+        "contraste_minimo": {
+          "type": "string"
+        }
       }
     }
   }

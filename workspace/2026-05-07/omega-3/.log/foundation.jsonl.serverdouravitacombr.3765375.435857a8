@@ -1,0 +1,2 @@
+{"ts": "2026-05-07T20:43:18.245Z", "seq": 1, "phase": "foundation", "event": "artifacts_written", "trace_id": "omega-3-2026-05-07T20:02:02.949Z-iniciar", "context_md": "workspace/2026-05-07/omega-3/context.md", "matriz_yaml": "workspace/2026-05-07/omega-3/matriz_teste.yaml", "n_cells": 20}
+{"ts": "2026-05-07T20:43:18.422Z", "seq": 2, "phase": "foundation", "event": "phases_completed", "trace_id": "omega-3-2026-05-07T20:02:02.949Z-iniciar", "phase_2_briefing": "completed", "phase_3_matriz": "completed"}

@@ -1,0 +1,212 @@
+cell_processada:
+  persona: p1-cardiovascular
+  hook: curiosity-gap
+  framework: aida
+  formato_familia: f121
+  funnel_stage: tofu
+  placement: ig-reels
+  formatos_alvo:
+  - F121
+  quantidade_solicitada: 5
+candidates:
+- id_provisorio: a
+  formato_compativel:
+  - F121
+  text_lock:
+    headline: O QUE NINGUEM CONTA AOS 55+.
+    sub_headline: Não é academia, não é dieta. É um detalhe na cápsula.
+    cta_button: Como assim?
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    quotes_inspiradoras: &id001
+    - Q04
+    - Q06
+    template_usado: AIDA-curiosity-gap-v1
+    racional: Q04 critica suplementos baratos empurrados a idosos; Q06 fala de uso
+      real. Curiosity gap ancorado no detalhe de 'pureza' sem nomear marca.
+  self_validation:
+    length_ok: true
+    pt_br_ok: true
+    no_proibidos: true
+    vocabulary_present: true
+    regex_match: true
+    sofisticacao_compativel: true
+    tone_match: true
+    mecanismo_evidencia_ok: not-applicable
+    anti_redundancia_intra_celula: true
+    anti_redundancia_global: true
+    placement_compatibility: compatible
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id001
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+- id_provisorio: b
+  formato_compativel:
+  - F121
+  text_lock:
+    headline: CARDIOLOGISTA TOMA TODO DIA.
+    sub_headline: Ele nunca disse pra você. Pode ter um motivo.
+    cta_button: Quero descobrir
+  rastreabilidade:
+    vocabulario_in:
+    - coração
+    quotes_inspiradoras: &id002
+    - Q04
+    template_usado: AIDA-curiosity-gap-v2
+    racional: Q04 menciona consultório e desconfiança; abre loop com autoridade médica
+      + token 'coração' do vocabulário sem promessa absoluta.
+  self_validation:
+    length_ok: true
+    pt_br_ok: true
+    no_proibidos: true
+    vocabulary_present: true
+    regex_match: true
+    sofisticacao_compativel: true
+    tone_match: true
+    mecanismo_evidencia_ok: not-applicable
+    anti_redundancia_intra_celula: true
+    anti_redundancia_global: true
+    placement_compatibility: compatible
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id002
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+- id_provisorio: c
+  formato_compativel:
+  - F121
+  text_lock:
+    headline: INFLAMACAO SILENCIOSA AOS 55.
+    sub_headline: Você sente nas mãos antes de ver no exame.
+    cta_button: Como saber?
+  rastreabilidade:
+    vocabulario_in:
+    - inflamação
+    - rigidez
+    quotes_inspiradoras: &id003
+    - Q04
+    - Q05
+    template_usado: AIDA-curiosity-gap-v3
+    racional: Q04/Q05 indicam público 55+ com sinais físicos; ancora em 'inflamação'
+      (vocab) e 'rigidez' (vocab) sem afirmar diagnóstico.
+  self_validation:
+    length_ok: true
+    pt_br_ok: true
+    no_proibidos: true
+    vocabulary_present: true
+    regex_match: true
+    sofisticacao_compativel: true
+    tone_match: true
+    mecanismo_evidencia_ok: not-applicable
+    anti_redundancia_intra_celula: true
+    anti_redundancia_global: true
+    placement_compatibility: compatible
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id003
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+- id_provisorio: d
+  formato_compativel:
+  - F121
+  text_lock:
+    headline: UM HABITO MUDA TUDO AOS 60.
+    sub_headline: Não é caminhada. Não é vitamina genérica. É outra coisa.
+    cta_button: Me conta
+  rastreabilidade:
+    vocabulario_in:
+    - disposição
+    quotes_inspiradoras: &id004
+    - Q06
+    template_usado: AIDA-curiosity-gap-v4
+    racional: Q06 reforça hábito doméstico; abre curiosity gap em torno de 'disposição'
+      (vocab) sem revelar a resposta na peça.
+  self_validation:
+    length_ok: true
+    pt_br_ok: true
+    no_proibidos: true
+    vocabulary_present: true
+    regex_match: true
+    sofisticacao_compativel: true
+    tone_match: true
+    mecanismo_evidencia_ok: not-applicable
+    anti_redundancia_intra_celula: true
+    anti_redundancia_global: true
+    placement_compatibility: compatible
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id004
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+- id_provisorio: e
+  formato_compativel:
+  - F121
+  text_lock:
+    headline: ESQUECIMENTO NAO E SO IDADE.
+    sub_headline: Tem causa silenciosa. E tem ômega-3 puro pra sustentar.
+    cta_button: Quero entender
+  rastreabilidade:
+    vocabulario_in:
+    - esquecimento
+    - puro
+    quotes_inspiradoras: &id005
+    - Q04
+    template_usado: AIDA-curiosity-gap-v5
+    racional: Q04 (idoso enganado por programas religiosos) sustenta tom contrarian
+      leve; headline ancora em 'esquecimento' (vocab) e CTA é convite, não ordem.
+  self_validation:
+    length_ok: true
+    pt_br_ok: true
+    no_proibidos: true
+    vocabulary_present: true
+    regex_match: true
+    sofisticacao_compativel: true
+    tone_match: true
+    mecanismo_evidencia_ok: not-applicable
+    anti_redundancia_intra_celula: true
+    anti_redundancia_global: true
+    placement_compatibility: compatible
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id005
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+diagnostico:
+  quotes_consumidas:
+  - Q04
+  - Q05
+  - Q06
+  vocabulario_consumido:
+  - coração
+  - disposição
+  - esquecimento
+  - inflamação
+  - pureza
+  - puro
+  - rigidez
+  objecoes_atacadas: []
+  mecanismo_evidencia_consumida: []
+  tempo_gerar_segundos: 30
+  tentativas_internas: 1

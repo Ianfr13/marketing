@@ -1,0 +1,77 @@
+cell_processada:
+  formato: F121
+  hook: curiosity-gap
+  copy_id: COPY_021
+  funnel_stage: tofu
+  placements_alvo:
+    - ig_feed
+    - ig_stories
+    - ig_reels
+    - fb_feed
+design:
+  color_lock:
+    fundo: "#FFFFFF"
+    texto_principal: "#1E3A8A"
+    cta_bg: "#1E3A8A"
+    cta_text: "#FFFFFF"
+    acento_secundario: "#F59E0B"
+    headline_destaque: "#F59E0B"
+  typography:
+    headline:
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.14
+    sub_headline:
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button:
+      role: primaria
+      weight: bold
+      case: title
+      size_relative: 0.045
+  visual_anchors:
+    - "halo laranja suave irradiando atras do produto centralizado, sugerindo segredo revelado"
+    - "espaco de leitura amplo a esquerda para a pergunta da headline respirar"
+    - "sombra macia 45 graus abaixo do produto, sem dramatizar"
+  contrast_check:
+    headline_vs_fundo: 10.09
+    sub_headline_vs_fundo: 10.09
+    cta_text_vs_cta_bg: 10.09
+    todos_passam: true
+    nivel: AAA
+  rastreabilidade:
+    paleta_origem: "produto.paleta.secundaria (#FFFFFF dominante) + primaria (#1E3A8A texto e CTA) + secundaria (#F59E0B halo)"
+    tom_aplicado: premium-cientifico
+    hook_origem: "curiosity-gap (COPY_021) — halo laranja sutil cria a 'pergunta visual' sem entregar a resposta, espaco de leitura alimenta a curiosidade"
+    racional: |
+      Curiosity-gap pede composicao com espaco de leitura e halo sugerindo segredo. Inverter o
+      modo dominante para fundo branco (paleta secundaria) cria respiro premium e diferencia
+      desta celula das outras 4 da campanha (anti-redundancia). Texto azul Douravita sobre
+      branco atinge AAA (10.09); halo laranja vitalidade so aparece como ressonancia visual atras
+      do produto, nao como cor de acao. CTA azul profundo com texto branco fecha em AAA.
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: true
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: true
+    placement_specific_warnings: []
+    suspicious_input: false
+  confianca: high
+diagnostico:
+  paleta_consumida:
+    - "#FFFFFF"
+    - "#1E3A8A"
+    - "#F59E0B"
+  tempo_gerar_segundos: 180
+  tentativas_internas: 1
+  contraste_minimo: "10.09 (todos os pares)"

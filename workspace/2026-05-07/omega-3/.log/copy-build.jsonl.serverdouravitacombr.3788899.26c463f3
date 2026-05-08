@@ -1,0 +1,1 @@
+{"ts": "2026-05-07T21:02:04.168Z", "seq": 34, "phase": "copy_build", "event": "campaign_discrepancy_summary", "trace_id": "omega-3-2026-05-07T20:02:02.949Z-validar-copy", "n_issues": 0, "n_fail": 0, "n_warn": 0, "n_info": 0, "cells_failed": []}

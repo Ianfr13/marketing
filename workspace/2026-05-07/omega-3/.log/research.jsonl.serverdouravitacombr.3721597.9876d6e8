@@ -1,0 +1,3 @@
+{"ts": "2026-05-07T20:02:37.126Z", "seq": 1, "phase": "research", "event": "dataset_pull_started", "trace_id": "omega-3-2026-05-07T20:02:02.949Z-research", "canal": "reclame_aqui", "dataset_id": "jfLbrtaI7yz89yV1Z"}
+{"ts": "2026-05-07T20:02:37.576Z", "seq": 2, "phase": "research", "event": "pii_stripped", "trace_id": "omega-3-2026-05-07T20:02:02.949Z-research", "canal": "reclame_aqui", "removed": 0, "kept": 3}
+{"ts": "2026-05-07T20:02:37.593Z", "seq": 4, "phase": "research", "event": "dataset_pull_completed", "trace_id": "omega-3-2026-05-07T20:02:02.949Z-research", "canal": "reclame_aqui", "n_kept": 3, "n_brutos": 3, "removed": 0, "cost_usd": "0.1500"}

@@ -1,0 +1,203 @@
+cell_processada:
+  persona: p1-cardiovascular
+  hook: us-vs-them
+  framework: aida
+  formato_familia: f121
+  funnel_stage: tofu
+  placement: ig-stories
+  formatos_alvo:
+  - F121
+  quantidade_solicitada: 5
+candidates:
+- id_provisorio: a
+  formato_compativel:
+  - F121
+  text_lock:
+    headline: PURO X IMPORTADO INFLADO.
+    sub_headline: Mesma molécula, metade do preço, sem aduana.
+    cta_button: Ver comparação
+  rastreabilidade:
+    vocabulario_in:
+    - puro
+    quotes_inspiradoras: &id001
+    - Q04
+    template_usado: AIDA-us-vs-them-v1
+    racional: Q04 ataca preços inflados de suplementos; us-vs-them sem nomear marca,
+      ancorado em 'puro' (vocab) e categoria 'importado'.
+  self_validation:
+    length_ok: true
+    pt_br_ok: true
+    no_proibidos: true
+    vocabulary_present: true
+    regex_match: true
+    sofisticacao_compativel: true
+    tone_match: true
+    mecanismo_evidencia_ok: not-applicable
+    anti_redundancia_intra_celula: true
+    anti_redundancia_global: true
+    placement_compatibility: compatible
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id001
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+- id_provisorio: b
+  formato_compativel:
+  - F121
+  text_lock:
+    headline: CAPSULA GIGANTE X PEQUENA.
+    sub_headline: Quem engole bem, mantém a rotina. A nossa é menor por design.
+    cta_button: Ver tamanho
+  rastreabilidade:
+    vocabulario_in:
+    - puro
+    quotes_inspiradoras: &id002
+    - Q05
+    template_usado: AIDA-us-vs-them-v2
+    racional: Q05 menciona rotina diária e despesa; barreira 'tamanho da cápsula'
+      do vocab.barreiras vira ângulo us-vs-them sem citar marca.
+  self_validation:
+    length_ok: true
+    pt_br_ok: true
+    no_proibidos: true
+    vocabulary_present: true
+    regex_match: true
+    sofisticacao_compativel: true
+    tone_match: true
+    mecanismo_evidencia_ok: not-applicable
+    anti_redundancia_intra_celula: true
+    anti_redundancia_global: true
+    placement_compatibility: compatible
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id002
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+- id_provisorio: c
+  formato_compativel:
+  - F121
+  text_lock:
+    headline: OMEGA DE TV X OMEGA TESTADO.
+    sub_headline: Programa religioso vende caro. Pureza certificada custa menos.
+    cta_button: Quero ver laudo
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    quotes_inspiradoras: &id003
+    - Q04
+    template_usado: AIDA-us-vs-them-v3
+    racional: Q04 critica frontalmente programas religiosos vendendo suplemento caro
+      a idosos; us-vs-them ancora em 'pureza' (vocab) e categoria, nunca marca.
+  self_validation:
+    length_ok: true
+    pt_br_ok: true
+    no_proibidos: true
+    vocabulary_present: true
+    regex_match: true
+    sofisticacao_compativel: true
+    tone_match: true
+    mecanismo_evidencia_ok: not-applicable
+    anti_redundancia_intra_celula: true
+    anti_redundancia_global: true
+    placement_compatibility: compatible
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id003
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+- id_provisorio: d
+  formato_compativel:
+  - F121
+  text_lock:
+    headline: FARMACIA X DIRETO DA FONTE.
+    sub_headline: Marca branca da prateleira ou ômega-3 puro com laudo? Você decide.
+    cta_button: Comparar
+  rastreabilidade:
+    vocabulario_in:
+    - puro
+    quotes_inspiradoras: &id004
+    - Q06
+    template_usado: AIDA-us-vs-them-v4
+    racional: Q06 indica uso doméstico e busca por bom custo; us-vs-them entre canal
+      (farmácia X direto) ancorado em 'puro' (vocab).
+  self_validation:
+    length_ok: true
+    pt_br_ok: true
+    no_proibidos: true
+    vocabulary_present: true
+    regex_match: true
+    sofisticacao_compativel: true
+    tone_match: true
+    mecanismo_evidencia_ok: not-applicable
+    anti_redundancia_intra_celula: true
+    anti_redundancia_global: true
+    placement_compatibility: compatible
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id004
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+- id_provisorio: e
+  formato_compativel:
+  - F121
+  text_lock:
+    headline: CELEBRIDADE NA TV X LAUDO NO FRASCO.
+    sub_headline: Quem aparece em comercial não mostra o teste. Aqui mostra.
+    cta_button: Ver laudo
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    quotes_inspiradoras: &id005
+    - Q04
+    template_usado: AIDA-us-vs-them-v5
+    racional: Q04 ataca anúncio de suplemento na TV; us-vs-them entre celebridade
+      e evidência documental, ancorado em 'pureza' (vocab) sem nomear concorrente.
+  self_validation:
+    length_ok: true
+    pt_br_ok: true
+    no_proibidos: true
+    vocabulary_present: true
+    regex_match: true
+    sofisticacao_compativel: true
+    tone_match: true
+    mecanismo_evidencia_ok: not-applicable
+    anti_redundancia_intra_celula: true
+    anti_redundancia_global: true
+    placement_compatibility: compatible
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id005
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+diagnostico:
+  quotes_consumidas:
+  - Q04
+  - Q05
+  - Q06
+  vocabulario_consumido:
+  - pureza
+  - puro
+  objecoes_atacadas: []
+  mecanismo_evidencia_consumida: []
+  tempo_gerar_segundos: 30
+  tentativas_internas: 1

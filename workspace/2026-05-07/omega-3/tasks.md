@@ -1,0 +1,60 @@
+- [ ] build-prompt:CRT_before_after_fb_feed
+- [x] generate:CRT_before_after_fb_feed
+- [ ] validate:CRT_before_after_fb_feed
+- [ ] build-prompt:CRT_before_after_ig_feed
+- [x] generate:CRT_before_after_ig_feed
+- [ ] validate:CRT_before_after_ig_feed
+- [ ] build-prompt:CRT_before_after_ig_reels
+- [x] generate:CRT_before_after_ig_reels
+- [ ] validate:CRT_before_after_ig_reels
+- [ ] build-prompt:CRT_before_after_ig_stories
+- [x] generate:CRT_before_after_ig_stories
+- [ ] validate:CRT_before_after_ig_stories
+- [ ] build-prompt:CRT_curiosity_gap_fb_feed
+- [x] generate:CRT_curiosity_gap_fb_feed
+- [ ] validate:CRT_curiosity_gap_fb_feed
+- [ ] build-prompt:CRT_curiosity_gap_ig_feed
+- [x] generate:CRT_curiosity_gap_ig_feed
+- [ ] validate:CRT_curiosity_gap_ig_feed
+- [ ] build-prompt:CRT_curiosity_gap_ig_reels
+- [x] generate:CRT_curiosity_gap_ig_reels
+- [ ] validate:CRT_curiosity_gap_ig_reels
+- [ ] build-prompt:CRT_curiosity_gap_ig_stories
+- [x] generate:CRT_curiosity_gap_ig_stories
+- [ ] validate:CRT_curiosity_gap_ig_stories
+- [ ] build-prompt:CRT_pas_fb_feed
+- [x] generate:CRT_pas_fb_feed
+- [ ] validate:CRT_pas_fb_feed
+- [ ] build-prompt:CRT_pas_ig_feed
+- [x] generate:CRT_pas_ig_feed
+- [ ] validate:CRT_pas_ig_feed
+- [ ] build-prompt:CRT_pas_ig_reels
+- [x] generate:CRT_pas_ig_reels
+- [ ] validate:CRT_pas_ig_reels
+- [ ] build-prompt:CRT_pas_ig_stories
+- [x] generate:CRT_pas_ig_stories
+- [ ] validate:CRT_pas_ig_stories
+- [ ] build-prompt:CRT_social_proof_fb_feed
+- [x] generate:CRT_social_proof_fb_feed
+- [ ] validate:CRT_social_proof_fb_feed
+- [ ] build-prompt:CRT_social_proof_ig_feed
+- [x] generate:CRT_social_proof_ig_feed
+- [ ] validate:CRT_social_proof_ig_feed
+- [ ] build-prompt:CRT_social_proof_ig_reels
+- [x] generate:CRT_social_proof_ig_reels
+- [ ] validate:CRT_social_proof_ig_reels
+- [ ] build-prompt:CRT_social_proof_ig_stories
+- [x] generate:CRT_social_proof_ig_stories
+- [ ] validate:CRT_social_proof_ig_stories
+- [ ] build-prompt:CRT_us_vs_them_fb_feed
+- [x] generate:CRT_us_vs_them_fb_feed
+- [ ] validate:CRT_us_vs_them_fb_feed
+- [ ] build-prompt:CRT_us_vs_them_ig_feed
+- [x] generate:CRT_us_vs_them_ig_feed
+- [ ] validate:CRT_us_vs_them_ig_feed
+- [ ] build-prompt:CRT_us_vs_them_ig_reels
+- [x] generate:CRT_us_vs_them_ig_reels
+- [ ] validate:CRT_us_vs_them_ig_reels
+- [ ] build-prompt:CRT_us_vs_them_ig_stories
+- [x] generate:CRT_us_vs_them_ig_stories
+- [ ] validate:CRT_us_vs_them_ig_stories

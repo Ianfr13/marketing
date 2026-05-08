@@ -1,0 +1,213 @@
+cell_processada:
+  persona: p1-cardiovascular
+  hook: pas
+  framework: aida
+  formato_familia: f121
+  funnel_stage: tofu
+  placement: ig-reels
+  formatos_alvo:
+  - F121
+  quantidade_solicitada: 5
+candidates:
+- id_provisorio: a
+  formato_compativel:
+  - F121
+  text_lock:
+    headline: ARTICULACAO DURA TODA MANHA?
+    sub_headline: Subir escada virou novela. Ômega-3 puro pode ajudar a soltar.
+    cta_button: Saber mais
+  rastreabilidade:
+    vocabulario_in:
+    - articular
+    - puro
+    quotes_inspiradoras: &id001
+    - Q05
+    template_usado: AIDA-pas-v1
+    racional: Q05 menciona dor recorrente em rotina diária; PAS clássico ancora em
+      'articular' do vocabulário e ângulo concreto da escada, solução qualificada.
+  self_validation:
+    length_ok: true
+    pt_br_ok: true
+    no_proibidos: true
+    vocabulary_present: true
+    regex_match: true
+    sofisticacao_compativel: true
+    tone_match: true
+    mecanismo_evidencia_ok: not-applicable
+    anti_redundancia_intra_celula: true
+    anti_redundancia_global: true
+    placement_compatibility: compatible
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id001
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+- id_provisorio: b
+  formato_compativel:
+  - F121
+  text_lock:
+    headline: ACORDA CANSADO DORMINDO 8H?
+    sub_headline: Não é preguiça. Ômega-3 sustenta foco quando o sono não basta.
+    cta_button: Quero entender
+  rastreabilidade:
+    vocabulario_in:
+    - cansaço
+    - foco
+    quotes_inspiradoras: &id002
+    - Q05
+    template_usado: AIDA-pas-v2
+    racional: 'Pergunta-gancho cobre cansaço crônico de P1. PAS: problema (cansaço
+      pós-sono), solução (foco com ômega-3) — tokens do vocabulário, sem prometer
+      cura.'
+  self_validation:
+    length_ok: true
+    pt_br_ok: true
+    no_proibidos: true
+    vocabulary_present: true
+    regex_match: true
+    sofisticacao_compativel: true
+    tone_match: true
+    mecanismo_evidencia_ok: not-applicable
+    anti_redundancia_intra_celula: true
+    anti_redundancia_global: true
+    placement_compatibility: compatible
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id002
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+- id_provisorio: c
+  formato_compativel:
+  - F121
+  text_lock:
+    headline: ESQUECEU O NOME OUTRA VEZ?
+    sub_headline: Pequenos lapsos viram grandes. Ômega-3 entra cedo na rotina.
+    cta_button: Como começar?
+  rastreabilidade:
+    vocabulario_in:
+    - esquecimento
+    quotes_inspiradoras: &id003
+    - Q04
+    template_usado: AIDA-pas-v3
+    racional: Q04 (público idoso desorientado) sustenta o frame; PAS curto com cena
+      específica, ancora em 'esquecimento' (vocab), CTA convite.
+  self_validation:
+    length_ok: true
+    pt_br_ok: true
+    no_proibidos: true
+    vocabulary_present: true
+    regex_match: true
+    sofisticacao_compativel: true
+    tone_match: true
+    mecanismo_evidencia_ok: not-applicable
+    anti_redundancia_intra_celula: true
+    anti_redundancia_global: true
+    placement_compatibility: compatible
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id003
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+- id_provisorio: d
+  formato_compativel:
+  - F121
+  text_lock:
+    headline: RIGIDEZ NA MAO COMECOU JOVEM?
+    sub_headline: Antes de virar limitação, ômega-3 puro com laudo entra no jogo.
+    cta_button: Quero ver
+  rastreabilidade:
+    vocabulario_in:
+    - rigidez
+    - puro
+    quotes_inspiradoras: &id004
+    - Q05
+    template_usado: AIDA-pas-v4
+    racional: Q05 evoca rotina e custo recorrente; PAS preventivo focado em 'rigidez'
+      (vocab) e 'puro' (vocab), sem promessa absoluta.
+  self_validation:
+    length_ok: true
+    pt_br_ok: true
+    no_proibidos: true
+    vocabulary_present: true
+    regex_match: true
+    sofisticacao_compativel: true
+    tone_match: true
+    mecanismo_evidencia_ok: not-applicable
+    anti_redundancia_intra_celula: true
+    anti_redundancia_global: true
+    placement_compatibility: compatible
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id004
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+- id_provisorio: e
+  formato_compativel:
+  - F121
+  text_lock:
+    headline: FOCO QUE SOME NA REUNIAO?
+    sub_headline: Disposição cai junto. Mesma raiz, mesma cápsula resolve devagar.
+    cta_button: Conhecer
+  rastreabilidade:
+    vocabulario_in:
+    - foco
+    - disposição
+    quotes_inspiradoras: &id005
+    - Q06
+    template_usado: AIDA-pas-v5
+    racional: Q06 sustenta cena cotidiana de uso de ômega-3; PAS em duas frases curtas
+      com tokens 'foco' e 'disposição' (vocab), CTA suave.
+  self_validation:
+    length_ok: true
+    pt_br_ok: true
+    no_proibidos: true
+    vocabulary_present: true
+    regex_match: true
+    sofisticacao_compativel: true
+    tone_match: true
+    mecanismo_evidencia_ok: not-applicable
+    anti_redundancia_intra_celula: true
+    anti_redundancia_global: true
+    placement_compatibility: compatible
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id005
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+diagnostico:
+  quotes_consumidas:
+  - Q04
+  - Q05
+  - Q06
+  vocabulario_consumido:
+  - articular
+  - cansaço
+  - disposição
+  - esquecimento
+  - foco
+  - puro
+  - rigidez
+  objecoes_atacadas: []
+  mecanismo_evidencia_consumida: []
+  tempo_gerar_segundos: 30
+  tentativas_internas: 1

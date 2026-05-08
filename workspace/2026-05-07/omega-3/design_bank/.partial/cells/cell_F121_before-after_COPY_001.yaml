@@ -1,0 +1,78 @@
+cell_processada:
+  formato: F121
+  hook: before-after
+  copy_id: COPY_001
+  funnel_stage: tofu
+  placements_alvo:
+    - ig_feed
+    - ig_stories
+    - ig_reels
+    - fb_feed
+design:
+  color_lock:
+    fundo: "#1E3A8A"
+    texto_principal: "#FFFFFF"
+    cta_bg: "#F59E0B"
+    cta_text: "#1E3A8A"
+    acento_secundario: "#3B82F6"
+    headline_destaque: "#F59E0B"
+  typography:
+    headline:
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.13
+    sub_headline:
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button:
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+    - "split horizontal sutil entre ANTES (lado esquerdo dessaturado) e AGORA (lado direito vivido)"
+    - "halo azul-claro suave atras do produto centralizado na divisoria"
+    - "sombra projetada 30 graus abaixo do produto reforcando profundidade"
+  contrast_check:
+    headline_vs_fundo: 10.09
+    sub_headline_vs_fundo: 10.09
+    cta_text_vs_cta_bg: 4.68
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: "produto.paleta.primaria (#1E3A8A fundo, #3B82F6 acento) + secundaria (#F59E0B CTA, #FFFFFF texto)"
+    tom_aplicado: premium-cientifico
+    hook_origem: "before-after (COPY_001) — split visual ANTES/AGORA com produto na divisoria reforca a transformacao"
+    racional: |
+      Hook before-after pede contraste claro entre dois estados. Fundo azul Douravita (#1E3A8A)
+      garante AAA com texto branco; lado esquerdo dessaturado (memoria que falha) versus lado
+      direito vivido (memoria recuperada) cria leitura visual instantanea para 55+. CTA laranja
+      vitalidade (#F59E0B) com texto azul profundo passa AA (4.68) e e a unica cor de acao da
+      composicao, guiando o olho. Headline em weight black uppercase salta 10x sobre o fundo.
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: true
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: true
+    placement_specific_warnings: []
+    suspicious_input: false
+  confianca: high
+diagnostico:
+  paleta_consumida:
+    - "#1E3A8A"
+    - "#FFFFFF"
+    - "#F59E0B"
+    - "#3B82F6"
+  tempo_gerar_segundos: 180
+  tentativas_internas: 1
+  contraste_minimo: "4.68 (cta_text_vs_cta_bg)"

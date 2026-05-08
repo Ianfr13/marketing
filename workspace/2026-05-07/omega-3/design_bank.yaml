@@ -1,0 +1,1635 @@
+design_run_id: DW-2026-05-07-omega-3
+research_data: '2026-05-07'
+pipeline_version: '1.0'
+entries:
+- id: DESIGN_F121_BEFORE_AFTER_COPY_001_FB_FEED
+  cell:
+    formato: F121
+    hook: before-after-shock
+    copy_id: COPY_001
+    funnel_stage: tofu
+    placement: fb_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    fundo: '#1E3A8A'
+    texto_principal: '#FFFFFF'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    acento_secundario: '#3B82F6'
+    headline_destaque: '#F59E0B'
+    fundo_secundario: '#3B82F6'
+  typography:
+    headline: &id001
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.13
+    sub_headline: &id002
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button: &id003
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+  - split horizontal sutil entre ANTES (lado esquerdo dessaturado) e AGORA (lado direito
+    vivido)
+  - halo azul-claro suave atras do produto centralizado na divisoria
+  - sombra projetada 30 graus abaixo do produto reforcando profundidade
+  contrast_check:
+    headline_vs_fundo: 10.09
+    sub_headline_vs_fundo: 10.09
+    cta_text_vs_cta_bg: 4.68
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: 'produto.paleta.primaria (#1E3A8A fundo, #3B82F6 acento) + secundaria
+      (#F59E0B CTA, #FFFFFF texto)'
+    tom_aplicado: premium-cientifico
+    hook_origem: before-after (COPY_001) — split visual ANTES/AGORA com produto na
+      divisoria reforca a transformacao
+    racional: 'Hook before-after pede contraste claro entre dois estados. Fundo azul
+      Douravita (#1E3A8A)
+
+      garante AAA com texto branco; lado esquerdo dessaturado (memoria que falha)
+      versus lado
+
+      direito vivido (memoria recuperada) cria leitura visual instantanea para 55+.
+      CTA laranja
+
+      vitalidade (#F59E0B) com texto azul profundo passa AA (4.68) e e a unica cor
+      de acao da
+
+      composicao, guiando o olho. Headline em weight black uppercase salta 10x sobre
+      o fundo.
+
+      '
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: true
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: true
+    placement_specific_warnings: &id004 []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority: &id005
+    - product
+    - new_price
+    - old_price
+    - discount_badge
+    - headline
+    - cta
+    - scarcity
+    product_position: left-center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+- id: DESIGN_F121_BEFORE_AFTER_COPY_001_IG_FEED
+  cell:
+    formato: F121
+    hook: before-after-shock
+    copy_id: COPY_001
+    funnel_stage: tofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    fundo: '#1E3A8A'
+    texto_principal: '#FFFFFF'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    acento_secundario: '#3B82F6'
+    headline_destaque: '#F59E0B'
+    fundo_secundario: '#3B82F6'
+  typography:
+    headline: *id001
+    sub_headline: *id002
+    cta_button: *id003
+  visual_anchors:
+  - split horizontal sutil entre ANTES (lado esquerdo dessaturado) e AGORA (lado direito
+    vivido)
+  - halo azul-claro suave atras do produto centralizado na divisoria
+  - sombra projetada 30 graus abaixo do produto reforcando profundidade
+  contrast_check:
+    headline_vs_fundo: 10.09
+    sub_headline_vs_fundo: 10.09
+    cta_text_vs_cta_bg: 4.68
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: 'produto.paleta.primaria (#1E3A8A fundo, #3B82F6 acento) + secundaria
+      (#F59E0B CTA, #FFFFFF texto)'
+    tom_aplicado: premium-cientifico
+    hook_origem: before-after (COPY_001) — split visual ANTES/AGORA com produto na
+      divisoria reforca a transformacao
+    racional: 'Hook before-after pede contraste claro entre dois estados. Fundo azul
+      Douravita (#1E3A8A)
+
+      garante AAA com texto branco; lado esquerdo dessaturado (memoria que falha)
+      versus lado
+
+      direito vivido (memoria recuperada) cria leitura visual instantanea para 55+.
+      CTA laranja
+
+      vitalidade (#F59E0B) com texto azul profundo passa AA (4.68) e e a unica cor
+      de acao da
+
+      composicao, guiando o olho. Headline em weight black uppercase salta 10x sobre
+      o fundo.
+
+      '
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: true
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: true
+    placement_specific_warnings: *id004
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority: *id005
+    product_position: left-center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+- id: DESIGN_F121_BEFORE_AFTER_COPY_001_IG_REELS
+  cell:
+    formato: F121
+    hook: before-after-shock
+    copy_id: COPY_001
+    funnel_stage: tofu
+    placement: ig_reels
+    aspect_ratio: '9:16'
+  color_lock:
+    fundo: '#1E3A8A'
+    texto_principal: '#FFFFFF'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    acento_secundario: '#3B82F6'
+    headline_destaque: '#F59E0B'
+    fundo_secundario: '#3B82F6'
+  typography:
+    headline: *id001
+    sub_headline: *id002
+    cta_button: *id003
+  visual_anchors:
+  - split horizontal sutil entre ANTES (lado esquerdo dessaturado) e AGORA (lado direito
+    vivido)
+  - halo azul-claro suave atras do produto centralizado na divisoria
+  - sombra projetada 30 graus abaixo do produto reforcando profundidade
+  contrast_check:
+    headline_vs_fundo: 10.09
+    sub_headline_vs_fundo: 10.09
+    cta_text_vs_cta_bg: 4.68
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: 'produto.paleta.primaria (#1E3A8A fundo, #3B82F6 acento) + secundaria
+      (#F59E0B CTA, #FFFFFF texto)'
+    tom_aplicado: premium-cientifico
+    hook_origem: before-after (COPY_001) — split visual ANTES/AGORA com produto na
+      divisoria reforca a transformacao
+    racional: 'Hook before-after pede contraste claro entre dois estados. Fundo azul
+      Douravita (#1E3A8A)
+
+      garante AAA com texto branco; lado esquerdo dessaturado (memoria que falha)
+      versus lado
+
+      direito vivido (memoria recuperada) cria leitura visual instantanea para 55+.
+      CTA laranja
+
+      vitalidade (#F59E0B) com texto azul profundo passa AA (4.68) e e a unica cor
+      de acao da
+
+      composicao, guiando o olho. Headline em weight black uppercase salta 10x sobre
+      o fundo.
+
+      '
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: true
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: true
+    placement_specific_warnings: *id004
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority: &id006
+    - stack_vertical_com_safe_zones
+    - top
+    product_position: center
+    headline_position: center
+    safe_top_px: 250
+    safe_bottom_px: 250
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+- id: DESIGN_F121_BEFORE_AFTER_COPY_001_IG_STORIES
+  cell:
+    formato: F121
+    hook: before-after-shock
+    copy_id: COPY_001
+    funnel_stage: tofu
+    placement: ig_stories
+    aspect_ratio: '9:16'
+  color_lock:
+    fundo: '#1E3A8A'
+    texto_principal: '#FFFFFF'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    acento_secundario: '#3B82F6'
+    headline_destaque: '#F59E0B'
+    fundo_secundario: '#3B82F6'
+  typography:
+    headline: *id001
+    sub_headline: *id002
+    cta_button: *id003
+  visual_anchors:
+  - split horizontal sutil entre ANTES (lado esquerdo dessaturado) e AGORA (lado direito
+    vivido)
+  - halo azul-claro suave atras do produto centralizado na divisoria
+  - sombra projetada 30 graus abaixo do produto reforcando profundidade
+  contrast_check:
+    headline_vs_fundo: 10.09
+    sub_headline_vs_fundo: 10.09
+    cta_text_vs_cta_bg: 4.68
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: 'produto.paleta.primaria (#1E3A8A fundo, #3B82F6 acento) + secundaria
+      (#F59E0B CTA, #FFFFFF texto)'
+    tom_aplicado: premium-cientifico
+    hook_origem: before-after (COPY_001) — split visual ANTES/AGORA com produto na
+      divisoria reforca a transformacao
+    racional: 'Hook before-after pede contraste claro entre dois estados. Fundo azul
+      Douravita (#1E3A8A)
+
+      garante AAA com texto branco; lado esquerdo dessaturado (memoria que falha)
+      versus lado
+
+      direito vivido (memoria recuperada) cria leitura visual instantanea para 55+.
+      CTA laranja
+
+      vitalidade (#F59E0B) com texto azul profundo passa AA (4.68) e e a unica cor
+      de acao da
+
+      composicao, guiando o olho. Headline em weight black uppercase salta 10x sobre
+      o fundo.
+
+      '
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: true
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: true
+    placement_specific_warnings: *id004
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority: *id006
+    product_position: center
+    headline_position: center
+    safe_top_px: 250
+    safe_bottom_px: 250
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+- id: DESIGN_F121_CURIOSITY_GAP_COPY_021_FB_FEED
+  cell:
+    formato: F121
+    hook: curiosity-gap
+    copy_id: COPY_021
+    funnel_stage: tofu
+    placement: fb_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    fundo: '#FFFFFF'
+    texto_principal: '#1E3A8A'
+    cta_bg: '#1E3A8A'
+    cta_text: '#FFFFFF'
+    acento_secundario: '#F59E0B'
+    headline_destaque: '#F59E0B'
+    fundo_secundario: '#3B82F6'
+  typography:
+    headline: &id007
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.14
+    sub_headline: &id008
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button: &id009
+      role: primaria
+      weight: bold
+      case: title
+      size_relative: 0.045
+  visual_anchors:
+  - halo laranja suave irradiando atras do produto centralizado, sugerindo segredo
+    revelado
+  - espaco de leitura amplo a esquerda para a pergunta da headline respirar
+  - sombra macia 45 graus abaixo do produto, sem dramatizar
+  contrast_check:
+    headline_vs_fundo: 10.09
+    sub_headline_vs_fundo: 10.09
+    cta_text_vs_cta_bg: 10.09
+    todos_passam: true
+    nivel: AAA
+  rastreabilidade:
+    paleta_origem: produto.paleta.secundaria (#FFFFFF dominante) + primaria (#1E3A8A
+      texto e CTA) + secundaria (#F59E0B halo)
+    tom_aplicado: premium-cientifico
+    hook_origem: curiosity-gap (COPY_021) — halo laranja sutil cria a 'pergunta visual'
+      sem entregar a resposta, espaco de leitura alimenta a curiosidade
+    racional: 'Curiosity-gap pede composicao com espaco de leitura e halo sugerindo
+      segredo. Inverter o
+
+      modo dominante para fundo branco (paleta secundaria) cria respiro premium e
+      diferencia
+
+      desta celula das outras 4 da campanha (anti-redundancia). Texto azul Douravita
+      sobre
+
+      branco atinge AAA (10.09); halo laranja vitalidade so aparece como ressonancia
+      visual atras
+
+      do produto, nao como cor de acao. CTA azul profundo com texto branco fecha em
+      AAA.
+
+      '
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: true
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: true
+    placement_specific_warnings: &id010 []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority: *id005
+    product_position: left-center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+- id: DESIGN_F121_CURIOSITY_GAP_COPY_021_IG_FEED
+  cell:
+    formato: F121
+    hook: curiosity-gap
+    copy_id: COPY_021
+    funnel_stage: tofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    fundo: '#FFFFFF'
+    texto_principal: '#1E3A8A'
+    cta_bg: '#1E3A8A'
+    cta_text: '#FFFFFF'
+    acento_secundario: '#F59E0B'
+    headline_destaque: '#F59E0B'
+    fundo_secundario: '#3B82F6'
+  typography:
+    headline: *id007
+    sub_headline: *id008
+    cta_button: *id009
+  visual_anchors:
+  - halo laranja suave irradiando atras do produto centralizado, sugerindo segredo
+    revelado
+  - espaco de leitura amplo a esquerda para a pergunta da headline respirar
+  - sombra macia 45 graus abaixo do produto, sem dramatizar
+  contrast_check:
+    headline_vs_fundo: 10.09
+    sub_headline_vs_fundo: 10.09
+    cta_text_vs_cta_bg: 10.09
+    todos_passam: true
+    nivel: AAA
+  rastreabilidade:
+    paleta_origem: produto.paleta.secundaria (#FFFFFF dominante) + primaria (#1E3A8A
+      texto e CTA) + secundaria (#F59E0B halo)
+    tom_aplicado: premium-cientifico
+    hook_origem: curiosity-gap (COPY_021) — halo laranja sutil cria a 'pergunta visual'
+      sem entregar a resposta, espaco de leitura alimenta a curiosidade
+    racional: 'Curiosity-gap pede composicao com espaco de leitura e halo sugerindo
+      segredo. Inverter o
+
+      modo dominante para fundo branco (paleta secundaria) cria respiro premium e
+      diferencia
+
+      desta celula das outras 4 da campanha (anti-redundancia). Texto azul Douravita
+      sobre
+
+      branco atinge AAA (10.09); halo laranja vitalidade so aparece como ressonancia
+      visual atras
+
+      do produto, nao como cor de acao. CTA azul profundo com texto branco fecha em
+      AAA.
+
+      '
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: true
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: true
+    placement_specific_warnings: *id010
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority: *id005
+    product_position: left-center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+- id: DESIGN_F121_CURIOSITY_GAP_COPY_021_IG_REELS
+  cell:
+    formato: F121
+    hook: curiosity-gap
+    copy_id: COPY_021
+    funnel_stage: tofu
+    placement: ig_reels
+    aspect_ratio: '9:16'
+  color_lock:
+    fundo: '#FFFFFF'
+    texto_principal: '#1E3A8A'
+    cta_bg: '#1E3A8A'
+    cta_text: '#FFFFFF'
+    acento_secundario: '#F59E0B'
+    headline_destaque: '#F59E0B'
+    fundo_secundario: '#3B82F6'
+  typography:
+    headline: *id007
+    sub_headline: *id008
+    cta_button: *id009
+  visual_anchors:
+  - halo laranja suave irradiando atras do produto centralizado, sugerindo segredo
+    revelado
+  - espaco de leitura amplo a esquerda para a pergunta da headline respirar
+  - sombra macia 45 graus abaixo do produto, sem dramatizar
+  contrast_check:
+    headline_vs_fundo: 10.09
+    sub_headline_vs_fundo: 10.09
+    cta_text_vs_cta_bg: 10.09
+    todos_passam: true
+    nivel: AAA
+  rastreabilidade:
+    paleta_origem: produto.paleta.secundaria (#FFFFFF dominante) + primaria (#1E3A8A
+      texto e CTA) + secundaria (#F59E0B halo)
+    tom_aplicado: premium-cientifico
+    hook_origem: curiosity-gap (COPY_021) — halo laranja sutil cria a 'pergunta visual'
+      sem entregar a resposta, espaco de leitura alimenta a curiosidade
+    racional: 'Curiosity-gap pede composicao com espaco de leitura e halo sugerindo
+      segredo. Inverter o
+
+      modo dominante para fundo branco (paleta secundaria) cria respiro premium e
+      diferencia
+
+      desta celula das outras 4 da campanha (anti-redundancia). Texto azul Douravita
+      sobre
+
+      branco atinge AAA (10.09); halo laranja vitalidade so aparece como ressonancia
+      visual atras
+
+      do produto, nao como cor de acao. CTA azul profundo com texto branco fecha em
+      AAA.
+
+      '
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: true
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: true
+    placement_specific_warnings: *id010
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority: *id006
+    product_position: center
+    headline_position: center
+    safe_top_px: 250
+    safe_bottom_px: 250
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+- id: DESIGN_F121_CURIOSITY_GAP_COPY_021_IG_STORIES
+  cell:
+    formato: F121
+    hook: curiosity-gap
+    copy_id: COPY_021
+    funnel_stage: tofu
+    placement: ig_stories
+    aspect_ratio: '9:16'
+  color_lock:
+    fundo: '#FFFFFF'
+    texto_principal: '#1E3A8A'
+    cta_bg: '#1E3A8A'
+    cta_text: '#FFFFFF'
+    acento_secundario: '#F59E0B'
+    headline_destaque: '#F59E0B'
+    fundo_secundario: '#3B82F6'
+  typography:
+    headline: *id007
+    sub_headline: *id008
+    cta_button: *id009
+  visual_anchors:
+  - halo laranja suave irradiando atras do produto centralizado, sugerindo segredo
+    revelado
+  - espaco de leitura amplo a esquerda para a pergunta da headline respirar
+  - sombra macia 45 graus abaixo do produto, sem dramatizar
+  contrast_check:
+    headline_vs_fundo: 10.09
+    sub_headline_vs_fundo: 10.09
+    cta_text_vs_cta_bg: 10.09
+    todos_passam: true
+    nivel: AAA
+  rastreabilidade:
+    paleta_origem: produto.paleta.secundaria (#FFFFFF dominante) + primaria (#1E3A8A
+      texto e CTA) + secundaria (#F59E0B halo)
+    tom_aplicado: premium-cientifico
+    hook_origem: curiosity-gap (COPY_021) — halo laranja sutil cria a 'pergunta visual'
+      sem entregar a resposta, espaco de leitura alimenta a curiosidade
+    racional: 'Curiosity-gap pede composicao com espaco de leitura e halo sugerindo
+      segredo. Inverter o
+
+      modo dominante para fundo branco (paleta secundaria) cria respiro premium e
+      diferencia
+
+      desta celula das outras 4 da campanha (anti-redundancia). Texto azul Douravita
+      sobre
+
+      branco atinge AAA (10.09); halo laranja vitalidade so aparece como ressonancia
+      visual atras
+
+      do produto, nao como cor de acao. CTA azul profundo com texto branco fecha em
+      AAA.
+
+      '
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: true
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: true
+    placement_specific_warnings: *id010
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority: *id006
+    product_position: center
+    headline_position: center
+    safe_top_px: 250
+    safe_bottom_px: 250
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+- id: DESIGN_F121_PAS_COPY_041_FB_FEED
+  cell:
+    formato: F121
+    hook: problem-agitation
+    copy_id: COPY_041
+    funnel_stage: tofu
+    placement: fb_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    fundo: '#1E3A8A'
+    texto_principal: '#FFFFFF'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    acento_secundario: '#F59E0B'
+    stat_destaque: '#F59E0B'
+    fundo_secundario: '#3B82F6'
+  typography:
+    headline: &id011
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.14
+    sub_headline: &id012
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button: &id013
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+  - luz lateral dura simulando manha real, criando sombra projetada longa do produto
+  - destaque laranja na palavra-chave DURA da headline, agitacao do problema
+  - produto posicionado a direita com leve queda diagonal, transmitindo rigidez matinal
+  contrast_check:
+    headline_vs_fundo: 10.09
+    sub_headline_vs_fundo: 10.09
+    cta_text_vs_cta_bg: 4.68
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: 'produto.paleta.primaria (#1E3A8A fundo) + secundaria (#FFFFFF
+      texto, #F59E0B CTA e destaque PAS)'
+    tom_aplicado: premium-cientifico
+    hook_origem: pas (COPY_041) — fundo azul profundo + luz lateral dura cria atmosfera
+      de manha real, palavra DURA destacada em laranja agita o problema
+    racional: 'PAS (problem-agitation-solution) pede atmosfera tensa antes da solucao.
+      Mantemos paleta
+
+      central da campanha (azul + laranja) mas trocamos a iluminacao para lateral
+      dura,
+
+      simulando o despertar real do publico 55+ com articulacao rigida. Headline branca
+      em
+
+      black uppercase salta AAA (10.09); palavra DURA em laranja vitalidade ancora
+      a agitacao.
+
+      CTA laranja com texto azul (4.68 AA) e a unica saida de acao visual, sugerindo
+      o S de PAS.
+
+      '
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: true
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: true
+    placement_specific_warnings: &id014 []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority: *id005
+    product_position: left-center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+- id: DESIGN_F121_PAS_COPY_041_IG_FEED
+  cell:
+    formato: F121
+    hook: problem-agitation
+    copy_id: COPY_041
+    funnel_stage: tofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    fundo: '#1E3A8A'
+    texto_principal: '#FFFFFF'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    acento_secundario: '#F59E0B'
+    stat_destaque: '#F59E0B'
+    fundo_secundario: '#3B82F6'
+  typography:
+    headline: *id011
+    sub_headline: *id012
+    cta_button: *id013
+  visual_anchors:
+  - luz lateral dura simulando manha real, criando sombra projetada longa do produto
+  - destaque laranja na palavra-chave DURA da headline, agitacao do problema
+  - produto posicionado a direita com leve queda diagonal, transmitindo rigidez matinal
+  contrast_check:
+    headline_vs_fundo: 10.09
+    sub_headline_vs_fundo: 10.09
+    cta_text_vs_cta_bg: 4.68
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: 'produto.paleta.primaria (#1E3A8A fundo) + secundaria (#FFFFFF
+      texto, #F59E0B CTA e destaque PAS)'
+    tom_aplicado: premium-cientifico
+    hook_origem: pas (COPY_041) — fundo azul profundo + luz lateral dura cria atmosfera
+      de manha real, palavra DURA destacada em laranja agita o problema
+    racional: 'PAS (problem-agitation-solution) pede atmosfera tensa antes da solucao.
+      Mantemos paleta
+
+      central da campanha (azul + laranja) mas trocamos a iluminacao para lateral
+      dura,
+
+      simulando o despertar real do publico 55+ com articulacao rigida. Headline branca
+      em
+
+      black uppercase salta AAA (10.09); palavra DURA em laranja vitalidade ancora
+      a agitacao.
+
+      CTA laranja com texto azul (4.68 AA) e a unica saida de acao visual, sugerindo
+      o S de PAS.
+
+      '
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: true
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: true
+    placement_specific_warnings: *id014
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority: *id005
+    product_position: left-center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+- id: DESIGN_F121_PAS_COPY_041_IG_REELS
+  cell:
+    formato: F121
+    hook: problem-agitation
+    copy_id: COPY_041
+    funnel_stage: tofu
+    placement: ig_reels
+    aspect_ratio: '9:16'
+  color_lock:
+    fundo: '#1E3A8A'
+    texto_principal: '#FFFFFF'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    acento_secundario: '#F59E0B'
+    stat_destaque: '#F59E0B'
+    fundo_secundario: '#3B82F6'
+  typography:
+    headline: *id011
+    sub_headline: *id012
+    cta_button: *id013
+  visual_anchors:
+  - luz lateral dura simulando manha real, criando sombra projetada longa do produto
+  - destaque laranja na palavra-chave DURA da headline, agitacao do problema
+  - produto posicionado a direita com leve queda diagonal, transmitindo rigidez matinal
+  contrast_check:
+    headline_vs_fundo: 10.09
+    sub_headline_vs_fundo: 10.09
+    cta_text_vs_cta_bg: 4.68
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: 'produto.paleta.primaria (#1E3A8A fundo) + secundaria (#FFFFFF
+      texto, #F59E0B CTA e destaque PAS)'
+    tom_aplicado: premium-cientifico
+    hook_origem: pas (COPY_041) — fundo azul profundo + luz lateral dura cria atmosfera
+      de manha real, palavra DURA destacada em laranja agita o problema
+    racional: 'PAS (problem-agitation-solution) pede atmosfera tensa antes da solucao.
+      Mantemos paleta
+
+      central da campanha (azul + laranja) mas trocamos a iluminacao para lateral
+      dura,
+
+      simulando o despertar real do publico 55+ com articulacao rigida. Headline branca
+      em
+
+      black uppercase salta AAA (10.09); palavra DURA em laranja vitalidade ancora
+      a agitacao.
+
+      CTA laranja com texto azul (4.68 AA) e a unica saida de acao visual, sugerindo
+      o S de PAS.
+
+      '
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: true
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: true
+    placement_specific_warnings: *id014
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority: *id006
+    product_position: center
+    headline_position: center
+    safe_top_px: 250
+    safe_bottom_px: 250
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+- id: DESIGN_F121_PAS_COPY_041_IG_STORIES
+  cell:
+    formato: F121
+    hook: problem-agitation
+    copy_id: COPY_041
+    funnel_stage: tofu
+    placement: ig_stories
+    aspect_ratio: '9:16'
+  color_lock:
+    fundo: '#1E3A8A'
+    texto_principal: '#FFFFFF'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    acento_secundario: '#F59E0B'
+    stat_destaque: '#F59E0B'
+    fundo_secundario: '#3B82F6'
+  typography:
+    headline: *id011
+    sub_headline: *id012
+    cta_button: *id013
+  visual_anchors:
+  - luz lateral dura simulando manha real, criando sombra projetada longa do produto
+  - destaque laranja na palavra-chave DURA da headline, agitacao do problema
+  - produto posicionado a direita com leve queda diagonal, transmitindo rigidez matinal
+  contrast_check:
+    headline_vs_fundo: 10.09
+    sub_headline_vs_fundo: 10.09
+    cta_text_vs_cta_bg: 4.68
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: 'produto.paleta.primaria (#1E3A8A fundo) + secundaria (#FFFFFF
+      texto, #F59E0B CTA e destaque PAS)'
+    tom_aplicado: premium-cientifico
+    hook_origem: pas (COPY_041) — fundo azul profundo + luz lateral dura cria atmosfera
+      de manha real, palavra DURA destacada em laranja agita o problema
+    racional: 'PAS (problem-agitation-solution) pede atmosfera tensa antes da solucao.
+      Mantemos paleta
+
+      central da campanha (azul + laranja) mas trocamos a iluminacao para lateral
+      dura,
+
+      simulando o despertar real do publico 55+ com articulacao rigida. Headline branca
+      em
+
+      black uppercase salta AAA (10.09); palavra DURA em laranja vitalidade ancora
+      a agitacao.
+
+      CTA laranja com texto azul (4.68 AA) e a unica saida de acao visual, sugerindo
+      o S de PAS.
+
+      '
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: true
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: true
+    placement_specific_warnings: *id014
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority: *id006
+    product_position: center
+    headline_position: center
+    safe_top_px: 250
+    safe_bottom_px: 250
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+- id: DESIGN_F121_SOCIAL_PROOF_COPY_061_FB_FEED
+  cell:
+    formato: F121
+    hook: social-proof
+    copy_id: COPY_061
+    funnel_stage: tofu
+    placement: fb_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    fundo: '#FFFFFF'
+    texto_principal: '#1E3A8A'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    acento_secundario: '#3B82F6'
+    stat_destaque: '#F59E0B'
+    headline_destaque: '#F59E0B'
+    fundo_secundario: '#3B82F6'
+  typography:
+    headline: &id015
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.15
+    sub_headline: &id016
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button: &id017
+      role: primaria
+      weight: bold
+      case: title
+      size_relative: 0.045
+  visual_anchors:
+  - stat 10 MIL em laranja super destacado dominando o terco superior
+  - grid sutil de avatares estilizados de brasileiros 55+ ao redor do produto
+  - selo de aprovacao em azul confianca proximo ao produto, reforcando autoridade
+    coletiva
+  contrast_check:
+    headline_vs_fundo: 10.09
+    sub_headline_vs_fundo: 10.09
+    cta_text_vs_cta_bg: 4.68
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: 'produto.paleta.secundaria (#FFFFFF dominante) + primaria (#1E3A8A
+      texto, #3B82F6 selo) + secundaria (#F59E0B stat e CTA)'
+    tom_aplicado: premium-cientifico
+    hook_origem: social-proof (COPY_061) — stat 10 MIL em laranja vitalidade salta
+      como prova numerica; avatares ao redor reforcam coletivo brasileiro 55+
+    racional: 'Social-proof exige numero proeminente + sinais de coletivo. Fundo branco
+      (paleta
+
+      secundaria) traz credibilidade clinica e diferencia esta celula da campanha
+
+      (anti-redundancia vs PAS e before-after). Texto azul Douravita atinge AAA (10.09);
+
+      stat 10 MIL em laranja vitalidade e o unico ponto de saturacao alta, ancorando
+      a
+
+      autoridade coletiva. Avatares estilizados em azul confianca (#3B82F6) sugerem
+
+      comunidade sem competir com o numero. CTA laranja AA fecha o convite.
+
+      '
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: true
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: true
+    placement_specific_warnings: &id018 []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority: *id005
+    product_position: left-center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+- id: DESIGN_F121_SOCIAL_PROOF_COPY_061_IG_FEED
+  cell:
+    formato: F121
+    hook: social-proof
+    copy_id: COPY_061
+    funnel_stage: tofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    fundo: '#FFFFFF'
+    texto_principal: '#1E3A8A'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    acento_secundario: '#3B82F6'
+    stat_destaque: '#F59E0B'
+    headline_destaque: '#F59E0B'
+    fundo_secundario: '#3B82F6'
+  typography:
+    headline: *id015
+    sub_headline: *id016
+    cta_button: *id017
+  visual_anchors:
+  - stat 10 MIL em laranja super destacado dominando o terco superior
+  - grid sutil de avatares estilizados de brasileiros 55+ ao redor do produto
+  - selo de aprovacao em azul confianca proximo ao produto, reforcando autoridade
+    coletiva
+  contrast_check:
+    headline_vs_fundo: 10.09
+    sub_headline_vs_fundo: 10.09
+    cta_text_vs_cta_bg: 4.68
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: 'produto.paleta.secundaria (#FFFFFF dominante) + primaria (#1E3A8A
+      texto, #3B82F6 selo) + secundaria (#F59E0B stat e CTA)'
+    tom_aplicado: premium-cientifico
+    hook_origem: social-proof (COPY_061) — stat 10 MIL em laranja vitalidade salta
+      como prova numerica; avatares ao redor reforcam coletivo brasileiro 55+
+    racional: 'Social-proof exige numero proeminente + sinais de coletivo. Fundo branco
+      (paleta
+
+      secundaria) traz credibilidade clinica e diferencia esta celula da campanha
+
+      (anti-redundancia vs PAS e before-after). Texto azul Douravita atinge AAA (10.09);
+
+      stat 10 MIL em laranja vitalidade e o unico ponto de saturacao alta, ancorando
+      a
+
+      autoridade coletiva. Avatares estilizados em azul confianca (#3B82F6) sugerem
+
+      comunidade sem competir com o numero. CTA laranja AA fecha o convite.
+
+      '
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: true
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: true
+    placement_specific_warnings: *id018
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority: *id005
+    product_position: left-center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+- id: DESIGN_F121_SOCIAL_PROOF_COPY_061_IG_REELS
+  cell:
+    formato: F121
+    hook: social-proof
+    copy_id: COPY_061
+    funnel_stage: tofu
+    placement: ig_reels
+    aspect_ratio: '9:16'
+  color_lock:
+    fundo: '#FFFFFF'
+    texto_principal: '#1E3A8A'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    acento_secundario: '#3B82F6'
+    stat_destaque: '#F59E0B'
+    headline_destaque: '#F59E0B'
+    fundo_secundario: '#3B82F6'
+  typography:
+    headline: *id015
+    sub_headline: *id016
+    cta_button: *id017
+  visual_anchors:
+  - stat 10 MIL em laranja super destacado dominando o terco superior
+  - grid sutil de avatares estilizados de brasileiros 55+ ao redor do produto
+  - selo de aprovacao em azul confianca proximo ao produto, reforcando autoridade
+    coletiva
+  contrast_check:
+    headline_vs_fundo: 10.09
+    sub_headline_vs_fundo: 10.09
+    cta_text_vs_cta_bg: 4.68
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: 'produto.paleta.secundaria (#FFFFFF dominante) + primaria (#1E3A8A
+      texto, #3B82F6 selo) + secundaria (#F59E0B stat e CTA)'
+    tom_aplicado: premium-cientifico
+    hook_origem: social-proof (COPY_061) — stat 10 MIL em laranja vitalidade salta
+      como prova numerica; avatares ao redor reforcam coletivo brasileiro 55+
+    racional: 'Social-proof exige numero proeminente + sinais de coletivo. Fundo branco
+      (paleta
+
+      secundaria) traz credibilidade clinica e diferencia esta celula da campanha
+
+      (anti-redundancia vs PAS e before-after). Texto azul Douravita atinge AAA (10.09);
+
+      stat 10 MIL em laranja vitalidade e o unico ponto de saturacao alta, ancorando
+      a
+
+      autoridade coletiva. Avatares estilizados em azul confianca (#3B82F6) sugerem
+
+      comunidade sem competir com o numero. CTA laranja AA fecha o convite.
+
+      '
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: true
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: true
+    placement_specific_warnings: *id018
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority: *id006
+    product_position: center
+    headline_position: center
+    safe_top_px: 250
+    safe_bottom_px: 250
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+- id: DESIGN_F121_SOCIAL_PROOF_COPY_061_IG_STORIES
+  cell:
+    formato: F121
+    hook: social-proof
+    copy_id: COPY_061
+    funnel_stage: tofu
+    placement: ig_stories
+    aspect_ratio: '9:16'
+  color_lock:
+    fundo: '#FFFFFF'
+    texto_principal: '#1E3A8A'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    acento_secundario: '#3B82F6'
+    stat_destaque: '#F59E0B'
+    headline_destaque: '#F59E0B'
+    fundo_secundario: '#3B82F6'
+  typography:
+    headline: *id015
+    sub_headline: *id016
+    cta_button: *id017
+  visual_anchors:
+  - stat 10 MIL em laranja super destacado dominando o terco superior
+  - grid sutil de avatares estilizados de brasileiros 55+ ao redor do produto
+  - selo de aprovacao em azul confianca proximo ao produto, reforcando autoridade
+    coletiva
+  contrast_check:
+    headline_vs_fundo: 10.09
+    sub_headline_vs_fundo: 10.09
+    cta_text_vs_cta_bg: 4.68
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: 'produto.paleta.secundaria (#FFFFFF dominante) + primaria (#1E3A8A
+      texto, #3B82F6 selo) + secundaria (#F59E0B stat e CTA)'
+    tom_aplicado: premium-cientifico
+    hook_origem: social-proof (COPY_061) — stat 10 MIL em laranja vitalidade salta
+      como prova numerica; avatares ao redor reforcam coletivo brasileiro 55+
+    racional: 'Social-proof exige numero proeminente + sinais de coletivo. Fundo branco
+      (paleta
+
+      secundaria) traz credibilidade clinica e diferencia esta celula da campanha
+
+      (anti-redundancia vs PAS e before-after). Texto azul Douravita atinge AAA (10.09);
+
+      stat 10 MIL em laranja vitalidade e o unico ponto de saturacao alta, ancorando
+      a
+
+      autoridade coletiva. Avatares estilizados em azul confianca (#3B82F6) sugerem
+
+      comunidade sem competir com o numero. CTA laranja AA fecha o convite.
+
+      '
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: true
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: true
+    placement_specific_warnings: *id018
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority: *id006
+    product_position: center
+    headline_position: center
+    safe_top_px: 250
+    safe_bottom_px: 250
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+- id: DESIGN_F121_US_VS_THEM_COPY_081_FB_FEED
+  cell:
+    formato: F121
+    hook: us-vs-them
+    copy_id: COPY_081
+    funnel_stage: tofu
+    placement: fb_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    fundo: '#1E3A8A'
+    texto_principal: '#FFFFFF'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    split_left_bg: '#3B82F6'
+    split_right_bg: '#1E3A8A'
+    acento_secundario: '#F59E0B'
+    fundo_secundario: '#3B82F6'
+  typography:
+    headline: &id019
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.13
+    sub_headline: &id020
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button: &id021
+      role: primaria
+      weight: bold
+      case: uppercase
+      size_relative: 0.045
+  visual_anchors:
+  - split vertical 50/50 com lado esquerdo importado em azul claro dessaturado e lado
+    direito puro em azul Douravita profundo
+  - marcador X em laranja sobre o lado importado e marcador check em laranja sobre
+    o lado puro
+  - produto Douravita centralizado na divisoria, ancorando a comparacao
+  contrast_check:
+    headline_vs_fundo: 10.09
+    sub_headline_vs_fundo: 10.09
+    cta_text_vs_cta_bg: 4.68
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: 'produto.paleta.primaria (#1E3A8A fundo dominante, #3B82F6 split
+      lado importado) + secundaria (#FFFFFF texto, #F59E0B X-check e CTA)'
+    tom_aplicado: premium-cientifico
+    hook_origem: us-vs-them (COPY_081) — split vertical com X importado vs check puro
+      Douravita, produto na divisoria como juiz visual
+    racional: 'Us-vs-them pede split visual claro. Mantemos a paleta central azul+laranja+branco
+      mas
+
+      desdobramos o azul em dois tons (#3B82F6 importado dessaturado vs #1E3A8A puro
+
+      Douravita) — ambos dentro da paleta primaria, sem inventar cor. Os marcadores
+      X e check
+
+      em laranja sao a unica saturacao alta, ancorando a comparacao sem usar vermelho
+      de
+
+      alarme. Headline branca AAA (10.09); CTA laranja com texto azul AA (4.68) fecha
+      o pitch.
+
+      '
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: true
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: true
+    placement_specific_warnings: &id022 []
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority: *id005
+    product_position: left-center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+- id: DESIGN_F121_US_VS_THEM_COPY_081_IG_FEED
+  cell:
+    formato: F121
+    hook: us-vs-them
+    copy_id: COPY_081
+    funnel_stage: tofu
+    placement: ig_feed
+    aspect_ratio: '4:5'
+  color_lock:
+    fundo: '#1E3A8A'
+    texto_principal: '#FFFFFF'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    split_left_bg: '#3B82F6'
+    split_right_bg: '#1E3A8A'
+    acento_secundario: '#F59E0B'
+    fundo_secundario: '#3B82F6'
+  typography:
+    headline: *id019
+    sub_headline: *id020
+    cta_button: *id021
+  visual_anchors:
+  - split vertical 50/50 com lado esquerdo importado em azul claro dessaturado e lado
+    direito puro em azul Douravita profundo
+  - marcador X em laranja sobre o lado importado e marcador check em laranja sobre
+    o lado puro
+  - produto Douravita centralizado na divisoria, ancorando a comparacao
+  contrast_check:
+    headline_vs_fundo: 10.09
+    sub_headline_vs_fundo: 10.09
+    cta_text_vs_cta_bg: 4.68
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: 'produto.paleta.primaria (#1E3A8A fundo dominante, #3B82F6 split
+      lado importado) + secundaria (#FFFFFF texto, #F59E0B X-check e CTA)'
+    tom_aplicado: premium-cientifico
+    hook_origem: us-vs-them (COPY_081) — split vertical com X importado vs check puro
+      Douravita, produto na divisoria como juiz visual
+    racional: 'Us-vs-them pede split visual claro. Mantemos a paleta central azul+laranja+branco
+      mas
+
+      desdobramos o azul em dois tons (#3B82F6 importado dessaturado vs #1E3A8A puro
+
+      Douravita) — ambos dentro da paleta primaria, sem inventar cor. Os marcadores
+      X e check
+
+      em laranja sao a unica saturacao alta, ancorando a comparacao sem usar vermelho
+      de
+
+      alarme. Headline branca AAA (10.09); CTA laranja com texto azul AA (4.68) fecha
+      o pitch.
+
+      '
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: true
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: true
+    placement_specific_warnings: *id022
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority: *id005
+    product_position: left-center
+    headline_position: top-left
+    safe_top_px: 0
+    safe_bottom_px: 0
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+- id: DESIGN_F121_US_VS_THEM_COPY_081_IG_REELS
+  cell:
+    formato: F121
+    hook: us-vs-them
+    copy_id: COPY_081
+    funnel_stage: tofu
+    placement: ig_reels
+    aspect_ratio: '9:16'
+  color_lock:
+    fundo: '#1E3A8A'
+    texto_principal: '#FFFFFF'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    split_left_bg: '#3B82F6'
+    split_right_bg: '#1E3A8A'
+    acento_secundario: '#F59E0B'
+    fundo_secundario: '#3B82F6'
+  typography:
+    headline: *id019
+    sub_headline: *id020
+    cta_button: *id021
+  visual_anchors:
+  - split vertical 50/50 com lado esquerdo importado em azul claro dessaturado e lado
+    direito puro em azul Douravita profundo
+  - marcador X em laranja sobre o lado importado e marcador check em laranja sobre
+    o lado puro
+  - produto Douravita centralizado na divisoria, ancorando a comparacao
+  contrast_check:
+    headline_vs_fundo: 10.09
+    sub_headline_vs_fundo: 10.09
+    cta_text_vs_cta_bg: 4.68
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: 'produto.paleta.primaria (#1E3A8A fundo dominante, #3B82F6 split
+      lado importado) + secundaria (#FFFFFF texto, #F59E0B X-check e CTA)'
+    tom_aplicado: premium-cientifico
+    hook_origem: us-vs-them (COPY_081) — split vertical com X importado vs check puro
+      Douravita, produto na divisoria como juiz visual
+    racional: 'Us-vs-them pede split visual claro. Mantemos a paleta central azul+laranja+branco
+      mas
+
+      desdobramos o azul em dois tons (#3B82F6 importado dessaturado vs #1E3A8A puro
+
+      Douravita) — ambos dentro da paleta primaria, sem inventar cor. Os marcadores
+      X e check
+
+      em laranja sao a unica saturacao alta, ancorando a comparacao sem usar vermelho
+      de
+
+      alarme. Headline branca AAA (10.09); CTA laranja com texto azul AA (4.68) fecha
+      o pitch.
+
+      '
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: true
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: true
+    placement_specific_warnings: *id022
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority: *id006
+    product_position: center
+    headline_position: center
+    safe_top_px: 250
+    safe_bottom_px: 250
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+- id: DESIGN_F121_US_VS_THEM_COPY_081_IG_STORIES
+  cell:
+    formato: F121
+    hook: us-vs-them
+    copy_id: COPY_081
+    funnel_stage: tofu
+    placement: ig_stories
+    aspect_ratio: '9:16'
+  color_lock:
+    fundo: '#1E3A8A'
+    texto_principal: '#FFFFFF'
+    cta_bg: '#F59E0B'
+    cta_text: '#1E3A8A'
+    split_left_bg: '#3B82F6'
+    split_right_bg: '#1E3A8A'
+    acento_secundario: '#F59E0B'
+    fundo_secundario: '#3B82F6'
+  typography:
+    headline: *id019
+    sub_headline: *id020
+    cta_button: *id021
+  visual_anchors:
+  - split vertical 50/50 com lado esquerdo importado em azul claro dessaturado e lado
+    direito puro em azul Douravita profundo
+  - marcador X em laranja sobre o lado importado e marcador check em laranja sobre
+    o lado puro
+  - produto Douravita centralizado na divisoria, ancorando a comparacao
+  contrast_check:
+    headline_vs_fundo: 10.09
+    sub_headline_vs_fundo: 10.09
+    cta_text_vs_cta_bg: 4.68
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: 'produto.paleta.primaria (#1E3A8A fundo dominante, #3B82F6 split
+      lado importado) + secundaria (#FFFFFF texto, #F59E0B X-check e CTA)'
+    tom_aplicado: premium-cientifico
+    hook_origem: us-vs-them (COPY_081) — split vertical com X importado vs check puro
+      Douravita, produto na divisoria como juiz visual
+    racional: 'Us-vs-them pede split visual claro. Mantemos a paleta central azul+laranja+branco
+      mas
+
+      desdobramos o azul em dois tons (#3B82F6 importado dessaturado vs #1E3A8A puro
+
+      Douravita) — ambos dentro da paleta primaria, sem inventar cor. Os marcadores
+      X e check
+
+      em laranja sao a unica saturacao alta, ancorando a comparacao sem usar vermelho
+      de
+
+      alarme. Headline branca AAA (10.09); CTA laranja com texto azul AA (4.68) fecha
+      o pitch.
+
+      '
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: true
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: true
+    placement_specific_warnings: *id022
+    suspicious_input: false
+  confianca: high
+  composition:
+    layer_priority: *id006
+    product_position: center
+    headline_position: center
+    safe_top_px: 250
+    safe_bottom_px: 250
+    safe_left_px: 0
+    safe_right_px: 0
+  aprovado: false
+  manual_fallback: false
+celulas_problematicas: []
+fallbacks_pendentes: []

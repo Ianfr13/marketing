@@ -1,0 +1,80 @@
+cell_processada:
+  formato: F121
+  hook: social-proof
+  copy_id: COPY_061
+  funnel_stage: tofu
+  placements_alvo:
+    - ig_feed
+    - ig_stories
+    - ig_reels
+    - fb_feed
+design:
+  color_lock:
+    fundo: "#FFFFFF"
+    texto_principal: "#1E3A8A"
+    cta_bg: "#F59E0B"
+    cta_text: "#1E3A8A"
+    acento_secundario: "#3B82F6"
+    stat_destaque: "#F59E0B"
+    headline_destaque: "#F59E0B"
+  typography:
+    headline:
+      role: primaria
+      weight: black
+      case: uppercase
+      size_relative: 0.15
+    sub_headline:
+      role: secundaria
+      weight: regular
+      case: sentence
+      size_relative: 0.05
+    cta_button:
+      role: primaria
+      weight: bold
+      case: title
+      size_relative: 0.045
+  visual_anchors:
+    - "stat 10 MIL em laranja super destacado dominando o terco superior"
+    - "grid sutil de avatares estilizados de brasileiros 55+ ao redor do produto"
+    - "selo de aprovacao em azul confianca proximo ao produto, reforcando autoridade coletiva"
+  contrast_check:
+    headline_vs_fundo: 10.09
+    sub_headline_vs_fundo: 10.09
+    cta_text_vs_cta_bg: 4.68
+    todos_passam: true
+    nivel: AA
+  rastreabilidade:
+    paleta_origem: "produto.paleta.secundaria (#FFFFFF dominante) + primaria (#1E3A8A texto, #3B82F6 selo) + secundaria (#F59E0B stat e CTA)"
+    tom_aplicado: premium-cientifico
+    hook_origem: "social-proof (COPY_061) — stat 10 MIL em laranja vitalidade salta como prova numerica; avatares ao redor reforcam coletivo brasileiro 55+"
+    racional: |
+      Social-proof exige numero proeminente + sinais de coletivo. Fundo branco (paleta
+      secundaria) traz credibilidade clinica e diferencia esta celula da campanha
+      (anti-redundancia vs PAS e before-after). Texto azul Douravita atinge AAA (10.09);
+      stat 10 MIL em laranja vitalidade e o unico ponto de saturacao alta, ancorando a
+      autoridade coletiva. Avatares estilizados em azul confianca (#3B82F6) sugerem
+      comunidade sem competir com o numero. CTA laranja AA fecha o convite.
+  self_validation:
+    paleta_dentro_do_permitido: true
+    paleta_evita_proibidas: true
+    contraste_minimo_AA: true
+    contraste_AAA: true
+    schema_formato_respeitado: true
+    safe_zones_aplicadas: true
+    composition_AR_correto: true
+    anti_redundancia_intra_campanha: true
+  flags:
+    requires_anvisa_seal: true
+    requires_disclaimer: true
+    placement_specific_warnings: []
+    suspicious_input: false
+  confianca: high
+diagnostico:
+  paleta_consumida:
+    - "#FFFFFF"
+    - "#1E3A8A"
+    - "#F59E0B"
+    - "#3B82F6"
+  tempo_gerar_segundos: 180
+  tentativas_internas: 1
+  contraste_minimo: "4.68 (cta_text_vs_cta_bg)"

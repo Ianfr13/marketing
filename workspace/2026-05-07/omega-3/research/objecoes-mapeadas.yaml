@@ -1,0 +1,13 @@
+objecoes:
+- id: OBJ-01
+  texto: Custo mensal alto
+  contramedida: Comparar preço do tratamento médico de inflamação
+- id: OBJ-02
+  texto: Dúvida sobre pureza/mercúrio
+  contramedida: Certificado IFOS + óleo selvagem rastreado
+- id: OBJ-03
+  texto: Cápsula grande, difícil engolir
+  contramedida: Versão softgel pequena 1000mg
+- id: OBJ-04
+  texto: Já tomei e não senti diferença
+  contramedida: Dose efetiva é 2g EPA+DHA/dia, marcas baratas têm 300mg

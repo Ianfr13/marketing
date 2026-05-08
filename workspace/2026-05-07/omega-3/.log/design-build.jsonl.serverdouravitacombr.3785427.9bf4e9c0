@@ -1,0 +1,7 @@
+{"ts": "2026-05-07T20:58:32.886Z", "seq": 1, "phase": "design_build", "event": "external_guard_initialized", "trace_id": "omega-3-2026-05-07T20:02:02.949Z-design", "cap_pattern": "d7-29-defesa-em-profundidade"}
+{"ts": "2026-05-07T20:58:33.486Z", "seq": 2, "phase": "design_build", "event": "cell_failed", "trace_id": "omega-3-2026-05-07T20:02:02.949Z-design", "cell_id": "F121_before-after_COPY_001", "tentativas": 2}
+{"ts": "2026-05-07T20:58:33.491Z", "seq": 3, "phase": "design_build", "event": "cell_failed", "trace_id": "omega-3-2026-05-07T20:02:02.949Z-design", "cell_id": "F121_curiosity-gap_COPY_021", "tentativas": 2}
+{"ts": "2026-05-07T20:58:33.496Z", "seq": 4, "phase": "design_build", "event": "cell_failed", "trace_id": "omega-3-2026-05-07T20:02:02.949Z-design", "cell_id": "F121_pas_COPY_041", "tentativas": 2}
+{"ts": "2026-05-07T20:58:33.500Z", "seq": 5, "phase": "design_build", "event": "cell_failed", "trace_id": "omega-3-2026-05-07T20:02:02.949Z-design", "cell_id": "F121_social-proof_COPY_061", "tentativas": 2}
+{"ts": "2026-05-07T20:58:33.505Z", "seq": 6, "phase": "design_build", "event": "cell_failed", "trace_id": "omega-3-2026-05-07T20:02:02.949Z-design", "cell_id": "F121_us-vs-them_COPY_081", "tentativas": 2}
+{"ts": "2026-05-07T20:58:33.637Z", "seq": 7, "phase": "design_build", "event": "finalize_complete", "trace_id": "omega-3-2026-05-07T20:02:02.949Z-design", "n_entries": 20, "n_failed": 5, "n_fallback": 0, "validator_rc": 3}

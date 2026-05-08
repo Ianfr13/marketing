@@ -1,0 +1,1 @@
+{"ts": "2026-05-07T20:43:12.333Z", "seq": 1, "phase": "foundation", "event": "render_failed", "trace_id": "omega-3-2026-05-07T20:02:02.949Z-iniciar", "error": "matriz cell id 'Brasileiros 55+ com sintomas de inflamacao silenciosa_curiosity-gap_aida_f121_ig-feed-static' violates 5-segment kebab convention (each segment must match ^[a-z0-9][a-z0-9-]*$)", "error_type": "ValueError"}

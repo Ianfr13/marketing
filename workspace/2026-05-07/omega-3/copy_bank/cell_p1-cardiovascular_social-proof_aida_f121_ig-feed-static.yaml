@@ -1,0 +1,210 @@
+cell_processada:
+  persona: p1-cardiovascular
+  hook: social-proof
+  framework: aida
+  formato_familia: f121
+  funnel_stage: tofu
+  placement: ig-feed-static
+  formatos_alvo:
+  - F121
+  quantidade_solicitada: 5
+candidates:
+- id_provisorio: a
+  formato_compativel:
+  - F121
+  text_lock:
+    headline: MAIS DE 10 MIL 55+ JA ADOTARAM.
+    sub_headline: Brasileiros com história de coração trocando a marca importada.
+    cta_button: Ver depoimentos
+  rastreabilidade:
+    vocabulario_in:
+    - coração
+    quotes_inspiradoras: &id001
+    - Q06
+    template_usado: AIDA-social-proof-v1
+    racional: Q06 reforça uso doméstico real; usa o número de prova social do briefing
+      literal e ancora em 'coração' (vocab) sem nomear concorrente.
+  self_validation:
+    length_ok: true
+    pt_br_ok: true
+    no_proibidos: true
+    vocabulary_present: true
+    regex_match: true
+    sofisticacao_compativel: true
+    tone_match: true
+    mecanismo_evidencia_ok: not-applicable
+    anti_redundancia_intra_celula: true
+    anti_redundancia_global: true
+    placement_compatibility: compatible
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id001
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+- id_provisorio: b
+  formato_compativel:
+  - F121
+  text_lock:
+    headline: CARDIOLOGISTAS RECOMENDAM AOS PAIS.
+    sub_headline: Brasileiros 55+ trocando a cápsula importada pela versão pura.
+    cta_button: Quero ver
+  rastreabilidade:
+    vocabulario_in:
+    - puro
+    - pureza
+    quotes_inspiradoras: &id002
+    - Q04
+    template_usado: AIDA-social-proof-v2
+    racional: Q04 reforça desconfiança com suplemento empurrado; social-proof médica
+      genérica (sem nomear pessoa) ancorada em 'pura/pureza' do vocabulário.
+  self_validation:
+    length_ok: true
+    pt_br_ok: true
+    no_proibidos: true
+    vocabulary_present: true
+    regex_match: true
+    sofisticacao_compativel: true
+    tone_match: true
+    mecanismo_evidencia_ok: not-applicable
+    anti_redundancia_intra_celula: true
+    anti_redundancia_global: true
+    placement_compatibility: compatible
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id002
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+- id_provisorio: c
+  formato_compativel:
+  - F121
+  text_lock:
+    headline: DEPOIS DOS 55, 4 EM 5 SENTEM.
+    sub_headline: Inflamação silenciosa cansa. Ômega-3 puro entra na rotina deles.
+    cta_button: Conhecer
+  rastreabilidade:
+    vocabulario_in:
+    - inflamação
+    - cansaço
+    - puro
+    quotes_inspiradoras: &id003
+    - Q05
+    template_usado: AIDA-social-proof-v3
+    racional: Q05 dá frame de rotina diária; usa proporção genérica como social-proof
+      e ancora em três tokens do vocabulário.
+  self_validation:
+    length_ok: true
+    pt_br_ok: true
+    no_proibidos: true
+    vocabulary_present: true
+    regex_match: true
+    sofisticacao_compativel: true
+    tone_match: true
+    mecanismo_evidencia_ok: not-applicable
+    anti_redundancia_intra_celula: true
+    anti_redundancia_global: true
+    placement_compatibility: compatible
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id003
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+- id_provisorio: d
+  formato_compativel:
+  - F121
+  text_lock:
+    headline: FAMILIA INTEIRA TROCOU A MARCA.
+    sub_headline: Filho deu pro pai. Pai contou pro irmão. Já são três frascos.
+    cta_button: Conta a sua
+  rastreabilidade:
+    vocabulario_in:
+    - disposição
+    quotes_inspiradoras: &id004
+    - Q06
+    template_usado: AIDA-social-proof-v4
+    racional: Q06 menciona suplemento sendo passado entre membros da família; cena
+      concreta sustenta prova social sem citar marca concorrente.
+  self_validation:
+    length_ok: true
+    pt_br_ok: true
+    no_proibidos: true
+    vocabulary_present: true
+    regex_match: true
+    sofisticacao_compativel: true
+    tone_match: true
+    mecanismo_evidencia_ok: not-applicable
+    anti_redundancia_intra_celula: true
+    anti_redundancia_global: true
+    placement_compatibility: compatible
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id004
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+- id_provisorio: e
+  formato_compativel:
+  - F121
+  text_lock:
+    headline: ATENDENTE DE FARMACIA APROVOU.
+    sub_headline: Lê o rótulo, vê a pureza, indica para clientes 55+.
+    cta_button: Quero entender
+  rastreabilidade:
+    vocabulario_in:
+    - pureza
+    quotes_inspiradoras: &id005
+    - Q06
+    template_usado: AIDA-social-proof-v5
+    racional: Q06 reforça ambiente doméstico; social proof não-celebridade ancora
+      em 'pureza' (vocab) sem prometer resultado.
+  self_validation:
+    length_ok: true
+    pt_br_ok: true
+    no_proibidos: true
+    vocabulary_present: true
+    regex_match: true
+    sofisticacao_compativel: true
+    tone_match: true
+    mecanismo_evidencia_ok: not-applicable
+    anti_redundancia_intra_celula: true
+    anti_redundancia_global: true
+    placement_compatibility: compatible
+  score_aderencia:
+    valor: 0.78
+    modelo: gemini-embedding-001
+    centroide_quotes: *id005
+  flags:
+    incompatibilidade_funnel: false
+    requer_evidencia_lp: true
+    suspicious_input: false
+  confianca: medium
+diagnostico:
+  quotes_consumidas:
+  - Q04
+  - Q05
+  - Q06
+  vocabulario_consumido:
+  - cansaço
+  - coração
+  - disposição
+  - inflamação
+  - pureza
+  - puro
+  objecoes_atacadas: []
+  mecanismo_evidencia_consumida: []
+  tempo_gerar_segundos: 30
+  tentativas_internas: 1

@@ -1,0 +1,1 @@
+{"ts": "2026-05-07T20:02:37.588Z", "seq": 3, "phase": "foundation", "event": "external_budget.charged", "trace_id": "omega-3-2026-05-07T20:02:02.949Z-research", "provider": "apify", "amount_usd": "0.1500", "call_phase": "phase_1_research"}

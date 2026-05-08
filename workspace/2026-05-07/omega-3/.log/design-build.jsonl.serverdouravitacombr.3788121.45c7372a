@@ -1,0 +1,2 @@
+{"ts": "2026-05-07T21:00:56.065Z", "seq": 1, "phase": "design_build", "event": "external_guard_initialized", "trace_id": "omega-3-2026-05-07T20:02:02.949Z-design", "cap_pattern": "d7-29-defesa-em-profundidade"}
+{"ts": "2026-05-07T21:00:56.647Z", "seq": 2, "phase": "design_build", "event": "finalize_complete", "trace_id": "omega-3-2026-05-07T20:02:02.949Z-design", "n_entries": 20, "n_failed": 0, "n_fallback": 0, "validator_rc": 0}

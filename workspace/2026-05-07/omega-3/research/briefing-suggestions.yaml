@@ -1,0 +1,37 @@
+personas:
+- id: P1
+  nome: Cardiovascular-cauteloso
+  dor_principal: medo de infarto/AVC, histórico familiar
+- id: P2
+  nome: Articulação-dolorida
+  dor_principal: rigidez matinal, dor ao subir escada
+hooks_recomendados:
+- id: H1
+  tipo: curiosity-gap
+  texto: Por que cardiologistas tomam ômega-3 todo dia?
+- id: H2
+  tipo: pas
+  texto: 'Inflamação silenciosa: o que ela faz com seu coração aos 55+'
+- id: H3
+  tipo: us-vs-them
+  texto: 'Ômega-3 da farmácia ou óleo de peixe puro: a diferença que importa'
+- id: H4
+  tipo: social-proof
+  texto: Mais de 10 mil brasileiros 55+ já adotaram — veja por quê
+- id: H5
+  tipo: before-after
+  texto: 'Antes: cansaço e esquecimento. Depois: clareza mental em 60 dias'
+frameworks_recomendados:
+- AIDA
+- PAS
+formatos_familias:
+- F121
+placements:
+- ig-feed-static
+- ig-stories
+- ig-reels
+- fb-feed
+ofertas_recomendadas:
+- id: OF1
+  tipo: trial
+  texto: Frasco teste 30 dias R$ 49,90
