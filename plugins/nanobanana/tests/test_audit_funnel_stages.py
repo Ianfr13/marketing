@@ -269,7 +269,8 @@ def test_audit_writes_csv(tmp_path):
     ])
     assert rc == 0
     assert csv_path.exists()
-    rows = list(csv.DictReader(csv_path.open(encoding="utf-8")))
+    with csv_path.open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
     assert {r["format_id"] for r in rows} == {"A01", "A02", "A03"}
     by_id = {r["format_id"]: r for r in rows}
     assert by_id["A01"]["primary_inferred"] == "bofu"
@@ -300,7 +301,8 @@ def test_audit_low_confidence_flag(tmp_path):
         "--threshold", "0.5",
     ])
     assert rc == 0
-    rows = list(csv.DictReader(csv_path.open(encoding="utf-8")))
+    with csv_path.open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
     assert rows[0]["low_confidence"] == "true"
 
 
@@ -320,7 +322,8 @@ def test_audit_against_real_catalog_loads(tmp_path):
         "--out", str(csv_path),
     ])
     assert rc == 0
-    rows = list(csv.DictReader(csv_path.open(encoding="utf-8")))
+    with csv_path.open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
     assert len(rows) == 432
     primaries = {r["primary_inferred"] for r in rows}
     assert primaries.issubset({"tofu", "mofu", "bofu"})
