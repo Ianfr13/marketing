@@ -114,10 +114,10 @@ placements:
     reason: Low-res destrói tipografia científica
 template_color_defaults:
   TEXT_MUTED: '#6B6B6B'
-default_hero: macro editorial photograph of {INGREDIENT_HERO_VISUAL}, natural color
-  preserved, hard-but-diffused side light from 45 degrees revealing texture (veins,
-  pores, crystal facets), subtle sharp cast shadow below at 45 degrees 15px blur 30%
-  opacity, scientific-plate framing
+default_hero: macro editorial photograph of {PRODUCT_HERO_VISUAL}, natural color preserved,
+  hard-but-diffused side light from 45 degrees revealing texture (veins, pores, crystal
+  facets), subtle sharp cast shadow below at 45 degrees 15px blur 30% opacity, scientific-plate
+  framing
 template_text_defaults:
   ACCENT_HEX: '#C9A87C'
   BACKGROUND_COLOR_HEX: '#FAF3E0'

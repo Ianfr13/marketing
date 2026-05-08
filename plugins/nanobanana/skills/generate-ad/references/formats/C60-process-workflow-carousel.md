@@ -83,7 +83,7 @@ placements:
 template_color_defaults:
   BG_PRIMARY: '#1A1A2E'
   ACCENT: '#10B981'
-default_hero: illustrative hero visual "{PRODUCT_FINAL_VISUAL}" photographed on clean
+default_hero: illustrative hero visual "{PRODUCT_HERO_VISUAL}" photographed on clean
   neutral surface, studio lighting 45 degrees from top-left, soft shadow beneath
 template_text_defaults:
   BRAND_NAME: Douravita

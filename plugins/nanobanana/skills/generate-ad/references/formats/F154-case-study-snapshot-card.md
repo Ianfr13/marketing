@@ -110,9 +110,9 @@ template_color_defaults:
   ACCENT: '#059669'
   CTA_BG: '#000000'
   CTA_TEXT: '#FFFFFF'
-default_hero: portrait photograph of {CLIENT_NAME}, editorial corporate style, soft
-  studio key light from top-left at 45 degrees, subtle rim light, professional not
-  selfie, rounded 12px corners or circular crop
+default_hero: portrait photograph of {PRODUCT_HERO_VISUAL}, editorial corporate style,
+  soft studio key light from top-left at 45 degrees, subtle rim light, professional
+  not selfie, rounded 12px corners or circular crop
 template_text_defaults:
   BORDER: '#E5E7EB'
   BORDER_2: '#D1D5DB'
