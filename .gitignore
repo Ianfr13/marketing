@@ -24,3 +24,14 @@ node_modules/
 
 # git worktrees (superpowers)
 .worktrees/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# UGC skill outputs (not source)
+.claude/skills/douravita-ugc/output/
+.claude/skills/douravita-ugc/pipeline_state*.json
+.claude/skills/douravita-ugc/pipeline_state*.jsonl
+.claude/skills/douravita-ugc/logs/

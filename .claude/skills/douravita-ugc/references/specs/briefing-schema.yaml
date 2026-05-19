@@ -1,0 +1,272 @@
+# briefing-schema.yaml — Schema canônico do briefing UGC Douravita
+#
+# Este arquivo documenta o formato do `briefings/<slug>.yaml` que dirige
+# TODO o pipeline UGC (character → boards → clips → montage).
+#
+# Substitui os defaults hardcoded em:
+#   - scripts/steps/_prompts.py:140-157 (_CHARACTER_DEFAULTS)
+#   - scripts/steps/boards.py:78 (defaults de local/produto)
+#
+# Decisões aprovadas (Ian, 2026-05-19):
+#   - Briefing vive versionado em `briefings/<slug>.yaml`, kebab-case
+#   - Subcomando interativo gera; user pode escrever à mão; depois reusa
+#   - Pipeline ABORTA com mensagem clara se faltar campo obrigatório
+#     (ZERO default invisível — explicitude total)
+#   - CLI antiga `--target` foi dropada em favor de `--briefing <path>`
+#
+# Como ler este schema: cada chave abaixo é documentada com
+#   • tipo + se obrigatório
+#   • exemplo válido
+#   • regras de validação
+#   • destino no pipeline (qual prompt/etapa consome)
+#
+# ============================================================================
+
+# --- Top-level ---------------------------------------------------------------
+
+briefing_version: 1
+# tipo: int • obrigatório • valor fixo = 1 (bump quando schema mudar)
+# exemplo: 1
+# valida: deve ser exatamente 1; valida tolerância de versão futura
+# pipeline: lido por scripts/skill.py no carregamento; aborta se != 1
+
+slug: "cristina-creatina"
+# tipo: str (kebab-case) • obrigatório
+# exemplo: "cristina-creatina", "marisa-omega3-bofu"
+# valida: regex ^[a-z0-9]+(-[a-z0-9]+)*$, 3..60 chars
+# pipeline: identifica run em state/, prefixa outputs em outputs/<slug>/
+
+# ============================================================================
+# personagem — alimenta character.md (Lumalabs uni-1-max keyframe)
+# Todos obrigatórios. SEM defaults — abortar se faltar qualquer campo.
+# ============================================================================
+personagem:
+
+  age: 67
+  # tipo: int • obrigatório
+  # exemplo: 67 (idade EXATA, NUNCA faixa "60+" nem string "sessenta e tantos")
+  # valida: inteiro 18..99
+  # pipeline: character.md placeholder {age} → "A photorealistic ... {age}-year-old ... woman"
+  #           NUNCA aparece em boards.md ou clips.md (face ref carrega a identidade)
+
+  ethnicity: "Brazilian, light brown skin"
+  # tipo: str (inglês — Lumalabs responde melhor em EN) • obrigatório
+  # exemplo: "Brazilian, light brown skin" / "Brazilian, fair skin with freckles"
+  # valida: string não-vazia, 5..120 chars, preferir EN
+  # pipeline: character.md placeholder {ethnicity}
+
+  hair: "shoulder-length warm chestnut, subtle gray at temples"
+  # tipo: str • obrigatório
+  # exemplo: "salt-and-pepper shoulder-length" / "short white-gray bob" /
+  #          "shoulder-length warm chestnut, subtle gray at temples"
+  # valida: string não-vazia, 10..200 chars
+  # pipeline: character.md placeholder {hair}
+
+  outfit: "cream silk blouse, crewneck, three-quarter sleeves"
+  # tipo: str • obrigatório
+  # exemplo: "cream silk blouse, crewneck, three-quarter sleeves"
+  # valida: string não-vazia, 10..400 chars
+  #         CRÍTICO: outfit precisa respeitar modesty constraints (crewneck,
+  #         mangas até cotovelo no mínimo) — caso contrário NSFW retry tier 1
+  #         dispara em produção (~30% custo extra evitável).
+  # pipeline: character.md placeholder {outfit}
+
+  distinctive_features: "small mole on left cheekbone, warm hazel eyes"
+  # tipo: str • obrigatório
+  # exemplo: "small mole on left cheekbone, warm hazel eyes"
+  # valida: string não-vazia, 10..300 chars
+  # pipeline: APENDADO ao character.md prompt como sentença extra antes de
+  #           "Head and shoulders fill the frame". Marcas distintas elevam
+  #           identidade no face-ref e estabilizam continuidade entre boards.
+
+  vibe: "vibrant, well-groomed classe A-B SP — não vovó estereótipo"
+  # tipo: str • obrigatório
+  # exemplo: "vibrant, well-groomed classe A-B SP — não vovó estereótipo"
+  # valida: string não-vazia, 10..300 chars
+  # pipeline: APENDADO ao character.md como style cue final; alimenta também
+  #           {style_anchor} de fallback se style_anchor não for fornecido
+  #           (NÃO IMPLEMENTADO v1 — vibe é additive, não substitui).
+
+# ============================================================================
+# local — alimenta {setting} em character.md E boards.md (camera-playbook)
+# Todos obrigatórios.
+# ============================================================================
+local:
+
+  tipo: "modern SP apartment kitchen"
+  # tipo: str • obrigatório
+  # exemplo: "modern SP apartment kitchen" / "warm SP living room"
+  # valida: string não-vazia, 5..200 chars
+  # pipeline: compõe {setting} de character.md + ancora_principal de boards.md
+
+  paleta: "warm neutrals — cream, light wood, marble"
+  # tipo: str • obrigatório
+  # exemplo: "warm neutrals — cream, light wood, marble"
+  # valida: string não-vazia, 10..200 chars
+  # pipeline: injetado em boards.md como color-anchor; estabiliza paleta entre
+  #           os 6-12 boards do storyboard
+
+  ancoras_visuais:
+    - "window on the left"
+    - "single pendant lamp"
+    - "marble countertop"
+  # tipo: list[str] • obrigatório
+  # exemplo: ["window on the left", "single pendant lamp", "marble countertop"]
+  # valida: lista com 3..5 strings, cada uma 5..100 chars, não-vazias
+  # pipeline: boards.md consome como "visual anchors that must appear consistently
+  #           across all boards". Garante continuidade do cenário entre clipes.
+
+  hora_do_dia: "late morning, soft diffused daylight from left window"
+  # tipo: str • obrigatório
+  # exemplo: "late morning, soft diffused daylight from left window"
+  # valida: string não-vazia, 10..200 chars
+  # pipeline: compõe {setting} de character.md + light-direction em boards.md
+  #           (luz consistente é o principal anchor de continuidade)
+
+# ============================================================================
+# produto — alimenta boards.md (produto entra a partir dos boards, NUNCA no
+# character keyframe — ver character.md anti-patterns)
+# Todos obrigatórios.
+# ============================================================================
+produto:
+
+  nome: "Creatina Douravita"
+  # tipo: str • obrigatório
+  # exemplo: "Creatina Douravita" / "Ômega-3 Premium Douravita"
+  # valida: string não-vazia, 3..100 chars
+  # pipeline: boards.md como product name reference; aparece no monólogo via
+  #           monologue.py como nome falado
+
+  formato: "pote branco 200g com label dourado"
+  # tipo: str • obrigatório
+  # exemplo: "pote branco 200g com label dourado" / "blister 60 cápsulas softgel"
+  # valida: string não-vazia, 10..200 chars
+  # pipeline: boards.md como descrição visual do produto quando aparece em mão
+
+  imagem: "./assets/creatina-frente.jpg"
+  # tipo: str (path relativo ao arquivo briefing.yaml) • obrigatório
+  # exemplo: "./assets/creatina-frente.jpg"
+  # valida: path existe no disco (resolução relativa ao dir do briefing);
+  #         extensão em {jpg, jpeg, png, webp}; arquivo < 20MB
+  # pipeline: passado como image_ref Slot 2 nas chamadas Lumalabs de boards
+  #           onde produto aparece em frame
+
+# ============================================================================
+# video — parâmetros gerais do output final
+# Todos obrigatórios.
+# ============================================================================
+video:
+
+  duration_s: 30
+  # tipo: int • obrigatório
+  # exemplo: 30 / 60 / 90 / 180
+  # valida: inteiro 15..220 (limites do pipeline cadenced atual)
+  # pipeline: alimenta clip-count em boards.py (boards = ceil(duration_s/5));
+  #           total cap em montage.py via ffmpeg-contracts.md
+
+  brief: |
+    Cristina, 67, dona-de-casa SP zona oeste, descobriu creatina pela filha
+    farmacêutica. Conta como mudou disposição na rotina (jardim, neta, mercado).
+    Tom: amiga conselheira, não palestrante. Sem promessa milagrosa.
+  # tipo: str (multiline OK) • obrigatório
+  # exemplo: ver acima — descrição livre do testemunho
+  # valida: string não-vazia, 50..2000 chars
+  # pipeline: monologue.py usa como base para gerar o roteiro falado pt-BR;
+  #           boards.md usa como contexto narrativo para escolher beats
+
+  language: "pt-BR"
+  # tipo: str • obrigatório (explícito, sem default invisível)
+  # exemplo: "pt-BR"
+  # valida: deve ser exatamente "pt-BR" (único valor suportado v1)
+  # pipeline: monologue.py usa para selecionar template pt-BR;
+  #           clips.md descreve "Portuguese (Brazilian) speech, natural delivery"
+
+# ============================================================================
+# camera_strategy — política de câmera (Ian aprovou defaults via visual-review)
+# Todos obrigatórios mas com valores únicos permitidos em v1 — explicitude
+# para forçar o usuário a confirmar a estratégia ativamente.
+# ============================================================================
+camera_strategy:
+
+  clip_mode: "cadenced"
+  # tipo: str (enum) • obrigatório
+  # exemplo: "cadenced"
+  # valida: deve ser exatamente "cadenced" em v1
+  #         ("simple" reservado para v2 — abort com mensagem indicando v2 TBD)
+  # pipeline: boards.py escolhe storyboard cadenced (variação rítmica de planos);
+  #           clips.py interpreta como variação obrigatória por board
+
+  band_coverage: "enforce"
+  # tipo: str (enum) • obrigatório
+  # exemplo: "enforce"
+  # valida: deve ser um de {"enforce", "warn", "off"}
+  #         default-recomendado e único testado em prod: "enforce"
+  # pipeline: lint/seedance_lint.py aplica band coverage check;
+  #           enforce = abort se banda fora; warn = print + continua; off = skip
+
+  prev_board_ref: "off"
+  # tipo: str (enum) • obrigatório
+  # exemplo: "off"
+  # valida: deve ser exatamente "off" em v1 (decisão anti-aging 2026-05-19)
+  #         ("on" reservado para v2 — abort com mensagem indicando v2 TBD)
+  # pipeline: boards.py NÃO injeta board anterior como image_ref; cada board
+  #           é gerado a partir do face-ref + produto-ref apenas. Decisão tomada
+  #           porque referência ao board anterior estava envelhecendo a personagem
+  #           visivelmente clip-a-clip (drift de identidade).
+
+# ============================================================================
+# Validation rules
+# ============================================================================
+# O validador (scripts/skill.py ao carregar o briefing) DEVE aplicar TODAS as
+# regras abaixo. Em cada falha, ABORTAR com a mensagem indicada (formatada
+# com o caminho exato do campo) — zero default invisível, zero fallback.
+#
+#  1. briefing_version == 1
+#     abort: "briefing_version inválido: esperado 1, recebido <X>. Atualize o
+#             briefing ou o pipeline (ver references/specs/briefing-schema.yaml)."
+#
+#  2. personagem.age: inteiro entre 18 e 99
+#     abort: "personagem.age inválido: esperado int 18..99, recebido <X>."
+#
+#  3. video.duration_s: inteiro entre 15 e 220
+#     abort: "video.duration_s inválido: esperado int 15..220, recebido <X>."
+#
+#  4. Todos os campos obrigatórios presentes (lista de paths exatos):
+#       slug, personagem.{age,ethnicity,hair,outfit,distinctive_features,vibe},
+#       local.{tipo,paleta,ancoras_visuais,hora_do_dia},
+#       produto.{nome,formato,imagem},
+#       video.{duration_s,brief,language},
+#       camera_strategy.{clip_mode,band_coverage,prev_board_ref}
+#     abort: "Campo obrigatório ausente no briefing: '<path>'. Veja
+#             references/specs/briefing-schema.yaml para o schema completo."
+#
+#  5. produto.imagem: path existe no disco (resolvido relativo ao briefing.yaml)
+#     abort: "produto.imagem não encontrado no disco: '<resolved_path>'.
+#             Verifique se o arquivo existe e o path é relativo ao briefing."
+#
+#  6. local.ancoras_visuais: lista de 3..5 strings não-vazias (5..100 chars cada)
+#     abort: "local.ancoras_visuais inválido: esperado lista de 3..5 strings,
+#             recebido <len>. Detalhe: <reason>."
+#
+#  7. camera_strategy.clip_mode == "cadenced"
+#     abort: "camera_strategy.clip_mode inválido: 'cadenced' é o único valor
+#             suportado em v1. 'simple' está reservado para v2 (não implementado)."
+#
+#  8. camera_strategy.band_coverage in {"enforce", "warn", "off"}
+#     abort: "camera_strategy.band_coverage inválido: esperado um de
+#             {enforce, warn, off}, recebido '<X>'."
+#
+#  9. camera_strategy.prev_board_ref == "off"
+#     abort: "camera_strategy.prev_board_ref inválido: 'off' é o único valor
+#             suportado em v1 (anti-aging decision 2026-05-19). 'on' reservado v2."
+#
+# 10. video.language == "pt-BR"
+#     abort: "video.language inválido: 'pt-BR' é o único valor suportado v1,
+#             recebido '<X>'."
+#
+# 11. slug: regex ^[a-z0-9]+(-[a-z0-9]+)*$, 3..60 chars
+#     abort: "slug inválido: deve ser kebab-case (a-z, 0-9, hífens),
+#             3..60 chars. Recebido: '<X>'."
+#
+# Ordem de aplicação: 1 → 4 → 11 → 2 → 3 → 5 → 6 → 7 → 8 → 9 → 10.
+# (presença antes de tipos antes de valores antes de I/O)

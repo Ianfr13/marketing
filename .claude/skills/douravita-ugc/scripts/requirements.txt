@@ -1,0 +1,7 @@
+# Dependências do pipeline UGC — extraídas de references/orchestrator-spec.md (seção "requirements.txt").
+# ffmpeg precisa estar instalado no sistema (não vem pelo pip).
+
+requests>=2.31.0
+python-dotenv>=1.0.0
+ffmpeg-python>=0.2.0
+PyYAML>=6.0

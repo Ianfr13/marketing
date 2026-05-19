@@ -1,0 +1,211 @@
+camera_table_version: 3
+# v3 (2026-05-19) — CAMBIO ESTRUTURAL: clips passam de 15s/3 cuts para 8s/2 cuts.
+#   - Cada arc_role agora declara apenas slot1 + slot2 (slot3 ELIMINADO).
+#   - O slot3 antigo virou o novo slot2 (mantém a "imagem de fechamento" do clip).
+#   - O slot2 MACRO TRIPOD antigo (close estático no produto) foi REMOVIDO em
+#     todos os arc_roles — era a causa do bug "imagem solta no meio do vídeo"
+#     observado no smoke 2026-05-19. MACRO solo continua disponível mas só via
+#     escolha do monologue writer pra REVEAL específico (não cadência default).
+# v2 (2026-05-19) — adicionado bloco `action` por slot; trocado "close handheld"
+# em slots TRIPOD/MACRO por "close-up TRIPOD locked off pointed at product"
+# para reconciliar com a regra TRIPOD = static (sem shake).
+
+# Vocabulário canônico — usado pelo validador.
+# Distâncias usam SCREAMING_SNAKE_CASE (underscore) — esta é a representação
+# canônica em TODOS os arquivos. Templates de prompt (boards.md, clips.md)
+# DEVEM injetar exatamente estas strings.
+vocabulary:
+  povs: [SELFIE, TRIPOD]
+  distances:  # 7 níveis ordenados tight→wide
+    - MACRO
+    - TIGHT_CLOSE_UP
+    - MEDIUM_CLOSE_UP
+    - MEDIUM
+    - MEDIUM_WIDE
+    - THREE_QUARTER
+    - FULL_BODY_WIDE
+  bands:
+    TIGHT: [MACRO, TIGHT_CLOSE_UP]
+    MID:   [MEDIUM_CLOSE_UP, MEDIUM]
+    WIDE:  [MEDIUM_WIDE, THREE_QUARTER, FULL_BODY_WIDE]
+
+# Camera motion derivado deterministicamente de POV. Templates de clip leem
+# este mapa via {slotN_camera_motion}.
+camera_motion_by_pov:
+  SELFIE: "slight natural handheld micro-shake from her grip, breathing wobble only, no panning, no zoom"
+  # v3 (2026-05-19): a versão anterior usava "frozen frame, zero camera movement
+  # of any kind" que o Seedance interpretava como still photo — o sujeito também
+  # parava. Nova string separa CÂMERA (fixa) de SUJEITO (anima livremente).
+  TRIPOD: "locked-off on tripod, camera position fully static (no pan, no zoom, no shake, no drift), but the subject and her hands continue to move naturally inside the frame — fingers, product, facial micro-expressions all animate freely. This is a video take, not a still photograph"
+
+# Cadência por arc_role — 1 entry por arc_role × 2 slots (v3, 2026-05-19).
+# slot1 = frame inicial do clip (= o board PNG = input do Seedance i2v).
+# slot2 = corte final do clip — hard cut depois do slot1, novo destino visual.
+#
+# v2 tinha 3 slots (slot1 → slot2 mid → slot3 final). O slot2 da v2 quase sempre
+# era MACRO TRIPOD solo no produto, que o Seedance interpretava como "still photo
+# inserida no meio". Em v3 esse slot some — slot2 agora é o que era slot3 da v2.
+#
+# Por slot:
+#   pov              ∈ {SELFIE, TRIPOD}                  — define alocação de mãos
+#   distance         ∈ {7 distâncias canônicas}          — define framing
+#   action           — frase descritiva da ação física da criadora naquele beat
+#   hand_allocation  — alocação literal de mãos (SELFIE: 1 mão livre; TRIPOD: 2 mãos livres)
+#   emotional_beat   — tom/expressão (vocabulário calibrado)
+arc_roles:
+
+  FULL_ARC:
+    description: "board único de vídeo curto (até 8s) — comprime hook + convite em uma sequência"
+    rationale: "TIGHT_CLOSE_UP abre com gancho íntimo; THREE_QUARTER fecha com energia de convite warm — o produto está visível em ambos slots, sem cutaway estático"
+    slot1:
+      pov: SELFIE
+      distance: TIGHT_CLOSE_UP
+      action: "leaning slightly toward the lens, holding the product near her cheek with her right hand"
+      hand_allocation: "left hand off-frame holding phone; right hand holds product near cheek/face"
+      emotional_beat: "curious and leaning in"
+    slot2:
+      pov: SELFIE
+      distance: THREE_QUARTER
+      action: "extending the product toward the lens with her right hand in a warm invitation gesture, body open"
+      hand_allocation: "left hand off-frame holding phone; right hand extends product toward camera"
+      emotional_beat: "warm and conversational, gently inviting"
+
+  HOOK:
+    description: "primeiro board de vídeo longo — intimidade máxima, espectador decide se continua"
+    rationale: "selfie TIGHT abre com hook íntimo; selfie WIDE introduz produto e contexto físico (corpo + ambiente)"
+    slot1:
+      pov: SELFIE
+      distance: TIGHT_CLOSE_UP
+      action: "leaning into the lens with eyebrows raised, delivering the hook line directly to camera"
+      hand_allocation: "left hand off-frame holding phone; right hand free for product/gesture near cheek"
+      emotional_beat: "curious and leaning in, eyebrows raised, drawing the viewer in"
+    slot2:
+      pov: SELFIE
+      distance: MEDIUM_WIDE
+      action: "presenting the product near her shoulder, first visual introduction with body and kitchen context visible"
+      hand_allocation: "left hand off-frame holding phone; right hand presents product near shoulder"
+      emotional_beat: "opening up, first contact with product"
+
+  HOOK+SETUP:
+    description: "board 1 de vídeo de 2 boards — combina hook e setup; conexão emocional + introdução do produto"
+    rationale: "selfie TIGHT cria conexão emocional íntima; tripod MEDIUM apresenta o produto com credibilidade (duas mãos)"
+    slot1:
+      pov: SELFIE
+      distance: TIGHT_CLOSE_UP
+      action: "holding the product up close to her face with her right hand, leaning toward the lens"
+      hand_allocation: "left hand off-frame holding phone; right hand holds product up close to face"
+      emotional_beat: "curious and leaning in, gently building context"
+    slot2:
+      pov: TRIPOD
+      distance: MEDIUM
+      action: "presenting the product with both hands at chest height, camera locked-off, first credible reveal — fingers turning the label toward the lens"
+      hand_allocation: "both hands free on product — tripod locked off, product presented at chest height"
+      emotional_beat: "confiding warmly, first credible presentation"
+
+  SETUP:
+    description: "board contextual de meio — apresenta produto casualmente sem ainda demonstrar uso"
+    rationale: "selfie casual mantém o tom conversacional; tripod fecha entregando o produto à próxima fase"
+    slot1:
+      pov: SELFIE
+      distance: MEDIUM_CLOSE_UP
+      action: "holding the product near her shoulder with her right hand, casual delivery"
+      hand_allocation: "left hand off-frame holding phone; right hand holds product near shoulder"
+      emotional_beat: "gently building context, grounded"
+    slot2:
+      pov: TRIPOD
+      distance: MEDIUM
+      action: "product centered with both hands, tripod locked off, fingers tracing the label as she hands context to the product"
+      hand_allocation: "both hands free on product — locked off tripod, product front and center"
+      emotional_beat: "confiding warmly, handing context to the product"
+
+  MAIN:
+    description: "boards do meio — demonstração e prova; produto é protagonista, criadora reage no fim"
+    rationale: "tripod inicia com produto nas mãos pra credibilidade; selfie WIDE fecha com reação corporal warm ao resultado"
+    slot1:
+      pov: TRIPOD
+      distance: MEDIUM
+      action: "explaining with the product held at chest height, both hands engaged, fingers gently rotating the product to face the lens"
+      hand_allocation: "both hands free on product — explaining, product held at chest"
+      emotional_beat: "confiding warmly"
+    slot2:
+      pov: SELFIE
+      distance: THREE_QUARTER
+      action: "body language reacting to the result, free hand gesturing in approval, product still visible near her shoulder"
+      hand_allocation: "left hand off-frame holding phone; right hand free, body language reacting to result"
+      emotional_beat: "pleasantly surprised, reacting to the result"
+
+  REVEAL:
+    description: "board de revelação do produto — mostra o produto em detalhe com a criadora reagindo"
+    rationale: "tripod MEDIUM prepara o produto com duas mãos; selfie MEDIUM_CLOSE_UP fecha com reação facial à revelação"
+    slot1:
+      pov: TRIPOD
+      distance: MEDIUM
+      action: "opening the packaging or rotating the product with both hands at chest height, building anticipation, fingers actively interacting"
+      hand_allocation: "both hands free on product — opening/turning packaging at chest height"
+      emotional_beat: "confiding warmly, preparing the reveal"
+    slot2:
+      pov: SELFIE
+      distance: MEDIUM_CLOSE_UP
+      action: "reacting to the reveal with an open expression, free hand near her face, product visible near her shoulder"
+      hand_allocation: "left hand off-frame holding phone; right hand free near face, reacting to the reveal"
+      emotional_beat: "pleasantly surprised, sharing the discovery"
+
+  APPLY:
+    description: "board de demonstração de uso — ação física do produto sendo aplicado"
+    rationale: "aplicação exige tripod (duas mãos engajadas); slot2 mantém tripod no resultado entregue, sem cutaway estático"
+    slot1:
+      pov: TRIPOD
+      distance: MEDIUM
+      action: "product and recipient in both hands at chest height, fingers actively starting the application step (lifting the lid, tilting the scoop)"
+      hand_allocation: "both hands free on product — product and container in both hands, applying"
+      emotional_beat: "confiding warmly, mid-application"
+    slot2:
+      pov: TRIPOD
+      distance: MEDIUM
+      action: "holding the finished result (mixed glass, ready product) with both hands at chest height, gently raising it toward the lens"
+      hand_allocation: "both hands free on product — holding final result (mixed glass, ready product), raising slightly"
+      emotional_beat: "quietly satisfied, presenting the result"
+
+  APPLY+CLOSER:
+    description: "board 2 de vídeo de 2 boards — combina demonstração e fechamento; resultado + convite"
+    rationale: "tripod MEDIUM mostra a aplicação com credibilidade; selfie WIDE fecha com energia de convite e corpo visível"
+    slot1:
+      pov: TRIPOD
+      distance: MEDIUM
+      action: "presenting and initiating the application with both hands at chest height, fingers visibly interacting with the product"
+      hand_allocation: "both hands free on product — presenting and initiating the application"
+      emotional_beat: "confiding warmly"
+    slot2:
+      pov: SELFIE
+      distance: THREE_QUARTER
+      action: "extending the product toward the lens with right hand, body open in invitation, kitchen context visible"
+      hand_allocation: "left hand off-frame holding phone; right hand extends product toward camera in invitation"
+      emotional_beat: "quietly satisfied, gently inviting"
+
+  CLOSER:
+    description: "boards finais — conexão emocional e CTA; última imagem do vídeo"
+    rationale: "selfie TIGHT abre com convicção íntima; selfie THREE_QUARTER fecha como última imagem do vídeo, corpo + produto + ambiente"
+    slot1:
+      pov: SELFIE
+      distance: TIGHT_CLOSE_UP
+      action: "leaning into the lens, free hand gesturing the recommendation directly to camera"
+      hand_allocation: "left hand off-frame holding phone; right hand free, gesturing recommendation"
+      emotional_beat: "confiding warmly, expressing conviction"
+    slot2:
+      pov: SELFIE
+      distance: THREE_QUARTER
+      action: "extending the product toward the lens in a soft invitation, body open and warm, kitchen visible behind"
+      hand_allocation: "left hand off-frame holding phone; right hand extends product toward camera in soft invitation"
+      emotional_beat: "gently inviting, warm closer"
+
+# Validation rules para band_coverage = "enforce" (default no briefing v1)
+band_coverage:
+  # v2 (2026-05-19): regra agrega slot1+slot2+slot3 de cada arc_role na sequência
+  # — slot1 sozinho não cobre WIDE em nenhum arc_role canônico, então a regra
+  # antiga (slot1 only) sempre falhava. A regra correta é sobre o VÍDEO COMPLETO:
+  # ao longo de N boards × 3 cuts, o espectador precisa ver TIGHT + MID + WIDE.
+  rule: "Em uma sequência de N >= 2 boards, a distribuição de bands AGREGADA (slot1+slot2+slot3 de cada arc_role) DEVE cobrir pelo menos 1 TIGHT + 1 MID + 1 WIDE. Em N=1 a regra não aplica (vídeo curto)."
+  abort_message: "band_coverage=enforce: sequência [{arc_roles}] tem distribuição agregada de bands {distribution} — falta cobertura de {missing_bands}. Ajustar assign_arc_roles, trocar para band_coverage=warn, ou ajustar cadência em camera-table.yaml."
+
+# Esta tabela substitui scripts/steps/boards.py:91-146 _ARC_ROLE_TABLE.
+# Loader deve emitir DeprecationWarning se _ARC_ROLE_TABLE for usado diretamente.

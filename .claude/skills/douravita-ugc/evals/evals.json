@@ -1,0 +1,66 @@
+{
+  "skill_name": "douravita-ugc",
+  "description": "Eval set para verificar trigger correto da skill douravita-ugc (geração de vídeo UGC com criadora 55+ falando sobre suplemento Douravita). Mistura should-trigger (UGC talking-head) e should-not-trigger (peças estáticas, VSL, advertorial, post de canal).",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "gera ugc creatina mulher 60 anos pra meta, 30 segundos",
+      "expected_trigger": true,
+      "rationale": "Pedido direto de UGC vertical com criadora 60+ falando sobre suplemento Douravita — core use case da skill."
+    },
+    {
+      "id": 2,
+      "prompt": "preciso de um vídeo de 30s tipo review pra ômega 3, foco em menopausa, com uma senhora falando na câmera",
+      "expected_trigger": true,
+      "rationale": "Talking-head review estilo UGC, suplemento Douravita, persona 55+ — fluxo completo personagem→monólogo→boards→clips."
+    },
+    {
+      "id": 3,
+      "prompt": "monta vídeo talking-head pra colágeno 65+ usando aquela foto do potinho que tá em brand/produtos/colageno.png",
+      "expected_trigger": true,
+      "rationale": "Talking-head vertical com referência de produto Douravita + persona 65+ — pipeline UGC completo (etapa 2 usa o asset)."
+    },
+    {
+      "id": 4,
+      "prompt": "criadora falando sobre suplemento Douravita, formato vertical 9:16, 60 segundos, voz natural pt-BR",
+      "expected_trigger": true,
+      "rationale": "Specs explícitos do output UGC (vertical, criadora falando, áudio pt-BR) — match exato com a skill."
+    },
+    {
+      "id": 5,
+      "prompt": "quero 4 clips de 15 segundos pra montar um UGC de 60s da creatina, mesma personagem em todos",
+      "expected_trigger": true,
+      "rationale": "Pedido descreve a estrutura interna do pipeline (N boards de 15s com consistência de personagem) — uso central."
+    },
+    {
+      "id": 6,
+      "prompt": "cria post de instagram pra creatina com headline e CTA",
+      "expected_trigger": false,
+      "rationale": "Post estático de IG — deve cair em canais/ (instagram-thread-carousel ou similar), não em UGC em vídeo."
+    },
+    {
+      "id": 7,
+      "prompt": "escreve VSL longo pra ômega 3, roteiro completo com hook, stack mechanism e oferta",
+      "expected_trigger": false,
+      "rationale": "VSL é vídeo longo com roteiro de vendas estilo Derick — deve usar vsl-copywriting, não UGC talking-head curto."
+    },
+    {
+      "id": 8,
+      "prompt": "advertorial sobre colágeno no formato editorial de 20 páginas, método Felipe",
+      "expected_trigger": false,
+      "rationale": "Advertorial = artigo editorial longo escrito, não vídeo — deve usar advertorial-copy."
+    },
+    {
+      "id": 9,
+      "prompt": "monta peça estática de creatina pra meta ads, formato feed quadrado",
+      "expected_trigger": false,
+      "rationale": "Criativo estático para Meta — deve usar generate-ad (pipeline Wavespeed/Nano Banana imagem), não UGC em vídeo."
+    },
+    {
+      "id": 10,
+      "prompt": "gera 50 ads carrossel da creatina pra TOFU/MOFU",
+      "expected_trigger": false,
+      "rationale": "Lote em escala de carrosséis estáticos — escopo do generate-ad, não UGC."
+    }
+  ]
+}

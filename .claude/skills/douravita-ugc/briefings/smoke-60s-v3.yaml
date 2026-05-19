@@ -1,0 +1,79 @@
+# =============================================================================
+# Briefing canônico do pipeline UGC Douravita.
+# Cada campo abaixo é LITERAL — o pipeline lê e injeta direto nos prompts de
+# imagem/vídeo. Modificar aqui = modificar o output final.
+# Zero default invisível: se faltar campo obrigatório, o pipeline ABORTA na
+# validação (não tenta adivinhar). É de propósito — quero diff reproduzível.
+# Este arquivo é o exemplo de referência (Cristina-Creatina) que uso pra
+# validar mudanças de schema antes de subir leva nova.
+# =============================================================================
+
+briefing_version: 1
+slug: "smoke-60s-v3"
+# Smoke test do pipeline v3 (8s/2 cuts) — 2026-05-19.
+# 60s → 8 boards (HOOK + 6 MAIN + REVEAL + CLOSER).
+# Custo Wavespeed estimado: 60s × $0.216 = ~$12.96 standard.
+# Objetivo do smoke: validar (a) palavras erradas/repetidas, (b) imagem
+# solta no meio, (c) palavra cortada no boundary entre clips, (d) respiro
+# natural entre clips. Comparar com smoke-gpt2/final.mp4 (v1, 30s/2 clips).
+
+personagem:
+  age: 67
+  ethnicity: "Brazilian, light brown skin"
+  # hair: silver streaks SÓ nas têmporas, não cabelo todo grisalho —
+  # decisão anti-aging 19/05: avatar é mulher 67 que cuida da aparência,
+  # não vovó estereotipada de cabelo branco.
+  hair: "shoulder-length warm chestnut with subtle silver streaks at the temples"
+  # outfit: crewneck + manga 3/4 + sem logo. Logo na roupa quebra consistência
+  # entre clipes (cada geração inventa logo diferente).
+  outfit: "cream silk blouse, crewneck, three-quarter sleeves, no logos"
+  # distinctive_features: âncoras pequenas mas REPETÍVEIS — mole + unhas curtas
+  # forçam o modelo a manter a MESMA Cristina entre clipes (face_lock).
+  distinctive_features: "small mole on left cheekbone, warm hazel eyes, manicured short nails"
+  # vibe: descrição em PT-BR de propósito — o subagente de prompt traduz pro EN
+  # mantendo o espírito. "classe A-B paulistana" é mais útil que adjetivo solto.
+  vibe: "vibrant, well-groomed classe A-B paulistana — apartamento bem decorado, NÃO vovó estereótipo, mulher ativa que mantém pilates"
+
+local:
+  tipo: "modern São Paulo apartment kitchen"
+  # paleta: neutros quentes — evita cozinha clínica branca (parece anúncio de
+  # remédio) e evita madeira escura rústica (parece sítio).
+  paleta: "warm neutrals — cream cabinetry, light oak floor, white marble countertop"
+  # ancoras_visuais: lista FECHADA — o pipeline injeta as 4 em todo clipe pra
+  # garantir continuidade espacial. Não adicionar mais de 5 (vira ruído no prompt).
+  ancoras_visuais:
+    - "single floor-to-ceiling window on the left"
+    - "matte black pendant lamp over island"
+    - "small herb planter on windowsill"
+    - "white marble countertop"
+  # hora_do_dia: "late morning" + "soft diffused" = luz natural sem sombra dura.
+  # Se mudar pra "golden hour" os clipes ficam alaranjados demais e a creatina
+  # (label dourado) some no fundo.
+  hora_do_dia: "late morning, soft diffused daylight streaming from left window, no harsh shadows"
+
+produto:
+  nome: "Creatina Douravita"
+  formato: "pote branco fosco 200g, label dourado com tipografia serifada, tampa preta"
+  # imagem: caminho RELATIVO ao próprio briefing.yaml (não ao cwd, não ao repo).
+  # Confirme que o asset existe ANTES de rodar o pipeline — ele só valida na
+  # hora de gerar o board e aborta tarde se o arquivo sumiu.
+  imagem: "./assets/creatina-frente.jpg"
+
+video:
+  duration_s: 60
+  # brief: história em 1ª pessoa, tom "amiga confidenciando". O subagente de
+  # monólogo expande isso em fala natural com pausas — não escreva o roteiro
+  # aqui, escreve só o ARCO.
+  brief: "Cristina, 67, conta como voltou a fazer pilates 3x na semana depois de começar a tomar creatina Douravita. Tinha desistido por causa do cansaço pós-menopausa. Tom: amiga confidenciando, não vendedora."
+  language: "pt-BR"
+
+camera_strategy:
+  # clip_mode: "cadenced" = cortes ritmados (3-5s por clipe). Alternativa
+  # "longform" = um plano longo de 15s+ (mais difícil, mais imersivo).
+  clip_mode: "cadenced"
+  # band_coverage: "enforce" = pipeline garante cobertura de todas as bandas
+  # de câmera (close/medium/wide) na storyboard. "relaxed" deixa o LLM decidir.
+  band_coverage: "enforce"
+  # prev_board_ref: "off" = cada clipe é gerado isoladamente. "on" tenta
+  # referenciar o board anterior pra coerência (custa mais, nem sempre vale).
+  prev_board_ref: "off"
