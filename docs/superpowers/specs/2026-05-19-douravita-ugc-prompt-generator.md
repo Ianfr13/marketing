@@ -28,6 +28,10 @@ Hoje o pipeline `/douravita-ugc` renderiza 4 templates fixos em `references/prom
 5. **Avatar errado calibrado.** O conteúdo dos templates falava de "mulher 55+ menopausa, vovó conversando com vovó". A marca real é **longevidade ativa**, target **homens E mulheres 55-75 (mix 68%/32%)**, voz é **amigo de confiança científico-empoderador**, e vocábulos como `idoso/terceira idade/velhice/aposentado/vovó` são **proibidos absolutos**. Templates atuais tinham aging drift conceitual.
 6. **Modelo desatualizado.** `monologue.py` ainda usa `claude-sonnet-4-5` default. Sonnet 4.6 e Opus 4.7 já disponíveis com instruction-following melhor e prompt caching nativo.
 7. **Sem caching, sem structured output.** Cada call paga full input tokens; output JSON depende de regex `_JSON_ARRAY_RE` pra extrair de markdown — frágil.
+8. **Cortes entre clips visivelmente abruptos.** Cada clip Seedance é gerado independente — boundary entre clips revela pose mudando. Concat ffmpeg expõe o corte. N boards → N clips sem relação visual de continuidade.
+9. **Retry só pra NSFW.** Erros transientes de API (5xx, network, timeout, malformed) caem em `APIError` sem retry — pipeline para e exige `--resume`. NSFW tem 3 tiers progressivos; resto, zero.
+10. **Upload em catbox.moe (público, terceiro).** Cliente `tmpup` próprio (`tmpup.douravita.com.br`, infra interna) já implementado em `scripts/api/tmpup.py` mas pipeline ainda chama catbox.
+11. **Sem opção Seedance fast.** API expõe `bytedance/seedance-2.0-fast/image-to-video` (-17% custo) mas não há toggle no briefing.
 
 ### O que queremos
 
@@ -48,6 +52,11 @@ Pipeline onde a LLM **lê o briefing inteiro** (incluindo sinais narrativos novo
 | **D7** | **Avatar não é fixo na skill** — briefing dita persona completa por vídeo. `_core_voice.md` é agnóstico a gênero/idade específica; carrega só universo da marca (longevidade ativa) + dores/desejos amplos do target 55-75 + vocab proibido global. | Travada |
 | **D8** | **Auto-aprovar plan** se passar validators + judge. Sem human-in-the-loop no MVP. Calibrar confiança via dry-runs antes de queimar Wavespeed real. | Travada |
 | **D9** | **Hard gates via JSON Schema** — POV/distance/tone/arc_role como enum fechado no `response_format`. LLM nunca inventa valor fora do vocabulário. Word count enforçado por validator pós-call (Sonnet não conta palavras determinístico). | Travada |
+| **D10** | **Frame continuity entre clips** — N clips ⇒ **N+1 boards**. `chunks[K].slot2 == chunks[K+1].slot1` em pov/distance/action/hand_allocation/emotional_beat (LLM enforça no plan; validator double-check). Pipeline gera board de transição `board_K_end == board_K+1_start` (1 string reutilizada). Clip K+1 usa esse board como **input image** do Seedance → primeira frame do K+1 idêntica ao board (garantido). Último frame do clip K não é cosheado — Wavespeed Seedance 2.0 atual não expõe `end_image_url` (fal.ai expõe; migrar como OQ4 se snap for visível em smoke). Mitigação MVP: prompt engineering. | Travada (feedback visual 2026-05-19) |
+| **D11** | **Retry policy unificado por etapa de geração** — Erros transientes (5xx, network, timeout, malformed response) ganham 3 retries com backoff exponencial (1s, 4s, 16s) por job. NSFW continua com 3 tiers separados (suffix safe → simplify pose → regen char). Retry total = retry_generic ∪ retry_nsfw, contabilizado em `state.retry_log[]`. Antes: só NSFW tinha retry; erro de API falhava silencioso. | Travada (feedback visual 2026-05-19) |
+| **D12** | **Upload host = tmpup.douravita.com.br** (não catbox.moe). Cliente já implementado em `scripts/api/tmpup.py`. Migrar etapa 2 + uploads downstream de boards/clips/character. Catbox vira fallback secundário se tmpup down. | Travada (feedback visual 2026-05-19) |
+| **D13** | **Seedance fast como opção barata** — `briefing.camera_strategy.seedance_model: standard|fast` (default `standard`). `fast` usa `bytedance/seedance-2.0-fast/image-to-video` (~17% mais barato, qualidade similar em smoke). Env override `SEEDANCE_MODEL=fast` força em todos os briefings. | Travada (feedback visual 2026-05-19) |
+| **D14** | **Visual call em batch único** (resolve OQ3) — Call 3 devolve N+1 boards + N clips numa única chamada JSON. Se output_tokens estourar (>40k), fallback automático: splittar por arc_role group em 2-3 sub-calls. | Travada (feedback visual 2026-05-19) |
 
 ---
 
@@ -61,7 +70,7 @@ Pipeline onde a LLM **lê o briefing inteiro** (incluindo sinais narrativos novo
        ▼
 Etapa 0  briefing load + schema validate (v2-aware)
 Etapa 1  budget guard (igual hoje)
-Etapa 2  upload produto → catbox (igual hoje)
+Etapa 2  upload produto → tmpup (`scripts/api/tmpup.py`) — migrado de catbox
        │
        ▼
 ┌───────────────────────────────────────────────────────────────────────┐
@@ -173,7 +182,134 @@ Etapas 6-9  boards gen (Wavespeed gpt-image-2/edit) → clips gen
 - POV/distance/tone? NÃO — LLM decide do enum. Python valida enum + band coverage agregado.
 - Ambient audio? NÃO — LLM escolhe do enum sugerido (kitchen/living room/office/quiet room).
 - `cut1_end`? Continua determinístico (`duration_s/2` arredondado a 0.5s) — placeholder no clip_prompt já vem do LLM mas Python verifica casamento.
-- Upload catbox, gen image/video API calls, download, ffmpeg — totalmente mecânico Python.
+- Upload tmpup, gen image/video API calls, download, ffmpeg — totalmente mecânico Python.
+
+### Frame continuity entre clips (D10) — N+1 boards
+
+Mudança arquitetural importante vinda do feedback visual 2026-05-19: corte entre clips deve ser **imperceptível**, não aparente. Concat ffmpeg de N clips independentes hoje revela boundary visualmente abrupto. Solução: N clips precisam de **N+1 boards** com pose compartilhada.
+
+```
+N=4 boards hoje:
+  board_1 ──► clip_1 (8s)
+  board_2 ──► clip_2 (8s)     ← cut visível
+  board_3 ──► clip_3 (8s)     ← cut visível
+  board_4 ──► clip_4 (8s)
+
+N+1 = 5 boards depois (D10):
+  board_1_start ──► clip_1  (termina visualmente na pose B)
+  board_1_end (= board_2_start, mesma string)
+              ──► clip_2 (começa em B, termina em C)  ← cut imperceptível
+  board_2_end (= board_3_start)
+              ──► clip_3 (começa em C, termina em D)
+  board_3_end (= board_4_start)
+              ──► clip_4 (começa em D, termina em E)
+  board_4_end (frame final do vídeo)
+```
+
+**Regras de coerência no PLAN (Call 1):**
+- `chunks[K].slot2 == chunks[K+1].slot1` em **todos** os campos: `pov`, `distance`, `action`, `hand_allocation`, `emotional_beat`. LLM responsável por garantir.
+- Validator Layer 1 enforça igualdade exata por chunk consecutivo.
+
+**Pipeline mecânico:**
+- Etapa 6 (boards gen) gera N+1 boards. Boards "compartilhados" (`board_K_end == board_K+1_start`) usam o **mesmo prompt** + **mesmas refs** ([IMAGE1=character, IMAGE2=produto]) — gera 1 board apenas, reaproveita.
+- Etapa 8 (clips gen): clip K usa `board_K_start` como **input image** do Seedance (`image` no payload — frame **inicial** garantido).
+- Etapa 9 (montage): ffmpeg concat dos N clips.
+
+**Verdade técnica sobre o boundary** (importante — afeta expectativa):
+
+Wavespeed Seedance 2.0 i2v atual aceita apenas `image` (frame inicial) + `prompt`. **Não** aceita `end_image` no endpoint documentado. Significa:
+
+- ✅ **Frame inicial do clip K+1 é EXATAMENTE o board K+1_start** (garantido pela API).
+- ⚠️ **Último frame do clip K é gerado livre pelo Seedance** — controlado apenas pelo prompt, NÃO cosheado a uma imagem alvo.
+
+Resultado: continuidade de **identidade + cenário + framing** entre clips é garantida (mesma criadora, mesma cozinha, mesma luz, mesma pose inicial controlada). Pode haver pequeno snap de pose/expressão no boundary se o Seedance terminar o clip K numa pose ligeiramente diferente da pose do board_K+1_start. Mitigação: prompt do clip K termina com `"...ends with the same pose described in the next clip's input image: <descrição compacta>"`.
+
+**Solução completa (end_image_url) — depende do provider:**
+
+| Provider | end_image conditioning? | Custo | Notas |
+|---|---|---|---|
+| Wavespeed Seedance 2.0 (atual) | ❌ Não documentado | $0.216/s | Default. Aceitar snap leve. |
+| fal.ai Seedance 2.0 | ✅ `end_image_url` documentado | TBD | Migrar transport se snap for inaceitável. |
+| Bytedance Seedance 2.0 reference-to-video | ✅ Múltiplas refs `[Image1]`/`[Image2]` | TBD | API diferente; experimental. |
+| Replicate LTX 2.3 | ✅ `last_frame_image` (interpolation) | TBD | Provider diferente; qualidade Seedance é superior pra UGC. |
+
+**Decisão MVP:** ficar em Wavespeed Seedance 2.0 (atual) sem end_image. Aceitar snap leve. Mitigar via prompt. Se smoke da Fase 2 mostrar boundary visivelmente ruim, abrir OQ4 e migrar pra fal.ai.
+
+**Custo extra:** 1 board adicional por vídeo (~$0.10-0.20 estimado, confirmar smoke). N=4 vídeo → 5 boards em vez de 4. Total ainda dominado por Wavespeed clips ($3+ cada).
+
+**Trade-off vs alternativa "extrair último frame via ffmpeg":** poderíamos rodar `ffmpeg -ss N-0.05 -vframes 1 last.png` no fim do clip K e usar como input do K+1. **Não escolhido** porque o último frame real do Seedance pode ter motion blur, expressão estranha ou lip-mid-syllable. Board gerado controlado pelo gpt-image-2 bate pose limpa, **e** o board é decidido pelo PLAN antes da geração do clip (lock-before-generate).
+
+### Retry policy unificado (D11) — todas as etapas de geração
+
+Hoje só NSFW tem retry (3 tiers progressivos). Erros transientes de API (5xx, network, timeout, response malformed) caíam direto pra `APIError` (exit 3) sem retry — quando uma falha era transient, pipeline parava e exigia `--resume`.
+
+D11 adiciona **retry genérico em camadas** por job de geração (LLM calls, character keyframe gen, board gen, clip gen):
+
+```
+Erro transient detectado
+       │
+       ▼
+Retry 1 (backoff 1s)  ──► sucesso? sim → continua
+       │ falha
+       ▼
+Retry 2 (backoff 4s)  ──► sucesso? sim → continua
+       │ falha
+       ▼
+Retry 3 (backoff 16s) ──► sucesso? sim → continua
+       │ falha
+       ▼
+APIError (exit 3) — registra em state.retry_log[]
+```
+
+**Classificação de erros:**
+
+| Erro | Retry? | Por quê |
+|---|---|---|
+| HTTP 5xx | ✅ Sim | Servidor pode estar instável momentaneamente |
+| HTTP 429 (rate limit) | ✅ Sim | Backoff maior (multiplicar 4x) |
+| Network timeout | ✅ Sim | Pode ser hiccup de rede |
+| Connection reset | ✅ Sim | Idem |
+| HTTP 400 (bad request) | ❌ Não | Payload inválido; retry não resolve |
+| HTTP 401/403 (auth) | ❌ Não | Secret errado |
+| Response malformed (JSON parse fail) | ✅ Sim | LLM pode ter cuspido bobeira; tenta de novo |
+| Schema validation fail | ✅ Sim (1×) | Já tratado em validators (Layer 1 retry) |
+| NSFW content_moderated | ❌ Não (entra no fluxo NSFW separado) | Lógica diferente — 3 tiers progressivos |
+
+**State logging:** cada retry adiciona entry em `state.retry_log[]`:
+```json
+{
+  "phase": "clip_gen" | "board_gen" | "character_gen" | "llm_call",
+  "item_id": "clip_3" | "board_5" | "plan_call_1",
+  "attempt": 2,
+  "error": "timeout after 30s",
+  "backoff_s": 4,
+  "timestamp": "2026-05-19T10:23:45Z"
+}
+```
+
+Permite debug post-mortem e detecta provider instabilities ("Wavespeed teve 80% retry hoje").
+
+**Implementação:** decorator `@retry_on_transient` em `scripts/api/{wavespeed,llm,tmpup}.py`. Reusa lógica existente de `_request_with_retries()` em `wavespeed.py`; generalizar pra módulo `scripts/api/_retry.py`.
+
+---
+
+**Validator de continuidade** em `validate_plan()`:
+```python
+def _check_slot_continuity(chunks: list[dict]) -> list[str]:
+    """Garante chunks[K].slot2 == chunks[K+1].slot1 (D10)."""
+    violations = []
+    for k in range(len(chunks) - 1):
+        s2 = chunks[k]["slot2"]
+        s1_next = chunks[k+1]["slot1"]
+        for field in ("pov", "distance", "action", "hand_allocation",
+                      "emotional_beat"):
+            if s2[field] != s1_next[field]:
+                violations.append(
+                    f"continuity: chunks[{k}].slot2.{field}={s2[field]!r} != "
+                    f"chunks[{k+1}].slot1.{field}={s1_next[field]!r}"
+                )
+    return violations
+```
 
 ---
 
@@ -215,6 +351,10 @@ camera_strategy:
   clip_mode: "cadenced" | "continuous"   # default "continuous" em v2
   band_coverage: "enforce" | "warn" | "off"
   prev_board_ref: "off"   # único valor v1 — descontinuado em v2 (LLM decide)
+  seedance_model: "standard" | "fast"    # NOVO v2 (D13) — default "standard"
+                                          # "fast" = bytedance/seedance-2.0-fast,
+                                          # ~17% mais barato. Env override:
+                                          # SEEDANCE_MODEL=fast força globalmente
 ```
 
 ### Campos novos v2 (todos opcionais — pipeline graceful sem)
@@ -472,6 +612,8 @@ System prompt pesado — o playbook destilado:
 
 ### Phase=visual
 
+**N clips ⇒ N+1 boards (D10 frame continuity).** Os boards de transição (índices 2..N) são simultaneamente o frame final do clip K-1 e o frame inicial do clip K.
+
 ```json
 {
   "type": "object",
@@ -480,13 +622,18 @@ System prompt pesado — o playbook destilado:
   "properties": {
     "boards": {
       "type": "array",
-      "minItems": 1,
+      "minItems": 2,
       "items": {
         "type": "object",
-        "required": ["board_id","arc_role","board_prompt","refs"],
+        "required": ["board_id","role","arc_role","board_prompt","refs"],
         "additionalProperties": false,
         "properties": {
           "board_id": {"type": "integer", "minimum": 1},
+          "role": {
+            "type": "string",
+            "enum": ["clip_start", "transition", "video_end"],
+            "description": "clip_start = frame inicial do clip K; transition = frame final do clip K-1 E inicial do clip K (boards 2..N); video_end = frame final do último clip"
+          },
           "arc_role": {"type": "string"},
           "board_prompt": {"type": "string", "minLength": 30, "maxLength": 400},
           "refs": {
@@ -494,6 +641,13 @@ System prompt pesado — o playbook destilado:
             "items": {"type": "string", "enum": ["IMAGE1","IMAGE2"]},
             "minItems": 1,
             "maxItems": 2
+          },
+          "used_by_clips": {
+            "type": "array",
+            "items": {"type": "integer"},
+            "minItems": 1,
+            "maxItems": 2,
+            "description": "[K] se só clip K usa esse board como input; [K, K+1] se é transição entre dois clips"
           }
         }
       }
@@ -503,18 +657,27 @@ System prompt pesado — o playbook destilado:
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["clip_id","arc_role","clip_prompt"],
+        "required": ["clip_id","arc_role","clip_prompt","input_board_id"],
         "additionalProperties": false,
         "properties": {
           "clip_id": {"type": "integer", "minimum": 1},
           "arc_role": {"type": "string"},
-          "clip_prompt": {"type": "string", "minLength": 400, "maxLength": 4000}
+          "clip_prompt": {"type": "string", "minLength": 400, "maxLength": 4000},
+          "input_board_id": {"type": "integer", "description": "board_id do board usado como input image do Seedance"}
         }
       }
     }
   }
 }
 ```
+
+**Invariante de continuity (validator pós-call):**
+- `len(boards) == len(clips) + 1`
+- `boards[0].role == "clip_start"` e `boards[0].used_by_clips == [1]`
+- `boards[K].role == "transition"` e `used_by_clips == [K-1, K]` para `1 ≤ K ≤ N-1` (frame final do clip K e inicial do K+1)
+- `boards[N].role == "video_end"` (frame final do último clip)
+- `clips[K].input_board_id == boards[K].board_id` (input image bate)
+- Para cada par `(K, K+1)`, `board_prompt[K_end] == board_prompt[K+1_start]` (mesma string).
 
 Provider notes:
 - **Anthropic via OpenRouter** suporta `response_format: {type:"json_schema", json_schema: {...}}` (passthrough). Use.
@@ -545,6 +708,7 @@ Checks:
 12. **board_id contiguidade** — 1..N sem buracos.
 13. **estimated_seconds soma coerente** — `abs(sum - duration_s) ≤ duration_s × 0.15`.
 14. **visual_action contém objeto/produto** — heurística regex: `visual_action.lower()` deve mencionar `briefing.produto.nome` OU substantivo concreto de `briefing.local.ancoras_visuais`.
+15. **Slot continuity (D10)** — `chunks[K].slot2 == chunks[K+1].slot1` em `pov`/`distance`/`action`/`hand_allocation`/`emotional_beat` para todo `0 ≤ K < N-1`. Sem isso, frame continuity entre clips falha.
 
 Returns `(passed, violations)`. `passed = True` sse `violations == []`.
 
@@ -569,6 +733,10 @@ Para cada board:
 5. **arc_role bate com plan** — `boards[k].arc_role == plan.chunks[k].arc_role`.
 6. **Frame integrity guards** — substring proibido: `split-screen`, `grid 2x2`, `storyboard sheet`, `multiple panels`.
 7. **9:16 + framing literal** — substring: `9:16` E pelo menos UM de `phone-selfie` / `phone-on-tripod`.
+8. **N+1 boards count** — `len(boards) == len(clips) + 1` (D10).
+9. **Role enum coerente** — `boards[0].role == "clip_start"`; `boards[1..N-1].role == "transition"`; `boards[N].role == "video_end"`.
+10. **Transition prompt shared** — para todo `K` em `1..N-1`: `boards[K].board_prompt == boards[K-1].next_shared_prompt` (se LLM emite via 2 entries) OR mesma string emitida apenas uma vez (preferido — economiza tokens).
+11. **input_board_id consistency** — `clips[K].input_board_id == boards[K].board_id` para todo `K`.
 
 #### `validate_clip_prompts(clips: list[dict], plan: dict) -> tuple[bool, list[str]]`
 
@@ -704,7 +872,26 @@ Cache só ativa em modelos `anthropic/*`. Em outros, `cache_control` é dropped 
 
 ### Fallback
 
-Sem fallback transparent. Se OpenRouter falhar (5xx, rate limit, network), aborta com `LLMError` (exit code 3 — `APIError`). Pipeline pode ser retomado via `--resume` quando OpenRouter voltar.
+Aplicar **D11 retry policy unificado** em todas as chamadas: 3 retries com backoff exponencial (1s/4s/16s) pra erros transientes (5xx, 429, timeout, network, malformed JSON). Após 3 retries falharem, aborta com `LLMError` (exit code 3). Pipeline pode ser retomado via `--resume` quando OpenRouter voltar.
+
+### Retry helper compartilhado
+
+Refator: extrair lógica de `_request_with_retries()` em `wavespeed.py` pra módulo novo `scripts/api/_retry.py`. Expõe decorator `@retry_on_transient(max_attempts=3, base_backoff_s=1.0)`. Usado por `wavespeed.py`, `llm.py`, `tmpup.py`. Cada retry gravado em `state.retry_log[]`.
+
+### Upload de assets — tmpup (D12)
+
+Hoje `scripts/skill.py::main` (etapa 2) chama `catbox.upload()`. Migrar pra `tmpup.upload()` (`scripts/api/tmpup.py` já implementado). Diferenças:
+
+| Aspecto | Catbox (atual) | tmpup (D12) |
+|---|---|---|
+| Endpoint | `catbox.moe/user/api.php` | `tmpup.douravita.com.br/api/upload` |
+| Auth | sem auth ou `userhash` opcional | `X-API-Key: $TMPUP_API_KEY` obrigatória |
+| TTL | permanente (público até deletar manualmente) | configurável (`X-TTL-Days` header, default 30d) |
+| Privacidade | público — qualquer um com URL acessa | público também mas hospedado em infra Douravita |
+| Tamanho limite | 200MB | 500MB |
+| Response | plain-text URL | JSON `{ "url": "https://..." }` |
+
+Mantém catbox como **fallback secundário** se tmpup retornar 5xx persistente após 3 retries.
 
 ---
 
@@ -714,9 +901,13 @@ Sem fallback transparent. Se OpenRouter falhar (5xx, rate limit, network), abort
 
 1. Escrever `_core_voice.md`, `plan.md`, `character.md`, `visual.md` em `references/prompts/system/`.
 2. Mover `references/prompts/{character,boards,clips,monologue}.md` pra `references/prompts/archive/`.
-3. Adicionar `briefing_version: 2` ao schema; deixar v1 default.
+3. Adicionar `briefing_version: 2` ao schema; deixar v1 default. Novos campos: `persona_descricao`, `angulo_emocional`, `objecoes`, `historia_real`, `voz_notes`, `produto.diferenciais`, `cenas_chave`, `camera_strategy.seedance_model`.
 4. Implementar `scripts/api/llm.py` com `call_llm()`.
 5. Implementar `scripts/lint/{plan,character,visual}_lint.py`.
+6. Extrair `scripts/api/_retry.py` (decorator `@retry_on_transient`) — D11.
+7. Atualizar `scripts/skill.py` etapa 2 + `scripts/state.py:set_product` pra usar `tmpup` em vez de catbox (catbox vira fallback) — D12.
+8. Adicionar `SEEDANCE_MODEL` env + leitura de `briefing.camera_strategy.seedance_model` em `scripts/steps/clips.py` — D13.
+9. Estender `pipeline_state.json` schema: `retry_log[]` + `boards[K].role` + `boards[K].used_by_clips[]` + `clips[K].input_board_id` — D10/D11.
 
 ### Fase 1 — paths novos com feature flag
 
@@ -739,6 +930,10 @@ Métrica de sucesso:
 - Visual review humano: 3/3 vídeos parecem distintos (vs hoje onde tudo sai com mesma cadência).
 - Áudio PT-BR claro, lip-sync aceitável, sem palavras cortadas no boundary entre clips.
 - Vocabulário proibido (`idoso`, `vovó`, `velho`) zero ocorrências em todos os 3.
+- **Frame continuity (D10):** boundaries entre clips visualmente coerentes — pose/framing/identidade preservados. Se snap > "leve" e visível em >1 boundary → resolver OQ4 antes de Fase 3.
+- **Retry policy (D11):** state.retry_log[] populado quando transient acontecer. Zero ABORTS por erro transient único.
+- **tmpup migration (D12):** uploads via tmpup, fallback catbox documentado em log.
+- **Seedance fast (D13):** rodar 1 dos 3 briefings com `seedance_model: fast` pra comparar qualidade.
 
 ### Fase 3 — flip default
 
@@ -804,11 +999,15 @@ Spec assume continuous v3.1 (1 take, 8s, sem hard cut interno). Mas cadenced v2 
 
 **Resolver:** medir tempo médio entre runs em produção. Se >10min entre vídeos, ativar 1h beta.
 
-### Open question — OQ3: Visual call em batch ou por clip?
+### ✅ OQ3 — RESOLVIDO: Visual call em batch único (Decisão D14)
 
-Call 3 hoje propõe 1 chamada que devolve N boards + N clips. Para N=15 (vídeo 220s), output JSON ~50k tokens — perto do limite. Alternativa: 1 call por clip, paralelizada.
+Decidido em feedback visual 2026-05-19: Call 3 é **1 chamada única** que devolve N+1 boards + N clips em um JSON. Fallback automático: se output_tokens > 40k (estimar via N), split por arc_role group em 2-3 sub-calls.
 
-**Resolver:** medir output_tokens médio em smoke. Se >30k, splittar em sub-batches por arc_role group.
+### Open question — OQ4: end_image conditioning pra perfeição de boundary?
+
+D10 garante input image do clip K+1 = board_K_end (frame inicial perfeito). MAS o último frame do clip K é gerado livre pelo Seedance — pode ter snap leve de pose comparado ao board_K_end. Wavespeed Seedance 2.0 atual não expõe `end_image_url`; fal.ai expõe.
+
+**Resolver após Fase 2 smoke:** rodar 3 briefings com D10 puro no Wavespeed. Se boundaries entre clips ficarem visivelmente snappy, migrar Seedance transport pra fal.ai e passar `end_image_url` = `board_K_end.url`. Custo provavelmente similar; mudança de cliente HTTP isolada em `scripts/api/`.
 
 ---
 
