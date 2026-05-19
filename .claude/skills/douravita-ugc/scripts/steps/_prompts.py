@@ -274,6 +274,57 @@ def build_monologue_user_prompt(template_vars: dict) -> str:
 _load_prompt_template = load_template
 
 
+# ---------------------------------------------------------------------------
+# System prompts (LLM-as-orchestrator — D5) — NOVA API pós-2026-05-19
+# ---------------------------------------------------------------------------
+PhaseKind = Literal["plan", "character", "visual"]
+PHASES: Final[tuple[str, ...]] = ("plan", "character", "visual")
+
+_PROMPTS_SYSTEM_DIR: Final[Path] = (
+    Path(__file__).resolve().parent.parent.parent
+    / "references" / "prompts" / "system"
+)
+
+
+def load_system_prompt(phase: str) -> str:
+    """Carrega e concatena ``_core_voice.md`` + ``<phase>.md``.
+
+    Lê os arquivos do disco a cada chamada (sem cache) — adequado para
+    uso em contextos onde os placeholders ainda podem ser editados entre
+    execuções durante o desenvolvimento.
+
+    Args:
+        phase: "plan" | "character" | "visual".
+
+    Returns:
+        String do system prompt completo pronto pra mandar ao Sonnet.
+        Formato: conteúdo de ``_core_voice.md`` + separador ``---`` +
+        conteúdo de ``<phase>.md``.
+
+    Raises:
+        PromptLoadError: phase fora do enum, ou arquivo ausente/ilegível.
+    """
+    if phase not in PHASES:
+        raise PromptLoadError(
+            f"phase desconhecida: {phase!r}. Esperado um de: {PHASES}"
+        )
+
+    core_path = _PROMPTS_SYSTEM_DIR / "_core_voice.md"
+    phase_path = _PROMPTS_SYSTEM_DIR / f"{phase}.md"
+
+    for p in (core_path, phase_path):
+        if not p.exists():
+            raise PromptLoadError(f"system prompt ausente: {p}")
+
+    try:
+        core = core_path.read_text(encoding="utf-8")
+        block = phase_path.read_text(encoding="utf-8")
+    except OSError as exc:
+        raise PromptLoadError(f"falha ao ler system prompt: {exc}") from exc
+
+    return core.rstrip() + "\n\n---\n\n" + block.lstrip()
+
+
 __all__ = [
     "CHARACTER_TEMPLATE",
     "BOARDS_TEMPLATE",
@@ -281,7 +332,10 @@ __all__ = [
     "MONOLOGUE_TEMPLATE",
     "PromptLoadError",
     "PromptKind",
+    "PhaseKind",
+    "PHASES",
     "load_template",
+    "load_system_prompt",
     "_load_prompt_template",
     "build_character_prompt",
     "build_board_prompt",
