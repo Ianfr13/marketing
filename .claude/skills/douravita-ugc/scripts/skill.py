@@ -92,6 +92,10 @@ else:
 
 logger = logging.getLogger("ugc.skill")
 
+# Re-exports so tests can `from scripts.skill import BriefingError, validate_briefing`
+BriefingError = briefing_mod.BriefingError
+validate_briefing = briefing_mod.validate_briefing
+
 
 # ---------------------------------------------------------------------------
 # Pipeline math — calculate_pipeline + assign_arc_roles

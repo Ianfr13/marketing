@@ -55,6 +55,7 @@ _REQUIRED_PATHS = (
 _SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")  # pure kebab-case (no underscore)
 _BAND_COVERAGE_ALLOWED = {"enforce", "warn", "off"}
 _IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp"}
+VALID_SEEDANCE_MODELS: tuple[str, ...] = ("standard", "fast")
 
 
 class BriefingError(Exception):
@@ -130,7 +131,100 @@ def load_briefing(path: Path, *, mock_mode: bool = False) -> dict:
     return briefing
 
 
-def validate_briefing(briefing: dict, briefing_path: Path, *, mock_mode: bool = False) -> None:
+def _validate_v2_optional_fields(briefing: dict) -> None:
+    """Valida campos opcionais v2. Cada um aceita None/ausente.
+
+    Raises:
+        BriefingError: campo presente mas com tipo/estrutura inválida.
+    """
+    violations: List[str] = []
+
+    # persona_descricao: string se presente
+    pd = briefing.get("persona_descricao")
+    if pd is not None and not isinstance(pd, str):
+        violations.append(
+            f"[ABORT 0.8] persona_descricao deve ser string, got {type(pd).__name__}"
+        )
+
+    # angulo_emocional: string se presente
+    ae = briefing.get("angulo_emocional")
+    if ae is not None and not isinstance(ae, str):
+        violations.append(
+            f"[ABORT 0.8] angulo_emocional deve ser string, got {type(ae).__name__}"
+        )
+
+    # historia_real: string se presente
+    hr = briefing.get("historia_real")
+    if hr is not None and not isinstance(hr, str):
+        violations.append(
+            f"[ABORT 0.8] historia_real deve ser string, got {type(hr).__name__}"
+        )
+
+    # objecoes: lista de strings
+    objs = briefing.get("objecoes")
+    if objs is not None:
+        if not isinstance(objs, list) or not all(isinstance(x, str) for x in objs):
+            violations.append(
+                "[ABORT 0.8] objecoes deve ser lista de strings"
+            )
+
+    # voz_notes: lista de strings
+    vn = briefing.get("voz_notes")
+    if vn is not None:
+        if not isinstance(vn, list) or not all(isinstance(x, str) for x in vn):
+            violations.append(
+                "[ABORT 0.8] voz_notes deve ser lista de strings"
+            )
+
+    # produto.diferenciais: lista de strings
+    produto = briefing.get("produto")
+    if isinstance(produto, dict):
+        diffs = produto.get("diferenciais")
+        if diffs is not None:
+            if not isinstance(diffs, list) or not all(isinstance(x, str) for x in diffs):
+                violations.append(
+                    "[ABORT 0.8] produto.diferenciais deve ser lista de strings"
+                )
+
+    # cenas_chave: lista de dicts com momento/antes/depois
+    cenas = briefing.get("cenas_chave")
+    if cenas is not None:
+        if not isinstance(cenas, list):
+            violations.append(
+                "[ABORT 0.8] cenas_chave deve ser lista de objetos"
+            )
+        else:
+            for i, cena in enumerate(cenas):
+                if not isinstance(cena, dict):
+                    violations.append(
+                        f"[ABORT 0.8] cenas_chave[{i}] não é dict"
+                    )
+                else:
+                    for required in ("momento", "antes", "depois"):
+                        if required not in cena or not isinstance(cena[required], str):
+                            violations.append(
+                                f"[ABORT 0.8] cenas_chave[{i}].{required} ausente ou não-string"
+                            )
+
+    # camera_strategy.seedance_model: enum (default "standard" se ausente)
+    cs = briefing.get("camera_strategy", {})
+    sm = cs.get("seedance_model", "standard") if isinstance(cs, dict) else "standard"
+    if sm not in VALID_SEEDANCE_MODELS:
+        violations.append(
+            f"[ABORT 0.8] camera_strategy.seedance_model={sm!r} inválido. "
+            f"Esperado um de: {VALID_SEEDANCE_MODELS}"
+        )
+
+    if violations:
+        raise BriefingError("\n".join(violations))
+
+
+def validate_briefing(
+    briefing: dict,
+    briefing_path: "Path | None" = None,
+    *,
+    mock_mode: bool = False,
+) -> None:
     """Valida dict carregado contra o schema canônico.
 
     Aplica todas as validation rules. Acumula TODAS as violations e levanta
@@ -139,6 +233,7 @@ def validate_briefing(briefing: dict, briefing_path: Path, *, mock_mode: bool = 
     Args:
         briefing: dict carregado do YAML.
         briefing_path: path de origem (usado para resolver paths relativos).
+            Pode ser None em testes (pula check de existência em disco).
         mock_mode: quando True, pula check 0.2 (`produto.imagem` em disco).
             Schema e ranges continuam validados.
 
@@ -162,9 +257,9 @@ def validate_briefing(briefing: dict, briefing_path: Path, *, mock_mode: bool = 
 
     # --- briefing_version ---------------------------------------------------
     bv = briefing.get("briefing_version")
-    if bv != 1:
+    if bv not in (1, 2):
         violations.append(
-            f"[ABORT 0.1] briefing_version inválido: esperado 1, recebido {bv!r}"
+            f"[ABORT 0.1] briefing_version inválido: esperado 1 ou 2, recebido {bv!r}"
         )
 
     # --- slug ---------------------------------------------------------------
@@ -254,12 +349,12 @@ def validate_briefing(briefing: dict, briefing_path: Path, *, mock_mode: bool = 
     logger.debug("validate_briefing: ranges/enums OK")
 
     # --- (d) produto.imagem existe no disco ---------------------------------
-    # mock_mode pula o check de existência em disco (asset não precisa existir
-    # em smoke tests). Extensão ainda é verificada — string deve parecer um
-    # arquivo de imagem real, não placeholder qualquer.
+    # mock_mode ou briefing_path=None pulam o check de existência em disco
+    # (asset não precisa existir em smoke tests / unit tests sem path real).
+    # Extensão ainda é verificada quando briefing_path está disponível.
     raw_img = _get_path(briefing, "produto.imagem")
-    if _is_nonempty_str(raw_img):
-        resolved = (briefing_path.parent / raw_img).resolve()
+    if _is_nonempty_str(raw_img) and briefing_path is not None:
+        resolved = (Path(briefing_path).parent / raw_img).resolve()
         if not mock_mode and not resolved.is_file():
             violations.append(
                 f"[ABORT 0.2] briefing.produto.imagem={raw_img!r} not found "
@@ -274,6 +369,9 @@ def validate_briefing(briefing: dict, briefing_path: Path, *, mock_mode: bool = 
 
     if violations:
         raise BriefingError("\n".join(violations))
+
+    # --- (e) Campos opcionais v2 (aceita v1 e v2 igualmente) ----------------
+    _validate_v2_optional_fields(briefing)
 
 
 # --- CLI de smoke-test -------------------------------------------------------

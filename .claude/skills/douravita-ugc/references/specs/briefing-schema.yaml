@@ -24,11 +24,12 @@
 
 # --- Top-level ---------------------------------------------------------------
 
-briefing_version: 1
-# tipo: int • obrigatório • valor fixo = 1 (bump quando schema mudar)
-# exemplo: 1
-# valida: deve ser exatamente 1; valida tolerância de versão futura
-# pipeline: lido por scripts/skill.py no carregamento; aborta se != 1
+briefing_version: 2
+# tipo: int • obrigatório • valores suportados: 1 ou 2
+# exemplo: 1 (legado) | 2 (com campos narrativos D3)
+# valida: deve ser 1 ou 2; aborta se outro valor
+# pipeline: lido por scripts/skill.py no carregamento; aborta se não em {1,2}
+# v2 adicionado 2026-05-19 — adiciona campos narrativos opcionais (ver seção v2 abaixo)
 
 slug: "cristina-creatina"
 # tipo: str (kebab-case) • obrigatório
@@ -213,6 +214,70 @@ camera_strategy:
   #           é gerado a partir do face-ref + produto-ref apenas. Decisão tomada
   #           porque referência ao board anterior estava envelhecendo a personagem
   #           visivelmente clip-a-clip (drift de identidade).
+
+# ============================================================================
+# === v2 (opcionais — D3) ====================================================
+# Todos os campos abaixo são OPCIONAIS (ausência = aceito silenciosamente).
+# Quando presentes, o tipo/estrutura é validado com abort [ABORT 0.8].
+# ============================================================================
+
+# Persona narrativa livre — texto livre que a LLM usa pra extrair gênero/idade.
+# Complementa personagem.{age,ethnicity} com contexto socioeconômico/verbal.
+persona_descricao: "Homem 59 anos, técnico aposentado, SP zona leste. Usa 'olha', 'rapaz'."
+# tipo: string • opcional
+# valida: se presente, deve ser string; abort [ABORT 0.8] se não-string
+
+# Ângulo emocional dominante que a LLM usa pra compor o arco narrativo.
+angulo_emocional: "Achou que cansar era ficar velho. Vergonha de admitir."
+# tipo: string • opcional
+# valida: se presente, deve ser string
+
+# História real (anedota âncora) — opcional; LLM pode inventar se ausente.
+historia_real: "Jogou bola com neto pela primeira vez em 3 anos."
+# tipo: string • opcional
+# valida: se presente, deve ser string
+
+# Objeções do avatar que o monólogo deve endereçar (gerado pelo LLM ou manual).
+objecoes:
+  - "Já tentei suplemento, é tudo igual"
+  - "É caro pra mim"
+# tipo: list[string] • opcional
+# valida: se presente, deve ser lista de strings (não lista de outros tipos)
+
+# Notas de voz — marcadores linguísticos/prosódicos para o monólogo.
+voz_notes:
+  - "Usa 'olha' como abertura"
+  - "Diz 'rapaz' pra ênfase"
+# tipo: list[string] • opcional
+# valida: se presente, deve ser lista de strings
+
+# Cenas-chave — beats obrigatórios com before/after (LLM os encaixa nos boards).
+cenas_chave:
+  - momento: "subir escada sem apoio"
+    antes: "se apoiava no corrimão, envergonhado"
+    depois: "sobe firme, sorri pro neto no topo"
+# tipo: list[object] • opcional
+# schema de cada objeto:
+#   momento: string • obrigatório dentro do objeto
+#   antes:   string • obrigatório dentro do objeto
+#   depois:  string • obrigatório dentro do objeto
+# valida: se presente, cada item deve ser dict com os três campos string
+
+# produto.diferenciais — bullets de diferencial para boards/monólogo (opcional).
+# Estende o bloco produto: existente.
+# produto:
+#   diferenciais:
+#     - "200g 40 doses"
+#     - "monohidratada micronizada"
+# tipo: list[string] • opcional (dentro de produto:)
+# valida: se presente, deve ser lista de strings
+
+# camera_strategy.seedance_model — modelo Seedance a usar nos clips (opcional).
+# Estende o bloco camera_strategy: existente.
+# camera_strategy:
+#   seedance_model: "standard"
+# tipo: enum • opcional • valores: ["standard", "fast"] • default: "standard"
+# valida: se presente, deve ser "standard" ou "fast"; abort [ABORT 0.8] se outro valor
 
 # ============================================================================
 # Validation rules
