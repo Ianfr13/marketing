@@ -141,7 +141,7 @@ def load_config(env: dict | None = None) -> Config:
         openrouter_model=env.get("OPENROUTER_MODEL", "anthropic/claude-sonnet-4.6"),
         tmpup_api_key=_parse_optional_str(env.get("TMPUP_API_KEY")),
         seedance_model=env.get("SEEDANCE_MODEL", "standard"),
-        ugc_dynamic_prompts=env.get("UGC_DYNAMIC_PROMPTS", "false").lower() == "true",
+        ugc_dynamic_prompts=_parse_bool(env.get("UGC_DYNAMIC_PROMPTS"), default=False),
     )
 
 
