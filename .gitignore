@@ -21,3 +21,6 @@ core
 
 # Node (se usado em producao/src/)
 node_modules/
+
+# git worktrees (superpowers)
+.worktrees/
