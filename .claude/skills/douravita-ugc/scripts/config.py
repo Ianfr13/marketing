@@ -67,6 +67,11 @@ class Config:
     max_concurrent_videos: int
     job_timeout: int
     nsfw_rebuild_threshold: int | None
+    openrouter_api_key: str | None
+    openrouter_model: str
+    tmpup_api_key: str | None
+    seedance_model: str          # "standard" | "fast"
+    ugc_dynamic_prompts: bool    # feature flag — Phase 1 do migration plan
 
 
 def _parse_bool(raw: str | None, default: bool) -> bool:
@@ -87,14 +92,19 @@ def _parse_optional_str(raw: str | None) -> str | None:
     return raw.strip()
 
 
-def load_config() -> Config:
-    """Lê `os.environ` e devolve um `Config` validado.
+def load_config(env: dict | None = None) -> Config:
+    """Lê `os.environ` (ou dict passado) e devolve um `Config` validado.
+
+    Args:
+        env: Mapeamento de env vars. None (default) = usa `os.environ`.
+             Passar dict vazio `{}` carrega só os defaults — útil em testes.
 
     Raises:
         MissingSecretError: se `LUMA_AGENTS_API_KEY` ou `WAVESPEED_KEY`
             faltarem e `MOCK_MODE` não estiver ativo.
     """
-    env = os.environ
+    if env is None:
+        env = os.environ
     mock_mode = _parse_bool(env.get("MOCK_MODE"), default=False)
 
     luma_api_key = env.get("LUMA_AGENTS_API_KEY", "").strip()
@@ -127,6 +137,11 @@ def load_config() -> Config:
         max_concurrent_videos=int(env.get("MAX_CONCURRENT_VIDEOS", "8")),
         job_timeout=int(env.get("JOB_TIMEOUT", "900")),
         nsfw_rebuild_threshold=_parse_optional_int(env.get("NSFW_REBUILD_THRESHOLD")),
+        openrouter_api_key=_parse_optional_str(env.get("OPENROUTER_API_KEY")),
+        openrouter_model=env.get("OPENROUTER_MODEL", "anthropic/claude-sonnet-4.6"),
+        tmpup_api_key=_parse_optional_str(env.get("TMPUP_API_KEY")),
+        seedance_model=env.get("SEEDANCE_MODEL", "standard"),
+        ugc_dynamic_prompts=env.get("UGC_DYNAMIC_PROMPTS", "false").lower() == "true",
     )
 
 
