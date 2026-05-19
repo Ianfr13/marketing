@@ -158,7 +158,9 @@ Add to `load_config()`:
 
 - [ ] **Step 4: Verificar que config carrega defaults sem env vars setadas**
 
-Run: `cd /root/projects/marketing/.claude/skills/douravita-ugc/scripts && python -c "from config import load_config; c = load_config({}); print(c.openrouter_model, c.seedance_model, c.ugc_dynamic_prompts)"`
+`load_config({})` levanta `MissingSecretError` porque o guard exige `LUMA_AGENTS_API_KEY`/`WAVESPEED_KEY` antes de retornar. Para testar os defaults novos sem secrets reais, passe `MOCK_MODE=true` no dict de env (bypassa o guard):
+
+Run: `cd /root/projects/marketing/.claude/skills/douravita-ugc/scripts && python -c "from config import load_config; c = load_config({'MOCK_MODE': 'true'}); print(c.openrouter_model, c.seedance_model, c.ugc_dynamic_prompts)"`
 
 Expected output: `anthropic/claude-sonnet-4.6 standard False`
 
