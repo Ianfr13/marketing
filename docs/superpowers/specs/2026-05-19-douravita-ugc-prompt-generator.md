@@ -396,7 +396,7 @@ voz_notes:
   - "Diminutivo afetivo: 'energiazinha', 'forcinha'"
   - "Linguagem técnica simples: 'fui engrenando', 'voltei a render'"
 
-# Diferenciais factuais do produto pra LLM citar (ANVISA-safe).
+# Diferenciais factuais do produto pra LLM citar (claim-safe).
 produto:
   diferenciais:
     - "200g, 40 doses, ~R$ 5 por dose"
@@ -480,7 +480,7 @@ Carrega o que é UNIVERSAL à marca, agnóstico a gênero/idade:
 - Voz Douravita: amigo de confiança científico-empoderador.
 - Enquadramento positivo: recuperar/resgatar/retomar (vs "começar do zero").
 - Vocabulário PROIBIDO (`idoso`, `terceira idade`, `velho`, `velhice`, `vovó`, `aposentado` como identidade, `suplemento para idosos`, `"na sua idade..."`, anglicismos de influencer, saudações de abertura, adjetivos editoriais).
-- ANVISA proibido (`cura`, `trata`, `elimina`, `milagre`, `garantido`, `previne <doença>`, `substitui medicamento`).
+- Claims proibidos (`cura`, `trata`, `elimina`, `milagre`, `garantido`, `previne <doença>`, `substitui medicamento`).
 - Vocabulário REAL do avatar (dores: "não tenho mais pique", "meu corpo não obedece"; desejos: "energia pros netos", "viajar ainda"; "Se Deus quiser").
 - Pontuação como instrução prosódica (vírgula/ponto/reticências/travessão/exclamação/interrogação).
 - Frames emocionais profundos (não verbalizar — só ressoar).
@@ -698,7 +698,7 @@ Checks:
 2. **N coerência com duração** — `abs(plan.n_clips - round(briefing.video.duration_s / 8)) ≤ 2`.
 3. **Word count por chunk** — `15 ≤ len(dialogue_pt_br.split()) ≤ 22`.
 4. **Total word count** — `total_words ∈ [duration_s × 1.5, duration_s × 2.5]`.
-5. **Banned phrases** — itera lista carregada de `_core_voice` (ANVISA + influencer + anti-aging). Zero tolerância.
+5. **Banned phrases** — itera lista carregada de `_core_voice` (claims proibidos + influencer + anti-target). Zero tolerância.
 6. **PT-BR tokens** — sem `tu/estás/lê-se/cá/moço/rapariga` (PT-PT). Sem `idoso/velho/terceira idade/vovó` (anti-target).
 7. **English contamination** — palavras inglesas fora da whitelist {whatsapp/site/show/internet}.
 8. **First-word "Eu" cap** — ≤ 30% dos chunks.
@@ -1051,7 +1051,7 @@ Saudações de abertura:
 Adjetivos editoriais (degradam realismo UGC):
 - "flawless", "radiant", "stunning", "cinematic", "professional headshot"
 
-# ANVISA (proibido absoluto)
+# Claims proibidos (saúde + temporais)
 
 - "cura", "trata", "elimina doença", "milagre", "garantido"
 - "previne <doença específica>", "substitui medicamento"

@@ -1130,7 +1130,7 @@ Você NÃO escreve os prompts finais ainda (character_prompt / board_prompts / c
 - `distance` ∈ enum 7-valor
 - `tone` ∈ {warm, confiding, pleasantly surprised, quietly confident, gently inviting}
 - `dialogue_pt_br`: 15-22 palavras (validator pós-call confere)
-- Banned phrases: zero ocorrência de ANVISA + influencer + idoso/vovó/velho (ver _core_voice)
+- Banned phrases: zero ocorrência de claims proibidos + influencer + idoso/vovó/velho (ver _core_voice)
 - Band coverage: união de slot1.distance.band ∪ slot2.distance.band sobre TODOS chunks cobre {TIGHT, MID, WIDE} quando N ≥ 2
 
 ## Frame continuity (D10) — REGRA DURA
@@ -1441,7 +1441,7 @@ def test_banned_phrase_idoso_detected(briefing_v2_jose: dict) -> None:
     assert any("idoso" in v.lower() for v in violations)
 
 
-def test_anvisa_cura_detected(briefing_v2_jose: dict) -> None:
+def test_claim_cura_detected(briefing_v2_jose: dict) -> None:
     plan = _load_fixture("plan_valid.json")
     briefing_v2_jose["video"]["duration_s"] = 16
     plan["chunks"][0]["dialogue_pt_br"] = (
@@ -1495,7 +1495,7 @@ _BANNED_ANTI_TARGET: tuple[str, ...] = (
     "vovó", "vovô", "vovo",
     "aposentado", "aposentada",
 )
-_BANNED_ANVISA: tuple[str, ...] = (
+_BANNED_CLAIMS: tuple[str, ...] = (
     "cura", "curar",
     "trata", "tratar",
     "elimina doença", "elimina doencas",
@@ -1605,9 +1605,9 @@ def validate_plan(
                 f"chunks[{i}]: word count {wc} fora de [{_MIN_WORDS}, {_MAX_WORDS}]"
             )
 
-        # Check 5: banned phrases (ANVISA + anti-target + influencer)
+        # Check 5: banned phrases (claims + anti-target + influencer)
         dialogue_lower = dialogue.lower()
-        for phrase in (_BANNED_ANTI_TARGET + _BANNED_ANVISA + _BANNED_INFLUENCER):
+        for phrase in (_BANNED_ANTI_TARGET + _BANNED_CLAIMS + _BANNED_INFLUENCER):
             if _contains_word(dialogue_lower, phrase):
                 violations.append(
                     f"chunks[{i}]: banned phrase {phrase!r} detectada"
