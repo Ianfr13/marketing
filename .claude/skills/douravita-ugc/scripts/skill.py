@@ -453,7 +453,9 @@ def run_pipeline(
         if not plan_chunks:
             raise RuntimeError("plan vazio em state — Call 1 PLAN não rodou?")
         # Persiste como se monologue.run tivesse rodado.
-        state.state.setdefault("monologue", {})["chunks"] = plan_chunks
+        if not isinstance(state.state.get("monologue"), dict):
+            state.state["monologue"] = {}
+        state.state["monologue"]["chunks"] = plan_chunks
         state.state["monologue"]["validated"] = True
         state.mark_step("monologue")
         state.save()
