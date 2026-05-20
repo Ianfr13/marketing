@@ -257,6 +257,31 @@ class MockWavespeedAPI:
         return pred_id
 
     @staticmethod
+    def submit_reference_clip(
+        first_frame_url: str,
+        reference_images: list[str],
+        prompt: str,
+        duration: int = 15,
+        **kwargs: Any,
+    ) -> str:
+        """Mock do multi-ref Seedance (Decisão 14). Mesma forma do submit_clip.
+
+        Args:
+            first_frame_url: URL do board K (ignorada no mock).
+            reference_images: lista de refs (logada para visibilidade).
+            prompt: prompt (ignorado).
+            duration: segundos (informativo).
+            **kwargs: tolerado pra compat.
+        """
+        pred_id = _short_id("mock-ws-mref")
+        logger.info(
+            "[MOCK] wavespeed submit_reference_clip → %s "
+            "(duration=%ds refs=%d)",
+            pred_id, duration, len(reference_images),
+        )
+        return pred_id
+
+    @staticmethod
     def poll(
         pred_id: str,
         timeout: int | None = None,

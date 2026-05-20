@@ -51,6 +51,8 @@ logger = logging.getLogger(__name__)
 _VALID_VARIANTS = (
     "bytedance/seedance-2.0/image-to-video",
     "bytedance/seedance-2.0-fast/image-to-video",
+    "bytedance/seedance-2.0/reference-to-video",  # NEW (Decisão 14): multi-ref
+    "bytedance/seedance-2.0-fast/reference-to-video",  # fast variant
     "kwaivgi/kling-v3.0-std/image-to-video",  # alternativa pra A/B test
     "wavespeed-ai/ltx-2.3/image-to-video",  # LTX-Video 2.3 (Wavespeed hosted)
     "openai/gpt-image-2/text-to-image",  # OpenAI gpt-image-2 text-to-image
@@ -268,6 +270,102 @@ def submit_clip(
         )
 
     logger.info("wavespeed.submit_clip ok pred_id=%s", pred_id)
+    return pred_id
+
+
+def submit_reference_clip(
+    first_frame_url: str,
+    reference_images: list[str],
+    prompt: str,
+    duration: int = 15,
+    aspect_ratio: str = "9:16",
+    resolution: str = "720p",
+    generate_audio: bool = True,
+    model_variant: str = "bytedance/seedance-2.0/reference-to-video",
+) -> str:
+    """Multi-ref Seedance 2.0 (Decisão 14). Endpoint NÃO validado em smoke real.
+
+    Diferente de `submit_clip` (single-image i2v):
+    - `image` → `first_frame_url` (board K como frame inicial do clip).
+    - `reference_images` → lista 1-3 URLs catbox de refs adicionais
+      (props, style, environment). Esses refs vão como `reference_image` role.
+
+    Payload otimista (formato flat):
+        {
+          "prompt": "...",
+          "image": "<first_frame>",
+          "reference_images": ["<ref1>", "<ref2>"],
+          "duration": 15, "aspect_ratio": "9:16", "resolution": "720p",
+          "generate_audio": true
+        }
+
+    Se 4xx persistente, caller deve fazer fallback pra `submit_clip` single-ref
+    e logar warning (ver clips.py _process_one_clip).
+
+    Returns:
+        ``pred_id`` (data.id) — usar em poll(pred_id). Polling envelope é idêntico
+        ao do submit_clip.
+
+    Raises:
+        ValueError: model_variant fora do whitelist, ou reference_images
+            fora de [1, 3].
+        APIError: 4xx/5xx, response sem data.id.
+    """
+    if model_variant not in _VALID_VARIANTS:
+        raise ValueError(
+            f"model_variant inválido: {model_variant!r}. "
+            f"Esperado um de: {_VALID_VARIANTS}"
+        )
+    if resolution not in {"480p", "720p", "1080p"}:
+        raise ValueError(
+            f"resolution inválida: {resolution!r}. Esperado 480p|720p|1080p."
+        )
+    if not isinstance(reference_images, list) or not (1 <= len(reference_images) <= 3):
+        raise ValueError(
+            f"reference_images deve ser lista de 1 a 3 URLs. "
+            f"Recebido: {len(reference_images) if isinstance(reference_images, list) else type(reference_images).__name__}"
+        )
+    for j, u in enumerate(reference_images):
+        if not isinstance(u, str) or not u:
+            raise ValueError(f"reference_images[{j}] deve ser URL string não-vazia")
+
+    cfg = load_config()
+    url = f"{WAVESPEED_API_BASE}/{model_variant}"
+    payload = {
+        "image": first_frame_url,
+        "reference_images": list(reference_images),
+        "prompt": prompt,
+        "duration": duration,
+        "aspect_ratio": aspect_ratio,
+        "resolution": resolution,
+        "generate_audio": generate_audio,
+    }
+
+    logger.info(
+        "wavespeed.submit_reference_clip variant=%s refs=%d duration=%ds resolution=%s",
+        model_variant, len(reference_images), duration, resolution,
+    )
+
+    resp = _request_with_retries("POST", url, cfg.wavespeed_key, json_body=payload)
+    body = _parse_json(resp)
+
+    if resp.status_code != 200:
+        raise APIError(
+            f"Wavespeed submit_reference_clip failed (status={resp.status_code}); "
+            f"request_id={_request_id(resp)}; "
+            f"message={body.get('message') or body.get('error') or str(body)[:300]}"
+        )
+
+    data = body.get("data") or {}
+    pred_id = data.get("id")
+    if not pred_id:
+        raise APIError(
+            f"Wavespeed submit_reference_clip response missing data.id; "
+            f"request_id={_request_id(resp)}; body={str(body)[:500]}"
+        )
+
+    logger.info("wavespeed.submit_reference_clip ok pred_id=%s refs=%d",
+                pred_id, len(reference_images))
     return pred_id
 
 
