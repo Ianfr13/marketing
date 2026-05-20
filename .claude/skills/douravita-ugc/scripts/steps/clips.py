@@ -100,6 +100,93 @@ _RESOLUTION: str = "720p"
 _GENERATE_AUDIO: bool = True
 
 
+def _submit_clip_dispatch(
+    *,
+    client: Any,
+    use_mock: bool,
+    payload: dict[str, Any] | None,
+    board_url: str,
+    prompt: str,
+    duration_s: int,
+    aspect_ratio: str,
+    resolution: str,
+    generate_audio: bool,
+    variant: str,
+    extra_refs: list[str],
+    state: PipelineState | None,
+    clip_idx: int,
+) -> tuple[str, str]:
+    """Decisão 14 — escolhe submit_clip (single) ou submit_reference_clip (multi).
+
+    Se `extra_refs` vazio → submit_clip (i2v) com endpoint_used="image-to-video".
+    Se não-vazio → tenta submit_reference_clip (reference-to-video) primeiro;
+    se cair em APIError 4xx persistente, fallback automático pra submit_clip
+    (endpoint_used="image-to-video (fallback)") + log_warning em state.
+
+    Returns:
+        (pred_id, endpoint_used) — endpoint_used já formatado pra state.set_clip().
+    """
+    # Sem extras → caminho legacy, idêntico ao original.
+    if not extra_refs:
+        if use_mock:
+            pid = client.submit_clip(
+                image=board_url, prompt=prompt, duration=duration_s,
+                aspect_ratio=aspect_ratio, resolution=resolution,
+                generate_audio=generate_audio,
+            )
+        else:
+            pid = client.submit_clip(
+                image=board_url, prompt=prompt, duration=duration_s,
+                aspect_ratio=aspect_ratio, resolution=resolution,
+                generate_audio=generate_audio, model_variant=variant,
+            )
+        return pid, "image-to-video"
+
+    # Com extras → tenta reference-to-video (endpoint otimista, Decisão 14).
+    # Mapeia o variant fast/standard pra reference-to-video correspondente.
+    ref_variant = variant.replace(
+        "/image-to-video", "/reference-to-video"
+    )
+    try:
+        if use_mock:
+            pid = client.submit_reference_clip(
+                first_frame_url=board_url, reference_images=extra_refs,
+                prompt=prompt, duration=duration_s,
+                aspect_ratio=aspect_ratio, resolution=resolution,
+                generate_audio=generate_audio,
+            )
+        else:
+            pid = client.submit_reference_clip(
+                first_frame_url=board_url, reference_images=extra_refs,
+                prompt=prompt, duration=duration_s,
+                aspect_ratio=aspect_ratio, resolution=resolution,
+                generate_audio=generate_audio, model_variant=ref_variant,
+            )
+        return pid, "reference-to-video"
+    except APIError as exc:
+        # Fallback automático: tenta i2v single-ref ignorando extras
+        msg = (
+            f"reference-to-video falhou ({exc}); fallback para image-to-video. "
+            f"extras={len(extra_refs)} ignorados pra este clip."
+        )
+        logger.warning("[clip %d] %s", clip_idx, msg)
+        if state is not None:
+            state.log_warning("clips", clip_idx, "multiref_fallback", msg)
+        if use_mock:
+            pid = client.submit_clip(
+                image=board_url, prompt=prompt, duration=duration_s,
+                aspect_ratio=aspect_ratio, resolution=resolution,
+                generate_audio=generate_audio,
+            )
+        else:
+            pid = client.submit_clip(
+                image=board_url, prompt=prompt, duration=duration_s,
+                aspect_ratio=aspect_ratio, resolution=resolution,
+                generate_audio=generate_audio, model_variant=variant,
+            )
+        return pid, "image-to-video (fallback)"
+
+
 def _distribute_durations(total_s: int, n_clips: int) -> list[int]:
     """v3.2 (2026-05-19): distribuição UNIFORME — cada clip ≈ total_s/n_clips,
     arredondado pra inteiro. Sobra absorvida pelos primeiros clips (1s extra
@@ -678,27 +765,25 @@ def _process_one_clip(
     variant = model_variant_for(use_fast_variant)
     client = mock.MockWavespeedAPI if use_mock else wavespeed
 
+    # Decisão 14 — extras opcional. Sem extras = i2v legacy.
+    _briefing = state.state.get("briefing") if isinstance(state.state.get("briefing"), dict) else None
+    _extras: list[str] = (
+        state.get_extra_refs_for_board(_briefing, clip_idx) if _briefing else []
+    )
+
     try:
-        if use_mock:
-            pred_id = client.submit_clip(
-                image=payload["image"],
-                prompt=payload["prompt"],
-                duration=payload["duration"],
-                aspect_ratio=payload["aspect_ratio"],
-                resolution=payload["resolution"],
-                generate_audio=payload["generate_audio"],
-            )
-        else:
-            pred_id = client.submit_clip(
-                image=payload["image"],
-                prompt=payload["prompt"],
-                duration=payload["duration"],
-                aspect_ratio=payload["aspect_ratio"],
-                resolution=payload["resolution"],
-                generate_audio=payload["generate_audio"],
-                model_variant=variant,
-            )
+        pred_id, endpoint_used = _submit_clip_dispatch(
+            client=client, use_mock=use_mock, payload=payload,
+            board_url=payload["image"], prompt=payload["prompt"],
+            duration_s=payload["duration"],
+            aspect_ratio=payload["aspect_ratio"],
+            resolution=payload["resolution"],
+            generate_audio=payload["generate_audio"],
+            variant=variant, extra_refs=_extras,
+            state=state, clip_idx=clip_idx,
+        )
         result["gen_id"] = pred_id
+        result["endpoint_used"] = endpoint_used
         # Custo é contabilizado no momento do submit — provider cobra mesmo
         # se a fila falhar (NSFW refund UNKNOWN, ver Decisão 6/9 do clips.md).
         result["cost_usd"] = cost
@@ -907,6 +992,7 @@ def run(
                 local_path=str(r["local_path"]),
                 public_url=str(r["public_url"]),
                 cost_usd=Decimal(str(r["cost_usd"])),
+                endpoint_used=r.get("endpoint_used"),
             )
         elif r["status"] == "lint_fail":
             # Não submeteu pro Wavespeed — sem custo. Loga em nsfw_log com
@@ -1063,27 +1149,24 @@ def _process_one_clip_dynamic(
     variant = model_variant_for(use_fast_variant)
     client = mock.MockWavespeedAPI if use_mock else wavespeed
 
+    # Decisão 14 — extras opcional pro dynamic path também.
+    _briefing = state.state.get("briefing") if isinstance(state.state.get("briefing"), dict) else None
+    _extras: list[str] = (
+        state.get_extra_refs_for_board(_briefing, clip_idx) if _briefing else []
+    )
+
     try:
-        if use_mock:
-            pred_id = client.submit_clip(
-                image=board_url,
-                prompt=clip_prompt,
-                duration=duration_s,
-                aspect_ratio=_ASPECT_RATIO,
-                resolution=_RESOLUTION,
-                generate_audio=_GENERATE_AUDIO,
-            )
-        else:
-            pred_id = client.submit_clip(
-                image=board_url,
-                prompt=clip_prompt,
-                duration=duration_s,
-                aspect_ratio=_ASPECT_RATIO,
-                resolution=_RESOLUTION,
-                generate_audio=_GENERATE_AUDIO,
-                model_variant=variant,
-            )
+        pred_id, endpoint_used = _submit_clip_dispatch(
+            client=client, use_mock=use_mock, payload=None,
+            board_url=board_url, prompt=clip_prompt,
+            duration_s=duration_s,
+            aspect_ratio=_ASPECT_RATIO, resolution=_RESOLUTION,
+            generate_audio=_GENERATE_AUDIO,
+            variant=variant, extra_refs=_extras,
+            state=state, clip_idx=clip_idx,
+        )
         result["gen_id"] = pred_id
+        result["endpoint_used"] = endpoint_used
         result["cost_usd"] = Decimal(str(duration_s)) * _cost_per_s
         logger.info(
             "[DYNAMIC] clip %d submitted: pred_id=%s arc_role=%s variant=%s board_id=%d",
@@ -1233,6 +1316,7 @@ def run_dynamic(
                 local_path=str(r["local_path"]),
                 public_url=str(r["public_url"]),
                 cost_usd=Decimal(str(r["cost_usd"])),
+                endpoint_used=r.get("endpoint_used"),
             )
         elif r["status"] == "lint_fail":
             state.log_nsfw(

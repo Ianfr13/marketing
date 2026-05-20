@@ -102,8 +102,72 @@ def run(state: PipelineState, product_path: Path) -> None:
         )
 
     state.set_product(local_path=str(product_path), public_url=public_url)
+
+    # Decisão 14 — também sobe extra_refs declarados em boards_overrides[K].
+    # Dedup por path (mesmo asset usado em múltiplos boards sobe uma vez).
+    _upload_extra_refs(state, cfg)
+
     state.mark_step("upload")
     logger.info("Produto uploaded: %s", public_url)
+
+
+def _upload_extra_refs(state: PipelineState, cfg) -> None:
+    """Sobe pra catbox todos os extra_refs únicos declarados no briefing.
+
+    Lê de state.state["briefing"]["boards_overrides"][K]["extra_refs"][*] e
+    dedupa por `name` (assume mesmo name = mesmo asset). Resolve `path`
+    relativo ao briefing.yaml (já feito no load_briefing).
+
+    Idempotente — se state.extra_refs já tem o name, pula.
+    """
+    briefing = state.state.get("briefing")
+    if not isinstance(briefing, dict):
+        return
+    overrides = briefing.get("boards_overrides") or {}
+    if not overrides:
+        return
+
+    # extra_refs[*].path JÁ foi resolvido em briefing.load_briefing pra absoluto.
+    seen_names: set[str] = set(state.state.get("extra_refs", {}).keys())
+    uploaded = 0
+
+    for _key, override in overrides.items():
+        if not isinstance(override, dict):
+            continue
+        extras = override.get("extra_refs") or []
+        for ref in extras:
+            if not isinstance(ref, dict):
+                continue
+            name = ref.get("name")
+            raw_path = ref.get("path")
+            if not name or not raw_path or name in seen_names:
+                continue
+            ref_path = Path(raw_path)
+
+            if cfg.mock_mode:
+                public_url = mock.mock_upload_file(
+                    ref_path, userhash=cfg.catbox_userhash
+                )
+            else:
+                if not ref_path.exists():
+                    raise FileNotFoundError(
+                        f"extra_ref '{name}' não encontrado: {ref_path}"
+                    )
+                public_url = upload_with_fallback(
+                    ref_path, cfg=cfg, state=state, item_id=f"extra_ref:{name}"
+                )
+
+            state.set_extra_ref(
+                name=name,
+                local_path=str(ref_path),
+                public_url=public_url,
+            )
+            seen_names.add(name)
+            uploaded += 1
+            logger.info("[extra_ref] %s uploaded → %s", name, public_url)
+
+    if uploaded:
+        logger.info("Etapa 2: %d extra_ref(s) uploaded", uploaded)
 
 
 __all__ = ["run"]

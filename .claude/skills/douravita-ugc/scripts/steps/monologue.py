@@ -204,6 +204,32 @@ def _load_system_prompt() -> str:
     return block.group(1).strip()
 
 
+def _inject_local_slugs_if_multilocal(chunks: list[dict], state: Any) -> None:
+    """Mutação in-place: adiciona `local_slug` em cada chunk se briefing tem locais[].
+
+    Decisão 12 — orquestrador determinístico mapeia chunk_idx → local_slug.
+    Se briefing legacy (sem locais[]), nada acontece — chunks ficam sem
+    local_slug e steps downstream caem no fallback default.
+    """
+    briefing = state.state.get("briefing") if hasattr(state, "state") else None
+    if not isinstance(briefing, dict) or not briefing.get("locais"):
+        return
+    try:
+        from ..briefing import local_for_board  # late import (evita ciclo)
+    except ImportError:
+        from scripts.briefing import local_for_board  # type: ignore[no-redef]
+    for i, chunk in enumerate(chunks):
+        if not isinstance(chunk, dict):
+            continue
+        board_idx = i + 1  # 1-based
+        try:
+            local = local_for_board(briefing, board_idx)
+        except ValueError:
+            # Cobertura quebrada já abortou em validate_briefing — defensive.
+            continue
+        chunk["local_slug"] = local.get("slug")
+
+
 def _word_count(text: str) -> int:
     """Conta palavras em PT-BR. Tokens separados por whitespace, ignorando vazios.
 
@@ -1009,6 +1035,7 @@ def run(
         if not passed:
             # Mock chunks devem ser válidos by construction. Se falhar, é bug.
             raise MonologueValidationError(violations, chunks)
+        _inject_local_slugs_if_multilocal(chunks, state)
         state.set_monologue(chunks=chunks, validated=True)
         state.mark_step("monologue")
         total_words = sum(_word_count(c["dialogue_pt_br"]) for c in chunks)
@@ -1055,6 +1082,7 @@ def run(
         last_violations = violations
 
         if passed:
+            _inject_local_slugs_if_multilocal(chunks, state)
             state.set_monologue(chunks=chunks, validated=True)
             state.mark_step("monologue")
             total_words = sum(_word_count(c["dialogue_pt_br"]) for c in chunks)

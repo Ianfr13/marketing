@@ -255,6 +255,20 @@ def build_board_image_refs(state: PipelineState, board_idx: int) -> list[str]:
     if product_url:
         refs.append(product_url)
 
+    # Decisão 14 — extra_refs do briefing.boards_overrides[K]. Cap total 4
+    # (gpt-image-2/edit cap). Ordem: char, product, extras (na ordem do briefing).
+    briefing = state.state.get("briefing") if isinstance(state.state.get("briefing"), dict) else None
+    if briefing:
+        extras = state.get_extra_refs_for_board(briefing, board_idx)
+        for url in extras:
+            if len(refs) >= 4:
+                logger.warning(
+                    "[boards] board %d: extra_refs truncados em 4 (cap gpt-image-2/edit)",
+                    board_idx,
+                )
+                break
+            refs.append(url)
+
     return refs
 
 
@@ -466,6 +480,31 @@ def _generate_one_board(
 
     # 7. Persistir no state (atômico — saída para resume).
     # cost = soma de todos N candidatos submetidos (computado lá em cima)
+    # v2 additive: enriquecer com local_slug + extra_ref_names + transition
+    _local_slug: str | None = None
+    _extra_names: list[str] = []
+    _is_transition: bool = False
+    briefing = state.state.get("briefing")
+    if isinstance(briefing, dict) and briefing.get("locais"):
+        try:
+            from ..briefing import local_for_board as _lfb, is_transition_board as _itb
+        except ImportError:
+            from scripts.briefing import (  # type: ignore[no-redef]
+                local_for_board as _lfb, is_transition_board as _itb,
+            )
+        try:
+            _local_slug = _lfb(briefing, board_idx).get("slug")
+            _is_transition = _itb(briefing, board_idx)
+        except ValueError:
+            pass
+    if isinstance(briefing, dict):
+        overrides = briefing.get("boards_overrides") or {}
+        ov = overrides.get(board_idx) or overrides.get(str(board_idx))
+        if isinstance(ov, dict):
+            for ref in ov.get("extra_refs") or []:
+                if isinstance(ref, dict) and ref.get("name"):
+                    _extra_names.append(ref["name"])
+
     state.set_board(
         idx=board_idx,
         gen_id=gen_id,
@@ -474,6 +513,9 @@ def _generate_one_board(
         public_url=public_url,
         cost_usd=total_cost,
         arc_role=arc_role,
+        local_slug=_local_slug,
+        extra_ref_names=_extra_names if _extra_names else None,
+        is_transition_board=_is_transition,
     )
 
     logger.info(

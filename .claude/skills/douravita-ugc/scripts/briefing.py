@@ -223,6 +223,17 @@ def load_briefing(path: Path, *, mock_mode: bool = False) -> dict:
     logger.debug("load_briefing: produto.imagem resolvido para %s",
                  briefing["produto"]["imagem"])
 
+    # Resolver boards_overrides[K].extra_refs[i].path → absoluto (Decisão 14)
+    overrides = briefing.get("boards_overrides")
+    if isinstance(overrides, dict):
+        for ov in overrides.values():
+            if not isinstance(ov, dict):
+                continue
+            for ref in ov.get("extra_refs") or []:
+                if isinstance(ref, dict) and "path" in ref:
+                    raw_p = ref["path"]
+                    ref["path"] = str((path.parent / raw_p).resolve())
+
     return briefing
 
 
