@@ -56,6 +56,36 @@ _SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")  # pure kebab-case (no underscore
 _BAND_COVERAGE_ALLOWED = {"enforce", "warn", "off"}
 _IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp"}
 VALID_SEEDANCE_MODELS: tuple[str, ...] = ("standard", "fast")
+# Decisão 13: enum oficial. 'continuous' é alias de 'cadenced' (legacy).
+VALID_CLIP_MODES: tuple[str, ...] = ("cadenced", "continuous", "tracking_shot")
+# Decisão 14: roles aceitos por boards_overrides[K].extra_refs[i].role.
+VALID_REF_ROLES: tuple[str, ...] = ("object", "style", "environment")
+# gpt-image-2/edit accepts 1-4 refs. Char + product = 2; extras = 2.
+MAX_EXTRA_REFS_PER_BOARD: int = 2
+
+
+# --- Helpers públicos v2 additive --------------------------------------------
+
+
+def n_clips_for(duration_s: int) -> int:
+    """Quantos clips de 15s pra cobrir duration_s. Espelha calculate_pipeline."""
+    if duration_s <= 15:
+        return 1
+    n = duration_s // 15
+    if duration_s % 15 != 0:
+        n += 1
+    return n
+
+
+def resolve_clip_mode(briefing: dict) -> str:
+    """Normaliza clip_mode pro caminho de template canônico.
+
+    'continuous' é alias de 'cadenced' (mesmo template v3.2 atual).
+    Retorna 'cadenced' (legacy) ou 'tracking_shot' (novo). Use em todo
+    step que selecionar template (clips.py, _prompts.py).
+    """
+    raw = briefing.get("camera_strategy", {}).get("clip_mode", "cadenced")
+    return "cadenced" if raw == "continuous" else raw
 
 
 class BriefingError(Exception):
@@ -215,8 +245,195 @@ def _validate_v2_optional_fields(briefing: dict) -> None:
             f"Esperado um de: {VALID_SEEDANCE_MODELS}"
         )
 
+    # camera_strategy.clip_mode: enum {cadenced, continuous, tracking_shot}
+    # (Decisão 13 — 'continuous' é alias de 'cadenced', mesmo template v3.2)
+    cm = cs.get("clip_mode") if isinstance(cs, dict) else None
+    if isinstance(cm, str) and cm not in VALID_CLIP_MODES:
+        violations.append(
+            f"[ABORT 0.4] camera_strategy.clip_mode={cm!r} inválido. "
+            f"Esperado um de: {VALID_CLIP_MODES}"
+        )
+
+    # locais[] (opcional, Decisão 12) — additive: se ausente, usa local single
+    _validate_locais_optional(briefing, violations)
+
+    # boards_overrides{K} (opcional, Decisão 14) — extras refs por board
+    _validate_boards_overrides_optional(briefing, violations)
+
     if violations:
         raise BriefingError("\n".join(violations))
+
+
+def _validate_locais_optional(briefing: dict, violations: List[str]) -> None:
+    """Valida `locais[]` quando presente. Aceita ausência (legacy single local).
+
+    Regras (Decisão 12):
+    - Lista não-vazia de N locais.
+    - Cada local: slug (kebab), tipo, paleta, ancoras_visuais (lista 3-5 strings),
+      hora_do_dia, boards (lista de ints).
+    - Cobertura: união dos boards == {1..N_clips}, sem overlap (disjunto).
+    """
+    locais = briefing.get("locais")
+    if locais is None:
+        return  # legacy path — `local` single já validado em validate_briefing
+
+    if not isinstance(locais, list) or len(locais) == 0:
+        violations.append(
+            f"[ABORT 0.12] locais inválido: esperado lista não-vazia, "
+            f"recebido {type(locais).__name__}"
+        )
+        return
+
+    duration_s = _get_path(briefing, "video.duration_s")
+    if not isinstance(duration_s, int):
+        # video.duration_s já é validado em validate_briefing; aqui apenas guarda.
+        return
+    n_clips = n_clips_for(duration_s)
+
+    all_boards: list[int] = []
+    for i, local in enumerate(locais):
+        if not isinstance(local, dict):
+            violations.append(f"[ABORT 0.12] locais[{i}] não é dict")
+            continue
+        # campos obrigatórios per local
+        for field in ("slug", "tipo", "paleta", "hora_do_dia"):
+            v = local.get(field)
+            if not _is_nonempty_str(v):
+                violations.append(
+                    f"[ABORT 0.12] locais[{i}].{field} inválido: "
+                    f"esperado string não-vazia, recebido {v!r}"
+                )
+        slug = local.get("slug")
+        if isinstance(slug, str) and not _SLUG_RE.match(slug):
+            violations.append(
+                f"[ABORT 0.12] locais[{i}].slug={slug!r} não é kebab-case"
+            )
+        # ancoras_visuais: lista 3-5 strings
+        anc = local.get("ancoras_visuais")
+        if not isinstance(anc, list) or not (3 <= len(anc) <= 5):
+            violations.append(
+                f"[ABORT 0.12] locais[{i}].ancoras_visuais inválido: "
+                f"esperado lista 3..5 strings, recebido {anc!r}"
+            )
+        elif not all(_is_nonempty_str(x) for x in anc):
+            violations.append(
+                f"[ABORT 0.12] locais[{i}].ancoras_visuais: todos os itens devem ser strings não-vazias"
+            )
+        # boards: lista de ints em [1..n_clips]
+        boards = local.get("boards")
+        if not isinstance(boards, list) or len(boards) == 0:
+            violations.append(
+                f"[ABORT 0.13] locais[{i}].boards inválido: esperado lista não-vazia de ints"
+            )
+            continue
+        for b in boards:
+            if not isinstance(b, int) or isinstance(b, bool) or not (1 <= b <= n_clips):
+                violations.append(
+                    f"[ABORT 0.13] locais[{i}].boards: valor {b!r} fora de [1, {n_clips}]"
+                )
+            else:
+                all_boards.append(b)
+
+    # cobertura disjunta + completa
+    if all_boards:
+        seen: set[int] = set()
+        duplicates: list[int] = []
+        for b in all_boards:
+            if b in seen:
+                duplicates.append(b)
+            seen.add(b)
+        if duplicates:
+            violations.append(
+                f"[ABORT 0.13] locais: boards {sorted(set(duplicates))} aparecem em mais "
+                f"de um local (overlap proibido)"
+            )
+        expected = set(range(1, n_clips + 1))
+        missing = sorted(expected - seen)
+        if missing:
+            violations.append(
+                f"[ABORT 0.13] locais: cobertura incompleta — boards {missing} "
+                f"não estão em nenhum local (esperado 1..{n_clips})"
+            )
+
+
+def _validate_boards_overrides_optional(briefing: dict, violations: List[str]) -> None:
+    """Valida `boards_overrides{K}` quando presente. Aceita ausência.
+
+    Regras (Decisão 14):
+    - Dict com chaves int (K em [1..N]) ou string-int ("1", "2"...).
+    - Cada override pode ter `extra_refs[]` (cap MAX_EXTRA_REFS_PER_BOARD=2).
+    - Cada extra_ref: `path` (str), `role` ∈ VALID_REF_ROLES, `name` (slug).
+    """
+    overrides = briefing.get("boards_overrides")
+    if overrides is None:
+        return
+
+    if not isinstance(overrides, dict):
+        violations.append(
+            f"[ABORT 0.15] boards_overrides inválido: esperado dict, "
+            f"recebido {type(overrides).__name__}"
+        )
+        return
+
+    duration_s = _get_path(briefing, "video.duration_s")
+    n_clips = n_clips_for(duration_s) if isinstance(duration_s, int) else 99
+
+    for key, override in overrides.items():
+        # normalize chave (aceita int ou string-int)
+        try:
+            k = int(key)
+        except (TypeError, ValueError):
+            violations.append(
+                f"[ABORT 0.15] boards_overrides chave {key!r} inválida (esperado int)"
+            )
+            continue
+        if not (1 <= k <= n_clips):
+            violations.append(
+                f"[ABORT 0.15] boards_overrides[{k}] fora de [1, {n_clips}]"
+            )
+            continue
+        if not isinstance(override, dict):
+            violations.append(
+                f"[ABORT 0.15] boards_overrides[{k}] não é dict"
+            )
+            continue
+
+        extras = override.get("extra_refs")
+        if extras is None:
+            continue
+        if not isinstance(extras, list):
+            violations.append(
+                f"[ABORT 0.15] boards_overrides[{k}].extra_refs deve ser lista"
+            )
+            continue
+        if len(extras) > MAX_EXTRA_REFS_PER_BOARD:
+            violations.append(
+                f"[ABORT 0.15] boards_overrides[{k}].extra_refs: "
+                f"{len(extras)} excede cap {MAX_EXTRA_REFS_PER_BOARD}"
+            )
+        for j, ref in enumerate(extras):
+            if not isinstance(ref, dict):
+                violations.append(
+                    f"[ABORT 0.16] boards_overrides[{k}].extra_refs[{j}] não é dict"
+                )
+                continue
+            path_v = ref.get("path")
+            role_v = ref.get("role")
+            name_v = ref.get("name")
+            if not _is_nonempty_str(path_v):
+                violations.append(
+                    f"[ABORT 0.16] boards_overrides[{k}].extra_refs[{j}].path inválido"
+                )
+            if role_v not in VALID_REF_ROLES:
+                violations.append(
+                    f"[ABORT 0.16] boards_overrides[{k}].extra_refs[{j}].role={role_v!r} "
+                    f"inválido. Esperado um de: {VALID_REF_ROLES}"
+                )
+            if not _is_nonempty_str(name_v) or not _SLUG_RE.match(name_v):
+                violations.append(
+                    f"[ABORT 0.16] boards_overrides[{k}].extra_refs[{j}].name={name_v!r} "
+                    f"inválido (esperado kebab-case)"
+                )
 
 
 def validate_briefing(
@@ -326,11 +543,14 @@ def validate_briefing(
         )
 
     # camera_strategy enums
+    # clip_mode aceita enum {cadenced, continuous, tracking_shot} via
+    # _validate_v2_optional_fields. Validação detalhada lá; aqui apenas
+    # confirmamos presença + string.
     clip_mode = _get_path(briefing, "camera_strategy.clip_mode")
-    if clip_mode != "cadenced":
+    if not _is_nonempty_str(clip_mode):
         violations.append(
-            f"[ABORT 0.4] briefing.camera_strategy.clip_mode={clip_mode!r} must be "
-            f"'cadenced' (v1 only; 'simple' reserved v2)"
+            f"[ABORT 0.4] briefing.camera_strategy.clip_mode={clip_mode!r} "
+            f"inválido: esperado string não-vazia"
         )
 
     band_cov = _get_path(briefing, "camera_strategy.band_coverage")
