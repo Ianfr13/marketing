@@ -42,6 +42,10 @@ Antes de rodar qualquer subcomando, leia o que for relevante:
 - `references/calibration-log-template.md` — template para registrar cada experimento.
 - `references/claude-code-guide.md` — guia operacional (workflow conversacional, dicas).
 - `references/prompts/{character,boards,clips,monologue}.md` — templates de prompt versionados.
+- `references/prompts/system/{_core_voice,plan,character,visual}.md` — **system prompts versionados** das 3 calls Sonnet 4.6 (LLM-as-orchestrator, D1-D14). `_core_voice.md` é compartilhado nos 3.
+- `references/prompts/archive/` — sentinela documental dos templates legacy. Files físicos permanecem em `references/prompts/{character,boards,clips,monologue}.md` até flip default.
+- `docs/superpowers/specs/2026-05-19-douravita-ugc-prompt-generator.md` — spec completo da migração LLM-as-orchestrator.
+- `docs/superpowers/plans/2026-05-19-douravita-ugc-prompt-generator.md` — plano de execução em 24 tasks.
 - `MIGRATION.md` — plano de transição Higgsfield → Luma+Wavespeed (provider mapping, custos, open questions).
 
 Subagentes (se invocados via Task) leem suas próprias specs. Não repassar conteúdo.
@@ -121,12 +125,24 @@ Detalhes em `references/orchestrator-spec.md`.
 | `CATBOX_USERHASH` | env | Opcional — vazio = upload anônimo; preenchido = arquivos tied à conta catbox. |
 | `IMAGE_MODEL` | env | Default v1 = `gpt-image-2` (Wavespeed) para character + boards. Setar `IMAGE_MODEL=lumalabs` faz rollback opt-in pro Luma `uni-1-max` (fallback histórico — smoke 19/05 mostrou que amplifica aging). |
 | `NSFW_REBUILD_THRESHOLD` | env | Override do threshold de rebuild de prior boards (default `floor(N/3)`, Decisão 11). |
+| `OPENROUTER_API_KEY` | env | **Required quando `UGC_DYNAMIC_PROMPTS=true`** — auth do OpenRouter (vai pro Sonnet 4.6 das 3 calls). |
+| `OPENROUTER_MODEL` | env | Default `anthropic/claude-sonnet-4.6`. Override pra testar Opus 4.7 / Gemini / GPT-4o via OpenRouter. |
+| `TMPUP_API_KEY` | env | Required pra usar tmpup como upload primário (D12). Sem ela, fallback catbox. |
+| `SEEDANCE_MODEL` | env | `standard` (default) ou `fast`. Override por-pipeline da escolha do briefing.camera_strategy.seedance_model. |
+| `UGC_DYNAMIC_PROMPTS` | env | Feature flag D1-D14. `true` ativa as 3 calls Sonnet (PLAN/CHARACTER/VISUAL). `false` (default) usa templates legacy. |
 
 > Flags `--product/--duration/--brief` foram **removidas** da CLI primária. Permanecem como flags `[DEPRECATED]` no parser apenas para warning — se passadas junto com `--briefing`, são ignoradas. Todos esses valores agora vivem no `briefing.yaml`.
 
 Contrato completo (incluindo `MAX_CONCURRENT_IMAGES`, `MAX_CONCURRENT_VIDEOS`, `JOB_TIMEOUT`, `LUMA_POLL_INTERVAL`, `WAVESPEED_POLL_INTERVAL`) em `references/orchestrator-spec.md`.
 
 ## Fluxo do pipeline (10 etapas — 0..9)
+
+> **D1-D14 (2026-05-19) — LLM-as-Orchestrator:** quando `UGC_DYNAMIC_PROMPTS=true`,
+> as etapas 3-6 são substituídas por 3 calls Sonnet 4.6 (PLAN, CHARACTER, VISUAL)
+> que orquestram dinamicamente o vídeo a partir do briefing v2 expandido.
+> Pipeline gera **N+1 boards** com frame continuity (D10). Validators 2-layer
+> (Python lints + Sonnet judge) + retry unificado (D11). Upload via tmpup (D12).
+> Spec: `docs/superpowers/specs/2026-05-19-douravita-ugc-prompt-generator.md`.
 
 Fonte canônica com INPUT/OUTPUT/ABORT/CUSTO por etapa: `references/specs/pipeline-flow.md`. Resumo aqui:
 
