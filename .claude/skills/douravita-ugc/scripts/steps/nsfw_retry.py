@@ -42,6 +42,7 @@ from pathlib import Path
 from typing import Any
 
 from ..api import NSFWError, catbox, lumalabs, mock, wavespeed
+from ..api.upload import upload_with_fallback
 from ..config import load_config
 from ..state import PipelineState
 from ._prompts import build_character_prompt
@@ -232,10 +233,23 @@ def _download_clip_output(url: str, dest: Path, use_mock: bool) -> None:
     wavespeed.download_clip(url, dest)
 
 
-def _upload_public_file(local_path: Path, userhash: str | None, use_mock: bool) -> str:
-    """Sobe pro catbox (real) ou mock_upload_file (mock)."""
+def _upload_public_file(
+    local_path: Path,
+    userhash: str | None,
+    use_mock: bool,
+    cfg=None,
+    state=None,
+    item_id: str = "asset",
+) -> str:
+    """Sobe pro host público (tmpup primário, catbox fallback — D12).
+
+    Quando ``cfg`` é fornecido, usa tmpup como primário. Sem ``cfg``,
+    cai diretamente no catbox (retrocompat).
+    """
     if use_mock:
         return mock.mock_upload_file(local_path, userhash=userhash)
+    if cfg is not None:
+        return upload_with_fallback(local_path, cfg=cfg, state=state, item_id=item_id)
     return catbox.upload_file(local_path, userhash=userhash)
 
 
@@ -318,7 +332,7 @@ def regenerate_character_conservative(state: PipelineState) -> dict[str, Any]:
             local_path = Path("./output") / "character.png"
             character_step._download_output(output_url, local_path, use_mock)
             public_url = character_step._upload_public(
-                local_path, cfg.catbox_userhash, use_mock
+                local_path, cfg.catbox_userhash, use_mock, cfg=cfg, item_id="character_regen"
             )
 
             # Persiste com os template_vars usados pra que próximos regens
@@ -391,9 +405,11 @@ def _persist_board_from_response(
     output_dir: Path,
     use_mock: bool,
     userhash: str | None,
+    cfg=None,
 ) -> dict[str, Any]:
-    """Baixa o output do Luma, sobe pro catbox e persiste o board no state.
+    """Baixa o output do Luma, sobe pro host público e persiste o board no state.
 
+    Usa tmpup como primário (fallback catbox) quando ``cfg`` é fornecido (D12).
     Compartilha o fluxo final de boards.py — chamado por cada tier do
     handle_nsfw_board após submit+poll bem-sucedido.
 
@@ -419,7 +435,9 @@ def _persist_board_from_response(
 
     local_path = output_dir / f"board-{board_idx:02d}.png"
     _download_board_output(output_url, local_path, use_mock)
-    public_url = _upload_public_file(local_path, userhash, use_mock)
+    public_url = _upload_public_file(
+        local_path, userhash, use_mock, cfg=cfg, state=state, item_id=f"board_{board_idx}"
+    )
 
     total_cost = cost_so_far + _board_cost(n_refs)
     state.set_board(
@@ -503,6 +521,7 @@ def handle_nsfw_board(
             output_dir=output_dir,
             use_mock=use_mock,
             userhash=cfg.catbox_userhash,
+            cfg=cfg,
         )
     except NSFWError as exc:
         cost_so_far += _LUMA_BOARD_COST
@@ -541,6 +560,7 @@ def handle_nsfw_board(
             output_dir=output_dir,
             use_mock=use_mock,
             userhash=cfg.catbox_userhash,
+            cfg=cfg,
         )
     except NSFWError as exc:
         cost_so_far += _LUMA_BOARD_COST
@@ -624,6 +644,7 @@ def handle_nsfw_board(
             output_dir=output_dir,
             use_mock=use_mock,
             userhash=cfg.catbox_userhash,
+            cfg=cfg,
         )
     except NSFWError as exc:
         state.log_nsfw(
@@ -648,9 +669,11 @@ def _persist_clip_from_response(
     output_dir: Path,
     use_mock: bool,
     userhash: str | None,
+    cfg=None,
 ) -> dict[str, Any]:
-    """Baixa o MP4 do Wavespeed, sobe pro catbox e persiste o clip no state.
+    """Baixa o MP4 do Wavespeed, sobe pro host público e persiste o clip no state.
 
+    Usa tmpup como primário (fallback catbox) quando ``cfg`` é fornecido (D12).
     Espelha o fluxo final de clips.py — chamado por cada tier do
     handle_nsfw_clip após submit+poll bem-sucedido.
 
@@ -673,7 +696,9 @@ def _persist_clip_from_response(
 
     local_path = output_dir / f"clip_{clip_idx}.mp4"
     _download_clip_output(clip_url, local_path, use_mock)
-    public_url = _upload_public_file(local_path, userhash, use_mock)
+    public_url = _upload_public_file(
+        local_path, userhash, use_mock, cfg=cfg, state=state, item_id=f"clip_{clip_idx}"
+    )
 
     total_cost = cost_so_far + _COST_STANDARD
     state.set_clip(
@@ -752,6 +777,7 @@ def handle_nsfw_clip(
             output_dir=output_dir,
             use_mock=use_mock,
             userhash=cfg.catbox_userhash,
+            cfg=cfg,
         )
     except NSFWError as exc:
         cost_so_far += _COST_STANDARD
@@ -849,6 +875,7 @@ def handle_nsfw_clip(
             output_dir=output_dir,
             use_mock=use_mock,
             userhash=cfg.catbox_userhash,
+            cfg=cfg,
         )
     except NSFWError as exc:
         cost_so_far += _COST_STANDARD

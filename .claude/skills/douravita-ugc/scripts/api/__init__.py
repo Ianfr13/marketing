@@ -160,7 +160,7 @@ def detect_nsfw(
 # está sendo montado. Quando todos landarem, `from scripts.api import lumalabs`
 # etc. resolve.
 
-from . import lumalabs, wavespeed, catbox, tmpup, mock  # noqa: E402,F401
+from . import lumalabs, wavespeed, catbox, tmpup, mock, upload  # noqa: E402,F401
 
 __all__ = [
     "NSFWError",
@@ -174,5 +174,6 @@ __all__ = [
     "catbox",
     "tmpup",
     "mock",
+    "upload",
     "logger",
 ]

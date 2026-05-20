@@ -19,6 +19,7 @@ import logging
 from pathlib import Path
 
 from ..api import UploadError, catbox, mock
+from ..api.upload import upload_with_fallback
 from ..config import load_config
 from ..state import PipelineState
 
@@ -91,7 +92,9 @@ def run(state: PipelineState, product_path: Path) -> None:
         logger.info("MOCK_MODE ativo — usando mock.mock_upload_file")
         public_url = mock.mock_upload_file(product_path, userhash=cfg.catbox_userhash)
     else:
-        public_url = catbox.upload_file(product_path, userhash=cfg.catbox_userhash)
+        public_url = upload_with_fallback(
+            product_path, cfg=cfg, state=state, item_id="product"
+        )
 
     if not isinstance(public_url, str) or not public_url:
         raise UploadError(

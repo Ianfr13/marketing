@@ -49,6 +49,7 @@ from ..api import (
     mock,
     wavespeed,
 )
+from ..api.upload import upload_with_fallback
 from ..config import load_config
 from ..state import PipelineState
 from ._prompts import build_character_prompt
@@ -274,10 +275,22 @@ def _download_output(url: str, dest: Path, use_mock: bool) -> None:
     lumalabs.download_output(url, dest)
 
 
-def _upload_public(local_path: Path, userhash: str | None, use_mock: bool) -> str:
-    """Upload pro host público. Em MOCK_MODE usa ``mock.mock_upload_file``."""
+def _upload_public(
+    local_path: Path,
+    userhash: str | None,
+    use_mock: bool,
+    cfg=None,
+    item_id: str = "character",
+) -> str:
+    """Upload pro host público. Em MOCK_MODE usa ``mock.mock_upload_file``.
+
+    Quando ``cfg`` é fornecido, usa tmpup como primário com fallback catbox (D12).
+    Sem ``cfg``, cai direto no catbox (retrocompat para callers legados).
+    """
     if use_mock:
         return mock.mock_upload_file(local_path, userhash=userhash)
+    if cfg is not None:
+        return upload_with_fallback(local_path, cfg=cfg, item_id=item_id)
     return catbox.upload_file(local_path, userhash=userhash)
 
 
@@ -342,7 +355,9 @@ def run(
             raise FileNotFoundError(f"Person photo não encontrada: {person_path}")
 
         logger.info("[ 3/9 ] Usando foto fornecida como personagem: %s", person_path)
-        public_url = _upload_public(person_path, cfg.catbox_userhash, cfg.mock_mode)
+        public_url = _upload_public(
+            person_path, cfg.catbox_userhash, cfg.mock_mode, cfg=cfg, item_id="character_person"
+        )
 
         # visual_description é metadata neutra (sem age/hair/outfit) —
         # boards.py atual ignora esse campo (Decisão 7 anti-aging) e o
@@ -461,7 +476,9 @@ def run(
         local_path.write_bytes(_r.content)
     else:
         _download_output(chosen["output_url"], local_path, cfg.mock_mode)
-    public_url = _upload_public(local_path, cfg.catbox_userhash, cfg.mock_mode)
+    public_url = _upload_public(
+        local_path, cfg.catbox_userhash, cfg.mock_mode, cfg=cfg, item_id="character"
+    )
 
     # Provider naming:
     #   - default (gpt-image-2) → "wavespeed-gpt-image-2"

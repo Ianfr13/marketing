@@ -37,6 +37,7 @@ from typing import Any
 
 from .. import camera_table
 from ..api import APIError, NSFWError, catbox, mock, wavespeed
+from ..api.upload import upload_with_fallback
 from ..config import load_config
 from ..lint.seedance_lint import lint as seedance_lint
 from ..lint.seedance_lint import verdict_of as seedance_verdict
@@ -521,10 +522,22 @@ def _download_clip(url: str, dest: Path, *, use_mock: bool) -> None:
     wavespeed.download_clip(url, dest)
 
 
-def _upload_public(local_path: Path, userhash: str | None, *, use_mock: bool) -> str:
-    """Sobe MP4 pro catbox. Em MOCK_MODE usa ``mock.mock_upload_file``."""
+def _upload_public(
+    local_path: Path,
+    userhash: str | None,
+    *,
+    use_mock: bool,
+    cfg=None,
+    item_id: str = "clip",
+) -> str:
+    """Sobe MP4 pro host público. Em MOCK_MODE usa ``mock.mock_upload_file``.
+
+    Quando ``cfg`` é fornecido, usa tmpup como primário com fallback catbox (D12).
+    """
     if use_mock:
         return mock.mock_upload_file(local_path, userhash=userhash)
+    if cfg is not None:
+        return upload_with_fallback(local_path, cfg=cfg, item_id=item_id)
     return catbox.upload_file(local_path, userhash=userhash)
 
 
@@ -539,6 +552,7 @@ def _process_one_clip(
     briefing: dict[str, Any] | None,
     *,
     total_clips: int = 1,
+    cfg=None,
 ) -> dict[str, Any]:
     """Processa um único clip — derivação, lint, submit, poll, download, upload.
 
@@ -696,7 +710,9 @@ def _process_one_clip(
         _download_clip(clip_url, local_path, use_mock=use_mock)
         result["local_path"] = str(local_path)
 
-        public_url = _upload_public(local_path, userhash, use_mock=use_mock)
+        public_url = _upload_public(
+            local_path, userhash, use_mock=use_mock, cfg=cfg, item_id=f"clip_{clip_idx}"
+        )
         result["public_url"] = public_url
     except Exception as exc:  # noqa: BLE001 — qualquer erro de I/O cai aqui
         result["error"] = f"download/upload falhou: {exc}"
@@ -818,6 +834,7 @@ def run(
                 cfg.catbox_userhash,
                 briefing,
                 total_clips=n_clips,
+                cfg=cfg,
             ): k
             for k in pending
         }

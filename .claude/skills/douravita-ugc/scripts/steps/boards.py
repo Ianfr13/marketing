@@ -38,6 +38,7 @@ from typing import Any
 
 from .. import camera_table
 from ..api import APIError, NSFWError, catbox, mock, wavespeed
+from ..api.upload import upload_with_fallback
 from ..config import load_config
 from ..state import PipelineState
 from ._prompts import build_board_prompt as _render_board_template
@@ -451,12 +452,17 @@ def _generate_one_board(
         _r.raise_for_status()
         local_path.write_bytes(_r.content)
 
-    # 6. Subir pro catbox (URL pública permanente, exigida pelo Wavespeed downstream).
+    # 6. Subir pro host público (tmpup primário, catbox fallback — D12).
     cfg = load_config()
     if mock_mode:
         public_url = mock.mock_upload_file(local_path, userhash=cfg.catbox_userhash)
     else:
-        public_url = catbox.upload_file(local_path, userhash=cfg.catbox_userhash)
+        public_url = upload_with_fallback(
+            local_path,
+            cfg=cfg,
+            state=state,
+            item_id=f"board_{board_idx}",
+        )
 
     # 7. Persistir no state (atômico — saída para resume).
     # cost = soma de todos N candidatos submetidos (computado lá em cima)

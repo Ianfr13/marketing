@@ -34,6 +34,7 @@ from urllib.parse import quote
 import requests
 
 from . import UploadError
+from ._retry import retry_on_transient
 
 logger = logging.getLogger(__name__)
 
@@ -47,6 +48,7 @@ REQUEST_TIMEOUT: int = 180
 _BACKOFF_DELAYS: tuple[int, ...] = (1, 2, 4)
 
 
+@retry_on_transient(max_attempts=3, base_backoff_s=1.0)
 def upload_file(local_path: Path, api_key: str | None = None, ttl_s: int | None = None) -> str:
     """Upload de arquivo local pro tmpup. Retorna URL pública (`/d/{id}/{filename}`).
 
