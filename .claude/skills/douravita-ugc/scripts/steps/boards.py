@@ -656,8 +656,248 @@ def build_board_prompt(
     return _render_board_template(template_vars)
 
 
+def _generate_one_board_dynamic(
+    state: PipelineState,
+    board_dict: dict,
+    board_idx: int,
+    n_boards: int,
+    output_dir: Path,
+    mock_mode: bool,
+) -> None:
+    """Gera um board a partir de um board_dict gerado pela Call 3 (VISUAL PROMPTS).
+
+    O prompt e os refs (IMAGE1/IMAGE2) vêm do board_dict — não há derivação de
+    template_vars nem camera_table aqui. Pipeline de submit/poll/download/upload
+    é idêntico ao _generate_one_board().
+
+    Args:
+        state: PipelineState ativo (character + product já persistidos).
+        board_dict: item do visual["boards"] com board_prompt, refs, arc_role.
+        board_idx: índice 1-based do board (board_dict["board_id"]).
+        n_boards: total de boards (para log).
+        output_dir: diretório de saída para os PNGs.
+        mock_mode: se True usa MockWavespeedAPI.
+    """
+    full_prompt = board_dict["board_prompt"]
+
+    # Constrói refs: IMAGE1 = character_url (sempre), IMAGE2 = product_url se presente em refs.
+    character_url = state.get_character_url()
+    if not character_url:
+        raise RuntimeError(
+            f"_generate_one_board_dynamic: character keyframe ausente no state (board {board_idx})"
+        )
+    refs_spec: list[str] = board_dict.get("refs") or ["IMAGE1"]
+    refs: list[str] = [character_url]
+    if "IMAGE2" in refs_spec:
+        product_url = state.get_product_url()
+        if product_url:
+            refs.append(product_url)
+
+    arc_role = board_dict.get("arc_role", "MAIN")
+    candidates_n = max(1, int(os.environ.get("BOARDS_CANDIDATES_PER", "2")))
+
+    logger.info(
+        "[ 5/9 ] [DYNAMIC] board %d/%d arc_role=%s refs=%d candidates=%d submitting…",
+        board_idx, n_boards, arc_role, len(refs), candidates_n,
+    )
+
+    import time as _time
+
+    def _is_url_fetch_error(exc: Exception) -> bool:
+        msg = str(exc).lower()
+        return "could not download" in msg or "url is reachable" in msg
+
+    def _submit_one(_idx: int) -> tuple[str, dict[str, Any] | None, Exception | None]:
+        max_url_retries = 3
+        backoff = 5.0
+        last_err: Exception | None = None
+        for attempt in range(max_url_retries + 1):
+            try:
+                if mock_mode:
+                    gid = mock.MockWavespeedAPI.submit_clip(
+                        image=refs[0],
+                        prompt=full_prompt,
+                        duration=0,
+                    )
+                    resp = mock.MockWavespeedAPI.poll(gid)
+                else:
+                    gid = wavespeed.submit_image_edit(
+                        prompt=full_prompt,
+                        images=refs,
+                        aspect_ratio="9:16",
+                        output_format="png",
+                    )
+                    resp = wavespeed.poll(gid)
+                return gid, resp, None
+            except NSFWError as exc:
+                return "<error>", None, exc
+            except APIError as exc:
+                last_err = exc
+                if attempt < max_url_retries and _is_url_fetch_error(exc):
+                    logger.warning(
+                        "[DYNAMIC] board %d candidate %d: URL fetch error (attempt %d/%d), "
+                        "retrying in %.0fs — %s",
+                        board_idx, _idx, attempt + 1, max_url_retries + 1,
+                        backoff, str(exc)[:160],
+                    )
+                    _time.sleep(backoff)
+                    backoff *= 1.5
+                    continue
+                return "<error>", None, exc
+        return "<error>", None, last_err
+
+    from concurrent.futures import ThreadPoolExecutor, as_completed as _as_completed
+    results_raw: list[tuple[str, dict[str, Any] | None, Exception | None]] = []
+    with ThreadPoolExecutor(max_workers=candidates_n) as pool:
+        futures = [pool.submit(_submit_one, i) for i in range(candidates_n)]
+        for fut in _as_completed(futures):
+            results_raw.append(fut.result())
+
+    total_cost = _board_cost(len(refs)) * Decimal(str(len(results_raw)))
+
+    chosen = next(((gid, resp) for gid, resp, err in results_raw if err is None and resp), None)
+    if chosen is None:
+        nsfw_errors = [err for _, _, err in results_raw if isinstance(err, NSFWError)]
+        if nsfw_errors:
+            raise nsfw_errors[0]
+        raise [err for _, _, err in results_raw if err][0]
+
+    gen_id, response = chosen
+    logger.info(
+        "[ 5/9 ] [DYNAMIC] board %d: %d/%d candidatos completed, gen_id=%s",
+        board_idx,
+        sum(1 for _, r, e in results_raw if e is None),
+        candidates_n,
+        gen_id,
+    )
+
+    wdata = response.get("data") or {}
+    woutputs = wdata.get("outputs") or []
+    if not woutputs or not isinstance(woutputs[0], str):
+        raise APIError(
+            f"gpt-image-2/edit [DYNAMIC] board {board_idx}: response sem data.outputs[0] string "
+            f"(gen_id={gen_id})"
+        )
+    output_url = woutputs[0]
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+    local_path = output_dir / f"board-{board_idx:02d}.png"
+
+    if mock_mode:
+        mock_src = Path(output_url[len("file://"):] if output_url.startswith("file://") else output_url)
+        if mock_src.exists() and mock_src.suffix.lower() == ".png":
+            local_path.write_bytes(mock_src.read_bytes())
+        else:
+            local_path.write_bytes(mock._TINY_PNG)
+    else:
+        import requests as _rq
+        _r = _rq.get(output_url, timeout=75)
+        _r.raise_for_status()
+        local_path.write_bytes(_r.content)
+
+    cfg = load_config()
+    if mock_mode:
+        public_url = mock.mock_upload_file(local_path, userhash=cfg.catbox_userhash)
+    else:
+        public_url = upload_with_fallback(
+            local_path, cfg=cfg, state=state, item_id=f"board_{board_idx}",
+        )
+
+    # Persiste no state, incluindo metadados do board_dict dinâmico.
+    boards_bucket = state.state.setdefault("boards", {})
+    key = str(board_idx)
+    prev = boards_bucket.get(key, {})
+    boards_bucket[key] = {
+        "gen_id": gen_id,
+        "provider": "wavespeed-gpt-image-2",
+        "local_path": str(local_path),
+        "public_url": public_url,
+        "cost_usd": str(total_cost),
+        "created_at": str(_now_iso()),
+        "arc_role": arc_role,
+        "retry_count": int(prev.get("retry_count", 0)),
+        # Metadados extras do plano dinâmico.
+        "role": board_dict.get("role"),
+        "used_by_clips": board_dict.get("used_by_clips"),
+        "is_transition_board": board_dict.get("role") == "transition",
+    }
+    state._accumulate_cost(total_cost)
+    state.save()
+
+    logger.info(
+        "[ 5/9 ] [DYNAMIC] board %d/%d ok gen_id=%s url=%s cost=$%s",
+        board_idx, n_boards, gen_id, public_url, total_cost,
+    )
+
+
+def run_dynamic(
+    state: PipelineState,
+    cfg,
+    board_dicts: list[dict],
+    output_dir: Path = Path("./output"),
+) -> None:
+    """Gera N+1 boards a partir dos board_dicts da Call 3 (VISUAL PROMPTS).
+
+    Cada board_dict tem: board_id, role, arc_role, board_prompt, refs, used_by_clips.
+    Sequencial (igual ao run() legacy) — board K pode ser referenciado por clips
+    que dependem do public_url. Resume-friendly: pula boards já com public_url.
+
+    Args:
+        state: PipelineState ativo (character + product já persistidos).
+        cfg: Config carregado via load_config().
+        board_dicts: lista de dicts da Call 3 visual["boards"].
+        output_dir: diretório de saída para os PNGs.
+
+    Raises:
+        RuntimeError: character keyframe ausente, ou board falhou após retries.
+        NSFWError: NSFW irrecuperável num board.
+    """
+    if not state.get_character_url():
+        raise RuntimeError(
+            "[DYNAMIC] Etapa boards.run_dynamic chamada sem character keyframe — rode etapa 3 antes"
+        )
+
+    output_dir = Path(output_dir)
+    n_boards = len(board_dicts)
+
+    logger.info(
+        "[ 5/9 ] [DYNAMIC] Gerando %d boards (mock=%s)…",
+        n_boards, cfg.mock_mode,
+    )
+
+    for board_dict in board_dicts:
+        board_idx = board_dict["board_id"]
+        # Resume: pula boards já persistidos.
+        existing = state.state.get("boards", {}).get(str(board_idx))
+        if existing and existing.get("public_url"):
+            logger.info(
+                "[ 5/9 ] [DYNAMIC] board %d/%d ja gerado (resume): %s",
+                board_idx, n_boards, existing["public_url"],
+            )
+            continue
+
+        _generate_one_board_dynamic(
+            state=state,
+            board_dict=board_dict,
+            board_idx=board_idx,
+            n_boards=n_boards,
+            output_dir=output_dir,
+            mock_mode=cfg.mock_mode,
+        )
+
+    state.mark_step("boards")
+    logger.info("[ 5/9 ] [DYNAMIC] Todos os %d boards prontos", n_boards)
+
+
+def _now_iso() -> str:
+    """ISO8601 UTC — duplicado localmente para não importar state (evita circular)."""
+    from datetime import datetime, timezone
+    return datetime.now(timezone.utc).isoformat()
+
+
 __all__ = [
     "run",
+    "run_dynamic",
     "build_board_image_refs",
     "build_board_prompt",
     "role_labels_text",

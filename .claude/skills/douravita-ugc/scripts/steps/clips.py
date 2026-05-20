@@ -996,8 +996,312 @@ def run(
     state.mark_step("clips")
 
 
+def _process_one_clip_dynamic(
+    clip_dict: dict,
+    state: PipelineState,
+    output_dir: Path,
+    use_fast_variant: bool,
+    use_mock: bool,
+    userhash: str | None,
+    briefing: dict[str, Any] | None,
+    *,
+    total_clips: int = 1,
+    cfg=None,
+) -> dict[str, Any]:
+    """Processa um único clip a partir de clip_dict da Call 3 (VISUAL PROMPTS).
+
+    Usa clip_dict["clip_prompt"] diretamente (não deriva de template_vars).
+    Resolve board_url via clip_dict["input_board_id"] → state.boards[id].public_url.
+
+    Retorna dict estruturado idêntico ao de _process_one_clip().
+    """
+    clip_idx = clip_dict["clip_id"]
+    input_board_id = clip_dict["input_board_id"]
+    clip_prompt = clip_dict["clip_prompt"]
+    arc_role = clip_dict.get("arc_role", "MAIN")
+
+    _duration_s = Decimal(str(briefing.get("video", {}).get("duration_s", 0) // total_clips if briefing else _DURATION))
+    _cost_per_s = _COST_PER_SECOND_FAST if use_fast_variant else _COST_PER_SECOND_STANDARD
+    cost = max(_duration_s, Decimal(str(_DURATION))) * _cost_per_s
+
+    result: dict[str, Any] = {
+        "clip_idx": clip_idx,
+        "status": "failed",
+        "gen_id": None,
+        "cost_usd": Decimal("0"),
+        "local_path": None,
+        "public_url": None,
+        "error": None,
+        "nsfw_signal": None,
+        "nsfw_request_id": None,
+        "nsfw_error": None,
+        "nsfw_prompt": None,
+        "board_url": None,
+    }
+
+    # 1) Resolve board_url via input_board_id.
+    try:
+        board_url = _board_url_or_raise(state, input_board_id)
+    except RuntimeError as exc:
+        result["error"] = f"resolve board_url: {exc}"
+        logger.error("[DYNAMIC] clip %d: %s", clip_idx, result["error"])
+        return result
+
+    result["board_url"] = board_url
+
+    # 2) Pre-flight lint — FAIL aborta antes do credit burn.
+    verdict = _lint_prompt_or_warn(clip_prompt, clip_idx=clip_idx)
+    if verdict == "FAIL":
+        result["status"] = "lint_fail"
+        result["error"] = "seedance_lint FAIL — clip não submetido"
+        return result
+
+    # 3) Build payload + submit.
+    # duration: usa estimated_seconds do clip_dict se presente; senão _DURATION.
+    duration_s = int(clip_dict.get("estimated_seconds") or _DURATION)
+
+    variant = model_variant_for(use_fast_variant)
+    client = mock.MockWavespeedAPI if use_mock else wavespeed
+
+    try:
+        if use_mock:
+            pred_id = client.submit_clip(
+                image=board_url,
+                prompt=clip_prompt,
+                duration=duration_s,
+                aspect_ratio=_ASPECT_RATIO,
+                resolution=_RESOLUTION,
+                generate_audio=_GENERATE_AUDIO,
+            )
+        else:
+            pred_id = client.submit_clip(
+                image=board_url,
+                prompt=clip_prompt,
+                duration=duration_s,
+                aspect_ratio=_ASPECT_RATIO,
+                resolution=_RESOLUTION,
+                generate_audio=_GENERATE_AUDIO,
+                model_variant=variant,
+            )
+        result["gen_id"] = pred_id
+        result["cost_usd"] = Decimal(str(duration_s)) * _cost_per_s
+        logger.info(
+            "[DYNAMIC] clip %d submitted: pred_id=%s arc_role=%s variant=%s board_id=%d",
+            clip_idx, pred_id, arc_role, variant, input_board_id,
+        )
+
+        # 4) Poll.
+        body = client.poll(pred_id)
+        outputs = (body.get("data") or {}).get("outputs") or []
+        if not outputs:
+            result["error"] = f"wavespeed completed mas outputs vazio: {body!r}"
+            logger.error("[DYNAMIC] clip %d: %s", clip_idx, result["error"])
+            return result
+
+        clip_url = outputs[0]
+
+    except NSFWError as exc:
+        result["status"] = "nsfw"
+        result["nsfw_signal"] = exc.raw_signal
+        result["nsfw_request_id"] = exc.request_id or result["gen_id"]
+        result["nsfw_error"] = exc
+        result["nsfw_prompt"] = clip_prompt
+        logger.warning(
+            "[DYNAMIC] clip %d NSFW: signal=%r pred_id=%s",
+            clip_idx, exc.raw_signal, result["gen_id"],
+        )
+        return result
+
+    except APIError as exc:
+        result["error"] = f"APIError: {exc}"
+        logger.error("[DYNAMIC] clip %d APIError: %s", clip_idx, exc)
+        return result
+
+    # 5) Download + upload.
+    try:
+        local_path = output_dir / f"clip_{clip_idx}.mp4"
+        _download_clip(clip_url, local_path, use_mock=use_mock)
+        result["local_path"] = str(local_path)
+
+        public_url = _upload_public(
+            local_path, userhash, use_mock=use_mock, cfg=cfg, item_id=f"clip_{clip_idx}"
+        )
+        result["public_url"] = public_url
+    except Exception as exc:  # noqa: BLE001
+        result["error"] = f"download/upload falhou: {exc}"
+        logger.exception("[DYNAMIC] clip %d download/upload error: %s", clip_idx, exc)
+        return result
+
+    result["status"] = "completed"
+    logger.info(
+        "[DYNAMIC] clip %d completed: pred_id=%s local=%s public=%s",
+        clip_idx, result["gen_id"], result["local_path"], result["public_url"],
+    )
+    return result
+
+
+def run_dynamic(
+    state: PipelineState,
+    cfg,
+    clip_dicts: list[dict],
+    output_dir: Path = Path("./output"),
+) -> None:
+    """Gera N clips Seedance a partir dos clip_dicts da Call 3 (VISUAL PROMPTS).
+
+    Cada clip_dict tem: clip_id, arc_role, clip_prompt, input_board_id.
+    O board_url é resolvido via input_board_id → state.boards[id].public_url.
+    Concorrência até cfg.max_concurrent_videos (igual ao run() legacy).
+    Resume-friendly: pula clips já com public_url.
+
+    Args:
+        state: PipelineState ativo (boards já persistidos).
+        cfg: Config carregado via load_config().
+        clip_dicts: lista de dicts da Call 3 visual["clips"].
+        output_dir: diretório de saída para os MP4s.
+
+    Raises:
+        ValueError: clip_dicts vazio.
+        RuntimeError: algum clip falhou (lint, API, ou NSFW Tier-3 sem fallback).
+    """
+    if not clip_dicts:
+        raise ValueError("run_dynamic: clip_dicts não pode ser vazio")
+
+    n_clips = len(clip_dicts)
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    briefing = state.get_briefing()
+
+    resolved_model = _resolve_seedance_model(briefing or {}, cfg)
+    use_fast_variant = resolved_model == "fast"
+    logger.info(
+        "[ 6/9 ] [DYNAMIC] seedance_model=%s (use_fast_variant=%s)",
+        resolved_model, use_fast_variant,
+    )
+
+    # Identifica clips pendentes.
+    pending_dicts: list[dict] = [
+        cd for cd in clip_dicts
+        if str(cd["clip_id"]) not in state.state.get("clips", {})
+        or not state.state["clips"][str(cd["clip_id"])].get("public_url")
+    ]
+    if not pending_dicts:
+        logger.info("[ 6/9 ] [DYNAMIC] Todos os %d clips já registrados — pulando", n_clips)
+        state.mark_step("clips")
+        return
+
+    logger.info(
+        "[ 6/9 ] [DYNAMIC] Gerando %d clips Seedance (pendentes=%d, variant=%s)",
+        n_clips, len(pending_dicts), "fast" if use_fast_variant else "standard",
+    )
+
+    max_workers = max(1, min(len(pending_dicts), cfg.max_concurrent_videos))
+
+    results: list[dict[str, Any]] = []
+    with ThreadPoolExecutor(max_workers=max_workers) as pool:
+        futures = {
+            pool.submit(
+                _process_one_clip_dynamic,
+                cd,
+                state,
+                output_dir,
+                use_fast_variant,
+                cfg.mock_mode,
+                cfg.catbox_userhash,
+                briefing,
+                total_clips=n_clips,
+                cfg=cfg,
+            ): cd["clip_id"]
+            for cd in pending_dicts
+        }
+        for fut in as_completed(futures):
+            results.append(fut.result())
+
+    results.sort(key=lambda r: r["clip_idx"])
+
+    provider_label = "wavespeed-fast" if use_fast_variant else "wavespeed-standard"
+    nsfw_failures: list[dict[str, Any]] = []
+    lint_failures: list[dict[str, Any]] = []
+    other_failures: list[dict[str, Any]] = []
+
+    for r in results:
+        if r["status"] == "completed":
+            state.set_clip(
+                idx=r["clip_idx"],
+                gen_id=str(r["gen_id"]),
+                provider=provider_label,
+                local_path=str(r["local_path"]),
+                public_url=str(r["public_url"]),
+                cost_usd=Decimal(str(r["cost_usd"])),
+            )
+        elif r["status"] == "lint_fail":
+            state.log_nsfw(
+                phase="lint_pre_clip",
+                item_id=f"clip_{r['clip_idx']}",
+                provider="seedance_lint",
+                tier=0,
+                failure_code=str(r.get("error") or "lint_fail"),
+                request_id="",
+            )
+            state.increment_retry("clip", r["clip_idx"])
+            lint_failures.append(r)
+        elif r["status"] == "nsfw":
+            state.log_nsfw(
+                phase="clips",
+                item_id=f"clip_{r['clip_idx']}",
+                provider="wavespeed",
+                tier=1,
+                failure_code=str(r["nsfw_signal"] or "content_moderated"),
+                request_id=str(r["nsfw_request_id"] or ""),
+            )
+            state.increment_retry("clip", r["clip_idx"])
+            nsfw_failures.append(r)
+        else:
+            state.increment_retry("clip", r["clip_idx"])
+            other_failures.append(r)
+
+    if nsfw_failures:
+        logger.warning(
+            "[DYNAMIC] clips: %d NSFW failures → delegando para handle_nsfw_clip",
+            len(nsfw_failures),
+        )
+        for r in nsfw_failures:
+            handle_nsfw_clip(
+                state=state,
+                clip_idx=r["clip_idx"],
+                nsfw_error=r["nsfw_error"],
+                original_prompt=r["nsfw_prompt"],
+                board_url=r["board_url"],
+                output_dir=output_dir,
+            )
+
+    # Verifica se todos os clips foram gerados.
+    all_clip_ids = {cd["clip_id"] for cd in clip_dicts}
+    missing = [
+        k for k in all_clip_ids
+        if str(k) not in state.state.get("clips", {})
+        or not state.state["clips"][str(k)].get("public_url")
+    ]
+    if missing:
+        reasons: list[str] = []
+        if lint_failures:
+            reasons.append(f"{len(lint_failures)} lint_fail (idxs={[r['clip_idx'] for r in lint_failures]})")
+        if nsfw_failures:
+            reasons.append(f"{len(nsfw_failures)} NSFW (idxs={[r['clip_idx'] for r in nsfw_failures]})")
+        if other_failures:
+            reasons.append(f"{len(other_failures)} other_failures (idxs={[r['clip_idx'] for r in other_failures]})")
+        raise RuntimeError(
+            f"[DYNAMIC] Etapa 6 incompleta: clips ausentes {sorted(missing)}. "
+            f"Causas: {'; '.join(reasons) if reasons else '<unknown>'}"
+        )
+
+    logger.info("[ 6/9 ] [DYNAMIC] Todos os %d clips prontos", n_clips)
+    state.mark_step("clips")
+
+
 __all__ = [
     "run",
+    "run_dynamic",
     "build_clip_payload",
     "model_variant_for",
     "_resolve_seedance_model",

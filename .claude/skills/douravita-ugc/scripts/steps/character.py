@@ -507,4 +507,145 @@ def run(
     )
 
 
-__all__ = ["run"]
+def run_dynamic(
+    state: PipelineState,
+    cfg,
+    *,
+    character_prompt: str,
+    candidates: int = 3,
+    output_dir: Path = Path("./output"),
+) -> None:
+    """Versão dinâmica de run() — consome prompt pré-gerado pela Call 2.
+
+    Em vez de derivar o prompt do template via build_character_prompt(template_vars),
+    usa o character_prompt string passado como argumento (gerado por
+    scripts.steps.character_prompt.generate_character_prompt).
+
+    Pipeline downstream (gpt-image-2 + upload + state.set_character) é idêntico
+    ao run() legacy. Apenas o ponto de origem do prompt muda.
+
+    Args:
+        state: PipelineState ativo. Deve ter `briefing` populado (Etapa 0).
+        cfg: Config carregado via load_config().
+        character_prompt: string do prompt gerado pela Call 2 LLM.
+        candidates: número de candidatos a gerar (default 3).
+        output_dir: diretório onde salvar ``character.png`` localmente.
+
+    Raises:
+        RuntimeError: briefing ausente do state, OU nenhum candidato gerado com sucesso.
+    """
+    output_dir = Path(output_dir)
+
+    briefing = state.get_briefing()
+    if not briefing:
+        raise RuntimeError(
+            "steps.character.run_dynamic: briefing ausente no state — Etapa 0 "
+            "(load_briefing) precisa ter rodado antes."
+        )
+
+    if candidates < 1:
+        raise ValueError(f"candidates deve ser >= 1, recebeu {candidates}")
+
+    # visual_description neutro — boards atual usa template minimalista e NÃO
+    # injeta esse campo no prompt downstream (Decisão 7 anti-aging).
+    visual_description = "the woman from IMAGE1 (character keyframe)"
+
+    image_model_log = os.environ.get("IMAGE_MODEL", "gpt-image-2").lower()
+    logger.info(
+        "[ 3/9 ] [DYNAMIC] Gerando personagem via %s (candidates=%d, briefing.slug=%s)",
+        "wavespeed-gpt-image-2" if image_model_log == "gpt-image-2" else "lumalabs uni-1-max (legacy)",
+        candidates,
+        briefing.get("slug"),
+    )
+    logger.debug("character_prompt (dynamic):\n%s", character_prompt)
+
+    # Submissão concorrente — mesma lógica de run().
+    max_workers = max(1, min(candidates, cfg.max_concurrent_images))
+    results: list[dict[str, Any]] = []
+
+    with ThreadPoolExecutor(max_workers=max_workers) as pool:
+        futures = {
+            pool.submit(_submit_and_poll_one, character_prompt, idx, cfg.mock_mode): idx
+            for idx in range(candidates)
+        }
+        for fut in as_completed(futures):
+            results.append(fut.result())
+
+    results.sort(key=lambda r: r["candidate_idx"])
+
+    for r in results:
+        if r["status"] == "nsfw":
+            state.log_nsfw(
+                phase="character",
+                item_id=f"character_candidate_{r['candidate_idx']}",
+                provider="lumalabs",
+                tier=0,
+                failure_code=r["nsfw_signal"] or "content_moderated",
+                request_id=r["nsfw_request_id"] or "",
+            )
+
+    completed = [r for r in results if r["status"] == "completed"]
+
+    image_model = os.environ.get("IMAGE_MODEL", "gpt-image-2").lower()
+    cost_per = _COST_PER_CANDIDATE if image_model == "lumalabs" else _COST_PER_CANDIDATE_GPT_IMAGE_2
+    total_cost = cost_per * len(results)
+
+    if not completed:
+        reasons = [
+            f"#{r['candidate_idx']}: {r['status']}"
+            + (f" ({r['nsfw_signal']!r})" if r["status"] == "nsfw" else "")
+            + (f" ({r['error']!r})" if r["error"] else "")
+            for r in results
+        ]
+        raise RuntimeError(
+            f"[DYNAMIC] Nenhum candidato de personagem gerado com sucesso "
+            f"({len(results)} submetidos): {'; '.join(reasons)}"
+        )
+
+    chosen = _pick_best(completed)
+    logger.info(
+        "Character (dynamic) candidate escolhido: idx=%d gen_id=%s (%d/%d completaram)",
+        chosen["candidate_idx"],
+        chosen["gen_id"],
+        len(completed),
+        len(results),
+    )
+
+    local_path = output_dir / "character.png"
+    if image_model == "gpt-image-2" and not cfg.mock_mode:
+        import requests as _rq
+        _r = _rq.get(chosen["output_url"], timeout=75)
+        _r.raise_for_status()
+        local_path.parent.mkdir(parents=True, exist_ok=True)
+        local_path.write_bytes(_r.content)
+    else:
+        _download_output(chosen["output_url"], local_path, cfg.mock_mode)
+
+    public_url = _upload_public(
+        local_path, cfg.catbox_userhash, cfg.mock_mode, cfg=cfg, item_id="character"
+    )
+
+    provider_name = (
+        "lumalabs"
+        if (image_model == "lumalabs" or cfg.mock_mode)
+        else "wavespeed-gpt-image-2"
+    )
+    state.set_character(
+        gen_id=chosen["gen_id"],
+        provider=provider_name,
+        local_path=str(local_path),
+        public_url=public_url,
+        cost_usd=total_cost,
+        candidate_idx=chosen["candidate_idx"],
+        visual_description=visual_description,
+    )
+    state.mark_step("character")
+    logger.info(
+        "Character (dynamic) registrado: gen_id=%s url=%s cost=$%s",
+        chosen["gen_id"],
+        public_url,
+        total_cost,
+    )
+
+
+__all__ = ["run", "run_dynamic"]
