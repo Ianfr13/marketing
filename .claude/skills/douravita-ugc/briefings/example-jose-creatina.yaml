@@ -1,0 +1,84 @@
+# Briefing v2 — exemplo persona masculina (José Carlos 59).
+# Demonstra campos narrativos novos (persona_descricao, angulo_emocional,
+# objecoes, voz_notes, cenas_chave) + opção Seedance fast.
+
+briefing_version: 2
+slug: "jose-creatina-jogar-bola"
+
+persona_descricao: |
+  Homem de 59 anos, casado há 35 anos, técnico em eletrônica aposentado.
+  Mora em casa própria zona leste de SP. 3 filhos, 5 netos. Tom direto,
+  não admite facilmente que está com problemas. Não usa "minha filha";
+  usa "olha", "rapaz", "vou te falar uma coisa". Fala devagar com afeto
+  contido. Sem diminutivos infantilizados.
+
+personagem:
+  age: 59
+  ethnicity: "Brazilian, fair skin"
+  hair: "short crew cut, mostly gray with some dark strands"
+  outfit: "navy polo shirt, well-fitted dark jeans, no logos"
+  distinctive_features: "short trimmed beard, watch on left wrist"
+  vibe: "homem trabalhador, classe média paulistana, postura ereta, mãos calejadas"
+
+local:
+  tipo: "small São Paulo apartment living room"
+  paleta: "neutral beige and warm wood tones"
+  ancoras_visuais:
+    - "wooden bookshelf with framed family photos"
+    - "leather armchair facing a window"
+    - "old soccer ball on the floor near the chair"
+    - "warm desk lamp on side table"
+  hora_do_dia: "early evening, warm tungsten light, golden hour mood"
+
+produto:
+  nome: "Creatina Douravita"
+  formato: "pote branco fosco 200g, label dourado, tampa preta"
+  imagem: "./assets/creatina-frente.jpg"
+  diferenciais:
+    - "200g, 40 doses, ~R$ 5 por dose"
+    - "Creatina monohidratada micronizada"
+    - "Sem adição de açúcar"
+
+video:
+  duration_s: 32
+  brief: |
+    José Carlos, 59, conta como voltou a jogar bola com os netos depois de
+    começar a tomar creatina Douravita. Tinha desistido por causa do cansaço
+    no primeiro tempo. Tom: amigo direto, sem drama.
+  language: "pt-BR"
+
+camera_strategy:
+  clip_mode: "cadenced"
+  band_coverage: "enforce"
+  prev_board_ref: "off"
+  seedance_model: "fast"   # D13 — testar variante barata
+
+angulo_emocional: |
+  Ele achou que cansar pra brincar com os netos era "ficar velho". Tinha
+  vergonha de admitir, ficava observando os outros aposentados andarem
+  rápido. Quer voltar a jogar pelada no quintal sem ficar exausto.
+
+objecoes:
+  - "Já tentei suplemento, é tudo igual"
+  - "É caro demais pro retorno"
+  - "Médico não recomendou pra mim"
+
+historia_real: |
+  Em janeiro de 2026, o José parou de jogar bola com os netos no quintal
+  porque cansava no primeiro tempo. Em março começou a tomar creatina
+  Douravita por insistência da esposa. Em abril fez 90 min de pelada com
+  os netos sem parar. Foi a primeira vez em 3 anos.
+
+voz_notes:
+  - "Usa 'olha' como abertura de frase ('olha, te digo uma coisa...')"
+  - "Diz 'rapaz' como interjeição"
+  - "Linguagem técnica simples: 'fui engrenando', 'voltei a render'"
+  - "Sem diminutivos afetivos tipo 'filhinha', 'querida'"
+
+cenas_chave:
+  - momento: "jogar bola com os netos"
+    antes: "parava no primeiro tempo, ficava no banco"
+    depois: "joga 90 minutos sem parar"
+  - momento: "subir escada do prédio"
+    antes: "parava no 2º andar pra descansar"
+    depois: "sobe direto até o 5º sem parar"
