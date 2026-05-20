@@ -267,9 +267,9 @@ def _validate_cadenced_chunk(monologue_chunk: dict[str, Any]) -> None:
 def _build_audio_opening(is_first: bool) -> str:
     """Texto pro placeholder {audio_opening} no template clips.md.
 
-    v3.2 (2026-05-19): clip 1 (HOOK) tem o intake of breath de abertura
-    natural; clips 2+ começam falando em 0.0s — sem warm-up que atrasa
-    o ritmo macro do vídeo (smoke v3.1 ficou lento no início).
+    v3.3 (2026-05-20): linguagem positiva pura — sem "without", "no warm-up".
+    Princípio: não evocar conceitos que não queremos. Clip 1 ganha intake
+    breath; clips 2+ começam falando imediatamente em 0.0s.
     """
     if is_first:
         return (
@@ -278,34 +278,99 @@ def _build_audio_opening(is_first: bool) -> str:
             "needs that quick inhale to feel natural."
         )
     return (
-        "She begins speaking IMMEDIATELY at 0.0 seconds — the first word is "
+        "She begins speaking immediately at 0.0 seconds — the first word is "
         "already on her lips when the clip starts, continuing the previous "
-        "clip's sentence and energy without any intake of breath. Hit the "
-        "ground running, no warm-up."
+        "clip's sentence and energy. Hit the ground running with full speech."
     )
 
 
 def _build_audio_closing(is_last: bool) -> str:
     """Texto pro placeholder {audio_closing} no template clips.md.
 
-    v3.2 (2026-05-19): clip final (CLOSER) sustenta a ending pose por
-    ~1s após a última palavra, criando uma "natural end frame" que pode
-    ser congelada / fade-out sem parecer corte abrupto. Clips intermediários
-    apenas terminam a palavra completa antes do hard cut do concat.
+    v3.3 (2026-05-20): linguagem positiva pura — sem "no more", "no mid-syllable".
+    Clip final sustenta a ending pose por ~1s após a última palavra. Clips
+    intermediários terminam a palavra completa para o concat seguir limpo.
     """
     if is_last:
         return (
             "She finishes the final word completely, then for the LAST 1 SECOND "
             "of the clip she holds her ending pose absolutely still and silent, "
             "smiling warmly at the lens — this is the final frame of the entire "
-            "video, ready to freeze on her face. No more words, no looking away, "
-            "no movement of the head. Just a held warm expression."
+            "video, ready to freeze on her face. Just a held warm expression "
+            "with steady eye contact."
         )
     return (
-        "She finishes the final word completely with a clean consonant — no "
-        "mid-syllable cut, no fade. The clip ends right after her last spoken "
+        "She finishes the final word completely with a clean consonant — full "
+        "syllable, full sound. The clip ends right after her last spoken "
         "syllable so the next clip can pick up the sentence immediately."
     )
+
+
+# Arc_roles onde o produto aparece visualmente no clip. Espelha
+# `_PRODUCT_VISIBLE_ARC_ROLES` em `scripts/steps/boards.py` — boards e clips
+# devem concordar sobre quando o pote está em cena.
+_PRODUCT_VISIBLE_ARC_ROLES_CLIPS: frozenset[str] = frozenset({
+    "REVEAL",
+    "CLOSER",
+    "APPLY+CLOSER",
+    "FULL_ARC",
+})
+
+
+def _strip_product_from_action(text: str) -> str:
+    """Remove menções literais ao produto/pote da `action`/`hand_allocation` da
+    camera-table quando o produto NÃO está visível neste clip.
+
+    Substitui "the product" → "her free hand" e tenta preservar a estrutura
+    da frase. Defensivo contra Seedance halucinando potes em HOOK/MAIN.
+    """
+    import re
+    text = text
+    # 1. "holding the product near her cheek" → "with her free hand near her cheek"
+    text = re.sub(
+        r"\bholding\s+the\s+product\b",
+        "gesturing with her free hand",
+        text, flags=re.IGNORECASE,
+    )
+    # 2. "extending the product toward the lens" → "extending her free hand toward the lens"
+    text = re.sub(
+        r"\b(extending|presenting|raising|showing|offering|opening|rotating|tilting)\s+the\s+product\b",
+        r"\1 her free hand",
+        text, flags=re.IGNORECASE,
+    )
+    # 3. "the product centered with both hands" → "her free hand centered with both hands"
+    # Mantém o verbo/posição original — só troca o sujeito.
+    text = re.sub(
+        r"\bthe\s+product\s+(centered|held|visible|near|presented|in\s+(?:her|both)\s+hand[s]?)\b",
+        r"her free hand \1",
+        text, flags=re.IGNORECASE,
+    )
+    # 4. "fingers tracing the label" / "label toward the lens" → drop
+    text = re.sub(
+        r",?\s*fingers\s+(tracing|turning|rotating)\s+the\s+label[^,\.]*",
+        "",
+        text, flags=re.IGNORECASE,
+    )
+    text = re.sub(
+        r",?\s*label\s+(toward|facing|to)\s+the\s+lens[^,\.]*",
+        "",
+        text, flags=re.IGNORECASE,
+    )
+    # 5. "with both hands on product" → "with both hands open"
+    text = re.sub(
+        r"\bboth\s+hands\s+(free\s+)?on\s+(the\s+)?product\b",
+        "both hands open at chest height",
+        text, flags=re.IGNORECASE,
+    )
+    # 6. Generic "product" leftover → "her hand"
+    text = re.sub(r"\bthe\s+product\b", "her free hand", text, flags=re.IGNORECASE)
+    text = re.sub(r"\bproduct\b", "hand", text, flags=re.IGNORECASE)
+    # 7. Limpar pontuação dupla + whitespace
+    text = re.sub(r",\s*,", ",", text)
+    text = re.sub(r"\s+", " ", text).strip(" ,.")
+    if text:
+        text = text[0].upper() + text[1:]
+    return text
 
 
 def _build_clip_template_vars(
@@ -331,7 +396,15 @@ def _build_clip_template_vars(
 
     arc_role_norm = str(arc_role or "MAIN").upper()
     slot1 = camera_table.get_slot(arc_role_norm, 1)
-    slot2 = camera_table.get_slot(arc_role_norm, 2)
+    slot2_raw = camera_table.get_slot(arc_role_norm, 2)
+
+    # Decisão 13 (2026-05-20): POV trava no slot1 dentro do mesmo clip.
+    # Antes: slot1=SELFIE + slot2=TRIPOD num mesmo clip fazia a câmera mudar
+    # de "mão dela" pra "alguém filmando" no meio da fala — quebrava imersão.
+    # POV pode variar ENTRE clips (board → board), nunca DENTRO. Distance, action,
+    # hand_allocation continuam livres por slot.
+    slot2 = dict(slot2_raw)
+    slot2["pov"] = slot1["pov"]
 
     cut1_end = _round_half(duration_s / 2.0)
 
@@ -347,6 +420,21 @@ def _build_clip_template_vars(
 
     ambient_audio = monologue_chunk.get("ambient_audio") or _derive_ambient_audio(briefing)
 
+    # Decisão 12 (2026-05-20): produto só aparece em REVEAL/CLOSER/APPLY+CLOSER/FULL_ARC.
+    # Espelha boards.py `_PRODUCT_VISIBLE_ARC_ROLES`. Strip de menções na action/
+    # hand_allocation pra evitar Seedance halucinar pote em HOOK/MAIN/APPLY.
+    product_visible = arc_role_norm in _PRODUCT_VISIBLE_ARC_ROLES_CLIPS
+    if product_visible:
+        slot1_action = slot1["action"]
+        slot2_action = slot2["action"]
+        slot1_hand_allocation = slot1["hand_allocation"]
+        slot2_hand_allocation = slot2["hand_allocation"]
+    else:
+        slot1_action = _strip_product_from_action(slot1["action"])
+        slot2_action = _strip_product_from_action(slot2["action"])
+        slot1_hand_allocation = _strip_product_from_action(slot1["hand_allocation"])
+        slot2_hand_allocation = _strip_product_from_action(slot2["hand_allocation"])
+
     return {
         "dialogue_pt_br_full": str(monologue_chunk.get("dialogue_pt_br") or ""),
         "dialogue_cut1": str(monologue_chunk.get("dialogue_cut1") or ""),
@@ -359,10 +447,10 @@ def _build_clip_template_vars(
         "slot2_distance": slot2["distance"],
         "slot1_camera_motion": camera_table.get_camera_motion(slot1["pov"]),
         "slot2_camera_motion": camera_table.get_camera_motion(slot2["pov"]),
-        "slot1_action": slot1["action"],
-        "slot2_action": slot2["action"],
-        "slot1_hand_allocation": slot1["hand_allocation"],
-        "slot2_hand_allocation": slot2["hand_allocation"],
+        "slot1_action": slot1_action,
+        "slot2_action": slot2_action,
+        "slot1_hand_allocation": slot1_hand_allocation,
+        "slot2_hand_allocation": slot2_hand_allocation,
         "tone": str(tone),
         "ambient_audio": str(ambient_audio),
         "audio_opening": _build_audio_opening(is_first),

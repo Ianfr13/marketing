@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import shutil
 import subprocess
 import tempfile
@@ -318,6 +319,83 @@ def _reencode_cmd(concat_list: Path, output_path: Path) -> list[str]:
     ]
 
 
+def _xfade_cmd(
+    clip_paths: list[Path],
+    durations: list[float],
+    output_path: Path,
+    xfade_s: float,
+) -> list[str]:
+    """ffmpeg filter_complex com xfade no vídeo + hard-cut alinhado no áudio.
+
+    Vídeo: cada par adjacente faz crossfade de ``xfade_s`` segundos (filter
+    ``xfade``). Áudio: cada faixa é cropada com ``atrim`` no MIDPOINT da
+    transição visual e concatenada — sem acrossfade. Resultado: vídeo suave
+    + fala 100% limpa, sem mescla de sílabas nas juntas.
+
+    Decisão 14 (2026-05-20): xfade entre clips (override Decisão 13).
+    Decisão 15 (2026-05-20): áudio hard-cut no midpoint visual em vez de
+    acrossfade — acrossfade embolava últimas/primeiras sílabas das falas.
+
+    Re-encode obrigatório.
+    """
+    n = len(clip_paths)
+    half = xfade_s / 2.0
+
+    # Build -i args
+    inputs: list[str] = []
+    for p in clip_paths:
+        inputs.extend(["-i", str(p)])
+
+    filters: list[str] = []
+
+    # === Vídeo: xfade encadeado ===========================================
+    cum_offset = 0.0
+    v_prev = "[0:v]"
+    for i in range(1, n):
+        cum_offset += durations[i - 1] - xfade_s
+        v_out = f"[v{i:02d}]" if i < n - 1 else "[vout]"
+        filters.append(
+            f"{v_prev}[{i}:v]xfade=transition=fade:duration={xfade_s}:offset={cum_offset:.3f}{v_out}"
+        )
+        v_prev = v_out
+
+    # === Áudio: atrim por clip + concat (hard-cut no midpoint visual) ====
+    # Clip 0: [0 .. d_0 - x/2]
+    # Clip i middle: [x/2 .. d_i - x/2]
+    # Clip n-1: [x/2 .. d_{n-1}]
+    for i in range(n):
+        start = 0.0 if i == 0 else half
+        end = durations[i] if i == n - 1 else durations[i] - half
+        filters.append(
+            f"[{i}:a]atrim=start={start:.3f}:end={end:.3f},"
+            f"asetpts=PTS-STARTPTS[a{i:02d}]"
+        )
+
+    # Concat áudio
+    concat_inputs = "".join(f"[a{i:02d}]" for i in range(n))
+    filters.append(f"{concat_inputs}concat=n={n}:v=0:a=1[aout]")
+
+    filter_complex = ";".join(filters)
+
+    cmd = [
+        "ffmpeg", "-y",
+        *inputs,
+        "-filter_complex", filter_complex,
+        "-map", "[vout]",
+        "-map", "[aout]",
+        "-c:v", CANONICAL_VIDEO_CODEC,
+        "-preset", CANONICAL_VIDEO_PRESET,
+        "-crf", str(CANONICAL_VIDEO_CRF),
+        "-r", str(CANONICAL_FPS),
+        "-c:a", CANONICAL_AUDIO_CODEC,
+        "-b:a", CANONICAL_AUDIO_BITRATE,
+        "-ar", str(CANONICAL_AUDIO_SAMPLE_RATE),
+        "-ac", str(CANONICAL_AUDIO_CHANNELS),
+        str(output_path),
+    ]
+    return cmd
+
+
 def concat_clips(
     clip_paths: list[str | Path],
     output_path: str | Path,
@@ -335,20 +413,48 @@ def concat_clips(
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
-    uniform, info = detect_codec_mismatch(paths)
-    use_copy = uniform and not force_reencode
-    mode = "copy" if use_copy else "reencode"
-    logger.info(
-        "concat_clips: %d clips, uniform=%s, force_reencode=%s, mode=%s",
-        len(paths), uniform, force_reencode, mode,
-    )
+    # Decisão 14 (2026-05-20): xfade entre clips por default. Override da Decisão 13
+    # (hard-cut) — Ian aprovou após smoke test em 2026-05-20.
+    # Decisão 15 (2026-05-20): áudio hard-cut alinhado ao midpoint visual da
+    # transição (não acrossfade) — preserva clareza da fala.
+    # Default: 0.3s. Setar XFADE_DURATION_S=0 reverte ao hard-cut antigo.
+    # Requer ffmpeg 4.3+ (filtro xfade). Em /usr/local/bin/ffmpeg static.
+    try:
+        xfade_s = float(os.environ.get("XFADE_DURATION_S", "0.3") or "0.3")
+    except ValueError:
+        xfade_s = 0.3
 
+    uniform, info = detect_codec_mismatch(paths)
     expected_duration = sum(float(d["duration_s"]) for d in info["per_clip"])
+    use_xfade = xfade_s > 0 and len(paths) >= 2
+
+    if use_xfade:
+        # Cada xfade encolhe o output em xfade_s segundos (overlap).
+        expected_duration -= xfade_s * (len(paths) - 1)
+        mode = f"xfade-{xfade_s:.2f}s"
+        logger.info(
+            "concat_clips: %d clips, mode=%s (overlap=%.2fs por transição, %d transições)",
+            len(paths), mode, xfade_s, len(paths) - 1,
+        )
+        use_copy = False
+    else:
+        use_copy = uniform and not force_reencode
+        mode = "copy" if use_copy else "reencode"
+        logger.info(
+            "concat_clips: %d clips, uniform=%s, force_reencode=%s, mode=%s",
+            len(paths), uniform, force_reencode, mode,
+        )
 
     with tempfile.TemporaryDirectory(prefix="ugc_concat_") as tmpdir:
         concat_list = Path(tmpdir) / "concat_list.txt"
         _build_concat_list(paths, concat_list)
-        cmd = _fast_path_cmd(concat_list, output_path) if use_copy else _reencode_cmd(concat_list, output_path)
+        if use_xfade:
+            durations = [float(d["duration_s"]) for d in info["per_clip"]]
+            cmd = _xfade_cmd(paths, durations, output_path, xfade_s=xfade_s)
+        elif use_copy:
+            cmd = _fast_path_cmd(concat_list, output_path)
+        else:
+            cmd = _reencode_cmd(concat_list, output_path)
 
         start = time.monotonic()
         proc = subprocess.run(cmd, check=False, capture_output=True, text=True)

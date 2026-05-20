@@ -13,10 +13,16 @@ Este template produz **um único storyboard frame em 9:16**. Cada board = 1 PNG 
 ## Template
 
 ```
-{slot1_action_short}. {slot1_distance_natural} {slot1_pov_natural}, 9:16 phone-selfie.
+{slot1_action_short}. {slot1_distance_natural} {slot1_pov_natural}, 9:16 phone-selfie. Single unified photographic frame — the woman from IMAGE1 inside her kitchen, one continuous scene composed as a single photograph. {product_phrase}
 ```
 
-Apenas **uma frase de ação + framing**. Toda a identidade vem das refs. **Total: 15-25 palavras.**
+Apenas **uma frase de ação + framing + composition anchor + lock positivo de IMAGE2 (quando aplica)**. Toda a identidade da pessoa vem da IMAGE1; identidade do produto vem da IMAGE2. **Total: 30-55 palavras.**
+
+> **Composition anchor (sempre presente):** smoke 20/05 mostrou que `gpt-image-2/edit` com 2 refs ocasionalmente entrega split-screen / colagem (IMAGE1 esquerda + IMAGE2 direita) em vez de cena composta. A frase "Single unified photographic frame... one continuous scene composed as a single photograph" trava a composição em prosa positiva (princípio "se não fala, ele não faz" — afirmar o que SE QUER, não negar o que se evita).
+
+> **`{product_phrase}` é vazio quando o produto NÃO aparece neste board** (HOOK, HOOK+SETUP, MAIN, APPLY — arc_roles fora de `_PRODUCT_VISIBLE_ARC_ROLES` em `boards.py`). Nesses casos só IMAGE1 é passado como ref. Decisão 12 (2026-05-20): produto só em REVEAL/CLOSER/APPLY+CLOSER/FULL_ARC pra construir reveal narrativo e não saturar a marca.
+
+> **Quando produto visível**, `{product_phrase}` injeta: *"The {produto_nome} jar in her hand matches IMAGE2 exactly — same label, same colors, same typography, same shape, same cap, same proportions across all frames where it appears."* — lock fiel ao IMAGE2 + força escala consistente entre boards que mostram o pote.
 
 ### Exemplos renderizados (mesmo briefing, arc_roles diferentes)
 

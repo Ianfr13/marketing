@@ -26,21 +26,21 @@ Este template produz **um clip 9:16 720p de duração D** animando a partir de 1
 ## Template
 
 ```
-A 9:16 vertical UGC clip continuing from the input image. The same woman from IMAGE1, same kitchen, same lighting, face visible throughout. Solo subject. Phone-camera grain. Identity and wardrobe locked across all frames — no morphing, no drift.
+A 9:16 vertical UGC clip continuing from the input image. The same woman from IMAGE1, same kitchen, same lighting, face visible throughout. Solo subject. Phone-camera grain. Identity and wardrobe locked across all frames — same person, same outfit, same room.
 
-She speaks in clear Brazilian Portuguese (pt-BR) with a natural São Paulo accent, articulating each word distinctly at a calm conversational pace, NOT European Portuguese. She speaks the dialogue line below exactly as written — every word in the exact order shown, no improvisation, no added filler words, no repeated words unless the repetition is literally written in the script. If a word is hard to pronounce she still says it clearly; she does not skip it, replace it, or restart the phrase: "{dialogue_pt_br_full}"
+She speaks in clear Brazilian Portuguese (pt-BR) with a natural São Paulo accent, articulating each word distinctly at a calm conversational pace, Brazilian dialect throughout. She speaks the dialogue line below exactly as written — every word in the exact order shown, no improvisation, no added filler words, no repeated words unless the repetition is literally written in the script. If a word is hard to pronounce she still says it clearly: "{dialogue_pt_br_full}"
 
-Single continuous take, 8 seconds, NO hard cut, NO scene change, NO fade — one uninterrupted shot:
+Single continuous take, {duration_s} seconds total, smooth and uninterrupted from start to finish, filmed as one flowing shot.
 
-Starting pose (0-{cut1_end}s): {slot1_distance} {slot1_pov}. {slot1_camera_motion}. She is {slot1_action}. {slot1_hand_allocation}. Tone: {tone}.
+The framing begins {slot1_distance} {slot1_pov}. {slot1_camera_motion}. She is {slot1_action}. {slot1_hand_allocation}. Tone: {tone}.
 
-Natural transition (around {cut1_end}s): the framing shifts SMOOTHLY to the ending pose — either the camera pulls back / pushes in / drifts slightly, or she gradually shifts her body, gesture, or distance from the lens. NO cut, NO jump, NO fade — just a single continuous take where her movement and the camera's slight handheld drift bridge the two framings naturally. The dialogue keeps flowing through this transition without interruption.
+As the take continues, the framing flows naturally toward {slot2_distance} {slot2_pov} — the camera drifts gently or she shifts her body and gesture in one continuous motion, with the dialogue carrying through. {slot2_camera_motion}.
 
-Ending pose ({cut1_end}-{duration_s}s): {slot2_distance} {slot2_pov}. {slot2_camera_motion}. She is {slot2_action}. {slot2_hand_allocation}. Tone: {tone}.
+By the end she is {slot2_action}. {slot2_hand_allocation}. Tone: {tone}.
 
-Dialogue continuous across the take, distributed naturally across the 8 seconds: "{dialogue_pt_br_full}". The words flow as one breath — no pause forced at the transition point.
+Dialogue carries continuous across the take, distributed naturally across the {duration_s} seconds: "{dialogue_pt_br_full}". The words flow as one breath, with the speech bridging the framing change without interruption.
 
-Audio pacing: {audio_opening} She speaks with energy and natural conversational fluency (around 2.5-2.8 words per second), NOT slow or arrastrada — like an animated friend, not a tired vovó. {audio_closing} Ambient audio: {ambient_audio}. No background music, no narration voiceover, no on-screen captions, no text overlay. Lip-sync precise to the spoken words.
+Audio pacing: {audio_opening} She speaks with energy and natural conversational fluency (around 2.5-2.8 words per second), like an animated friend having a warm chat. {audio_closing} Ambient audio: {ambient_audio}. Lip-sync precise to the spoken words.
 ```
 
 ### Placeholders

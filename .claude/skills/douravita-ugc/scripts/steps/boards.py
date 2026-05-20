@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import logging
 import os
+import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from decimal import Decimal
 from pathlib import Path
@@ -149,11 +150,95 @@ def _adapt_action_for_gpt2(action: str, produto_nome: str) -> str:
 # degrada o output mesmo com refs corretas.
 
 
+# Regex pra strip de menções ao produto quando product_visible=False.
+# Cobre "the X jar from IMAGE2", "the X pote", "holding/showing the X", etc.
+# Conservador — só remove fragmentos que claramente mencionam o produto.
+_PRODUCT_PATTERNS_TO_STRIP: tuple[str, ...] = (
+    r"\s*holding\s+the\s+[A-Za-z]+\s+(jar|pote|container)\s+from\s+IMAGE2\s*",
+    r"\s*the\s+[A-Za-z]+\s+(jar|pote|container)\s+from\s+IMAGE2\s*",
+    r"\s*(jar|pote|container)\s+from\s+IMAGE2\s*",
+    r"\s*IMAGE2\s*",
+)
+
+
+def _strip_product_mentions(action: str, produto_nome: str) -> str:
+    """Remove menções ao produto da `visual_action` quando produto não está visível.
+
+    Defensivo: a regra hoje é que o LLM monologue NÃO menciona produto em
+    chunks HOOK/MAIN/APPLY (ver `references/prompts/monologue.md`). Esta função
+    é o segundo cinto de segurança — se o LLM slip, removemos antes do template.
+    """
+    import re
+    text = action
+    # Strip frases inteiras de "holding/showing/extending the X jar..."
+    for pat in _PRODUCT_PATTERNS_TO_STRIP:
+        text = re.sub(pat, " ", text, flags=re.IGNORECASE)
+    # Strip nome cru do produto
+    text = re.sub(rf"\b{re.escape(produto_nome)}\b", "", text, flags=re.IGNORECASE)
+    # Strip "the " órfão seguido de pontuação/EOL (fragmento "Holding the , ...")
+    text = re.sub(r"\b(holding|showing|extending|grabbing|pointing\s+at|presenting)\s+the\s*([,\.;]|$)", r"\2", text, flags=re.IGNORECASE)
+    # Strip palavras-pote órfãs ("jar", "pote", "container") sem qualificador
+    text = re.sub(r"\b(the\s+)?(jar|pote|container)\b\s*([,\.;]|$)", r"\3", text, flags=re.IGNORECASE)
+    # Normalize whitespace + pontuação
+    text = re.sub(r"\s+,", ",", text)
+    text = re.sub(r"\s+\.", ".", text)
+    text = re.sub(r",\s*,", ",", text)
+    text = re.sub(r"\s+", " ", text).strip(" ,.")
+    # Capitalize first letter
+    if text:
+        text = text[0].upper() + text[1:]
+    return text
+
+
+def _looks_broken(action: str) -> bool:
+    """True se o action ficou inutilizável após o strip — fragmentos curtos
+    ou só com conectivos (the/a/and). Caller cai pra camera-table fallback.
+    """
+    if not action or len(action.split()) < 4:
+        return True
+    # "the , smiling curiously" type fragments
+    if re.search(r"\bthe\s*[,\.]", action, flags=re.IGNORECASE):
+        return True
+    return False
+
+
+def _inject_image2_lock(action: str, produto_nome: str) -> str:
+    """Injeta âncora 'from IMAGE2' no nome do produto na action, evitando duplicação
+    de 'jar/pote' quando a palavra já aparece logo após o nome.
+    """
+    if "IMAGE2" in action or produto_nome.lower() not in action.lower():
+        return action
+    # Detecta se "jar"/"pote" já aparece logo após o nome — usa parenthetical pra
+    # evitar "Creatina Douravita jar from IMAGE2 jar".
+    import re
+    pattern_with_noun = re.compile(
+        rf"\b{re.escape(produto_nome)}\s+(jar|pote|container)\b",
+        re.IGNORECASE,
+    )
+    if pattern_with_noun.search(action):
+        # Já tem "Creatina X jar" — só anexa (from IMAGE2) após o noun.
+        return pattern_with_noun.sub(
+            lambda m: f"{produto_nome} {m.group(1)} (from IMAGE2)",
+            action,
+            count=1,
+        )
+    # Sem noun adjacente — injeta "jar from IMAGE2" depois do nome.
+    return re.sub(
+        rf"\b{re.escape(produto_nome)}\b",
+        f"{produto_nome} jar from IMAGE2",
+        action,
+        count=1,
+        flags=re.IGNORECASE,
+    )
+
+
 def _build_template_vars(
     arc_role: str,
     monologue_chunk: dict[str, Any] | None,
     state: PipelineState | None,
     briefing: dict[str, Any],
+    *,
+    product_visible: bool = True,
 ) -> dict[str, str]:
     """Monta o dict de placeholders para `_render_board_template` (template v1
     gpt-image-2/edit).
@@ -165,10 +250,13 @@ def _build_template_vars(
             do personagem vem 100% das refs, não do prompt).
         briefing: dict do briefing.yaml validado (Etapa 0). DEVE conter `produto`
             com `nome` (usado pra adaptar `the product` → `the {nome} pote from IMAGE2`).
+        product_visible: se False, o produto NÃO aparece neste board. Strip de
+            menções ao produto da action + product_phrase vazia. Default True
+            (back-compat com chamadores legados).
 
     Returns:
-        Dict com 3 chaves: `slot1_action_short`, `slot1_distance_natural`,
-        `slot1_pov_natural`. Cadência vem de
+        Dict com 4 chaves: `slot1_action_short`, `slot1_distance_natural`,
+        `slot1_pov_natural`, `product_phrase`. Cadência vem de
         `camera_table.get_slot(arc_role, 1)` — fonte canônica em
         `references/specs/camera-table.yaml`.
 
@@ -189,28 +277,63 @@ def _build_template_vars(
         visual_action_raw = ""
 
     if visual_action_raw:
-        # Já vem em inglês concreto do codex; só garantimos que o produto
-        # mencionado tenha o sufixo "from IMAGE2" pra travar identidade no ref.
-        action = visual_action_raw
-        # Heurística mínima: se mencionou "the product" / "the jar" / nome do
-        # produto sem o "from IMAGE2", anexamos pra preservar identidade.
-        if "IMAGE2" not in action and produto_nome.lower() in action.lower():
-            action = action.replace(produto_nome, f"{produto_nome} jar from IMAGE2")
+        if product_visible:
+            # Trava IMAGE2 lock no nome do produto (sem duplicar 'jar' se já existe).
+            action = _inject_image2_lock(visual_action_raw, produto_nome)
+        else:
+            # Strip defensivo de menções ao produto que o LLM possa ter slipado.
+            stripped = _strip_product_mentions(visual_action_raw, produto_nome)
+            if _looks_broken(stripped):
+                # Strip quebrou a frase — fallback pra camera-table action stripped.
+                logger.info(
+                    "board template_vars: arc_role=%s strip quebrou visual_action — "
+                    "fallback camera-table", arc_role,
+                )
+                action = _strip_product_mentions(slot1["action"], produto_nome)
+                for prefix in _ACTION_SUBJECT_PREFIXES:
+                    if action.lower().startswith(prefix):
+                        action = action[len(prefix):]
+                        break
+                if action:
+                    action = action[0].upper() + action[1:]
+            else:
+                action = stripped
         logger.info(
-            "board template_vars: arc_role=%s visual_action=%r (from monologue)",
-            arc_role, action[:120],
+            "board template_vars: arc_role=%s product_visible=%s visual_action=%r",
+            arc_role, product_visible, action[:120],
         )
     else:
-        action = _adapt_action_for_gpt2(slot1["action"], produto_nome)
+        if product_visible:
+            action = _adapt_action_for_gpt2(slot1["action"], produto_nome)
+        else:
+            # Fallback sem produto: usa camera-table action stripped
+            action = _strip_product_mentions(slot1["action"], produto_nome)
+            for prefix in _ACTION_SUBJECT_PREFIXES:
+                if action.lower().startswith(prefix):
+                    action = action[len(prefix):]
+                    break
+            if action:
+                action = action[0].upper() + action[1:]
         logger.info(
-            "board template_vars: arc_role=%s fallback to camera-table action=%r",
-            arc_role, action[:120],
+            "board template_vars: arc_role=%s product_visible=%s fallback action=%r",
+            arc_role, product_visible, action[:120],
         )
+
+    # product_phrase: literal de lock IMAGE2 quando produto visível; vazio caso contrário.
+    if product_visible:
+        product_phrase = (
+            f"The {produto_nome} jar in her hand matches IMAGE2 exactly — "
+            f"same label, same colors, same typography, same shape, same cap, "
+            f"same proportions across all frames where it appears."
+        )
+    else:
+        product_phrase = ""
 
     return {
         "slot1_action_short": action,
         "slot1_distance_natural": _DISTANCE_NATURAL[slot1["distance"]],
         "slot1_pov_natural": _POV_NATURAL[slot1["pov"]],
+        "product_phrase": product_phrase,
     }
 
 
@@ -219,13 +342,43 @@ def _build_template_vars(
 # ---------------------------------------------------------------------------
 
 
+# Arc_roles onde o produto APARECE visualmente. Decisão 12 (2026-05-20):
+# pote-em-todo-clip era bug — pote tem que aparecer só nos momentos "show",
+# não saturar a marca em todo board. REVEAL = primeira aparição, CLOSER/CTA
+# = última. APPLY+CLOSER e FULL_ARC compactam reveal+cta no mesmo chunk.
+_PRODUCT_VISIBLE_ARC_ROLES: frozenset[str] = frozenset({
+    "REVEAL",
+    "CLOSER",
+    "APPLY+CLOSER",
+    "FULL_ARC",
+})
+
+
+def _product_visible_for_board(state: PipelineState, board_idx: int) -> bool:
+    """True se o board K deve incluir o produto visualmente.
+
+    Decide pelo `arc_role` do chunk K do monólogo (1-indexed). Quando o monólogo
+    ainda não foi gerado (ex: testes), default conservador = False.
+    """
+    chunks = (state.state.get("monologue") or {}).get("chunks") or []
+    if not (1 <= board_idx <= len(chunks)):
+        return False
+    chunk = chunks[board_idx - 1]
+    if not isinstance(chunk, dict):
+        return False
+    arc_role = (chunk.get("arc_role") or "").upper()
+    return arc_role in _PRODUCT_VISIBLE_ARC_ROLES
+
+
 def build_board_image_refs(state: PipelineState, board_idx: int) -> list[str]:
     """Constrói a lista `images` ordenada para `wavespeed.submit_image_edit`.
 
-    Política de refs (revisão 19/05 — anti cascading-aging):
+    Política de refs (revisão 20/05 — produto per-arc_role):
 
     - IMAGE1 (sempre): character URL — face/identity/cenário/luz.
-    - IMAGE2 (state.get_product_url() não vazio): produto — label match.
+    - IMAGE2 (sse `_product_visible_for_board(state, board_idx)`): produto — label match.
+      Apenas em arc_roles REVEAL, CLOSER, APPLY+CLOSER, FULL_ARC. Outros chunks
+      ficam sem o produto pra esconder a marca e construir curiosity.
 
     Retorna `list[str]` (URLs públicas) — formato esperado pelo
     `wavespeed.submit_image_edit(images=[...])`. Diferente do payload Luma
@@ -250,9 +403,10 @@ def build_board_image_refs(state: PipelineState, board_idx: int) -> list[str]:
 
     refs: list[str] = [character_url]
 
-    product_url = state.get_product_url()
-    if product_url:
-        refs.append(product_url)
+    if _product_visible_for_board(state, board_idx):
+        product_url = state.get_product_url()
+        if product_url:
+            refs.append(product_url)
 
     return refs
 
@@ -330,8 +484,10 @@ def _generate_one_board(
     candidates_n = max(1, int(os.environ.get("BOARDS_CANDIDATES_PER", "2")))
 
     # 1. Build template vars + render prompt do template fenced (15-25 palavras).
+    product_visible = _product_visible_for_board(state, board_idx)
     template_vars = _build_template_vars(
-        arc_role, monologue_chunk, state=state, briefing=briefing
+        arc_role, monologue_chunk, state=state, briefing=briefing,
+        product_visible=product_visible,
     )
     full_prompt = _render_board_template(template_vars)
 
@@ -585,7 +741,8 @@ def run(
             # network/IO pesado, so dict + template render. gpt-image-2/edit
             # não usa role labels prose — prompt = template renderizado direto.
             template_vars = _build_template_vars(
-                arc_role, chunk, state=state, briefing=briefing
+                arc_role, chunk, state=state, briefing=briefing,
+                product_visible=_product_visible_for_board(state, k),
             )
             original_prompt = _render_board_template(template_vars)
             refs = build_board_image_refs(state, k)
@@ -644,9 +801,9 @@ def build_board_prompt(
     # monologue_chunk é None: o prompt do board NÃO usa diálogo (visual-only).
     # Identidade vem das refs; cadência vem de arc_role + camera_table.
     template_vars = _build_template_vars(
-        arc_role, None, state=state, briefing=briefing
+        arc_role, None, state=state, briefing=briefing,
+        product_visible=_product_visible_for_board(state, board_idx),
     )
-    del board_idx  # mantido na assinatura por compat (callers externos)
     return _render_board_template(template_vars)
 
 

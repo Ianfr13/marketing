@@ -46,11 +46,108 @@ Antes de rodar qualquer subcomando, leia o que for relevante:
 
 Subagentes (se invocados via Task) leem suas próprias specs. Não repassar conteúdo.
 
+## Default workflow — copy-driven (sem subcomando)
+
+Quando o usuário invoca `/douravita-ugc` **sem subcomando** (ou só `/douravita-ugc iniciar`), o agente entra em **modo wizard copy-driven**. O input principal é uma **copy de marketing** (script de anúncio, lead de advertorial, transcrição, texto livre) — a partir dela o agente extrai todos os elementos necessários pra compor o `briefing.yaml`, pergunta dinamicamente apenas o que **não conseguiu extrair**, salva o briefing em `briefings/auto-<slug>-<YYYYMMDD-HHMM>.yaml` e roda o pipeline REAL com confirmação de custo.
+
+### Passo a passo (o agente segue na ordem)
+
+1. **Pedir a copy**.
+   - Pergunta única, em PT-BR: *"Cola a copy aqui ou passa o path do arquivo (ex: `briefing/meta-ads/creatina/copy-foo.md`). Aceito texto livre, script de anúncio, lead de advertorial, transcrição — qualquer coisa que descreva produto + ângulo + persona."*
+   - Se o usuário passar um path → `Read` do arquivo.
+   - Se colar inline → usar o texto direto.
+
+2. **Extrair elementos via LLM** (reusar `scripts/steps/monologue::_call_llm` com `OPENROUTER_API_KEY`, ou via subprocess `claude -p`).
+   - System prompt (resumido): *"Você é assistente de produção de UGC para a marca Douravita. Lê a copy de DR marketing brasileiro e extrai os elementos de um briefing de vídeo. Retorna JSON apenas."*
+   - User prompt: a copy completa + instrução para extrair os campos abaixo.
+   - Campos a extrair:
+     - `produto_nome`: nome do produto Douravita mencionado.
+     - `produto_formato`: descrição visual do pote (se a copy mencionar, senão `null`).
+     - `persona_brief`: descrição livre da criadora (idade, etnia, vida, contexto) — pode vir literal da copy ou inferida.
+     - `video_brief`: o arco da história em 1ª pessoa que o vídeo deve contar.
+     - `video_duration_s`: sugestão (15/30/60/120/220) baseada no tamanho/escopo da copy.
+     - `local_tipo`: cenário se a copy mencionar (cozinha, sala, varanda, etc) — senão `null`.
+     - `local_hora_do_dia`: se mencionado — senão `null`.
+     - `local_paleta`: se mencionado — senão `null`.
+     - `confidence`: dict com flag `"high"|"medium"|"low"` por campo extraído.
+
+3. **Identificar campos MISSING + campos LOW-confidence** comparando contra o schema canônico (`references/specs/briefing-schema.yaml`).
+   - Campos sempre exigidos do usuário (não dá pra extrair de copy):
+     - `produto.imagem` — path do asset (.jpg/.png) — listar primeiro o que já existe em `briefings/assets/`.
+   - Campos com default sensato (não precisa perguntar se extração veio `null`):
+     - `video.language: pt-BR`
+     - `camera_strategy.clip_mode: cadenced`
+     - `camera_strategy.band_coverage: enforce`
+     - `camera_strategy.prev_board_ref: off`
+     - `local.hora_do_dia: late morning, soft diffused daylight`
+     - `local.paleta: warm neutrals`
+     - `local.ancoras_visuais`: derivar de `local.tipo` (kitchen → `[floor-to-ceiling window, pendant lamp, herb planter, marble countertop]`).
+
+4. **Montar AskUserQuestion dinamicamente** baseado no que está MISSING ou LOW-confidence.
+   - **Regra dura:** **NÃO hard-codar** o conjunto de perguntas. Inspecionar o resultado da extração e construir as perguntas apenas para os campos que precisam de input humano.
+   - Cada AskUserQuestion call agrupa até 4 perguntas. Se houver mais campos faltando, fazer múltiplas calls em sequência.
+   - Para cada pergunta:
+     - Usar pré-seleção (Recommended) com o valor extraído quando confidence ≥ medium.
+     - Para listas conhecidas (produto Douravita, duração, local.tipo), oferecer opções fixas.
+     - Para texto livre (persona_brief, video.brief), usar header curto e descrição clara — usuário pode escolher "Other" pra editar.
+   - **Sempre perguntar `produto.imagem`** com lista dos assets existentes em `briefings/assets/`.
+
+5. **Compor o briefing.yaml**.
+   - Slug: kebab-case derivado de `produto_nome` + 6 chars do timestamp (`creatina-2026-05-20-1500`).
+   - Path: `briefings/auto-<slug>.yaml`.
+   - Persona: se `persona_brief` extraído/confirmado for não-vazio → NÃO escrever o bloco `personagem` no YAML; em vez disso usar a flag `--persona "<brief>"` no comando final (a Etapa 0.5 expande via LLM no momento da run). Se o usuário **não** quiser usar `--persona` (resposta vazia / explícita), montar `personagem` com bloco default da Cristina.
+   - Preencher todos os outros campos com confirmados/defaults.
+
+6. **Mostrar o briefing montado** (cat do arquivo) + **estimativa de custo**:
+   - LLM (monologue + persona expansion): ~$0.05
+   - Wavespeed character: ~$0.60 (3 candidatos)
+   - Wavespeed boards: ~$0.10 × N_boards
+   - Wavespeed clips: ~$0.216/s × duration_s
+   - Total estimado em USD.
+
+7. **Confirmação final via AskUserQuestion**:
+   - "Rodar REAL agora ($X estimado)" (Recommended)
+   - "Ajustar campo X" (pergunta qual)
+   - "Rodar em MOCK primeiro pra validar wiring (zero custo)"
+   - "Cancelar"
+
+8. **Executar o pipeline** (em foreground pra capturar logs):
+   ```bash
+   python3 scripts/skill.py \
+     --briefing briefings/auto-<slug>.yaml \
+     --persona "<persona_brief>"  # omitir se não usar
+   ```
+   - Tail dos logs em chunks de ~10 linhas por update.
+   - Mostrar etapa atual + custo acumulado conforme o pipeline emite.
+
+9. **No fim**:
+   - Path do `output/final.mp4` + `output/subs.srt`.
+   - Custo total real (do `state.cost_total_usd`).
+   - Sugestão: assistir e, se OK, salvar o briefing em `briefings/<slug>-final.yaml` (renomear de `auto-` pra marcar como aprovado).
+
+### Atalhos (pulam o wizard)
+
+- **`/douravita-ugc retomar`** — zero perguntas, lê `pipeline_state.json` e continua de onde parou (`python3 scripts/skill.py --resume --state ./pipeline_state.json`).
+- **`/douravita-ugc <path>.yaml`** — recebe briefing pronto, pula wizard, vai direto pra passo 6 (confirmação + run).
+- **`/douravita-ugc calibrar-*`** — modos de calibração (ver subseções abaixo) não passam pelo wizard.
+
+### Notas de implementação pro agente
+
+- **Sempre usar `_call_llm`** do `scripts.steps.monologue` para a extração — mesma infra (OpenRouter Sonnet 4.6 → fallback codex CLI) que o resto do pipeline usa. Reusa env vars já carregadas pelo SessionStart.
+- **`MOCK_MODE` não é default**. O usuário rejeitou MOCK-first; o agente vai direto pra REAL com confirmação de custo.
+- **Salvar `auto-*.yaml` sempre** (mesmo se cancelar a run depois) — histórico audit-friendly. Não há cleanup automático nessa versão.
+- **Slug do auto-briefing inclui timestamp** pra evitar colisão.
+- **Se a copy for muito longa** (>4000 chars), truncar no meio mantendo início e fim — extração precisa apenas de gist + assinaturas-chave.
+
+---
+
 ## Subcomandos
 
 ### `/douravita-ugc iniciar`
 
-Pipeline completo das 10 etapas (0..9). Ponto de entrada padrão.
+**Forma manual** do default workflow — pula o wizard e vai direto pro CLI:
+
+Pipeline completo das 10 etapas (0..9). Ponto de entrada legado para quando o usuário já tem um `briefing.yaml` pronto.
 
 ```bash
 python scripts/skill.py \
@@ -121,6 +218,8 @@ Detalhes em `references/orchestrator-spec.md`.
 | `CATBOX_USERHASH` | env | Opcional — vazio = upload anônimo; preenchido = arquivos tied à conta catbox. |
 | `IMAGE_MODEL` | env | Default v1 = `gpt-image-2` (Wavespeed) para character + boards. Setar `IMAGE_MODEL=lumalabs` faz rollback opt-in pro Luma `uni-1-max` (fallback histórico — smoke 19/05 mostrou que amplifica aging). |
 | `NSFW_REBUILD_THRESHOLD` | env | Override do threshold de rebuild de prior boards (default `floor(N/3)`, Decisão 11). |
+| `VIDEO_MODEL` | env | Default = `seedance` (standard $0.216/s). Setar `seedance-fast` usa `seedance-2.0-fast` (-17% custo, ~$0.180/s). Outros: `kling`, `ltx`. |
+| `XFADE_DURATION_S` | env | Default `0.3`s (Decisão 14, 2026-05-20). Crossfade visual entre clips, áudio hard-cut no midpoint pra preservar fala (Decisão 15). Setar `0` reverte ao hard-cut antigo. **Requer ffmpeg 4.3+** (filtro `xfade`) — o sistema vem com 4.2; instalar static binary em `/usr/local/bin/ffmpeg`. |
 
 > Flags `--product/--duration/--brief` foram **removidas** da CLI primária. Permanecem como flags `[DEPRECATED]` no parser apenas para warning — se passadas junto com `--briefing`, são ignoradas. Todos esses valores agora vivem no `briefing.yaml`.
 

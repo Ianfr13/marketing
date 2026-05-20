@@ -79,6 +79,7 @@ if __package__ in (None, ""):
         clips,
         monologue,
         montage,
+        persona_variant,
         product,
     )
 else:
@@ -88,7 +89,7 @@ else:
     from .progress import emit as progress_emit
     from . import briefing as briefing_mod
     from . import camera_table
-    from .steps import boards, character, clips, monologue, montage, product
+    from .steps import boards, character, clips, monologue, montage, persona_variant, product
 
 logger = logging.getLogger("ugc.skill")
 
@@ -233,6 +234,7 @@ def run_pipeline(
     only_boards: bool,
     person_path: Path | None = None,
     monologue_file: Path | None = None,
+    persona_brief: str | None = None,
 ) -> int:
     """Executa o pipeline UGC completo (Wave B — briefing-driven).
 
@@ -276,6 +278,22 @@ def run_pipeline(
         briefing["produto"]["nome"],
     )
 
+    # ─────────────────────────────────────────────────────────────
+    # ETAPA 0.5: Persona brief (opt-in via --persona "<descrição>").
+    # Roda DEPOIS do load+validate do briefing e ANTES de persistir
+    # o snapshot no state — assim a personagem expandida vira a
+    # "fundação imutável" da run para resume e auditoria.
+    # ─────────────────────────────────────────────────────────────
+    if persona_brief is not None:
+        logger.info("[0.5/9] Expandindo persona brief via LLM (mock=%s): %r", cfg.mock_mode, persona_brief[:120])
+        persona_variant.apply_persona_brief(briefing, persona_brief, mock_mode=cfg.mock_mode)
+        logger.info(
+            "[0.5/9] Persona expandida: age=%s ethnicity=%s outfit=%s",
+            briefing["personagem"].get("age"),
+            briefing["personagem"].get("ethnicity"),
+            (briefing["personagem"].get("outfit") or "")[:60],
+        )
+
     # Extrai os campos derivados do briefing — passam pelos steps (monologue
     # ainda recebe brief/language como args explícitos por compat).
     duration = int(briefing["video"]["duration_s"])
@@ -299,6 +317,7 @@ def run_pipeline(
     state.state["pipeline_args"] = {
         "briefing_path": str(briefing_path),
         "person_path": str(person_path) if person_path else None,
+        "persona_brief": persona_brief,
     }
     state.save()
 
@@ -552,8 +571,15 @@ def resume_pipeline(state_path: Path, output_dir: Path) -> int:
 
     person_raw = saved_args.get("person_path")
     person_path = Path(person_raw) if person_raw else None
+    persona_brief = saved_args.get("persona_brief")
+    if persona_brief is not None and not isinstance(persona_brief, str):
+        persona_brief = None
 
-    logger.info("Resume: briefing=%s person=%s", briefing_raw, person_raw)
+    logger.info(
+        "Resume: briefing=%s person=%s persona=%s",
+        briefing_raw, person_raw,
+        (persona_brief[:60] + "...") if persona_brief else None,
+    )
 
     return run_pipeline(
         briefing_path=Path(briefing_raw),
@@ -562,6 +588,7 @@ def resume_pipeline(state_path: Path, output_dir: Path) -> int:
         only_character=False,
         only_boards=False,
         person_path=person_path,
+        persona_brief=persona_brief,
     )
 
 
@@ -633,6 +660,19 @@ def _build_parser() -> argparse.ArgumentParser:
             "4 (LLM call). Util pra Claude Code orchestrating mode ou runs script-based."
         ),
     )
+    parser.add_argument(
+        "--persona",
+        type=str,
+        default=None,
+        help=(
+            "Opcional -- descricao livre em PT-BR ou EN da persona (ex: "
+            "'mulher 70, brasileira, em cozinha, tatuagem no pescoco'). "
+            "Quando passado, LLM expande no bloco personagem completo "
+            "(age/ethnicity/hair/outfit/distinctive_features/vibe) respeitando "
+            "constraints de modesty + beauty floor. Sobrescreve briefing.personagem. "
+            "Reusa LLM do monologue (OpenRouter -> codex)."
+        ),
+    )
     # ─────────────────────────────────────────────────────────────────
     # DEPRECATED — overrides individuais (substituidos por --briefing).
     # Mantidos apenas para calibracao rapida em --only-character sem
@@ -677,6 +717,9 @@ def _validate_args(args: argparse.Namespace) -> tuple[bool, str | None]:
 
     if args.only_character and args.only_boards:
         return False, "--only-character e --only-boards sao mutuamente exclusivos"
+
+    if args.persona is not None and not args.persona.strip():
+        return False, "--persona nao pode ser string vazia"
 
     # Warn em deprecated overrides.
     deprecated_used = [
@@ -741,6 +784,7 @@ def main(argv: list[str] | None = None) -> int:
             only_boards=args.only_boards,
             person_path=args.person,
             monologue_file=args.monologue_file,
+            persona_brief=args.persona,
         )
     except briefing_mod.BriefingError as exc:
         # Etapa 0 — schema/asset/range invalido. Mensagem ja inclui [ABORT 0.X].
