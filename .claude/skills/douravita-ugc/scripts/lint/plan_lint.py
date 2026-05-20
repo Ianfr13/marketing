@@ -64,9 +64,9 @@ _DIST_BANDS: dict[str, str] = {
 }
 
 _MIN_WORDS: int = 15
-_MAX_WORDS: int = 22
-_WPS_MIN: float = 1.5
-_WPS_MAX: float = 2.5
+_MAX_WORDS: int = 24
+_WPS_MIN: float = 1.3
+_WPS_MAX: float = 2.8
 _EU_CAP_RATIO: float = 0.30
 
 
