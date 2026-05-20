@@ -95,6 +95,11 @@ class PipelineState:
             "nsfw_log": [],
             "cost_total_usd": "0.00",
             "final_video": None,
+            # D10/D11 — dynamic-prompts fields
+            "plan": None,
+            "character_prompt": None,
+            "visual_prompts": None,
+            "retry_log": [],
         }
         instance = cls(Path(path), state)
         instance.save()
@@ -120,6 +125,11 @@ class PipelineState:
             data["briefing"] = None
         if "bands_distribution" not in data:
             data["bands_distribution"] = None
+        # D10/D11 backwards-compat: states antigos não tinham esses campos.
+        data.setdefault("plan", None)
+        data.setdefault("character_prompt", None)
+        data.setdefault("visual_prompts", None)
+        data.setdefault("retry_log", [])
         # Backwards-compat: states pré-2026-05-19 usavam Lumalabs uni-1-max
         # como provider de character/boards. Apenas avisa — não muta o campo;
         # o resume vai re-gerar com gpt-image-2 a partir do step interrompido.
@@ -352,6 +362,44 @@ class PipelineState:
                 "timestamp": _now_iso(),
             }
         )
+        self.save()
+
+    # ------------------------------------------------------------------
+    # D10/D11 — dynamic-prompts setters
+    # ------------------------------------------------------------------
+    def set_plan(self, plan: dict) -> None:
+        """Salva o output da Call 1 (PLAN) em state['plan']."""
+        self.state["plan"] = plan
+        self.save()
+
+    def set_character_prompt(self, prompt: str) -> None:
+        """Salva o output da Call 2 em state['character_prompt']."""
+        self.state["character_prompt"] = prompt
+        self.save()
+
+    def set_visual_prompts(self, vp: dict) -> None:
+        """Salva o output da Call 3 em state['visual_prompts'] com boards/clips."""
+        self.state["visual_prompts"] = vp
+        self.save()
+
+    def log_retry(
+        self,
+        phase: str,
+        item_id: str,
+        attempt: int,
+        error: str,
+        backoff_s: float,
+    ) -> None:
+        """Adiciona entry ao retry_log[] com timestamp UTC."""
+        entry = {
+            "phase": phase,
+            "item_id": item_id,
+            "attempt": attempt,
+            "error": error,
+            "backoff_s": backoff_s,
+            "timestamp": _now_iso(),
+        }
+        self.state.setdefault("retry_log", []).append(entry)
         self.save()
 
     def mark_step(self, step: str) -> None:
