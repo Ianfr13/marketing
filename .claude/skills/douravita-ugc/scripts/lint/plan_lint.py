@@ -94,9 +94,20 @@ def validate_plan(
     """
     violations: list[str] = []
 
+    # Check 1: Schema defense-in-depth — top-level required fields
+    if not isinstance(plan, dict):
+        return False, ["plan não é dict"]
+    for required in ("n_clips", "rationale", "chunks"):
+        if required not in plan:
+            violations.append(f"top-level field {required!r} ausente")
+    if "rationale" in plan and not isinstance(plan["rationale"], str):
+        violations.append(f"rationale deve ser string, got {type(plan['rationale']).__name__}")
+    if "n_clips" in plan and not isinstance(plan["n_clips"], int):
+        violations.append(f"n_clips deve ser int, got {type(plan['n_clips']).__name__}")
+
     chunks = plan.get("chunks")
     if not isinstance(chunks, list) or not chunks:
-        return False, ["chunks ausente ou vazio"]
+        return False, violations + ["chunks ausente ou vazio"]
 
     n_clips = plan.get("n_clips")
     duration_s = briefing.get("video", {}).get("duration_s", 0)
@@ -151,9 +162,33 @@ def validate_plan(
                     f"chunks[{i}]: english contamination {word!r} detectada"
                 )
 
-        # Check 2 (eu): first-word
+        # Check 8: first-word 'Eu' cap
         if _first_word(dialogue).lower() == "eu":
             eu_count += 1
+
+        # Check 14: visual_action menciona produto ou âncora visual do local
+        va = chunk.get("visual_action", "")
+        if isinstance(va, str) and va:
+            va_lower = va.lower()
+            produto_nome = (briefing.get("produto", {}).get("nome") or "").lower()
+            local = briefing.get("local", {})
+            ancoras = local.get("ancoras_visuais", []) if isinstance(local, dict) else []
+            # Heurística: visual_action deve referenciar o produto ou pelo menos
+            # 1 substantivo concreto das âncoras visuais (kitchen, marble, etc).
+            mentions_product = bool(produto_nome) and produto_nome in va_lower
+            mentions_anchor = any(
+                isinstance(a, str) and any(
+                    word.lower() in va_lower
+                    for word in re.findall(r"[a-zA-ZÀ-ÿ]+", a)
+                    if len(word) > 3  # evita stopwords curtas tipo "a", "do"
+                )
+                for a in ancoras
+            )
+            if not (mentions_product or mentions_anchor):
+                violations.append(
+                    f"chunks[{i}]: visual_action {va[:60]!r} não menciona "
+                    f"produto.nome nem ancoras_visuais do briefing"
+                )
 
         # Check 9 + 11: enum values
         for slot_name in ("slot1", "slot2"):
@@ -176,7 +211,7 @@ def validate_plan(
                 f"chunks[{i}].tone={chunk.get('tone')!r} inválido"
             )
 
-    # Check 2 cont: first-word "Eu" cap
+    # Check 8: first-word 'Eu' cap (aggregate)
     if chunks and (eu_count / len(chunks)) > _EU_CAP_RATIO:
         violations.append(
             f"first-word 'Eu' excede 30% ({eu_count}/{len(chunks)})"
