@@ -504,6 +504,43 @@ def model_variant_for(use_fast_variant: bool) -> str:
 
 
 # ---------------------------------------------------------------------------
+# D13 — Seedance fast toggle helpers
+# ---------------------------------------------------------------------------
+
+_SEEDANCE_VARIANTS: dict[str, str] = {
+    "standard": _VARIANT_STANDARD,
+    "fast": _VARIANT_FAST,
+}
+
+
+def _resolve_seedance_model(briefing: dict, cfg) -> str:
+    """Resolve modelo Seedance: env > briefing > config > default.
+
+    Order of precedence:
+    1. SEEDANCE_MODEL env (live override at runtime)
+    2. briefing.camera_strategy.seedance_model (per-video opt-in)
+    3. cfg.seedance_model (skill-level default, set by config.py)
+    4. "standard" (final fallback)
+    """
+    env = os.environ.get("SEEDANCE_MODEL", "").strip().lower()
+    if env in ("standard", "fast"):
+        return env
+    cs = briefing.get("camera_strategy", {}) if isinstance(briefing, dict) else {}
+    bm = (cs.get("seedance_model") or "").strip().lower() if isinstance(cs, dict) else ""
+    if bm in ("standard", "fast"):
+        return bm
+    cfg_model = getattr(cfg, "seedance_model", "standard").lower()
+    if cfg_model in ("standard", "fast"):
+        return cfg_model
+    return "standard"
+
+
+def _seedance_model_variant(model_key: str) -> str:
+    """Mapeia 'standard'|'fast' → URL path do Wavespeed."""
+    return _SEEDANCE_VARIANTS.get(model_key, _SEEDANCE_VARIANTS["standard"])
+
+
+# ---------------------------------------------------------------------------
 # Submit + poll + download de um clip único
 # ---------------------------------------------------------------------------
 
@@ -780,6 +817,17 @@ def run(
             "Cadenced template precisa de `briefing.local.tipo` pra `ambient_audio`."
         )
 
+    # D13 — resolve modelo Seedance: env > briefing.camera_strategy.seedance_model
+    # > cfg.seedance_model > "standard". Override do caller (use_fast_variant)
+    # é respeitado apenas como fallback implícito; a precedência aqui é mais alta.
+    resolved_model = _resolve_seedance_model(briefing, cfg)
+    use_fast_variant = resolved_model == "fast"
+    logger.info(
+        "[ 6/9 ] seedance_model=%s (use_fast_variant=%s)",
+        resolved_model,
+        use_fast_variant,
+    )
+
     # Distribui a duração total do briefing entre os n_clips. Pra
     # `duration_s=220` com `n_clips=14`, _distribute_durations retorna
     # [15]*13 + [25] (preserva total). Cada chunk recebe seu `duration_s`
@@ -952,4 +1000,6 @@ __all__ = [
     "run",
     "build_clip_payload",
     "model_variant_for",
+    "_resolve_seedance_model",
+    "_seedance_model_variant",
 ]
