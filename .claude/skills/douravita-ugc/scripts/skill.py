@@ -443,7 +443,22 @@ def run_pipeline(
     # ─────────────────────────────────────────────────────────────
     # ETAPA 4: Monólogo (LLM)
     # ─────────────────────────────────────────────────────────────
-    if _should_run(state, "monologue"):
+    if cfg.ugc_dynamic_prompts:
+        # Em modo dynamic, o PLAN da Call 1 (D1) já contém os chunks com
+        # dialogue_pt_br, arc_role, tone, etc. Hidrata state.monologue a
+        # partir do plan pra Etapa 5 (band coverage) + steps downstream que
+        # ainda leem state.state["monologue"]["chunks"].
+        plan_dict = state.state.get("plan") or {}
+        plan_chunks = plan_dict.get("chunks") or []
+        if not plan_chunks:
+            raise RuntimeError("plan vazio em state — Call 1 PLAN não rodou?")
+        # Persiste como se monologue.run tivesse rodado.
+        state.state.setdefault("monologue", {})["chunks"] = plan_chunks
+        state.state["monologue"]["validated"] = True
+        state.mark_step("monologue")
+        state.save()
+        logger.info("[ 4/9 ] Monologo hidratado do plan (dynamic) — %d chunks", len(plan_chunks))
+    elif _should_run(state, "monologue"):
         logger.info("[ 4/9 ] Escrevendo monologo")
         # Wave B: `target` foi removido — monologue.run recebe brief
         # (e product_name/product_benefit derivados do briefing.produto).
