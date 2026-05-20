@@ -95,9 +95,9 @@ def judge_phase(
     user_prompt = (
         _JUDGE_INSTRUCTIONS
         + "\n\n---\n\nBriefing snapshot:\n"
-        + json.dumps(briefing, ensure_ascii=False, indent=2)
+        + json.dumps(briefing, ensure_ascii=False, indent=2, default=str)
         + f"\n\nOutput gerado (phase={phase}):\n"
-        + (json.dumps(output, ensure_ascii=False, indent=2)
+        + (json.dumps(output, ensure_ascii=False, indent=2, default=str)
            if isinstance(output, dict) else str(output))
     )
 
