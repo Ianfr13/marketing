@@ -31,6 +31,32 @@ class LLMError(RuntimeError):
     """Falha em call_llm (API down, auth, schema violation, malformed)."""
 
 
+# Anthropic structured outputs (e provider Bedrock) não suportam alguns
+# constraints quantitativos em JSON Schema strict mode. Stripamos antes de
+# mandar — os validators Python (Layer 1) ainda enforçam essas semânticas.
+_UNSUPPORTED_CONSTRAINT_KEYS: tuple[str, ...] = (
+    "minimum", "maximum",
+    "exclusiveMinimum", "exclusiveMaximum",
+    "minLength", "maxLength",
+    "minItems", "maxItems",
+    "pattern",
+    "multipleOf",
+)
+
+
+def _strip_unsupported_constraints(schema: Any) -> Any:
+    """Recursivamente remove constraints que Anthropic rejeita em strict mode."""
+    if isinstance(schema, dict):
+        return {
+            k: _strip_unsupported_constraints(v)
+            for k, v in schema.items()
+            if k not in _UNSUPPORTED_CONSTRAINT_KEYS
+        }
+    if isinstance(schema, list):
+        return [_strip_unsupported_constraints(item) for item in schema]
+    return schema
+
+
 def call_llm(
     *,
     phase: str,
@@ -97,12 +123,20 @@ def call_llm(
         "max_tokens": max_tokens,
     }
 
+    # OpenRouter routing — pra modelos anthropic/* preferimos provider Anthropic
+    # direto (não Amazon Bedrock, que rejeita minimum/maximum em integer schema).
+    if is_anthropic:
+        payload["provider"] = {
+            "order": ["Anthropic"],
+            "allow_fallbacks": False,
+        }
+
     if response_schema is not None:
         payload["response_format"] = {
             "type": "json_schema",
             "json_schema": {
                 "name": phase,
-                "schema": response_schema,
+                "schema": _strip_unsupported_constraints(response_schema),
                 "strict": True,
             },
         }
