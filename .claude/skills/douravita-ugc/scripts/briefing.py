@@ -88,6 +88,71 @@ def resolve_clip_mode(briefing: dict) -> str:
     return "cadenced" if raw == "continuous" else raw
 
 
+def _legacy_local_as_dict(briefing: dict) -> dict:
+    """Converte briefing.local (legacy single) pro shape de locais[i]."""
+    local = briefing.get("local") or {}
+    return {
+        "slug": "default",
+        "tipo": local.get("tipo", ""),
+        "paleta": local.get("paleta", ""),
+        "ancoras_visuais": local.get("ancoras_visuais", []),
+        "hora_do_dia": local.get("hora_do_dia", ""),
+        "boards": [],  # implícito: todos os boards
+    }
+
+
+def local_for_board(briefing: dict, board_idx: int) -> dict:
+    """Retorna o local (dict) ao qual o board K pertence.
+
+    Se `briefing.locais[]` presente, varre e retorna o local cujo `boards[]`
+    contém K. Se ausente, retorna o `briefing.local` legacy com `slug="default"`.
+
+    Raises:
+        ValueError: K não encontrado em nenhum local (cobertura quebrada).
+    """
+    locais = briefing.get("locais")
+    if not locais:
+        return _legacy_local_as_dict(briefing)
+    for local in locais:
+        if not isinstance(local, dict):
+            continue
+        boards = local.get("boards") or []
+        if board_idx in boards:
+            return local
+    raise ValueError(
+        f"local_for_board: board {board_idx} não encontrado em nenhum "
+        f"locais[].boards (verifique cobertura disjunta)"
+    )
+
+
+def is_transition_board(briefing: dict, board_idx: int) -> bool:
+    """True se board K é último do local A E K+1 está em local B != A.
+
+    Útil pra prompt do board: adicionar linha sobre transição visual em direção
+    ao próximo ambiente. Legacy (sem locais[]) sempre retorna False.
+    """
+    locais = briefing.get("locais")
+    if not locais:
+        return False
+    try:
+        local_k = local_for_board(briefing, board_idx)
+        local_next = local_for_board(briefing, board_idx + 1)
+    except ValueError:
+        return False
+    return local_k.get("slug") != local_next.get("slug")
+
+
+def next_local_for_board(briefing: dict, board_idx: int) -> dict | None:
+    """Retorna o local de board K+1, ou None se K é o último ou legacy."""
+    locais = briefing.get("locais")
+    if not locais:
+        return None
+    try:
+        return local_for_board(briefing, board_idx + 1)
+    except ValueError:
+        return None
+
+
 class BriefingError(Exception):
     """Erro de validação de briefing. Mensagem segue formato [ABORT 0.X] ..."""
 
