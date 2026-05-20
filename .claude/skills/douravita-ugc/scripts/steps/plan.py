@@ -97,7 +97,7 @@ def _build_user_prompt(
     """Monta user prompt: briefing snapshot + (opcional) feedback do retry."""
     base = (
         "Briefing v2 do vídeo (JSON):\n\n"
-        + json.dumps(briefing, ensure_ascii=False, indent=2)
+        + json.dumps(briefing, ensure_ascii=False, indent=2, default=str)
     )
     if prior_violations:
         base += (

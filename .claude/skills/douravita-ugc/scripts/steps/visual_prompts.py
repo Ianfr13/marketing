@@ -85,11 +85,11 @@ def _build_user_prompt(
 ) -> str:
     base = (
         "PLAN aprovado do vídeo:\n\n"
-        + json.dumps(plan, ensure_ascii=False, indent=2)
+        + json.dumps(plan, ensure_ascii=False, indent=2, default=str)
         + f"\n\ncharacter_url (IMAGE1): {character_url}"
         + f"\nproduct_url (IMAGE2): {product_url}"
         + "\n\nBriefing snapshot:\n\n"
-        + json.dumps(briefing, ensure_ascii=False, indent=2)
+        + json.dumps(briefing, ensure_ascii=False, indent=2, default=str)
     )
     if prior_violations:
         base += (

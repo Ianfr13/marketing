@@ -44,7 +44,7 @@ def _build_user_prompt(
     }
     base = (
         "Briefing parcial para gerar o character keyframe prompt:\n\n"
-        + json.dumps(relevant, ensure_ascii=False, indent=2)
+        + json.dumps(relevant, ensure_ascii=False, indent=2, default=str)
     )
     if prior_violations:
         base += (
