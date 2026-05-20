@@ -1018,3 +1018,66 @@ Adicionar ao fluxo de upload: além de `character`, `product`, `boards[K]`, `cli
 ---
 
 *Decisions 12-14 adicionadas 2026-05-20 (modo additive — pos brainstorm). Spec: docs/superpowers/specs/2026-05-20-ugc-pipeline-v2-multiref-continuous-multilocal-design.md.*
+
+---
+
+## Decisão 15 — Crossfade entre clips padrão na montage (2026-05-20)
+
+### Contexto
+
+Concat v1 era stream-copy puro (`ffmpeg -c copy`) — hard cuts crus entre os N clips Seedance. Validado em REAL com dona-rosa (146s, 18 clips), o resultado tinha cortes secos a cada ~8s que quebravam o ritmo UGC. Crossfade dissolve (`xfade=fade` + `acrossfade`) testado manualmente com 0.3s entre clips: **ganho qualitativo grande**, sem perda de timing de fala.
+
+### Decisão
+
+`montage.concat_clips()` ganha parâmetro `xfade_duration_s` (default = `XFADE_DEFAULT_S = 0.3`). Pipeline aplica xfade entre clips **por padrão** quando:
+
+1. `xfade_duration_s > 0` (configurável via env `XFADE_DURATION_S=0` pra desligar).
+2. `len(clip_paths) >= 2` (1 clip não tem transição pra fazer).
+3. `_detect_xfade_support()` retorna True (ffmpeg ≥ 4.3).
+
+Quando aplicado:
+- Re-encode obrigatório (xfade não funciona com `-c copy`).
+- 17 filtros de `xfade=transition=fade:duration=0.3:offset=<cumulative>` + 17 de `acrossfade=d=0.3` no `filter_complex`.
+- Duração final = `sum(clip_durations) - (N-1) * xfade_duration_s`.
+- Output mantém codec canônico (`libx264 CRF 18`, `aac 192k`, `+faststart`).
+
+### Fallback
+
+Se `xfade_duration_s > 0` mas `_detect_xfade_support()` retorna False (sistema com ffmpeg ≤ 4.2.x):
+
+- Log warning: `"FFMPEG_BIN=ffmpeg não suporta filtro xfade. Caindo pra concat raw."`
+- Cai pra fast-path (`-c copy`) ou reencode canônico.
+- Pipeline completa, só sem o crossfade.
+
+### Override do binário ffmpeg
+
+Sistemas com ffmpeg antigo (Ubuntu 20.04 = 4.2.7) podem apontar pra static build moderno:
+
+```bash
+export FFMPEG_BIN=/tmp/ffmpeg-7.0.2-amd64-static/ffmpeg
+```
+
+Static binary: <https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz> (~80MB, sem deps). `montage.py::FFMPEG_BIN` lê do env, default `"ffmpeg"`.
+
+### Validação REAL
+
+Pipeline dona-rosa 2026-05-20:
+- v1 raw concat: 147.27s, 93.3MB, 17 hard cuts.
+- v2 xfade 0.3s: 142.17s, 65-95MB (depends preset/crf), 17 dissolves de 0.3s.
+- Ian aprovou v2 como default ("ficou muito melhor e mais suave").
+
+### Implementação
+
+- `montage.py::_detect_xfade_support()` — cached por process via `_xfade_support_cache`.
+- `montage.py::_xfade_cmd(clips, output, xfade_d)` — builder do filter_complex chain.
+- `montage.py::_probe_duration_s(p)` — ffprobe wrapper pra durações exatas.
+- `concat_clips()` escolhe entre `xfade | copy | reencode` na ordem de preferência.
+- `_apply_fadeout` continua aplicando fade-out 0.5s no final absoluto.
+
+### Customização futura (não implementado)
+
+`xfade=transition=fade` é cross-dissolve simétrico. Outras opções aceitas pelo filtro (`fadeblack`, `wipeleft`, `slideup`, `circleopen`, etc — ~50 tipos) ficam pra exposição via param quando precisar variar.
+
+---
+
+*Decisão 15 adicionada 2026-05-20 (pós-validação REAL dona-rosa). Implementação: `scripts/steps/montage.py::concat_clips`.*

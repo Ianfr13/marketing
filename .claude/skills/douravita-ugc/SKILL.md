@@ -125,6 +125,8 @@ Detalhes em `references/orchestrator-spec.md`.
 | `CATBOX_USERHASH` | env | Opcional — vazio = upload anônimo; preenchido = arquivos tied à conta catbox. |
 | `IMAGE_MODEL` | env | Default v1 = `gpt-image-2` (Wavespeed) para character + boards. Setar `IMAGE_MODEL=lumalabs` faz rollback opt-in pro Luma `uni-1-max` (fallback histórico — smoke 19/05 mostrou que amplifica aging). |
 | `NSFW_REBUILD_THRESHOLD` | env | Override do threshold de rebuild de prior boards (default `floor(N/3)`, Decisão 11). |
+| `XFADE_DURATION_S` | env | Crossfade entre clips na montagem (default `0.3s`). `0` desliga (concat raw). Requer ffmpeg ≥ 4.3 (Decisão 15). |
+| `FFMPEG_BIN` | env | Override do binário ffmpeg (default `ffmpeg` do PATH). Use static build 7.0+ se sistema só tem 4.2 sem xfade. |
 | `OPENROUTER_API_KEY` | env | **Required quando `UGC_DYNAMIC_PROMPTS=true`** — auth do OpenRouter (vai pro Sonnet 4.6 das 3 calls). |
 | `OPENROUTER_MODEL` | env | Default `anthropic/claude-sonnet-4.6`. Override pra testar Opus 4.7 / Gemini / GPT-4o via OpenRouter. |
 | `TMPUP_API_KEY` | env | Required pra usar tmpup como upload primário (D12). Sem ela, fallback catbox. |

@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import shutil
 import subprocess
 import tempfile
@@ -59,6 +60,17 @@ DEFAULT_CLIP_DURATION_S = 15
 
 # Tolerancia entre duracao do output e soma das duracoes dos inputs (segundos).
 CONCAT_DURATION_TOLERANCE_S = 1.0
+
+# Crossfade default entre clips (xfade=fade + acrossfade). Decisão 15 (2026-05-20):
+# 0.3s é o sweet-spot — suaviza hard-cut sem perder timing de fala. Setar pra 0
+# (via env XFADE_DURATION_S=0) volta ao concat stream-copy raw. Requer ffmpeg
+# 4.3+ pro filtro xfade; se indisponível, cai silenciosamente pro fast/reencode.
+XFADE_DEFAULT_S = float(os.environ.get("XFADE_DURATION_S", "0.3"))
+
+# Binário ffmpeg — override via env FFMPEG_BIN pra apontar pra static build
+# moderno (ex: /tmp/ffmpeg-7.0.2-amd64-static/ffmpeg) quando sistema só tem
+# ffmpeg 4.2 sem xfade.
+FFMPEG_BIN = os.environ.get("FFMPEG_BIN", "ffmpeg")
 
 
 # ---------------------------------------------------------------------------
@@ -283,13 +295,102 @@ def _build_concat_list(clip_paths: list[Path], dest: Path) -> None:
 
 def _fast_path_cmd(concat_list: Path, output_path: Path) -> list[str]:
     return [
-        "ffmpeg", "-y",
+        FFMPEG_BIN, "-y",
         "-f", "concat", "-safe", "0",
         "-fflags", "+genpts",
         "-i", str(concat_list),
         "-c", "copy",
         str(output_path),
     ]
+
+
+_xfade_support_cache: bool | None = None
+
+
+def _detect_xfade_support() -> bool:
+    """Detect if FFMPEG_BIN suporta o filtro xfade (4.3+). Cached por process."""
+    global _xfade_support_cache
+    if _xfade_support_cache is not None:
+        return _xfade_support_cache
+    try:
+        proc = subprocess.run(
+            [FFMPEG_BIN, "-hide_banner", "-filters"],
+            capture_output=True, text=True, timeout=10, check=False,
+        )
+        _xfade_support_cache = " xfade " in proc.stdout
+    except (FileNotFoundError, subprocess.TimeoutExpired, OSError):
+        _xfade_support_cache = False
+    return _xfade_support_cache
+
+
+def _probe_duration_s(p: Path) -> float:
+    """ffprobe duration em segundos. Raises ConcatError em falha."""
+    try:
+        r = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+             "-of", "csv=p=0", str(p)],
+            capture_output=True, text=True, check=True, timeout=20,
+        )
+        return float(r.stdout.strip())
+    except (subprocess.CalledProcessError, ValueError, subprocess.TimeoutExpired) as exc:
+        raise ConcatError(f"_probe_duration_s failed for {p}: {exc}") from exc
+
+
+def _xfade_cmd(
+    clip_paths: list[Path],
+    output_path: Path,
+    xfade_d: float,
+) -> tuple[list[str], float]:
+    """Constrói ffmpeg cmd com filter_complex de xfade+acrossfade chain.
+
+    Returns (cmd, expected_duration_s). Re-encode obrigatório (xfade não
+    funciona com -c copy). Ordem dos clips importa — cada elo do chain depende
+    do anterior.
+
+    Decisão 15 (2026-05-20): xfade=transition=fade (cross-dissolve simétrico).
+    Outros transitions (fadeblack, wipeleft, slideup) ficam pra customização futura.
+    """
+    durations = [_probe_duration_s(p) for p in clip_paths]
+    n = len(clip_paths)
+    inputs: list[str] = []
+    for p in clip_paths:
+        inputs += ["-i", str(p)]
+
+    filters: list[str] = []
+    v_prev = "[0:v]"
+    a_prev = "[0:a]"
+    prev_total = durations[0]
+    for i in range(1, n):
+        v_out = f"[v{i:02d}]" if i < n - 1 else "[vout]"
+        a_out = f"[a{i:02d}]" if i < n - 1 else "[aout]"
+        offset = prev_total - xfade_d
+        filters.append(
+            f"{v_prev}[{i}:v]xfade=transition=fade:duration={xfade_d}:"
+            f"offset={offset:.3f}{v_out}"
+        )
+        filters.append(f"{a_prev}[{i}:a]acrossfade=d={xfade_d}{a_out}")
+        v_prev = v_out
+        a_prev = a_out
+        prev_total = prev_total + durations[i] - xfade_d
+
+    cmd = [
+        FFMPEG_BIN, "-y",
+        *inputs,
+        "-filter_complex", ";".join(filters),
+        "-map", "[vout]",
+        "-map", "[aout]",
+        "-c:v", CANONICAL_VIDEO_CODEC,
+        "-preset", CANONICAL_VIDEO_PRESET,
+        "-crf", str(CANONICAL_VIDEO_CRF),
+        "-c:a", CANONICAL_AUDIO_CODEC,
+        "-b:a", CANONICAL_AUDIO_BITRATE,
+        "-ar", str(CANONICAL_AUDIO_SAMPLE_RATE),
+        "-ac", str(CANONICAL_AUDIO_CHANNELS),
+        "-movflags", "+faststart",
+        str(output_path),
+    ]
+    expected = sum(durations) - (n - 1) * xfade_d
+    return cmd, expected
 
 
 def _reencode_cmd(concat_list: Path, output_path: Path) -> list[str]:
@@ -299,7 +400,7 @@ def _reencode_cmd(concat_list: Path, output_path: Path) -> list[str]:
         f"pad={CANONICAL_RESOLUTION.replace('x', ':')}:(ow-iw)/2:(oh-ih)/2:black"
     )
     return [
-        "ffmpeg", "-y",
+        FFMPEG_BIN, "-y",
         "-f", "concat", "-safe", "0",
         "-fflags", "+genpts",
         "-i", str(concat_list),
@@ -322,33 +423,74 @@ def concat_clips(
     clip_paths: list[str | Path],
     output_path: str | Path,
     force_reencode: bool = False,
+    xfade_duration_s: float | None = None,
 ) -> dict[str, Any]:
     """Concatena clips em final.mp4 escolhendo estrategia automaticamente.
 
-    Fast path (-c copy) se uniforme e not force_reencode; senao re-encode
-    canonico. Sempre valida o output com verify_clip antes de retornar.
+    Estratégias (em ordem de preferência):
+      1. `xfade` — quando xfade_duration_s > 0 E ffmpeg ≥ 4.3 (suporta filtro
+         xfade). Re-encode obrigatório. Resultado: 17 transições suaves entre
+         18 clips. Decisão 15 (default 0.3s).
+      2. `copy` — fast-path stream-copy quando uniforme e not force_reencode.
+         Hard cuts crus entre clips.
+      3. `reencode` — fallback canônico (codec mismatch ou force_reencode).
+
+    Args:
+        xfade_duration_s: segundos de crossfade entre clips. None = lê env
+            XFADE_DURATION_S (default 0.3s). 0 = desliga, vai pra fast/reencode.
+
+    Sempre valida o output com verify_clip antes de retornar.
     """
     if not clip_paths:
         raise ConcatError("concat_clips: lista de clip_paths vazia")
+
+    if xfade_duration_s is None:
+        xfade_duration_s = XFADE_DEFAULT_S
 
     paths = [Path(p) for p in clip_paths]
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     uniform, info = detect_codec_mismatch(paths)
-    use_copy = uniform and not force_reencode
-    mode = "copy" if use_copy else "reencode"
+
+    # Decisão 15: xfade default-on quando suportado. Re-encode obrigatório.
+    use_xfade = xfade_duration_s > 0 and len(paths) >= 2 and _detect_xfade_support()
+    if xfade_duration_s > 0 and not use_xfade and len(paths) >= 2:
+        logger.warning(
+            "concat_clips: xfade_duration_s=%.2f mas FFMPEG_BIN=%s não suporta "
+            "filtro xfade (ffmpeg < 4.3 ou indisponível). Caindo pra concat raw. "
+            "Setar FFMPEG_BIN pra binário moderno (ex: static 7.0).",
+            xfade_duration_s, FFMPEG_BIN,
+        )
+
+    use_copy = uniform and not force_reencode and not use_xfade
+    if use_xfade:
+        mode = "xfade"
+    elif use_copy:
+        mode = "copy"
+    else:
+        mode = "reencode"
     logger.info(
-        "concat_clips: %d clips, uniform=%s, force_reencode=%s, mode=%s",
-        len(paths), uniform, force_reencode, mode,
+        "concat_clips: %d clips, uniform=%s, force_reencode=%s, "
+        "xfade_duration_s=%.2f, mode=%s",
+        len(paths), uniform, force_reencode, xfade_duration_s, mode,
     )
 
     expected_duration = sum(float(d["duration_s"]) for d in info["per_clip"])
+    if use_xfade:
+        expected_duration -= (len(paths) - 1) * xfade_duration_s
 
     with tempfile.TemporaryDirectory(prefix="ugc_concat_") as tmpdir:
         concat_list = Path(tmpdir) / "concat_list.txt"
-        _build_concat_list(paths, concat_list)
-        cmd = _fast_path_cmd(concat_list, output_path) if use_copy else _reencode_cmd(concat_list, output_path)
+        if use_xfade:
+            cmd, _exp = _xfade_cmd(paths, output_path, xfade_duration_s)
+        else:
+            _build_concat_list(paths, concat_list)
+            cmd = (
+                _fast_path_cmd(concat_list, output_path)
+                if use_copy
+                else _reencode_cmd(concat_list, output_path)
+            )
 
         start = time.monotonic()
         proc = subprocess.run(cmd, check=False, capture_output=True, text=True)
@@ -427,7 +569,7 @@ def extract_audio_for_srt(video_path: str | Path) -> Path:
     audio_path = tmpdir / f"{video_path.stem}.wav"
 
     cmd = [
-        "ffmpeg", "-y",
+        FFMPEG_BIN, "-y",
         "-i", str(video_path),
         "-vn",
         "-acodec", "pcm_s16le",
@@ -708,7 +850,7 @@ def _apply_fadeout(input_path: Path, output_path: Path, fade_s: float, duration_
     vf = f"fade=t=out:st={start:.3f}:d={fade_s:.3f}"
     af = f"afade=t=out:st={start:.3f}:d={fade_s:.3f}"
     cmd = [
-        "ffmpeg", "-y",
+        FFMPEG_BIN, "-y",
         "-i", str(input_path),
         "-vf", vf,
         "-af", af,

@@ -1,0 +1,509 @@
+2026-05-20 12:15:40,346 INFO ugc.skill: [ 0/9 ] Briefing OK: slug=dona-rosa-leitao-feijoada duration_s=146 produto=Creatina Douravita
+2026-05-20 12:15:40,350 INFO scripts.state: PipelineState criado: /tmp/dona-rosa-real/state.json (trace_id=d92aea291b90)
+2026-05-20 12:15:40,355 INFO ugc.skill: Pipeline planejado: duration=146s n_boards=18 arc_roles=['HOOK', 'MAIN', 'MAIN', 'MAIN', 'MAIN', 'MAIN', 'MAIN', 'MAIN', 'MAIN', 'REVEAL', 'MAIN', 'MAIN', 'MAIN', 'MAIN', 'MAIN', 'MAIN', 'MAIN', 'CLOSER'] language=pt-BR
+2026-05-20 12:15:40,356 INFO ugc.skill: [ 1/9 ] Budget estimate: Luma ~$2.17 + Wavespeed ~$31.54 = ~$33.71
+2026-05-20 12:15:40,356 INFO ugc.skill: [ 2/9 ] Hospedando produto em URL publica
+2026-05-20 12:15:40,794 INFO scripts.api.tmpup: tmpup upload ok: creatina-frente.jpg → https://tmpup.douravita.com.br/d/12d41882-9003-459f-a16b-1ff309fdb7b4/creatina-frente.jpg (63841 bytes, ttl=never)
+2026-05-20 12:15:41,433 INFO scripts.api.tmpup: tmpup upload ok: leitao-cru.jpg → https://tmpup.douravita.com.br/d/69a71338-4279-49ca-84de-72fb45939875/leitao-cru.jpg (2249948 bytes, ttl=never)
+2026-05-20 12:15:41,437 INFO scripts.steps.product: [extra_ref] leitao uploaded → https://tmpup.douravita.com.br/d/69a71338-4279-49ca-84de-72fb45939875/leitao-cru.jpg
+2026-05-20 12:15:41,437 INFO scripts.steps.product: Etapa 2: 1 extra_ref(s) uploaded
+2026-05-20 12:15:41,440 INFO scripts.steps.product: Produto uploaded: https://tmpup.douravita.com.br/d/12d41882-9003-459f-a16b-1ff309fdb7b4/creatina-frente.jpg
+2026-05-20 12:15:41,441 INFO ugc.skill: [ 3/9 ] Gerando personagem
+2026-05-20 12:15:41,441 INFO scripts.steps.character: [ 3/9 ] Gerando personagem via wavespeed-gpt-image-2 (candidates=3, briefing.slug=dona-rosa-leitao-feijoada)
+2026-05-20 12:15:41,442 INFO scripts.api.wavespeed: wavespeed.submit_text_to_image variant=openai/gpt-image-2/text-to-image aspect=9:16 output_format=png
+2026-05-20 12:15:41,445 INFO scripts.api.wavespeed: wavespeed.submit_text_to_image variant=openai/gpt-image-2/text-to-image aspect=9:16 output_format=png
+2026-05-20 12:15:41,447 INFO scripts.api.wavespeed: wavespeed.submit_text_to_image variant=openai/gpt-image-2/text-to-image aspect=9:16 output_format=png
+2026-05-20 12:15:41,764 INFO scripts.api.wavespeed: wavespeed.submit_text_to_image ok pred_id=545d1ca9281a454d8467406e90f6ef44
+2026-05-20 12:15:41,764 INFO scripts.steps.character: character candidate 1 submitted (gpt-image-2): pred_id=545d1ca9281a454d8467406e90f6ef44
+2026-05-20 12:15:41,764 INFO scripts.api.wavespeed: wavespeed.poll pred_id=545d1ca9281a454d8467406e90f6ef44 timeout=900s interval=8.0s
+2026-05-20 12:15:41,771 INFO scripts.api.wavespeed: wavespeed.submit_text_to_image ok pred_id=5cbac177174b44f088d3bc10a83d4dac
+2026-05-20 12:15:41,771 INFO scripts.steps.character: character candidate 0 submitted (gpt-image-2): pred_id=5cbac177174b44f088d3bc10a83d4dac
+2026-05-20 12:15:41,772 INFO scripts.api.wavespeed: wavespeed.poll pred_id=5cbac177174b44f088d3bc10a83d4dac timeout=900s interval=8.0s
+2026-05-20 12:15:41,815 INFO scripts.api.wavespeed: wavespeed.submit_text_to_image ok pred_id=95124ac63008496c867da597d354213b
+2026-05-20 12:15:41,816 INFO scripts.steps.character: character candidate 2 submitted (gpt-image-2): pred_id=95124ac63008496c867da597d354213b
+2026-05-20 12:15:41,816 INFO scripts.api.wavespeed: wavespeed.poll pred_id=95124ac63008496c867da597d354213b timeout=900s interval=8.0s
+2026-05-20 12:16:31,909 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=5cbac177174b44f088d3bc10a83d4dac outputs=1
+2026-05-20 12:16:31,909 INFO scripts.steps.character: character candidate 0 completed: gen_id=5cbac177174b44f088d3bc10a83d4dac url=https://d2p7pg.cachecloud.net/46f3766f-c54e-4eef-9eea-ac482249dad2.png
+2026-05-20 12:16:40,122 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=545d1ca9281a454d8467406e90f6ef44 outputs=1
+2026-05-20 12:16:40,122 INFO scripts.steps.character: character candidate 1 completed: gen_id=545d1ca9281a454d8467406e90f6ef44 url=https://d2p7pg.cachecloud.net/24fbac8a-2610-4e93-b6e1-1ecb6dcb40cb.png
+2026-05-20 12:16:40,124 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=95124ac63008496c867da597d354213b outputs=1
+2026-05-20 12:16:40,124 INFO scripts.steps.character: character candidate 2 completed: gen_id=95124ac63008496c867da597d354213b url=https://d2p7pg.cachecloud.net/8c436d78-91ff-45ab-bbd6-90c57a82d345.png
+2026-05-20 12:16:40,124 INFO scripts.steps.character: Character candidate escolhido: idx=0 gen_id=5cbac177174b44f088d3bc10a83d4dac (3/3 completaram)
+2026-05-20 12:16:40,965 INFO scripts.api.tmpup: tmpup upload ok: character.png → https://tmpup.douravita.com.br/d/b7115e42-0199-460f-b56c-35a577b69427/character.png (2034410 bytes, ttl=never)
+2026-05-20 12:16:40,973 INFO scripts.steps.character: Character registrado: gen_id=5cbac177174b44f088d3bc10a83d4dac url=https://tmpup.douravita.com.br/d/b7115e42-0199-460f-b56c-35a577b69427/character.png cost=$0.60
+2026-05-20 12:16:40,974 INFO ugc.skill: [ 4/9 ] Escrevendo monologo
+2026-05-20 12:16:40,975 INFO scripts.steps.monologue: Monologue LLM call — tentativa 1/2
+2026-05-20 12:17:14,347 INFO scripts.steps.monologue: OpenRouter (anthropic/claude-sonnet-4.6) ok: prompt=3364 completion=2077 tokens
+2026-05-20 12:17:14,365 INFO ugc.skill: [ 5/9 ] Band coverage check (mode=enforce, N=18)
+2026-05-20 12:17:14,368 INFO ugc.skill: [ 6/9 ] Gerando 18 boards
+2026-05-20 12:17:14,368 INFO scripts.steps.boards: [ 5/9 ] Gerando 18 boards sequencialmente (mock=False)…
+2026-05-20 12:17:14,368 INFO scripts.steps.boards: board template_vars: arc_role=HOOK visual_action='Rosa stands outdoors on farm, holding a 15kg piglet with both arms, looking at camera.' (from monologue)
+2026-05-20 12:17:14,368 INFO scripts.steps.boards: [ 5/9 ] board 1/18 arc_role=HOOK refs=3 candidates=2 provider=wavespeed-gpt-image-2 submitting…
+2026-05-20 12:17:14,369 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=3 aspect=9:16 output_format=png
+2026-05-20 12:17:14,372 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=3 aspect=9:16 output_format=png
+2026-05-20 12:17:14,686 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=85d91cd1e0ec4f3b83e7a100b3a65f8a images=3
+2026-05-20 12:17:14,686 INFO scripts.api.wavespeed: wavespeed.poll pred_id=85d91cd1e0ec4f3b83e7a100b3a65f8a timeout=900s interval=8.0s
+2026-05-20 12:17:14,712 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=899c456049514dbaa8730db9008eaca0 images=3
+2026-05-20 12:17:14,713 INFO scripts.api.wavespeed: wavespeed.poll pred_id=899c456049514dbaa8730db9008eaca0 timeout=900s interval=8.0s
+2026-05-20 12:18:29,667 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=85d91cd1e0ec4f3b83e7a100b3a65f8a outputs=1
+2026-05-20 12:25:32,849 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=899c456049514dbaa8730db9008eaca0 outputs=1
+2026-05-20 12:25:32,850 INFO scripts.steps.boards: [ 5/9 ] board 1: 2/2 candidatos completed, escolhido gen_id=85d91cd1e0ec4f3b83e7a100b3a65f8a
+2026-05-20 12:25:33,572 INFO scripts.api.tmpup: tmpup upload ok: board-01.png → https://tmpup.douravita.com.br/d/a709b69c-ef9c-459b-bbdb-97595dd17a31/board-01.png (2045838 bytes, ttl=never)
+2026-05-20 12:25:33,577 INFO scripts.steps.boards: [ 5/9 ] board 1/18 ✓ gen_id=85d91cd1e0ec4f3b83e7a100b3a65f8a url=https://tmpup.douravita.com.br/d/a709b69c-ef9c-459b-bbdb-97595dd17a31/board-01.png cost=$0.20
+2026-05-20 12:25:33,578 INFO scripts.steps.boards: board template_vars: arc_role=MAIN visual_action='Rosa walks from outdoor area toward the farmhouse kitchen, piglet still in arms, camera following.' (from monologue)
+2026-05-20 12:25:33,578 INFO scripts.steps.boards: [ 5/9 ] board 2/18 arc_role=MAIN refs=3 candidates=2 provider=wavespeed-gpt-image-2 submitting…
+2026-05-20 12:25:33,578 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=3 aspect=9:16 output_format=png
+2026-05-20 12:25:33,580 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=3 aspect=9:16 output_format=png
+2026-05-20 12:25:33,894 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=5f988b828aba40a28bf29c734d2764f6 images=3
+2026-05-20 12:25:33,894 INFO scripts.api.wavespeed: wavespeed.poll pred_id=5f988b828aba40a28bf29c734d2764f6 timeout=900s interval=8.0s
+2026-05-20 12:25:33,944 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=b85c0b8ea47e437cb16545a675bef754 images=3
+2026-05-20 12:25:33,945 INFO scripts.api.wavespeed: wavespeed.poll pred_id=b85c0b8ea47e437cb16545a675bef754 timeout=900s interval=8.0s
+2026-05-20 12:26:40,580 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=5f988b828aba40a28bf29c734d2764f6 outputs=1
+2026-05-20 12:26:40,620 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=b85c0b8ea47e437cb16545a675bef754 outputs=1
+2026-05-20 12:26:40,621 INFO scripts.steps.boards: [ 5/9 ] board 2: 2/2 candidatos completed, escolhido gen_id=5f988b828aba40a28bf29c734d2764f6
+2026-05-20 12:26:41,397 INFO scripts.api.tmpup: tmpup upload ok: board-02.png → https://tmpup.douravita.com.br/d/a6f42a63-23c0-48e2-8641-4e9ecdc50c3b/board-02.png (1764831 bytes, ttl=never)
+2026-05-20 12:26:41,401 INFO scripts.steps.boards: [ 5/9 ] board 2/18 ✓ gen_id=5f988b828aba40a28bf29c734d2764f6 url=https://tmpup.douravita.com.br/d/a6f42a63-23c0-48e2-8641-4e9ecdc50c3b/board-02.png cost=$0.20
+2026-05-20 12:26:41,401 INFO scripts.steps.boards: board template_vars: arc_role=MAIN visual_action='Rosa enters kitchen, sets the piglet on the wooden prep table with a firm thud.' (from monologue)
+2026-05-20 12:26:41,402 INFO scripts.steps.boards: [ 5/9 ] board 3/18 arc_role=MAIN refs=3 candidates=2 provider=wavespeed-gpt-image-2 submitting…
+2026-05-20 12:26:41,402 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=3 aspect=9:16 output_format=png
+2026-05-20 12:26:41,403 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=3 aspect=9:16 output_format=png
+2026-05-20 12:26:41,779 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=050a5d9514774edc8a828fc7497cc43f images=3
+2026-05-20 12:26:41,779 INFO scripts.api.wavespeed: wavespeed.poll pred_id=050a5d9514774edc8a828fc7497cc43f timeout=900s interval=8.0s
+2026-05-20 12:26:41,785 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=fbd1f091d7914173846c39070cfe19e3 images=3
+2026-05-20 12:26:41,786 INFO scripts.api.wavespeed: wavespeed.poll pred_id=fbd1f091d7914173846c39070cfe19e3 timeout=900s interval=8.0s
+2026-05-20 12:27:48,551 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=050a5d9514774edc8a828fc7497cc43f outputs=1
+2026-05-20 12:27:56,776 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=fbd1f091d7914173846c39070cfe19e3 outputs=1
+2026-05-20 12:27:56,776 INFO scripts.steps.boards: [ 5/9 ] board 3: 2/2 candidatos completed, escolhido gen_id=050a5d9514774edc8a828fc7497cc43f
+2026-05-20 12:27:57,664 INFO scripts.api.tmpup: tmpup upload ok: board-03.png → https://tmpup.douravita.com.br/d/f89e17d3-13b2-4540-ab56-3de8b8e71318/board-03.png (1767712 bytes, ttl=never)
+2026-05-20 12:27:57,670 INFO scripts.steps.boards: [ 5/9 ] board 3/18 ✓ gen_id=050a5d9514774edc8a828fc7497cc43f url=https://tmpup.douravita.com.br/d/f89e17d3-13b2-4540-ab56-3de8b8e71318/board-03.png cost=$0.20
+2026-05-20 12:27:57,670 INFO scripts.steps.boards: board template_vars: arc_role=MAIN visual_action='Rosa stands at prep table, hand resting on the piglet, looking down with a reflective pause.' (from monologue)
+2026-05-20 12:27:57,671 INFO scripts.steps.boards: [ 5/9 ] board 4/18 arc_role=MAIN refs=3 candidates=2 provider=wavespeed-gpt-image-2 submitting…
+2026-05-20 12:27:57,671 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=3 aspect=9:16 output_format=png
+2026-05-20 12:27:57,672 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=3 aspect=9:16 output_format=png
+2026-05-20 12:27:57,988 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=e9567c7636d64d60930712f0c354ea14 images=3
+2026-05-20 12:27:57,988 INFO scripts.api.wavespeed: wavespeed.poll pred_id=e9567c7636d64d60930712f0c354ea14 timeout=900s interval=8.0s
+2026-05-20 12:27:58,014 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=62f866dabd7a4094af9949874e020481 images=3
+2026-05-20 12:27:58,015 INFO scripts.api.wavespeed: wavespeed.poll pred_id=62f866dabd7a4094af9949874e020481 timeout=900s interval=8.0s
+2026-05-20 12:29:04,619 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=e9567c7636d64d60930712f0c354ea14 outputs=1
+2026-05-20 12:29:04,651 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=62f866dabd7a4094af9949874e020481 outputs=1
+2026-05-20 12:29:04,652 INFO scripts.steps.boards: [ 5/9 ] board 4: 2/2 candidatos completed, escolhido gen_id=e9567c7636d64d60930712f0c354ea14
+2026-05-20 12:29:05,625 INFO scripts.api.tmpup: tmpup upload ok: board-04.png → https://tmpup.douravita.com.br/d/5f1ce92b-10c3-4ec8-a793-114069050861/board-04.png (1897627 bytes, ttl=never)
+2026-05-20 12:29:05,631 INFO scripts.steps.boards: [ 5/9 ] board 4/18 ✓ gen_id=e9567c7636d64d60930712f0c354ea14 url=https://tmpup.douravita.com.br/d/5f1ce92b-10c3-4ec8-a793-114069050861/board-04.png cost=$0.20
+2026-05-20 12:29:05,632 INFO scripts.steps.boards: board template_vars: arc_role=MAIN visual_action='Rosa picks up a large kitchen knife and begins trimming around the pernil on the table.' (from monologue)
+2026-05-20 12:29:05,632 INFO scripts.steps.boards: [ 5/9 ] board 5/18 arc_role=MAIN refs=3 candidates=2 provider=wavespeed-gpt-image-2 submitting…
+2026-05-20 12:29:05,632 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=3 aspect=9:16 output_format=png
+2026-05-20 12:29:05,633 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=3 aspect=9:16 output_format=png
+2026-05-20 12:29:05,945 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=d9aadbb423094cf2bdab0273e23cd53d images=3
+2026-05-20 12:29:05,946 INFO scripts.api.wavespeed: wavespeed.poll pred_id=d9aadbb423094cf2bdab0273e23cd53d timeout=900s interval=8.0s
+2026-05-20 12:29:05,956 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=99ec627aeb0f473bb3ac37a1cda294c3 images=3
+2026-05-20 12:29:05,956 INFO scripts.api.wavespeed: wavespeed.poll pred_id=99ec627aeb0f473bb3ac37a1cda294c3 timeout=900s interval=8.0s
+2026-05-20 12:30:21,020 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=99ec627aeb0f473bb3ac37a1cda294c3 outputs=1
+2026-05-20 12:30:29,237 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=d9aadbb423094cf2bdab0273e23cd53d outputs=1
+2026-05-20 12:30:29,238 INFO scripts.steps.boards: [ 5/9 ] board 5: 2/2 candidatos completed, escolhido gen_id=99ec627aeb0f473bb3ac37a1cda294c3
+2026-05-20 12:30:30,135 INFO scripts.api.tmpup: tmpup upload ok: board-05.png → https://tmpup.douravita.com.br/d/016d16ae-273f-413a-9413-b67793dd27b1/board-05.png (2152167 bytes, ttl=never)
+2026-05-20 12:30:30,141 INFO scripts.steps.boards: [ 5/9 ] board 5/18 ✓ gen_id=99ec627aeb0f473bb3ac37a1cda294c3 url=https://tmpup.douravita.com.br/d/016d16ae-273f-413a-9413-b67793dd27b1/board-05.png cost=$0.20
+2026-05-20 12:30:30,142 INFO scripts.steps.boards: board template_vars: arc_role=MAIN visual_action='Rosa pauses cutting, looks up at camera with one hand on the knife, one on the meat.' (from monologue)
+2026-05-20 12:30:30,142 INFO scripts.steps.boards: [ 5/9 ] board 6/18 arc_role=MAIN refs=3 candidates=2 provider=wavespeed-gpt-image-2 submitting…
+2026-05-20 12:30:30,142 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=3 aspect=9:16 output_format=png
+2026-05-20 12:30:30,143 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=3 aspect=9:16 output_format=png
+2026-05-20 12:30:30,456 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=33df936fab7947ea80fc8513aaff36aa images=3
+2026-05-20 12:30:30,457 INFO scripts.api.wavespeed: wavespeed.poll pred_id=33df936fab7947ea80fc8513aaff36aa timeout=900s interval=8.0s
+2026-05-20 12:30:30,508 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=e2b8f415cb0e481caaca9555a077ffdf images=3
+2026-05-20 12:30:30,509 INFO scripts.api.wavespeed: wavespeed.poll pred_id=e2b8f415cb0e481caaca9555a077ffdf timeout=900s interval=8.0s
+2026-05-20 12:31:37,138 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=e2b8f415cb0e481caaca9555a077ffdf outputs=1
+2026-05-20 12:31:45,407 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=33df936fab7947ea80fc8513aaff36aa outputs=1
+2026-05-20 12:31:45,408 INFO scripts.steps.boards: [ 5/9 ] board 6: 2/2 candidatos completed, escolhido gen_id=e2b8f415cb0e481caaca9555a077ffdf
+2026-05-20 12:31:46,420 INFO scripts.api.tmpup: tmpup upload ok: board-06.png → https://tmpup.douravita.com.br/d/7f9a96b5-6613-4bfb-81b8-0e8181a83bed/board-06.png (1910713 bytes, ttl=never)
+2026-05-20 12:31:46,426 INFO scripts.steps.boards: [ 5/9 ] board 6/18 ✓ gen_id=e2b8f415cb0e481caaca9555a077ffdf url=https://tmpup.douravita.com.br/d/7f9a96b5-6613-4bfb-81b8-0e8181a83bed/board-06.png cost=$0.20
+2026-05-20 12:31:46,427 INFO scripts.steps.boards: board template_vars: arc_role=MAIN visual_action='Rosa resumes cutting a slice of pernil, knife moving steadily through the meat.' (from monologue)
+2026-05-20 12:31:46,428 INFO scripts.steps.boards: [ 5/9 ] board 7/18 arc_role=MAIN refs=3 candidates=2 provider=wavespeed-gpt-image-2 submitting…
+2026-05-20 12:31:46,428 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=3 aspect=9:16 output_format=png
+2026-05-20 12:31:46,431 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=3 aspect=9:16 output_format=png
+2026-05-20 12:31:46,754 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=95386eaf6b414892b411baa4d58b4bc7 images=3
+2026-05-20 12:31:46,754 INFO scripts.api.wavespeed: wavespeed.poll pred_id=95386eaf6b414892b411baa4d58b4bc7 timeout=900s interval=8.0s
+2026-05-20 12:31:46,801 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=50a4a1f019864ac5bca4970b2d38a6a8 images=3
+2026-05-20 12:31:46,801 INFO scripts.api.wavespeed: wavespeed.poll pred_id=50a4a1f019864ac5bca4970b2d38a6a8 timeout=900s interval=8.0s
+2026-05-20 12:33:01,768 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=50a4a1f019864ac5bca4970b2d38a6a8 outputs=1
+2026-05-20 12:33:10,017 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=95386eaf6b414892b411baa4d58b4bc7 outputs=1
+2026-05-20 12:33:10,018 INFO scripts.steps.boards: [ 5/9 ] board 7: 2/2 candidatos completed, escolhido gen_id=50a4a1f019864ac5bca4970b2d38a6a8
+2026-05-20 12:33:10,799 INFO scripts.api.tmpup: tmpup upload ok: board-07.png → https://tmpup.douravita.com.br/d/236700f1-60c4-4901-82c4-c1f597465632/board-07.png (1817571 bytes, ttl=never)
+2026-05-20 12:33:10,804 INFO scripts.steps.boards: [ 5/9 ] board 7/18 ✓ gen_id=50a4a1f019864ac5bca4970b2d38a6a8 url=https://tmpup.douravita.com.br/d/236700f1-60c4-4901-82c4-c1f597465632/board-07.png cost=$0.20
+2026-05-20 12:33:10,804 INFO scripts.steps.boards: board template_vars: arc_role=MAIN visual_action='Rosa sets down the knife, wipes hands on a dish towel hanging from her apron.' (from monologue)
+2026-05-20 12:33:10,804 INFO scripts.steps.boards: [ 5/9 ] board 8/18 arc_role=MAIN refs=3 candidates=2 provider=wavespeed-gpt-image-2 submitting…
+2026-05-20 12:33:10,804 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=3 aspect=9:16 output_format=png
+2026-05-20 12:33:10,806 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=3 aspect=9:16 output_format=png
+2026-05-20 12:33:11,120 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=8ae58ac67e924090893be5a5a9a376cd images=3
+2026-05-20 12:33:11,121 INFO scripts.api.wavespeed: wavespeed.poll pred_id=8ae58ac67e924090893be5a5a9a376cd timeout=900s interval=8.0s
+2026-05-20 12:33:11,172 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=1355b71f78ac465c97785294ef667501 images=3
+2026-05-20 12:33:11,173 INFO scripts.api.wavespeed: wavespeed.poll pred_id=1355b71f78ac465c97785294ef667501 timeout=900s interval=8.0s
+2026-05-20 12:34:17,812 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=1355b71f78ac465c97785294ef667501 outputs=1
+2026-05-20 12:34:17,877 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=8ae58ac67e924090893be5a5a9a376cd outputs=1
+2026-05-20 12:34:17,878 INFO scripts.steps.boards: [ 5/9 ] board 8: 2/2 candidatos completed, escolhido gen_id=1355b71f78ac465c97785294ef667501
+2026-05-20 12:34:18,692 INFO scripts.api.tmpup: tmpup upload ok: board-08.png → https://tmpup.douravita.com.br/d/c6c8c9cf-2b27-4b6b-b4c8-d99b39353699/board-08.png (1847576 bytes, ttl=never)
+2026-05-20 12:34:18,697 INFO scripts.steps.boards: [ 5/9 ] board 8/18 ✓ gen_id=1355b71f78ac465c97785294ef667501 url=https://tmpup.douravita.com.br/d/c6c8c9cf-2b27-4b6b-b4c8-d99b39353699/board-08.png cost=$0.20
+2026-05-20 12:34:18,698 INFO scripts.steps.boards: board template_vars: arc_role=MAIN visual_action='Rosa moves to the kitchen counter, miming stirring something in a glass with a spoon.' (from monologue)
+2026-05-20 12:34:18,698 INFO scripts.steps.boards: [ 5/9 ] board 9/18 arc_role=MAIN refs=3 candidates=2 provider=wavespeed-gpt-image-2 submitting…
+2026-05-20 12:34:18,699 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=3 aspect=9:16 output_format=png
+2026-05-20 12:34:18,699 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=3 aspect=9:16 output_format=png
+2026-05-20 12:34:19,014 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=022dfe2a7445479cbecdb4497326b217 images=3
+2026-05-20 12:34:19,015 INFO scripts.api.wavespeed: wavespeed.poll pred_id=022dfe2a7445479cbecdb4497326b217 timeout=900s interval=8.0s
+2026-05-20 12:34:19,020 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=ceca14bbcec044028878d3d9d32164d7 images=3
+2026-05-20 12:34:19,020 INFO scripts.api.wavespeed: wavespeed.poll pred_id=ceca14bbcec044028878d3d9d32164d7 timeout=900s interval=8.0s
+2026-05-20 12:35:25,670 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=022dfe2a7445479cbecdb4497326b217 outputs=1
+2026-05-20 12:35:33,973 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=ceca14bbcec044028878d3d9d32164d7 outputs=1
+2026-05-20 12:35:33,974 INFO scripts.steps.boards: [ 5/9 ] board 9: 2/2 candidatos completed, escolhido gen_id=022dfe2a7445479cbecdb4497326b217
+2026-05-20 12:35:34,756 INFO scripts.api.tmpup: tmpup upload ok: board-09.png → https://tmpup.douravita.com.br/d/bb978991-8ce4-4242-9524-76add0e1801d/board-09.png (1848214 bytes, ttl=never)
+2026-05-20 12:35:34,762 INFO scripts.steps.boards: [ 5/9 ] board 9/18 ✓ gen_id=022dfe2a7445479cbecdb4497326b217 url=https://tmpup.douravita.com.br/d/bb978991-8ce4-4242-9524-76add0e1801d/board-09.png cost=$0.20
+2026-05-20 12:35:34,762 INFO scripts.steps.boards: board template_vars: arc_role=REVEAL visual_action='Rosa stops, turns to face camera directly, holding the spoon mid-air with a still pause.' (from monologue)
+2026-05-20 12:35:34,763 INFO scripts.steps.boards: [ 5/9 ] board 10/18 arc_role=REVEAL refs=2 candidates=2 provider=wavespeed-gpt-image-2 submitting…
+2026-05-20 12:35:34,763 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=2 aspect=9:16 output_format=png
+2026-05-20 12:35:34,764 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=2 aspect=9:16 output_format=png
+2026-05-20 12:35:35,085 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=1981258d005044b2a53aae7898b08b11 images=2
+2026-05-20 12:35:35,086 INFO scripts.api.wavespeed: wavespeed.poll pred_id=1981258d005044b2a53aae7898b08b11 timeout=900s interval=8.0s
+2026-05-20 12:35:35,137 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=6442126c017840b7ad9ecda3b504c781 images=2
+2026-05-20 12:35:35,137 INFO scripts.api.wavespeed: wavespeed.poll pred_id=6442126c017840b7ad9ecda3b504c781 timeout=900s interval=8.0s
+2026-05-20 12:36:41,772 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=1981258d005044b2a53aae7898b08b11 outputs=1
+2026-05-20 12:36:41,783 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=6442126c017840b7ad9ecda3b504c781 outputs=1
+2026-05-20 12:36:41,783 INFO scripts.steps.boards: [ 5/9 ] board 10: 2/2 candidatos completed, escolhido gen_id=1981258d005044b2a53aae7898b08b11
+2026-05-20 12:36:42,600 INFO scripts.api.tmpup: tmpup upload ok: board-10.png → https://tmpup.douravita.com.br/d/ba36178b-41e4-4384-8114-5ab131bf37e1/board-10.png (1801665 bytes, ttl=never)
+2026-05-20 12:36:42,608 INFO scripts.steps.boards: [ 5/9 ] board 10/18 ✓ gen_id=1981258d005044b2a53aae7898b08b11 url=https://tmpup.douravita.com.br/d/ba36178b-41e4-4384-8114-5ab131bf37e1/board-10.png cost=$0.20
+2026-05-20 12:36:42,609 INFO scripts.steps.boards: board template_vars: arc_role=MAIN visual_action='Rosa walks back to the prep table, lifts the cut piece of pernil with both hands confidently.' (from monologue)
+2026-05-20 12:36:42,609 INFO scripts.steps.boards: [ 5/9 ] board 11/18 arc_role=MAIN refs=2 candidates=2 provider=wavespeed-gpt-image-2 submitting…
+2026-05-20 12:36:42,610 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=2 aspect=9:16 output_format=png
+2026-05-20 12:36:42,612 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=2 aspect=9:16 output_format=png
+2026-05-20 12:36:42,925 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=a9555882f97e4183be50304360c2e8ac images=2
+2026-05-20 12:36:42,925 INFO scripts.api.wavespeed: wavespeed.poll pred_id=a9555882f97e4183be50304360c2e8ac timeout=900s interval=8.0s
+2026-05-20 12:36:42,956 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=18d110df5864405f87f9f2e2412b4489 images=2
+2026-05-20 12:36:42,957 INFO scripts.api.wavespeed: wavespeed.poll pred_id=18d110df5864405f87f9f2e2412b4489 timeout=900s interval=8.0s
+2026-05-20 12:37:49,666 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=18d110df5864405f87f9f2e2412b4489 outputs=1
+2026-05-20 12:37:57,850 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=a9555882f97e4183be50304360c2e8ac outputs=1
+2026-05-20 12:37:57,850 INFO scripts.steps.boards: [ 5/9 ] board 11: 2/2 candidatos completed, escolhido gen_id=18d110df5864405f87f9f2e2412b4489
+2026-05-20 12:37:58,750 INFO scripts.api.tmpup: tmpup upload ok: board-11.png → https://tmpup.douravita.com.br/d/a7b51d75-3dad-449a-9b0f-cccce4ae0a4d/board-11.png (1888791 bytes, ttl=never)
+2026-05-20 12:37:58,757 INFO scripts.steps.boards: [ 5/9 ] board 11/18 ✓ gen_id=18d110df5864405f87f9f2e2412b4489 url=https://tmpup.douravita.com.br/d/a7b51d75-3dad-449a-9b0f-cccce4ae0a4d/board-11.png cost=$0.20
+2026-05-20 12:37:58,757 INFO scripts.steps.boards: board template_vars: arc_role=MAIN visual_action='Rosa carries the pernil piece to a large pot on the stove, lowering it in steadily.' (from monologue)
+2026-05-20 12:37:58,757 INFO scripts.steps.boards: [ 5/9 ] board 12/18 arc_role=MAIN refs=2 candidates=2 provider=wavespeed-gpt-image-2 submitting…
+2026-05-20 12:37:58,758 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=2 aspect=9:16 output_format=png
+2026-05-20 12:37:58,759 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=2 aspect=9:16 output_format=png
+2026-05-20 12:37:59,072 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=e5ab58fce14e4215878d2442e1cf38e9 images=2
+2026-05-20 12:37:59,073 INFO scripts.api.wavespeed: wavespeed.poll pred_id=e5ab58fce14e4215878d2442e1cf38e9 timeout=900s interval=8.0s
+2026-05-20 12:37:59,125 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=bce1e4094ba6415394ba48f87dde9722 images=2
+2026-05-20 12:37:59,126 INFO scripts.api.wavespeed: wavespeed.poll pred_id=bce1e4094ba6415394ba48f87dde9722 timeout=900s interval=8.0s
+2026-05-20 12:39:05,749 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=e5ab58fce14e4215878d2442e1cf38e9 outputs=1
+2026-05-20 12:39:14,121 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=bce1e4094ba6415394ba48f87dde9722 outputs=1
+2026-05-20 12:39:14,122 INFO scripts.steps.boards: [ 5/9 ] board 12: 2/2 candidatos completed, escolhido gen_id=e5ab58fce14e4215878d2442e1cf38e9
+2026-05-20 12:39:15,079 INFO scripts.api.tmpup: tmpup upload ok: board-12.png → https://tmpup.douravita.com.br/d/cd559574-7f23-4af9-ada8-c46870673399/board-12.png (1705560 bytes, ttl=never)
+2026-05-20 12:39:15,086 INFO scripts.steps.boards: [ 5/9 ] board 12/18 ✓ gen_id=e5ab58fce14e4215878d2442e1cf38e9 url=https://tmpup.douravita.com.br/d/cd559574-7f23-4af9-ada8-c46870673399/board-12.png cost=$0.20
+2026-05-20 12:39:15,087 INFO scripts.steps.boards: board template_vars: arc_role=MAIN visual_action='Rosa stirs the pot slowly with a large wooden spoon, looking down at the contents.' (from monologue)
+2026-05-20 12:39:15,087 INFO scripts.steps.boards: [ 5/9 ] board 13/18 arc_role=MAIN refs=2 candidates=2 provider=wavespeed-gpt-image-2 submitting…
+2026-05-20 12:39:15,088 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=2 aspect=9:16 output_format=png
+2026-05-20 12:39:15,091 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=2 aspect=9:16 output_format=png
+2026-05-20 12:39:15,406 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=878a832bb7274211baa5e61da0094492 images=2
+2026-05-20 12:39:15,406 INFO scripts.api.wavespeed: wavespeed.poll pred_id=878a832bb7274211baa5e61da0094492 timeout=900s interval=8.0s
+2026-05-20 12:39:15,410 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=91c00e1de0114bb299aa58d864454a17 images=2
+2026-05-20 12:39:15,410 INFO scripts.api.wavespeed: wavespeed.poll pred_id=91c00e1de0114bb299aa58d864454a17 timeout=900s interval=8.0s
+2026-05-20 12:40:22,018 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=91c00e1de0114bb299aa58d864454a17 outputs=1
+2026-05-20 12:40:30,418 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=878a832bb7274211baa5e61da0094492 outputs=1
+2026-05-20 12:40:30,419 INFO scripts.steps.boards: [ 5/9 ] board 13: 2/2 candidatos completed, escolhido gen_id=91c00e1de0114bb299aa58d864454a17
+2026-05-20 12:40:31,240 INFO scripts.api.tmpup: tmpup upload ok: board-13.png → https://tmpup.douravita.com.br/d/03bc035c-fe9c-4e1e-b932-1e298105f823/board-13.png (1803023 bytes, ttl=never)
+2026-05-20 12:40:31,246 INFO scripts.steps.boards: [ 5/9 ] board 13/18 ✓ gen_id=91c00e1de0114bb299aa58d864454a17 url=https://tmpup.douravita.com.br/d/03bc035c-fe9c-4e1e-b932-1e298105f823/board-13.png cost=$0.20
+2026-05-20 12:40:31,247 INFO scripts.steps.boards: board template_vars: arc_role=MAIN visual_action='Rosa gestures broadly toward the kitchen and open door to the farm with one arm sweeping.' (from monologue)
+2026-05-20 12:40:31,248 INFO scripts.steps.boards: [ 5/9 ] board 14/18 arc_role=MAIN refs=2 candidates=2 provider=wavespeed-gpt-image-2 submitting…
+2026-05-20 12:40:31,248 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=2 aspect=9:16 output_format=png
+2026-05-20 12:40:31,249 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=2 aspect=9:16 output_format=png
+2026-05-20 12:40:31,561 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=7ea61ecc6021463eb46b74b061f09de2 images=2
+2026-05-20 12:40:31,561 INFO scripts.api.wavespeed: wavespeed.poll pred_id=7ea61ecc6021463eb46b74b061f09de2 timeout=900s interval=8.0s
+2026-05-20 12:40:31,612 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=0e8368cb27104ce1960d3109cb31469f images=2
+2026-05-20 12:40:31,612 INFO scripts.api.wavespeed: wavespeed.poll pred_id=0e8368cb27104ce1960d3109cb31469f timeout=900s interval=8.0s
+2026-05-20 12:41:29,996 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=7ea61ecc6021463eb46b74b061f09de2 outputs=1
+2026-05-20 12:41:38,301 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=0e8368cb27104ce1960d3109cb31469f outputs=1
+2026-05-20 12:41:38,302 INFO scripts.steps.boards: [ 5/9 ] board 14: 2/2 candidatos completed, escolhido gen_id=7ea61ecc6021463eb46b74b061f09de2
+2026-05-20 12:41:39,105 INFO scripts.api.tmpup: tmpup upload ok: board-14.png → https://tmpup.douravita.com.br/d/451979fd-ad6e-4296-a198-3c67d5ee4457/board-14.png (1766856 bytes, ttl=never)
+2026-05-20 12:41:39,112 INFO scripts.steps.boards: [ 5/9 ] board 14/18 ✓ gen_id=7ea61ecc6021463eb46b74b061f09de2 url=https://tmpup.douravita.com.br/d/451979fd-ad6e-4296-a198-3c67d5ee4457/board-14.png cost=$0.20
+2026-05-20 12:41:39,112 INFO scripts.steps.boards: board template_vars: arc_role=MAIN visual_action='Rosa walks to the kitchen shelf and picks up a white tub of Creatina Douravita jar from IMAGE2.' (from monologue)
+2026-05-20 12:41:39,112 INFO scripts.steps.boards: [ 5/9 ] board 15/18 arc_role=MAIN refs=2 candidates=2 provider=wavespeed-gpt-image-2 submitting…
+2026-05-20 12:41:39,113 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=2 aspect=9:16 output_format=png
+2026-05-20 12:41:39,114 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=2 aspect=9:16 output_format=png
+2026-05-20 12:41:39,428 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=8fcbfebe19094697898774bfbdc31ca5 images=2
+2026-05-20 12:41:39,428 INFO scripts.api.wavespeed: wavespeed.poll pred_id=8fcbfebe19094697898774bfbdc31ca5 timeout=900s interval=8.0s
+2026-05-20 12:41:39,479 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=d9beb398d95e4703a402e06ea78d2b79 images=2
+2026-05-20 12:41:39,480 INFO scripts.api.wavespeed: wavespeed.poll pred_id=d9beb398d95e4703a402e06ea78d2b79 timeout=900s interval=8.0s
+2026-05-20 12:42:37,809 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=d9beb398d95e4703a402e06ea78d2b79 outputs=1
+2026-05-20 12:42:46,125 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=8fcbfebe19094697898774bfbdc31ca5 outputs=1
+2026-05-20 12:42:46,125 INFO scripts.steps.boards: [ 5/9 ] board 15: 2/2 candidatos completed, escolhido gen_id=d9beb398d95e4703a402e06ea78d2b79
+2026-05-20 12:42:46,970 INFO scripts.api.tmpup: tmpup upload ok: board-15.png → https://tmpup.douravita.com.br/d/9e190d33-31d9-4208-a115-9ee8e6067fca/board-15.png (1815611 bytes, ttl=never)
+2026-05-20 12:42:46,976 INFO scripts.steps.boards: [ 5/9 ] board 15/18 ✓ gen_id=d9beb398d95e4703a402e06ea78d2b79 url=https://tmpup.douravita.com.br/d/9e190d33-31d9-4208-a115-9ee8e6067fca/board-15.png cost=$0.20
+2026-05-20 12:42:46,977 INFO scripts.steps.boards: board template_vars: arc_role=MAIN visual_action='Rosa holds the tub open, tilts it slightly toward camera showing the white powder inside.' (from monologue)
+2026-05-20 12:42:46,977 INFO scripts.steps.boards: [ 5/9 ] board 16/18 arc_role=MAIN refs=2 candidates=2 provider=wavespeed-gpt-image-2 submitting…
+2026-05-20 12:42:46,978 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=2 aspect=9:16 output_format=png
+2026-05-20 12:42:46,978 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=2 aspect=9:16 output_format=png
+2026-05-20 12:42:47,291 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=a37287b2dc2941da96f2eb1bff304a1c images=2
+2026-05-20 12:42:47,292 INFO scripts.api.wavespeed: wavespeed.poll pred_id=a37287b2dc2941da96f2eb1bff304a1c timeout=900s interval=8.0s
+2026-05-20 12:42:47,299 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=0907d5c5ffa146ed8770bef5360976e4 images=2
+2026-05-20 12:42:47,299 INFO scripts.api.wavespeed: wavespeed.poll pred_id=0907d5c5ffa146ed8770bef5360976e4 timeout=900s interval=8.0s
+2026-05-20 12:43:53,904 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=0907d5c5ffa146ed8770bef5360976e4 outputs=1
+2026-05-20 12:44:02,225 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=a37287b2dc2941da96f2eb1bff304a1c outputs=1
+2026-05-20 12:44:02,226 INFO scripts.steps.boards: [ 5/9 ] board 16: 2/2 candidatos completed, escolhido gen_id=0907d5c5ffa146ed8770bef5360976e4
+2026-05-20 12:44:03,244 INFO scripts.api.tmpup: tmpup upload ok: board-16.png → https://tmpup.douravita.com.br/d/85788f16-99b9-4481-8b98-5dcc4f291ad4/board-16.png (1850789 bytes, ttl=never)
+2026-05-20 12:44:03,252 INFO scripts.steps.boards: [ 5/9 ] board 16/18 ✓ gen_id=0907d5c5ffa146ed8770bef5360976e4 url=https://tmpup.douravita.com.br/d/85788f16-99b9-4481-8b98-5dcc4f291ad4/board-16.png cost=$0.20
+2026-05-20 12:44:03,252 INFO scripts.steps.boards: board template_vars: arc_role=MAIN visual_action='Rosa closes the tub lid and holds it steady in both hands at chest height, facing camera.' (from monologue)
+2026-05-20 12:44:03,253 INFO scripts.steps.boards: [ 5/9 ] board 17/18 arc_role=MAIN refs=2 candidates=2 provider=wavespeed-gpt-image-2 submitting…
+2026-05-20 12:44:03,253 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=2 aspect=9:16 output_format=png
+2026-05-20 12:44:03,256 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=2 aspect=9:16 output_format=png
+2026-05-20 12:44:03,577 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=922ec3eead4b456f81109ca77cb96265 images=2
+2026-05-20 12:44:03,577 INFO scripts.api.wavespeed: wavespeed.poll pred_id=922ec3eead4b456f81109ca77cb96265 timeout=900s interval=8.0s
+2026-05-20 12:44:03,629 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=f9965737ca714b0ab3af0d1acefdd99c images=2
+2026-05-20 12:44:03,629 INFO scripts.api.wavespeed: wavespeed.poll pred_id=f9965737ca714b0ab3af0d1acefdd99c timeout=900s interval=8.0s
+2026-05-20 12:45:18,628 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=f9965737ca714b0ab3af0d1acefdd99c outputs=1
+2026-05-20 12:45:43,545 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=922ec3eead4b456f81109ca77cb96265 outputs=1
+2026-05-20 12:45:43,546 INFO scripts.steps.boards: [ 5/9 ] board 17: 2/2 candidatos completed, escolhido gen_id=f9965737ca714b0ab3af0d1acefdd99c
+2026-05-20 12:45:44,374 INFO scripts.api.tmpup: tmpup upload ok: board-17.png → https://tmpup.douravita.com.br/d/fe44c78c-fd81-4790-9e84-cddeaed099fe/board-17.png (1824053 bytes, ttl=never)
+2026-05-20 12:45:44,382 INFO scripts.steps.boards: [ 5/9 ] board 17/18 ✓ gen_id=f9965737ca714b0ab3af0d1acefdd99c url=https://tmpup.douravita.com.br/d/fe44c78c-fd81-4790-9e84-cddeaed099fe/board-17.png cost=$0.20
+2026-05-20 12:45:44,383 INFO scripts.steps.boards: board template_vars: arc_role=CLOSER visual_action='Rosa holds the Creatina Douravita jar from IMAGE2 tub up toward camera with one hand, smiling naturally.' (from monologue)
+2026-05-20 12:45:44,383 INFO scripts.steps.boards: [ 5/9 ] board 18/18 arc_role=CLOSER refs=2 candidates=2 provider=wavespeed-gpt-image-2 submitting…
+2026-05-20 12:45:44,390 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=2 aspect=9:16 output_format=png
+2026-05-20 12:45:44,391 INFO scripts.api.wavespeed: wavespeed.submit_image_edit images=2 aspect=9:16 output_format=png
+2026-05-20 12:45:44,698 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=827e1479f45f42d4b8270ed14ad46e2d images=2
+2026-05-20 12:45:44,699 INFO scripts.api.wavespeed: wavespeed.poll pred_id=827e1479f45f42d4b8270ed14ad46e2d timeout=900s interval=8.0s
+2026-05-20 12:45:44,704 INFO scripts.api.wavespeed: wavespeed gpt-image-2/edit submitted: pred_id=15e8d12b59554f10ac0b678b28acf408 images=2
+2026-05-20 12:45:44,704 INFO scripts.api.wavespeed: wavespeed.poll pred_id=15e8d12b59554f10ac0b678b28acf408 timeout=900s interval=8.0s
+2026-05-20 12:46:43,141 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=827e1479f45f42d4b8270ed14ad46e2d outputs=1
+2026-05-20 12:46:59,728 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=15e8d12b59554f10ac0b678b28acf408 outputs=1
+2026-05-20 12:46:59,729 INFO scripts.steps.boards: [ 5/9 ] board 18: 2/2 candidatos completed, escolhido gen_id=827e1479f45f42d4b8270ed14ad46e2d
+2026-05-20 12:47:00,666 INFO scripts.api.tmpup: tmpup upload ok: board-18.png → https://tmpup.douravita.com.br/d/0342b1e4-d7ef-42dc-8eef-9bdc4d075702/board-18.png (1933467 bytes, ttl=never)
+2026-05-20 12:47:00,671 INFO scripts.steps.boards: [ 5/9 ] board 18/18 ✓ gen_id=827e1479f45f42d4b8270ed14ad46e2d url=https://tmpup.douravita.com.br/d/0342b1e4-d7ef-42dc-8eef-9bdc4d075702/board-18.png cost=$0.20
+2026-05-20 12:47:00,676 INFO scripts.steps.boards: [ 5/9 ] Todos os 18 boards prontos ✓
+2026-05-20 12:47:00,679 INFO ugc.skill: [ 7/9 ] Gerando 18 clips
+2026-05-20 12:47:00,680 INFO scripts.steps.clips: [ 6/9 ] seedance_model=standard (use_fast_variant=False)
+2026-05-20 12:47:00,680 INFO scripts.steps.clips: [ 6/9 ] duration distribution: total=146s n_clips=18 per_clip=[9, 9, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]
+2026-05-20 12:47:00,680 INFO scripts.steps.clips: [ 6/9 ] Gerando 18 clips Seedance via Wavespeed (variant=standard, pendentes=18)
+2026-05-20 12:47:00,706 INFO scripts.steps.clips: clip 1 WARN lint Seedance: long
+2026-05-20 12:47:00,708 INFO scripts.steps.clips: clip 2 WARN lint Seedance: long
+2026-05-20 12:47:00,708 INFO scripts.api.wavespeed: wavespeed.submit_reference_clip variant=bytedance/seedance-2.0/reference-to-video refs=1 duration=9s resolution=720p
+2026-05-20 12:47:00,718 INFO scripts.steps.clips: clip 3 WARN lint Seedance: long
+2026-05-20 12:47:00,724 INFO scripts.api.wavespeed: wavespeed.submit_reference_clip variant=bytedance/seedance-2.0/reference-to-video refs=1 duration=9s resolution=720p
+2026-05-20 12:47:00,728 INFO scripts.steps.clips: clip 4 WARN lint Seedance: long
+2026-05-20 12:47:00,738 INFO scripts.api.wavespeed: wavespeed.submit_reference_clip variant=bytedance/seedance-2.0/reference-to-video refs=1 duration=8s resolution=720p
+2026-05-20 12:47:00,743 INFO scripts.steps.clips: clip 5 WARN lint Seedance: long
+2026-05-20 12:47:00,746 INFO scripts.api.wavespeed: wavespeed.submit_reference_clip variant=bytedance/seedance-2.0/reference-to-video refs=1 duration=8s resolution=720p
+2026-05-20 12:47:00,754 INFO scripts.api.wavespeed: wavespeed.submit_reference_clip variant=bytedance/seedance-2.0/reference-to-video refs=1 duration=8s resolution=720p
+2026-05-20 12:47:00,773 INFO scripts.steps.clips: clip 7 WARN lint Seedance: long
+2026-05-20 12:47:00,788 INFO scripts.steps.clips: clip 8 WARN lint Seedance: long
+2026-05-20 12:47:00,789 INFO scripts.steps.clips: clip 6 WARN lint Seedance: long
+2026-05-20 12:47:00,790 INFO scripts.api.wavespeed: wavespeed.submit_reference_clip variant=bytedance/seedance-2.0/reference-to-video refs=1 duration=8s resolution=720p
+2026-05-20 12:47:00,790 INFO scripts.api.wavespeed: wavespeed.submit_reference_clip variant=bytedance/seedance-2.0/reference-to-video refs=1 duration=8s resolution=720p
+2026-05-20 12:47:00,790 INFO scripts.api.wavespeed: wavespeed.submit_reference_clip variant=bytedance/seedance-2.0/reference-to-video refs=1 duration=8s resolution=720p
+2026-05-20 12:47:01,020 WARNING scripts.steps.clips: [clip 1] reference-to-video falhou (Wavespeed submit_reference_clip failed (status=400); request_id=None; message=Bad request: Model not found.); fallback para image-to-video. extras=1 ignorados pra este clip.
+2026-05-20 12:47:01,025 INFO scripts.api.wavespeed: wavespeed.submit_clip variant=bytedance/seedance-2.0/image-to-video duration=9s resolution=720p aspect=9:16 audio=True
+2026-05-20 12:47:01,063 WARNING scripts.steps.clips: [clip 2] reference-to-video falhou (Wavespeed submit_reference_clip failed (status=400); request_id=None; message=Bad request: Model not found.); fallback para image-to-video. extras=1 ignorados pra este clip.
+2026-05-20 12:47:01,067 WARNING scripts.steps.clips: [clip 3] reference-to-video falhou (Wavespeed submit_reference_clip failed (status=400); request_id=None; message=Bad request: Model not found.); fallback para image-to-video. extras=1 ignorados pra este clip.
+2026-05-20 12:47:01,068 INFO scripts.api.wavespeed: wavespeed.submit_clip variant=bytedance/seedance-2.0/image-to-video duration=9s resolution=720p aspect=9:16 audio=True
+2026-05-20 12:47:01,071 WARNING scripts.steps.clips: [clip 8] reference-to-video falhou (Wavespeed submit_reference_clip failed (status=400); request_id=None; message=Bad request: Model not found.); fallback para image-to-video. extras=1 ignorados pra este clip.
+2026-05-20 12:47:01,074 WARNING scripts.steps.clips: [clip 4] reference-to-video falhou (Wavespeed submit_reference_clip failed (status=400); request_id=None; message=Bad request: Model not found.); fallback para image-to-video. extras=1 ignorados pra este clip.
+2026-05-20 12:47:01,077 INFO scripts.api.wavespeed: wavespeed.submit_clip variant=bytedance/seedance-2.0/image-to-video duration=8s resolution=720p aspect=9:16 audio=True
+2026-05-20 12:47:01,079 WARNING scripts.steps.clips: [clip 5] reference-to-video falhou (Wavespeed submit_reference_clip failed (status=400); request_id=None; message=Bad request: Model not found.); fallback para image-to-video. extras=1 ignorados pra este clip.
+2026-05-20 12:47:01,082 INFO scripts.api.wavespeed: wavespeed.submit_clip variant=bytedance/seedance-2.0/image-to-video duration=8s resolution=720p aspect=9:16 audio=True
+2026-05-20 12:47:01,087 WARNING scripts.steps.clips: [clip 6] reference-to-video falhou (Wavespeed submit_reference_clip failed (status=400); request_id=None; message=Bad request: Model not found.); fallback para image-to-video. extras=1 ignorados pra este clip.
+2026-05-20 12:47:01,087 INFO scripts.api.wavespeed: wavespeed.submit_clip variant=bytedance/seedance-2.0/image-to-video duration=8s resolution=720p aspect=9:16 audio=True
+2026-05-20 12:47:01,094 INFO scripts.api.wavespeed: wavespeed.submit_clip variant=bytedance/seedance-2.0/image-to-video duration=8s resolution=720p aspect=9:16 audio=True
+2026-05-20 12:47:01,096 INFO scripts.api.wavespeed: wavespeed.submit_clip variant=bytedance/seedance-2.0/image-to-video duration=8s resolution=720p aspect=9:16 audio=True
+2026-05-20 12:47:01,099 WARNING scripts.steps.clips: [clip 7] reference-to-video falhou (Wavespeed submit_reference_clip failed (status=400); request_id=None; message=Bad request: Model not found.); fallback para image-to-video. extras=1 ignorados pra este clip.
+2026-05-20 12:47:01,103 INFO scripts.api.wavespeed: wavespeed.submit_clip variant=bytedance/seedance-2.0/image-to-video duration=8s resolution=720p aspect=9:16 audio=True
+2026-05-20 12:47:01,347 INFO scripts.api.wavespeed: wavespeed.submit_clip ok pred_id=cf671cff6a3c4a07a00704ab01921851
+2026-05-20 12:47:01,348 INFO scripts.steps.clips: clip 1 submitted: pred_id=cf671cff6a3c4a07a00704ab01921851 variant=bytedance/seedance-2.0/image-to-video
+2026-05-20 12:47:01,348 INFO scripts.api.wavespeed: wavespeed.poll pred_id=cf671cff6a3c4a07a00704ab01921851 timeout=900s interval=8.0s
+2026-05-20 12:47:01,389 INFO scripts.api.wavespeed: wavespeed.submit_clip ok pred_id=3ecad6413c464cba9fb7a265e03b051f
+2026-05-20 12:47:01,390 INFO scripts.steps.clips: clip 2 submitted: pred_id=3ecad6413c464cba9fb7a265e03b051f variant=bytedance/seedance-2.0/image-to-video
+2026-05-20 12:47:01,390 INFO scripts.api.wavespeed: wavespeed.poll pred_id=3ecad6413c464cba9fb7a265e03b051f timeout=900s interval=8.0s
+2026-05-20 12:47:01,394 INFO scripts.api.wavespeed: wavespeed.submit_clip ok pred_id=c0e733f2603545eb93b120a6fe36666c
+2026-05-20 12:47:01,395 INFO scripts.steps.clips: clip 3 submitted: pred_id=c0e733f2603545eb93b120a6fe36666c variant=bytedance/seedance-2.0/image-to-video
+2026-05-20 12:47:01,395 INFO scripts.api.wavespeed: wavespeed.poll pred_id=c0e733f2603545eb93b120a6fe36666c timeout=900s interval=8.0s
+2026-05-20 12:47:01,400 INFO scripts.api.wavespeed: wavespeed.submit_clip ok pred_id=0fdcd38d78ff47e8b5886a3d372d3713
+2026-05-20 12:47:01,401 INFO scripts.steps.clips: clip 6 submitted: pred_id=0fdcd38d78ff47e8b5886a3d372d3713 variant=bytedance/seedance-2.0/image-to-video
+2026-05-20 12:47:01,401 INFO scripts.api.wavespeed: wavespeed.poll pred_id=0fdcd38d78ff47e8b5886a3d372d3713 timeout=900s interval=8.0s
+2026-05-20 12:47:01,405 INFO scripts.api.wavespeed: wavespeed.submit_clip ok pred_id=7ac99a33c46e4add93a7bfcbe7cd0ffe
+2026-05-20 12:47:01,406 INFO scripts.steps.clips: clip 4 submitted: pred_id=7ac99a33c46e4add93a7bfcbe7cd0ffe variant=bytedance/seedance-2.0/image-to-video
+2026-05-20 12:47:01,406 INFO scripts.api.wavespeed: wavespeed.poll pred_id=7ac99a33c46e4add93a7bfcbe7cd0ffe timeout=900s interval=8.0s
+2026-05-20 12:47:01,420 INFO scripts.api.wavespeed: wavespeed.submit_clip ok pred_id=b2ff68698ffe48bebe671601bdca3e13
+2026-05-20 12:47:01,421 INFO scripts.steps.clips: clip 7 submitted: pred_id=b2ff68698ffe48bebe671601bdca3e13 variant=bytedance/seedance-2.0/image-to-video
+2026-05-20 12:47:01,421 INFO scripts.api.wavespeed: wavespeed.poll pred_id=b2ff68698ffe48bebe671601bdca3e13 timeout=900s interval=8.0s
+2026-05-20 12:47:01,454 INFO scripts.api.wavespeed: wavespeed.submit_clip ok pred_id=26b8d9398130418ca20950f0971216bc
+2026-05-20 12:47:01,455 INFO scripts.steps.clips: clip 5 submitted: pred_id=26b8d9398130418ca20950f0971216bc variant=bytedance/seedance-2.0/image-to-video
+2026-05-20 12:47:01,455 INFO scripts.api.wavespeed: wavespeed.poll pred_id=26b8d9398130418ca20950f0971216bc timeout=900s interval=8.0s
+2026-05-20 12:47:01,480 INFO scripts.api.wavespeed: wavespeed.submit_clip ok pred_id=19c8536a9c4a45b08d61439ec24b95c8
+2026-05-20 12:47:01,481 INFO scripts.steps.clips: clip 8 submitted: pred_id=19c8536a9c4a45b08d61439ec24b95c8 variant=bytedance/seedance-2.0/image-to-video
+2026-05-20 12:47:01,481 INFO scripts.api.wavespeed: wavespeed.poll pred_id=19c8536a9c4a45b08d61439ec24b95c8 timeout=900s interval=8.0s
+2026-05-20 12:51:10,551 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=c0e733f2603545eb93b120a6fe36666c outputs=1
+2026-05-20 12:51:10,551 INFO scripts.api.wavespeed: wavespeed.download_clip url=https://d2p7pg.cachecloud.net/output/3a8af005-2dc0-4b13-bd9f-1ab867e3968d.mp4 → /tmp/dona-rosa-real/clip_3.mp4
+2026-05-20 12:51:10,761 INFO scripts.api.wavespeed: wavespeed.download_clip ok size=3.79MB
+2026-05-20 12:51:11,620 INFO scripts.api.tmpup: tmpup upload ok: clip_3.mp4 → https://tmpup.douravita.com.br/d/81134426-0cc5-491b-8fc2-084c63d965d6/clip_3.mp4 (3971923 bytes, ttl=never)
+2026-05-20 12:51:11,620 INFO scripts.steps.clips: clip 3 completed: pred_id=c0e733f2603545eb93b120a6fe36666c local=/tmp/dona-rosa-real/clip_3.mp4 public=https://tmpup.douravita.com.br/d/81134426-0cc5-491b-8fc2-084c63d965d6/clip_3.mp4
+2026-05-20 12:51:11,632 INFO scripts.steps.clips: clip 9 WARN lint Seedance: long
+2026-05-20 12:51:11,632 INFO scripts.api.wavespeed: wavespeed.submit_reference_clip variant=bytedance/seedance-2.0/reference-to-video refs=1 duration=8s resolution=720p
+2026-05-20 12:51:11,914 WARNING scripts.steps.clips: [clip 9] reference-to-video falhou (Wavespeed submit_reference_clip failed (status=400); request_id=None; message=Bad request: Model not found.); fallback para image-to-video. extras=1 ignorados pra este clip.
+2026-05-20 12:51:11,921 INFO scripts.api.wavespeed: wavespeed.submit_clip variant=bytedance/seedance-2.0/image-to-video duration=8s resolution=720p aspect=9:16 audio=True
+2026-05-20 12:51:12,243 INFO scripts.api.wavespeed: wavespeed.submit_clip ok pred_id=5ee42056ceba4e61965e1339323776cd
+2026-05-20 12:51:12,244 INFO scripts.steps.clips: clip 9 submitted: pred_id=5ee42056ceba4e61965e1339323776cd variant=bytedance/seedance-2.0/image-to-video
+2026-05-20 12:51:12,244 INFO scripts.api.wavespeed: wavespeed.poll pred_id=5ee42056ceba4e61965e1339323776cd timeout=900s interval=8.0s
+2026-05-20 12:52:16,766 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=3ecad6413c464cba9fb7a265e03b051f outputs=1
+2026-05-20 12:52:16,767 INFO scripts.api.wavespeed: wavespeed.download_clip url=https://d2p7pg.cachecloud.net/output/2748be29-220f-4499-90d6-801b9cc4175a.mp4 → /tmp/dona-rosa-real/clip_2.mp4
+2026-05-20 12:52:16,949 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=7ac99a33c46e4add93a7bfcbe7cd0ffe outputs=1
+2026-05-20 12:52:16,950 INFO scripts.api.wavespeed: wavespeed.download_clip url=https://d2p7pg.cachecloud.net/output/b522c5e9-c1e0-4657-b96e-1588fedfd173.mp4 → /tmp/dona-rosa-real/clip_4.mp4
+2026-05-20 12:52:16,973 INFO scripts.api.wavespeed: wavespeed.download_clip ok size=4.43MB
+2026-05-20 12:52:17,351 INFO scripts.api.wavespeed: wavespeed.download_clip ok size=5.54MB
+2026-05-20 12:52:17,692 INFO scripts.api.tmpup: tmpup upload ok: clip_2.mp4 → https://tmpup.douravita.com.br/d/85c3655f-c5c5-45e7-b1ba-0285ba06bd44/clip_2.mp4 (4646790 bytes, ttl=never)
+2026-05-20 12:52:17,693 INFO scripts.steps.clips: clip 2 completed: pred_id=3ecad6413c464cba9fb7a265e03b051f local=/tmp/dona-rosa-real/clip_2.mp4 public=https://tmpup.douravita.com.br/d/85c3655f-c5c5-45e7-b1ba-0285ba06bd44/clip_2.mp4
+2026-05-20 12:52:17,705 INFO scripts.steps.clips: clip 10 WARN lint Seedance: long
+2026-05-20 12:52:17,705 INFO scripts.api.wavespeed: wavespeed.submit_clip variant=bytedance/seedance-2.0/image-to-video duration=8s resolution=720p aspect=9:16 audio=True
+2026-05-20 12:52:18,044 INFO scripts.api.wavespeed: wavespeed.submit_clip ok pred_id=9b44da85a1534975a4a373e3a4f44113
+2026-05-20 12:52:18,044 INFO scripts.steps.clips: clip 10 submitted: pred_id=9b44da85a1534975a4a373e3a4f44113 variant=bytedance/seedance-2.0/image-to-video
+2026-05-20 12:52:18,045 INFO scripts.api.wavespeed: wavespeed.poll pred_id=9b44da85a1534975a4a373e3a4f44113 timeout=900s interval=8.0s
+2026-05-20 12:52:18,056 INFO scripts.api.tmpup: tmpup upload ok: clip_4.mp4 → https://tmpup.douravita.com.br/d/d207a2de-8128-40fa-8d1e-7f5573a92663/clip_4.mp4 (5805036 bytes, ttl=never)
+2026-05-20 12:52:18,057 INFO scripts.steps.clips: clip 4 completed: pred_id=7ac99a33c46e4add93a7bfcbe7cd0ffe local=/tmp/dona-rosa-real/clip_4.mp4 public=https://tmpup.douravita.com.br/d/d207a2de-8128-40fa-8d1e-7f5573a92663/clip_4.mp4
+2026-05-20 12:52:18,066 INFO scripts.steps.clips: clip 11 WARN lint Seedance: long
+2026-05-20 12:52:18,066 INFO scripts.api.wavespeed: wavespeed.submit_clip variant=bytedance/seedance-2.0/image-to-video duration=8s resolution=720p aspect=9:16 audio=True
+2026-05-20 12:52:18,382 INFO scripts.api.wavespeed: wavespeed.submit_clip ok pred_id=05ca51f73a5d4948b5b1896f57ab272d
+2026-05-20 12:52:18,382 INFO scripts.steps.clips: clip 11 submitted: pred_id=05ca51f73a5d4948b5b1896f57ab272d variant=bytedance/seedance-2.0/image-to-video
+2026-05-20 12:52:18,382 INFO scripts.api.wavespeed: wavespeed.poll pred_id=05ca51f73a5d4948b5b1896f57ab272d timeout=900s interval=8.0s
+2026-05-20 12:52:33,537 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=19c8536a9c4a45b08d61439ec24b95c8 outputs=1
+2026-05-20 12:52:33,538 INFO scripts.api.wavespeed: wavespeed.download_clip url=https://d2p7pg.cachecloud.net/output/c8c6e284-49c5-4f6a-9353-d783f9b1644d.mp4 → /tmp/dona-rosa-real/clip_8.mp4
+2026-05-20 12:52:33,656 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=26b8d9398130418ca20950f0971216bc outputs=1
+2026-05-20 12:52:33,657 INFO scripts.api.wavespeed: wavespeed.download_clip url=https://d2p7pg.cachecloud.net/output/2ff760be-9cab-4076-9a12-2e4e7c64b26e.mp4 → /tmp/dona-rosa-real/clip_5.mp4
+2026-05-20 12:52:33,752 INFO scripts.api.wavespeed: wavespeed.download_clip ok size=4.18MB
+2026-05-20 12:52:34,285 INFO scripts.api.wavespeed: wavespeed.download_clip ok size=4.22MB
+2026-05-20 12:52:34,467 INFO scripts.api.tmpup: tmpup upload ok: clip_8.mp4 → https://tmpup.douravita.com.br/d/6c20fdfb-d7b1-4e68-82f2-24896432d405/clip_8.mp4 (4383203 bytes, ttl=never)
+2026-05-20 12:52:34,467 INFO scripts.steps.clips: clip 8 completed: pred_id=19c8536a9c4a45b08d61439ec24b95c8 local=/tmp/dona-rosa-real/clip_8.mp4 public=https://tmpup.douravita.com.br/d/6c20fdfb-d7b1-4e68-82f2-24896432d405/clip_8.mp4
+2026-05-20 12:52:34,477 INFO scripts.steps.clips: clip 12 WARN lint Seedance: long
+2026-05-20 12:52:34,477 INFO scripts.api.wavespeed: wavespeed.submit_clip variant=bytedance/seedance-2.0/image-to-video duration=8s resolution=720p aspect=9:16 audio=True
+2026-05-20 12:52:34,795 INFO scripts.api.wavespeed: wavespeed.submit_clip ok pred_id=11662f5553944f03bb6d45e6de40ae98
+2026-05-20 12:52:34,796 INFO scripts.steps.clips: clip 12 submitted: pred_id=11662f5553944f03bb6d45e6de40ae98 variant=bytedance/seedance-2.0/image-to-video
+2026-05-20 12:52:34,796 INFO scripts.api.wavespeed: wavespeed.poll pred_id=11662f5553944f03bb6d45e6de40ae98 timeout=900s interval=8.0s
+2026-05-20 12:52:34,991 INFO scripts.api.tmpup: tmpup upload ok: clip_5.mp4 → https://tmpup.douravita.com.br/d/ec8c9721-0a47-4391-8451-9ca13af85eaa/clip_5.mp4 (4426819 bytes, ttl=never)
+2026-05-20 12:52:34,991 INFO scripts.steps.clips: clip 5 completed: pred_id=26b8d9398130418ca20950f0971216bc local=/tmp/dona-rosa-real/clip_5.mp4 public=https://tmpup.douravita.com.br/d/ec8c9721-0a47-4391-8451-9ca13af85eaa/clip_5.mp4
+2026-05-20 12:52:35,002 INFO scripts.steps.clips: clip 13 WARN lint Seedance: long
+2026-05-20 12:52:35,002 INFO scripts.api.wavespeed: wavespeed.submit_clip variant=bytedance/seedance-2.0/image-to-video duration=8s resolution=720p aspect=9:16 audio=True
+2026-05-20 12:52:35,323 INFO scripts.api.wavespeed: wavespeed.submit_clip ok pred_id=4e9117e0306f4859a5d504cc9a3bee9b
+2026-05-20 12:52:35,324 INFO scripts.steps.clips: clip 13 submitted: pred_id=4e9117e0306f4859a5d504cc9a3bee9b variant=bytedance/seedance-2.0/image-to-video
+2026-05-20 12:52:35,324 INFO scripts.api.wavespeed: wavespeed.poll pred_id=4e9117e0306f4859a5d504cc9a3bee9b timeout=900s interval=8.0s
+2026-05-20 12:52:49,981 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=0fdcd38d78ff47e8b5886a3d372d3713 outputs=1
+2026-05-20 12:52:49,981 INFO scripts.api.wavespeed: wavespeed.download_clip url=https://d2p7pg.cachecloud.net/output/46239ab7-6b77-45fd-98b4-354e9f8830f3.mp4 → /tmp/dona-rosa-real/clip_6.mp4
+2026-05-20 12:52:50,383 INFO scripts.api.wavespeed: wavespeed.download_clip ok size=3.78MB
+2026-05-20 12:52:51,082 INFO scripts.api.tmpup: tmpup upload ok: clip_6.mp4 → https://tmpup.douravita.com.br/d/fb7a0ec1-afde-4c83-a1cf-143d1b418a34/clip_6.mp4 (3963472 bytes, ttl=never)
+2026-05-20 12:52:51,082 INFO scripts.steps.clips: clip 6 completed: pred_id=0fdcd38d78ff47e8b5886a3d372d3713 local=/tmp/dona-rosa-real/clip_6.mp4 public=https://tmpup.douravita.com.br/d/fb7a0ec1-afde-4c83-a1cf-143d1b418a34/clip_6.mp4
+2026-05-20 12:52:51,095 INFO scripts.steps.clips: clip 14 WARN lint Seedance: long
+2026-05-20 12:52:51,096 INFO scripts.api.wavespeed: wavespeed.submit_clip variant=bytedance/seedance-2.0/image-to-video duration=8s resolution=720p aspect=9:16 audio=True
+2026-05-20 12:52:51,412 INFO scripts.api.wavespeed: wavespeed.submit_clip ok pred_id=755cec36875c41a99c12b060c96c8a3c
+2026-05-20 12:52:51,412 INFO scripts.steps.clips: clip 14 submitted: pred_id=755cec36875c41a99c12b060c96c8a3c variant=bytedance/seedance-2.0/image-to-video
+2026-05-20 12:52:51,412 INFO scripts.api.wavespeed: wavespeed.poll pred_id=755cec36875c41a99c12b060c96c8a3c timeout=900s interval=8.0s
+2026-05-20 12:52:58,365 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=cf671cff6a3c4a07a00704ab01921851 outputs=1
+2026-05-20 12:52:58,365 INFO scripts.api.wavespeed: wavespeed.download_clip url=https://d2p7pg.cachecloud.net/output/1830e401-65f0-44ee-a213-45fbf1fe0ea0.mp4 → /tmp/dona-rosa-real/clip_1.mp4
+2026-05-20 12:52:58,575 INFO scripts.api.wavespeed: wavespeed.download_clip ok size=5.59MB
+2026-05-20 12:52:58,578 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=b2ff68698ffe48bebe671601bdca3e13 outputs=1
+2026-05-20 12:52:58,579 INFO scripts.api.wavespeed: wavespeed.download_clip url=https://d2p7pg.cachecloud.net/output/5cf2094b-ff10-4298-a2ed-a59b36e729bd.mp4 → /tmp/dona-rosa-real/clip_7.mp4
+2026-05-20 12:52:58,812 INFO scripts.api.wavespeed: wavespeed.download_clip ok size=4.62MB
+2026-05-20 12:52:59,303 INFO scripts.api.tmpup: tmpup upload ok: clip_1.mp4 → https://tmpup.douravita.com.br/d/518b70ca-a934-491e-b49c-46c5d88a1a24/clip_1.mp4 (5857968 bytes, ttl=never)
+2026-05-20 12:52:59,303 INFO scripts.steps.clips: clip 1 completed: pred_id=cf671cff6a3c4a07a00704ab01921851 local=/tmp/dona-rosa-real/clip_1.mp4 public=https://tmpup.douravita.com.br/d/518b70ca-a934-491e-b49c-46c5d88a1a24/clip_1.mp4
+2026-05-20 12:52:59,314 INFO scripts.steps.clips: clip 15 WARN lint Seedance: long
+2026-05-20 12:52:59,315 INFO scripts.api.wavespeed: wavespeed.submit_clip variant=bytedance/seedance-2.0/image-to-video duration=8s resolution=720p aspect=9:16 audio=True
+2026-05-20 12:52:59,522 INFO scripts.api.tmpup: tmpup upload ok: clip_7.mp4 → https://tmpup.douravita.com.br/d/436adf50-dd2c-4fd2-8f06-4991af8179a8/clip_7.mp4 (4839245 bytes, ttl=never)
+2026-05-20 12:52:59,522 INFO scripts.steps.clips: clip 7 completed: pred_id=b2ff68698ffe48bebe671601bdca3e13 local=/tmp/dona-rosa-real/clip_7.mp4 public=https://tmpup.douravita.com.br/d/436adf50-dd2c-4fd2-8f06-4991af8179a8/clip_7.mp4
+2026-05-20 12:52:59,531 INFO scripts.steps.clips: clip 16 WARN lint Seedance: long
+2026-05-20 12:52:59,532 INFO scripts.api.wavespeed: wavespeed.submit_clip variant=bytedance/seedance-2.0/image-to-video duration=8s resolution=720p aspect=9:16 audio=True
+2026-05-20 12:52:59,637 INFO scripts.api.wavespeed: wavespeed.submit_clip ok pred_id=cc676a7a67114aabb629ea68c571644f
+2026-05-20 12:52:59,637 INFO scripts.steps.clips: clip 15 submitted: pred_id=cc676a7a67114aabb629ea68c571644f variant=bytedance/seedance-2.0/image-to-video
+2026-05-20 12:52:59,637 INFO scripts.api.wavespeed: wavespeed.poll pred_id=cc676a7a67114aabb629ea68c571644f timeout=900s interval=8.0s
+2026-05-20 12:52:59,842 INFO scripts.api.wavespeed: wavespeed.submit_clip ok pred_id=3f287267877841949d05ac41e5222f06
+2026-05-20 12:52:59,843 INFO scripts.steps.clips: clip 16 submitted: pred_id=3f287267877841949d05ac41e5222f06 variant=bytedance/seedance-2.0/image-to-video
+2026-05-20 12:52:59,843 INFO scripts.api.wavespeed: wavespeed.poll pred_id=3f287267877841949d05ac41e5222f06 timeout=900s interval=8.0s
+2026-05-20 12:56:11,529 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=5ee42056ceba4e61965e1339323776cd outputs=1
+2026-05-20 12:56:11,530 INFO scripts.api.wavespeed: wavespeed.download_clip url=https://d2p7pg.cachecloud.net/output/0c24203c-7e2f-477c-91d3-955e00e0eba7.mp4 → /tmp/dona-rosa-real/clip_9.mp4
+2026-05-20 12:56:12,027 INFO scripts.api.wavespeed: wavespeed.download_clip ok size=3.80MB
+2026-05-20 12:56:12,821 INFO scripts.api.tmpup: tmpup upload ok: clip_9.mp4 → https://tmpup.douravita.com.br/d/3cd27291-2ec8-48de-b9fe-21f10ff08ccd/clip_9.mp4 (3987460 bytes, ttl=never)
+2026-05-20 12:56:12,821 INFO scripts.steps.clips: clip 9 completed: pred_id=5ee42056ceba4e61965e1339323776cd local=/tmp/dona-rosa-real/clip_9.mp4 public=https://tmpup.douravita.com.br/d/3cd27291-2ec8-48de-b9fe-21f10ff08ccd/clip_9.mp4
+2026-05-20 12:56:12,835 INFO scripts.steps.clips: clip 17 WARN lint Seedance: long
+2026-05-20 12:56:12,835 INFO scripts.api.wavespeed: wavespeed.submit_clip variant=bytedance/seedance-2.0/image-to-video duration=8s resolution=720p aspect=9:16 audio=True
+2026-05-20 12:56:13,158 INFO scripts.api.wavespeed: wavespeed.submit_clip ok pred_id=1322fc0d6be34079b71906a21ffbe33f
+2026-05-20 12:56:13,159 INFO scripts.steps.clips: clip 17 submitted: pred_id=1322fc0d6be34079b71906a21ffbe33f variant=bytedance/seedance-2.0/image-to-video
+2026-05-20 12:56:13,159 INFO scripts.api.wavespeed: wavespeed.poll pred_id=1322fc0d6be34079b71906a21ffbe33f timeout=900s interval=8.0s
+2026-05-20 12:56:44,443 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=4e9117e0306f4859a5d504cc9a3bee9b outputs=1
+2026-05-20 12:56:44,443 INFO scripts.api.wavespeed: wavespeed.download_clip url=https://d2p7pg.cachecloud.net/output/c840fd77-61e7-409b-abbb-b06f0238d5a7.mp4 → /tmp/dona-rosa-real/clip_13.mp4
+2026-05-20 12:56:44,707 INFO scripts.api.wavespeed: wavespeed.download_clip ok size=4.94MB
+2026-05-20 12:56:45,508 INFO scripts.api.tmpup: tmpup upload ok: clip_13.mp4 → https://tmpup.douravita.com.br/d/eeb9d14c-e864-4394-be36-a8a895098067/clip_13.mp4 (5181301 bytes, ttl=never)
+2026-05-20 12:56:45,508 INFO scripts.steps.clips: clip 13 completed: pred_id=4e9117e0306f4859a5d504cc9a3bee9b local=/tmp/dona-rosa-real/clip_13.mp4 public=https://tmpup.douravita.com.br/d/eeb9d14c-e864-4394-be36-a8a895098067/clip_13.mp4
+2026-05-20 12:56:45,523 INFO scripts.steps.clips: clip 18 WARN lint Seedance: long
+2026-05-20 12:56:45,523 INFO scripts.api.wavespeed: wavespeed.submit_clip variant=bytedance/seedance-2.0/image-to-video duration=8s resolution=720p aspect=9:16 audio=True
+2026-05-20 12:56:45,834 INFO scripts.api.wavespeed: wavespeed.submit_clip ok pred_id=209c36868f724949bff8b4a7fd3452cf
+2026-05-20 12:56:45,834 INFO scripts.steps.clips: clip 18 submitted: pred_id=209c36868f724949bff8b4a7fd3452cf variant=bytedance/seedance-2.0/image-to-video
+2026-05-20 12:56:45,834 INFO scripts.api.wavespeed: wavespeed.poll pred_id=209c36868f724949bff8b4a7fd3452cf timeout=900s interval=8.0s
+2026-05-20 12:57:25,394 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=11662f5553944f03bb6d45e6de40ae98 outputs=1
+2026-05-20 12:57:25,395 INFO scripts.api.wavespeed: wavespeed.download_clip url=https://d2p7pg.cachecloud.net/output/b920e7fa-d53b-4419-811c-bb63e4e18808.mp4 → /tmp/dona-rosa-real/clip_12.mp4
+2026-05-20 12:57:25,648 INFO scripts.api.wavespeed: wavespeed.download_clip ok size=3.79MB
+2026-05-20 12:57:25,827 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=3f287267877841949d05ac41e5222f06 outputs=1
+2026-05-20 12:57:25,828 INFO scripts.api.wavespeed: wavespeed.download_clip url=https://d2p7pg.cachecloud.net/output/2a1f7c19-3ec8-44ba-b337-c0f30a9d1280.mp4 → /tmp/dona-rosa-real/clip_16.mp4
+2026-05-20 12:57:26,009 INFO scripts.api.wavespeed: wavespeed.download_clip ok size=6.11MB
+2026-05-20 12:57:26,370 INFO scripts.api.tmpup: tmpup upload ok: clip_12.mp4 → https://tmpup.douravita.com.br/d/acfe9e3b-97c2-440b-b8e2-9d65eba8edb2/clip_12.mp4 (3974970 bytes, ttl=never)
+2026-05-20 12:57:26,371 INFO scripts.steps.clips: clip 12 completed: pred_id=11662f5553944f03bb6d45e6de40ae98 local=/tmp/dona-rosa-real/clip_12.mp4 public=https://tmpup.douravita.com.br/d/acfe9e3b-97c2-440b-b8e2-9d65eba8edb2/clip_12.mp4
+2026-05-20 12:57:26,784 INFO scripts.api.tmpup: tmpup upload ok: clip_16.mp4 → https://tmpup.douravita.com.br/d/46bfc98b-866b-4025-b7ee-a0656c06195c/clip_16.mp4 (6402165 bytes, ttl=never)
+2026-05-20 12:57:26,784 INFO scripts.steps.clips: clip 16 completed: pred_id=3f287267877841949d05ac41e5222f06 local=/tmp/dona-rosa-real/clip_16.mp4 public=https://tmpup.douravita.com.br/d/46bfc98b-866b-4025-b7ee-a0656c06195c/clip_16.mp4
+2026-05-20 12:58:06,996 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=755cec36875c41a99c12b060c96c8a3c outputs=1
+2026-05-20 12:58:06,996 INFO scripts.api.wavespeed: wavespeed.download_clip url=https://d2p7pg.cachecloud.net/output/6601871f-602f-47be-9962-010548c8058e.mp4 → /tmp/dona-rosa-real/clip_14.mp4
+2026-05-20 12:58:07,415 INFO scripts.api.wavespeed: wavespeed.download_clip ok size=4.72MB
+2026-05-20 12:58:08,129 INFO scripts.api.tmpup: tmpup upload ok: clip_14.mp4 → https://tmpup.douravita.com.br/d/120b3419-f214-4d8a-aa5d-d8196bd8e2a7/clip_14.mp4 (4952897 bytes, ttl=never)
+2026-05-20 12:58:08,129 INFO scripts.steps.clips: clip 14 completed: pred_id=755cec36875c41a99c12b060c96c8a3c local=/tmp/dona-rosa-real/clip_14.mp4 public=https://tmpup.douravita.com.br/d/120b3419-f214-4d8a-aa5d-d8196bd8e2a7/clip_14.mp4
+2026-05-20 12:58:23,429 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=9b44da85a1534975a4a373e3a4f44113 outputs=1
+2026-05-20 12:58:23,429 INFO scripts.api.wavespeed: wavespeed.download_clip url=https://d2p7pg.cachecloud.net/output/099eef46-c6ee-40b2-93ee-de10ed00ded6.mp4 → /tmp/dona-rosa-real/clip_10.mp4
+2026-05-20 12:58:23,628 INFO scripts.api.wavespeed: wavespeed.download_clip ok size=4.98MB
+2026-05-20 12:58:24,328 INFO scripts.api.tmpup: tmpup upload ok: clip_10.mp4 → https://tmpup.douravita.com.br/d/44b9b00e-866d-4d8c-af2e-395959bbf7f9/clip_10.mp4 (5223592 bytes, ttl=never)
+2026-05-20 12:58:24,329 INFO scripts.steps.clips: clip 10 completed: pred_id=9b44da85a1534975a4a373e3a4f44113 local=/tmp/dona-rosa-real/clip_10.mp4 public=https://tmpup.douravita.com.br/d/44b9b00e-866d-4d8c-af2e-395959bbf7f9/clip_10.mp4
+2026-05-20 12:58:40,043 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=cc676a7a67114aabb629ea68c571644f outputs=1
+2026-05-20 12:58:40,044 INFO scripts.api.wavespeed: wavespeed.download_clip url=https://d2p7pg.cachecloud.net/output/674dd8c1-6e9e-4079-b00a-2ae8d99003d3.mp4 → /tmp/dona-rosa-real/clip_15.mp4
+2026-05-20 12:58:40,343 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=05ca51f73a5d4948b5b1896f57ab272d outputs=1
+2026-05-20 12:58:40,343 INFO scripts.api.wavespeed: wavespeed.download_clip url=https://d2p7pg.cachecloud.net/output/02d4fdb2-cc4a-4f11-9797-ea667f8ec85f.mp4 → /tmp/dona-rosa-real/clip_11.mp4
+2026-05-20 12:58:40,538 INFO scripts.api.wavespeed: wavespeed.download_clip ok size=5.48MB
+2026-05-20 12:58:40,562 INFO scripts.api.wavespeed: wavespeed.download_clip ok size=3.85MB
+2026-05-20 12:58:41,258 INFO scripts.api.tmpup: tmpup upload ok: clip_15.mp4 → https://tmpup.douravita.com.br/d/d258eb76-6d86-4b1b-9cdf-1c3e88cb30ee/clip_15.mp4 (5745250 bytes, ttl=never)
+2026-05-20 12:58:41,259 INFO scripts.steps.clips: clip 15 completed: pred_id=cc676a7a67114aabb629ea68c571644f local=/tmp/dona-rosa-real/clip_15.mp4 public=https://tmpup.douravita.com.br/d/d258eb76-6d86-4b1b-9cdf-1c3e88cb30ee/clip_15.mp4
+2026-05-20 12:58:41,261 INFO scripts.api.tmpup: tmpup upload ok: clip_11.mp4 → https://tmpup.douravita.com.br/d/ff088d28-2d30-4c76-9146-e717255c867e/clip_11.mp4 (4041180 bytes, ttl=never)
+2026-05-20 12:58:41,261 INFO scripts.steps.clips: clip 11 completed: pred_id=05ca51f73a5d4948b5b1896f57ab272d local=/tmp/dona-rosa-real/clip_11.mp4 public=https://tmpup.douravita.com.br/d/ff088d28-2d30-4c76-9146-e717255c867e/clip_11.mp4
+2026-05-20 13:00:55,461 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=1322fc0d6be34079b71906a21ffbe33f outputs=1
+2026-05-20 13:00:55,462 INFO scripts.api.wavespeed: wavespeed.download_clip url=https://d2p7pg.cachecloud.net/output/5db28636-9936-40de-8f62-b0f5730f3826.mp4 → /tmp/dona-rosa-real/clip_17.mp4
+2026-05-20 13:00:55,699 INFO scripts.api.wavespeed: wavespeed.download_clip ok size=3.61MB
+2026-05-20 13:00:56,411 INFO scripts.api.tmpup: tmpup upload ok: clip_17.mp4 → https://tmpup.douravita.com.br/d/1547abef-0122-48dc-bdb8-e55f07791d78/clip_17.mp4 (3783123 bytes, ttl=never)
+2026-05-20 13:00:56,412 INFO scripts.steps.clips: clip 17 completed: pred_id=1322fc0d6be34079b71906a21ffbe33f local=/tmp/dona-rosa-real/clip_17.mp4 public=https://tmpup.douravita.com.br/d/1547abef-0122-48dc-bdb8-e55f07791d78/clip_17.mp4
+2026-05-20 13:02:34,559 INFO scripts.api.wavespeed: wavespeed.poll completed pred_id=209c36868f724949bff8b4a7fd3452cf outputs=1
+2026-05-20 13:02:34,559 INFO scripts.api.wavespeed: wavespeed.download_clip url=https://d2p7pg.cachecloud.net/output/7e1a4ac6-593b-4f36-ae62-10aa49f139df.mp4 → /tmp/dona-rosa-real/clip_18.mp4
+2026-05-20 13:02:34,748 INFO scripts.api.wavespeed: wavespeed.download_clip ok size=3.89MB
+2026-05-20 13:02:35,589 INFO scripts.api.tmpup: tmpup upload ok: clip_18.mp4 → https://tmpup.douravita.com.br/d/b45ce93b-e029-4a87-8ba5-4fd4ff4252fc/clip_18.mp4 (4074306 bytes, ttl=never)
+2026-05-20 13:02:35,590 INFO scripts.steps.clips: clip 18 completed: pred_id=209c36868f724949bff8b4a7fd3452cf local=/tmp/dona-rosa-real/clip_18.mp4 public=https://tmpup.douravita.com.br/d/b45ce93b-e029-4a87-8ba5-4fd4ff4252fc/clip_18.mp4
+2026-05-20 13:02:35,663 INFO scripts.steps.clips:         Todos os 18 clips prontos ✓
+2026-05-20 13:02:35,671 INFO ugc.skill: [ 8/9 ] Baixando + verificando clips
+2026-05-20 13:02:35,750 INFO scripts.steps.montage: verify_clip ok: clip_1 = 9.1s, 5.6MB
+2026-05-20 13:02:35,821 INFO scripts.steps.montage: verify_clip ok: clip_2 = 9.1s, 4.4MB
+2026-05-20 13:02:35,899 INFO scripts.steps.montage: verify_clip ok: clip_3 = 8.1s, 3.8MB
+2026-05-20 13:02:35,971 INFO scripts.steps.montage: verify_clip ok: clip_4 = 8.1s, 5.5MB
+2026-05-20 13:02:36,049 INFO scripts.steps.montage: verify_clip ok: clip_5 = 8.1s, 4.2MB
+2026-05-20 13:02:36,121 INFO scripts.steps.montage: verify_clip ok: clip_6 = 8.1s, 3.8MB
+2026-05-20 13:02:36,198 INFO scripts.steps.montage: verify_clip ok: clip_7 = 8.1s, 4.6MB
+2026-05-20 13:02:36,271 INFO scripts.steps.montage: verify_clip ok: clip_8 = 8.1s, 4.2MB
+2026-05-20 13:02:36,344 INFO scripts.steps.montage: verify_clip ok: clip_9 = 8.1s, 3.8MB
+2026-05-20 13:02:36,417 INFO scripts.steps.montage: verify_clip ok: clip_10 = 8.1s, 5.0MB
+2026-05-20 13:02:36,492 INFO scripts.steps.montage: verify_clip ok: clip_11 = 8.1s, 3.9MB
+2026-05-20 13:02:36,560 INFO scripts.steps.montage: verify_clip ok: clip_12 = 8.1s, 3.8MB
+2026-05-20 13:02:36,632 INFO scripts.steps.montage: verify_clip ok: clip_13 = 8.1s, 4.9MB
+2026-05-20 13:02:36,705 INFO scripts.steps.montage: verify_clip ok: clip_14 = 8.1s, 4.7MB
+2026-05-20 13:02:36,779 INFO scripts.steps.montage: verify_clip ok: clip_15 = 8.1s, 5.5MB
+2026-05-20 13:02:36,854 INFO scripts.steps.montage: verify_clip ok: clip_16 = 8.1s, 6.1MB
+2026-05-20 13:02:36,927 INFO scripts.steps.montage: verify_clip ok: clip_17 = 8.1s, 3.6MB
+2026-05-20 13:02:37,001 INFO scripts.steps.montage: verify_clip ok: clip_18 = 8.1s, 3.9MB
+2026-05-20 13:02:37,007 INFO scripts.steps.montage: run_download: 18 clips verificados
+2026-05-20 13:02:37,014 INFO ugc.skill: [ 9/9 ] Concatenando clips com ffmpeg
+2026-05-20 13:02:38,336 INFO scripts.steps.montage: concat_clips: 18 clips, uniform=True, force_reencode=False, mode=copy
+2026-05-20 13:02:38,962 INFO scripts.steps.montage: run_montage: concat mode=copy, elapsed=0.5s, duration=147.3s, size=80.9MB
+2026-05-20 13:03:37,437 INFO scripts.steps.montage: run_montage: fade-out aplicado (0.50s); duration=147.3s, size=93.3MB
+2026-05-20 13:03:37,449 INFO ugc.skill: [ 9/9 ] Gerando legendas (SRT)
+2026-05-20 13:03:39,203 INFO scripts.steps.montage: run_srt: whisper indisponivel — usando SRT estimado
+2026-05-20 13:03:39,209 INFO scripts.steps.montage: run_srt: /tmp/dona-rosa-real/subs.srt gerado (2162 bytes, engine=estimated)
+2026-05-20 13:03:39,213 INFO ugc.skill: Pipeline concluido. Final: /tmp/dona-rosa-real/final.mp4 + /tmp/dona-rosa-real/subs.srt
+
+Custo total acumulado: $35.736
+[ 4/9 ] Gerando monólogo segmentado (18 chunks)...
+        258 palavras total (18 chunks, validados)
