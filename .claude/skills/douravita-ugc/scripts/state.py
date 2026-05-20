@@ -100,6 +100,12 @@ class PipelineState:
             "character_prompt": None,
             "visual_prompts": None,
             "retry_log": [],
+            # Decisão 14 — multi-ref pool global (deduped por path em product step)
+            # Schema: {name: {local_path, public_url, uploaded_at}}
+            "extra_refs": {},
+            # Warnings não-fatais (ex: multiref_fallback no clip K).
+            # Schema do item: {phase, item_id, code, message, ts}
+            "warnings": [],
         }
         instance = cls(Path(path), state)
         instance.save()
@@ -296,13 +302,24 @@ class PipelineState:
         public_url: str,
         cost_usd: Decimal,
         arc_role: str,
+        *,
+        local_slug: str | None = None,
+        extra_ref_names: list[str] | None = None,
+        is_transition_board: bool = False,
     ) -> None:
-        """Registra board #idx (1-based). Preserva retry_count acumulado."""
+        """Registra board #idx (1-based). Preserva retry_count acumulado.
+
+        Campos opcionais v2 additive:
+          - local_slug: identificador do local (de briefing.locais[]) — None se legacy.
+          - extra_ref_names: lista de nomes em state.extra_refs usados como refs
+            adicionais no gpt-image-2/edit. Default [].
+          - is_transition_board: True se board é último do local A antes de B.
+        """
         cost_str = str(_dec(cost_usd))
         key = str(idx)
         prev = self.state["boards"].get(key, {})
         retry_count = int(prev.get("retry_count", 0))
-        self.state["boards"][key] = {
+        entry: dict[str, Any] = {
             "gen_id": gen_id,
             "provider": provider,
             "local_path": local_path,
@@ -312,6 +329,13 @@ class PipelineState:
             "arc_role": arc_role,
             "retry_count": retry_count,
         }
+        if local_slug is not None:
+            entry["local_slug"] = local_slug
+        if extra_ref_names:
+            entry["extra_ref_names"] = list(extra_ref_names)
+        if is_transition_board:
+            entry["is_transition_board"] = True
+        self.state["boards"][key] = entry
         self._accumulate_cost(cost_usd)
         self.save()
 
@@ -323,13 +347,20 @@ class PipelineState:
         local_path: str,
         public_url: str | None,
         cost_usd: Decimal,
+        *,
+        endpoint_used: str | None = None,
     ) -> None:
-        """Registra clip i2v #idx (1-based). public_url pode ser None (só local)."""
+        """Registra clip i2v #idx (1-based). public_url pode ser None (só local).
+
+        Campo opcional v2: endpoint_used identifica qual chamada Seedance produziu
+        este clip (ex: "image-to-video", "reference-to-video",
+        "image-to-video (fallback)"). None se legacy.
+        """
         cost_str = str(_dec(cost_usd))
         key = str(idx)
         prev = self.state["clips"].get(key, {})
         retry_count = int(prev.get("retry_count", 0))
-        self.state["clips"][key] = {
+        entry: dict[str, Any] = {
             "gen_id": gen_id,
             "provider": provider,
             "local_path": local_path,
@@ -338,7 +369,66 @@ class PipelineState:
             "created_at": _now_iso(),
             "retry_count": retry_count,
         }
+        if endpoint_used is not None:
+            entry["endpoint_used"] = endpoint_used
+        self.state["clips"][key] = entry
         self._accumulate_cost(cost_usd)
+        self.save()
+
+    # ------------------------------------------------------------------
+    # v2 additive helpers — extra_refs pool + warnings
+    # ------------------------------------------------------------------
+
+    def set_extra_ref(self, name: str, local_path: str, public_url: str) -> None:
+        """Registra ref extra (multi-ref pool). Idempotente — dedup por name."""
+        self.state.setdefault("extra_refs", {})[name] = {
+            "local_path": local_path,
+            "public_url": public_url,
+            "uploaded_at": _now_iso(),
+        }
+        self.save()
+
+    def get_extra_ref_url(self, name: str) -> str | None:
+        """URL catbox do extra ref, ou None se não foi uploaded."""
+        entry = self.state.get("extra_refs", {}).get(name)
+        if not entry:
+            return None
+        return entry.get("public_url")
+
+    def get_extra_refs_for_board(
+        self, briefing: dict[str, Any], board_idx: int
+    ) -> list[str]:
+        """URLs dos extra refs para board K, na ordem declarada no briefing.
+
+        Lê `briefing.boards_overrides[K].extra_refs[*].name` e mapeia via
+        state.extra_refs. Retorna [] se nenhum override ou pool vazio.
+        """
+        overrides = briefing.get("boards_overrides") or {}
+        ov = overrides.get(board_idx) or overrides.get(str(board_idx))
+        if not isinstance(ov, dict):
+            return []
+        extras = ov.get("extra_refs") or []
+        urls: list[str] = []
+        for ref in extras:
+            if not isinstance(ref, dict):
+                continue
+            name = ref.get("name")
+            url = self.get_extra_ref_url(name) if name else None
+            if url:
+                urls.append(url)
+        return urls
+
+    def log_warning(
+        self, phase: str, item_id: Any, code: str, message: str
+    ) -> None:
+        """Loga warning não-fatal em state.warnings[]. Persiste em disco."""
+        self.state.setdefault("warnings", []).append({
+            "phase": phase,
+            "item_id": item_id,
+            "code": code,
+            "message": message,
+            "ts": _now_iso(),
+        })
         self.save()
 
     def log_nsfw(
