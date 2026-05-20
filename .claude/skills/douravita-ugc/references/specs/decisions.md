@@ -854,3 +854,167 @@ estas decisões (separar do PR principal):
 ---
 
 *Decisions doc — fechando 11 gaps/conflicts da migração Higgsfield → Luma+Wavespeed. Versão 1.0 — 2026-05-18.*
+
+---
+
+## Decisão 12 — Multi-local com ranges disjuntos (additive 2026-05-20)
+
+### Contexto
+
+Vídeos longos (146s+) precisam atravessar mais de um ambiente (ex: chácara externa → cozinha rústica). Schema v1 tem `local` (objeto único) — não suporta isso.
+
+### Decisão
+
+Adicionar campo **opcional** `locais[]` ao briefing. Cada local declara `slug`, `tipo`, `paleta`, `ancoras_visuais` (3-5), `hora_do_dia`, **e** `boards: [K, K+1, ...]` — a lista de boards (1-indexed) que pertencem a esse local.
+
+**Regras (validadas em `briefing.py::_validate_locais_optional`):**
+
+- Lista não-vazia.
+- Cada `boards[]` é subconjunto de `[1..N]` onde N = `n_clips_for(duration_s)` (= 1 se ≤15s; senão `floor(duration_s/15)` + 1 se remainder).
+- **União exata + disjunta**: união de todos os `boards[]` cobre `[1..N]` sem repetição.
+- `slug` é kebab-case.
+
+Quando `locais[]` ausente → fallback legacy (campo `local` single — comportamento idêntico v1).
+
+### Helpers públicos (briefing.py)
+
+- `n_clips_for(duration_s) -> int` — calcula N a partir da duração.
+- `local_for_board(briefing, K) -> dict` — retorna o local que contém K (ou legacy single).
+- `is_transition_board(briefing, K) -> bool` — True se K é último do local A E K+1 está em B != A.
+- `next_local_for_board(briefing, K) -> dict | None` — local de K+1 ou None.
+
+### Propagação no pipeline
+
+- Etapa 4 (monologue): `_inject_local_slugs_if_multilocal` mutação in-place adiciona `chunk[i]["local_slug"]`.
+- Etapa 5 (boards): `state.set_board(..., local_slug, extra_ref_names, is_transition_board)` enriquece o entry.
+- State JSON tem campo `local_slug` por board/chunk apenas quando `locais[]` foi declarado (omitido em legacy).
+
+### ABORT codes
+
+- `[ABORT 0.12]` — schema de `locais[]` inválido (lista, campos, slug, ancoras).
+- `[ABORT 0.13]` — cobertura (overlap, incompleta, board fora de [1..N]).
+
+---
+
+## Decisão 13 — `clip_mode` enum oficial + tracking_shot (additive 2026-05-20)
+
+### Contexto
+
+V1 só aceitava `clip_mode: "cadenced"` (hard cuts foi droppado na v3.1 — virou continuous v3.2). Para vídeos com plano-sequência (camera viajando com personagem entre ambientes), o template de 2 slots fixos não funciona bem.
+
+### Decisão
+
+`camera_strategy.clip_mode` aceita 3 valores (validados em `_validate_v2_optional_fields`):
+
+| Valor | Comportamento | Status |
+|---|---|---|
+| `cadenced` | Template continuous v3.2 atual (2 slots, transição POV sutil mid-clip) | **Default v1 legacy** |
+| `continuous` | **Alias de `cadenced`** — mesmo template, nome moderno | Novo (additive) |
+| `tracking_shot` | Camera override: ambos slots = "smooth handheld tracking shot, camera follows subject through space, single continuous take" | Novo (additive) |
+
+Helper público `resolve_clip_mode(briefing) -> str` normaliza:
+
+- `continuous` → `cadenced` (alias)
+- Demais valores passam direto (`cadenced`, `tracking_shot`).
+
+### Implementação atual
+
+`_build_clip_template_vars` (clips.py) sobrescreve `slot1_camera_motion` + `slot2_camera_motion` com a string tracking quando `resolve_clip_mode(briefing) == "tracking_shot"`. Não há template fork — mesmo `clips.md`, só placeholders diferentes.
+
+### Trade-off
+
+Tracking_shot não foi testado em REAL — lip-sync sob camera movement agressivo é incógnita. Smoke MOCK valida apenas o caminho do prompt. Ian deve smoke real específico antes de produção.
+
+### ABORT codes
+
+- `[ABORT 0.4]` — `clip_mode` fora de `{cadenced, continuous, tracking_shot}`.
+
+---
+
+## Decisão 14 — Multi-ref Seedance ladder + fallback (additive 2026-05-20)
+
+### Contexto
+
+Vídeo de produto que envolve propriedade adicional (ex: leitão na mão da senhora antes da cozinha) precisa de continuidade visual do prop entre boards e clips. v1 passa só `[character_url, product_url]` pro `gpt-image-2/edit` e só `image=board_url` pro Seedance i2v — sem mecanismo pra refs extras.
+
+### Decisão
+
+#### Schema (briefing.yaml)
+
+Adicionar campo **opcional** `boards_overrides{K}` (dict K → override). Cada override pode ter `extra_refs[]`:
+
+```yaml
+boards_overrides:
+  4:
+    extra_refs:
+      - path: "./assets/leitao-cru.jpg"
+        role: "object"           # ∈ {object, style, environment}
+        name: "leitao"            # slug — identifica no pool global
+```
+
+**Regras (validadas em `_validate_boards_overrides_optional`):**
+
+- Dict K → override; K em `[1..N]`.
+- `extra_refs[]` cap **2** (gpt-image-2/edit total cap 4 = char + product + 2 extras).
+- Cada item: `path` (resolvido absoluto no `load_briefing`), `role` (enum 3 valores), `name` (slug).
+
+#### Propagação
+
+- Etapa 2 (product): `_upload_extra_refs` itera todos os `extra_refs` únicos (deduped por name), sobe pra catbox, persiste em `state.extra_refs[name]`.
+- Etapa 5 (boards): `build_board_image_refs(state, K)` anexa `state.get_extra_refs_for_board(briefing, K)` no fim da lista de refs do `gpt-image-2/edit`. Cap total 4.
+- Etapa 7 (clips): `_submit_clip_dispatch` decide endpoint baseado em `state.get_extra_refs_for_board(briefing, K)`:
+  - Vazio → `submit_clip` (i2v) — endpoint_used = `"image-to-video"`.
+  - Não-vazio → `submit_reference_clip` (multi-ref) — endpoint_used = `"reference-to-video"`.
+
+#### Endpoint reference-to-video (otimista, NÃO validado em REAL)
+
+`POST https://api.wavespeed.ai/api/v3/bytedance/seedance-2.0/reference-to-video`
+
+Payload flat:
+```json
+{
+  "prompt": "...",
+  "image": "<first_frame_url>",
+  "reference_images": ["<r1>", "<r2>"],
+  "duration": 15, "aspect_ratio": "9:16", "resolution": "720p",
+  "generate_audio": true
+}
+```
+
+#### Fallback automático
+
+Se `submit_reference_clip` levanta `APIError` (4xx persistente), `_submit_clip_dispatch` automaticamente:
+
+1. Loga `state.log_warning("clips", K, "multiref_fallback", <reason>)`.
+2. Chama `submit_clip` (i2v single-ref) ignorando extras.
+3. Retorna `endpoint_used = "image-to-video (fallback)"`.
+
+Pipeline NÃO aborta — completa com refs extras descartadas naquele clip. Smoke do Ian valida se endpoint existe e ajusta payload se necessário.
+
+### ABORT codes
+
+- `[ABORT 0.15]` — schema de `boards_overrides` inválido (dict, key range, lista, cap).
+- `[ABORT 0.16]` — `extra_ref` item inválido (path/role/name).
+
+---
+
+## Patches a decisões existentes
+
+### Patch Decisão 3 (glossário)
+
+Adicionar ao glossário canônico:
+
+| Termo | Definição canônica | Status |
+|---|---|---|
+| **Local** | 1 entrada em `briefing.locais[]` com `slug` + ambiente + boards atribuídos. Quando `locais[]` ausente, usa `briefing.local` (single) — slug=`"default"`. | **ATIVO** v2 additive |
+| **Extra Ref** | 1 imagem adicional declarada em `briefing.boards_overrides[K].extra_refs[]`. Sobe pra catbox uma vez (deduped por name) e é referenciada em board (gpt-image-2/edit ref 3+) e clip (reference-to-video). | **ATIVO** v2 additive |
+
+Atualizar regra: "**1 Board = 1 PNG 9:16 = 1 Clip Seedance**" → "**1 Board = 1 PNG 9:16; 1 Clip Seedance pode consumir 1-3 refs (board + 0-2 extras)**".
+
+### Patch Decisão 6 (catbox)
+
+Adicionar ao fluxo de upload: além de `character`, `product`, `boards[K]`, `clips[K]`, também sobem pra catbox os `extra_refs` (deduped por `name`). Persistem em `state.extra_refs[name].public_url` durante a Etapa 2.
+
+---
+
+*Decisions 12-14 adicionadas 2026-05-20 (modo additive — pos brainstorm). Spec: docs/superpowers/specs/2026-05-20-ugc-pipeline-v2-multiref-continuous-multilocal-design.md.*

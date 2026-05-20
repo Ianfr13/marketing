@@ -435,6 +435,23 @@ def _build_clip_template_vars(
 
     ambient_audio = monologue_chunk.get("ambient_audio") or _derive_ambient_audio(briefing)
 
+    # Decisão 13 — tracking_shot mode overrides camera motion pra plano-sequência.
+    # Mesma estrutura de 2 slots no template; camera_motion vira tracking
+    # contínuo em ambos os slots (sem transição POV mid-clip).
+    s1_motion = camera_table.get_camera_motion(slot1["pov"])
+    s2_motion = camera_table.get_camera_motion(slot2["pov"])
+    try:
+        from ..briefing import resolve_clip_mode  # local import (evita ciclo)
+    except ImportError:
+        from scripts.briefing import resolve_clip_mode  # type: ignore[no-redef]
+    if briefing and resolve_clip_mode(briefing) == "tracking_shot":
+        tracking_motion = (
+            "smooth handheld tracking shot, camera follows subject through space, "
+            "single continuous take, no cut transitions"
+        )
+        s1_motion = tracking_motion
+        s2_motion = tracking_motion
+
     return {
         "dialogue_pt_br_full": str(monologue_chunk.get("dialogue_pt_br") or ""),
         "dialogue_cut1": str(monologue_chunk.get("dialogue_cut1") or ""),
@@ -445,8 +462,8 @@ def _build_clip_template_vars(
         "slot2_pov": slot2["pov"],
         "slot1_distance": slot1["distance"],
         "slot2_distance": slot2["distance"],
-        "slot1_camera_motion": camera_table.get_camera_motion(slot1["pov"]),
-        "slot2_camera_motion": camera_table.get_camera_motion(slot2["pov"]),
+        "slot1_camera_motion": s1_motion,
+        "slot2_camera_motion": s2_motion,
         "slot1_action": slot1["action"],
         "slot2_action": slot2["action"],
         "slot1_hand_allocation": slot1["hand_allocation"],
