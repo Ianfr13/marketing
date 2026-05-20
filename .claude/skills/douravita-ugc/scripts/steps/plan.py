@@ -12,6 +12,7 @@ import json
 import logging
 
 from scripts.api.llm import LLMError, call_llm
+from scripts.lint.judge import judge_phase
 from scripts.lint.plan_lint import validate_plan
 
 logger = logging.getLogger(__name__)
@@ -139,8 +140,21 @@ def generate_plan(briefing: dict) -> dict:
         assert isinstance(plan, dict)
         passed, violations = validate_plan(plan, briefing)
         if passed:
-            logger.info("plan ok (attempt %d) — n_clips=%d", attempt, plan["n_clips"])
-            return plan
+            # Layer 2 — LLM judge
+            try:
+                jr = judge_phase("plan", briefing, plan)
+            except Exception as exc:
+                logger.warning("judge call failed; aceitando Layer 1 pass: %s", exc)
+                return plan
+            if jr.approved:
+                logger.info("plan ok (attempt %d) — judge score=%d", attempt, jr.score)
+                return plan
+            logger.warning(
+                "plan attempt %d: Layer 1 passed mas judge rejected (score=%d): %s",
+                attempt, jr.score, jr.rationale,
+            )
+            prior_violations = jr.violations + [f"[judge] {jr.rationale}"]
+            continue  # próximo attempt
 
         logger.warning(
             "plan attempt %d failed validate_plan: %d violations",

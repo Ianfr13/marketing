@@ -11,6 +11,7 @@ import logging
 
 from scripts.api.llm import LLMError, call_llm
 from scripts.lint.character_lint import validate_character_prompt
+from scripts.lint.judge import judge_phase
 
 logger = logging.getLogger(__name__)
 
@@ -86,8 +87,21 @@ def generate_character_prompt(briefing: dict) -> str:
         prompt_text = out["character_prompt"]
         passed, violations = validate_character_prompt(prompt_text)
         if passed:
-            logger.info("character_prompt ok (attempt %d)", attempt)
-            return prompt_text
+            # Layer 2 — LLM judge
+            try:
+                jr = judge_phase("character", briefing, {"character_prompt": prompt_text})
+            except Exception as exc:
+                logger.warning("judge call failed; aceitando Layer 1 pass: %s", exc)
+                return prompt_text
+            if jr.approved:
+                logger.info("character_prompt ok (attempt %d) — judge score=%d", attempt, jr.score)
+                return prompt_text
+            logger.warning(
+                "character_prompt attempt %d: Layer 1 passed mas judge rejected (score=%d): %s",
+                attempt, jr.score, jr.rationale,
+            )
+            prior_violations = jr.violations + [f"[judge] {jr.rationale}"]
+            continue  # próximo attempt
 
         logger.warning(
             "character_prompt attempt %d failed: %d violations",

@@ -9,6 +9,7 @@ import json
 import logging
 
 from scripts.api.llm import LLMError, call_llm
+from scripts.lint.judge import judge_phase
 from scripts.lint.visual_lint import (
     validate_board_prompts,
     validate_clip_prompts,
@@ -146,11 +147,24 @@ def generate_visual_prompts(
         c_passed, c_violations = validate_clip_prompts(clips, plan)
 
         if b_passed and c_passed:
-            logger.info(
-                "visual_prompts ok (attempt %d) — %d boards / %d clips",
-                attempt, len(boards), len(clips),
+            # Layer 2 — LLM judge
+            try:
+                jr = judge_phase("visual", briefing, out)
+            except Exception as exc:
+                logger.warning("judge call failed; aceitando Layer 1 pass: %s", exc)
+                return out
+            if jr.approved:
+                logger.info(
+                    "visual_prompts ok (attempt %d) — %d boards / %d clips — judge score=%d",
+                    attempt, len(boards), len(clips), jr.score,
+                )
+                return out
+            logger.warning(
+                "visual_prompts attempt %d: Layer 1 passed mas judge rejected (score=%d): %s",
+                attempt, jr.score, jr.rationale,
             )
-            return out
+            prior_violations = jr.violations + [f"[judge] {jr.rationale}"]
+            continue  # próximo attempt
 
         prior_violations = b_violations + c_violations
         logger.warning(
