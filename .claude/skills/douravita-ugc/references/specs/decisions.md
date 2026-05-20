@@ -1049,15 +1049,18 @@ Se `xfade_duration_s > 0` mas `_detect_xfade_support()` retorna False (sistema c
 - Cai pra fast-path (`-c copy`) ou reencode canônico.
 - Pipeline completa, só sem o crossfade.
 
-### Override do binário ffmpeg
+### Resolução do binário ffmpeg (zero setup)
 
-Sistemas com ffmpeg antigo (Ubuntu 20.04 = 4.2.7) podem apontar pra static build moderno:
+`montage.py::_resolve_ffmpeg_bin()` resolve preguiçoso na primeira chamada e cacheia o resultado por process. Ordem:
 
-```bash
-export FFMPEG_BIN=/tmp/ffmpeg-7.0.2-amd64-static/ffmpeg
-```
+1. **`FFMPEG_BIN` env** — override explícito (opt-in, raramente necessário).
+2. **Cache local** — `~/.cache/douravita-ugc/ffmpeg-static/ffmpeg-*-amd64-static/ffmpeg`. Reusa download anterior.
+3. **`ffmpeg` do PATH** — se já é ≥ 4.3 (suporta xfade).
+4. **Lazy download** — baixa <https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz> (~80MB) pra cache local, extrai, valida xfade support. Demora ~30s na primeira run; idempotente nas subsequentes.
 
-Static binary: <https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz> (~80MB, sem deps). `montage.py::FFMPEG_BIN` lê do env, default `"ffmpeg"`.
+Resultado: usuário rodando em qualquer Ubuntu 20.04+ (que só tem ffmpeg 4.2) pega o xfade default sem precisar fazer nada além de `python3 scripts/skill.py ...`. Sistemas com ffmpeg moderno no PATH (Ubuntu 22.04+) usam o do PATH direto sem download.
+
+Se download falhar (sem rede, mirror down), pipeline degrada graciosamente pro concat raw (warning + continue).
 
 ### Validação REAL
 

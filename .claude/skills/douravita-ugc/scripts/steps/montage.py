@@ -67,10 +67,18 @@ CONCAT_DURATION_TOLERANCE_S = 1.0
 # 4.3+ pro filtro xfade; se indisponível, cai silenciosamente pro fast/reencode.
 XFADE_DEFAULT_S = float(os.environ.get("XFADE_DURATION_S", "0.3"))
 
-# Binário ffmpeg — override via env FFMPEG_BIN pra apontar pra static build
-# moderno (ex: /tmp/ffmpeg-7.0.2-amd64-static/ffmpeg) quando sistema só tem
-# ffmpeg 4.2 sem xfade.
-FFMPEG_BIN = os.environ.get("FFMPEG_BIN", "ffmpeg")
+# Binário ffmpeg — resolve preguiçoso via _resolve_ffmpeg_bin().
+# Ordem de preferência:
+#   1. env FFMPEG_BIN (override explícito).
+#   2. ~/.cache/douravita-ugc/ffmpeg-static/ffmpeg-*-amd64-static/ffmpeg (cache).
+#   3. `ffmpeg` do PATH — se tiver xfade (≥ 4.3), usa.
+#   4. Download lazy do static build johnvansickle 7.0+ pra (2).
+# Cache global resolved só após primeira chamada.
+_FFMPEG_BIN_CACHE: str | None = None
+_FFMPEG_STATIC_CACHE_DIR = Path.home() / ".cache" / "douravita-ugc" / "ffmpeg-static"
+_FFMPEG_STATIC_URL = (
+    "https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz"
+)
 
 
 # ---------------------------------------------------------------------------
@@ -295,7 +303,7 @@ def _build_concat_list(clip_paths: list[Path], dest: Path) -> None:
 
 def _fast_path_cmd(concat_list: Path, output_path: Path) -> list[str]:
     return [
-        FFMPEG_BIN, "-y",
+        _resolve_ffmpeg_bin(), "-y",
         "-f", "concat", "-safe", "0",
         "-fflags", "+genpts",
         "-i", str(concat_list),
@@ -307,19 +315,138 @@ def _fast_path_cmd(concat_list: Path, output_path: Path) -> list[str]:
 _xfade_support_cache: bool | None = None
 
 
+def _ffmpeg_has_xfade(bin_path: str) -> bool:
+    """Roda `<bin> -filters` e verifica se 'xfade' aparece. False em qualquer erro."""
+    try:
+        proc = subprocess.run(
+            [bin_path, "-hide_banner", "-filters"],
+            capture_output=True, text=True, timeout=10, check=False,
+        )
+        return " xfade " in proc.stdout
+    except (FileNotFoundError, subprocess.TimeoutExpired, OSError):
+        return False
+
+
+def _find_cached_static_ffmpeg() -> str | None:
+    """Procura ffmpeg static já extraído em _FFMPEG_STATIC_CACHE_DIR."""
+    if not _FFMPEG_STATIC_CACHE_DIR.is_dir():
+        return None
+    # johnvansickle extrai pra ffmpeg-<version>-amd64-static/ffmpeg
+    for child in _FFMPEG_STATIC_CACHE_DIR.iterdir():
+        candidate = child / "ffmpeg"
+        if candidate.is_file() and os.access(candidate, os.X_OK):
+            return str(candidate)
+    return None
+
+
+def _download_static_ffmpeg() -> str:
+    """Baixa + extrai static ffmpeg 7.0+ pra cache local. Idempotente.
+
+    Returns:
+        Path absoluto do binário extraído (com xfade support garantido).
+
+    Raises:
+        MontageError: se download falhar e nenhum ffmpeg moderno estiver disponível.
+    """
+    _FFMPEG_STATIC_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    tar_path = _FFMPEG_STATIC_CACHE_DIR / "ffmpeg-release.tar.xz"
+
+    logger.info(
+        "[montage] baixando ffmpeg static (%s) — primeira run, ~80MB",
+        _FFMPEG_STATIC_URL,
+    )
+    try:
+        # curl é mais resiliente que urllib pra arquivos grandes em CI
+        proc = subprocess.run(
+            ["curl", "-fsSL", "--retry", "3", "-o", str(tar_path), _FFMPEG_STATIC_URL],
+            capture_output=True, text=True, timeout=300, check=False,
+        )
+        if proc.returncode != 0:
+            raise MontageError(
+                f"_download_static_ffmpeg curl falhou (rc={proc.returncode}): "
+                f"{proc.stderr.strip()[-300:]}"
+            )
+        proc = subprocess.run(
+            ["tar", "xf", str(tar_path), "-C", str(_FFMPEG_STATIC_CACHE_DIR)],
+            capture_output=True, text=True, timeout=120, check=False,
+        )
+        if proc.returncode != 0:
+            raise MontageError(f"_download_static_ffmpeg tar falhou: {proc.stderr}")
+    finally:
+        try:
+            tar_path.unlink()
+        except OSError:
+            pass
+
+    bin_path = _find_cached_static_ffmpeg()
+    if bin_path is None:
+        raise MontageError(
+            f"_download_static_ffmpeg: extração ok mas binário não encontrado em "
+            f"{_FFMPEG_STATIC_CACHE_DIR}"
+        )
+    if not _ffmpeg_has_xfade(bin_path):
+        raise MontageError(
+            f"_download_static_ffmpeg: {bin_path} extraído mas não tem xfade — "
+            f"mirror diferente do esperado?"
+        )
+    logger.info("[montage] ffmpeg static instalado: %s", bin_path)
+    return bin_path
+
+
+def _resolve_ffmpeg_bin() -> str:
+    """Resolve qual ffmpeg usar. Cached por process.
+
+    Ordem (Decisão 15 — zero setup pro usuário):
+      1. env FFMPEG_BIN (override explícito).
+      2. Cache local em ~/.cache/douravita-ugc/ffmpeg-static/.
+      3. `ffmpeg` do PATH se suporta xfade (sistema moderno).
+      4. Download lazy do static 7.0+ pra cache (sem xfade no PATH).
+
+    Sempre retorna um caminho — se download falhar, retorna `ffmpeg` do PATH
+    como último recurso (caller cai pro fallback raw sem xfade).
+    """
+    global _FFMPEG_BIN_CACHE
+    if _FFMPEG_BIN_CACHE is not None:
+        return _FFMPEG_BIN_CACHE
+
+    # 1. Override explícito
+    env_bin = os.environ.get("FFMPEG_BIN")
+    if env_bin:
+        _FFMPEG_BIN_CACHE = env_bin
+        return env_bin
+
+    # 2. Cache local de static download anterior
+    cached = _find_cached_static_ffmpeg()
+    if cached and _ffmpeg_has_xfade(cached):
+        _FFMPEG_BIN_CACHE = cached
+        return cached
+
+    # 3. PATH ffmpeg se já moderno (ffmpeg ≥ 4.3)
+    if _ffmpeg_has_xfade("ffmpeg"):
+        _FFMPEG_BIN_CACHE = "ffmpeg"
+        return "ffmpeg"
+
+    # 4. Lazy download static
+    try:
+        downloaded = _download_static_ffmpeg()
+        _FFMPEG_BIN_CACHE = downloaded
+        return downloaded
+    except MontageError as exc:
+        logger.warning(
+            "[montage] download static ffmpeg falhou (%s) — usando 'ffmpeg' do PATH "
+            "sem xfade. Pipeline completa com concat raw.",
+            exc,
+        )
+        _FFMPEG_BIN_CACHE = "ffmpeg"
+        return "ffmpeg"
+
+
 def _detect_xfade_support() -> bool:
-    """Detect if FFMPEG_BIN suporta o filtro xfade (4.3+). Cached por process."""
+    """Detect if resolved ffmpeg suporta xfade (4.3+). Cached por process."""
     global _xfade_support_cache
     if _xfade_support_cache is not None:
         return _xfade_support_cache
-    try:
-        proc = subprocess.run(
-            [FFMPEG_BIN, "-hide_banner", "-filters"],
-            capture_output=True, text=True, timeout=10, check=False,
-        )
-        _xfade_support_cache = " xfade " in proc.stdout
-    except (FileNotFoundError, subprocess.TimeoutExpired, OSError):
-        _xfade_support_cache = False
+    _xfade_support_cache = _ffmpeg_has_xfade(_resolve_ffmpeg_bin())
     return _xfade_support_cache
 
 
@@ -374,7 +501,7 @@ def _xfade_cmd(
         prev_total = prev_total + durations[i] - xfade_d
 
     cmd = [
-        FFMPEG_BIN, "-y",
+        _resolve_ffmpeg_bin(), "-y",
         *inputs,
         "-filter_complex", ";".join(filters),
         "-map", "[vout]",
@@ -400,7 +527,7 @@ def _reencode_cmd(concat_list: Path, output_path: Path) -> list[str]:
         f"pad={CANONICAL_RESOLUTION.replace('x', ':')}:(ow-iw)/2:(oh-ih)/2:black"
     )
     return [
-        FFMPEG_BIN, "-y",
+        _resolve_ffmpeg_bin(), "-y",
         "-f", "concat", "-safe", "0",
         "-fflags", "+genpts",
         "-i", str(concat_list),
@@ -457,10 +584,10 @@ def concat_clips(
     use_xfade = xfade_duration_s > 0 and len(paths) >= 2 and _detect_xfade_support()
     if xfade_duration_s > 0 and not use_xfade and len(paths) >= 2:
         logger.warning(
-            "concat_clips: xfade_duration_s=%.2f mas FFMPEG_BIN=%s não suporta "
+            "concat_clips: xfade_duration_s=%.2f mas ffmpeg=%s não suporta "
             "filtro xfade (ffmpeg < 4.3 ou indisponível). Caindo pra concat raw. "
             "Setar FFMPEG_BIN pra binário moderno (ex: static 7.0).",
-            xfade_duration_s, FFMPEG_BIN,
+            xfade_duration_s, _resolve_ffmpeg_bin(),
         )
 
     use_copy = uniform and not force_reencode and not use_xfade
@@ -569,7 +696,7 @@ def extract_audio_for_srt(video_path: str | Path) -> Path:
     audio_path = tmpdir / f"{video_path.stem}.wav"
 
     cmd = [
-        FFMPEG_BIN, "-y",
+        _resolve_ffmpeg_bin(), "-y",
         "-i", str(video_path),
         "-vn",
         "-acodec", "pcm_s16le",
@@ -850,7 +977,7 @@ def _apply_fadeout(input_path: Path, output_path: Path, fade_s: float, duration_
     vf = f"fade=t=out:st={start:.3f}:d={fade_s:.3f}"
     af = f"afade=t=out:st={start:.3f}:d={fade_s:.3f}"
     cmd = [
-        FFMPEG_BIN, "-y",
+        _resolve_ffmpeg_bin(), "-y",
         "-i", str(input_path),
         "-vf", vf,
         "-af", af,
