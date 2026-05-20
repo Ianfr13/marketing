@@ -174,13 +174,14 @@ def calculate_pipeline(duration: int) -> tuple[int, list[str]]:
 _STEP_ORDER: tuple[str, ...] = (
     "briefing",       # após etapa 0 (load_briefing → state.set_briefing)
     "upload",         # após etapa 2 (steps.product)
-    "character",      # após etapa 3 (steps.character)
+    "plan",           # dynamic path: após Call 1 PLAN (UGC_DYNAMIC_PROMPTS=true)
+    "character",      # após etapa 3 (steps.character / run_dynamic)
     "monologue",      # após etapa 4 (steps.monologue)
     "band_coverage",  # após etapa 5 (camera_table.validate_band_coverage)
-    "boards",         # após etapa 5 (steps.boards)
-    "clips",          # após etapa 6 (steps.clips)
-    "download",       # após etapa 7 (steps.montage.run_download)
-    "montage",        # após etapa 8 (steps.montage.run_montage)
+    "boards",         # após etapa 5/6 (steps.boards / run_dynamic)
+    "clips",          # após etapa 6/7 (steps.clips / run_dynamic)
+    "download",       # após etapa 7/8 (steps.montage.run_download)
+    "montage",        # após etapa 8/9 (steps.montage.run_montage)
     "srt",            # após etapa 9 (steps.montage.run_srt)
 )
 
@@ -387,15 +388,52 @@ def run_pipeline(
     # ─────────────────────────────────────────────────────────────
     # ETAPA 3: Personagem (Luma ou foto fornecida)
     # ─────────────────────────────────────────────────────────────
-    if _should_run(state, "character"):
-        logger.info("[ 3/9 ] Gerando personagem")
-        character.run(
-            state,
-            person_path=person_path,
-            output_dir=output_dir,
-        )
+    if cfg.ugc_dynamic_prompts:
+        # ── NEW PATH: LLM-as-orchestrator (UGC_DYNAMIC_PROMPTS=true) ──────
+        # Call 1 — PLAN
+        if _should_run(state, "character"):
+            if __package__ in (None, ""):
+                from scripts.steps.plan import generate_plan  # type: ignore[no-redef]
+                from scripts.steps.character_prompt import generate_character_prompt  # type: ignore[no-redef]
+                from scripts.steps.visual_prompts import generate_visual_prompts  # type: ignore[no-redef]
+            else:
+                from .steps.plan import generate_plan  # type: ignore[no-redef]
+                from .steps.character_prompt import generate_character_prompt  # type: ignore[no-redef]
+                from .steps.visual_prompts import generate_visual_prompts  # type: ignore[no-redef]
+
+            logger.info("[ D1 ] UGC_DYNAMIC_PROMPTS=true — Call 1: PLAN")
+            plan = generate_plan(briefing)
+            state.set_plan(plan)
+            state.mark_step("plan")
+            logger.info("[ D1 ] PLAN ok — n_clips=%d", plan["n_clips"])
+
+            # Call 2 — CHARACTER PROMPT
+            logger.info("[ D2 ] Call 2: CHARACTER PROMPT")
+            char_prompt = generate_character_prompt(briefing)
+            state.set_character_prompt(char_prompt)
+            logger.info("[ D2 ] CHARACTER PROMPT ok (%d chars)", len(char_prompt))
+
+            # Etapa 3: personagem via prompt dinâmico (ou bypass se foto fornecida).
+            logger.info("[ 3/9 ] Gerando personagem (dynamic prompt)")
+            if person_path is not None:
+                # Foto fornecida: bypass de geração, igual ao legacy.
+                character.run(state, person_path=person_path, output_dir=output_dir)
+            else:
+                character.run_dynamic(state, cfg, character_prompt=char_prompt, output_dir=output_dir)
+        else:
+            logger.info("[ 3/9 ] Personagem ja registrada -- pulando (dynamic path)")
+
     else:
-        logger.info("[ 3/9 ] Personagem ja registrada -- pulando")
+        # ── LEGACY PATH (UGC_DYNAMIC_PROMPTS=false) ───────────────────────
+        if _should_run(state, "character"):
+            logger.info("[ 3/9 ] Gerando personagem")
+            character.run(
+                state,
+                person_path=person_path,
+                output_dir=output_dir,
+            )
+        else:
+            logger.info("[ 3/9 ] Personagem ja registrada -- pulando")
 
     if only_character:
         logger.info("--only-character: parando apos etapa 3.")
@@ -451,41 +489,107 @@ def run_pipeline(
         logger.info("[ 5/9 ] Band coverage ja validado -- pulando")
 
     # ─────────────────────────────────────────────────────────────
-    # ETAPA 6: Boards (Luma uni-1-max com refs)
+    # ETAPA 6: Boards
     # ─────────────────────────────────────────────────────────────
-    if _should_run(state, "boards"):
-        logger.info("[ 6/9 ] Gerando %d boards", n_boards)
-        boards.run(
-            state,
-            n_boards=n_boards,
-            arc_roles=arc_roles,
-            monologue_chunks=monologue_chunks,
-            output_dir=output_dir,
-        )
-        state.mark_step("boards")
-        progress_emit(state_path, "boards", "ok", n=len(state.state.get("boards", {})))
-    else:
-        logger.info("[ 6/9 ] Boards ja gerados -- pulando")
+    if cfg.ugc_dynamic_prompts:
+        # ── NEW PATH: boards/clips a partir dos visual_prompts da Call 3 ──
+        if _should_run(state, "boards"):
+            # Call 3 — VISUAL PROMPTS (precisa de character_url + product_url).
+            if __package__ in (None, ""):
+                from scripts.steps.visual_prompts import generate_visual_prompts  # type: ignore[no-redef]
+            else:
+                from .steps.visual_prompts import generate_visual_prompts  # type: ignore[no-redef]
 
-    if only_boards:
-        logger.info("--only-boards: parando apos etapa 6.")
-        return 0
+            # Recupera plan do state (persistido na etapa D1).
+            _plan = state.state.get("plan")
+            if _plan is None:
+                # Fallback: state foi carregado de um resume parcial sem plan —
+                # re-gera. Raro mas possível se etapa 3 rodou mas state foi
+                # corrompido.
+                logger.warning("[ D3 ] plan ausente no state — re-gerando Call 1")
+                if __package__ in (None, ""):
+                    from scripts.steps.plan import generate_plan  # type: ignore[no-redef]
+                else:
+                    from .steps.plan import generate_plan  # type: ignore[no-redef]
+                _plan = generate_plan(briefing)
+                state.set_plan(_plan)
 
-    # ─────────────────────────────────────────────────────────────
-    # ETAPA 7: Clips (Wavespeed Seedance 2.0 i2v)
-    # ─────────────────────────────────────────────────────────────
-    if _should_run(state, "clips"):
-        logger.info("[ 7/9 ] Gerando %d clips", n_boards)
-        clips.run(
-            state,
-            n_clips=n_boards,
-            monologue_chunks=monologue_chunks,
-            output_dir=output_dir,
-        )
-        state.mark_step("clips")
-        progress_emit(state_path, "clips", "ok", n=len(state.state.get("clips", {})))
+            character_url = state.get_character_url() or ""
+            product_url = state.get_product_url() or ""
+
+            logger.info("[ D3 ] Call 3: VISUAL PROMPTS")
+            visual = generate_visual_prompts(
+                briefing, _plan,
+                character_url=character_url,
+                product_url=product_url,
+            )
+            state.set_visual_prompts(visual)
+            logger.info(
+                "[ D3 ] VISUAL PROMPTS ok — boards=%d clips=%d",
+                len(visual.get("boards", [])),
+                len(visual.get("clips", [])),
+            )
+
+            logger.info("[ 6/9 ] [DYNAMIC] Gerando %d boards", len(visual.get("boards", [])))
+            boards.run_dynamic(state, cfg, visual["boards"], output_dir=output_dir)
+            progress_emit(state_path, "boards", "ok", n=len(state.state.get("boards", {})))
+        else:
+            logger.info("[ 6/9 ] Boards ja gerados -- pulando (dynamic path)")
+
+        if only_boards:
+            logger.info("--only-boards: parando apos etapa 6.")
+            return 0
+
+        # ─────────────────────────────────────────────────────────────
+        # ETAPA 7: Clips (dynamic)
+        # ─────────────────────────────────────────────────────────────
+        if _should_run(state, "clips"):
+            # Recupera visual_prompts do state.
+            _visual = state.state.get("visual_prompts") or {}
+            _clip_dicts = _visual.get("clips") or []
+            if not _clip_dicts:
+                raise RuntimeError(
+                    "UGC_DYNAMIC_PROMPTS=true mas visual_prompts.clips está vazio no state — "
+                    "etapa boards deve ter persistido o visual antes desta etapa."
+                )
+            logger.info("[ 7/9 ] [DYNAMIC] Gerando %d clips", len(_clip_dicts))
+            clips.run_dynamic(state, cfg, _clip_dicts, output_dir=output_dir)
+            progress_emit(state_path, "clips", "ok", n=len(state.state.get("clips", {})))
+        else:
+            logger.info("[ 7/9 ] Clips ja gerados -- pulando (dynamic path)")
+
     else:
-        logger.info("[ 7/9 ] Clips ja gerados -- pulando")
+        # ── LEGACY PATH ────────────────────────────────────────────
+        if _should_run(state, "boards"):
+            logger.info("[ 6/9 ] Gerando %d boards", n_boards)
+            boards.run(
+                state,
+                n_boards=n_boards,
+                arc_roles=arc_roles,
+                monologue_chunks=monologue_chunks,
+                output_dir=output_dir,
+            )
+            state.mark_step("boards")
+            progress_emit(state_path, "boards", "ok", n=len(state.state.get("boards", {})))
+        else:
+            logger.info("[ 6/9 ] Boards ja gerados -- pulando")
+
+        if only_boards:
+            logger.info("--only-boards: parando apos etapa 6.")
+            return 0
+
+        if _should_run(state, "clips"):
+            logger.info("[ 7/9 ] Gerando %d clips", n_boards)
+            clips.run(
+                state,
+                n_clips=n_boards,
+                monologue_chunks=monologue_chunks,
+                output_dir=output_dir,
+            )
+            state.mark_step("clips")
+            progress_emit(state_path, "clips", "ok", n=len(state.state.get("clips", {})))
+        else:
+            logger.info("[ 7/9 ] Clips ja gerados -- pulando")
 
     # ─────────────────────────────────────────────────────────────
     # ETAPA 8: Download (verificação + persistência local final)
