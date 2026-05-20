@@ -1,0 +1,52 @@
+{
+  "n_clips": 2,
+  "rationale": "Vídeo de 16s com HOOK+SETUP + APPLY+CLOSER para persona masculina contando volta a jogar bola.",
+  "chunks": [
+    {
+      "board_id": 1,
+      "arc_role": "HOOK+SETUP",
+      "dialogue_pt_br": "Olha rapaz, eu tinha desistido de jogar bola por cansar logo no primeiro tempo mesmo.",
+      "tone": "confiding",
+      "estimated_seconds": 7.0,
+      "visual_action": "sitting on living room sofa with a soccer ball at his feet, slightly tired posture",
+      "ambient_audio": "quiet room tone, distant city sounds through window",
+      "slot1": {
+        "pov": "SELFIE",
+        "distance": "TIGHT_CLOSE_UP",
+        "action": "leaning toward the lens with brow furrowed",
+        "hand_allocation": "right hand holding phone, left resting on knee",
+        "emotional_beat": "confiding"
+      },
+      "slot2": {
+        "pov": "SELFIE",
+        "distance": "MEDIUM_WIDE",
+        "action": "pulling back to show the ball at feet, body relaxed",
+        "hand_allocation": "right hand holding phone, left gesturing toward ball",
+        "emotional_beat": "confiding"
+      }
+    },
+    {
+      "board_id": 2,
+      "arc_role": "APPLY+CLOSER",
+      "dialogue_pt_br": "Hoje subo a escada do prédio direto e jogo a tarde toda com os meus netos.",
+      "tone": "quietly confident",
+      "estimated_seconds": 7.5,
+      "visual_action": "holding the Creatina Douravita jar at chest level, warm open smile",
+      "ambient_audio": "quiet room tone, distant city sounds through window",
+      "slot1": {
+        "pov": "SELFIE",
+        "distance": "MEDIUM_WIDE",
+        "action": "pulling back to show the ball at feet, body relaxed",
+        "hand_allocation": "right hand holding phone, left gesturing toward ball",
+        "emotional_beat": "confiding"
+      },
+      "slot2": {
+        "pov": "SELFIE",
+        "distance": "THREE_QUARTER",
+        "action": "extending the Creatina pote toward the lens",
+        "hand_allocation": "right hand holding phone, left extending product",
+        "emotional_beat": "quietly confident"
+      }
+    }
+  ]
+}
