@@ -2,9 +2,30 @@
 
 **Data:** 2026-05-20
 **Autor:** Brainstorming session com Ian
-**Status:** Design aprovado (pendente review final)
+**Status:** Design aprovado — REVISED para modo additive
 **Origem:** Pedido de vídeo de 146s da dona Rosa cortando leitão na chácara + cozinha.
 **Skill afetada:** `.claude/skills/douravita-ugc/`
+
+---
+
+## REVISION 2026-05-20 — Modo additive (opção α)
+
+Descoberta pós-brainstorm: o codebase **já implementa `briefing_version: 2` em modo additive** (campos opcionais `cenas_chave`, `voz_notes`, `seedance_model`, etc — ver `briefing.py::_validate_v2_optional_fields` e `tests/test_briefing_v2.py`). Ian aprovou manter spec **additive** ao invés de breaking.
+
+**Deltas ao spec original:**
+
+| Item | Original (breaking) | REVISED (additive) |
+|---|---|---|
+| `briefing_version` | bump pra 3 / breaking em v1 | **fica em 2**; v1 continua aceito (sem locais[]) |
+| `locais[]` | obrigatório | **opcional**; se ausente, fallback pra `local` (single). Se presente, valida cobertura disjunta. |
+| `clip_mode` enum | `{continuous, tracking_shot}` (cadenced morto) | `{cadenced, continuous, tracking_shot}` — **`continuous` é alias de `cadenced`** (mesmo template v3.2 atual). `tracking_shot` é novo. |
+| `boards_overrides` | opcional já | igual — opcional |
+| Migration script | `migrate_v1_to_v2.py` obrigatório | **dropado** — não é mais necessário |
+| ABORT 0.17 (v1 detected) | abort | **removido** — v1 segue rodando |
+| `local_slug` em chunks/boards/state | sempre populado | populado apenas se `locais[]` presente; senão omitido (legacy path) |
+| State backwards-compat | quebra v1 | preserva — campos novos opcionais no state também |
+
+Todo o restante do spec (data flow, API client, prompt assembly, state additions, testing) permanece — mas aplicado **só quando os campos novos estão presentes**. Quando ausentes, pipeline roda caminho legacy sem mudança de comportamento.
 
 ---
 
