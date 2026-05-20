@@ -68,13 +68,14 @@ MAX_EXTRA_REFS_PER_BOARD: int = 2
 
 
 def n_clips_for(duration_s: int) -> int:
-    """Quantos clips de 15s pra cobrir duration_s. Espelha calculate_pipeline."""
-    if duration_s <= 15:
-        return 1
-    n = duration_s // 15
-    if duration_s % 15 != 0:
-        n += 1
-    return n
+    """Quantos clips/boards pra cobrir duration_s.
+
+    Espelha `skill.py::calculate_pipeline`:
+      n_boards = max(1, (duration + 4) // 8)
+
+    Ex: 146s → max(1, 150//8) = 18. 30s → max(1, 34//8) = 4. 15s → max(1, 19//8) = 2.
+    """
+    return max(1, (int(duration_s) + 4) // 8)
 
 
 def resolve_clip_mode(briefing: dict) -> str:

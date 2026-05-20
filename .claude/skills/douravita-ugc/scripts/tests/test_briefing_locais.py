@@ -12,16 +12,17 @@ def test_locais_absent_legacy_path_ok(briefing_v1_minimal: dict) -> None:
 
 
 def test_n_clips_for():
-    assert n_clips_for(15) == 1
-    assert n_clips_for(30) == 2
-    assert n_clips_for(146) == 10  # floor(146/15)=9 + remainder => 10
-    assert n_clips_for(60) == 4
+    # Espelha skill.calculate_pipeline: max(1, (d+4)//8)
+    assert n_clips_for(15) == 2     # (15+4)//8 = 2
+    assert n_clips_for(30) == 4     # (30+4)//8 = 4
+    assert n_clips_for(146) == 18   # (146+4)//8 = 18
+    assert n_clips_for(60) == 8     # (60+4)//8 = 8
 
 
 def test_locais_disjoint_coverage_ok(briefing_v1_minimal: dict) -> None:
     """locais[] com cobertura disjunta exata válido."""
     b = dict(briefing_v1_minimal)
-    b["video"] = {**b["video"], "duration_s": 30}  # N=2
+    b["video"] = {**b["video"], "duration_s": 15}  # N=2
     b["locais"] = [
         {
             "slug": "kitchen",
@@ -45,7 +46,7 @@ def test_locais_disjoint_coverage_ok(briefing_v1_minimal: dict) -> None:
 
 def test_locais_overlap_aborts(briefing_v1_minimal: dict) -> None:
     b = dict(briefing_v1_minimal)
-    b["video"] = {**b["video"], "duration_s": 30}  # N=2
+    b["video"] = {**b["video"], "duration_s": 15}  # N=2
     b["locais"] = [
         {
             "slug": "a", "tipo": "a", "paleta": "warm a a a",
@@ -66,7 +67,7 @@ def test_locais_overlap_aborts(briefing_v1_minimal: dict) -> None:
 
 def test_locais_incomplete_coverage_aborts(briefing_v1_minimal: dict) -> None:
     b = dict(briefing_v1_minimal)
-    b["video"] = {**b["video"], "duration_s": 30}  # N=2
+    b["video"] = {**b["video"], "duration_s": 15}  # N=2
     b["locais"] = [
         {
             "slug": "a", "tipo": "a", "paleta": "warm a a a",
@@ -81,13 +82,13 @@ def test_locais_incomplete_coverage_aborts(briefing_v1_minimal: dict) -> None:
 
 def test_locais_board_out_of_range_aborts(briefing_v1_minimal: dict) -> None:
     b = dict(briefing_v1_minimal)
-    b["video"] = {**b["video"], "duration_s": 30}  # N=2
+    b["video"] = {**b["video"], "duration_s": 15}  # N=2
     b["locais"] = [
         {
             "slug": "a", "tipo": "a", "paleta": "warm a a a",
             "ancoras_visuais": ["one anchor", "two anchor", "three anchor"],
             "hora_do_dia": "noon a a a",
-            "boards": [1, 5],  # 5 fora de [1..2]
+            "boards": [1, 99],  # 99 fora de [1..2]
         }
     ]
     with pytest.raises(BriefingError, match=r"ABORT 0\.13.*fora de"):
@@ -96,7 +97,7 @@ def test_locais_board_out_of_range_aborts(briefing_v1_minimal: dict) -> None:
 
 def test_locais_missing_required_field_aborts(briefing_v1_minimal: dict) -> None:
     b = dict(briefing_v1_minimal)
-    b["video"] = {**b["video"], "duration_s": 15}  # N=1
+    b["video"] = {**b["video"], "duration_s": 8}  # N=1
     b["locais"] = [
         {
             "slug": "a",

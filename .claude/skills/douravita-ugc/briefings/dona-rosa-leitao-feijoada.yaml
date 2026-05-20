@@ -1,0 +1,132 @@
+# =============================================================================
+# Briefing dona-rosa-leitao-feijoada — caso de uso v2 additive
+# Mulher 73 anos, dona-de-casa interior SP, conta história de sarcopenia
+# 15 anos atrás → creatina resolveu. Cena: prepara feijoada cortando leitão
+# na chácara externa + cozinha rústica. Camera tracking_shot (plano-sequência).
+# =============================================================================
+
+briefing_version: 2
+slug: "dona-rosa-leitao-feijoada"
+
+# v2 additive narrative fields (cenas_chave, voz_notes, etc) — opcionais
+persona_descricao: |
+  Dona Rosa, 73, cria 6 filhos no interior de SP. Dona-de-casa que cozinha
+  pra família grande. Vai pra chácara nos fins de semana, faz feijoada do
+  zero. Voz pausada, vocabulário simples, sem fashionismo. Refere-se aos
+  netos com "menino" e "menina", não "criança".
+
+angulo_emocional: |
+  Há 15 anos descobriu que estava perdendo músculo (sarcopenia). Ficou magra,
+  fraca, custou subir escada de casa. Vergonha disso. Filha farmacêutica
+  recomendou creatina. Resolveu lentamente. Não é milagre — é o trabalho dela
+  manter força pra cortar carne, carregar netos, viver a vida que quer.
+
+personagem:
+  age: 73
+  ethnicity: "Brazilian, fair-medium skin, sun-touched from rural work"
+  hair: "shoulder-length white with subtle warm chestnut roots, natural waves"
+  outfit: "blue and white checkered apron over a cream long-sleeve cotton blouse, three-quarter sleeves rolled up, no logos"
+  distinctive_features: "small mole on left jawline, kind brown eyes with crow's feet, weathered but strong hands with short clean nails"
+  vibe: "interior paulista, sítio aos fins de semana, cozinha de panela grande — ativa, prática, NÃO frágil idosa"
+
+# v2 additive — multi-local com ranges disjuntos.
+# N = max(1, (146+4)//8) = 18 boards (espelha skill.calculate_pipeline).
+# 18 boards distribuídos: 7 na chácara externa + 11 na cozinha rústica.
+locais:
+  - slug: "chacara-externa"
+    tipo: "rural backyard at a São Paulo countryside chácara, outdoor concrete prep area"
+    paleta: "earthy greens, terracotta tiles, dappled noon sun through mango tree leaves"
+    ancoras_visuais:
+      - "old mango tree casting dappled shade"
+      - "concrete prep table with worn surface"
+      - "wooden fence in background"
+      - "blue plastic bucket near table"
+    hora_do_dia: "late morning to early afternoon, bright dappled sunlight from above"
+    boards: [1, 2, 3, 4, 5, 6, 7]
+
+  - slug: "cozinha-rustica"
+    tipo: "rustic interior kitchen of countryside house, wood beams and tiled floor"
+    paleta: "warm wood beams, light blue tile backsplash, copper pans hanging, terracotta floor"
+    ancoras_visuais:
+      - "wood-burning iron stove on the left"
+      - "hanging string of dried garlic and onions"
+      - "thick marble pastry counter"
+      - "iron skillet on the wall"
+    hora_do_dia: "midday, soft daylight through small window above sink"
+    boards: [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+
+# Para o gpt-image-2/edit usar o asset visualmente coerente com o ambiente.
+# (Local field legacy serve só como fallback — locais[] toma precedência.)
+local:
+  tipo: "rural Brazilian countryside backyard transitioning to rustic kitchen"
+  paleta: "earthy and warm wood tones"
+  ancoras_visuais:
+    - "natural outdoor light"
+    - "rustic interior props"
+    - "no urban elements"
+  hora_do_dia: "noon natural daylight"
+
+produto:
+  nome: "Creatina Douravita"
+  formato: "pote branco fosco 200g, label dourado com tipografia serifada, tampa preta"
+  imagem: "./assets/creatina-frente.jpg"
+
+video:
+  duration_s: 146
+  brief: |
+    Dona Rosa começa na área externa da chácara, segurando um leitão de
+    uns 15kg no braço. Diz que vai fazer feijoada. Caminha pra cozinha
+    (camera vai com ela, plano-sequência). Coloca o leitão na mesa de
+    preparo, corta um pedaço do pernil. Enquanto trabalha, conta a história
+    de 15 anos atrás: estava perdendo músculo, fraqueza, vergonha de subir
+    escada. Filha farmacêutica recomendou creatina. Lentamente recuperou.
+    No final mostra o pote de Creatina Douravita e faz CTA suave: "se você
+    sente que tá perdendo força, dá uma olhada na descrição".
+  language: "pt-BR"
+
+camera_strategy:
+  # Decisão 13: tracking_shot = camera handheld follow, sem transição POV
+  # mid-clip. Plano-sequência através dos 2 ambientes.
+  clip_mode: "tracking_shot"
+  band_coverage: "enforce"
+  prev_board_ref: "off"
+  seedance_model: "standard"
+
+# Decisão 14: leitão é prop adicional declarado nos boards onde aparece.
+# Cap 2 extras por board; usamos só 1 (leitao). Aparece nos 9 primeiros boards
+# (área externa + transição + corte na cozinha). Boards 10-18 não declaram
+# extras — pipeline cai automaticamente em i2v single-ref pra esses
+# (endpoint_used = "image-to-video").
+boards_overrides:
+  1: { extra_refs: [{ path: "./assets/leitao-cru.jpg", role: "object", name: "leitao" }] }
+  2: { extra_refs: [{ path: "./assets/leitao-cru.jpg", role: "object", name: "leitao" }] }
+  3: { extra_refs: [{ path: "./assets/leitao-cru.jpg", role: "object", name: "leitao" }] }
+  4: { extra_refs: [{ path: "./assets/leitao-cru.jpg", role: "object", name: "leitao" }] }
+  5: { extra_refs: [{ path: "./assets/leitao-cru.jpg", role: "object", name: "leitao" }] }
+  6: { extra_refs: [{ path: "./assets/leitao-cru.jpg", role: "object", name: "leitao" }] }
+  7: { extra_refs: [{ path: "./assets/leitao-cru.jpg", role: "object", name: "leitao" }] }
+  8: { extra_refs: [{ path: "./assets/leitao-cru.jpg", role: "object", name: "leitao" }] }
+  9: { extra_refs: [{ path: "./assets/leitao-cru.jpg", role: "object", name: "leitao" }] }
+
+# v2 additive narrative — alinha tom + storytelling
+voz_notes:
+  - "Usa 'olha' como abertura natural"
+  - "Diz 'menino' e 'menina' pra netos"
+  - "Pausa quando lembra algo"
+  - "Não fala em medicalês — fala em coisa do dia"
+
+objecoes:
+  - "Já tentei vitamina, não funciona"
+  - "Idosa não pode tomar nada forte"
+  - "Tá caro o suplemento"
+
+cenas_chave:
+  - momento: "carrega o leitão pela chácara"
+    antes: "respiração ofegante, força concentrada"
+    depois: "sorri de orgulho — mostra que tem músculo pra carregar"
+  - momento: "corta o pernil com faca"
+    antes: "mão firme, olhar atento"
+    depois: "pega o pedaço e mostra na direção da câmera"
+  - momento: "pega o pote de creatina"
+    antes: "limpa as mãos no avental"
+    depois: "vira o pote pra câmera com leve sorriso, gestual confiante"
