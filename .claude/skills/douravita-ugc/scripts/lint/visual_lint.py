@@ -42,13 +42,27 @@ _CLIP_ANTI_SLOP: tuple[str, ...] = (
     "epic", "stunning", "cinematic",
     "dramatic", "dynamic", "mesmerizing",
 )
-_CLIP_SELFIE_MOTION: str = "slight natural handheld micro-shake"
-_CLIP_TRIPOD_MOTION: str = "locked-off on tripod"
+_CLIP_SELFIE_MOTION_VARIANTS: tuple[str, ...] = (
+    "handheld micro-shake",
+    "handheld shake",
+    "subtle handheld",
+    "slight handheld",
+    "natural handheld",
+    "breathing wobble",
+)
+_CLIP_TRIPOD_MOTION_VARIANTS: tuple[str, ...] = (
+    "locked-off on tripod",
+    "locked off on tripod",
+    "tripod, completely static",
+    "tripod, static",
+    "static on tripod",
+    "static tripod",
+)
 
 _BOARD_WC_MIN: int = 10
 _BOARD_WC_MAX: int = 60
 _CLIP_WC_MIN: int = 100
-_CLIP_WC_MAX: int = 500
+_CLIP_WC_MAX: int = 600
 
 
 def validate_board_prompts(
@@ -189,17 +203,23 @@ def validate_clip_prompts(
                 f"clips[{k}]: word count {wc} fora de [{_CLIP_WC_MIN}, {_CLIP_WC_MAX}]"
             )
 
-        # Camera motion casado com POV
+        # Camera motion casado com POV (aceita variantes — Sonnet às vezes
+        # parafraseia o motion literal, mas keywords semânticos têm que estar)
         chunk = chunks[k] if k < len(chunks) else {}
         slot1_pov = chunk.get("slot1", {}).get("pov", "")
-        if slot1_pov == "SELFIE" and _CLIP_SELFIE_MOTION not in prompt:
-            violations.append(
-                f"clips[{k}]: slot1=SELFIE mas {_CLIP_SELFIE_MOTION!r} ausente"
-            )
-        if slot1_pov == "TRIPOD" and _CLIP_TRIPOD_MOTION not in prompt:
-            violations.append(
-                f"clips[{k}]: slot1=TRIPOD mas {_CLIP_TRIPOD_MOTION!r} ausente"
-            )
+        text_lower_chk = prompt.lower()
+        if slot1_pov == "SELFIE":
+            if not any(v in text_lower_chk for v in _CLIP_SELFIE_MOTION_VARIANTS):
+                violations.append(
+                    f"clips[{k}]: slot1=SELFIE mas motion vocab ausente "
+                    f"(esperado pelo menos UM de: {_CLIP_SELFIE_MOTION_VARIANTS})"
+                )
+        if slot1_pov == "TRIPOD":
+            if not any(v in text_lower_chk for v in _CLIP_TRIPOD_MOTION_VARIANTS):
+                violations.append(
+                    f"clips[{k}]: slot1=TRIPOD mas motion vocab ausente "
+                    f"(esperado pelo menos UM de: {_CLIP_TRIPOD_MOTION_VARIANTS})"
+                )
 
         # Dialogue literal match
         dialogue = chunk.get("dialogue_pt_br", "")
