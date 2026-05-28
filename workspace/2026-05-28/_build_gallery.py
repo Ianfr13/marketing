@@ -16,6 +16,7 @@ CARDS = [
     ("creatina-garantia-ou-dinheiro", "Mais força ou seu dinheiro de volta", "1:1", "Garantia + urgência", "Prova / Oferta"),
     ("creatina-ultima-chance", "Última chance — value stack", "4:5", "Stack de oferta", "Prova / Oferta"),
     ("creatina-carta-fundador", "Carta do fundador (Ian Francio)", "4:5", "Founder letter", "Prova / Oferta"),
+    ("creatina-carta-manuscrita", "Carta de uma amiga (manuscrita)", "4:5", "Carta manuscrita / peer", "Prova / Oferta"),
     ("creatina-callouts", "Callouts de benefício", "1:1", "Infográfico anotado", "Educação / Ângulo"),
     ("creatina-antes-de-gastar", "Antes de gastar, experimente isso", "1:1", "Lista de problemas → solução", "Educação / Ângulo"),
     ("creatina-por-que-nao-funciona", "Por que sua creatina não funciona", "4:5", "Dark / pureza Eurofins", "Educação / Ângulo"),

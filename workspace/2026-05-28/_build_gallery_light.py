@@ -16,6 +16,7 @@ CARDS = [
     ("creatina-ultima-chance", "Última chance — value stack", "4:5", "Stack de oferta", "Prova / Oferta"),
     ("creatina-carta-fundador", "Carta do fundador (Ian Francio)", "4:5", "Founder letter", "Prova / Oferta"),
     ("creatina-pedido-desculpas", "Pedido oficial de desculpas", "1:1", "Carta de desculpa (humor)", "Prova / Oferta"),
+    ("creatina-carta-manuscrita", "Carta de uma amiga (manuscrita)", "4:5", "Carta manuscrita / peer", "Prova / Oferta"),
     ("creatina-sem-milagre", "SEM MILAGRE, SÓ CIÊNCIA", "4:5", 'Estilo "No Fads, Just Facts"', "Educação / Ângulo"),
     ("creatina-timeline-30dias", "Jornada de 30 dias", "1:1", 'Estilo timeline "7 dias"', "Educação / Ângulo"),
     ("creatina-3-mentiras", "3 mentiras sobre a creatina", "1:1", 'Estilo "3 Reasons… SCAM!"', "Educação / Ângulo"),
