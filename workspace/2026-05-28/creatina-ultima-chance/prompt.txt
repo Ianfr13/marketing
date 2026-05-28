@@ -16,12 +16,11 @@ LAYOUT:
    - "GRÁTIS +1 Pote (compre 1, leve 2)"
    - "GRÁTIS Frete para todo o Brasil"
    - "GRÁTIS Garantia de 180 dias"
-   - "GRÁTIS 5% de desconto no Pix"
    - "GRÁTIS Suporte no WhatsApp"
 5) PRODUCT: the purple CREATINA jar standing on the pink satin, on the right side, with a soft glow.
 6) BOTTOM (centered, dark text): "Estoque acabando — 82% já vendido!".
 
 TEXT TO RENDER (Brazilian Portuguese — exact accents, no English, no spelling errors):
-"DouraVita", "ÚLTIMA CHANCE", "Força e Energia Que", "Realmente Funcionam aos 50+", "R$ 380", "R$ 247", "GRÁTIS +1 Pote (compre 1, leve 2)", "GRÁTIS Frete para todo o Brasil", "GRÁTIS Garantia de 180 dias", "GRÁTIS 5% de desconto no Pix", "GRÁTIS Suporte no WhatsApp", "Estoque acabando — 82% já vendido!".
+"DouraVita", "ÚLTIMA CHANCE", "Força e Energia Que", "Realmente Funcionam aos 50+", "R$ 380", "R$ 247", "GRÁTIS +1 Pote (compre 1, leve 2)", "GRÁTIS Frete para todo o Brasil", "GRÁTIS Garantia de 180 dias", "GRÁTIS Suporte no WhatsApp", "Estoque acabando — 82% já vendido!".
 
 STYLE: premium feminine offer ad. Pink + magenta + deep violet palette, satin texture. Highly legible bold type. No clutter, no extra text, no human faces.
