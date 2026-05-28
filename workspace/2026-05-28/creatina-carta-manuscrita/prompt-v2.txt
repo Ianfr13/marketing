@@ -1,0 +1,31 @@
+Create a photorealistic Brazilian Meta (Facebook/Instagram) feed ad, 4:5 vertical portrait. The creative is a PHOTO of a real handwritten personal letter — warm, intimate, authentic. Brazilian Portuguese. NOT a graphic design, NOT a poster — it must look like a genuine photograph of a handwritten note one friend wrote to another.
+
+SCENE:
+- A single sheet of lined notebook paper (off-white cream paper, real paper texture and grain, faint pale-blue horizontal ruled lines, a thin vertical red margin line on the left), lying slightly angled on a warm wooden table.
+- Soft natural morning light from the side, gentle shadows, cozy and real (like a kitchen-table photo taken on a phone).
+- The letter is HANDWRITTEN in blue ballpoint pen, in a warm, feminine, mature cursive handwriting — legible and natural, with small realistic imperfections (not a perfect font, not typed). Consistent ink, slight pen-pressure variation.
+- The purple DouraVita "CREATINA" jar (from the reference image — reproduce it faithfully, same purple label and label text, do NOT redesign) rests naturally at the TOP-RIGHT corner of the page, partly on the paper, as if placed there for the photo. A small soft shadow under the jar.
+- A white cup of coffee partially visible at the bottom-left edge for authenticity. Keep the composition uncluttered — the letter is the hero.
+
+HANDWRITTEN TEXT (render EXACTLY as the letter content, in cursive, Brazilian Portuguese, correct accents, ZERO spelling errors, line breaks roughly as shown):
+
+"Querida Marlene,
+
+Eu te devo uma confissao.
+
+Lembra que eu vivia dizendo que o cansaco era 'da idade' e que pra mim ja era? Eu ate tinha tomado creatina antes - dois meses, daquela de farmacia. Nao senti nada. Botei a culpa em mim.
+
+So que nao era eu, amiga. Descobri que a maioria das creatinas tem ate 20% menos pureza do que diz no rotulo. Eu nunca tinha tomado creatina de verdade.
+
+Me indicaram a da DouraVita: 100% pura, com laudo da Eurofins. A primeira com prova de verdade.
+
+Em 30 dias eu voltei. Subo a escada sem parar, pego a Bia no colo, acordo descansada. Sao 5g no cafe, so isso.
+
+Faz isso por voce, amiga. A gente ainda tem muita estrada pela frente.
+
+Com carinho,
+Helena"
+
+IMPORTANT: render the accents correctly — "confissão", "cansaço", "da idade", "já", "até", "farmácia", "Não", "Só", "não", "rótulo", "São", "café", "só", "você". The words "DouraVita" and "Eurofins" spelled exactly. "20%" and "100%" and "5g" exactly. Keep the handwriting fully legible.
+
+STYLE: authentic, warm, documentary photo realism. Real lined paper, real blue pen ink, real wooden table, soft daylight. The only brand element is the purple creatine jar in frame — no logos, no graphic overlays, no captions, no extra printed text. It should feel like a heartfelt letter from one woman to her friend.
