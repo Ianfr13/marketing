@@ -1,0 +1,38 @@
+Create a photorealistic Brazilian Meta (Facebook/Instagram) feed ad, 9:16 tall vertical (Stories/Reels). The creative is a PHOTO of a real, LONG handwritten personal letter that fills the whole page — warm, intimate, authentic. Brazilian Portuguese. NOT a graphic design, NOT a poster — it must look like a genuine photograph of a heartfelt handwritten note one friend wrote to another.
+
+SCENE:
+- A single sheet of lined notebook paper (off-white cream paper, real texture and grain, faint pale-blue horizontal ruled lines, thin vertical red margin line on the left). The page is photographed close-up, filling the entire tall frame edge to edge, lying slightly angled on a warm wooden table.
+- The HANDWRITING IS LARGE and BOLD — big, confident letters that are easy to read at a glance on a phone. CRITICAL: the handwriting must FILL THE ENTIRE TALL PAGE FROM THE VERY TOP EDGE ALL THE WAY DOWN TO THE VERY BOTTOM EDGE. Do NOT leave any empty blank space at the bottom — the last lines ("Com carinho, Helena") must sit near the bottom of the frame. Spread the lines out with generous spacing so the big letters consume the full height. Warm, feminine, mature cursive in blue ballpoint pen, realistic imperfections (not a font, not typed), consistent ink, slight pen-pressure variation.
+- The purple DouraVita "CREATINA" jar (from the reference image — reproduce it faithfully, same purple label and text, do NOT redesign) appears VERY SMALL, overlapping ON TOP of the bottom-right corner of the paper (so it does NOT steal any text space). Keep it tiny so the big letter dominates. Soft natural morning light, gentle shadow.
+- No other props. The big, full-page letter is the hero.
+
+HANDWRITTEN TEXT (render EXACTLY, in cursive, Brazilian Portuguese, correct accents, ZERO spelling errors, keep these line breaks/paragraphs):
+
+"Querida Marlene,
+
+Faz tempo que eu queria te escrever isso com calma. Senta com seu cafe que e importante.
+
+Lembra do meu aniversario, quando voce perguntou por que eu tinha ficado tao paradona? Eu menti. Falei que era so cansaco. A verdade e que eu estava com medo.
+
+Tinha manha que eu botava o pe no chao e a perna nao respondia. Subia a escada e parava no meio, fingindo olhar um quadro so pra respirar. Apertava o braco e sentia menos ali dentro, como se eu estivesse derretendo. E aquela frase martelava: 'to virando um peso pros meus filhos'.
+
+Tentei de tudo: dieta, vitamina, o whey que me dava enjoo. Cheguei a tomar creatina - dois meses, daquela de farmacia. Nao senti nada. E botei a culpa em mim: 'pra mim ja era, e a idade'.
+
+Foi a filha da Therezinha, que e do laboratorio, que abriu meus olhos: a maioria das creatinas tem ate 20% menos pureza do que diz no rotulo. Marlene, eu nunca tinha tomado creatina de verdade. Nao era o meu corpo. Era o pote.
+
+Ela so confiava numa: a Creatina DouraVita, 100% pura, com laudo da Eurofins. A primeira com prova de verdade.
+
+Comprei desconfiada. No dia 12 quase desisti. Mas no fim da segunda semana subi a escada inteira sem parar - e sentei no corredor chorando de alivio.
+
+Hoje acordo descansada, abro o pote de palmito sozinha, pego a Bia no colo. Sao 5g no cafe, so isso.
+
+Faz isso por voce, amiga. A gente ainda tem muita estrada pela frente.
+
+Com carinho,
+Helena"
+
+CRITICAL: do NOT repeat or duplicate ANY word — especially across line breaks (e.g. never write a word at the end of one line and accidentally repeat it at the start of the next). Each word appears exactly once, in order.
+
+IMPORTANT — render every accent correctly: "café", "é", "aniversário", "você", "tão", "só", "cansaço", "A verdade é", "manhã", "pé", "chão", "não", "braço", "está/estivesse", "tô", "já", "é a idade", "laboratório", "até", "rótulo", "Não era", "São", "café", "só". Spell "DouraVita", "Eurofins", "Marlene", "Therezinha", "Bia" exactly. Numbers "20%", "100%", "12", "5g" exactly. Keep ALL words present and legible — do not drop or invent words.
+
+STYLE: authentic, warm, documentary photo realism. Real lined paper, real blue pen ink, real wooden table, soft daylight. The ONLY brand element is the small purple creatine jar peeking at the bottom corner — no logos, no overlays, no captions, no printed text. A genuine, full, heartfelt handwritten letter from one woman to her friend.
