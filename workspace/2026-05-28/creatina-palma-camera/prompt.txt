@@ -1,0 +1,16 @@
+Create a Brazilian Meta feed ad creative, 1:1 square, photorealistic UGC-style selfie. Brazilian Portuguese.
+
+BRAND: DouraVita Creatina — pure creatine for women 50+.
+
+REFERENCE IMAGE:
+- The FIRST reference image is the product: a purple DouraVita "CREATINA" jar (300g). The woman holds it; reproduce its purple label faithfully.
+
+SCENE: a real, natural-looking Brazilian woman about 58 years old, short elegant gray-blonde wavy hair, light wrinkles (authentic, not retouched), gentle confident smile, soft neutral home background with bright daylight. She holds the purple DouraVita CREATINA jar up near her face with one hand. Her OTHER hand is open toward the camera, palm facing us, with bold black handwritten marker text on the palm.
+
+HANDWRITTEN PALM TEXT (black marker, all caps, hand-lettered, three short lines):
+"10 ANOS SEM ENERGIA..." then "ACABOU"
+
+TEXT TO RENDER (Brazilian Portuguese — exact accents, no English, no spelling errors):
+"10 ANOS SEM ENERGIA...", "ACABOU"
+
+STYLE: authentic UGC selfie, realistic 58-year-old woman (warm, trustworthy, NOT glamorous or heavily retouched), natural daylight, shallow depth of field. Hand-lettered marker text must be clearly legible. Only the product text and the palm text — no other captions, no extra people.

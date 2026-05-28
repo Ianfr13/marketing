@@ -1,0 +1,27 @@
+Create a high-converting Brazilian Meta feed ad creative, 4:5 vertical portrait, photorealistic, offer / value-stack format. Brazilian Portuguese.
+
+BRAND: DouraVita Creatina — pure creatine for women 50+. Premium, feminine, trustworthy.
+
+REFERENCE IMAGES:
+- The FIRST reference image is the hero product: a purple DouraVita "CREATINA" jar (300g). Reproduce faithfully, same label and text.
+- The SECOND reference image is the DouraVita wordmark logo. Reproduce exactly, correct spelling "DouraVita".
+
+BACKGROUND: soft pink gradient with a draped pink satin / silk fabric at the bottom where the product stands. Elegant, warm light.
+
+LAYOUT:
+1) TOP: a magenta (#D6206E) rectangular tag with bold white text "ULTIMA CHANCE" -> render "ÚLTIMA CHANCE".
+2) HEADLINE (below tag, bold deep-violet #4A2A8A, two lines): "Forca e Energia Que" / "Realmente Funcionam aos 50+" -> render: "Força e Energia Que" / "Realmente Funcionam aos 50+".
+3) PRICE: large, on the left: "R$ 380" with a strike-through (muted), then a big bold magenta "R$ 247" next to it.
+4) FREE VALUE STACK (left column, each line starts with a small pink heart icon, bold "GRÁTIS" then the item):
+   - "GRÁTIS +1 Pote (compre 1, leve 2)"
+   - "GRÁTIS Frete para todo o Brasil"
+   - "GRÁTIS Garantia de 180 dias"
+   - "GRÁTIS 5% de desconto no Pix"
+   - "GRÁTIS Suporte no WhatsApp"
+5) PRODUCT: the purple CREATINA jar standing on the pink satin, on the right side, with a soft glow.
+6) BOTTOM (centered, dark text): "Estoque acabando — 82% já vendido!".
+
+TEXT TO RENDER (Brazilian Portuguese — exact accents, no English, no spelling errors):
+"DouraVita", "ÚLTIMA CHANCE", "Força e Energia Que", "Realmente Funcionam aos 50+", "R$ 380", "R$ 247", "GRÁTIS +1 Pote (compre 1, leve 2)", "GRÁTIS Frete para todo o Brasil", "GRÁTIS Garantia de 180 dias", "GRÁTIS 5% de desconto no Pix", "GRÁTIS Suporte no WhatsApp", "Estoque acabando — 82% já vendido!".
+
+STYLE: premium feminine offer ad. Pink + magenta + deep violet palette, satin texture. Highly legible bold type. No clutter, no extra text, no human faces.
