@@ -1,6 +1,6 @@
 ---
 name: vsl-copywriting
-description: Criar Video Sales Letters (VSL) e copy de vendas de alta conversao usando o Metodo Derick para Big Offers.
+description: 'Escrever Video Sales Letters (VSL) — roteiros de vídeo de vendas com transcrição, usando o Método Derick (8 blocos, Big Offer) — não é advertorial, não é página de vendas em texto, não é e-mail. Use SEMPRE quando o usuário pedir "VSL", "video sales letter", "carta de vendas em vídeo", "roteiro de VSL", "método Derick", "transcrição de VSL", "script de vídeo de vendas", ou mencionar blocos do método ("lead", "big offer", "close com garantia"). Use também quando o usuário descrever produto + ângulo + oferta com claro intuito de vídeo de vendas (roteiro pra gravar/narrar). NÃO use para advertorial/artigo editorial longo (use advertorial-copy), e-mail (use email-sequence), post de IG/FB (use canais), blog SEO (use seo-blog-architect), ou criativo estático (use generate-ad). Em caso de dúvida entre VSL e advertorial: VSL é vídeo com transcrição; advertorial é texto/imagem em página web.'
 ---
 
 # VSL Copywriting
@@ -27,27 +27,62 @@ Criar VSLs de alta conversao usando o Metodo Derick e frameworks profissionais.
 
 ---
 
+## Regra dura: pesquisa primeiro
+
+**Não escrever VSL sem research.**
+
+```
+offer-research (clássicos + SwipeFlow se houver)
+  → brief salvo
+  → usuário confirma
+  → SÓ ENTÃO esta skill escreve
+```
+
+Se o usuário pedir VSL sem brief:
+
+1. **Parar** de escrever body de VSL  
+2. Rodar **`offer-research`** (ou carregar brief existente em `.offer/<oferta>/briefing/oferta-*-brief.md`)  
+3. Mostrar resumo do brief e pedir confirmação  
+4. Depois voltar aqui  
+
+**Proibido:** pular research “só pra ir mais rápido”, inventar mecanismo/nome chiclete sem fonte, usar só Briefing Derick vazio como se fosse research de mercado.
+
+Exceção **única:** brief de oferta já existe, está completo (Camada 1+2) e o usuário manda reescrever a partir dele — aí só carregar o brief + voz/avatar/objeções.
+
 ## Workflow Padrao
 
-### Início Padrão
+### Início (sempre)
 
 ```
-1. Ler docs de referência: briefing/docs/voz.md + avatar.md + objecoes.md
-2. Confirmar com usuario: produto, mecanismo, lead, nome chiclete
-3. Escolher template baseado na duracao
-4. Escrever VSL
-5. Revisar com checklist
+1. Brief de offer-research existe e está confirmado?
+   NÃO → rodar offer-research; NÃO escrever VSL ainda
+   SIM → carregar brief (fonte de verdade)
+2. Ler briefing/docs/voz.md + avatar.md + objecoes.md
+3. Confirmar com usuario: mecanismo, lead, nome chiclete, duracao (se não no brief)
+4. Escolher template baseado na duracao
+5. Escrever VSL (rascunho bruto)
+6. HUMAN PASS AUTOMÁTICO (obrigatório — ver abaixo)
+7. Revisar com checklist + checklist.md
+8. Salvar rascunho
 ```
 
-### Se NAO Tiver Briefing
+### Human Pass — automático (não pular)
+
+Depois de qualquer rascunho de VSL, **rodar na ordem** (skills do plugin):
+
+| # | Skill | Como |
+|---|--------|------|
+| 1 | **`storytelling`** | Blocos Background / Emotional / Discovery — BUT/THEREFORE, open loops |
+| 2 | **`dumbify`** | Thesis / mecanismo / ciência — leitura 55+, palavras simples |
+| 3 | **`anti-ai-writing`** | **Subset falado** no monólogo (especificidade, sem hollow reframe, sem inflation) |
+| 4 | **`humanizer`** | Passada final anti AI-isms (Wikipedia patterns) |
+| 5 | **voz.md** | Proibido: idoso, terceira idade, milagre, cura |
+
+Referência completa: [../../references/human-pass.md](../../references/human-pass.md)  
+**Proibido entregar VSL ao usuário sem Human Pass.** Incluir no fim:
 
 ```
-1. Coletar informacoes via Briefing Derick (ver templates.md)
-2. Perguntar: nicho, avatar, problema, produto, preco
-3. Definir: mecanismo, tipo de lead, nome chiclete
-4. Escolher template e framework
-5. Escrever VSL
-6. Revisar com checklist
+HUMAN PASS: storytelling ✅ | dumbify ✅ | anti-ai ✅ | humanizer ✅ | voz.md ✅
 ```
 
 ---
@@ -135,6 +170,7 @@ Cada etapa roda como Task separada, le arquivos anteriores, salva resultado:
 | 6 | Big Offer (ancoragem + stack) | `06_big_offer.md` |
 | 7 | Close (garantia + 2 opcoes + CTA) | `07_close.md` |
 | 8 | Consolidacao Final | `VSL_FINAL.md` |
+| 9 | **Human Pass** (storytelling → dumbify → anti-ai → humanizer) | `VSL_FINAL.md` (reescrito) |
 
 **Estrutura de tempo estimada (VSL media):**
 ```
@@ -160,9 +196,9 @@ Antes de escrever, leia:
 
 | Status | Destino | Padrão de Nome |
 |--------|---------|----------------|
-| Rascunho | `briefing/rascunhos/` | `[produto]-vsl-rascunho.md` |
-| Em revisão | `briefing/rascunhos/` | `[produto]-vsl-revisao.md` |
-| Final | `briefing/final/` | `[produto]-vsl-final.md` |
+| Rascunho | `.offer/<oferta>/rascunhos/` | `[produto]-vsl-rascunho.md` |
+| Em revisão | `.offer/<oferta>/rascunhos/` | `[produto]-vsl-revisao.md` |
+| Aprovada (final) | `.offer/<oferta>/aprovadas/` | `[produto]-vsl-final.md` |
 
 ### Regras Críticas
 

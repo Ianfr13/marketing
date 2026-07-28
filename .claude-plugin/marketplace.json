@@ -1,0 +1,13 @@
+{
+  "name": "douravita",
+  "owner": {
+    "name": "Douravita"
+  },
+  "plugins": [
+    {
+      "name": "offer-copy",
+      "source": "./plugins/offer-copy",
+      "description": "Copy de oferta: research \u2192 design da oferta \u2192 brief \u2192 VSL/advertorial, com Human Pass autom\u00e1tico. Context-mode sources (offer-copy-*)."
+    }
+  ]
+}

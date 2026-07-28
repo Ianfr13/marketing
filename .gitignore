@@ -35,3 +35,10 @@ __pycache__/
 .claude/skills/douravita-ugc/pipeline_state*.json
 .claude/skills/douravita-ugc/pipeline_state*.jsonl
 .claude/skills/douravita-ugc/logs/
+.firecrawl/
+
+# offer-copy workspace (ofertas privadas)
+.offer/
+
+# workspace temporario de research (downloads, venvs, scrapes)
+.tmp/

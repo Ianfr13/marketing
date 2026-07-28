@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "swipeflow": {
+      "type": "http",
+      "url": "https://app.swipeflow.com/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${SWIPEFLOW_MCP_TOKEN}"
+      }
+    },
+    "gethookd": {
+      "type": "http",
+      "url": "https://app.gethookd.ai/api/mcp/v1",
+      "headers": {
+        "Authorization": "Bearer ${GETHOOKD_MCP_TOKEN}"
+      }
+    }
+  }
+}

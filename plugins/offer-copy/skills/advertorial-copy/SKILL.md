@@ -1,6 +1,6 @@
 ---
 name: advertorial-copy
-description: Escrever advertoriais — artigos de venda longos em formato editorial (não é VSL, não é página de vendas, não é email) — usando o método do Felipe destilado. Use SEMPRE quando o usuário pedir "advertorial", "artigo de venda longo", "pré-venda em formato editorial", "lead longo editorial", "advertorial Felipe", "advertorial para suplemento", ou mencionar formatos do método ("história 1ª pessoa", "entrevista médica", "depoimento chocante"). Use também quando o usuário descrever produto + ângulo + oferta com claro intuito de página editorial longa (20+ páginas). NÃO use para VSL (use vsl-copywriting), e-mail (use email-sequence), post de IG/FB (use canais), blog SEO (use seo-blog-architect), ou criativo estático (use generate-ad). Em caso de dúvida entre advertorial e VSL: advertorial é texto/imagem em página web; VSL é vídeo com transcrição.
+description: 'Escrever advertoriais — artigos de venda longos em formato editorial (não é VSL, não é página de vendas, não é email) — usando o método do Felipe destilado. Use SEMPRE quando o usuário pedir "advertorial", "artigo de venda longo", "pré-venda em formato editorial", "lead longo editorial", "advertorial Felipe", "advertorial para suplemento", ou mencionar formatos do método ("história 1ª pessoa", "entrevista médica", "depoimento chocante"). Use também quando o usuário descrever produto + ângulo + oferta com claro intuito de página editorial longa (20+ páginas). NÃO use para VSL (use vsl-copywriting), e-mail (use email-sequence), post de IG/FB (use canais), blog SEO (use seo-blog-architect), ou criativo estático (use generate-ad). Em caso de dúvida entre advertorial e VSL: advertorial é texto/imagem em página web; VSL é vídeo com transcrição.'
 ---
 
 # Advertorial Copy (método Felipe)
@@ -46,28 +46,49 @@ A regra geral do projeto Douravita é **future pacing positivo** — criativos f
 
 ## Workflow
 
+## Regra dura: pesquisa primeiro
+
+**Não escrever advertorial sem research.**
+
+```
+offer-research (clássicos + SwipeFlow se houver)
+  → brief salvo
+  → usuário confirma
+  → SÓ ENTÃO Steps 2–7 (compliance, formato, escrita…)
+```
+
+Se o usuário pedir advertorial sem brief: **parar**, rodar **`offer-research`**, confirmar brief, depois continuar.  
+**Proibido** pular pesquisa ou inventar mecanismo/dor/prova.
+
 ### Step 0 — Pesquisa (não é opcional)
 
-**Sem pesquisa, brief é circular** — usuário não tem como definir "mecanismo novo" ou "dor real" sem ter olhado o mercado. Felipe começa AQUI, sempre.
+**Sem pesquisa, brief é circular.** Felipe começa AQUI, sempre.
 
-Ler [references/pesquisa-e-linguagem.md](references/pesquisa-e-linguagem.md), seção "Fluxo de execução de pesquisa". Mínimo aceitável antes de passar pro Step 1:
+**Caminho obrigatório (plugin offer-copy):** skill **`offer-research`**  
+→ clássicos (`classic-sales-letters`) + SwipeFlow se MCP ok → brief de oferta.
 
-- **Swift file:** 3-4 advertoriais/VSLs concorrentes lidos e divididos em blocos (dor, desejo, história, mecanismo do problema, mecanismo da solução, ingredientes, oferta).
-- **Voz do prospect:** 10-15 frases reais do público coletadas (Reddit em PT-BR ou EN, comentários de YouTube em vídeos populares do nicho, reviews de Amazon, fóruns).
-- **Mecanismo:** decidido qual ângulo do problema usar (e por quê não os outros). Apoio em pelo menos 1 artigo científico real.
+Se o brief **já existir e estiver completo** (Camada 1+2), pular para Step 2 (compliance) / Step 3 (formato).
 
-Se o usuário pular o Step 0, **pedir pesquisa antes de avançar**. O agente pode ajudar: vasculhar Reddit/YT/Amazon por conta própria, propor mecanismos com base em artigos científicos, etc. Mas a pesquisa **tem que acontecer**.
+Só se `offer-research` for impossível (sem rede/scrape e sem brief):  
+ler [references/pesquisa-e-linguagem.md](references/pesquisa-e-linguagem.md) e montar mínimo:
+
+- **Swift file:** 3-4 advertoriais/VSLs concorrentes em blocos  
+- **Voz do prospect:** 10-15 frases reais  
+- **Mecanismo** com apoio científico  
+
+Mesmo nesse fallback, **não escrever o advertorial** até o brief estar preenchido e validado.
 
 ### Step 1 — Brief estruturado (em parceria)
 
-Abrir [references/brief-schema.md](references/brief-schema.md). Brief tem **duas camadas**:
+Preferir o brief de **`offer-research`** (`oferta-*-brief.md`). Schema: [references/brief-schema.md](references/brief-schema.md).
 
-- **Camada 1 — Input do usuário** (produto, público, oferta, destino CTA): só o usuário tem. Exigir.
-- **Camada 2 — Output da pesquisa** (mecanismo novo, dor real, soluções falhadas, prova, voz do prospect): preencher **em conjunto** após Step 0. Agente propõe, usuário valida.
+- **Camada 1** — input do usuário (produto, oferta, CTA): exigir.  
+- **Camada 2** — output da pesquisa: só depois do Step 0 / offer-research.
 
-Se Camada 1 estiver incompleta, parar e pedir. Se Camada 2 estiver incompleta, **voltar pro Step 0**, não tentar adivinhar.
+Camada 1 incompleta → parar e pedir.  
+Camada 2 incompleta → **voltar ao Step 0 / offer-research**, não adivinhar.
 
-Template preenchível: [assets/brief-template.md](assets/brief-template.md).
+Template oferta (plugin): `offer-research` → `assets/offer-brief-template.md`.
 
 ### Step 2 — Compliance check
 
@@ -119,13 +140,37 @@ Antes de entregar, conferir: o **criativo** (peça de tráfego que vai apontar p
 
 Se o usuário ainda não tem anúncio, **propor um esboço de hook de anúncio** alinhado com o lead do advertorial (1-2 variações).
 
+### Step 6b — Human Pass AUTOMÁTICO (obrigatório)
+
+Depois do advertorial principal + leads + hooks, **sem pedir permissão**, rodar:
+
+| # | Skill | Escopo |
+|---|--------|--------|
+| 1 | **`dumbify`** | Blocos de mecanismo / ciência / FAQ (leitura 55+) |
+| 2 | **`anti-ai-writing`** | **Full** no texto editorial (prosa) |
+| 3 | **`humanizer`** | Passada final AI-isms (Wikipedia patterns) |
+| 4 | **voz.md** | Sem idoso / milagre / cura / terceira idade |
+
+Em **cada lead A/B/C** e no **hook de anúncio**: anti-ai + humanizer.
+
+Referência: [../../references/human-pass.md](../../references/human-pass.md)  
+**Proibido salvar/entregar** sem:
+
+```
+HUMAN PASS: dumbify ✅ | anti-ai ✅ | humanizer ✅ | voz.md ✅
+```
+
 ### Step 7 — Salvar
 
-Saída em markdown seguindo convenção do projeto (CLAUDE.md):
+Saída em markdown no **workspace da oferta ativa** — a mesma pasta de onde veio
+o brief, para o rascunho não se desgrudar da oferta (e não misturar quando
+várias convivem):
 
 ```
-briefing/[plataforma]/advertorial-[produto]-[angulo]-rascunho.md
+.offer/<oferta>/rascunhos/advertorial-[produto]-[angulo]-rascunho.md
 ```
+
+Aprovado, vai para `.offer/<oferta>/aprovadas/[produto]-advertorial-final.md`.
 
 Estrutura do arquivo:
 

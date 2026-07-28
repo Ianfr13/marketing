@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{{PRODUTO}} — Quiz</title>
+<!--
+  TEMPLATE DE QUIZ (diagnóstico → oferta) — engine orientada a dados.
+  Segue a estrutura de estrutura-quiz.md (13 fases) e o swipe exemplo-quiz-durinha.md.
+
+  COMO USAR:
+  1. Troque as variáveis {{ASSIM}} (produto, promessa, mecanismo, preço, links…).
+  2. Edite/duplique itens do array STEPS lá embaixo — cada objeto é uma etapa.
+  3. Publique o arquivo (é standalone: HTML+CSS+JS inline, zero dependência).
+
+  TIPOS DE ETAPA (campo `type`):
+    single  → 1 escolha, AVANÇA sozinho ao clicar (auto-advance). `next` opcional por opção (ramificação).
+    multi   → várias escolhas + botão Continuar.
+    text    → tela só de texto/prova + botão.
+    name    → captura {{nome}} (usado no resto do quiz).
+    input   → campo numérico (altura/idade/etc.) + botão.
+    loading → teatro "montando seu plano" (barra falsa) → avança sozinho.
+    offer   → mini-página de vendas final (preço, stack, garantia, FAQ).
+
+  COMPLIANCE (nicho 55+ / vitalidade): sem diagnóstico médico, sem "obesidade/IMC"
+  como choque, sem "cura/milagre/velhice". Aqui o "índice" é um PROXY de vitalidade
+  (comportamental), não clínico. Todo número de prova = real ou trocar por [A CONFIRMAR].
+-->
+<style>
+  :root{
+    --brand:#0f766e;        /* {{COR_PRIMARIA}} */
+    --brand-dark:#0b5a54;
+    --accent:#f59e0b;       /* {{COR_CTA}} */
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --bg:#f8fafc; --card:#fff;
+    --ok:#16a34a; --warn:#d97706;
+    --radius:16px; --maxw:520px;
+  }
+  *{box-sizing:border-box} html,body{margin:0}
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); background:var(--bg); line-height:1.5}
+  .wrap{max-width:var(--maxw); margin:0 auto; min-height:100vh; display:flex; flex-direction:column;
+    background:var(--card)}
+  header{padding:14px 18px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:10px}
+  header .logo{font-weight:800; color:var(--brand); font-size:18px}
+  .progress{height:6px; background:var(--line); border-radius:99px; overflow:hidden; flex:1}
+  .progress > span{display:block; height:100%; width:0; background:var(--brand); transition:width .35s ease}
+  .back{background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;padding:0 4px;line-height:1}
+  main{flex:1; padding:22px 18px 32px; display:flex; flex-direction:column}
+  .eyebrow{font-size:13px;font-weight:700;color:var(--brand);text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px}
+  h1.q{font-size:22px; line-height:1.25; margin:0 0 6px}
+  .sub{color:var(--muted); font-size:15px; margin:0 0 18px}
+  .opts{display:flex; flex-direction:column; gap:10px; margin-top:6px}
+  .opt{display:flex; align-items:center; gap:12px; text-align:left; width:100%;
+    background:var(--card); border:2px solid var(--line); border-radius:14px; padding:14px 16px;
+    font-size:16px; color:var(--ink); cursor:pointer; transition:border-color .15s, background .15s}
+  .opt:hover{border-color:var(--brand)}
+  .opt.sel{border-color:var(--brand); background:#ecfdf5}
+  .opt .emoji{font-size:22px}
+  .opt img{width:44px;height:44px;object-fit:cover;border-radius:10px}
+  .opt .check{margin-left:auto; width:22px;height:22px;border:2px solid var(--line);border-radius:6px;display:grid;place-items:center;color:#fff;font-size:14px}
+  .opt.sel .check{background:var(--brand);border-color:var(--brand)}
+  .field{margin-top:6px}
+  .field input{width:100%; font-size:17px; padding:14px 16px; border:2px solid var(--line); border-radius:14px}
+  .field input:focus{outline:none;border-color:var(--brand)}
+  .hint{font-size:13px;color:var(--muted);margin-top:8px}
+  .callout{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:14px;padding:14px 16px;margin-top:16px;font-size:15px}
+  .callout.warn{background:#fffbeb;border-color:#fde68a}
+  .cta{margin-top:auto; padding-top:18px}
+  .btn{display:block;width:100%;text-align:center;background:var(--accent);color:#111;font-weight:800;
+    font-size:17px;border:none;border-radius:14px;padding:16px;cursor:pointer;text-decoration:none}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn.brand{background:var(--brand);color:#fff}
+  .proof{font-size:15px}
+  .proof strong{color:var(--brand)}
+  .consent{font-size:11px;color:var(--muted);margin-top:22px;text-align:center}
+  .consent a{color:var(--muted)}
+  /* loading */
+  .loadbar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:18px 0}
+  .loadbar>span{display:block;height:100%;width:0;background:var(--brand)}
+  /* offer */
+  .offer h1{font-size:24px;margin:0 0 4px}
+  .price{text-align:center;background:#fff;border:2px solid var(--brand);border-radius:16px;padding:20px;margin:18px 0}
+  .price .old{color:var(--muted);text-decoration:line-through}
+  .price .now{font-size:34px;font-weight:800;color:var(--brand);display:block;margin:2px 0}
+  .price .inst{font-size:14px;color:var(--muted)}
+  .stack{list-style:none;padding:0;margin:16px 0}
+  .stack li{padding:8px 0 8px 30px;position:relative;border-bottom:1px dashed var(--line)}
+  .stack li:before{content:"✅";position:absolute;left:0}
+  .guarantee{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:14px;padding:16px;margin:16px 0;font-size:15px}
+  .faq{margin-top:8px}
+  .faq details{border-bottom:1px solid var(--line);padding:12px 0}
+  .faq summary{font-weight:700;cursor:pointer;list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .badge{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <button class="back" id="back" aria-label="Voltar" style="visibility:hidden">‹</button>
+    <div class="progress"><span id="bar"></span></div>
+    <div class="logo">{{MARCA}}</div>
+  </header>
+  <main id="stage"><!-- render dinâmico --></main>
+</div>
+
+<script>
+/* ====================================================================== */
+/*  1) CONFIG DO FUNIL — edite/duplique os objetos abaixo (13 fases)       */
+/* ====================================================================== */
+const STEPS = [
+  // FASE 1 — entrada + segmentação (auto-advance)
+  { id:"faixa", phase:1, type:"single",
+    eyebrow:"{{PROMESSA_CURTA}}",           // ex.: "Protocolo de 21 dias"
+    q:"{{PROMESSA}} 💪",                     // ex.: "Recupere a força pra subir escadas sem parar"
+    sub:"Escolha sua faixa de idade:",
+    consent:true,
+    options:[
+      {label:"45–54 anos"},
+      {label:"55–64 anos"},
+      {label:"65–74 anos"},
+      {label:"75+ anos"},
+    ]},
+
+  // FASE 2 — prova social + mecanismo
+  { id:"prova", phase:2, type:"text",
+    q:"+{{NUMERO_PROVA}} {{AVATAR}} já {{RESULTADO}} com o nosso {{MECANISMO}}.",
+    sub:"[A CONFIRMAR — nº real de prova]",
+    proof:true, cta:"CONTINUAR" },
+
+  // FASE 3 — micro-compromisso + educação do mecanismo (ramifica)
+  { id:"jatentou", phase:3, type:"single",
+    q:"Você já experimentou {{MECANISMO}} antes?",
+    options:[
+      {label:"Sim, já experimentei", next:"mecanismo_sim"},
+      {label:"Não, nunca experimentei", next:"mecanismo_nao"},
+    ]},
+  { id:"mecanismo_sim", phase:3, type:"text",
+    q:"Você vai gostar do jeito que a gente faz. 🙂",
+    sub:"O {{MECANISMO}} trabalha {{AREAS}} em casa, sem equipamento — com passos simples e seguros.",
+    cta:"CONTINUAR", next:"nome" },
+  { id:"mecanismo_nao", phase:3, type:"text",
+    q:"O {{MECANISMO}} é fácil e eficaz.",
+    sub:"Trabalha {{AREAS}} em casa, sem equipamento, com passos simples e seguros de fazer.",
+    cta:"CONTINUAR", next:"nome" },
+
+  // FASE 4 — captura de nome
+  { id:"nome", phase:4, type:"name",
+    q:"Qual é o seu primeiro nome?",
+    placeholder:"Primeiro nome", cta:"Continuar" },
+
+  // FASE 5 — objetivo/desejo (multi → vira munição da oferta)
+  { id:"objetivo", phase:5, type:"multi",
+    q:"{{nome}}, o que você mais espera alcançar?",
+    sub:"Escolha todas que se aplicam:",
+    options:[  // = benefícios do produto (viram VoC de desejo)
+      {label:"Recuperar força nas pernas"},
+      {label:"Subir escadas sem parar"},
+      {label:"Mais disposição no dia a dia"},
+      {label:"Voltar a fazer atividades que gosto"},
+      {label:"Mais firmeza e equilíbrio"},
+    ], cta:"Continuar" },
+
+  // FASE 6 — auto-diagnóstico (gap = dor)
+  { id:"estado", phase:6, type:"single",
+    q:"Como você descreveria sua força hoje?",
+    options:[
+      {label:"Boa, sem queixas"},
+      {label:"Caiu um pouco nos últimos anos"},
+      {label:"Sinto bastante diferença de antes"},
+      {label:"Sinto que atrapalha meu dia a dia"},
+    ]},
+  { id:"desejado", phase:6, type:"single",
+    q:"E como você gostaria que ela estivesse?",
+    options:[
+      {label:"Firme pra tarefas do dia"},
+      {label:"Boa pra caminhar e viajar"},
+      {label:"Como era há alguns anos"},
+      {label:"Melhor que nunca"},
+    ]},
+
+  // FASE 7 — dor/objeção + reversão (ramifica por área)
+  { id:"desconforto", phase:7, type:"single",
+    q:"{{nome}}, você sente algum desconforto em alguma parte do corpo?",
+    options:[
+      {label:"Nos joelhos", next:"rev_joelho"},
+      {label:"Na coluna / lombar", next:"rev_coluna"},
+      {label:"Nenhum acima", next:"rotina"},
+    ]},
+  { id:"rev_joelho", phase:7, type:"text",
+    q:"A gente te ajuda com isso! 😊",
+    sub:"O protocolo tem movimentos de baixo impacto que fortalecem a base do joelho — pra subir escada com mais segurança e menos tensão no dia a dia.",
+    cta:"Continuar", next:"rotina" },
+  { id:"rev_coluna", phase:7, type:"text",
+    q:"A gente te ajuda com isso! 😊",
+    sub:"Movimentos de baixo impacto que fortalecem a lombar — menos incômodo ao sentar e levantar, mais disposição.",
+    cta:"Continuar", next:"rotina" },
+
+  // FASE 8 — estilo de vida + culpados externos (não-culpa)
+  { id:"rotina", phase:8, type:"single",
+    q:"Você faz alguma atividade física hoje?",
+    options:[
+      {label:"Quase todos os dias"},
+      {label:"Algumas vezes por semana"},
+      {label:"De vez em quando"},
+      {label:"Quase nunca"},
+    ]},
+  { id:"energia", phase:8, type:"single",
+    q:"Como estão seus níveis de energia durante o dia?",
+    options:[
+      {label:"Bons e estáveis"},
+      {label:"Caem depois do almoço"},
+      {label:"Baixos boa parte do dia"},
+    ]},
+  { id:"eventos", phase:8, type:"multi",
+    q:"Algum destes momentos mexeu com sua força nos últimos anos?",
+    sub:"Escolha todos que se aplicam — não é culpa sua, é natural.",
+    options:[
+      {label:"Menos atividade que antes"},
+      {label:"Alguma lesão ou recuperação"},
+      {label:"Rotina corrida / estresse"},
+      {label:"Mudança na alimentação"},
+      {label:"Nenhum acima"},
+    ], cta:"Continuar" },
+
+  // FASE 9 — dados + PROXY de vitalidade (NÃO é IMC/diagnóstico clínico)
+  { id:"idade_exata", phase:9, type:"input", inputType:"number", min:40, max:100,
+    q:"Qual é a sua idade?",
+    placeholder:"Ex.: 62", unit:"anos",
+    callout:{ tone:"ok", text:"Usamos sua idade só pra personalizar o ritmo do protocolo — passos seguros e progressivos." },
+    cta:"PRÓXIMO PASSO" },
+  { id:"minutos_ativos", phase:9, type:"input", inputType:"number", min:0, max:600,
+    q:"Quantos minutos por dia você costuma ficar ativo (caminhar, tarefas em pé)?",
+    placeholder:"Ex.: 20", unit:"min/dia",
+    // PROXY comportamental de vitalidade — sem laudo, sem "obesidade/IMC"
+    callout:{ tone:"warn", text:"Vamos usar isso pra calcular seu Índice de Vitalidade e ajustar o protocolo ao seu momento (não é diagnóstico médico)." },
+    cta:"PRÓXIMO PASSO" },
+
+  // FASE 10 — ancoragem emocional (um "porquê" com prazo)
+  { id:"ocasiao", phase:10, type:"single",
+    q:"Tem alguma ocasião especial que te anima a recuperar a força?",
+    sub:"Ter um motivo ajuda muito a seguir firme.",
+    options:[
+      {label:"Viagem / passeio"},
+      {label:"Brincar com os netos"},
+      {label:"Casamento / festa na família"},
+      {label:"Só quero me sentir bem"},
+    ]},
+
+  // FASE 11 — loading + expectativa
+  { id:"loading", phase:11, type:"loading",
+    q:"Analisando seu perfil…",
+    steps:["Lendo suas respostas…","Calculando seu Índice de Vitalidade…","Ajustando o protocolo ao seu momento…"] },
+
+  // FASE 12 — personalização final
+  { id:"frequencia", phase:12, type:"single",
+    q:"Quantos dias por semana você quer se dedicar?",
+    options:[ {label:"2 dias"}, {label:"3 dias"}, {label:"4 dias"}, {label:"5+ dias"} ]},
+  { id:"pronto", phase:12, type:"text",
+    q:"{{nome}}, o seu {{PRODUTO}} está pronto! 🎉",
+    sub:"Montamos um plano no seu ritmo. Veja abaixo como começar hoje.",
+    cta:"VER MEU PLANO", next:"oferta" },
+
+  // FASE 13 — oferta (mini-página de vendas)
+  { id:"oferta", phase:13, type:"offer",
+    title:"{{nome}}, o seu {{PRODUTO}} está pronto!",
+    priceOld:"{{PRECO_CHEIO}}",      // ex.: "R$197,00"
+    priceNow:"{{PRECO}}",            // ex.: "R$47,00"
+    installments:"ou {{PARCELAS}}",  // ex.: "6x de R$8,82"
+    oneTime:"Não é assinatura — você paga uma única vez.",
+    ctaPrimary:"👉 QUERO MEU {{PRODUTO}}",
+    checkoutUrl:"{{LINK_CHECKOUT}}",
+    access:"🎁 ACESSO POR {{PERIODO_ACESSO}}",
+    stack:[  // {{STACK}} — o que a pessoa recebe
+      "Protocolo completo em vídeo, passo a passo",
+      "{{N}} treinos de {{MECANISMO}} pra fazer em casa",
+      "Guia de progressão semanal no seu ritmo",
+      "Lista de movimentos seguros pra {{AREAS}}",
+      "Acesso pra assistir quando quiser",
+    ],
+    guarantee:"GARANTIA INCONDICIONAL DE {{DIAS_GARANTIA}} DIAS — o risco é todo nosso. Se não gostar por qualquer motivo, devolvemos 100%.",
+    ctaSecondary:"QUERO RECUPERAR MINHA FORÇA",   // variação de desejo (hook)
+    authority:"Quem te acompanha: {{AUTOR}} — {{CREDENCIAL}}.",
+    faq:[
+      ["Como recebo o acesso?","Assim que a compra é confirmada, o acesso chega no seu e-mail e WhatsApp."],
+      ["Preciso de equipamento?","Não. Os movimentos são feitos em casa, sem aparelho."],
+      ["Serve pra mim na minha idade?","O protocolo é progressivo e adaptado ao ritmo que você escolheu no quiz."],
+    ]},
+];
+
+/* ====================================================================== */
+/*  2) ENGINE — não precisa mexer daqui pra baixo pra usar o template     */
+/* ====================================================================== */
+const byId = Object.fromEntries(STEPS.map(s => [s.id, s]));
+const TOTAL_PHASES = Math.max(...STEPS.map(s => s.phase));
+const state = { i:0, hist:[], nome:"", answers:{} };
+const stage = document.getElementById("stage");
+const bar   = document.getElementById("bar");
+const back  = document.getElementById("back");
+
+const interp = (t="") => t.replace(/\{\{nome\}\}/g, state.nome || "você");
+const esc = (t="") => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function setBar(step){ bar.style.width = Math.round((step.phase/TOTAL_PHASES)*100) + "%"; }
+function goTo(id){ const idx = STEPS.findIndex(s => s.id === id); if(idx>=0){ state.hist.push(state.i); state.i = idx; render(); } }
+function advance(step){ if(step.next){ goTo(step.next); } else { const nx = STEPS[state.i+1]; if(nx){ state.hist.push(state.i); state.i++; render(); } } }
+back.onclick = () => { const p = state.hist.pop(); if(p!=null){ state.i = p; render(); } };
+
+function optionRow(step, opt, i, selectable){
+  const b = document.createElement("button");
+  b.className = "opt"; b.type = "button";
+  b.innerHTML =
+    (opt.emoji ? `<span class="emoji">${esc(opt.emoji)}</span>` : "") +
+    (opt.img ? `<img src="${esc(opt.img)}" alt="">` : "") +
+    `<span>${esc(interp(opt.label))}</span>` +
+    (selectable ? `<span class="check">✓</span>` : "");
+  return b;
+}
+
+function render(){
+  const step = STEPS[state.i];
+  setBar(step);
+  back.style.visibility = state.hist.length ? "visible" : "hidden";
+  stage.innerHTML = "";
+  const frag = document.createElement("div");
+  frag.style.display="flex"; frag.style.flexDirection="column"; frag.style.flex="1";
+
+  if(step.eyebrow) frag.insertAdjacentHTML("beforeend", `<p class="eyebrow">${esc(interp(step.eyebrow))}</p>`);
+  if(step.q)       frag.insertAdjacentHTML("beforeend", `<h1 class="q ${step.type==='text'||step.proof?'proof':''}">${esc(interp(step.q))}</h1>`);
+  if(step.sub)     frag.insertAdjacentHTML("beforeend", `<p class="sub">${esc(interp(step.sub))}</p>`);
+
+  /* ---- SINGLE (auto-advance) ---- */
+  if(step.type === "single"){
+    const wrap = document.createElement("div"); wrap.className="opts";
+    step.options.forEach((opt,i) => {
+      const b = optionRow(step, opt, i, false);
+      b.onclick = () => { state.answers[step.id] = opt.label; advance(step); };
+      wrap.appendChild(b);
+    });
+    frag.appendChild(wrap);
+  }
+
+  /* ---- MULTI (+ botão) ---- */
+  if(step.type === "multi"){
+    const chosen = new Set();
+    const wrap = document.createElement("div"); wrap.className="opts";
+    step.options.forEach((opt,i) => {
+      const b = optionRow(step, opt, i, true);
+      b.onclick = () => { b.classList.toggle("sel"); const on=b.classList.contains("sel");
+        on ? chosen.add(opt.label) : chosen.delete(opt.label); btn.disabled = chosen.size===0; };
+      wrap.appendChild(b);
+    });
+    frag.appendChild(wrap);
+    const cta = document.createElement("div"); cta.className="cta";
+    const btn = document.createElement("button"); btn.className="btn brand"; btn.textContent = step.cta||"Continuar";
+    btn.disabled = true;
+    btn.onclick = () => { state.answers[step.id]=[...chosen]; advance(step); };
+    cta.appendChild(btn); frag.appendChild(cta);
+  }
+
+  /* ---- TEXT / PROOF ---- */
+  if(step.type === "text"){
+    const cta = document.createElement("div"); cta.className="cta";
+    const btn = document.createElement("button"); btn.className="btn brand"; btn.textContent = step.cta||"Continuar";
+    btn.onclick = () => advance(step);
+    cta.appendChild(btn); frag.appendChild(cta);
+  }
+
+  /* ---- NAME ---- */
+  if(step.type === "name"){
+    const f = document.createElement("div"); f.className="field";
+    const inp = document.createElement("input"); inp.type="text"; inp.placeholder=step.placeholder||"Nome"; inp.autocomplete="given-name";
+    inp.value = state.nome; f.appendChild(inp); frag.appendChild(f);
+    const cta = document.createElement("div"); cta.className="cta";
+    const btn = document.createElement("button"); btn.className="btn brand"; btn.textContent = step.cta||"Continuar"; btn.disabled=!state.nome;
+    inp.oninput = () => { state.nome = inp.value.trim().split(" ")[0]; btn.disabled = !inp.value.trim(); };
+    inp.onkeydown = (e) => { if(e.key==="Enter" && inp.value.trim()) btn.click(); };
+    btn.onclick = () => advance(step);
+    cta.appendChild(btn); frag.appendChild(cta); setTimeout(()=>inp.focus(),50);
+  }
+
+  /* ---- INPUT (numérico) ---- */
+  if(step.type === "input"){
+    const f = document.createElement("div"); f.className="field";
+    const inp = document.createElement("input"); inp.type=step.inputType||"number";
+    if(step.min!=null) inp.min=step.min; if(step.max!=null) inp.max=step.max;
+    inp.placeholder=step.placeholder||""; inp.inputMode="numeric";
+    const row = document.createElement("div"); row.style.display="flex"; row.style.alignItems="center"; row.style.gap="10px";
+    row.appendChild(inp); if(step.unit){ const u=document.createElement("span"); u.className="hint"; u.textContent=step.unit; row.appendChild(u); }
+    f.appendChild(row); frag.appendChild(f);
+    if(step.callout) frag.insertAdjacentHTML("beforeend", `<div class="callout ${step.callout.tone==='warn'?'warn':''}">${esc(interp(step.callout.text))}</div>`);
+    const cta = document.createElement("div"); cta.className="cta";
+    const btn = document.createElement("button"); btn.className="btn brand"; btn.textContent = step.cta||"Continuar"; btn.disabled=true;
+    const valid = () => { const v=Number(inp.value); return inp.value!=="" && (step.min==null||v>=step.min) && (step.max==null||v<=step.max); };
+    inp.oninput = () => btn.disabled = !valid();
+    inp.onkeydown = (e) => { if(e.key==="Enter" && valid()) btn.click(); };
+    btn.onclick = () => { state.answers[step.id]=Number(inp.value); advance(step); };
+    cta.appendChild(btn); frag.appendChild(cta); setTimeout(()=>inp.focus(),50);
+  }
+
+  /* ---- LOADING (teatro) ---- */
+  if(step.type === "loading"){
+    frag.insertAdjacentHTML("beforeend", `<div class="loadbar"><span id="lb"></span></div>`);
+    const list = document.createElement("div"); list.className="hint"; frag.appendChild(list);
+    const msgs = step.steps || ["Processando…"];
+    let k = 0;
+    const lb = () => frag.querySelector("#lb");
+    const tick = () => {
+      const pct = Math.min(100, Math.round(((k+1)/msgs.length)*100));
+      lb().style.width = pct + "%";
+      list.textContent = msgs[k];
+      k++;
+      if(k < msgs.length){ setTimeout(tick, 900); }
+      else { setTimeout(()=>advance(step), 900); }
+    };
+    setTimeout(tick, 300);
+  }
+
+  /* ---- OFFER (mini-página de vendas) ---- */
+  if(step.type === "offer"){
+    frag.classList.add("offer");
+    const stackHtml = (step.stack||[]).map(i=>`<li>${esc(interp(i))}</li>`).join("");
+    const faqHtml = (step.faq||[]).map(([q,a])=>`<details><summary>${esc(q)}</summary><p class="sub" style="margin:8px 0 0">${esc(a)}</p></details>`).join("");
+    frag.insertAdjacentHTML("beforeend", `
+      <h1>${esc(interp(step.title||"Sua oferta"))}</h1>
+      <div class="price">
+        ${step.priceOld?`<span class="old">${esc(step.priceOld)}</span>`:""}
+        <span class="now">${esc(step.priceNow||"")}</span>
+        ${step.installments?`<span class="inst">${esc(step.installments)}</span>`:""}
+        ${step.oneTime?`<div class="hint">${esc(step.oneTime)}</div>`:""}
+      </div>
+      <a class="btn" href="${esc(step.checkoutUrl||'#')}">${esc(interp(step.ctaPrimary||"COMPRAR"))}</a>
+      ${step.access?`<p class="badge">${esc(interp(step.access))}</p>`:""}
+      <p class="eyebrow" style="margin-top:18px">O que você recebe</p>
+      <ul class="stack">${stackHtml}</ul>
+      ${step.guarantee?`<div class="guarantee">🛡️ ${esc(interp(step.guarantee))}</div>`:""}
+      <a class="btn brand" href="${esc(step.checkoutUrl||'#')}">${esc(interp(step.ctaSecondary||step.ctaPrimary||"COMPRAR"))}</a>
+      ${step.authority?`<p class="sub" style="margin-top:18px">${esc(interp(step.authority))}</p>`:""}
+      <p class="eyebrow" style="margin-top:8px">Perguntas frequentes</p>
+      <div class="faq">${faqHtml}</div>
+      <p class="consent">{{DISCLAIMER}} · Termos · Privacidade · {{CNPJ}}</p>
+    `);
+  }
+
+  if(step.consent){
+    frag.insertAdjacentHTML("beforeend",
+      `<p class="consent">Ao escolher uma opção você concorda com os <a href="{{LINK_TERMOS}}">Termos</a> e a <a href="{{LINK_PRIVACIDADE}}">Política de Privacidade</a>. {{CNPJ}}</p>`);
+  }
+
+  stage.appendChild(frag);
+  window.scrollTo(0,0);
+}
+
+/* ====================================================================== */
+/*  3) SELF-CHECK — falha alto se a config quebrar (rode no console)      */
+/* ====================================================================== */
+function validateSteps(){
+  const ids = new Set(STEPS.map(s=>s.id));
+  const problems = [];
+  if(ids.size !== STEPS.length) problems.push("IDs de etapa duplicados");
+  STEPS.forEach(s=>{
+    if(!s.type) problems.push(`etapa ${s.id}: sem type`);
+    if(s.next && !ids.has(s.next)) problems.push(`etapa ${s.id}: next '${s.next}' não existe`);
+    (s.options||[]).forEach(o=>{ if(o.next && !ids.has(o.next)) problems.push(`etapa ${s.id}: opção → '${o.next}' não existe`); });
+  });
+  console.assert(problems.length===0, "STEPS inválido:\n" + problems.join("\n"));
+  return problems;
+}
+validateSteps();
+
+render();
+</script>
+</body>
+</html>

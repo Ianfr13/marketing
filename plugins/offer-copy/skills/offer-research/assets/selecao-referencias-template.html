@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Seleção de referências — anúncios</title>
+<!--
+  PÁGINA DE SELEÇÃO DE REFERÊNCIAS (passo 2 do processo de anúncios).
+  Preencha o array REFS abaixo com os criativos achados na pesquisa AMPLA do
+  SwipeFlow (todas as peças, não só o nicho). Abra no navegador, marque quais
+  ESTRUTURAS quer usar de base, clique "Copiar seleção" e cole no plano.
+  Standalone: HTML+CSS+JS inline, zero dependência.
+-->
+<style>
+  :root{--brand:#0f766e;--ink:#1f2937;--muted:#6b7280;--line:#e5e7eb;--bg:#f8fafc;--card:#fff;--sel:#ecfdf5}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+  header{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);padding:14px 20px;display:flex;align-items:center;gap:14px;z-index:5}
+  header h1{font-size:18px;margin:0;flex:1}
+  header .count{color:var(--muted);font-size:14px}
+  .btn{background:var(--brand);color:#fff;border:none;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer}
+  main{padding:20px;max-width:1200px;margin:0 auto}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+  .card{background:var(--card);border:2px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:border-color .15s,box-shadow .15s;display:flex;flex-direction:column}
+  .card:hover{border-color:var(--brand)}
+  .card.sel{border-color:var(--brand);box-shadow:0 0 0 3px var(--sel)}
+  .thumb{width:100%;aspect-ratio:1/1;object-fit:cover;background:#eee;display:block}
+  .body{padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+  .estrutura{font-weight:800;color:var(--brand);font-size:14px}
+  .meta{font-size:12px;color:var(--muted)}
+  .hook{font-size:14px}
+  .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+  .tag{font-size:11px;background:#f1f5f9;border-radius:99px;padding:2px 8px;color:var(--muted)}
+  .src{font-size:11px;color:var(--muted);text-decoration:none;word-break:break-all}
+  .pick{position:absolute;margin:8px;background:#fff;border-radius:8px;width:24px;height:24px;display:grid;place-items:center;border:2px solid var(--line);color:#fff;font-size:14px}
+  .card.sel .pick{background:var(--brand);border-color:var(--brand)}
+  .cardwrap{position:relative}
+  #out{white-space:pre-wrap;background:#0b1220;color:#d1fae5;padding:14px;border-radius:10px;font-size:12px;margin-top:16px;display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>Referências de anúncio — marque quais usar de base</h1>
+  <span class="count" id="count">0 selecionadas</span>
+  <button class="btn" id="copy">Copiar seleção</button>
+</header>
+<main>
+  <div class="grid" id="grid"></div>
+  <pre id="out"></pre>
+</main>
+
+<script>
+/* ====================================================================== */
+/*  PREENCHA COM AS PEÇAS ACHADAS NO SWIPEFLOW (pesquisa ampla, todos os   */
+/*  nichos). Um objeto por criativo estático de referência.               */
+/* ====================================================================== */
+const REFS = [
+  {
+    id:"ref1",
+    estrutura:"Antes e depois split",          // 2–3 palavras que resumem o molde
+    thumb:"https://…/thumb1.jpg",              // URL do asset (image/thumbnail)
+    imagem:"https://…/asset1.jpg",             // URL da imagem base (vira `image` do edit)
+    fonte:"https://swipeflow…/peca/xxxx",      // link da peça (verdade com fonte)
+    nicho:"emagrecimento",                     // nicho de ORIGEM (só referência — estrutura é agnóstica)
+    hook:"Ela não acreditou até ver a foto de 30 dias depois",
+    tags:["split 50/50","texto embaixo","prova visual","seta"],
+  },
+  {
+    id:"ref2",
+    estrutura:"Print de conversa",
+    thumb:"https://…/thumb2.jpg",
+    imagem:"https://…/asset2.jpg",
+    fonte:"https://swipeflow…/peca/yyyy",
+    nicho:"finanças",
+    hook:"'Achei que era tarde demais pra mim'",
+    tags:["screenshot","depoimento","full-bleed"],
+  },
+  // … duplique por peça achada …
+];
+
+/* ---- engine (não precisa mexer) ---- */
+const grid = document.getElementById("grid");
+const countEl = document.getElementById("count");
+const out = document.getElementById("out");
+const chosen = new Set();
+const esc = t => String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function render(){
+  grid.innerHTML = "";
+  REFS.forEach(r=>{
+    const wrap = document.createElement("div"); wrap.className="cardwrap";
+    const c = document.createElement("div"); c.className="card"+(chosen.has(r.id)?" sel":"");
+    c.innerHTML =
+      `<div class="pick">✓</div>`+
+      `<img class="thumb" src="${esc(r.thumb)}" alt="" loading="lazy" onerror="this.style.opacity=.3">`+
+      `<div class="body">`+
+        `<span class="estrutura">${esc(r.estrutura)}</span>`+
+        `<span class="hook">${esc(r.hook)}</span>`+
+        `<div class="tags">${(r.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`+
+        `<span class="meta">nicho de origem: ${esc(r.nicho||"—")}</span>`+
+        `<a class="src" href="${esc(r.fonte)}" target="_blank" rel="noopener">${esc(r.fonte)}</a>`+
+      `</div>`;
+    c.onclick = e=>{ if(e.target.classList.contains("src")) return;
+      chosen.has(r.id)?chosen.delete(r.id):chosen.add(r.id); update(); };
+    wrap.appendChild(c); grid.appendChild(wrap);
+  });
+  update();
+}
+function update(){
+  countEl.textContent = chosen.size+" selecionada"+(chosen.size===1?"":"s");
+  document.querySelectorAll(".card").forEach((c,i)=>c.classList.toggle("sel",chosen.has(REFS[i].id)));
+}
+document.getElementById("copy").onclick = ()=>{
+  const picks = REFS.filter(r=>chosen.has(r.id))
+    .map(r=>`- ${r.estrutura} | ref: ${r.fonte} | imagem: ${r.imagem} | hook: ${r.hook}`);
+  out.style.display="block";
+  out.textContent = picks.length ? "SELEÇÃO (cole no plano):\n"+picks.join("\n") : "Nada selecionado ainda.";
+  if(navigator.clipboard && picks.length) navigator.clipboard.writeText(picks.join("\n")).catch(()=>{});
+};
+
+/* self-check: falha alto se REFS estiver malformado */
+(function validate(){
+  const ids=new Set(REFS.map(r=>r.id)); const p=[];
+  if(ids.size!==REFS.length) p.push("ids duplicados");
+  REFS.forEach(r=>{ ["id","estrutura","fonte"].forEach(k=>{ if(!r[k]) p.push(`ref sem ${k}`); }); });
+  console.assert(p.length===0, "REFS inválido:\n"+p.join("\n"));
+})();
+
+render();
+</script>
+</body>
+</html>
