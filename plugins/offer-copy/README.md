@@ -113,6 +113,15 @@ ctx_search({
 
 ## Instalação
 
+Claude Code (marketplace `douravita`, no repo `Ianfr13/marketing`):
+
+```
+/plugin marketplace add Ianfr13/marketing
+/plugin install offer-copy@douravita
+```
+
+Grok:
+
 ```bash
 grok plugin install ./plugins/offer-copy --trust
 ```
