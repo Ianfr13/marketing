@@ -1,0 +1,27 @@
+Create a Brazilian Meta feed ad creative, 4:5 vertical portrait, designed like an editorial "founder's letter" on textured paper. Brazilian Portuguese.
+
+BRAND: DouraVita Creatina — pure creatine (100% Eurofins certified) for women 50+. Honest, premium, founder-led.
+
+REFERENCE IMAGES:
+- The FIRST reference image is the hero product: a purple DouraVita "CREATINA" jar (300g). Reproduce faithfully, same label and text.
+- The SECOND reference image is the DouraVita wordmark logo (dark + gold asterisk). Reproduce exactly, correct spelling "DouraVita".
+
+BACKGROUND: light off-white textured paper (#F3F1EC) with a thin deep-violet (#5A4B99) rectangular border framing the whole card.
+
+LAYOUT:
+1) TOP-LEFT: the "DouraVita" wordmark logo, small.
+2) HEADLINE (left-aligned, large bold black sans-serif): "O lote de maio esta acabando" -> render "O lote de maio está acabando".
+3) BODY LETTER (left-aligned, dark gray, a few short paragraphs, comfortable serif or clean sans). Render this text with correct accents:
+   "A maioria das creatinas no Brasil tem ate 20% menos pureza do que diz no rotulo."
+   "Por isso criei a DouraVita: a unica com 100% de pureza certificada pela Eurofins (padrao ouro)."
+   "O lote de maio ja esta com mais de 80% vendido. O proximo so chega em junho."
+   "Esta e a ultima chance de garantir o seu com Compre 1, Leve 2 e garantia de 180 dias."
+   -> with accents: "ate"->"até", "rotulo"->"rótulo", "unica"->"única", "padrao"->"padrão", "ja"->"já", "proximo"->"próximo", "so"->"só", "Esta e"->"Esta é", "ultima"->"última".
+   Highlight the phrases "100% de pureza certificada pela Eurofins" and "Compre 1, Leve 2" in deep violet bold.
+4) PRODUCT: the purple CREATINA jar on the right side, mid-area, with a soft shadow.
+5) SIGNATURE (bottom-left): bold "Ian Francio" then a lighter line "DouraVita / Fundador".
+
+TEXT TO RENDER (Brazilian Portuguese — exact accents, no English, no spelling errors):
+"DouraVita", "O lote de maio está acabando", "A maioria das creatinas no Brasil tem até 20% menos pureza do que diz no rótulo.", "Por isso criei a DouraVita: a única com 100% de pureza certificada pela Eurofins (padrão ouro).", "O lote de maio já está com mais de 80% vendido. O próximo só chega em junho.", "Esta é a última chance de garantir o seu com Compre 1, Leve 2 e garantia de 180 dias.", "Ian Francio", "DouraVita / Fundador".
+
+STYLE: clean editorial founder-letter. Paper texture, violet border, near-black headline, violet highlights. Highly legible. No clutter, no extra text, no human faces.

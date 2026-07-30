@@ -1,0 +1,26 @@
+Create a high-converting Brazilian Meta feed ad creative, 1:1 square, photorealistic, "problem list -> solution" format with arrows. Brazilian Portuguese.
+
+BRAND: DouraVita Creatina — pure creatine for women 50+ reversing muscle loss, fatigue, bloating. Bold, direct.
+
+REFERENCE IMAGES:
+- The FIRST reference image is the hero product: a purple DouraVita "CREATINA" jar (300g). Reproduce faithfully, same label and text.
+- The SECOND reference image is the DouraVita wordmark logo. Reproduce exactly, correct spelling "DouraVita".
+
+BACKGROUND: clean bright white with a subtle light swoosh, rounded-corner card.
+
+LAYOUT:
+1) HEADLINE (top, two lines): line 1 bold black "ANTES DE GASTAR COM MIL SUPLEMENTOS"; line 2 the words "EXPERIMENTE ISSO" in bold white inside a violet (#5A4B99) highlight box.
+2) LEFT COLUMN: a vertical list of 7 problems in bold black uppercase, each with a small black curved arrow pointing to the right toward the product:
+   - "CANSAÇO"
+   - "INCHAÇO"
+   - "PERDA DE MÚSCULO"
+   - "METABOLISMO LENTO"
+   - "FALTA DE FOCO"
+   - "PERNAS FRACAS"
+   - "INSÔNIA"
+3) RIGHT SIDE: the purple CREATINA jar standing large with a violet glow behind it, all the arrows converging toward it.
+
+TEXT TO RENDER (Brazilian Portuguese — exact accents, no English, no spelling errors):
+"DouraVita", "ANTES DE GASTAR COM MIL SUPLEMENTOS", "EXPERIMENTE ISSO", "CANSAÇO", "INCHAÇO", "PERDA DE MÚSCULO", "METABOLISMO LENTO", "FALTA DE FOCO", "PERNAS FRACAS", "INSÔNIA".
+
+STYLE: bold, clean, direct-response. White background, black list text, violet highlight + violet product glow. Black curved arrows. Highly legible. No clutter, no extra text, no human faces.

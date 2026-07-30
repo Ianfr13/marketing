@@ -1,0 +1,22 @@
+Create a premium Brazilian Meta (Facebook/Instagram) feed ad creative, 4:5 vertical portrait, photorealistic, first-person testimonial "before/after" story format for a women's supplement. Brazilian Portuguese.
+
+BRAND: DouraVita Creatina — pure creatine for women 50+ reversing muscle loss / menopause. Trustworthy, warm, real (not glossy).
+
+REFERENCE IMAGES (use exactly, do NOT alter the women's faces):
+- The FIRST reference image is the BEFORE photo: a tired ~54-year-old Brazilian woman resting her head on her hand at a kitchen table. Use it as-is in the BEFORE panel.
+- The SECOND reference image is the AFTER photo: the SAME woman, now smiling and energetic, carrying grocery bags. Use it as-is in the AFTER panel.
+- The THIRD reference image is the product: a purple DouraVita "CREATINA" jar (300g). Reproduce faithfully, same label and text.
+
+BACKGROUND: soft warm blush / cream (#F7EBEC) rounded-corner card.
+
+LAYOUT (top to bottom):
+1) HEADLINE (centered, bold, deep violet #5A4B99): "Como recuperei minha forca aos 54" then a second line "em apenas 21 dias" -> render with accents: "Como recuperei minha força aos 54" / "em apenas 21 dias".
+2) A rounded violet pill with white text centered: "Com so 5g por dia" -> render: "Com só 5g por dia".
+3) BEFORE/AFTER: two side-by-side photo panels separated by a thin divider. Left = the FIRST reference (before), small white label "Antes" in the corner. Right = the SECOND reference (after), small white label "Depois" in the corner.
+4) A circular price badge with a gold ring, overlapping the top-right of the photos: inside, "R$ 380" with a red strike-through line through it, then "Agora" then "R$ 247" in bold violet.
+5) The purple CREATINA jar (third reference) in the bottom-right corner with a soft shadow and a small spill of product, plus a tiny tag "Compre 1, Leve 2".
+
+TEXT TO RENDER (Brazilian Portuguese — exact accents, no English, no spelling errors):
+"Como recuperei minha força aos 54", "em apenas 21 dias", "Com só 5g por dia", "Antes", "Depois", "R$ 380", "Agora", "R$ 247", "Compre 1, Leve 2".
+
+STYLE: warm, authentic, trustworthy testimonial ad. Keep the two reference photos photorealistic and unmodified (do not beautify or change the woman). Deep violet + gold + blush palette. Highly legible type. No extra text, no extra people.

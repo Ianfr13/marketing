@@ -1,0 +1,25 @@
+Create a clean Brazilian Meta feed ad creative, 1:1 square, photorealistic product render with annotated benefit callouts (medical-infographic style). Brazilian Portuguese.
+
+BRAND: DouraVita Creatina — pure creatine (100% Eurofins) for women 50+. Premium, scientific, calm.
+
+REFERENCE IMAGES:
+- The FIRST reference image is the hero product: a purple DouraVita "CREATINA" jar (300g). Reproduce faithfully, same label and text.
+- The SECOND reference image is the DouraVita wordmark logo. Reproduce exactly, correct spelling "DouraVita".
+
+BACKGROUND: deep indigo-violet (#2E2456) rounded-corner card with a soft radial glow behind the product.
+
+LAYOUT:
+1) TOP CENTER: small white "DouraVita" wordmark.
+2) CENTER: the purple CREATINA jar floating, well-lit, with a soft glow and subtle reflection.
+3) FIVE annotated callouts around the jar — each is a thin white connector line from the jar to a small circular glowing white line-icon, with a short white label beside it. Position them spread around the jar:
+   - upper-left: wind/energy icon -> "+ Energia e foco"
+   - left: flame/metabolism icon -> "Metabolismo +32%"
+   - lower-left: water-drop icon with down-arrow -> "Adeus inchaço"
+   - upper-right: flexed-muscle icon -> "Mais força muscular"
+   - right: shield-with-check icon -> "100% pura · Eurofins"
+4) BOTTOM CENTER: a thin line of small text "Monohidratada · 200 mesh · sem gosto · 5g por dia".
+
+TEXT TO RENDER (Brazilian Portuguese — exact accents, no English, no spelling errors):
+"DouraVita", "+ Energia e foco", "Metabolismo +32%", "Adeus inchaço", "Mais força muscular", "100% pura · Eurofins", "Monohidratada · 200 mesh · sem gosto · 5g por dia".
+
+STYLE: clean premium medical-infographic. Deep violet background, white thin-line callouts and icons (glowing), violet product as hero. Highly legible. No clutter, no extra text, no human faces.

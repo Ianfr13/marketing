@@ -1,0 +1,31 @@
+Create a premium, high-converting Brazilian Meta (Facebook/Instagram) feed ad creative, 4:5 vertical portrait, photorealistic studio quality, clean editorial supplement-brand aesthetic. Brazilian Portuguese.
+
+BRAND: DouraVita — longevity supplements for adults 55+. Calm, trustworthy, science-forward (anti-hype).
+
+REFERENCE IMAGES:
+- The FIRST reference image is the EXACT product to feature as the hero: a purple/violet DouraVita "CREATINA" jar (300g, monohidratada, 100% pura). Reproduce this jar faithfully and sharply — same shape, same purple label, same logo and same label text. Do NOT redesign the label or change any text printed on it.
+- The SECOND reference image is the DouraVita wordmark logo (dark wordmark + gold asterisk). Reproduce it exactly for the top brand mark. Keep correct spelling "DouraVita".
+
+BACKGROUND: warm cream / off-white (#F4EEE2) with a soft, subtle radial highlight glow in the upper-center. Generous clean negative space. Premium and airy.
+
+LAYOUT (top to bottom):
+1) TOP CENTER: the "DouraVita" wordmark logo (from the second reference), small, centered, dark with the gold asterisk.
+2) HEADLINE (centered, very large, bold geometric sans-serif similar to Sora, dark near-black #1D1D1B), two lines:
+   Line 1: "SEM MILAGRE,"
+   Line 2: "SO CIENCIA"  -> render with correct Portuguese accents as: SÓ CIÊNCIA
+   Add a single thick gold (#F1B82C) hand-drawn underline stroke directly under the word CIÊNCIA.
+3) CENTER HERO: the purple CREATINA jar, slightly tilted (~10 degrees), floating, with a soft realistic drop shadow and a subtle pale-lilac elliptical glow beneath it. Crisp, premium product photography lighting.
+4) RIGHT-MIDDLE TRUST BADGE: a vertical rounded-rectangle card with a thin violet (#5A4B99) outline on the cream background. Inside, stacked vertically:
+   - a small gold rosette/seal icon, then bold violet text "100% PURA", then smaller text "MONOHIDRATADA"
+   - a thin horizontal divider line
+   - a small violet shield-with-check icon, then bold text "GARANTIA 30 DIAS", then smaller text "ame ou seu dinheiro de volta"
+5) BOTTOM ROW: four equal circular icons in one horizontal row, each a solid violet (#5A4B99) circle containing a clean white line icon, with a short bold label below each in dark near-black:
+   - muscular flexed arm icon -> label "Mais Forca" (render as: Mais Força)
+   - lightning bolt icon -> label "Mais Disposicao" (render as: Mais Disposição)
+   - brain icon -> label "Memoria & Foco" (render as: Memória & Foco)
+   - standing balanced person icon -> label "Mais Equilibrio" (render as: Mais Equilíbrio)
+
+TEXT TO RENDER (Brazilian Portuguese — render EXACTLY, with correct accents, no English, zero spelling errors):
+"DouraVita", "SEM MILAGRE,", "SÓ CIÊNCIA", "100% PURA", "MONOHIDRATADA", "GARANTIA 30 DIAS", "ame ou seu dinheiro de volta", "Mais Força", "Mais Disposição", "Memória & Foco", "Mais Equilíbrio".
+
+STYLE: clean, modern, premium, trustworthy. Flat vector icons (not 3D). Soft shadows. High contrast, highly legible type. Color palette: cream background, near-black text, violet (#5A4B99) accents matching the jar, gold (#F1B82C) highlights. No clutter, no extra text beyond what is specified, no human faces. Professional supplement DTC ad look.

@@ -1,0 +1,17 @@
+Create a Brazilian Meta feed ad in a 4-panel hand-drawn stick-figure comic meme format (like the "This is John" Dr. Squatch meme), 4:5 vertical portrait, on a white background with thin black panel borders. Brazilian Portuguese. Simple black-marker stick figures with round heads.
+
+BRAND: DouraVita Creatina — pure creatine for women 50+. The joke targets the CHOICE of cheap/impure creatine, never the woman's age.
+
+REFERENCE IMAGE:
+- The FIRST reference image is the product: a purple DouraVita "CREATINA" jar (300g). In the final panel a stick figure holds a simplified version of this purple jar; keep the "DouraVita / CREATINA" purple identity.
+
+FOUR PANELS (2x2 grid), each a black stick figure plus a black caption below:
+- Top-left: a neutral stick figure standing. Caption: "Esta é a Tereza."
+- Top-right: a stick figure holding a generic powder tub drawn with a big red X and the word "IMPURA" on it. Caption: "A Tereza toma creatina barata e impura."
+- Bottom-left: a tired, slumped stick figure with sweat drops. Caption: "A Tereza continua cansada e sem força."
+- Bottom-right: a happy winking stick figure holding the purple DouraVita CREATINA jar. Caption (two lines): "Não seja a Tereza." then "Tome DouraVita."
+
+TEXT TO RENDER (Brazilian Portuguese — exact accents, no English, no spelling errors):
+"Esta é a Tereza.", "A Tereza toma creatina barata e impura.", "A Tereza continua cansada e sem força.", "IMPURA", "Não seja a Tereza.", "Tome DouraVita."
+
+STYLE: clean simple black-marker stick-figure comic on white, thin black panel dividers, one small accent of purple (the DouraVita jar) and one red X. Highly legible handwritten-style captions. No extra text.

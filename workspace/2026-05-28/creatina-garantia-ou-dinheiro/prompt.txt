@@ -1,0 +1,21 @@
+Create a high-converting Brazilian Meta feed ad creative, 1:1 square, photorealistic, bold direct-response guarantee + urgency format. Brazilian Portuguese.
+
+BRAND: DouraVita Creatina — pure creatine for women 50+ reversing muscle loss. Confident, science-forward.
+
+REFERENCE IMAGES:
+- The FIRST reference image is the hero product: a purple DouraVita "CREATINA" jar (300g). Reproduce faithfully, same label and text. Do not redesign.
+- The SECOND reference image is the DouraVita wordmark logo (dark wordmark + gold asterisk). Reproduce exactly, correct spelling "DouraVita".
+
+BACKGROUND: clean bright white with a soft light-gray rounded-corner card.
+
+LAYOUT (top to bottom):
+1) HEADLINE (centered, bold heavy black sans-serif, two lines): "Mais Forca em 21 Dias" / "Ou Seu Dinheiro de Volta" -> render with accents: "Mais Força em 21 Dias" / "Ou Seu Dinheiro de Volta".
+2) CENTER: the purple CREATINA jar floating large in the center, with a soft realistic shadow and a small product spill. A round gold seal badge near it reads "180 DIAS DE GARANTIA".
+3) SUBHEADLINE (below the jar, bold, two lines, centered): "NAO DEIXE A PERDA DE MUSCULO" / "ROUBAR SUA INDEPENDENCIA" -> render with accents and with the words "PERDA DE MUSCULO" -> "PERDA DE MÚSCULO" in strong red (#C0392B), the rest in near-black: "NÃO DEIXE A PERDA DE MÚSCULO" / "ROUBAR SUA INDEPENDÊNCIA".
+4) BOTTOM: a full-width solid red (#D32F2F) rounded bar with bold white centered text: "OFERTA TERMINA HOJE".
+5) Small "DouraVita" wordmark at the very top center.
+
+TEXT TO RENDER (Brazilian Portuguese — exact accents, no English, no spelling errors):
+"DouraVita", "Mais Força em 21 Dias", "Ou Seu Dinheiro de Volta", "180 DIAS DE GARANTIA", "NÃO DEIXE A PERDA DE MÚSCULO", "ROUBAR SUA INDEPENDÊNCIA", "OFERTA TERMINA HOJE".
+
+STYLE: bold, urgent, trustworthy DR ad. White background, near-black headline, one red accent for the threat words and the bottom bar, violet product. Soft realistic shadow. Highly legible. No clutter, no extra text, no human faces.

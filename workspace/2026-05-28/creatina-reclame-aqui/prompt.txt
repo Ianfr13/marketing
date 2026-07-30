@@ -1,0 +1,25 @@
+Create a Brazilian Meta feed ad creative, 4:5 vertical portrait, designed as a "reverse psychology" review-screenshot ad that simulates a Reclame Aqui (Brazilian consumer review platform) review card. Brazilian Portuguese.
+
+BRAND: DouraVita Creatina — pure creatine for women 50+. The card reviews the company "DouraVita".
+
+REFERENCE IMAGES:
+- The FIRST reference image is the product: a purple DouraVita "CREATINA" jar (300g) — render a SMALL thumbnail of it inside the review card as the reviewed product.
+- The SECOND reference image is the DouraVita wordmark logo. Keep correct spelling "DouraVita".
+
+BACKGROUND: soft light lavender-gray (#ECEAF2), rounded-corner card.
+
+LAYOUT (top to bottom):
+1) HEADLINE (top, centered, large): word "Por favor," in light violet, then on the next line bold deep-violet "NÃO compre..." (render "NÃO compre...").
+2) CENTER: a clean white review card with soft shadow, styled like Reclame Aqui:
+   - top of the card: a small green "RECLAME AQUI" logo/wordmark on the left, and a small green pill tag on the right reading "RESPONDIDA".
+   - reviewer row: a round magenta avatar with the letter "M", then bold "Marlene S.", below it gray "Salvador, BA", and on the right gray "há 4 dias".
+   - a small thumbnail of the purple CREATINA jar with a tiny label "DouraVita · Creatina".
+   - bold review title: "Minha única reclamação..."
+   - body text (dark gray, a few lines): "Comprei sem fé. Mas em 21 dias o inchaço sumiu e a disposição voltou. Minha única reclamação? Vive esgotado! Já indiquei pra todas as amigas e agora não acho pra repor. Por favor, parem de comprar — deixem sobrar pra mim!" followed by a small smiling emoji.
+   - bottom row of the card: a green check icon then "Voltaria a fazer negócio: SIM".
+3) BOTTOM (centered, large): light-violet "...se você não quer" then bold deep-violet "voltar a ter força e energia aos 50+."
+
+TEXT TO RENDER (Brazilian Portuguese — exact accents, no English, no spelling errors):
+"Por favor,", "NÃO compre...", "RECLAME AQUI", "RESPONDIDA", "Marlene S.", "Salvador, BA", "há 4 dias", "DouraVita · Creatina", "Minha única reclamação...", "Comprei sem fé. Mas em 21 dias o inchaço sumiu e a disposição voltou. Minha única reclamação? Vive esgotado! Já indiquei pra todas as amigas e agora não acho pra repor. Por favor, parem de comprar — deixem sobrar pra mim!", "Voltaria a fazer negócio: SIM", "...se você não quer", "voltar a ter força e energia aos 50+."
+
+STYLE: clean, realistic UI mockup of a review card on a soft lavender background. Green Reclame-Aqui accents, magenta avatar, violet headlines. Highly legible. No clutter, no extra text, no human faces.

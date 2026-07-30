@@ -1,0 +1,24 @@
+Create a high-converting Brazilian Meta (Facebook/Instagram) feed ad creative, 1:1 square, photorealistic product render combined with a clean infographic, modern DTC supplement aesthetic. Brazilian Portuguese.
+
+BRAND: DouraVita — longevity supplements for adults 55+. Science-forward, anti-misinformation, respectful (never patronizing).
+
+REFERENCE IMAGES:
+- The FIRST reference image is the EXACT hero product: a purple/violet DouraVita "CREATINA" jar (300g). Reproduce it faithfully and sharply — same shape, same purple label, same logo and label text. Do NOT redesign the label.
+- The SECOND reference image is the DouraVita wordmark logo (dark wordmark + gold asterisk). Reproduce it exactly. Keep correct spelling "DouraVita".
+
+BACKGROUND: very light warm gray / off-white (#F1EFEF), with a soft rounded-corner card framing. Clean and bright.
+
+LAYOUT:
+1) TOP CENTER: small "DouraVita" wordmark.
+2) HEADLINE (top, centered, bold heavy sans-serif): "3 MENTIRAS QUE TE CONTARAM SOBRE A CREATINA" — render the single word "MENTIRAS" in strong red (#C0392B); render all the other words in near-black (#1A1A1A).
+3) THREE NUMBERED POINTS stacked on the LEFT side. Each row starts with a solid red (#C0392B) circle containing a white number (1, 2, 3), followed by two short lines of dark-gray text. Render with correct Portuguese accents:
+   - 1  "É coisa de jovem." Mentira: depois dos 55 é quando ela mais ajuda a manter força e músculo.
+   - 2  "Vai me inchar." Mentira: a água entra no músculo, não embaixo da pele.
+   - 3  "É só modismo." Mentira: é das substâncias mais estudadas pela ciência.
+4) PRODUCT: the purple CREATINA jar standing on a clean white cylindrical pedestal, on the RIGHT side, in the mid-to-lower area, with a soft realistic shadow.
+5) BOTTOM: a black rounded-rectangle CTA bar spanning most of the width, with white bold centered text: "Pronto pra recuperar a força que disseram que não era pra você?" followed by an eyes emoji.
+
+TEXT TO RENDER (Brazilian Portuguese — render EXACTLY, correct accents, no English, zero spelling errors):
+"DouraVita", "3 MENTIRAS QUE TE CONTARAM SOBRE A CREATINA", "É coisa de jovem.", "Mentira: depois dos 55 é quando ela mais ajuda a manter força e músculo.", "Vai me inchar.", "Mentira: a água entra no músculo, não embaixo da pele.", "É só modismo.", "Mentira: é das substâncias mais estudadas pela ciência.", "Pronto pra recuperar a força que disseram que não era pra você?".
+
+STYLE: clean, modern, bold, trustworthy editorial infographic. Light background, near-black text, a single red accent (#C0392B) used only for the word MENTIRAS and the number circles, violet product as the only other strong color. Soft realistic product shadow. Highly legible type. No clutter, no extra text beyond what is specified, no human faces.

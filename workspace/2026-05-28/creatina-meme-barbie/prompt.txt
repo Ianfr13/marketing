@@ -1,0 +1,16 @@
+Create a Brazilian Meta feed ad in the viral "top caption / image / bottom caption" meme format, 4:5 vertical portrait. Brazilian Portuguese.
+
+BRAND: DouraVita Creatina — pure creatine for women 50+.
+
+REFERENCE IMAGE:
+- The FIRST reference image is the product: a purple DouraVita "CREATINA" jar (300g). The woman holds it; keep its purple label identity.
+
+LAYOUT:
+1) TOP: a white band with left-aligned black casual sans-serif caption (like an Instagram meme): "eu depois de 21 dias tomando creatina 100% pura todo dia:".
+2) CENTER (large image area): a stylized, glossy, doll-like / 3D-rendered cheerful woman about 55 years old with elegant gray-blonde hair, glowing healthy skin, wearing comfy lilac athleisure, sitting serene-but-strong in a sunny garden with soft flowers, holding the purple DouraVita CREATINA jar with both hands near her chest, eyes calm and happy. Polished "stylized doll" aesthetic.
+3) BOTTOM: a white band with left-aligned black caption: "5g por dia, sem gosto, dissolve no café. Voltei a ter a disposição de 20 anos atrás." followed by a small flexed-arm emoji.
+
+TEXT TO RENDER (Brazilian Portuguese — exact accents, no English, no spelling errors):
+"eu depois de 21 dias tomando creatina 100% pura todo dia:", "5g por dia, sem gosto, dissolve no café. Voltei a ter a disposição de 20 anos atrás."
+
+STYLE: playful viral meme look, clean white caption bands, glossy stylized character, warm sunny palette with lilac accents. Highly legible captions. Only one woman, no extra text.

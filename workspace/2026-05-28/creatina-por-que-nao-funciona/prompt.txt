@@ -1,0 +1,27 @@
+Create a premium Brazilian Meta feed ad creative, 4:5 vertical portrait, dramatic dark "education / ingredient breakdown" format. Brazilian Portuguese.
+
+BRAND: DouraVita Creatina — the purest creatine in Brazil (100% Eurofins certified) for women 50+. Premium, scientific.
+
+REFERENCE IMAGES:
+- The FIRST reference image is the product: a purple DouraVita "CREATINA" jar (300g). Reproduce faithfully, same label and text.
+- The SECOND reference image is the DouraVita wordmark logo. Reproduce exactly, correct spelling "DouraVita".
+
+BACKGROUND: near-black (#0C0C0E) rounded-corner card, premium and dramatic.
+
+LAYOUT:
+1) HEADLINE (top, centered, bold white heavy sans-serif, two lines): "POR QUE A SUA" / "CREATINA NÃO FUNCIONA".
+2) CENTER: a glowing, semi-transparent anatomical strong female arm/bicep (or flexed muscle) with a warm energy glow around it, conveying strength.
+3) SIX quality callouts arranged around the central muscle (three on the left, three on the right), each a small glossy icon with a short white label below it:
+   - "Monohidratada premium"
+   - "200 mesh (sem gosto)"
+   - "Análise lote a lote"
+   - "Zero metais pesados"
+   - "100% pureza Eurofins"
+   - "Dose certa de 5g"
+4) BOTTOM: the purple CREATINA jar (small, left), next to two lines of text: white "A maioria das creatinas tem ate 20% menos pureza que o rotulo." then highlighted "A DouraVita e 100% certificada Eurofins." -> render with accents: "A maioria das creatinas tem até 20% menos pureza que o rótulo." / "A DouraVita é 100% certificada Eurofins." (render "DouraVita" and "100% certificada Eurofins" in violet/pink).
+5) A violet (#7A4DD0) rounded CTA button with white bold text: "Sinta a diferença".
+
+TEXT TO RENDER (Brazilian Portuguese — exact accents, no English, no spelling errors):
+"POR QUE A SUA", "CREATINA NÃO FUNCIONA", "Monohidratada premium", "200 mesh (sem gosto)", "Análise lote a lote", "Zero metais pesados", "100% pureza Eurofins", "Dose certa de 5g", "A maioria das creatinas tem até 20% menos pureza que o rótulo.", "A DouraVita é 100% certificada Eurofins.", "Sinta a diferença".
+
+STYLE: dramatic dark premium infographic. Near-black background, white text, glossy glowing icons, warm muscle glow, violet/pink accents and CTA. Highly legible. No clutter, no extra text, no faces.

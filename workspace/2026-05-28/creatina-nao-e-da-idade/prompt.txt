@@ -1,0 +1,25 @@
+Create a Brazilian Meta feed ad creative, 4:5 vertical portrait, in a cute 3D claymation / Pixar-style render. Brazilian Portuguese.
+
+BRAND: DouraVita Creatina — pure creatine for women 50+ (menopause, muscle loss). Empathetic, modern.
+
+REFERENCE IMAGES:
+- The FIRST reference image is the product: a purple DouraVita "CREATINA" jar (300g). Keep its purple label identity; you may render it in the same soft 3D style as the scene.
+- The SECOND reference image is the DouraVita wordmark logo. Keep correct spelling "DouraVita".
+
+BACKGROUND: soft lavender (#D8D2EC) studio gradient.
+
+SCENE: a cute stylized 3D-clay sad woman around 55 years old with gray-brown hair in a messy bun, wearing a cozy sweater, sitting hugging her knees on a simple 3D-clay chair in the lower-center, looking tired with under-eye shadows. Render in smooth matte 3D-clay style (like soft Pixar / Blender clay).
+
+SYMPTOM ICONS: five soft 3D-clay symptom icons floating around the upper area, each with a small dark-gray label below:
+   - hair strands falling -> "Queda de cabelo"
+   - steaming bowl -> "Fome sem fim"
+   - shaky leg -> "Pernas cansadas"
+   - cracked fingernail -> "Unhas fracas"
+   - crescent moon with Z -> "Insônia"
+
+BOTTOM BANNER: a rounded violet (#6A2CC0) banner with bold text, two lines: line 1 white "A IDADE NÃO CAUSA ESSES SINTOMAS." line 2 yellow (#F5D020) "A PERDA DE MÚSCULO CAUSA." To the right of the banner, the purple CREATINA jar rendered in the same 3D-clay style.
+
+TEXT TO RENDER (Brazilian Portuguese — exact accents, no English, no spelling errors):
+"Queda de cabelo", "Fome sem fim", "Pernas cansadas", "Unhas fracas", "Insônia", "A IDADE NÃO CAUSA ESSES SINTOMAS.", "A PERDA DE MÚSCULO CAUSA.".
+
+STYLE: soft 3D claymation / Pixar render, matte surfaces, gentle lighting, lavender palette with violet + yellow banner accent. Empathetic not scary. Highly legible. No extra text, only the one woman.

@@ -1,0 +1,25 @@
+Create a Brazilian Meta feed ad creative, 1:1 square, designed as a tongue-in-cheek "official statement / apology" letter. Brazilian Portuguese.
+
+BRAND: DouraVita Creatina — pure creatine (100% Eurofins) for women 50+. Warm, witty, premium.
+
+REFERENCE IMAGES:
+- The FIRST reference image is the product: a purple DouraVita "CREATINA" jar (300g). Show two or three of these jars tucked into the corners. Reproduce the purple label.
+- The SECOND reference image is the DouraVita wordmark logo. Reproduce exactly, correct spelling "DouraVita".
+
+BACKGROUND: a white rounded card centered, with deep-violet (#5A4B99) and gold (#F1B82C) diagonal corner accents (top-left violet triangle, bottom-right gold triangle). The purple CREATINA jars placed at the left and right edges.
+
+LAYOUT (centered text inside the white card):
+1) HEADLINE (top, bold deep-violet, uppercase): "PEDIDO OFICIAL DE DESCULPAS".
+2) BODY (dark gray, centered, short paragraphs). Render with correct accents:
+   "Precisamos pedir desculpas pelo caos que a Creatina DouraVita causou."
+   "Aparentemente, ser 100% pura (certificada Eurofins) tem efeitos colaterais:"
+   "Mais de 11 mil mulheres voltaram a ter força, energia e disposição — e esgotaram nosso lote antes da hora."
+   "Se você acordou mais disposta, perdeu o inchaço ou voltou a usar saia depois de anos... a culpa é nossa. Desculpa."
+3) P.S. line (bold): "P.S. Pra compensar: Compre 1, Leve 2 — enquanto durar o lote."
+4) SIGNATURE (small): "Com carinho, Equipe DouraVita".
+5) Small "DouraVita" wordmark at the bottom center.
+
+TEXT TO RENDER (Brazilian Portuguese — exact accents, no English, no spelling errors):
+"PEDIDO OFICIAL DE DESCULPAS", "Precisamos pedir desculpas pelo caos que a Creatina DouraVita causou.", "Aparentemente, ser 100% pura (certificada Eurofins) tem efeitos colaterais:", "Mais de 11 mil mulheres voltaram a ter força, energia e disposição — e esgotaram nosso lote antes da hora.", "Se você acordou mais disposta, perdeu o inchaço ou voltou a usar saia depois de anos... a culpa é nossa. Desculpa.", "P.S. Pra compensar: Compre 1, Leve 2 — enquanto durar o lote.", "Com carinho, Equipe DouraVita", "DouraVita".
+
+STYLE: clean witty editorial "official statement" card. White card, violet + gold corner accents, near-black body text, violet headline. Purple jars in corners. Highly legible. No human faces, no extra text.
