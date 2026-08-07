@@ -1,0 +1,107 @@
+meta:
+  title: "Douravita Creatine — Kitchen Morning Ritual"
+  aspect_ratio: "16:9"
+  platform: higgsfield
+
+style_prefix: null
+
+assets:
+  - id: char_hero
+    type: character
+    desc: "woman in her mid-50s; soft square face; silver-streaked dark bob to jaw; warm olive skin; rust-red linen shirt; calm steady eyes"
+    reference: null
+    prompt: null
+
+  - id: prod_creatine
+    type: product
+    desc: "matte white cylindrical jar, amber label with gold serif wordmark DOURAVITA, black screw lid, 300g creatine monohydrate"
+    reference: refs/prod_creatine.jpg
+    prompt: null
+
+  - id: loc_kitchen
+    type: location
+    desc: "sunlit mid-century kitchen; white subway tile; oak island counter center; window stage-right with morning light; single potted herb on sill"
+    reference: null
+    prompt: null
+
+boards:
+  - id: "1A"
+    duration: 25
+    mode: R2V
+    surface: seedance-2.5
+    # uses order == @ImageN / upload order in runbook (masters then start frame)
+    uses:
+      - char_hero
+      - prod_creatine
+      - loc_kitchen
+      - frame_1A_start
+    derived:
+      - id: frame_1A_start
+        from: [char_hero, prod_creatine, loc_kitchen]
+        prompt: >-
+          Place the woman from Figure 1 into the kitchen from Figure 3, standing
+          at the oak island, right hand resting on the counter beside the jar
+          from Figure 2. Keep the face, hair, and wardrobe completely unchanged.
+          Keep the jar logo, label layout, and proportions completely unchanged.
+          Morning window light from stage-right. Medium wide, eye level, 16:9.
+    # age stays on master desc only; board cast avoids age markers when possible
+    characters: "one woman — soft square face; silver-streaked dark bob; rust-red linen shirt"
+    scene: "Morning kitchen. Woman at oak island, jar of creatine on counter stage-left of her right hand. Window light stage-right."
+    locks:
+      - "one woman only"
+      - "one jar only"
+      - "rust-red linen shirt unchanged"
+      - "jar logo DOURAVITA unchanged"
+      - "screen direction: window stage-right"
+    beats:
+      - t: "00-08"
+        shot: "medium wide, 35mm, eye level, slow dolly in"
+        action: "Woman stands at island, looks at jar, plants left hand on counter. End state: left hand flat on counter, eyes on jar."
+      - t: "08-17"
+        shot: "medium close-up, 50mm, locked-off"
+        action: "She lifts the jar with both hands, turns label toward camera, thumbs the lid. End state: jar held chest-high, label readable."
+      - t: "17-25"
+        shot: "medium, 40mm, gentle push in"
+        action: "She sets the jar down without sliding, exhales, small half-smile toward window light. End state: jar on counter, hands free, soft smile held."
+    audio: "diegetic room tone, soft jar lid click at 14s, no dialogue"
+    override: null
+
+  - id: "1B"
+    duration: 25
+    mode: R2V
+    surface: seedance-2.5
+    # uses order == @ImageN / upload order in runbook (must byte-match ledger)
+    uses:
+      - char_hero
+      - prod_creatine
+      - loc_kitchen
+      - frame_1B_start
+    derived:
+      - id: frame_1B_start
+        from: [char_hero, prod_creatine, loc_kitchen]
+        prompt: >-
+          Place the woman from Figure 1 into the kitchen from Figure 3, mid-pour:
+          left hand steadies a clear glass of water on the island, right hand
+          tips the jar from Figure 2. Keep face, hair, wardrobe completely
+          unchanged. Keep jar logo and geometry completely unchanged. Same
+          morning light stage-right. Medium shot, eye level, 16:9.
+    characters: "one woman — soft square face; silver-streaked dark bob; rust-red linen shirt"
+    scene: "Same kitchen. Woman scoops creatine into water glass, drinks. Jar stays on island."
+    locks:
+      - "one woman only"
+      - "one jar only"
+      - "one clear glass"
+      - "rust-red linen shirt unchanged"
+      - "match-cut from 1A: jar on counter stage-left of her"
+    beats:
+      - t: "00-09"
+        shot: "medium, 40mm, eye level, parallel tracking left to right"
+        action: "Opens jar, scoops powder into water glass on counter. End state: scoop empty, jar upright, glass cloudy."
+      - t: "09-17"
+        shot: "close-up, 85mm, rack focus from glass to her eyes"
+        action: "Stirs once, lifts glass, looks toward window. End state: glass at lips, eyes soft on light."
+      - t: "17-25"
+        shot: "medium close-up, 50mm, slow dolly out"
+        action: "Drinks, sets glass beside jar, both palms on island, quiet breath. End state: glass and jar side by side, calm hold."
+    audio: "diegetic pour and stir SFX, soft swallow, room tone; no dialogue"
+    override: null
