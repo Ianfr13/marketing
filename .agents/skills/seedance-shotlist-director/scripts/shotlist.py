@@ -125,6 +125,36 @@ EDIT_MODES = frozenset(
     {"EXTEND", "REGION_EDIT", "TIMESTAMP_EDIT", "CAMERA_EDIT"}
 )
 
+# Speech rate bands (words/sec) — field-verified pt-BR heuristic; overridable via meta.speech_rate_wps
+DEFAULT_SPEECH_RATE_WPS: dict[str, tuple[float, float]] = {
+    "slow": (1.8, 2.4),
+    "normal": (2.4, 3.0),
+    "fast": (3.0, 3.6),
+}
+PACE_DELIVERY: dict[str, str] = {
+    "slow": "calm, measured delivery",
+    "normal": "natural, conversational rhythm",
+    "fast": "brisk, energetic delivery, no long pauses",
+}
+VALID_PACES = frozenset(DEFAULT_SPEECH_RATE_WPS.keys())
+MIN_BOARD_DURATION = 4
+MAX_BOARD_DURATION = 25
+SPEECH_BAND_MARGIN = 0.10  # WARN within 10% outside hard band
+
+# Asset generation post-action (field-verified: Image tab of CS project, not Save to Elements)
+ASSET_IMAGE_TAB_ACTION = (
+    "Generate in project Image tab (Nano Banana Pro, 2K, quantity 1/4); "
+    "reuse via project asset selector — do not Save to Elements unless uploading a local file"
+)
+NSFW_POLICY = (
+    "NSFW false positive: one retry only with benign-content lock in prompt; "
+    "if it repeats, mark failed and move on (credits refunded — do not re-send identical)"
+)
+BENIGN_CONTENT_LOCK = (
+    "Benign content lock: professional educational wellness content only; "
+    "no sexual, violent, or prohibited imagery."
+)
+
 DERIVED_IDENTITY_LOCK = (
     "Keep the face/logo/geometry completely unchanged for every identity reference. "
     "Change only the single axis described below."
@@ -375,8 +405,8 @@ def strip_age_from_desc(desc: str) -> str:
 
 def collect_text_fields(board: dict[str, Any]) -> list[tuple[str, str]]:
     fields: list[tuple[str, str]] = []
-    for key in ("characters", "scene", "audio", "override", "acting"):
-        if board.get(key):
+    for key in ("characters", "scene", "audio", "override", "acting", "action"):
+        if board.get(key) is not None and board.get(key) != "":
             fields.append((key, str(board[key])))
     for lock in board.get("locks") or []:
         fields.append(("lock", str(lock)))
@@ -385,7 +415,7 @@ def collect_text_fields(board: dict[str, Any]) -> list[tuple[str, str]]:
             if beat.get("shot"):
                 fields.append(("shot", str(beat["shot"])))
             if beat.get("action"):
-                fields.append(("action", str(beat["action"])))
+                fields.append(("beat.action", str(beat["action"])))
     for d in board.get("derived") or []:
         if isinstance(d, dict) and d.get("prompt"):
             fields.append(("derived", str(d["prompt"])))
@@ -395,6 +425,246 @@ def collect_text_fields(board: dict[str, Any]) -> list[tuple[str, str]]:
                 if dlg.get(k):
                     fields.append((f"dialogue.{k}", str(dlg[k])))
     return fields
+
+
+# ---------------------------------------------------------------------------
+# speech / duration / reuse helpers (field-verified dynamic duration)
+# ---------------------------------------------------------------------------
+
+
+def board_has_dialogue(board: dict[str, Any]) -> bool:
+    dialogue = board.get("dialogue") or []
+    if not isinstance(dialogue, list) or not dialogue:
+        return False
+    for dlg in dialogue:
+        if isinstance(dlg, dict) and str(dlg.get("line") or "").strip():
+            return True
+    return False
+
+
+def board_dialogue_lines(board: dict[str, Any]) -> list[tuple[str, str]]:
+    """Return list of (character_id, line_text) for spoken dialogue."""
+    out: list[tuple[str, str]] = []
+    for dlg in board.get("dialogue") or []:
+        if not isinstance(dlg, dict):
+            continue
+        line = str(dlg.get("line") or "").strip()
+        if not line:
+            continue
+        out.append((str(dlg.get("character") or "speaker"), line))
+    return out
+
+
+def board_dialogue_word_count(board: dict[str, Any]) -> int:
+    """Count words inside spoken lines (the text that lands in {...} braces)."""
+    total = 0
+    for _, line in board_dialogue_lines(board):
+        total += word_count(line)
+    return total
+
+
+def board_pace(board: dict[str, Any]) -> str:
+    pace = str(board.get("pace") or "normal").strip().lower()
+    return pace if pace in VALID_PACES else "normal"
+
+
+def speech_rate_band(
+    project: dict[str, Any], pace: str
+) -> tuple[float, float]:
+    """Return (lo, hi) words/sec for pace, honouring meta.speech_rate_wps overrides."""
+    overrides = (project.get("meta") or {}).get("speech_rate_wps") or {}
+    if isinstance(overrides, dict) and pace in overrides:
+        raw = overrides[pace]
+        if isinstance(raw, (list, tuple)) and len(raw) == 2:
+            try:
+                return float(raw[0]), float(raw[1])
+            except (TypeError, ValueError):
+                pass
+    return DEFAULT_SPEECH_RATE_WPS.get(pace, DEFAULT_SPEECH_RATE_WPS["normal"])
+
+
+def mid_rate(lo: float, hi: float) -> float:
+    return (float(lo) + float(hi)) / 2.0
+
+
+def is_talking_head(board: dict[str, Any]) -> bool:
+    """Return talking-head mode. Only strict YAML bool True/False is accepted when set.
+
+    Non-bool values are rejected at validate time; here they fall back to default
+    so prompt assembly does not treat the string 'false' as truthy.
+    """
+    if "talking_head" in board:
+        val = board.get("talking_head")
+        if isinstance(val, bool):
+            return val
+        # invalid type — treat as default (dialogue → True) for assembly safety;
+        # validate_project emits FAIL SCHEMA for non-bool
+        return board_has_dialogue(board)
+    # Default: dialogue boards are talking-head unless explicitly false
+    return board_has_dialogue(board)
+
+
+def board_reuse_mode(board: dict[str, Any]) -> str:
+    """Return 'master' (default) or 'derived' when derived assets are declared."""
+    explicit = board.get("reuse")
+    if explicit is not None:
+        return str(explicit).strip().lower()
+    raw_derived = board.get("derived") or []
+    if isinstance(raw_derived, list) and any(
+        isinstance(d, dict) and d.get("id") for d in raw_derived
+    ):
+        return "derived"
+    return "master"
+
+
+def beats_have_explicit_timestamps(board: dict[str, Any]) -> bool:
+    beats = board.get("beats") or []
+    if not isinstance(beats, list):
+        return False
+    for beat in beats:
+        if isinstance(beat, dict) and beat.get("t") is not None:
+            return True
+    return False
+
+
+def compute_duration_from_speech(
+    project: dict[str, Any], board: dict[str, Any]
+) -> int:
+    """duration = clamp(round(words / mid_rate) + 1s breathing, 4, 25).
+
+    Deterministic for the same yaml. Caller must FAIL before clamp when the
+    unclamped value exceeds 25 (never speed past the pace band).
+    """
+    words = board_dialogue_word_count(board)
+    pace = board_pace(board)
+    lo, hi = speech_rate_band(project, pace)
+    mid = mid_rate(lo, hi)
+    if mid <= 0:
+        mid = mid_rate(*DEFAULT_SPEECH_RATE_WPS["normal"])
+    raw = round(words / mid) + 1
+    return max(MIN_BOARD_DURATION, min(MAX_BOARD_DURATION, raw))
+
+
+def unclamped_speech_duration(
+    project: dict[str, Any], board: dict[str, Any]
+) -> int:
+    words = board_dialogue_word_count(board)
+    pace = board_pace(board)
+    lo, hi = speech_rate_band(project, pace)
+    mid = mid_rate(lo, hi)
+    if mid <= 0:
+        mid = mid_rate(*DEFAULT_SPEECH_RATE_WPS["normal"])
+    return round(words / mid) + 1
+
+
+def effective_duration(project: dict[str, Any], board: dict[str, Any]) -> int:
+    """Explicit duration if set; else compute from dialogue; else 0 (invalid)."""
+    d = board.get("duration")
+    if isinstance(d, int) and not isinstance(d, bool) and d >= 1:
+        return d
+    if board_has_dialogue(board):
+        return compute_duration_from_speech(project, board)
+    return 0
+
+
+def distribute_beats_proportionally(
+    beats: list[dict[str, Any]], duration: int
+) -> list[dict[str, Any]]:
+    """Assign t ranges proportionally across duration — deterministic.
+
+    Requires n <= duration so every beat gets a positive-length interval.
+    Caller (validate) must FAIL when n > duration.
+    """
+    n = len(beats)
+    if n == 0:
+        return []
+    if duration < 1:
+        duration = MIN_BOARD_DURATION
+    if n > duration:
+        # Cannot produce positive integer-second intervals; leave as empty
+        # so assembly fails loudly rather than emit 00-00 ranges.
+        raise ValueError(
+            f"cannot distribute {n} untimed beats over {duration}s "
+            f"(need duration >= beat count for positive intervals)"
+        )
+    out: list[dict[str, Any]] = []
+    for i, beat in enumerate(beats):
+        start = int(round(i * duration / n))
+        end = int(round((i + 1) * duration / n))
+        if end <= start:
+            end = min(duration, start + 1)
+        if i == n - 1:
+            end = duration
+        if i == 0:
+            start = 0
+        b = dict(beat)
+        b["t"] = f"{start:02d}-{end:02d}"
+        out.append(b)
+    # Fix any residual gaps/overlaps from rounding while staying deterministic
+    fixed: list[dict[str, Any]] = []
+    for i, b in enumerate(out):
+        start, end = parse_beat_t(str(b["t"]))
+        if i > 0:
+            prev_end = parse_beat_t(str(fixed[-1]["t"]))[1]
+            start = prev_end
+        if i == len(out) - 1:
+            end = duration
+        if end <= start:
+            end = min(duration, start + 1)
+        b2 = dict(b)
+        b2["t"] = f"{start:02d}-{end:02d}"
+        fixed.append(b2)
+    return fixed
+
+
+def resolve_board_beats(
+    project: dict[str, Any], board: dict[str, Any]
+) -> list[dict[str, Any]]:
+    """Return beats with timestamps for prompt assembly.
+
+    - explicit timestamps kept as-is
+    - all beats without t → proportional distribution over effective duration
+    - mixed timed/untimed → rejected at validate; if reached, raise
+    - no beats + action → single continuous take over full duration
+    - no beats, no action → empty list
+    """
+    duration = effective_duration(project, board)
+    raw = board.get("beats")
+    if isinstance(raw, list) and raw:
+        typed = [b for b in raw if isinstance(b, dict)]
+        has_t = [b.get("t") is not None for b in typed]
+        if all(has_t):
+            return typed
+        if any(has_t) and not all(has_t):
+            raise ValueError(
+                "mixed timed and untimed beats are not allowed "
+                "(give every beat a t, or omit t on all)"
+            )
+        # all missing t → proportional
+        return distribute_beats_proportionally(typed, duration)
+    action = board.get("action")
+    if action is not None and str(action).strip():
+        return [
+            {
+                "t": f"00-{duration:02d}" if duration < 100 else f"0-{duration}",
+                "shot": "medium, eye level, locked-off continuous take",
+                "action": str(action).strip(),
+            }
+        ]
+    return []
+
+
+def speaker_display_name(
+    project: dict[str, Any], character_id: str
+) -> str:
+    masters = master_by_id(project)
+    m = masters.get(character_id)
+    if m and m.get("desc"):
+        # short tag: use id without char_ prefix for readability in formula
+        pass
+    if character_id.startswith("char_"):
+        return character_id[len("char_") :].replace("_", " ")
+    return character_id or "speaker"
 
 
 # ---------------------------------------------------------------------------
@@ -500,11 +770,94 @@ def validate_project(
         if not BOARD_ID_RE.match(str(bid)):
             fail("ID_PATTERN", f"board id does not match ^\\d+[A-Z]$: {bid}")
 
-        duration = b.get("duration")
-        if not isinstance(duration, int) or isinstance(duration, bool) or duration < 1:
+        has_dialogue = board_has_dialogue(b)
+        raw_duration = b.get("duration")
+        duration: int | None
+        auto_duration = False
+        if raw_duration is None:
+            if has_dialogue:
+                # ITEM 16: speech drives duration — compute later; validate split first
+                unclamped = unclamped_speech_duration(project, b)
+                if unclamped > MAX_BOARD_DURATION:
+                    fail(
+                        "SPEECH_SPLIT",
+                        f"board {bid}: dialogue needs ~{unclamped}s at pace "
+                        f"{board_pace(b)} — exceeds {MAX_BOARD_DURATION}s; "
+                        f"split this board (never speed past the pace band)",
+                    )
+                    duration = MAX_BOARD_DURATION
+                else:
+                    duration = compute_duration_from_speech(project, b)
+                    auto_duration = True
+            else:
+                fail(
+                    "SCHEMA",
+                    f"board {bid}: duration is required when board has no dialogue "
+                    f"(speech-driven duration only applies to dialogue boards)",
+                )
+                duration = None
+        elif not isinstance(raw_duration, int) or isinstance(raw_duration, bool):
             fail("SCHEMA", f"board {bid}: duration must be int 1..25")
-        elif duration > 25:
-            fail("DURATION", f"board {bid}: duration {duration} > 25")
+            duration = None
+        elif raw_duration < 1:
+            fail("SCHEMA", f"board {bid}: duration must be int 1..25")
+            duration = None
+        elif raw_duration > MAX_BOARD_DURATION:
+            fail(
+                "DURATION",
+                f"board {bid}: duration {raw_duration} > {MAX_BOARD_DURATION}",
+            )
+            duration = raw_duration
+        else:
+            duration = raw_duration
+
+        pace = b.get("pace")
+        if pace is not None and str(pace).strip().lower() not in VALID_PACES:
+            fail(
+                "SCHEMA",
+                f"board {bid}: invalid pace {pace!r} "
+                f"(allowed: {', '.join(sorted(VALID_PACES))})",
+            )
+
+        # Speech band validation when dialogue + explicit duration
+        if (
+            has_dialogue
+            and isinstance(duration, int)
+            and not isinstance(duration, bool)
+            and not auto_duration
+        ):
+            words = board_dialogue_word_count(b)
+            lo_r, hi_r = speech_rate_band(project, board_pace(b))
+            lo_w = duration * lo_r
+            hi_w = duration * hi_r
+            margin_lo = lo_w * (1.0 - SPEECH_BAND_MARGIN)
+            margin_hi = hi_w * (1.0 + SPEECH_BAND_MARGIN)
+            if words < margin_lo or words > margin_hi:
+                fail(
+                    "SPEECH_RATE",
+                    f"board {bid}: {words} dialogue words outside pace band "
+                    f"for {duration}s @ {board_pace(b)} "
+                    f"(expected ~{int(round(lo_w))}–{int(round(hi_w))} words; "
+                    f"margin {int(round(margin_lo))}–{int(round(margin_hi))})",
+                )
+            elif words < lo_w or words > hi_w:
+                warn(
+                    "SPEECH_RATE",
+                    f"board {bid}: {words} dialogue words near edge of pace band "
+                    f"for {duration}s @ {board_pace(b)} "
+                    f"(expected ~{int(round(lo_w))}–{int(round(hi_w))} words)",
+                )
+
+        # Beats with explicit timestamps require explicit duration
+        if (
+            raw_duration is None
+            and beats_have_explicit_timestamps(b)
+        ):
+            fail(
+                "SCHEMA",
+                f"board {bid}: beats with explicit timestamps require explicit "
+                f"duration (auto-duration boards may omit beats or omit beat t)",
+            )
 
         surface = b.get("surface") or "seedance-2.5"
         if surface not in BOARD_SURFACES:
@@ -513,13 +866,9 @@ def validate_project(
                 f"board {bid}: invalid surface {surface!r} "
                 f"(allowed: {', '.join(sorted(BOARD_SURFACES))})",
             )
-        if surface == "cinema-studio" and isinstance(duration, int) and duration > 12:
-            if not allow_unverified:
-                fail(
-                    "CINEMA_STUDIO_DURATION",
-                    f"board {bid}: cinema-studio surface caps at 12s (got {duration}); "
-                    "use --allow-unverified to override",
-                )
+        # Field-verified 2026-08-07: Cinema Studio runs Seedance 2.5 at 25s/720p/16:9.
+        # The old CS 2.0 12s cap is legacy only — do NOT FAIL >12s on cinema-studio.
+        _ = allow_unverified  # kept for CLI compatibility / future unverified gates
 
         mode = b.get("mode")
         if mode not in MODES:
@@ -534,6 +883,33 @@ def validate_project(
         fmt = b.get("format") or "single-take"
         if fmt not in ("single-take", "multi-shot"):
             fail("SCHEMA", f"board {bid}: invalid format {fmt!r}")
+
+        # talking_head: strict boolean when present (YAML string "false" must FAIL)
+        if "talking_head" in b and not isinstance(b.get("talking_head"), bool):
+            fail(
+                "SCHEMA",
+                f"board {bid}: talking_head must be a boolean "
+                f"(got {type(b.get('talking_head')).__name__} {b.get('talking_head')!r})",
+            )
+
+        # top-level action: string when present
+        if "action" in b and b.get("action") is not None:
+            if not isinstance(b.get("action"), str):
+                fail(
+                    "SCHEMA",
+                    f"board {bid}: action must be a string "
+                    f"(got {type(b.get('action')).__name__})",
+                )
+
+        reuse = b.get("reuse")
+        if reuse is not None and str(reuse).strip().lower() not in (
+            "master",
+            "derived",
+        ):
+            fail(
+                "SCHEMA",
+                f"board {bid}: invalid reuse {reuse!r} (allowed: master, derived)",
+            )
 
         derived_ids: set[str] = set()
         raw_derived = b.get("derived") or []
@@ -596,6 +972,21 @@ def validate_project(
                     f"derived {did}: {len(from_list)} refs > 6 (identity sweet spot is 4–6)",
                 )
 
+        # Enforce reuse mode consistency
+        reuse_mode = str(reuse).strip().lower() if reuse is not None else None
+        has_derived_entries = bool(derived_ids)
+        if reuse_mode == "master" and has_derived_entries:
+            fail(
+                "REUSE",
+                f"board {bid}: reuse: master forbids derived assets "
+                f"(remove derived or set reuse: derived)",
+            )
+        if reuse_mode == "derived" and not has_derived_entries:
+            fail(
+                "REUSE",
+                f"board {bid}: reuse: derived requires derived entries",
+            )
+
         board_local = seen_ids | derived_ids
         uses = b.get("uses") or []
         if not isinstance(uses, list):
@@ -653,39 +1044,70 @@ def validate_project(
                     "(age belongs only in master t2i asset prompts)",
                 )
 
-        # beats
-        beats = b.get("beats") or []
-        if not isinstance(beats, list) or not beats:
-            fail("BEATS", f"board {bid}: beats required")
+        # beats — optional on auto-duration dialogue boards (action → continuous take)
+        beats = b.get("beats")
+        if beats is None:
+            beats = []
+        if not isinstance(beats, list):
+            fail("SCHEMA", f"board {bid}: beats must be a list")
+            continue
+
+        has_action = isinstance(b.get("action"), str) and bool(
+            str(b.get("action") or "").strip()
+        )
+        # multi-shot always requires authored beats + cuts (no continuous-take synthesis)
+        if fmt == "multi-shot" and not beats:
+            fail(
+                "MULTI_SHOT",
+                f"board {bid}: format multi-shot requires authored beats with "
+                f"explicit cut/cut_type (continuous-take synthesis not allowed)",
+            )
+            continue
+        if not beats and not (auto_duration and has_action) and not (
+            has_dialogue and has_action and raw_duration is None
+        ):
+            # still allow dialogue+action without explicit auto flag path
+            if not (has_dialogue and has_action):
+                fail("BEATS", f"board {bid}: beats required")
+                continue
+        if not beats:
+            # continuous-take path — nothing to tile-check
             continue
 
         multi_needs_cut = fmt == "multi-shot"
         has_cut = False
         try:
             ranges = []
+            any_missing_t = False
+            any_has_t = False
+            untimed_count = 0
             for bi2, beat in enumerate(beats):
                 if not isinstance(beat, dict):
                     fail("SCHEMA", f"board {bid}: beats[{bi2}] must be a mapping")
                     continue
                 t = beat.get("t")
-                if t is None:
-                    fail("SCHEMA", f"board {bid}: beat missing t")
-                    continue
-                start, end = parse_beat_t(str(t))
-                ranges.append((start, end, beat))
-
                 shot = beat.get("shot")
                 action = beat.get("action")
+                label = f"beat[{bi2}]" if t is None else f"beat {t}"
+
+                if t is None:
+                    any_missing_t = True
+                    untimed_count += 1
+                else:
+                    any_has_t = True
+                    start, end = parse_beat_t(str(t))
+                    ranges.append((start, end, beat))
+
                 if not isinstance(shot, str) or not shot.strip():
                     fail(
                         "SCHEMA",
-                        f"board {bid} beat {t}: shot is required non-empty string",
+                        f"board {bid} {label}: shot is required non-empty string",
                     )
                     shot = ""
                 if not isinstance(action, str) or not action.strip():
                     fail(
                         "SCHEMA",
-                        f"board {bid} beat {t}: action is required non-empty string",
+                        f"board {bid} {label}: action is required non-empty string",
                     )
                     action = ""
 
@@ -697,19 +1119,19 @@ def validate_project(
                     if re.search(rf"\b{re.escape(w)}\b", blob):
                         warn(
                             "SLOP",
-                            f"board {bid} beat {t}: anti-slop word '{w}'",
+                            f"board {bid} {label}: anti-slop word '{w}'",
                         )
                 motions = count_motions(str(shot))
                 if len(motions) > 1:
                     warn(
                         "MULTI_MOTION",
-                        f"board {bid} beat {t}: multiple camera motions "
+                        f"board {bid} {label}: multiple camera motions "
                         f"({', '.join(motions)})",
                     )
                 if OPTICS_RE.search(str(shot)):
                     warn(
                         "OPTICS",
-                        f"board {bid} beat {t}: mm/f-stop/ISO/lens-brand in shot — "
+                        f"board {bid} {label}: mm/f-stop/ISO/lens-brand in shot — "
                         "prefer FOV-degrees language",
                     )
 
@@ -718,6 +1140,30 @@ def validate_project(
                     "MULTI_SHOT",
                     f"board {bid}: format multi-shot requires explicit cut/cut_type on beats",
                 )
+
+            # Mixed timed + untimed lists are rejected (preserve explicit OR reject)
+            if any_missing_t and any_has_t:
+                fail(
+                    "BEAT_TIMING",
+                    f"board {bid}: mixed timed and untimed beats are not allowed "
+                    f"(give every beat a t, or omit t on all beats)",
+                )
+                continue
+
+            # Untimed beats need positive integer-second intervals → n <= duration
+            if any_missing_t and not any_has_t:
+                eff = duration if isinstance(duration, int) else 0
+                if eff < 1:
+                    eff = 0
+                if untimed_count > eff:
+                    fail(
+                        "BEAT_TIMING",
+                        f"board {bid}: {untimed_count} untimed beats cannot produce "
+                        f"positive intervals in {eff}s (need duration >= beat count)",
+                    )
+                    continue
+                # proportional distribution at build — skip tile checks
+                continue
 
             # Beats must appear in chronological order in YAML — do not silently reorder.
             if ranges and any(
@@ -791,8 +1237,8 @@ def validate_word_counts(
             findings.append({"level": "FAIL", "code": "SCHEMA", "msg": msg})
             log_event("validate_fail", err=msg, code="SCHEMA")
             continue
-        duration = b.get("duration") or 0
-        if not isinstance(duration, int):
+        duration = effective_duration(project, b)
+        if not isinstance(duration, int) or duration < 1:
             continue
         if duration >= 20 and (wc < lo or wc > hi):
             msg = (
@@ -1055,6 +1501,12 @@ def one_sentence_summary(board: dict[str, Any]) -> str:
     beats = board.get("beats") or []
     if beats and isinstance(beats[0], dict):
         first_beat = str(beats[0].get("action") or "").split(".")[0].strip()
+    elif board.get("action"):
+        first_beat = str(board.get("action") or "").split(".")[0].strip()
+    elif board_has_dialogue(board):
+        lines = board_dialogue_lines(board)
+        if lines:
+            first_beat = f'says "{lines[0][1][:40]}"'
     return f"{chars} in {scene_short}: {first_beat}.".replace("..", ".")
 
 
@@ -1113,7 +1565,7 @@ def build_board_prompt(
         parts.append("")
 
     face_n = board_face_count(project, board)
-    duration = board.get("duration") or 25
+    duration = effective_duration(project, board) or MAX_BOARD_DURATION
     parts.append("SCENE CONTEXT")
     if face_n == 0:
         parts.append(
@@ -1127,11 +1579,14 @@ def build_board_prompt(
         )
     parts.append("")
 
-    # ACTIVE REFERENCES with named roles
+    # ACTIVE REFERENCES with named roles — only assets actually in uses
     parts.append("ACTIVE REFERENCES")
     rows = board_attachment_rows(project, board, out_dir=out_dir)
     for slot, uid, role, file_s in rows:
-        parts.append(f"{slot} / @{uid} defines {role} — {file_s}.")
+        # Never invent phantom slots; strip NEEDS_REFERENCE pipe from ledger path
+        # so prompts don't claim an attachment the board won't get when only masters exist.
+        path_only = file_s.split("|", 1)[0]
+        parts.append(f"{slot} / @{uid} defines {role} — {path_only}.")
     parts.append(
         "Do not inherit unrelated wardrobe, logos, backgrounds, subtitles, or music "
         "from any attachment beyond its stated role."
@@ -1171,6 +1626,53 @@ def build_board_prompt(
         parts.append("Continuity locks: " + "; ".join(str(x) for x in locks))
     parts.append("")
 
+    # SPEECH block — official BR-PT formula + talking-head guardrails
+    if board_has_dialogue(board):
+        pace = board_pace(board)
+        delivery = PACE_DELIVERY.get(pace, PACE_DELIVERY["normal"])
+        parts.append("SPEECH")
+        parts.append("Dialogue language: Brazilian Portuguese.")
+        parts.append(
+            "Accent guardrail: neutral Brazilian Portuguese accent — "
+            "NOT European Portuguese, no foreign accent."
+        )
+        parts.append(f"Delivery: {delivery}.")
+        if is_talking_head(board):
+            parts.append(
+                "Speech-only: no chat UI, no captions, no subtitles, no slides, "
+                "no on-screen text, no interface overlays."
+            )
+            parts.append("Speaker speaks continuously; no dead air.")
+        # Iterate dialogue entries by index so repeated lines keep their own cues
+        for dlg in board.get("dialogue") or []:
+            if not isinstance(dlg, dict):
+                continue
+            line = str(dlg.get("line") or "").strip()
+            if not line:
+                continue
+            cid = str(dlg.get("character") or "speaker")
+            speaker = speaker_display_name(project, cid)
+            parts.append(
+                f"{speaker} says in natural, conversational Brazilian Portuguese: {{{line}}}"
+            )
+            voice = ""
+            if cid in masters and masters[cid].get("voice"):
+                voice = str(masters[cid]["voice"]).strip()
+            elif dlg.get("voice"):
+                voice = str(dlg["voice"]).strip()
+            act = str(dlg.get("action") or "").strip()
+            reaction = str(dlg.get("reaction") or "").strip()
+            bits = []
+            if voice:
+                bits.append(f"voice: {voice}")
+            if act:
+                bits.append(act)
+            if reaction:
+                bits.append(reaction)
+            if bits:
+                parts.append(f"@{cid} performance: " + " → ".join(bits))
+        parts.append("")
+
     # GEO SPATIAL LAYOUT from map_ assets (paste desc unchanged)
     map_ids = [
         uid
@@ -1186,7 +1688,8 @@ def build_board_prompt(
     # FIRST FRAME BLOCKING + opener_wide
     opener = board.get("opener_wide")
     if opener is None:
-        opener = True
+        # talking-head: skip wide opener so speech starts immediately
+        opener = not is_talking_head(board)
     parts.append("FIRST FRAME BLOCKING")
     if opener:
         parts.append(
@@ -1197,7 +1700,8 @@ def build_board_prompt(
         parts.append("First frame matches the authored first beat blocking.")
     parts.append("")
 
-    for beat in board.get("beats") or []:
+    resolved_beats = resolve_board_beats(project, board)
+    for beat in resolved_beats:
         if not isinstance(beat, dict):
             continue
         start, end = parse_beat_t(str(beat["t"]))
@@ -1205,18 +1709,23 @@ def build_board_prompt(
         action = str(beat.get("action") or "").strip()
         cut = beat.get("cut") or beat.get("cut_type")
         cut_bit = f" [{cut}]" if cut else ""
-        if opener and start == 0:
+        if opener and start == 0 and action:
             action = (
-                f"~1s wide position-fixing hold, then {action[0].lower() + action[1:] if action else action}"
+                f"~1s wide position-fixing hold, then "
+                f"{action[0].lower() + action[1:] if action else action}"
             )
         parts.append(f"{format_beat_range(start, end)}: {shot}{cut_bit}: {action}")
     parts.append("")
 
-    # Audio section — voice verbatim when dialogue present; fixed dialogue order
+    # Audio section — diegetic SFX; dialogue already in SPEECH block
     dialogue = board.get("dialogue") or []
     audio = board.get("audio") or "diegetic environmental SFX only"
     audio_parts = [str(audio).rstrip(".")]
-    if isinstance(dialogue, list) and dialogue:
+    if isinstance(dialogue, list) and dialogue and not board_has_dialogue(board):
+        # defensive: empty lines only
+        pass
+    elif isinstance(dialogue, list) and dialogue:
+        # keep voice tags in audio for operators who scan the Audio line
         for dlg in dialogue:
             if not isinstance(dlg, dict):
                 continue
@@ -1227,26 +1736,11 @@ def build_board_prompt(
             elif dlg.get("voice"):
                 voice = str(dlg["voice"]).strip()
             line = str(dlg.get("line") or "").strip()
-            act = str(dlg.get("action") or "").strip()
-            reaction = str(dlg.get("reaction") or "").strip()
-            # order: voice → quoted line → action → facial reaction
-            bits = []
-            if voice:
-                bits.append(voice)
-            if line:
-                bits.append(f'"{line}"')
-            if act:
-                bits.append(act)
-            if reaction:
-                bits.append(reaction)
-            if bits:
-                tag = f"@{cid}" if cid else "speaker"
-                audio_parts.append(f"{tag}: " + " → ".join(bits))
-        # also emit voice if dialogue flag only in audio string and voice exists
+            if voice and line:
+                audio_parts.append(f"@{cid} voice (verbatim): {voice}")
         for cid in char_ids:
             m = masters.get(cid, {})
             if m.get("voice") and str(m["voice"]) not in " ".join(audio_parts):
-                # include when board audio mentions dialogue-ish content
                 if re.search(r"dialog|dialogue|says|speak|line", str(audio), re.I):
                     audio_parts.append(f"@{cid} voice (verbatim): {m['voice']}")
 
@@ -1353,8 +1847,16 @@ def build_manifest(project: dict[str, Any]) -> dict[str, Any]:
     boards_out: dict[str, Any] = {}
     for b in sorted(board_list, key=board_sort_key):
         boards_out[b["id"]] = {
-            "duration": b.get("duration"),
+            "duration": effective_duration(project, b),
+            "duration_source": (
+                "explicit"
+                if isinstance(b.get("duration"), int)
+                and not isinstance(b.get("duration"), bool)
+                else ("speech" if board_has_dialogue(b) else "missing")
+            ),
             "mode": b.get("mode"),
+            "pace": board_pace(b) if board_has_dialogue(b) else None,
+            "reuse": board_reuse_mode(b),
             "surface": b.get("surface") or "seedance-2.5",
             "uses": list(b.get("uses") or []),
         }
@@ -1410,6 +1912,34 @@ def build_runbook(
     masters = master_by_id(project)
     ar = project.get("meta", {}).get("aspect_ratio") or "16:9"
     out_s = out_dir.rstrip("/")
+    title = project.get("meta", {}).get("title") or "untitled"
+
+    # 1) project-first — create/name Cinema Studio project before any generation
+    steps.append(
+        {
+            "accept": [
+                "project created and named",
+                "project slug/URL recorded in state.json",
+            ],
+            "attachments": [],
+            "depends_on": [],
+            "id": "project_create",
+            "kind": "project",
+            "params": {
+                "name": title,
+                "record_fields": ["project_url", "project_slug"],
+            },
+            "prompt": (
+                f"Create and name a Cinema Studio project: {title}. "
+                "Enter Cinema Studio via the top menu item (not a direct /generate URL). "
+                "Record project_url and project_slug into state.json before any generation."
+            ),
+            "retake_note": "Do not generate assets until the project exists and URL is saved.",
+            "save_as": None,
+            "surface": "cinema-studio",
+        }
+    )
+    project_step_id = "project_create"
 
     master_step_ids: dict[str, str] = {}
     for aid in sorted(masters.keys()):
@@ -1432,21 +1962,26 @@ def build_runbook(
             accept = ["empty no people", "readable landmarks"]
         surface = a.get("surface") or "nano-banana-pro"
         note = (
-            "after 10-15 failed takes simplify the SHOT, not the words"
+            "after 10-15 failed takes simplify the SHOT, not the words. " + NSFW_POLICY
         )
-        soul_note = None
+        # Generation is the step UI path itself — post_actions = record/reuse only
+        post: list[str] = []
         if surface in ("soul-2.0", "soul-cinema"):
-            soul_note = "Reuse the same Soul ID across related character generations."
+            post.append("Reuse the same Soul ID across related character generations.")
+        post.append("Record asset_name_in_ui in state.json for this asset.")
         steps.append(
             {
                 "accept": accept,
                 "attachments": attachments,
-                "depends_on": [],
+                "depends_on": [project_step_id],
                 "id": sid,
                 "kind": "master",
-                "params": {"aspect_ratio": ar, "resolution": "2k"},
-                "post_actions": ["Save to Elements"]
-                + ([soul_note] if soul_note else []),
+                "params": {
+                    "aspect_ratio": ar,
+                    "quantity": "1/4",
+                    "resolution": "2k",
+                },
+                "post_actions": post,
                 "prompt": asset_prompts[aid],
                 "retake_note": note,
                 "save_as": out_asset_path(aid, out_s),
@@ -1456,50 +1991,84 @@ def build_runbook(
 
     derived_step_ids: dict[str, str] = {}
     for b in sorted(boards(project), key=board_sort_key):
-        is_cs = (b.get("surface") or "seedance-2.5") == "cinema-studio"
+        # reuse: master → never generate/attach derived (validate also FAILs)
+        if board_reuse_mode(b) != "derived":
+            continue
         for d in b.get("derived") or []:
-            if not isinstance(d, dict):
+            if not isinstance(d, dict) or not d.get("id"):
                 continue
             did = d["id"]
             sid = f"derived_{did}"
             derived_step_ids[did] = sid
             from_ids = list(d.get("from") or [])
             attachments = []
-            depends = []
+            depends = [project_step_id]
             for mid in from_ids:
                 # always consume generated master sheet, not raw user reference
                 attachments.append(out_asset_path(mid, out_s))
                 if mid in master_step_ids:
                     depends.append(master_step_ids[mid])
-            # CS 3.x Elements-only: derived start frames must be Save-to-Elements
-            post_actions = ["Save to Elements"] if is_cs else []
-            step: dict[str, Any] = {
-                "accept": [
-                    "identity matches master",
-                    "logo/face unchanged",
-                    "single axis change only",
-                ],
-                "attachments": attachments,
-                "depends_on": depends,
-                "id": sid,
-                "kind": "derived",
-                "params": {"aspect_ratio": ar, "resolution": "2k"},
-                "prompt": asset_prompts[did],
-                "retake_note": (
-                    "after 10-15 failed takes simplify the SHOT, not the words"
-                ),
-                "save_as": out_asset_path(did, out_s),
-                "surface": "nano-banana-pro",
-            }
-            if post_actions:
-                step["post_actions"] = post_actions
-            steps.append(step)
+            steps.append(
+                {
+                    "accept": [
+                        "identity matches master",
+                        "logo/face unchanged",
+                        "single axis change only",
+                    ],
+                    "attachments": attachments,
+                    "depends_on": depends,
+                    "id": sid,
+                    "kind": "derived",
+                    "params": {
+                        "aspect_ratio": ar,
+                        "quantity": "1/4",
+                        "resolution": "2k",
+                    },
+                    "post_actions": [
+                        "Record asset_name_in_ui in state.json for this asset.",
+                    ],
+                    "prompt": asset_prompts[did],
+                    "retake_note": (
+                        "after 10-15 failed takes simplify the SHOT, not the words. "
+                        + NSFW_POLICY
+                    ),
+                    "save_as": out_asset_path(did, out_s),
+                    "surface": "nano-banana-pro",
+                }
+            )
+
+    # Single check-eligibility step before the first board video
+    asset_deps = list(master_step_ids.values()) + list(derived_step_ids.values())
+    if not asset_deps:
+        asset_deps = [project_step_id]
+    steps.append(
+        {
+            "accept": [
+                "masters eligible",
+                "no IP error on Generate",
+            ],
+            "attachments": [],
+            "depends_on": asset_deps,
+            "id": "check_eligibility",
+            "kind": "check_eligibility",
+            "params": {"once_per_project": True},
+            "prompt": (
+                "Open Image Generations > Check eligibility. Validate project masters "
+                "once before the first board video. Clicking Generate without eligibility "
+                "produces an IP error and creates no job."
+            ),
+            "retake_note": "Run exactly once per project; do not skip.",
+            "save_as": None,
+            "surface": "cinema-studio",
+        }
+    )
+    eligibility_id = "check_eligibility"
 
     for b in sorted(boards(project), key=board_sort_key):
         bid = b["id"]
         sid = f"board_{bid}"
         surface = b.get("surface") or "seedance-2.5"
-        depends: list[str] = []
+        depends: list[str] = [eligibility_id]
         attachments: list[str] = []
         # Byte-match prompt Figure/@Image order via the same ordered rows
         for slot, uid, role, file_s in board_attachment_rows(
@@ -1515,25 +2084,33 @@ def build_runbook(
                 if master_step_ids[uid] not in depends:
                     depends.append(master_step_ids[uid])
 
+        # COMPUTED per-board duration — never a global project value
+        # surface identifies the UI; model is what the operator verifies in the UI
+        dur = effective_duration(project, b)
         if surface == "cinema-studio":
-            model = "cinema-studio"
             params: dict[str, Any] = {
-                "duration": b.get("duration"),
-                "model": model,
-                "elements_only": True,
+                "duration": dur,
+                "model": "Seedance 2.5",
+                "resolution": "720p",
+                "aspect_ratio": ar,
             }
         else:
             params = {
-                "duration": b.get("duration"),
+                "duration": dur,
                 "model": "seedance-2.5",
             }
         mode = b.get("mode")
         if mode:
             params["mode"] = mode
+        if board_has_dialogue(b):
+            params["pace"] = board_pace(b)
+
+        accept = board_accept_checks(project, b)
+        accept.append(NSFW_POLICY)
 
         steps.append(
             {
-                "accept": board_accept_checks(project, b),
+                "accept": accept,
                 "attachments": attachments,
                 "depends_on": depends,
                 "id": sid,
@@ -1541,7 +2118,8 @@ def build_runbook(
                 "params": params,
                 "prompt": board_prompts[bid],
                 "retake_note": (
-                    "after 10-15 failed takes simplify the SHOT, not the words"
+                    "after 10-15 failed takes simplify the SHOT, not the words. "
+                    + NSFW_POLICY
                 ),
                 "save_as": out_render_path(bid, out_s),
                 "surface": surface,
@@ -1549,9 +2127,28 @@ def build_runbook(
         )
 
     return {
+        "concurrency": {
+            "credits": "N concurrent jobs with explicit cost authorization",
+            "unlimited": "1 job at a time (plan rule — do not open parallel tabs)",
+        },
+        "operator_notes": [
+            "Use the Codex in-app browser by default (logged-in Higgsfield session persists there). "
+            "External CDP only as an explicit fallback. If logged out: STOP and tell the human — never attempt login.",
+            "Single persistent browser tab — do not open 8 tabs for concurrency.",
+            'Prompt editor is the SECOND [role="textbox"] (contenteditable); first accessible input is search.',
+            "Verify model text + aria-checked on duration/Unlimited switches immediately before each Generate.",
+            "Before clicking Generate: write started_at (ISO-8601 UTC) on the step in state.json. "
+            "On terminal status: write finished_at + status + note.",
+            "Screenshots only on failure — prefer attribute checks (aria-checked, visible text).",
+            "Set duration PER BOARD in the UI from step params.duration (never a global project value).",
+            f"Assets: {ASSET_IMAGE_TAB_ACTION}. "
+            "Generation is the step UI path itself; post_actions are record/reuse only.",
+            NSFW_POLICY,
+            f"NSFW retry prompt (paste verbatim on the one allowed retry): {BENIGN_CONTENT_LOCK}",
+        ],
         "platform": "higgsfield",
         "steps": steps,
-        "title": project.get("meta", {}).get("title"),
+        "title": title,
     }
 
 
@@ -1566,22 +2163,79 @@ def render_runbook_md(runbook: dict[str, Any]) -> str:
         "",
         "## Surfaces",
         "",
-        "- `nano-banana-pro` → https://higgsfield.ai/ai/image?model=nano-banana-pro",
+        "- `nano-banana-pro` → project **Image** tab (Nano Banana Pro, 2K, quantity 1/4)",
         "- `soul-2.0` / `soul-cinema` → Higgsfield Soul character pages; reuse the same Soul ID",
-        "- `seedance-2.5` → https://higgsfield.ai/ai/video?model=seedance_2_5",
-        "- `cinema-studio` → https://higgsfield.ai/generate (Elements only; no external uploads on CS 3.x)",
+        "- `seedance-2.5` → `/ai/video?model=seedance_2_5` (4–30s; house cap 25s)",
+        "- `cinema-studio` → enter via top menu; Seedance 2.5 field-verified at 25s / 720p / 16:9",
         "",
-        "## Retake circuit breaker",
-        "",
-        "After 10-15 failed takes simplify the SHOT, not the words. Track `takes` in state.json.",
-        "",
-        "## Steps (ordered)",
+        "## Operator rules (field-verified)",
         "",
     ]
+    for note in runbook.get("operator_notes") or []:
+        lines.append(f"- {note}")
+    lines.append("")
+    lines.append("## Concurrency")
+    lines.append("")
+    conc = runbook.get("concurrency") or {}
+    lines.append(
+        f"- **Unlimited:** {conc.get('unlimited', '1 job at a time')}"
+    )
+    lines.append(
+        f"- **Credits:** {conc.get('credits', 'N concurrent with cost authorization')}"
+    )
+    lines.append("")
+    lines.append("## NSFW policy")
+    lines.append("")
+    lines.append(f"- {NSFW_POLICY}")
+    lines.append(
+        f"- On the one allowed retry, append this exact lock to the prompt "
+        f"(do not invent a modification):"
+    )
+    lines.append("")
+    lines.append("```")
+    lines.append(BENIGN_CONTENT_LOCK)
+    lines.append("```")
+    lines.append("")
+    lines.append("## Operator loop (state.json timestamps)")
+    lines.append("")
+    lines.append(
+        "- **Before Generate:** set step `status` to `generating` and write "
+        "`started_at` (ISO-8601 UTC, e.g. `2026-08-07T12:00:00Z`)."
+    )
+    lines.append(
+        "- **On terminal status:** write `finished_at` + `status` (`done`|`failed`) + `note`; "
+        "increment `takes` each attempt."
+    )
+    lines.append(
+        "- Live progress: open `monitor.html` via `shotlist.py serve <out_dir>` "
+        "(polls state.json every 3s)."
+    )
+    lines.append("")
+    lines.append("## Browser session")
+    lines.append("")
+    lines.append(
+        "- Default: Codex **in-app browser** (logged-in Higgsfield session persists there)."
+    )
+    lines.append(
+        "- External CDP only as an **explicit fallback** when the human requests it."
+    )
+    lines.append(
+        "- If logged out: **STOP** and tell the human — never attempt login."
+    )
+    lines.append("")
+    lines.append("## Retake circuit breaker")
+    lines.append("")
+    lines.append(
+        "After 10-15 failed takes simplify the SHOT, not the words. Track `takes` in state.json."
+    )
+    lines.append("")
+    lines.append("## Steps (ordered)")
+    lines.append("")
     for i, s in enumerate(runbook["steps"], start=1):
         lines.append(f"### {i}. `{s['id']}` — {s['kind']} ({s['surface']})")
         lines.append("")
-        lines.append(f"- **save_as:** `{s['save_as']}`")
+        if s.get("save_as"):
+            lines.append(f"- **save_as:** `{s['save_as']}`")
         lines.append(f"- **depends_on:** {', '.join(s['depends_on']) or '(none)'}")
         lines.append(f"- **params:** `{json.dumps(s['params'], sort_keys=True)}`")
         if s.get("retake_note"):
@@ -1591,61 +2245,81 @@ def render_runbook_md(runbook: dict[str, Any]) -> str:
             for j, att in enumerate(s["attachments"], start=1):
                 lines.append(f"  {j}. `{att}`")
         if s.get("post_actions"):
-            lines.append(f"- **after generate:** {', '.join(str(x) for x in s['post_actions'] if x)}")
+            lines.append(
+                f"- **after generate:** {', '.join(str(x) for x in s['post_actions'] if x)}"
+            )
         lines.append(f"- **accept:** {'; '.join(s.get('accept') or [])}")
         lines.append("")
         lines.append("**Prompt (paste verbatim):**")
         lines.append("")
         lines.append("```")
-        lines.append(s["prompt"].rstrip("\n"))
+        lines.append((s.get("prompt") or "").rstrip("\n"))
         lines.append("```")
         lines.append("")
         surface = s.get("surface") or ""
-        if s["kind"] == "master":
+        kind = s.get("kind") or ""
+        if kind == "project":
+            lines.append(
+                "UI path: top menu → Cinema Studio → create/name project → "
+                "record project_url + project_slug in state.json. "
+                "Do not use a bare /generate URL."
+            )
+        elif kind == "check_eligibility":
+            lines.append(
+                "UI path: Image Generations → Check eligibility (once per project) → "
+                "confirm masters pass before first board Generate."
+            )
+        elif kind == "master":
             if surface in ("soul-2.0", "soul-cinema"):
                 lines.append(
                     f"UI path: Soul ({surface}) → create/reuse Soul ID → paste prompt → "
-                    "attach refs if any → Generate → download PNG → Save to Elements. "
-                    "Reuse the same Soul ID for this character."
+                    "attach refs if any → set quantity 1/4 → verify model text + "
+                    "aria-checked → Generate → download PNG. "
+                    "Reuse the same Soul ID for this character. "
+                    "Record asset_name_in_ui."
                 )
             else:
                 lines.append(
-                    "UI path: Image → model Nano Banana Pro → paste prompt → "
-                    "attach refs if any → Generate → download PNG → Save to Elements."
+                    "UI path: project Image tab → model Nano Banana Pro → 2K → "
+                    "quantity 1/4 → paste prompt → attach refs if any → "
+                    "verify model text + aria-checked → Generate → download PNG. "
+                    "Reuse via project asset selector (not Save to Elements). "
+                    "Record asset_name_in_ui."
                 )
-        elif s["kind"] == "derived":
-            post = s.get("post_actions") or []
-            save_el = (
-                " → Save to Elements"
-                if any("Save to Elements" in str(x) for x in post)
-                else ""
-            )
+        elif kind == "derived":
             lines.append(
-                "UI path: Image → model Nano Banana Pro → edit/compose with attachments "
-                "in listed order (Figure 1 = first file) → paste prompt → Generate → "
-                f"download{save_el}."
+                "UI path: project Image tab → Nano Banana Pro edit/compose with "
+                "attachments in listed order (Figure 1 = first file) → quantity 1/4 → "
+                "paste prompt → verify model + aria-checked → Generate → download. "
+                "Record asset_name_in_ui."
             )
-        else:
+        elif kind == "board_video":
+            dur = (s.get("params") or {}).get("duration")
             if surface == "cinema-studio":
                 lines.append(
-                    "UI path: Cinema Studio → https://higgsfield.ai/generate → "
-                    "attach Elements only (no external uploads on CS 3.x) in listed order → "
-                    "paste full prompt → set duration (≤12s unless verified) → Generate → "
-                    "download MP4 to save_as."
+                    f"UI path: Cinema Studio project (Video mode) → attach project assets "
+                    f"in listed order as Image 1..N → paste full prompt into the SECOND "
+                    f'[role="textbox"] → set duration={dur}s (this board only) → '
+                    f"verify model text + aria-checked on Unlimited/duration → Generate → "
+                    f"download MP4 to save_as. Unlimited = 1 job at a time."
                 )
             else:
                 lines.append(
-                    "UI path: Video → model Seedance 2.5 → attach Elements/files in order → "
-                    "paste full prompt → set duration/mode in UI (not in paste block) → "
-                    "Generate → download MP4 to save_as."
+                    f"UI path: Video → model Seedance 2.5 → attach assets in order → "
+                    f"paste full prompt into the SECOND [role=\"textbox\"] → "
+                    f"set duration={dur}s / mode in UI (not in paste block) → "
+                    f"verify model + aria-checked → Generate → download MP4 to save_as."
                 )
         lines.append("")
     lines.append("## Resume")
     lines.append("")
     lines.append(
         "Read `state.json` (same directory as this runbook). Skip steps with status `done`. "
-        "On failed accept-check: set status `failed` with note; do not rewrite the prompt. "
-        "Increment `takes` each attempt; after 10-15 failures simplify the SHOT, not the words."
+        "On failed accept-check: set status `failed` with finished_at + note; do not rewrite the prompt. "
+        "NSFW false positive: one retry appending the exact benign-content lock above, then mark failed. "
+        "Write started_at before Generate; finished_at + status + note at terminal state. "
+        "Increment `takes` each attempt; after 10-15 failures simplify the SHOT, not the words. "
+        "Screenshots only on failure. Use Codex in-app browser by default; never attempt login."
     )
     lines.append("")
     return "\n".join(lines)
@@ -1691,7 +2365,7 @@ def build_shotlist_html(
             f"""<div class="board-card" data-id="{html_escape(bid)}">
   <div class="board-head">
     <label><input type="checkbox" data-key="board-{html_escape(bid)}"> <span class="board-id">{html_escape(bid)}</span></label>
-    <span class="meta">{html_escape(str(b.get('mode')))} · {html_escape(str(b.get('duration')))}s · {html_escape(str(b.get('surface') or 'seedance-2.5'))}</span>
+    <span class="meta">{html_escape(str(b.get('mode')))} · {html_escape(str(effective_duration(project, b)))}s · {html_escape(str(b.get('surface') or 'seedance-2.5'))}</span>
     <button type="button" class="copy-btn" data-target="board-pre-{html_escape(bid)}">Copy</button>
   </div>
   <p class="scene-line">{html_escape(str(b.get('scene') or ''))}</p>
@@ -1906,16 +2580,267 @@ def write_json(path: Path, data: Any) -> None:
     path.write_text(raw, encoding="utf-8", newline="\n")
 
 
-def initial_state(runbook: dict[str, Any]) -> dict[str, Any]:
-    state: dict[str, Any] = {}
+def build_monitor_html(runbook: dict[str, Any]) -> str:
+    """Self-contained dark monitor page — deterministic bytes; live data from state.json.
+
+    Polls state.json every 3s with cache: 'no-store'. Header totals, now-generating card,
+    timeline table ordered like the runbook.
+    """
+    # Embed static step skeleton (ids/kinds/params) so the page can render before state
+    # has every key; all live status still comes from state.json.
+    steps_meta = []
     for s in runbook.get("steps") or []:
-        state[s["id"]] = {
+        if not isinstance(s, dict) or not s.get("id"):
+            continue
+        steps_meta.append(
+            {
+                "attachments": len(s.get("attachments") or []),
+                "duration": (s.get("params") or {}).get("duration"),
+                "id": s["id"],
+                "kind": s.get("kind") or "",
+                "save_as": s.get("save_as"),
+            }
+        )
+    steps_json = json.dumps(steps_meta, sort_keys=True, ensure_ascii=False)
+    title = html_escape(str(runbook.get("title") or "Shotlist monitor"))
+    # Deterministic, no timestamps, no random IDs
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{title} — monitor</title>
+<style>
+:root {{
+  --bg: #0f1115;
+  --panel: #171a21;
+  --text: #e6e8ee;
+  --muted: #9aa3b2;
+  --ok: #3dd68c;
+  --bad: #ff6b6b;
+  --gen: #6aa8ff;
+  --pend: #6b7280;
+  --line: #2a2f3a;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}}
+* {{ box-sizing: border-box; }}
+body {{
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 14px/1.45 var(--sans);
+}}
+header {{
+  padding: 16px 20px; border-bottom: 1px solid var(--line);
+  background: var(--panel); position: sticky; top: 0; z-index: 2;
+}}
+h1 {{ margin: 0 0 8px; font-size: 16px; font-weight: 600; }}
+.totals {{ display: flex; flex-wrap: wrap; gap: 12px 18px; color: var(--muted); }}
+.totals strong {{ color: var(--text); font-family: var(--mono); }}
+main {{ padding: 16px 20px 40px; display: grid; gap: 16px; }}
+.card {{
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 10px; padding: 14px 16px;
+}}
+.card h2 {{ margin: 0 0 10px; font-size: 13px; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .04em; }}
+.now-id {{ font-family: var(--mono); font-size: 15px; }}
+.meta {{ color: var(--muted); margin-top: 6px; }}
+table {{ width: 100%; border-collapse: collapse; font-size: 13px; }}
+th, td {{ text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }}
+th {{ color: var(--muted); font-weight: 500; }}
+tr.failed {{ background: rgba(255,107,107,.08); }}
+tr.generating {{ background: rgba(106,168,255,.06); }}
+tr.done {{ opacity: .95; }}
+.badge {{
+  display: inline-block; padding: 2px 8px; border-radius: 999px;
+  font-size: 11px; font-family: var(--mono); text-transform: uppercase;
+}}
+.badge.pending {{ background: #2a2f3a; color: var(--pend); }}
+.badge.generating {{ background: #1a2a44; color: var(--gen); }}
+.badge.done {{ background: #143528; color: var(--ok); }}
+.badge.failed {{ background: #3a1717; color: var(--bad); }}
+.note {{ color: var(--muted); max-width: 28ch; }}
+.out {{ font-family: var(--mono); font-size: 12px; color: var(--muted); }}
+#err {{ color: var(--bad); min-height: 1.2em; font-family: var(--mono); font-size: 12px; }}
+</style>
+</head>
+<body>
+<header>
+  <h1>{title} — live monitor</h1>
+  <div class="totals" id="totals">loading state.json…</div>
+  <div id="err"></div>
+</header>
+<main>
+  <section class="card" id="now-card">
+    <h2>Now generating</h2>
+    <div id="now">—</div>
+  </section>
+  <section class="card">
+    <h2>Timeline</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>id</th><th>kind</th><th>status</th><th>takes</th>
+          <th>gen time</th><th>note</th><th>output</th>
+        </tr>
+      </thead>
+      <tbody id="timeline"></tbody>
+    </table>
+  </section>
+</main>
+<script>
+const STEPS = {steps_json};
+const POLL_MS = 3000;
+
+function parseTs(s) {{
+  if (!s) return null;
+  const t = Date.parse(s);
+  return Number.isFinite(t) ? t : null;
+}}
+function fmtDur(ms) {{
+  if (ms == null || !Number.isFinite(ms) || ms < 0) return "—";
+  const s = Math.floor(ms / 1000);
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return m > 0 ? (m + "m " + r + "s") : (r + "s");
+}}
+function stepEntry(state, id) {{
+  const e = state && state[id];
+  return (e && typeof e === "object") ? e : {{}};
+}}
+function isBoard(meta) {{ return meta.kind === "board_video"; }}
+
+function render(state) {{
+  const now = Date.now();
+  let done = 0, generating = 0, failed = 0, pending = 0;
+  let boardTotal = 0, boardDone = 0, boardGen = 0, boardFail = 0, boardPend = 0;
+  const finishedDurs = [];
+  let firstStart = null;
+  let current = null;
+
+  for (const meta of STEPS) {{
+    const e = stepEntry(state, meta.id);
+    let st = e.status || "pending";
+    if (st === "running") st = "generating";
+    if (st === "generating") current = current || {{ meta, e }};
+    if (st === "done") done++;
+    else if (st === "generating") generating++;
+    else if (st === "failed") failed++;
+    else pending++;
+    if (isBoard(meta)) {{
+      boardTotal++;
+      if (st === "done") boardDone++;
+      else if (st === "generating") boardGen++;
+      else if (st === "failed") boardFail++;
+      else boardPend++;
+    }}
+    const sa = parseTs(e.started_at);
+    const fa = parseTs(e.finished_at);
+    if (sa != null) firstStart = firstStart == null ? sa : Math.min(firstStart, sa);
+    if (st === "done" && sa != null && fa != null && fa >= sa) {{
+      finishedDurs.push(fa - sa);
+    }}
+  }}
+
+  const remaining = STEPS.length - done - failed;
+  const avg = finishedDurs.length
+    ? finishedDurs.reduce((a,b)=>a+b,0) / finishedDurs.length
+    : null;
+  const eta = (avg != null && remaining > 0) ? avg * remaining : null;
+  const elapsed = firstStart != null ? (now - firstStart) : null;
+
+  document.getElementById("totals").innerHTML =
+    "<span>boards <strong>" + boardTotal + "</strong></span>" +
+    "<span>done <strong>" + boardDone + "</strong></span>" +
+    "<span>generating <strong>" + boardGen + "</strong></span>" +
+    "<span>failed <strong>" + boardFail + "</strong></span>" +
+    "<span>pending <strong>" + boardPend + "</strong></span>" +
+    "<span>steps done/fail/pend <strong>" + done + "/" + failed + "/" + pending + "</strong></span>" +
+    "<span>elapsed <strong>" + fmtDur(elapsed) + "</strong></span>" +
+    "<span>ETA <strong>" + fmtDur(eta) + "</strong></span>";
+
+  const nowEl = document.getElementById("now");
+  if (current) {{
+    const {{ meta, e }} = current;
+    const sa = parseTs(e.started_at);
+    const live = sa != null ? (now - sa) : null;
+    nowEl.innerHTML =
+      "<div class=\\"now-id\\">" + meta.id + "</div>" +
+      "<div class=\\"meta\\">kind " + meta.kind +
+      " · attachments " + meta.attachments +
+      (meta.duration != null ? (" · duration " + meta.duration + "s") : "") +
+      " · live elapsed " + fmtDur(live) + "</div>";
+  }} else {{
+    nowEl.textContent = "idle — no step generating";
+  }}
+
+  const tb = document.getElementById("timeline");
+  tb.innerHTML = "";
+  for (const meta of STEPS) {{
+    const e = stepEntry(state, meta.id);
+    let st = e.status || "pending";
+    if (st === "running") st = "generating";
+    const sa = parseTs(e.started_at);
+    const fa = parseTs(e.finished_at);
+    let gen = "—";
+    if (sa != null && fa != null && fa >= sa) gen = fmtDur(fa - sa);
+    else if (st === "generating" && sa != null) gen = fmtDur(now - sa) + "…";
+    const tr = document.createElement("tr");
+    tr.className = st;
+    const out = e.output_file || (st === "done" ? (meta.save_as || "") : "");
+    tr.innerHTML =
+      "<td class=\\"out\\">" + meta.id + "</td>" +
+      "<td>" + meta.kind + "</td>" +
+      "<td><span class=\\"badge " + st + "\\">" + st + "</span></td>" +
+      "<td>" + (e.takes != null ? e.takes : 0) + "</td>" +
+      "<td>" + gen + "</td>" +
+      "<td class=\\"note\\">" + (e.note ? String(e.note) : "—") + "</td>" +
+      "<td class=\\"out\\">" + (out || "—") + "</td>";
+    tb.appendChild(tr);
+  }}
+}}
+
+async function tick() {{
+  try {{
+    const res = await fetch("state.json", {{ cache: "no-store" }});
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const state = await res.json();
+    document.getElementById("err").textContent = "";
+    render(state);
+  }} catch (err) {{
+    document.getElementById("err").textContent = "poll error: " + err;
+  }}
+}}
+tick();
+setInterval(tick, POLL_MS);
+</script>
+</body>
+</html>
+"""
+
+
+def initial_state(runbook: dict[str, Any]) -> dict[str, Any]:
+    state: dict[str, Any] = {
+        "project_slug": None,
+        "project_url": None,
+    }
+    for s in runbook.get("steps") or []:
+        entry: dict[str, Any] = {
+            "finished_at": None,
             "iteration_log": [],
             "note": None,
             "output_file": None,
+            "started_at": None,
             "status": "pending",
             "takes": 0,
         }
+        kind = s.get("kind")
+        if kind in ("master", "derived"):
+            entry["asset_name_in_ui"] = None
+        if kind == "project":
+            entry["project_slug"] = None
+            entry["project_url"] = None
+        state[s["id"]] = entry
     return state
 
 
@@ -1944,6 +2869,9 @@ def merge_state(
 
     Reset a step when its prompt/params/attachments (fingerprint) differ from the
     previous runbook, when it is new, or when reset=True (--reset-state).
+
+    When project_create fingerprint changes, drop top-level project_url/slug and
+    do not preserve dependent progress tied to the old project identity.
     """
     fresh = initial_state(runbook)
     if reset:
@@ -1951,17 +2879,53 @@ def merge_state(
         return fresh
     if not existing_state or not isinstance(existing_state, dict):
         return fresh
+
     prev_steps = {
         s["id"]: s
         for s in (previous_runbook or {}).get("steps") or []
         if isinstance(s, dict) and s.get("id")
     }
+
+    # Detect project identity change (title / project_create inputs)
+    project_identity_changed = False
+    new_proj = next(
+        (
+            s
+            for s in (runbook.get("steps") or [])
+            if isinstance(s, dict) and s.get("id") == "project_create"
+        ),
+        None,
+    )
+    old_proj = prev_steps.get("project_create")
+    if new_proj and old_proj:
+        if step_input_fingerprint(new_proj) != step_input_fingerprint(old_proj):
+            project_identity_changed = True
+            log_event("state_project_identity_changed")
+    elif new_proj and not old_proj and (
+        existing_state.get("project_url") or existing_state.get("project_slug")
+    ):
+        # prior state had project identity but no previous runbook step — treat as change
+        project_identity_changed = True
+
+    if not project_identity_changed:
+        if existing_state.get("project_url"):
+            fresh["project_url"] = existing_state.get("project_url")
+        if existing_state.get("project_slug"):
+            fresh["project_slug"] = existing_state.get("project_slug")
+    else:
+        # force project_create pending; leave dependents at fresh pending
+        fresh["project_url"] = None
+        fresh["project_slug"] = None
+
     preserved = 0
     for sid, step in (
         (s["id"], s)
         for s in (runbook.get("steps") or [])
         if isinstance(s, dict) and s.get("id")
     ):
+        if project_identity_changed:
+            # identity change invalidates all prior progress
+            continue
         old_entry = existing_state.get(sid)
         old_step = prev_steps.get(sid)
         if not isinstance(old_entry, dict) or not isinstance(old_step, dict):
@@ -1969,13 +2933,22 @@ def merge_state(
         if step_input_fingerprint(step) != step_input_fingerprint(old_step):
             log_event("state_step_invalidated", step=sid)
             continue
-        fresh[sid] = {
+        entry: dict[str, Any] = {
+            "finished_at": old_entry.get("finished_at"),
             "iteration_log": list(old_entry.get("iteration_log") or []),
             "note": old_entry.get("note"),
             "output_file": old_entry.get("output_file"),
+            "started_at": old_entry.get("started_at"),
             "status": old_entry.get("status") or "pending",
             "takes": int(old_entry.get("takes") or 0),
         }
+        if "asset_name_in_ui" in old_entry or "asset_name_in_ui" in fresh.get(sid, {}):
+            entry["asset_name_in_ui"] = old_entry.get("asset_name_in_ui")
+        if "project_url" in old_entry:
+            entry["project_url"] = old_entry.get("project_url")
+        if "project_slug" in old_entry:
+            entry["project_slug"] = old_entry.get("project_slug")
+        fresh[sid] = entry
         preserved += 1
     log_event("state_merged", preserved=preserved, total=len(fresh))
     return fresh
@@ -2049,6 +3022,9 @@ def build_all(
 
     html = build_shotlist_html(project, board_prompts, asset_prompts, manifest)
     write_text(out_dir / "shotlist.html", html)
+
+    monitor = build_monitor_html(runbook)
+    write_text(out_dir / "monitor.html", monitor)
 
     log_event(
         "build_ok",
@@ -2131,6 +3107,67 @@ def cmd_build(args: argparse.Namespace) -> int:
     return 0
 
 
+class _NoCacheRequestHandler:
+    """Factory: stdlib SimpleHTTPRequestHandler with no-cache headers."""
+
+    @staticmethod
+    def make(directory: str):
+        import http.server
+
+        class Handler(http.server.SimpleHTTPRequestHandler):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, directory=directory, **kwargs)
+
+            def end_headers(self) -> None:
+                self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
+                self.send_header("Pragma", "no-cache")
+                super().end_headers()
+
+            def log_message(self, fmt: str, *args: Any) -> None:
+                # quiet access log — lifecycle is structured on start/stop/error
+                return
+
+        return Handler
+
+
+def cmd_serve(args: argparse.Namespace) -> int:
+    """Serve OUT_DIR with no-cache headers for live monitor.html polling."""
+    import http.server
+
+    out = Path(args.out_dir).resolve()
+    if not out.is_dir():
+        log_event("serve_error", err=f"not a directory: {out}")
+        print(f"FAIL\tSERVE\tnot a directory: {out}", file=sys.stdout)
+        return 1
+    port = int(args.port)
+    handler_cls = _NoCacheRequestHandler.make(str(out))
+    try:
+        # Allow quick restarts in tests / operator loops
+        http.server.HTTPServer.allow_reuse_address = True
+        with http.server.HTTPServer(("127.0.0.1", port), handler_cls) as httpd:
+            log_event(
+                "serve_start",
+                out=str(out),
+                port=port,
+                url=f"http://127.0.0.1:{port}/monitor.html",
+            )
+            print(
+                f"OK\tserve → http://127.0.0.1:{port}/monitor.html (root {out})",
+                flush=True,
+            )
+            try:
+                httpd.serve_forever()
+            except KeyboardInterrupt:
+                log_event("serve_stop", port=port, reason="keyboard_interrupt")
+                print("OK\tserve stopped", flush=True)
+                return 0
+    except OSError as e:
+        log_event("serve_error", err=str(e), port=port, out=str(out))
+        print(f"FAIL\tSERVE\t{e}", file=sys.stdout)
+        return 1
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="shotlist.py",
@@ -2143,17 +3180,17 @@ def main(argv: list[str] | None = None) -> int:
     p_val.add_argument(
         "--allow-unverified",
         action="store_true",
-        help="Allow cinema-studio boards >12s",
+        help="Reserved for future unverified platform caps (no CS 12s gate — field-verified 25s)",
     )
     p_val.set_defaults(func=cmd_validate)
 
-    p_build = sub.add_parser("build", help="Build prompts, HTML, runbook")
+    p_build = sub.add_parser("build", help="Build prompts, HTML, runbook, monitor")
     p_build.add_argument("project", help="Path to project.yaml")
     p_build.add_argument("-o", "--output", default="out", help="Output directory")
     p_build.add_argument(
         "--allow-unverified",
         action="store_true",
-        help="Allow cinema-studio boards >12s",
+        help="Reserved for future unverified platform caps (no CS 12s gate — field-verified 25s)",
     )
     p_build.add_argument(
         "--reset-state",
@@ -2161,6 +3198,19 @@ def main(argv: list[str] | None = None) -> int:
         help="Wipe state.json to pending (do not preserve prior takes/status)",
     )
     p_build.set_defaults(func=cmd_build)
+
+    p_serve = sub.add_parser(
+        "serve",
+        help="Serve OUT_DIR with no-cache headers for live monitor.html",
+    )
+    p_serve.add_argument("out_dir", help="Build output directory (contains monitor.html)")
+    p_serve.add_argument(
+        "--port",
+        type=int,
+        default=8765,
+        help="Port to bind (default 8765)",
+    )
+    p_serve.set_defaults(func=cmd_serve)
 
     args = parser.parse_args(argv)
     return int(args.func(args))

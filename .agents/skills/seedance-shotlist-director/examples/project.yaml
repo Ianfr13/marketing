@@ -2,6 +2,9 @@ meta:
   title: "Douravita Creatine — Kitchen Morning Ritual"
   aspect_ratio: "16:9"
   platform: higgsfield
+  # optional: override pace bands (words/sec). Defaults: slow 1.8–2.4 / normal 2.4–3.0 / fast 3.0–3.6
+  # speech_rate_wps:
+  #   normal: [2.4, 3.0]
 
 style_prefix: null
 
@@ -11,6 +14,7 @@ assets:
     desc: "woman in her mid-50s; soft square face; silver-streaked dark bob to jaw; warm olive skin; rust-red linen shirt; calm steady eyes"
     reference: null
     prompt: null
+    voice: "warm mid register, natural Brazilian Portuguese"
 
   - id: prod_creatine
     type: product
@@ -25,66 +29,47 @@ assets:
     prompt: null
 
 boards:
+  # Dialogue board: reuse masters only, pace + auto duration (speech drives length)
   - id: "1A"
-    duration: 25
+    # duration omitted → builder computes from dialogue words / mid pace rate + 1s breathing
     mode: R2V
     surface: seedance-2.5
-    # uses order == @ImageN / upload order in runbook (masters then start frame)
+    reuse: master
+    pace: normal
+    talking_head: true
     uses:
       - char_hero
-      - prod_creatine
       - loc_kitchen
-      - frame_1A_start
-    derived:
-      - id: frame_1A_start
-        from: [char_hero, prod_creatine, loc_kitchen]
-        prompt: >-
-          Place the woman from Figure 1 into the kitchen from Figure 3, standing
-          at the oak island, right hand resting on the counter beside the jar
-          from Figure 2. Keep the face, hair, and wardrobe completely unchanged.
-          Keep the jar logo, label layout, and proportions completely unchanged.
-          Morning window light from stage-right. Medium wide, eye level, 16:9.
-    # age stays on master desc only; board cast avoids age markers when possible
+    # no derived — only material visual change opts into derived start frames
     characters: "one woman — soft square face; silver-streaked dark bob; rust-red linen shirt"
-    scene: "Morning kitchen. Woman at oak island, jar of creatine on counter stage-left of her right hand. Window light stage-right."
+    scene: "Morning kitchen. Woman at oak island speaks to camera; jar not in frame."
     locks:
       - "one woman only"
-      - "one jar only"
       - "rust-red linen shirt unchanged"
-      - "jar logo DOURAVITA unchanged"
       - "screen direction: window stage-right"
-    beats:
-      - t: "00-08"
-        shot: "medium wide, 35mm, eye level, slow dolly in"
-        action: "Woman stands at island, looks at jar, plants left hand on counter. End state: left hand flat on counter, eyes on jar."
-      - t: "08-17"
-        shot: "medium close-up, 50mm, locked-off"
-        action: "She lifts the jar with both hands, turns label toward camera, thumbs the lid. End state: jar held chest-high, label readable."
-      - t: "17-25"
-        shot: "medium, 40mm, gentle push in"
-        action: "She sets the jar down without sliding, exhales, small half-smile toward window light. End state: jar on counter, hands free, soft smile held."
-    audio: "diegetic room tone, soft jar lid click at 14s, no dialogue"
+    dialogue:
+      - character: char_hero
+        line: >-
+          Bom dia. Eu começo o dia com creatina porque quero manter força e
+          movimento com consistência, sem pressa e sem milagre.
+        action: "holds eye contact with camera"
+        reaction: "soft half-smile"
+    action: >-
+      Speaks continuously to camera at the island, calm measured presence.
+      End state: soft half-smile held, hands resting on counter.
+    audio: "spoken dialogue only; soft room tone"
     override: null
 
+  # No-dialogue board: explicit duration + timed beats (required when no speech)
   - id: "1B"
     duration: 25
     mode: R2V
     surface: seedance-2.5
-    # uses order == @ImageN / upload order in runbook (must byte-match ledger)
+    reuse: master
     uses:
       - char_hero
       - prod_creatine
       - loc_kitchen
-      - frame_1B_start
-    derived:
-      - id: frame_1B_start
-        from: [char_hero, prod_creatine, loc_kitchen]
-        prompt: >-
-          Place the woman from Figure 1 into the kitchen from Figure 3, mid-pour:
-          left hand steadies a clear glass of water on the island, right hand
-          tips the jar from Figure 2. Keep face, hair, wardrobe completely
-          unchanged. Keep jar logo and geometry completely unchanged. Same
-          morning light stage-right. Medium shot, eye level, 16:9.
     characters: "one woman — soft square face; silver-streaked dark bob; rust-red linen shirt"
     scene: "Same kitchen. Woman scoops creatine into water glass, drinks. Jar stays on island."
     locks:

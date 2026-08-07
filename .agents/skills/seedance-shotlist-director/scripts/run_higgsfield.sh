@@ -29,20 +29,28 @@ Output root: ${OUT_DIR}/ (save_as and attachment paths are relative to this root
 
 Rules:
 - Paste every prompt VERBATIM from the runbook. Never invent or rewrite prompts.
-- Execute steps in order. A step may run only when its depends_on outputs exist.
+- Execute steps in runbook order. A step may run only when every depends_on step has
+  status "done" in ${OUT_DIR}/state.json (dependency is status, not file existence).
+- State-only steps (save_as is null — project_create, check_eligibility): complete by
+  updating state.json only. No download. Do not block dependents waiting for a file
+  that will never appear.
 - Upload attachments in the EXACT order listed (must match @ImageN / Figure N in the prompt).
-- After each step: download to ${OUT_DIR}/<save_as> and update ${OUT_DIR}/state.json
-  with {status: pending|done|failed, output_file, note, takes, iteration_log}.
+- When save_as is non-null: after the step, download to ${OUT_DIR}/<save_as>.
+- Always update ${OUT_DIR}/state.json:
+  - BEFORE Generate: status=generating, started_at (ISO-8601 UTC)
+  - On terminal status: finished_at + status done|failed + note + takes + output_file when applicable
 - Increment takes on every generation attempt. After 10-15 failed takes simplify the SHOT, not the words.
-- On failed accept-check: mark failed with a note and continue. Do not retry with a modified prompt.
+- On failed accept-check: mark failed with a note and continue. Do not retry with a modified prompt
+  except the single NSFW false-positive retry using the exact benign-content lock from the runbook.
 - Surfaces:
-  - nano-banana-pro → /ai/image?model=nano-banana-pro
-  - soul-2.0 / soul-cinema → Soul pages; reuse the same Soul ID
+  - nano-banana-pro → project Image tab (Nano Banana Pro, 2K, quantity 1/4); reuse via project asset selector
+  - soul-2.0 / soul-cinema → Soul pages; reuse the same Soul ID (do not switch to Image tab after)
   - seedance-2.5 → /ai/video?model=seedance_2_5
-  - cinema-studio → /generate (Elements only; no external uploads on CS 3.x)
+  - cinema-studio → enter via top menu (not a bare /generate URL); model to verify is Seedance 2.5
 - Mode/duration/model are UI params in the runbook — do not expect them in the paste block.
-- After each master asset: Save to Elements when the UI offers it.
-- Login is assumed. Use browser_use tools already enabled in this session.
+- Do not Save to Elements unless uploading a local file. Masters are generated in the project Image tab.
+- Browser: use Codex in-app browser by default (session persists). External CDP only as explicit fallback.
+  If logged out: STOP and tell the human — never attempt login.
 EOF
 )
 

@@ -19,21 +19,23 @@ Everything renders on **Higgsfield only** (no WaveSpeed, no APIs — Higgsfield 
 2. **`scripts/shotlist.py`** builds everything deterministically: board prompts, asset prompts, `shotlist.html`, `runbook.json`/`runbook.md`.
 3. **Codex executes the runbook in the browser** (desktop-app controller; `browser_use` is enabled) — pastes each prompt verbatim on higgsfield.ai, downloads outputs, updates `state.json`.
 
-Never hand-write a Seedance prompt in chat; change `project.yaml` and rebuild. Read `references/pipeline-spec.md` for the full schema, `references/seedance-25-prompting.md` and `references/nano-banana-pro-assets.md` for the sourced research behind every rule, and `references/director-checklists.md` when authoring boards or diagnosing a bad take (reference role map, camera binding, count locking, symptom → first repair). For feature-scale production patterns (how Higgsfield's own studio shipped a 95-minute film), read `references/hell-grind-film-patterns.md`.
+Never hand-write a Seedance prompt in chat; change `project.yaml` and rebuild. Read `references/pipeline-spec.md` for the full schema, `references/seedance-25-prompting.md` and `references/nano-banana-pro-assets.md` for the sourced research behind every rule, and `references/director-checklists.md` when authoring boards or diagnosing a bad take (reference role map, camera binding, count locking, symptom → first repair). For feature-scale production patterns (how Higgsfield's own studio shipped a 95-minute film), read `references/hell-grind-film-patterns.md`. **Field-verified UI truths from our first real run (they override research when in conflict — e.g. Cinema Studio DOES run Seedance 2.5 at 25s) live in `references/teste-forca-movimento-aprendizados.md`; read it before operating the browser.**
 
 ## Higgsfield surfaces (what the runbook targets)
 
-- **Assets** — Nano Banana Pro at `/ai/image?model=nano-banana-pro`. After each master, "Save to Elements" so characters/locations/props are reusable across generations.
-- **Board videos** — Seedance 2.5 generator at `/ai/video?model=seedance_2_5`, 4–30s (platform): **25s per board is the house cap**.
-- **Cinema Studio** — optional per-board variant (`surface: cinema-studio`). CS 2.0 caps at 12s per generation; CS 3.x cap is UNVERIFIED, and CS 3.0/3.5 refuse external uploads (assets are born in-studio / via Elements and Soul). The validator blocks >12s on this surface unless explicitly overridden.
-- Label every capability claim `official`, `platform`, or `community`; if Higgsfield reports a model as unavailable, deliver the runbook anyway and mark rendering `PLATFORM_UNAVAILABLE` — never claim a render happened.
+- **Assets** — generated **inside the Cinema Studio project Image tab** (Nano Banana Pro, 2K, quantity **1/4**), then reused via the **project asset selector**. "Save to Elements" is **not** the default flow (Elements is only for uploading a local file). Field-verified in `references/teste-forca-movimento-aprendizados.md`.
+- **Board videos** — Seedance 2.5 at `/ai/video?model=seedance_2_5` **or** Cinema Studio Video mode: 4–30s (platform), **25s house cap**.
+- **Cinema Studio** — `surface: cinema-studio`. **Field-verified: CS runs Seedance 2.5 at 25s / 720p / 16:9** (the old CS 2.0 12s FAIL is removed). Enter via the top menu (not a bare `/generate` URL). Create/name the project first; run **Check eligibility** once before the first board video.
+- Label every capability claim `official`, `platform`, `community`, or **`field-verified`** (field-verified wins on conflict); if Higgsfield reports a model as unavailable, deliver the runbook anyway and mark rendering `PLATFORM_UNAVAILABLE` — never claim a render happened.
 
-## Asset chain: masters → per-board derived
+## Asset chain: masters → optional derived
 
 Consistency has no seed to lean on — it comes from the file hierarchy:
 
-- **Masters** (one per character/product/location/prop): generated once with Nano Banana Pro, frozen as files, saved to Elements. Character sheet = 3 views (front/45°/90°) in ONE image, one face only. Product sheet = multi-view, logo/geometry locked.
-- **Derived assets** (per board: start frames, wardrobe/state variants) are ALWAYS Nano Banana Pro *edits* that attach the master files ("Figure 1, Figure 2…"), never fresh text-to-image of the same identity. One axis changes per edit; an explicit "keep the face/logo/geometry completely unchanged" line rides along; trait descriptors are copied verbatim from the master's `desc` (trait locking). 4–6 reference images is the identity sweet spot; >6 warns, >14 is impossible.
+- **Masters** (one per character/product/location/prop): generated once in the project Image tab, frozen as files, reused by the project asset selector. Character sheet = 3 views (front/45°/90°) in ONE image, one face only. Product sheet = multi-view, logo/geometry locked.
+- **`reuse: master` is the board default.** Only create a **derived** asset when there is a **material** visual change (pose standing, new wardrobe, new prop, framing the video motion cannot solve). Two masters (character + location) often hold an entire webinar.
+- When derived *is* needed: Nano Banana Pro *edits* that attach master files ("Figure 1, Figure 2…"), never fresh text-to-image of the same identity. One axis per edit; explicit identity lock; trait descriptors copied verbatim from master `desc`. 4–6 refs sweet spot; >6 warns, >14 impossible.
+- **Prompts never mention an attachment the board does not have** (no `@Image3` / `frame_*` / phantom `NEEDS_REFERENCE` when only two masters are attached).
 - Real faces are "the person in Figure N", never a name.
 
 ## Authoring project.yaml (your actual job)
@@ -41,7 +43,20 @@ Consistency has no seed to lean on — it comes from the file hierarchy:
 The schema lives in `references/pipeline-spec.md`. What matters creatively:
 
 - **Assets**: write `desc` as identity anchors (age range, face, hair, build, wardrobe) — these exact words get reused verbatim in every prompt that shows the asset. `reference:` points at a user-supplied file or stays null (master will be generated).
-- **Boards**: one generation each, `duration:` ≤ 25. `beats:` must tile `0..duration` with no gap; each beat has ONE dominant camera move and ends with a visible end state. Declare exact counts in scene/locks ("one woman, one mug") — duplicates are the top failure mode.
+- **Boards — duration is OPTIONAL when there is dialogue (ITEM 16: speech drives duration)**:
+  - Dialogue board **without** `duration` → builder computes  
+    `duration = clamp(round(words_in_{braces} / mid_rate_of_pace) + 1s breathing, 4, 25)`  
+    (deterministic: same yaml → same duration). Too long for 25s → **FAIL "split this board"** (never speed past the pace band).
+  - Explicit `duration` still accepted → speech-rate band validated (FAIL outside, WARN within 10% margin).
+  - Boards **without** dialogue still **require** explicit `duration` ≤ 25.
+  - `pace: slow|normal|fast` (default `normal`); bands pt-BR 1.8–2.4 / 2.4–3.0 / 3.0–3.6 wps; overridable via `meta.speech_rate_wps`.
+  - `beats:` optional on auto-duration boards: single `action` → continuous take; beats without `t` → distributed proportionally (deterministic). Beats **with** timestamps require explicit `duration`.
+  - Each beat has ONE dominant camera move and ends with a visible end state. Declare exact counts ("one woman, one mug").
+- **Dialogue / talking-head**: builder emits official formula  
+  `Dialogue language: Brazilian Portuguese.` +  
+  `<speaker> says in natural, conversational Brazilian Portuguese: {…}` +  
+  accent guardrail `neutral Brazilian Portuguese accent — NOT European Portuguese, no foreign accent`.  
+  Talking-head boards also get speech-only (no chat/captions/subtitles/slides/on-screen text) and `speaks continuously; no dead air`. Pace maps to delivery descriptors (calm measured / natural conversational / brisk energetic).
 - **Locks**: continuity locks per board (wardrobe state, prop placement, hands, screen direction, match-cut pose).
 - Word budget: the built prompt should land at 150–300 words for a 20–30s board — the validator warns outside that. No negative prompts exist on Seedance 2.5 except "no subtitles, no BGM" (the builder appends it).
 - State transitions (dry → wet) happen across a cut with a derived asset, never as an in-prompt morph.
@@ -57,7 +72,15 @@ python3 scripts/shotlist.py build project.yaml -o out/ --reset-state  # wipe pri
 scripts/run_higgsfield.sh out/                             # codex (child process) drives higgsfield.ai
 ```
 
-The runbook orders steps masters → derived → board videos, with `depends_on` and per-step `accept` checks ("one face only", "logo unchanged"). Codex pastes prompts verbatim, downloads to `out/assets/` and `out/renders/`, and records each step in `state.json` next to the runbook (`pending|done|failed` + note). Rebuild preserves status/takes/notes for step IDs whose prompt/params/attachments are unchanged; use `--reset-state` to wipe. A failed accept check is marked `failed` and moved past — never silently retried with an improvised prompt.
+The runbook orders steps **project-first → masters → derived (opt-in) → check-eligibility (once) → board videos**, with `depends_on` and per-step `accept` checks. Operator rules baked into `runbook.md`:
+
+- Single persistent tab; prompt editor = **second** `[role="textbox"]`; verify model text + `aria-checked` immediately before each Generate; screenshots only on failure.
+- **Unlimited = 1 job at a time**; credits mode = N concurrent only with cost authorization.
+- **NSFW false positive**: one retry with benign-content lock, then mark `failed` (do not re-send identical).
+- **Duration is set per board** in the Higgsfield UI from `params.duration` (computed or explicit) — never a global project value.
+- `state.json` carries `project_url` / `project_slug` plus per-asset `asset_name_in_ui`.
+
+Codex pastes prompts verbatim, downloads to `out/assets/` and `out/renders/`, and records each step (`pending|done|failed` + note). Rebuild preserves status/takes/notes for step IDs whose prompt/params/attachments are unchanged; use `--reset-state` to wipe. A failed accept check is marked `failed` and moved past — never silently retried with an improvised prompt.
 
 ## Revision loop
 

@@ -35,6 +35,70 @@ def _write_yaml(path: Path, data: dict) -> None:
         yaml.safe_dump(data, f, sort_keys=False, allow_unicode=True)
 
 
+def _board_no_dialogue(data: dict, index: int = 1) -> dict:
+    """Return the no-dialogue board (default 1B) — has explicit duration + beats."""
+    return data["boards"][index]
+
+
+def _ensure_derived_on_board(board: dict, board_id: str | None = None) -> dict:
+    """Attach a classic frame_* derived asset for tests that exercise the opt-in path."""
+    bid = board_id or str(board.get("id") or "1B")
+    did = f"frame_{bid}_start"
+    board = dict(board)
+    board["reuse"] = "derived"
+    board["derived"] = [
+        {
+            "id": did,
+            "from": ["char_hero", "prod_creatine", "loc_kitchen"],
+            "prompt": (
+                "Place the woman from Figure 1 into the kitchen from Figure 3 beside "
+                "the jar from Figure 2. Keep the face, hair, wardrobe, and jar logo "
+                "completely unchanged. Morning light stage-right. Medium wide, 16:9."
+            ),
+        }
+    ]
+    uses = list(board.get("uses") or [])
+    if did not in uses:
+        uses.append(did)
+    board["uses"] = uses
+    # strip dialogue so SPEECH_RATE does not fight fixed duration
+    board.pop("dialogue", None)
+    board.pop("talking_head", None)
+    board.pop("pace", None)
+    board.pop("action", None)
+    if "duration" not in board:
+        board["duration"] = 25
+    if "beats" not in board:
+        board["beats"] = [
+            {
+                "t": "00-25",
+                "shot": "medium, locked-off",
+                "action": "Holds at island. End state: calm hold.",
+            }
+        ]
+    return board
+
+
+def _strip_dialogue_for_fixed_duration(board: dict) -> dict:
+    """Mutate a copy so fixed-duration tests are not blocked by speech-rate bands."""
+    b = dict(board)
+    b.pop("dialogue", None)
+    b.pop("talking_head", None)
+    b.pop("pace", None)
+    if "duration" not in b:
+        b["duration"] = 25
+    if "beats" not in b:
+        b["beats"] = [
+            {
+                "t": f"00-{b['duration']:02d}",
+                "shot": "medium, locked-off",
+                "action": "Silent hold. End state: calm hold.",
+            }
+        ]
+    b.pop("action", None)
+    return b
+
+
 # ---------------------------------------------------------------------------
 # Module import surface
 # ---------------------------------------------------------------------------
@@ -62,7 +126,7 @@ def test_validate_fixture_passes():
 
 def test_validate_duration_over_25_fails(tmp_path: Path):
     data = _load_fixture()
-    data["boards"][0]["duration"] = 30
+    data["boards"][1]["duration"] = 30
     p = tmp_path / "bad.yaml"
     _write_yaml(p, data)
     r = _run("validate", str(p))
@@ -73,22 +137,25 @@ def test_validate_duration_over_25_fails(tmp_path: Path):
     assert '"svc": "shotlist"' in r.stderr or '"svc":"shotlist"' in r.stderr
 
 
-def test_validate_cinema_studio_over_12s_fails(tmp_path: Path):
+def test_validate_cinema_studio_25s_ok(tmp_path: Path):
+    """Field-verified: Cinema Studio runs Seedance 2.5 at 25s — no >12s FAIL."""
     data = _load_fixture()
-    data["boards"][0]["surface"] = "cinema-studio"
-    data["boards"][0]["duration"] = 25
+    # use no-dialogue board so speech band does not interfere
+    data["boards"][1]["surface"] = "cinema-studio"
+    data["boards"][1]["duration"] = 25
     p = tmp_path / "cs.yaml"
     _write_yaml(p, data)
     r = _run("validate", str(p))
-    assert r.returncode == 1
-    assert "FAIL" in r.stdout
-    assert "cinema" in r.stdout.lower() or "12" in r.stdout
+    assert r.returncode == 0, r.stderr + r.stdout
+    fail_lines = [ln for ln in r.stdout.splitlines() if ln.startswith("FAIL\t")]
+    assert fail_lines == [], fail_lines
+    assert "CINEMA_STUDIO_DURATION" not in r.stdout
 
 
 def test_validate_beat_gap_fails(tmp_path: Path):
     data = _load_fixture()
     # 00-08 then 10-25 leaves gap 08-10
-    data["boards"][0]["beats"] = [
+    data["boards"][1]["beats"] = [
         {"t": "00-08", "shot": "medium, locked-off", "action": "A. End state: A."},
         {"t": "10-25", "shot": "medium, locked-off", "action": "B. End state: B."},
     ]
@@ -102,7 +169,7 @@ def test_validate_beat_gap_fails(tmp_path: Path):
 
 def test_validate_beat_overlap_fails(tmp_path: Path):
     data = _load_fixture()
-    data["boards"][0]["beats"] = [
+    data["boards"][1]["beats"] = [
         {"t": "00-12", "shot": "medium, locked-off", "action": "A. End state: A."},
         {"t": "10-25", "shot": "medium, locked-off", "action": "B. End state: B."},
     ]
@@ -126,7 +193,8 @@ def test_validate_unknown_asset_in_uses_fails(tmp_path: Path):
 
 def test_validate_derived_from_missing_master_fails(tmp_path: Path):
     data = _load_fixture()
-    data["boards"][0]["derived"][0]["from"] = ["char_missing"]
+    data["boards"][1] = _ensure_derived_on_board(data["boards"][1], "1B")
+    data["boards"][1]["derived"][0]["from"] = ["char_missing"]
     p = tmp_path / "from_miss.yaml"
     _write_yaml(p, data)
     r = _run("validate", str(p))
@@ -141,7 +209,7 @@ def test_validate_derived_from_missing_master_fails(tmp_path: Path):
 
 def test_validate_slop_word_warns(tmp_path: Path):
     data = _load_fixture()
-    data["boards"][0]["beats"][0]["shot"] = "medium, cinematic dolly in"
+    data["boards"][1]["beats"][0]["shot"] = "medium, cinematic dolly in"
     p = tmp_path / "slop.yaml"
     _write_yaml(p, data)
     r = _run("validate", str(p))
@@ -152,7 +220,7 @@ def test_validate_slop_word_warns(tmp_path: Path):
 
 def test_validate_multi_motion_warns(tmp_path: Path):
     data = _load_fixture()
-    data["boards"][0]["beats"][0]["shot"] = (
+    data["boards"][1]["beats"][0]["shot"] = (
         "medium, slow dolly in and pan left with crane up"
     )
     p = tmp_path / "multi.yaml"
@@ -181,9 +249,10 @@ def test_validate_over_6_refs_warns(tmp_path: Path):
     from_list = ["char_hero", "prod_creatine", "loc_kitchen"] + [
         f"prop_extra_{i}" for i in range(5)
     ]
-    data["boards"][0]["derived"][0]["from"] = from_list
-    data["boards"][0]["uses"] = list(
-        dict.fromkeys(data["boards"][0]["uses"] + from_list)
+    data["boards"][1] = _ensure_derived_on_board(data["boards"][1], "1B")
+    data["boards"][1]["derived"][0]["from"] = from_list
+    data["boards"][1]["uses"] = list(
+        dict.fromkeys(data["boards"][1]["uses"] + from_list)
     )
     p = tmp_path / "refs.yaml"
     _write_yaml(p, data)
@@ -263,9 +332,10 @@ def test_build_outputs_expected_files(tmp_path: Path):
     assert (out / "prompts" / "assets" / "char_hero.txt").is_file()
     assert (out / "prompts" / "assets" / "prod_creatine.txt").is_file()
     assert (out / "prompts" / "assets" / "loc_kitchen.txt").is_file()
-    assert (out / "prompts" / "assets" / "frame_1A_start.txt").is_file()
-    assert (out / "prompts" / "assets" / "frame_1B_start.txt").is_file()
+    # reuse:master fixture has no derived frames by default
+    assert not (out / "prompts" / "assets" / "frame_1A_start.txt").is_file()
     assert (out / "shotlist.html").is_file()
+    assert (out / "monitor.html").is_file()
     assert (out / "manifest.json").is_file()
     assert (out / "runbook.json").is_file()
     assert (out / "runbook.md").is_file()
@@ -275,13 +345,16 @@ def test_build_board_prompt_contains_prefix_beats_locks(tmp_path: Path):
     out = tmp_path / "out"
     r = _run("build", str(FIXTURE), "-o", str(out))
     assert r.returncode == 0, r.stderr + r.stdout
-    text = (out / "prompts" / "1A.txt").read_text(encoding="utf-8")
-    # default style prefix markers
-    assert "Style:" in text or "Photorealistic" in text
-    assert "0-8s" in text or "00-08" in text or "0-8" in text
-    assert "one woman only" in text or "Continuity" in text or "locks" in text.lower()
-    assert "Single continuous take" in text or "Real-time motion" in text
-    assert "@Image" in text or "@image" in text.lower()
+    text_a = (out / "prompts" / "1A.txt").read_text(encoding="utf-8")
+    text_b = (out / "prompts" / "1B.txt").read_text(encoding="utf-8")
+    # dialogue board: style + speech + locks
+    assert "Style:" in text_a or "Photorealistic" in text_a
+    assert "Dialogue language: Brazilian Portuguese." in text_a
+    assert "one woman only" in text_a or "Continuity" in text_a
+    assert "Single continuous take" in text_a or "Real-time motion" in text_a
+    assert "@Image" in text_a
+    # no-dialogue board: timed beats
+    assert "0-9s" in text_b or "00-09" in text_b or "0-9" in text_b
 
 
 def test_manifest_json_sorted_keys_no_timestamp(tmp_path: Path):
@@ -311,13 +384,19 @@ def test_runbook_topo_order_and_deps(tmp_path: Path):
     steps = rb["steps"] if isinstance(rb, dict) else rb
     kinds = [s["kind"] for s in steps]
 
-    # masters before derived before board_video
-    first_derived = next(i for i, k in enumerate(kinds) if k == "derived")
+    # project → masters → derived → eligibility → board_video
+    assert "project" in kinds
+    assert "check_eligibility" in kinds
+    i_proj = next(i for i, k in enumerate(kinds) if k == "project")
     last_master = max(i for i, k in enumerate(kinds) if k == "master")
     first_board = next(i for i, k in enumerate(kinds) if k == "board_video")
-    last_derived = max(i for i, k in enumerate(kinds) if k == "derived")
-    assert last_master < first_derived
-    assert last_derived < first_board
+    i_elig = next(i for i, k in enumerate(kinds) if k == "check_eligibility")
+    assert i_proj < last_master < i_elig < first_board
+    if "derived" in kinds:
+        first_derived = next(i for i, k in enumerate(kinds) if k == "derived")
+        last_derived = max(i for i, k in enumerate(kinds) if k == "derived")
+        assert last_master < first_derived
+        assert last_derived < i_elig
 
     for s in steps:
         if s["kind"] == "board_video":
@@ -328,17 +407,16 @@ def test_runbook_topo_order_and_deps(tmp_path: Path):
                 "seedance-2.5",
                 "cinema-studio",
             )
-            # depends on this board's derived frames
-            board_id = s["id"].replace("board_", "").replace("video_", "")
-            # find board id from save_as or id field
             sid = s["id"]
-            # must depend on at least one derived step
             deps = s.get("depends_on") or []
             assert deps, f"board step {sid} missing depends_on"
+            # must pass eligibility; fixture boards with derived also depend on frames
+            assert "check_eligibility" in deps, f"board {sid} missing eligibility dep"
             derived_steps = {x["id"]: x for x in steps if x["kind"] == "derived"}
-            assert any(d in derived_steps for d in deps), (
-                f"board {sid} deps {deps} not among derived"
-            )
+            if derived_steps:
+                assert any(d in derived_steps for d in deps) or any(
+                    d.startswith("master_") for d in deps
+                ), f"board {sid} deps {deps}"
 
         if s["kind"] == "derived":
             # attachments = from master files in order
@@ -387,10 +465,14 @@ def test_shotlist_html_self_contained_dark_copy_buttons(tmp_path: Path):
 
 
 def test_derived_asset_prompt_has_identity_lock(tmp_path: Path):
+    data = _load_fixture()
+    data["boards"][1] = _ensure_derived_on_board(data["boards"][1], "1B")
+    p = tmp_path / "der.yaml"
+    _write_yaml(p, data)
     out = tmp_path / "out"
-    r = _run("build", str(FIXTURE), "-o", str(out))
-    assert r.returncode == 0
-    text = (out / "prompts" / "assets" / "frame_1A_start.txt").read_text(encoding="utf-8")
+    r = _run("build", str(p), "-o", str(out))
+    assert r.returncode == 0, r.stderr + r.stdout
+    text = (out / "prompts" / "assets" / "frame_1B_start.txt").read_text(encoding="utf-8")
     assert "unchanged" in text.lower()
     assert "Figure" in text or "figure" in text or "image" in text.lower()
 
@@ -426,6 +508,15 @@ def test_run_higgsfield_sh_exists_and_is_dispatcher():
     assert not re.search(r"^\s*exec\s+codex\b", text, re.M), text
     assert '"event":"complete"' in text.replace(" ", "") or '"event": "complete"' in text or "event" in text and "complete" in text
     assert "failure" in text or "failed" in text
+    # state-only steps (project_create / check_eligibility): depends_on is status, not files
+    assert "save_as" in text
+    assert "null" in text or "state-only" in text.lower() or "no download" in text.lower()
+    assert "done" in text.lower()
+    # no stale "save masters to Elements" default; CS via top menu not bare /generate
+    assert "Save to Elements" not in text or "do not" in text.lower() or "unless" in text.lower()
+    assert "top menu" in text.lower()
+    assert "bare /generate" in text.lower() or "not a bare /generate" in text.lower()
+    assert "Image tab" in text or "image tab" in text.lower()
 
 
 # ---------------------------------------------------------------------------
@@ -435,6 +526,10 @@ def test_run_higgsfield_sh_exists_and_is_dispatcher():
 
 def test_duplicate_derived_id_across_boards_fails(tmp_path: Path):
     data = _load_fixture()
+    data["boards"][0] = _ensure_derived_on_board(
+        _strip_dialogue_for_fixed_duration(data["boards"][0]), "1A"
+    )
+    data["boards"][1] = _ensure_derived_on_board(data["boards"][1], "1B")
     # give board 1B the same derived id as 1A
     data["boards"][1]["derived"][0]["id"] = "frame_1A_start"
     data["boards"][1]["uses"] = [
@@ -466,7 +561,7 @@ def test_validation_total_no_traceback_on_string_duration(tmp_path: Path):
 def test_validation_total_non_mapping_asset_and_beat(tmp_path: Path):
     data = _load_fixture()
     data["assets"].append("not-a-mapping")
-    data["boards"][0]["beats"].append("bad-beat")
+    data["boards"][1]["beats"].append("bad-beat")
     p = tmp_path / "bad_schema.yaml"
     _write_yaml(p, data)
     r = _run("validate", str(p))
@@ -489,9 +584,9 @@ def test_build_skips_prompt_assembly_after_fatal_findings(tmp_path: Path):
 
 def test_cinema_studio_runbook_surface_specific(tmp_path: Path):
     data = _load_fixture()
-    data["boards"][0]["surface"] = "cinema-studio"
-    data["boards"][0]["duration"] = 12
-    data["boards"][0]["beats"] = [
+    data["boards"][1]["surface"] = "cinema-studio"
+    data["boards"][1]["duration"] = 12
+    data["boards"][1]["beats"] = [
         {
             "t": "00-12",
             "shot": "medium, locked-off",
@@ -505,14 +600,12 @@ def test_cinema_studio_runbook_surface_specific(tmp_path: Path):
     # 12s cinema-studio is valid without allow, but allow is fine
     assert r.returncode == 0, r.stderr + r.stdout
     rb = json.loads((out / "runbook.json").read_text(encoding="utf-8"))
-    board_steps = [s for s in rb["steps"] if s["kind"] == "board_video" and "1A" in s["id"]]
+    board_steps = [s for s in rb["steps"] if s["kind"] == "board_video" and "1B" in s["id"]]
     assert board_steps, rb["steps"]
     s = board_steps[0]
     assert s["surface"] == "cinema-studio"
-    assert s["params"].get("model") != "seedance-2.5"
-    assert "cinema" in str(s["params"].get("model", "")).lower() or s["params"].get(
-        "model"
-    ) == "cinema-studio"
+    # surface identifies the UI; model is what the operator verifies in the UI
+    assert s["params"].get("model") == "Seedance 2.5"
     md = (out / "runbook.md").read_text(encoding="utf-8")
     # UI instructions must mention cinema studio path, not only Seedance 2.5 for that step
     assert "Cinema Studio" in md or "cinema-studio" in md or "cinema studio" in md.lower()
@@ -548,7 +641,7 @@ def test_board_prompt_consistency_copies_master_desc(tmp_path: Path):
     out = tmp_path / "out"
     r = _run("build", str(FIXTURE), "-o", str(out))
     assert r.returncode == 0, r.stderr + r.stdout
-    text = (out / "prompts" / "1A.txt").read_text(encoding="utf-8")
+    text = (out / "prompts" / "1B.txt").read_text(encoding="utf-8")
     # canonical master desc anchors must appear
     assert "silver-streaked" in text or "soft square face" in text
     assert "DOURAVITA" in text or "matte white cylindrical" in text
@@ -557,8 +650,9 @@ def test_board_prompt_consistency_copies_master_desc(tmp_path: Path):
 
 def test_derived_identity_lock_always_appended_despite_unchanged_word(tmp_path: Path):
     data = _load_fixture()
+    data["boards"][1] = _ensure_derived_on_board(data["boards"][1], "1B")
     # prompt mentions "unchanged" only for background — must still get face/logo lock
-    data["boards"][0]["derived"][0]["prompt"] = (
+    data["boards"][1]["derived"][0]["prompt"] = (
         "Composite the person into the kitchen. Keep the background unchanged."
     )
     p = tmp_path / "unchanged.yaml"
@@ -566,7 +660,7 @@ def test_derived_identity_lock_always_appended_despite_unchanged_word(tmp_path: 
     out = tmp_path / "out"
     r = _run("build", str(p), "-o", str(out))
     assert r.returncode == 0, r.stderr + r.stdout
-    text = (out / "prompts" / "assets" / "frame_1A_start.txt").read_text(encoding="utf-8")
+    text = (out / "prompts" / "assets" / "frame_1B_start.txt").read_text(encoding="utf-8")
     low = text.lower()
     assert "face" in low or "logo" in low or "geometry" in low
     assert "preserve exactly" in low or "completely unchanged" in low
@@ -604,8 +698,8 @@ def test_runbook_attachments_match_prompt_image_order(tmp_path: Path):
 
 def test_missing_beat_shot_or_action_fails(tmp_path: Path):
     data = _load_fixture()
-    data["boards"][0]["beats"][0].pop("shot")
-    data["boards"][0]["beats"][1]["action"] = "   "
+    data["boards"][1]["beats"][0].pop("shot")
+    data["boards"][1]["beats"][1]["action"] = "   "
     p = tmp_path / "empty_beat.yaml"
     _write_yaml(p, data)
     r = _run("validate", str(p))
@@ -650,9 +744,9 @@ def test_board_depends_on_used_masters(tmp_path: Path):
     rb = json.loads((out / "runbook.json").read_text(encoding="utf-8"))
     board = next(s for s in rb["steps"] if s["kind"] == "board_video" and "1A" in s["id"])
     deps = board["depends_on"]
-    # must depend on masters that appear as board attachments (generated sheets)
+    # must depend on masters (reuse:master) and eligibility
     assert any("master_char_hero" in d or d.startswith("master_") for d in deps)
-    assert any("derived_" in d for d in deps)
+    assert "check_eligibility" in deps
 
 
 def test_clipboard_fallback_in_html(tmp_path: Path):
@@ -681,8 +775,10 @@ def test_prompt_has_no_generation_mode_or_duration_lines(tmp_path: Path):
     )
     # runbook still carries UI params
     rb = json.loads((out / "runbook.json").read_text(encoding="utf-8"))
-    board = next(s for s in rb["steps"] if s["kind"] == "board_video" and "1A" in s["id"])
+    board = next(s for s in rb["steps"] if s["kind"] == "board_video" and "1B" in s["id"])
     assert board["params"].get("duration") == 25
+    board_a = next(s for s in rb["steps"] if s["kind"] == "board_video" and "1A" in s["id"])
+    assert 4 <= board_a["params"].get("duration") <= 25
 
 
 def test_format_line_single_continuous_take(tmp_path: Path):
@@ -696,7 +792,7 @@ def test_format_line_single_continuous_take(tmp_path: Path):
 
 def test_multi_shot_without_cuts_fails(tmp_path: Path):
     data = _load_fixture()
-    data["boards"][0]["format"] = "multi-shot"
+    data["boards"][1]["format"] = "multi-shot"
     # beats lack cut type
     p = tmp_path / "multi.yaml"
     _write_yaml(p, data)
@@ -708,7 +804,7 @@ def test_multi_shot_without_cuts_fails(tmp_path: Path):
 
 def test_banned_context_phrases_fail(tmp_path: Path):
     data = _load_fixture()
-    data["boards"][0]["beats"][0]["action"] = (
+    data["boards"][1]["beats"][0]["action"] = (
         "Continues from previous shot. End state: still."
     )
     p = tmp_path / "banned.yaml"
@@ -731,7 +827,7 @@ def test_age_marker_warns_when_character_has_master(tmp_path: Path):
 
 def test_optics_mm_fstop_warns(tmp_path: Path):
     data = _load_fixture()
-    data["boards"][0]["beats"][0]["shot"] = "medium close-up, 85mm, f/1.4, locked-off"
+    data["boards"][1]["beats"][0]["shot"] = "medium close-up, 85mm, f/1.4, locked-off"
     p = tmp_path / "optics.yaml"
     _write_yaml(p, data)
     r = _run("validate", str(p))
@@ -752,10 +848,14 @@ def test_style_prefix_drops_shutter_and_fps(tmp_path: Path):
 
 
 def test_derived_change_preserve_blocks(tmp_path: Path):
+    data = _load_fixture()
+    data["boards"][1] = _ensure_derived_on_board(data["boards"][1], "1B")
+    p = tmp_path / "der.yaml"
+    _write_yaml(p, data)
     out = tmp_path / "out"
-    r = _run("build", str(FIXTURE), "-o", str(out))
-    assert r.returncode == 0
-    text = (out / "prompts" / "assets" / "frame_1A_start.txt").read_text(encoding="utf-8")
+    r = _run("build", str(p), "-o", str(out))
+    assert r.returncode == 0, r.stderr + r.stdout
+    text = (out / "prompts" / "assets" / "frame_1B_start.txt").read_text(encoding="utf-8")
     assert "CHANGE:" in text
     assert "PRESERVE EXACTLY:" in text
 
@@ -793,6 +893,10 @@ def test_asset_surface_and_voice_acting_fields(tmp_path: Path):
     data["boards"][0]["dialogue"] = [
         {"character": "char_hero", "line": "Pronto.", "action": "small nod", "reaction": "eyes soften"}
     ]
+    # short line → drop fixed 25s; speech drives duration (ITEM 16)
+    data["boards"][0].pop("duration", None)
+    data["boards"][0]["action"] = "Speaks once, small nod. End state: soft eyes."
+    data["boards"][0].pop("beats", None)
     p = tmp_path / "voice.yaml"
     _write_yaml(p, data)
     out = tmp_path / "out"
@@ -802,6 +906,7 @@ def test_asset_surface_and_voice_acting_fields(tmp_path: Path):
     assert "warm mid register" in board
     assert "Pronto." in board
     assert "@char_hero" in board or "char_hero" in board
+    assert "Dialogue language: Brazilian Portuguese." in board
     rb = json.loads((out / "runbook.json").read_text(encoding="utf-8"))
     master = next(s for s in rb["steps"] if s["id"] == "master_char_hero")
     assert master["surface"] == "soul-2.0"
@@ -811,11 +916,15 @@ def test_asset_surface_and_voice_acting_fields(tmp_path: Path):
 
 def test_dialogue_without_voice_warns(tmp_path: Path):
     data = _load_fixture()
+    data["assets"][0]["voice"] = None  # fixture ships with voice; clear it
     data["boards"][0]["dialogue"] = [
         {"character": "char_hero", "line": "Olá.", "action": "nods", "reaction": "soft eyes"}
     ]
     data["boards"][0]["audio"] = "she says Olá"
-    # no voice on char
+    # short line cannot sit on fixed 25s — auto-duration path
+    data["boards"][0].pop("duration", None)
+    data["boards"][0]["action"] = "Nods while speaking. End state: soft eyes."
+    data["boards"][0].pop("beats", None)
     p = tmp_path / "novoice.yaml"
     _write_yaml(p, data)
     r = _run("validate", str(p))
@@ -859,8 +968,8 @@ def test_opener_wide_default_in_first_beat(tmp_path: Path):
     out = tmp_path / "out"
     r = _run("build", str(FIXTURE), "-o", str(out))
     assert r.returncode == 0
-    text = (out / "prompts" / "1A.txt").read_text(encoding="utf-8")
-    # first beat should mention ~1s wide / position fix
+    text = (out / "prompts" / "1B.txt").read_text(encoding="utf-8")
+    # non-talking-head first beat should mention ~1s wide / position fix
     assert "1s" in text or "~1" in text or "position" in text.lower() or "wide" in text.lower()
 
 
@@ -880,7 +989,7 @@ def test_state_json_has_takes_counter(tmp_path: Path):
     state = json.loads((out / "state.json").read_text(encoding="utf-8"))
     assert state
     # per-step takes
-    sample = next(iter(state.values()))
+    sample = next(v for v in state.values() if isinstance(v, dict) and "takes" in v)
     assert "takes" in sample
     assert sample["takes"] == 0
 
@@ -933,13 +1042,14 @@ def test_rebuild_preserves_state_for_unchanged_steps(tmp_path: Path):
 def test_rebuild_resets_changed_step_and_reset_state_flag(tmp_path: Path):
     out = tmp_path / "out"
     data = _load_fixture()
+    data["boards"][1] = _ensure_derived_on_board(data["boards"][1], "1B")
     p = tmp_path / "proj.yaml"
     _write_yaml(p, data)
     r1 = _run("build", str(p), "-o", str(out))
     assert r1.returncode == 0, r1.stderr + r1.stdout
     state = json.loads((out / "state.json").read_text(encoding="utf-8"))
-    derived_id = next(k for k in state if k.startswith("derived_frame_1A"))
-    board_id = next(k for k in state if "board_1A" in k)
+    derived_id = next(k for k in state if k.startswith("derived_frame_1B"))
+    board_id = next(k for k in state if "board_1B" in k)
     for sid in (derived_id, board_id):
         state[sid]["status"] = "done"
         state[sid]["takes"] = 5
@@ -948,9 +1058,9 @@ def test_rebuild_resets_changed_step_and_reset_state_flag(tmp_path: Path):
         json.dumps(state, sort_keys=True, indent=2) + "\n", encoding="utf-8"
     )
 
-    # change only board 1A derived prompt → that derived + board should reset
-    data["boards"][0]["derived"][0]["prompt"] = (
-        data["boards"][0]["derived"][0]["prompt"] + " Slightly tighter framing."
+    # change only board 1B derived prompt → that derived + board should reset
+    data["boards"][1]["derived"][0]["prompt"] = (
+        data["boards"][1]["derived"][0]["prompt"] + " Slightly tighter framing."
     )
     _write_yaml(p, data)
     r2 = _run("build", str(p), "-o", str(out))
@@ -968,15 +1078,23 @@ def test_rebuild_resets_changed_step_and_reset_state_flag(tmp_path: Path):
     r3 = _run("build", str(p), "-o", str(out), "--reset-state")
     assert r3.returncode == 0, r3.stderr + r3.stdout
     state3 = json.loads((out / "state.json").read_text(encoding="utf-8"))
-    assert all(v["status"] == "pending" for v in state3.values())
-    assert all(v["takes"] == 0 for v in state3.values())
+    step_entries = [v for v in state3.values() if isinstance(v, dict) and "status" in v]
+    assert step_entries, state3
+    assert all(v["status"] == "pending" for v in step_entries)
+    assert all(v["takes"] == 0 for v in step_entries)
+    assert "project_url" in state3
 
 
-def test_cinema_studio_derived_save_to_elements(tmp_path: Path):
+def test_cinema_studio_derived_uses_image_tab_not_elements(tmp_path: Path):
+    """Field-verified: assets generate in project Image tab (1/4, 2K), not Save to Elements.
+
+    Generation is the step UI path itself — post_actions are record/reuse only.
+    """
     data = _load_fixture()
-    data["boards"][0]["surface"] = "cinema-studio"
-    data["boards"][0]["duration"] = 12
-    data["boards"][0]["beats"] = [
+    data["boards"][1] = _ensure_derived_on_board(data["boards"][1], "1B")
+    data["boards"][1]["surface"] = "cinema-studio"
+    data["boards"][1]["duration"] = 12
+    data["boards"][1]["beats"] = [
         {
             "t": "00-12",
             "shot": "medium, locked-off",
@@ -989,18 +1107,22 @@ def test_cinema_studio_derived_save_to_elements(tmp_path: Path):
     r = _run("build", str(p), "-o", str(out))
     assert r.returncode == 0, r.stderr + r.stdout
     rb = json.loads((out / "runbook.json").read_text(encoding="utf-8"))
-    derived = next(s for s in rb["steps"] if s["id"] == "derived_frame_1A_start")
+    md = (out / "runbook.md").read_text(encoding="utf-8")
+    derived = next(s for s in rb["steps"] if s["id"] == "derived_frame_1B_start")
     post = derived.get("post_actions") or []
-    assert any("Save to Elements" in str(x) for x in post), derived
-    # non-CS derived (1B still seedance) should not require Save to Elements
-    derived_b = next(s for s in rb["steps"] if s["id"] == "derived_frame_1B_start")
-    post_b = derived_b.get("post_actions") or []
-    assert not any("Save to Elements" in str(x) for x in post_b), derived_b
+    # generation language belongs in UI path, not post-generation actions
+    assert not any("Generate in project Image tab" in str(x) for x in post), derived
+    assert not any(str(x).strip() == "Save to Elements" for x in post), derived
+    assert "Image tab" in md or "Nano Banana" in md
+    master = next(s for s in rb["steps"] if s["kind"] == "master")
+    mpost = master.get("post_actions") or []
+    assert not any("Generate in project Image tab" in str(x) for x in mpost), master
+    assert not any(str(x).strip() == "Save to Elements" for x in mpost)
 
 
 def test_edit_modes_require_source_video_not_motion(tmp_path: Path):
     data = _load_fixture()
-    data["boards"][0]["mode"] = "EXTEND"
+    data["boards"][1]["mode"] = "EXTEND"
     p = tmp_path / "extend_no_vid.yaml"
     _write_yaml(p, data)
     r = _run("validate", str(p))
@@ -1018,7 +1140,7 @@ def test_edit_modes_require_source_video_not_motion(tmp_path: Path):
             "prompt": None,
         }
     )
-    data["boards"][0]["uses"] = list(data["boards"][0]["uses"]) + ["motion_cam"]
+    data["boards"][1]["uses"] = list(data["boards"][1]["uses"]) + ["motion_cam"]
     p2 = tmp_path / "extend_motion.yaml"
     _write_yaml(p2, data)
     r2 = _run("validate", str(p2))
@@ -1035,41 +1157,40 @@ def test_edit_modes_require_source_video_not_motion(tmp_path: Path):
             "prompt": None,
         }
     )
-    data["boards"][0]["uses"] = [
+    data["boards"][1]["uses"] = [
         "video_source",
         "char_hero",
         "prod_creatine",
         "loc_kitchen",
-        "frame_1A_start",
     ]
     p3 = tmp_path / "extend_ok.yaml"
     _write_yaml(p3, data)
     out = tmp_path / "out"
     r3 = _run("build", str(p3), "-o", str(out))
     assert r3.returncode == 0, r3.stderr + r3.stdout
-    text = (out / "prompts" / "1A.txt").read_text(encoding="utf-8")
+    text = (out / "prompts" / "1B.txt").read_text(encoding="utf-8")
     assert "@Video1" in text
     assert "source video" in text.lower() or "video_source" in text
 
 
 def test_zero_cast_emits_exact_0_faces(tmp_path: Path):
     data = _load_fixture()
-    # product/location only — no character assets
-    data["boards"][0]["uses"] = ["prod_creatine", "loc_kitchen"]
-    data["boards"][0]["derived"] = []
-    data["boards"][0]["characters"] = None
-    data["boards"][0]["locks"] = ["one jar only", "empty kitchen"]
+    # product/location only — no character assets; no dialogue
+    data["boards"][1]["uses"] = ["prod_creatine", "loc_kitchen"]
+    data["boards"][1]["derived"] = []
+    data["boards"][1]["characters"] = None
+    data["boards"][1]["locks"] = ["one jar only", "empty kitchen"]
     p = tmp_path / "no_cast.yaml"
     _write_yaml(p, data)
     out = tmp_path / "out"
     r = _run("build", str(p), "-o", str(out))
     assert r.returncode == 0, r.stderr + r.stdout
-    text = (out / "prompts" / "1A.txt").read_text(encoding="utf-8")
+    text = (out / "prompts" / "1B.txt").read_text(encoding="utf-8")
     assert "EXACT 0" in text
     assert "face" in text.lower() or "no people" in text.lower() or "CHARACTER" in text
     assert "EXACT 1 CHARACTER" not in text
     rb = json.loads((out / "runbook.json").read_text(encoding="utf-8"))
-    board = next(s for s in rb["steps"] if s["kind"] == "board_video" and "1A" in s["id"])
+    board = next(s for s in rb["steps"] if s["kind"] == "board_video" and "1B" in s["id"])
     accept = " ".join(board["accept"]).lower()
     assert "0 face" in accept or "no people" in accept or "no person" in accept
 
@@ -1097,7 +1218,8 @@ def test_unknown_board_surface_fails(tmp_path: Path):
 
 def test_empty_derived_prompt_fails(tmp_path: Path):
     data = _load_fixture()
-    data["boards"][0]["derived"][0]["prompt"] = "   "
+    data["boards"][1] = _ensure_derived_on_board(data["boards"][1], "1B")
+    data["boards"][1]["derived"][0]["prompt"] = "   "
     p = tmp_path / "empty_derived.yaml"
     _write_yaml(p, data)
     r = _run("validate", str(p))
@@ -1105,7 +1227,7 @@ def test_empty_derived_prompt_fails(tmp_path: Path):
     assert "FAIL" in r.stdout
     assert "prompt" in r.stdout.lower() or "derived" in r.stdout.lower()
 
-    data["boards"][0]["derived"][0].pop("prompt", None)
+    data["boards"][1]["derived"][0].pop("prompt", None)
     p2 = tmp_path / "missing_derived.yaml"
     _write_yaml(p2, data)
     r2 = _run("validate", str(p2))
@@ -1116,7 +1238,7 @@ def test_empty_derived_prompt_fails(tmp_path: Path):
 def test_beats_out_of_chronological_order_fail(tmp_path: Path):
     data = _load_fixture()
     # cover full duration but swapped order
-    data["boards"][0]["beats"] = [
+    data["boards"][1]["beats"] = [
         {
             "t": "17-25",
             "shot": "medium, locked-off",
@@ -1144,26 +1266,13 @@ def test_beats_out_of_chronological_order_fail(tmp_path: Path):
 def test_board_order_numeric_then_suffix(tmp_path: Path):
     data = _load_fixture()
     # keep 1A, add 2A and 10A — lex sort would put 10A before 2A
-    b2 = json.loads(json.dumps(data["boards"][0]))
+    base = _strip_dialogue_for_fixed_duration(data["boards"][1])
+    b2 = json.loads(json.dumps(base))
     b2["id"] = "2A"
-    b2["derived"] = [
-        {
-            "id": "frame_2A_start",
-            "from": ["char_hero", "prod_creatine", "loc_kitchen"],
-            "prompt": "Start frame for 2A. Keep face and logo unchanged.",
-        }
-    ]
-    b2["uses"] = ["char_hero", "prod_creatine", "loc_kitchen", "frame_2A_start"]
-    b10 = json.loads(json.dumps(data["boards"][0]))
+    b2 = _ensure_derived_on_board(b2, "2A")
+    b10 = json.loads(json.dumps(base))
     b10["id"] = "10A"
-    b10["derived"] = [
-        {
-            "id": "frame_10A_start",
-            "from": ["char_hero", "prod_creatine", "loc_kitchen"],
-            "prompt": "Start frame for 10A. Keep face and logo unchanged.",
-        }
-    ]
-    b10["uses"] = ["char_hero", "prod_creatine", "loc_kitchen", "frame_10A_start"]
+    b10 = _ensure_derived_on_board(b10, "10A")
     # drop 1B to simplify; order among 1A, 10A, 2A must be 1A, 2A, 10A
     data["boards"] = [data["boards"][0], b10, b2]
     p = tmp_path / "order.yaml"
@@ -1193,7 +1302,8 @@ def test_derived_from_non_visual_master_fails(tmp_path: Path):
             "prompt": None,
         }
     )
-    data["boards"][0]["derived"][0]["from"] = ["char_hero", "audio_room"]
+    data["boards"][1] = _ensure_derived_on_board(data["boards"][1], "1B")
+    data["boards"][1]["derived"][0]["from"] = ["char_hero", "audio_room"]
     p = tmp_path / "nonvis.yaml"
     _write_yaml(p, data)
     r = _run("validate", str(p))
@@ -1206,3 +1316,1009 @@ def test_derived_from_non_visual_master_fails(tmp_path: Path):
         or "motion" in r.stdout.lower()
         or "visual" in r.stdout.lower()
     )
+
+
+# ---------------------------------------------------------------------------
+# Field-verified fix map (teste-forca-movimento-aprendizados.md)
+# ---------------------------------------------------------------------------
+
+
+def _minimal_masters() -> list:
+    return [
+        {
+            "id": "char_paulo",
+            "type": "character",
+            "desc": "man mid-60s; short grey hair; navy polo; warm smile",
+            "reference": None,
+            "prompt": None,
+            "voice": "warm mid register Brazilian Portuguese",
+        },
+        {
+            "id": "loc_studio",
+            "type": "location",
+            "desc": "clean webinar studio; soft key light; blurred bookshelf",
+            "reference": None,
+            "prompt": None,
+        },
+    ]
+
+
+def _dialogue_project(
+    *,
+    line: str,
+    pace: str = "normal",
+    duration=None,
+    beats=None,
+    action: str | None = None,
+    talking_head: bool = True,
+    surface: str = "cinema-studio",
+    reuse: str = "master",
+    speech_rate_wps=None,
+) -> dict:
+    board: dict = {
+        "id": "1A",
+        "mode": "R2V",
+        "surface": surface,
+        "reuse": reuse,
+        "pace": pace,
+        "uses": ["char_paulo", "loc_studio"],
+        "characters": "one man — short grey hair; navy polo",
+        "scene": "Webinar studio. Man speaks to camera.",
+        "locks": ["one man only", "navy polo unchanged"],
+        "dialogue": [
+            {
+                "character": "char_paulo",
+                "line": line,
+                "action": "holds eye contact",
+                "reaction": "slight nod",
+            }
+        ],
+        "audio": "spoken dialogue only",
+    }
+    if talking_head:
+        board["talking_head"] = True
+    if duration is not None:
+        board["duration"] = duration
+    if beats is not None:
+        board["beats"] = beats
+    if action is not None:
+        board["action"] = action
+    meta: dict = {
+        "title": "Speech duration test",
+        "aspect_ratio": "16:9",
+        "platform": "higgsfield",
+    }
+    if speech_rate_wps is not None:
+        meta["speech_rate_wps"] = speech_rate_wps
+    return {"meta": meta, "style_prefix": null_style(), "assets": _minimal_masters(), "boards": [board]}
+
+
+def null_style() -> None:
+    return None
+
+
+def test_reuse_master_default_no_derived_steps(tmp_path: Path):
+    """Boards default to reuse:master — no derived step unless opt-in."""
+    data = {
+        "meta": {
+            "title": "Reuse master",
+            "aspect_ratio": "16:9",
+            "platform": "higgsfield",
+        },
+        "style_prefix": None,
+        "assets": _minimal_masters(),
+        "boards": [
+            {
+                "id": "1A",
+                "duration": 8,
+                "mode": "R2V",
+                "surface": "seedance-2.5",
+                "uses": ["char_paulo", "loc_studio"],
+                "characters": "one man",
+                "scene": "Studio hold.",
+                "locks": ["one man only"],
+                "beats": [
+                    {
+                        "t": "00-08",
+                        "shot": "medium, locked-off",
+                        "action": "Looks at camera. End state: calm hold.",
+                    }
+                ],
+                "audio": "room tone; no dialogue",
+            }
+        ],
+    }
+    p = tmp_path / "reuse.yaml"
+    _write_yaml(p, data)
+    out = tmp_path / "out"
+    r = _run("build", str(p), "-o", str(out))
+    assert r.returncode == 0, r.stderr + r.stdout
+    rb = json.loads((out / "runbook.json").read_text(encoding="utf-8"))
+    assert not any(s["kind"] == "derived" for s in rb["steps"]), rb["steps"]
+    board = next(s for s in rb["steps"] if s["kind"] == "board_video")
+    # only two master attachments — no frame_*
+    assert len(board["attachments"]) == 2
+    assert all("frame_" not in a for a in board["attachments"])
+    text = (out / "prompts" / "1A.txt").read_text(encoding="utf-8")
+    assert "frame_" not in text
+    assert "@Image3" not in text
+    assert "Image 3" not in text
+    # ledger has Image1 and Image2 only
+    assert "@Image1" in text and "@Image2" in text
+
+
+def test_prompt_never_mentions_unattached_image(tmp_path: Path):
+    data = _dialogue_project(
+        line="Olá, bem-vindo ao protocolo de força e movimento.",
+        action="Speaks to camera continuously. End state: calm hold.",
+    )
+    p = tmp_path / "attach.yaml"
+    _write_yaml(p, data)
+    out = tmp_path / "out"
+    r = _run("build", str(p), "-o", str(out))
+    assert r.returncode == 0, r.stderr + r.stdout
+    text = (out / "prompts" / "1A.txt").read_text(encoding="utf-8")
+    assert "NEEDS_REFERENCE" not in text or text.count("@Image") <= 2
+    # must not invent a third attachment slot
+    assert "@Image3" not in text
+    assert "frame_" not in text
+
+
+def test_runbook_project_first_and_eligibility(tmp_path: Path):
+    data = _dialogue_project(
+        line="Hoje vamos treinar com segurança e consistência.",
+        action="Speaks to camera. End state: calm hold.",
+    )
+    p = tmp_path / "rb.yaml"
+    _write_yaml(p, data)
+    out = tmp_path / "out"
+    r = _run("build", str(p), "-o", str(out))
+    assert r.returncode == 0, r.stderr + r.stdout
+    rb = json.loads((out / "runbook.json").read_text(encoding="utf-8"))
+    kinds = [s["kind"] for s in rb["steps"]]
+    assert "project" in kinds
+    assert "check_eligibility" in kinds
+    # project-first before masters; eligibility after assets, before first board video
+    i_proj = next(i for i, k in enumerate(kinds) if k == "project")
+    i_master = next(i for i, k in enumerate(kinds) if k == "master")
+    i_elig = next(i for i, k in enumerate(kinds) if k == "check_eligibility")
+    i_board = next(i for i, k in enumerate(kinds) if k == "board_video")
+    assert i_proj < i_master < i_elig < i_board
+    # only one eligibility step
+    assert kinds.count("check_eligibility") == 1
+    masters = [s for s in rb["steps"] if s["kind"] == "master"]
+    md = (out / "runbook.md").read_text(encoding="utf-8")
+    for m in masters:
+        post = m.get("post_actions") or []
+        # Generation is the step itself (UI path); post_actions = record/reuse only
+        assert not any("Generate in project Image tab" in str(x) for x in post), m
+        assert not any(str(x).strip() == "Save to Elements" for x in post), m
+    assert "Image tab" in md or "Nano Banana" in md
+    assert "Unlimited" in md and ("1 job" in md.lower() or "one job" in md.lower() or "1 job" in md)
+    assert "NSFW" in md or "benign" in md.lower()
+    assert "textbox" in md.lower() or "role=\"textbox\"" in md or "second" in md.lower()
+    assert "aria-checked" in md
+    state = json.loads((out / "state.json").read_text(encoding="utf-8"))
+    assert "project_url" in state
+    # asset_name_in_ui on asset steps
+    master_sid = next(s["id"] for s in rb["steps"] if s["kind"] == "master")
+    assert "asset_name_in_ui" in state[master_sid]
+
+
+def test_dialogue_emits_brazilian_portuguese_formula(tmp_path: Path):
+    line = "Olá, bem-vindo. Hoje falamos de força e movimento com segurança."
+    data = _dialogue_project(
+        line=line,
+        action="Speaks to camera. End state: calm hold.",
+    )
+    p = tmp_path / "speech.yaml"
+    _write_yaml(p, data)
+    out = tmp_path / "out"
+    r = _run("build", str(p), "-o", str(out))
+    assert r.returncode == 0, r.stderr + r.stdout
+    text = (out / "prompts" / "1A.txt").read_text(encoding="utf-8")
+    assert "Dialogue language: Brazilian Portuguese." in text
+    assert "says in natural, conversational Brazilian Portuguese:" in text
+    assert "{" + line + "}" in text or f"{{{line}}}" in text
+    assert "neutral Brazilian Portuguese accent" in text
+    assert "NOT European Portuguese" in text
+    assert "no foreign accent" in text.lower() or "NOT European" in text
+
+
+def test_talking_head_speech_only_and_no_dead_air(tmp_path: Path):
+    data = _dialogue_project(
+        line="Treine com calma e mantenha a respiração estável durante o movimento.",
+        action="Speaks continuously to camera. End state: calm hold.",
+    )
+    p = tmp_path / "th.yaml"
+    _write_yaml(p, data)
+    out = tmp_path / "out"
+    r = _run("build", str(p), "-o", str(out))
+    assert r.returncode == 0, r.stderr + r.stdout
+    text = (out / "prompts" / "1A.txt").read_text(encoding="utf-8")
+    low = text.lower()
+    assert "no chat" in low or "without chat" in low
+    assert "caption" in low
+    assert "subtitle" in low
+    assert "slide" in low or "on-screen text" in low
+    assert "speaks continuously" in low
+    assert "no dead air" in low
+
+
+def test_pace_maps_to_delivery_descriptor(tmp_path: Path):
+    for pace, needle in [
+        ("slow", "calm, measured delivery"),
+        ("normal", "natural, conversational rhythm"),
+        ("fast", "brisk, energetic delivery, no long pauses"),
+    ]:
+        data = _dialogue_project(
+            line="Um dois três quatro cinco seis sete oito nove dez.",
+            pace=pace,
+            action="Speaks. End state: hold.",
+        )
+        p = tmp_path / f"pace_{pace}.yaml"
+        _write_yaml(p, data)
+        out = tmp_path / f"out_{pace}"
+        r = _run("build", str(p), "-o", str(out))
+        assert r.returncode == 0, r.stderr + r.stdout
+        text = (out / "prompts" / "1A.txt").read_text(encoding="utf-8")
+        assert needle in text, (pace, text)
+
+
+def test_auto_duration_computed_from_dialogue(tmp_path: Path):
+    # 12 words → normal mid 2.7 → round(12/2.7)+1 = round(4.44)+1 = 4+1 = 5
+    line = "um dois três quatro cinco seis sete oito nove dez onze doze"
+    data = _dialogue_project(
+        line=line,
+        pace="normal",
+        action="Speaks. End state: hold.",
+    )
+    assert "duration" not in data["boards"][0]
+    p = tmp_path / "auto.yaml"
+    _write_yaml(p, data)
+    out = tmp_path / "out"
+    r = _run("build", str(p), "-o", str(out))
+    assert r.returncode == 0, r.stderr + r.stdout
+    rb = json.loads((out / "runbook.json").read_text(encoding="utf-8"))
+    board = next(s for s in rb["steps"] if s["kind"] == "board_video")
+    words = len(line.split())
+    expected = max(4, min(25, round(words / 2.7) + 1))
+    assert board["params"]["duration"] == expected
+    text = (out / "prompts" / "1A.txt").read_text(encoding="utf-8")
+    assert f"Duration {expected}s" in text or f"{expected}s" in text
+
+
+def test_auto_duration_deterministic(tmp_path: Path):
+    line = "Hoje vamos falar sobre o protocolo completo de força e movimento com atenção."
+    data = _dialogue_project(
+        line=line,
+        pace="normal",
+        action="Speaks. End state: hold.",
+    )
+    p = tmp_path / "det.yaml"
+    _write_yaml(p, data)
+    out1 = tmp_path / "o1"
+    out2 = tmp_path / "o2"
+    assert _run("build", str(p), "-o", str(out1)).returncode == 0
+    assert _run("build", str(p), "-o", str(out2)).returncode == 0
+    d1 = json.loads((out1 / "runbook.json").read_text())["steps"]
+    d2 = json.loads((out2 / "runbook.json").read_text())["steps"]
+    b1 = next(s for s in d1 if s["kind"] == "board_video")["params"]["duration"]
+    b2 = next(s for s in d2 if s["kind"] == "board_video")["params"]["duration"]
+    assert b1 == b2
+    # full prompt byte-identical
+    assert (out1 / "prompts" / "1A.txt").read_bytes() == (
+        out2 / "prompts" / "1A.txt"
+    ).read_bytes()
+
+
+def test_dialogue_too_long_for_25s_fails_split(tmp_path: Path):
+    # normal mid 2.7: need round(w/2.7)+1 > 25 → w/2.7 > 24 → w > 64.8 → 70 words
+    words = " ".join(f"palavra{i}" for i in range(70))
+    data = _dialogue_project(
+        line=words,
+        pace="normal",
+        action="Speaks. End state: hold.",
+    )
+    p = tmp_path / "long.yaml"
+    _write_yaml(p, data)
+    r = _run("validate", str(p))
+    assert r.returncode == 1
+    assert "FAIL" in r.stdout
+    assert "split" in r.stdout.lower() or "divida" in r.stdout.lower() or "25" in r.stdout
+
+
+def test_explicit_duration_speech_band_fail(tmp_path: Path):
+    # 25s normal band 60-75 words; 10 words is far below → FAIL
+    data = _dialogue_project(
+        line="um dois três quatro cinco seis sete oito nove dez",
+        pace="normal",
+        duration=25,
+        beats=[
+            {
+                "t": "00-25",
+                "shot": "medium, locked-off",
+                "action": "Speaks. End state: hold.",
+            }
+        ],
+    )
+    p = tmp_path / "band.yaml"
+    _write_yaml(p, data)
+    r = _run("validate", str(p))
+    assert r.returncode == 1
+    assert "FAIL" in r.stdout
+    assert "word" in r.stdout.lower() or "pace" in r.stdout.lower() or "speech" in r.stdout.lower()
+
+
+def test_no_dialogue_requires_explicit_duration(tmp_path: Path):
+    data = {
+        "meta": {
+            "title": "No dialogue",
+            "aspect_ratio": "16:9",
+            "platform": "higgsfield",
+        },
+        "style_prefix": None,
+        "assets": _minimal_masters(),
+        "boards": [
+            {
+                "id": "1A",
+                "mode": "R2V",
+                "uses": ["char_paulo", "loc_studio"],
+                "characters": "one man",
+                "scene": "Silent hold.",
+                "locks": ["one man only"],
+                "beats": [
+                    {
+                        "t": "00-08",
+                        "shot": "medium, locked-off",
+                        "action": "Silent. End state: hold.",
+                    }
+                ],
+                "audio": "room tone; no dialogue",
+            }
+        ],
+    }
+    p = tmp_path / "nodur.yaml"
+    _write_yaml(p, data)
+    r = _run("validate", str(p))
+    assert r.returncode == 1
+    assert "FAIL" in r.stdout
+    assert "duration" in r.stdout.lower()
+
+
+def test_auto_duration_beats_optional_continuous_action(tmp_path: Path):
+    data = _dialogue_project(
+        line="um dois três quatro cinco seis sete oito nove dez onze doze",
+        pace="normal",
+        action="Speaks continuously to camera. End state: calm hold.",
+    )
+    # no beats key
+    assert "beats" not in data["boards"][0]
+    p = tmp_path / "action.yaml"
+    _write_yaml(p, data)
+    out = tmp_path / "out"
+    r = _run("build", str(p), "-o", str(out))
+    assert r.returncode == 0, r.stderr + r.stdout
+    text = (out / "prompts" / "1A.txt").read_text(encoding="utf-8")
+    assert "Speaks continuously" in text or "continuous" in text.lower()
+
+
+def test_beats_without_timestamps_distributed(tmp_path: Path):
+    line = "um dois três quatro cinco seis sete oito nove dez onze doze"
+    data = _dialogue_project(
+        line=line,
+        pace="normal",
+        beats=[
+            {"shot": "medium, locked-off", "action": "Opens. End state: ready."},
+            {"shot": "medium close-up, locked-off", "action": "Closes. End state: hold."},
+        ],
+    )
+    p = tmp_path / "dist.yaml"
+    _write_yaml(p, data)
+    out = tmp_path / "out"
+    r = _run("build", str(p), "-o", str(out))
+    assert r.returncode == 0, r.stderr + r.stdout
+    text = (out / "prompts" / "1A.txt").read_text(encoding="utf-8")
+    # duration = round(12/2.7)+1 = 5; two beats → 0-2s / 2-5s or similar proportional
+    assert re.search(r"\d+-\d+s:", text)
+    # deterministic second build
+    out2 = tmp_path / "out2"
+    assert _run("build", str(p), "-o", str(out2)).returncode == 0
+    assert (out / "prompts" / "1A.txt").read_bytes() == (
+        out2 / "prompts" / "1A.txt"
+    ).read_bytes()
+
+
+def test_beats_with_timestamps_require_explicit_duration(tmp_path: Path):
+    data = _dialogue_project(
+        line="um dois três quatro cinco seis sete oito nove dez",
+        pace="normal",
+        beats=[
+            {
+                "t": "00-10",
+                "shot": "medium, locked-off",
+                "action": "Speaks. End state: hold.",
+            }
+        ],
+    )
+    # no duration but beats have timestamps
+    p = tmp_path / "ts.yaml"
+    _write_yaml(p, data)
+    r = _run("validate", str(p))
+    assert r.returncode == 1
+    assert "FAIL" in r.stdout
+    assert "duration" in r.stdout.lower()
+
+
+def test_speech_rate_wps_meta_override(tmp_path: Path):
+    # Override normal to 1.0-1.0 mid=1.0 → 5 words → round(5/1)+1=6
+    line = "um dois três quatro cinco"
+    data = _dialogue_project(
+        line=line,
+        pace="normal",
+        action="Speaks. End state: hold.",
+        speech_rate_wps={"normal": [1.0, 1.0]},
+    )
+    p = tmp_path / "ovr.yaml"
+    _write_yaml(p, data)
+    out = tmp_path / "out"
+    r = _run("build", str(p), "-o", str(out))
+    assert r.returncode == 0, r.stderr + r.stdout
+    board = next(
+        s
+        for s in json.loads((out / "runbook.json").read_text())["steps"]
+        if s["kind"] == "board_video"
+    )
+    assert board["params"]["duration"] == 6
+
+
+def test_runbook_uses_computed_duration_per_board(tmp_path: Path):
+    short = "um dois três quatro cinco seis sete oito"
+    long = (
+        "Hoje vamos revisar o protocolo completo de força e movimento com "
+        "atenção plena na respiração e no controle do corpo."
+    )
+    data = {
+        "meta": {
+            "title": "Two boards",
+            "aspect_ratio": "16:9",
+            "platform": "higgsfield",
+        },
+        "style_prefix": None,
+        "assets": _minimal_masters(),
+        "boards": [
+            {
+                "id": "1A",
+                "mode": "R2V",
+                "reuse": "master",
+                "pace": "normal",
+                "talking_head": True,
+                "uses": ["char_paulo", "loc_studio"],
+                "characters": "one man",
+                "scene": "Studio.",
+                "locks": ["one man only"],
+                "dialogue": [{"character": "char_paulo", "line": short}],
+                "action": "Speaks. End state: hold.",
+                "audio": "dialogue",
+            },
+            {
+                "id": "1B",
+                "mode": "R2V",
+                "reuse": "master",
+                "pace": "normal",
+                "talking_head": True,
+                "uses": ["char_paulo", "loc_studio"],
+                "characters": "one man",
+                "scene": "Studio.",
+                "locks": ["one man only"],
+                "dialogue": [{"character": "char_paulo", "line": long}],
+                "action": "Speaks. End state: hold.",
+                "audio": "dialogue",
+            },
+        ],
+    }
+    p = tmp_path / "two.yaml"
+    _write_yaml(p, data)
+    out = tmp_path / "out"
+    r = _run("build", str(p), "-o", str(out))
+    assert r.returncode == 0, r.stderr + r.stdout
+    rb = json.loads((out / "runbook.json").read_text(encoding="utf-8"))
+    durs = {
+        s["id"]: s["params"]["duration"]
+        for s in rb["steps"]
+        if s["kind"] == "board_video"
+    }
+    assert durs["board_1A"] != durs["board_1B"]
+    assert durs["board_1A"] < durs["board_1B"]
+    md = (out / "runbook.md").read_text(encoding="utf-8")
+    assert str(durs["board_1A"]) in md and str(durs["board_1B"]) in md
+
+
+# ---------------------------------------------------------------------------
+# Codex review #3 findings + monitor page
+# ---------------------------------------------------------------------------
+
+
+def test_nsfw_benign_retry_prompt_emitted_verbatim(tmp_path: Path):
+    """Operator must paste the exact BENIGN_CONTENT_LOCK — never invent a modification."""
+    data = _dialogue_project(
+        line="Hoje falamos de força e movimento com segurança e consistência.",
+        action="Speaks. End state: hold.",
+    )
+    p = tmp_path / "nsfw.yaml"
+    _write_yaml(p, data)
+    out = tmp_path / "out"
+    r = _run("build", str(p), "-o", str(out))
+    assert r.returncode == 0, r.stderr + r.stdout
+    md = (out / "runbook.md").read_text(encoding="utf-8")
+    assert "Benign content lock: professional educational wellness content only;" in md
+    assert "no sexual, violent, or prohibited imagery." in md
+    # exact constant must appear so operator pastes it, not invents wording
+    sys.path.insert(0, str(SCRIPTS))
+    import shotlist as sl
+
+    assert sl.BENIGN_CONTENT_LOCK in md
+
+
+def test_untimed_beats_too_many_for_duration_fail(tmp_path: Path):
+    """Six untimed beats in 4s cannot yield positive intervals → FAIL."""
+    data = {
+        "meta": {
+            "title": "Too many beats",
+            "aspect_ratio": "16:9",
+            "platform": "higgsfield",
+        },
+        "style_prefix": None,
+        "assets": _minimal_masters(),
+        "boards": [
+            {
+                "id": "1A",
+                "duration": 4,
+                "mode": "R2V",
+                "uses": ["char_paulo", "loc_studio"],
+                "characters": "one man",
+                "scene": "Studio.",
+                "locks": ["one man only"],
+                "beats": [
+                    {
+                        "shot": "medium, locked-off",
+                        "action": f"Beat {i}. End state: hold.",
+                    }
+                    for i in range(6)
+                ],
+                "audio": "room tone",
+            }
+        ],
+    }
+    p = tmp_path / "too_many.yaml"
+    _write_yaml(p, data)
+    r = _run("validate", str(p))
+    assert r.returncode == 1
+    assert "FAIL" in r.stdout
+    assert "beat" in r.stdout.lower() or "interval" in r.stdout.lower() or "duration" in r.stdout.lower()
+
+
+def test_mixed_timed_untimed_beats_rejected_or_preserve_explicit(tmp_path: Path):
+    """Mixed timed+untimed: either reject, or keep explicit ranges and fill gaps only."""
+    data = {
+        "meta": {
+            "title": "Mixed beats",
+            "aspect_ratio": "16:9",
+            "platform": "higgsfield",
+        },
+        "style_prefix": None,
+        "assets": _minimal_masters(),
+        "boards": [
+            {
+                "id": "1A",
+                "duration": 10,
+                "mode": "R2V",
+                "uses": ["char_paulo", "loc_studio"],
+                "characters": "one man",
+                "scene": "Studio.",
+                "locks": ["one man only"],
+                "beats": [
+                    {
+                        "t": "00-08",
+                        "shot": "medium, locked-off",
+                        "action": "Opens. End state: ready.",
+                    },
+                    {
+                        "shot": "medium close-up, locked-off",
+                        "action": "Closes. End state: hold.",
+                    },
+                ],
+                "audio": "room tone",
+            }
+        ],
+    }
+    p = tmp_path / "mixed.yaml"
+    _write_yaml(p, data)
+    r = _run("validate", str(p))
+    if r.returncode != 0:
+        assert "FAIL" in r.stdout
+        assert (
+            "mixed" in r.stdout.lower()
+            or "timestamp" in r.stdout.lower()
+            or "beat" in r.stdout.lower()
+        )
+        return
+    # accepted path: preserve explicit 00-08, allocate untimed into remaining gap
+    out = tmp_path / "out"
+    br = _run("build", str(p), "-o", str(out))
+    assert br.returncode == 0, br.stderr + br.stdout
+    text = (out / "prompts" / "1A.txt").read_text(encoding="utf-8")
+    assert re.search(r"0?0-0?8s:", text) or re.search(r"00-08", text)
+    # must NOT redistribute the explicit beat to 00-05
+    assert "00-05s:" not in text and "0-5s:" not in text
+
+
+def test_untimed_beats_still_check_cuts_camera_optics(tmp_path: Path):
+    """Non-timing checks (cut/camera/optics) run on untimed beats too."""
+    data = _dialogue_project(
+        line="um dois três quatro cinco seis sete oito nove dez onze doze",
+        pace="normal",
+        beats=[
+            {
+                "shot": "medium 50mm f/2.8, dolly and pan",
+                "action": "Moves. End state: hold.",
+                "cut": "hard cut",
+            },
+            {
+                "shot": "close-up, locked-off",
+                "action": "Holds. End state: calm.",
+                "cut_type": "match cut",
+            },
+        ],
+    )
+    data["boards"][0]["format"] = "multi-shot"
+    p = tmp_path / "untimed_checks.yaml"
+    _write_yaml(p, data)
+    r = _run("validate", str(p))
+    # multi-shot with cuts on untimed beats must not get MULTI_SHOT fail
+    assert "MULTI_SHOT" not in r.stdout or r.returncode == 0
+    # optics / multi-motion should still warn
+    assert "OPTICS" in r.stdout or "MULTI_MOTION" in r.stdout or "mm" in r.stdout.lower()
+
+
+def test_multi_shot_without_beats_fails_even_with_action(tmp_path: Path):
+    """format: multi-shot requires authored beats+cuts — no continuous-take synthesis."""
+    data = _dialogue_project(
+        line="um dois três quatro cinco seis sete oito nove dez onze doze",
+        pace="normal",
+        action="Speaks continuously. End state: hold.",
+    )
+    data["boards"][0]["format"] = "multi-shot"
+    assert "beats" not in data["boards"][0]
+    p = tmp_path / "ms_action.yaml"
+    _write_yaml(p, data)
+    r = _run("validate", str(p))
+    assert r.returncode == 1
+    assert "FAIL" in r.stdout
+    assert "multi-shot" in r.stdout.lower() or "beat" in r.stdout.lower()
+
+
+def test_top_level_action_must_be_string_and_linted(tmp_path: Path):
+    """Top-level action is a string; collect_text_fields includes it for context/age lints."""
+    data = _dialogue_project(
+        line="um dois três quatro cinco seis sete oito nove dez",
+        pace="normal",
+        action="same as before, man 55 years old speaks",
+    )
+    p = tmp_path / "action_lint.yaml"
+    _write_yaml(p, data)
+    r = _run("validate", str(p))
+    assert r.returncode == 1
+    assert "FAIL" in r.stdout
+    assert "same as before" in r.stdout.lower() or "CONTEXT" in r.stdout
+
+    # non-string action → SCHEMA fail
+    data2 = _dialogue_project(
+        line="um dois três quatro cinco seis sete oito nove dez onze doze",
+        pace="normal",
+        action="Speaks. End state: hold.",
+    )
+    data2["boards"][0]["action"] = ["not", "a", "string"]
+    p2 = tmp_path / "action_type.yaml"
+    _write_yaml(p2, data2)
+    r2 = _run("validate", str(p2))
+    assert r2.returncode == 1
+    assert "FAIL" in r2.stdout
+    assert "action" in r2.stdout.lower()
+
+
+def test_reuse_master_with_derived_declared_fails(tmp_path: Path):
+    """reuse: master → derived assets must neither be generated nor attached."""
+    data = {
+        "meta": {
+            "title": "Reuse conflict",
+            "aspect_ratio": "16:9",
+            "platform": "higgsfield",
+        },
+        "style_prefix": None,
+        "assets": _minimal_masters(),
+        "boards": [
+            {
+                "id": "1A",
+                "duration": 8,
+                "mode": "R2V",
+                "reuse": "master",
+                "uses": ["char_paulo", "loc_studio", "frame_1A_start"],
+                "characters": "one man",
+                "scene": "Studio.",
+                "locks": ["one man only"],
+                "derived": [
+                    {
+                        "id": "frame_1A_start",
+                        "from": ["char_paulo", "loc_studio"],
+                        "prompt": (
+                            "Place the man from Figure 1 into the studio from Figure 2. "
+                            "Keep face and wardrobe completely unchanged. Medium, 16:9."
+                        ),
+                    }
+                ],
+                "beats": [
+                    {
+                        "t": "00-08",
+                        "shot": "medium, locked-off",
+                        "action": "Holds. End state: calm.",
+                    }
+                ],
+                "audio": "room tone",
+            }
+        ],
+    }
+    p = tmp_path / "reuse_master_derived.yaml"
+    _write_yaml(p, data)
+    r = _run("validate", str(p))
+    assert r.returncode == 1
+    assert "FAIL" in r.stdout
+    assert "reuse" in r.stdout.lower() or "derived" in r.stdout.lower()
+
+
+def test_reuse_derived_requires_derived_entries(tmp_path: Path):
+    data = {
+        "meta": {
+            "title": "Reuse derived empty",
+            "aspect_ratio": "16:9",
+            "platform": "higgsfield",
+        },
+        "style_prefix": None,
+        "assets": _minimal_masters(),
+        "boards": [
+            {
+                "id": "1A",
+                "duration": 8,
+                "mode": "R2V",
+                "reuse": "derived",
+                "uses": ["char_paulo", "loc_studio"],
+                "characters": "one man",
+                "scene": "Studio.",
+                "locks": ["one man only"],
+                "beats": [
+                    {
+                        "t": "00-08",
+                        "shot": "medium, locked-off",
+                        "action": "Holds. End state: calm.",
+                    }
+                ],
+                "audio": "room tone",
+            }
+        ],
+    }
+    p = tmp_path / "reuse_empty.yaml"
+    _write_yaml(p, data)
+    r = _run("validate", str(p))
+    assert r.returncode == 1
+    assert "FAIL" in r.stdout
+    assert "derived" in r.stdout.lower() or "reuse" in r.stdout.lower()
+
+
+def test_talking_head_string_false_fails(tmp_path: Path):
+    """YAML talking_head: 'false' must FAIL (strict bool), not coerce truthy."""
+    data = _dialogue_project(
+        line="um dois três quatro cinco seis sete oito nove dez onze doze",
+        pace="normal",
+        action="Speaks. End state: hold.",
+        talking_head=True,
+    )
+    data["boards"][0]["talking_head"] = "false"
+    p = tmp_path / "th_str.yaml"
+    _write_yaml(p, data)
+    r = _run("validate", str(p))
+    assert r.returncode == 1
+    assert "FAIL" in r.stdout
+    assert "talking_head" in r.stdout.lower()
+
+
+def test_repeated_dialogue_lines_keep_own_cues(tmp_path: Path):
+    """Same line spoken twice with different actions keeps each occurrence's cue."""
+    line = "Respire fundo e mantenha o foco no movimento."
+    data = _dialogue_project(
+        line=line,
+        pace="normal",
+        action="Speaks twice. End state: hold.",
+    )
+    # auto-duration from word count; two identical lines with distinct performance cues
+    data["boards"][0]["dialogue"] = [
+        {
+            "character": "char_paulo",
+            "line": line,
+            "action": "first delivery, open palm",
+            "reaction": "warm smile",
+        },
+        {
+            "character": "char_paulo",
+            "line": line,
+            "action": "second delivery, points gently",
+            "reaction": "slight nod",
+        },
+    ]
+    p = tmp_path / "repeat_dlg.yaml"
+    _write_yaml(p, data)
+    out = tmp_path / "out"
+    r = _run("build", str(p), "-o", str(out))
+    assert r.returncode == 0, r.stderr + r.stdout
+    text = (out / "prompts" / "1A.txt").read_text(encoding="utf-8")
+    assert "first delivery, open palm" in text
+    assert "second delivery, points gently" in text
+    assert "warm smile" in text
+    assert "slight nod" in text
+
+
+def test_project_create_change_clears_project_identity(tmp_path: Path):
+    """When project_create fingerprint changes, drop old project_url/slug progress."""
+    data = _dialogue_project(
+        line="um dois três quatro cinco seis sete oito nove dez onze doze",
+        action="Speaks. End state: hold.",
+    )
+    p = tmp_path / "proj.yaml"
+    _write_yaml(p, data)
+    out = tmp_path / "out"
+    assert _run("build", str(p), "-o", str(out)).returncode == 0
+    state = json.loads((out / "state.json").read_text(encoding="utf-8"))
+    state["project_url"] = "https://higgsfield.ai/old-project"
+    state["project_slug"] = "old-slug"
+    state["project_create"] = {
+        "status": "done",
+        "note": None,
+        "output_file": None,
+        "takes": 1,
+        "iteration_log": [],
+        "project_url": "https://higgsfield.ai/old-project",
+        "project_slug": "old-slug",
+    }
+    # mark a master done so we can see dependents reset when identity changes
+    master_id = next(k for k in state if k.startswith("master_"))
+    state[master_id]["status"] = "done"
+    state[master_id]["takes"] = 2
+    (out / "state.json").write_text(
+        json.dumps(state, sort_keys=True, indent=2) + "\n", encoding="utf-8"
+    )
+    # change title → project_create fingerprint changes
+    data["meta"]["title"] = "Brand new project title"
+    _write_yaml(p, data)
+    r = _run("build", str(p), "-o", str(out))
+    assert r.returncode == 0, r.stderr + r.stdout
+    state2 = json.loads((out / "state.json").read_text(encoding="utf-8"))
+    assert state2.get("project_url") in (None, "")
+    assert state2.get("project_slug") in (None, "")
+    assert state2["project_create"]["status"] == "pending"
+
+
+def test_monitor_html_deterministic_and_self_contained(tmp_path: Path):
+    out1 = tmp_path / "o1"
+    out2 = tmp_path / "o2"
+    assert _run("build", str(FIXTURE), "-o", str(out1)).returncode == 0
+    assert _run("build", str(FIXTURE), "-o", str(out2)).returncode == 0
+    m1 = (out1 / "monitor.html").read_bytes()
+    m2 = (out2 / "monitor.html").read_bytes()
+    assert m1 == m2
+    html = m1.decode("utf-8")
+    assert "state.json" in html
+    assert "3000" in html or "3s" in html or "3 * 1000" in html or "fetch" in html
+    assert "no-store" in html or "no-cache" in html or "cache" in html.lower()
+    assert "timeline" in html.lower() or "<table" in html
+    assert "generating" in html.lower()
+    assert "ETA" in html or "eta" in html
+    # self-contained: no external script src / stylesheet href to CDN
+    assert not re.search(r'<script[^>]+src=["\']https?://', html, re.I)
+    assert not re.search(r'<link[^>]+href=["\']https?://', html, re.I)
+
+
+def test_state_schema_started_finished_at_roundtrip(tmp_path: Path):
+    out = tmp_path / "out"
+    assert _run("build", str(FIXTURE), "-o", str(out)).returncode == 0
+    state = json.loads((out / "state.json").read_text(encoding="utf-8"))
+    # every step entry has started_at / finished_at keys (null until operator writes)
+    step_ids = [
+        s["id"]
+        for s in json.loads((out / "runbook.json").read_text())["steps"]
+    ]
+    for sid in step_ids:
+        entry = state[sid]
+        assert "started_at" in entry, sid
+        assert "finished_at" in entry, sid
+        assert entry["started_at"] is None
+        assert entry["finished_at"] is None
+    # operator write roundtrip
+    sid0 = step_ids[0]
+    state[sid0]["started_at"] = "2026-08-07T12:00:00Z"
+    state[sid0]["status"] = "generating"
+    state[sid0]["finished_at"] = "2026-08-07T12:00:45Z"
+    state[sid0]["status"] = "done"
+    (out / "state.json").write_text(
+        json.dumps(state, sort_keys=True, indent=2) + "\n", encoding="utf-8"
+    )
+    # rebuild without reset preserves timestamps for unchanged fingerprint
+    assert _run("build", str(FIXTURE), "-o", str(out)).returncode == 0
+    state2 = json.loads((out / "state.json").read_text(encoding="utf-8"))
+    assert state2[sid0]["started_at"] == "2026-08-07T12:00:00Z"
+    assert state2[sid0]["finished_at"] == "2026-08-07T12:00:45Z"
+
+
+def test_runbook_md_operator_loop_started_at_and_browser(tmp_path: Path):
+    out = tmp_path / "out"
+    assert _run("build", str(FIXTURE), "-o", str(out)).returncode == 0
+    md = (out / "runbook.md").read_text(encoding="utf-8")
+    assert "started_at" in md
+    assert "finished_at" in md
+    # Codex in-app browser default; external CDP fallback; never attempt login
+    low = md.lower()
+    assert "in-app browser" in low or "codex" in low and "browser" in low
+    assert "login" in low  # STOP if logged out / never attempt login
+    assert "cdp" in low or "fallback" in low
+
+
+def test_serve_smoke_bind_get_no_cache(tmp_path: Path):
+    """serve OUT_DIR: bind, GET monitor.html, no-cache headers."""
+    import threading
+    import time
+    import urllib.error
+    import urllib.request
+
+    out = tmp_path / "out"
+    assert _run("build", str(FIXTURE), "-o", str(out)).returncode == 0
+
+    # pick a free port
+    import socket
+
+    sock = socket.socket()
+    sock.bind(("127.0.0.1", 0))
+    port = sock.getsockname()[1]
+    sock.close()
+
+    proc = subprocess.Popen(
+        [sys.executable, str(SHOTLIST), "serve", str(out), "--port", str(port)],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+    try:
+        deadline = time.time() + 5
+        last_err = None
+        body = None
+        headers = None
+        while time.time() < deadline:
+            try:
+                req = urllib.request.Request(
+                    f"http://127.0.0.1:{port}/monitor.html"
+                )
+                with urllib.request.urlopen(req, timeout=1) as resp:
+                    headers = {k.lower(): v for k, v in resp.headers.items()}
+                    body = resp.read()
+                break
+            except Exception as e:  # noqa: BLE001
+                last_err = e
+                time.sleep(0.05)
+        assert body is not None, f"serve did not respond: {last_err}"
+        assert b"<!DOCTYPE html>" in body or b"<html" in body.lower()
+        cc = headers.get("cache-control", "")
+        assert "no-store" in cc or "no-cache" in cc, headers
+    finally:
+        proc.terminate()
+        try:
+            proc.wait(timeout=3)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+            proc.wait(timeout=3)

@@ -1,137 +1,163 @@
 # Spec — deterministic shotlist pipeline (seedance-shotlist-director)
 
 ## Goal
-One CLI, `scripts/shotlist.py`, inside `/root/marketing/.agents/skills/seedance-shotlist-director/`.
+One CLI, `scripts/shotlist.py`, inside the skill root.
 Same input file → byte-identical prompts every run. No LLM in the loop for prompt assembly.
-EVERYTHING renders on Higgsfield (user decision: no WaveSpeed, no APIs — Higgsfield has no
-official API). Execution model:
+EVERYTHING renders on Higgsfield (no WaveSpeed, no APIs — Higgsfield has no official API).
+Execution model:
 1. `shotlist.py` (deterministic, no network): validates the project file and builds ALL text —
-   board prompts, Nano Banana Pro asset prompts (masters + per-board derived), shotlist.html,
+   board prompts, Nano Banana Pro asset prompts (masters + opt-in derived), shotlist.html,
    and a machine-readable **runbook** for the browser operator.
-2. **Codex is the operator**: local codex-cli 0.146.1 with `browser_use` /
-   `browser_use_external` / `browser_use_full_cdp_access` all stable+enabled. A thin
+2. **Codex is the operator**: local codex-cli with `browser_use` enabled. A thin
    `scripts/run_higgsfield.sh` dispatches `codex exec` with the runbook; Codex drives
-   higgsfield.ai in the browser (desktop app controller), executes each step, downloads
-   outputs to `out/assets/` and `out/renders/`, and updates `out/state.json`.
+   higgsfield.ai in the browser, executes each step, downloads outputs to `out/assets/` and
+   `out/renders/`, and updates `out/state.json`.
+
+**Field-verified truths** (first production run, 2026-08-07) live in
+`references/teste-forca-movimento-aprendizados.md` and **override** research when in conflict
+(e.g. Cinema Studio **does** run Seedance 2.5 at 25s). Precedence:
+`field-verified` > `official` > `platform` > `community`.
 
 ### Runbook (out/runbook.json + out/runbook.md)
 Ordered steps with dependencies; Codex never invents content — it pastes verbatim:
-- step: {id, kind: master|derived|board_video, surface: "nano-banana-pro"|"cinema-studio",
-  attachments: [file paths in exact order], prompt: verbatim text, params:
-  {aspect_ratio, resolution} | {duration<=25s, model: seedance-2.5, camera_preset?},
-  save_as, depends_on: [step ids], accept: [visual checks — e.g. "one face only",
-  "logo unchanged", "wardrobe matches master"]}
-- Order: masters first → per-board derived (edits FROM master files) → board videos in
-  Cinema Studio (each ≤25s). A step only runs when its depends_on files exist.
-- `out/state.json`: step → {status: pending|done|failed, output_file, note}; Codex updates it
-  after each step so the run is resumable and auditable. Failed accept-check → mark failed
-  with note, move on, never silently retry with a modified prompt.
-- runbook.md = same plan rendered as step-by-step operator instructions (login assumed,
-  exact UI path per research findings, upload order, where to paste, what to download).
+- step kinds: `project` | `master` | `derived` | `check_eligibility` | `board_video`
+- step: {id, kind, surface, attachments, prompt, params, save_as, depends_on, accept, post_actions?}
+- **Order:** `project_create` → masters (Image tab) → derived (opt-in) → `check_eligibility` (once)
+  → board videos. A step only runs when its depends_on files/steps are done.
+- **params.duration** for board_video is the **computed or explicit per-board duration** —
+  configure that value in the Higgsfield UI at dispatch time (never a global project duration).
+- Asset params: `{aspect_ratio, resolution: 2k, quantity: "1/4"}`.
+- Board params: `{duration<=25s, model, mode?, pace?}`.
+- `out/state.json`: top-level `project_url` / `project_slug`; per step
+  `{status: pending|done|failed, output_file, note, takes, asset_name_in_ui?}`; Codex updates
+  after each step. Failed accept-check → mark failed with note, move on (NSFW: **one** retry
+  with benign-content lock, then failed — never silently retry with a modified prompt).
+- runbook.md = same plan as operator instructions (login assumed, UI path, concurrency modes,
+  operator notes: single persistent tab; editor = second `[role="textbox"]`; verify model text +
+  `aria-checked` before Generate; screenshots only on failure).
 
-## Constraints (from user)
+## Constraints
 - Max **25 seconds per board** (one generation per board).
-- Every board's assets are DERIVED from the master assets (identity chain): board start-frame
-  and any state/wardrobe variant is a nano-banana-pro EDIT taking master images as references,
-  never a fresh text-to-image of the same character/product.
-- Deterministic: stable ordering, no timestamps in outputs, prompts assembled from templates.
+- **`reuse: master` is the default.** Derived assets are opt-in for **material** visual change
+  only (new pose/wardrobe/prop/framing the video motion cannot solve). Prompts never cite an
+  attachment the board does not have.
+- When derived *is* used: always Nano Banana Pro EDIT from masters, never fresh t2i of identity.
+- Deterministic: stable ordering, no timestamps in outputs, same yaml → same duration/prompts.
 
 ## Input: project.yaml
 ```yaml
 meta:
   title: str
-  aspect_ratio: "16:9"          # passed to nano banana + shown in prefix
+  aspect_ratio: "16:9"
   platform: higgsfield
-style_prefix: str | null        # null → built-in default (from SKILL.md)
+  speech_rate_wps:            # optional override of pace bands (words/sec)
+    slow: [1.8, 2.4]
+    normal: [2.4, 3.0]
+    fast: [3.0, 3.6]
+style_prefix: str | null
 assets:                          # MASTERS only
-  - id: char_hero                # ^(char|prod|loc|prop|audio|motion|map)_
-    type: character|product|location|prop|audio|motion|map
-    desc: str                    # identity anchors, used in template
-    reference: path-or-url|null  # user-supplied identity source
-    prompt: str|null             # explicit override; else template from type+desc
+  - id: char_hero                # ^(char|prod|loc|prop|audio|motion|map|video)_
+    type: character|product|location|prop|audio|motion|map|video
+    desc: str
+    reference: path-or-url|null
+    prompt: str|null
+    voice: str|null              # locked voice prompt for dialogue boards
 boards:
   - id: "1A"                     # unique, ^\d+[A-Z]$
-    duration: 25                 # int 1..25  (FAIL if >25)
+    duration: 25 | null          # OPTIONAL when dialogue present (auto-compute)
+    pace: slow|normal|fast       # default normal; speech-rate band + delivery descriptor
+    reuse: master|derived        # default master (derived only when material change)
+    talking_head: bool           # default true when dialogue present
     mode: T2V|I2V|R2V|EXTEND|REGION_EDIT|TIMESTAMP_EDIT|CAMERA_EDIT|GREEN_SCREEN
-    uses: [asset ids]            # every id must exist (master or derived in THIS board)
-    derived:                     # per-board assets generated FROM masters
+    surface: seedance-2.5|cinema-studio
+    uses: [asset ids]            # only assets actually attached — no phantom Image N
+    derived: []                  # OPT-IN; empty/absent = reuse masters
       - id: frame_1A_start       # ^(frame|state|ward|edit)_
-        from: [master ids]       # >=1; all must be masters with a reference or generated file
-        prompt: str              # nano-banana edit instruction (what changes; identity preserved)
+        from: [master ids]
+        prompt: str
     characters: str|null
     scene: str
-    locks: [str]                 # continuity locks
-    beats:                       # must tile 0..duration with no gap/overlap
-      - t: "00-08"               # seconds range
-        shot: str                # shot size / lens / ONE camera motion
+    locks: [str]
+    dialogue:                    # when present → BR-PT speech formula in prompt
+      - character: char_hero
+        line: str                # words counted for duration / band validation
+        action: str|null
+        reaction: str|null
+    action: str|null             # continuous take when beats omitted (auto-duration)
+    beats:                       # optional on auto-duration; required otherwise
+      - t: "00-08" | null        # omit t → proportional distribution over duration
+        shot: str
         action: str
     audio: str|null
-    override: str|null           # local style override
+    override: str|null
 ```
+
+### Dynamic duration (ITEM 16 — speech drives duration)
+- Dialogue + no `duration` →  
+  `duration = clamp(round(words / mid_rate(pace)) + 1, 4, 25)`  
+  Deterministic. Unclamped > 25 → **FAIL split this board**.
+- Explicit `duration` + dialogue → band-validate word count vs `duration × rate_band`
+  (FAIL outside hard band ±0% after 10% margin window; WARN inside margin outside hard band).
+- No dialogue → `duration` **required**.
+- Beats with explicit `t` → `duration` **required**.
+- Beats without `t` → distributed proportionally across effective duration.
+- No beats + `action` → one continuous take over full duration.
+
+### Speech formula (items 14–15)
+Every dialogue board emits:
+1. `Dialogue language: Brazilian Portuguese.`
+2. Accent guardrail: `neutral Brazilian Portuguese accent — NOT European Portuguese, no foreign accent`
+3. Delivery from pace: calm measured / natural conversational / brisk energetic
+4. `<speaker> says in natural, conversational Brazilian Portuguese: {line}`
+5. Talking-head: speech-only block + `speaks continuously; no dead air`
 
 ## Commands
 - `shotlist.py validate project.yaml` → findings FAIL/WARN/INFO, exit 1 on FAIL.
-  Rules: schema; unique/patterned IDs; uses-refs exist; duration<=25; beats tile the duration;
-  anti-slop words (beautiful/stunning/cinematic/dynamic/epic...) WARN in beats;
-  >1 camera-motion keyword in one beat's `shot` → WARN (multi-motion overload);
-  derived.from pointing at non-master or missing asset → FAIL;
-  every character/product used by a board must be reachable from a master with a reference → WARN NEEDS_REFERENCE.
+  Rules: schema; unique/patterned IDs; uses-refs exist; duration<=25 (or auto); beats tile when
+  timestamps present; speech split / speech rate; anti-slop WARN; multi-motion WARN;
+  derived.from non-master → FAIL; missing character/product reference → WARN NEEDS_REFERENCE.
+  **No** cinema-studio >12s FAIL (field-verified 25s).
 - `shotlist.py build project.yaml -o out/` → deterministic outputs:
-  - `out/prompts/<board>.txt` — full standalone PASTE BLOCK (style prefix + override + format
-    line + scene context + reference ledger + characters + scene + locks + timed beats +
-    audio + canonical identity block). Mode, duration, aspect ratio, model are UI parameters
-    and live ONLY in the runbook — never in the paste block (CINEDANCE rule; see
-    references/director-checklists.md).
-  - `out/shotlist.html` — self-contained dark director-room page: brief, style prefix,
-    manifest, per-board card with copy button + localStorage checkbox. Deterministic bytes.
-  - `out/manifest.json` — assets + statuses + which boards use them (sorted keys).
-- Asset prompts (part of `build`, no separate network command):
-  - masters with `reference: null` → Nano Banana Pro **text-to-image** prompt (template by type:
-    character sheet 3 views front/45°/90° in one image; product multi-view sheet; location plate);
-  - masters WITH a reference and ALL `derived` → Nano Banana Pro **edit** prompt whose
-    attachments are the master files (`from` list, exact order → "Figure 1", "Figure 2"...).
-  - Nano Banana Pro constraints baked into templates + validate rules (from
-    references/nano-banana-pro-assets.md): max 14 reference images, 4–6 is the identity sweet
-    spot (WARN above 6, FAIL above 14); no seed exists → determinism = freeze master files and
-    ALWAYS derive from them; each derived prompt changes ONE axis and carries an explicit
-    "keep the face/logo/geometry completely unchanged" lock line; trait descriptors copied
-    verbatim from the master's `desc` (trait locking); real faces referred to as
-    "the person in Figure N", never by name.
-  - API key: env WAVESPEED_API_KEY, else `agent-vault vault credential get WAVESPEED_MCP_KEY`.
-  - Saves images to `out/assets/<id>.png`; state in `out/assets.json`
-    (id → {status, prediction_id, url, file, sha256}); skip already-generated unless --force.
-  - Structured JSON logs to stderr on every API call/error: {"svc":"shotlist","event":...,"err":...}.
-    No secrets in logs. --dry-run prints payloads, calls nothing.
+  - `out/prompts/<board>.txt` — full paste block (style + scene + ledger + speech + beats +
+    consistency). Mode/duration/model are UI params in the runbook only.
+  - `out/shotlist.html`, `out/manifest.json`, `out/runbook.json`, `out/runbook.md`, `out/state.json`
+  - Asset prompts under `out/prompts/assets/`
 
-## Tests (pytest, same dir: scripts/test_shotlist.py)
-- golden: fixture project.yaml → build twice → identical bytes; prompt contains prefix, beats, locks.
-- validate: catches duration 30 (FAIL), beat gap (FAIL), unknown asset in uses (FAIL),
-  slop word (WARN), multi-motion (WARN).
-- runbook: topological order masters → derived → board_video; every board_video step has
-  duration<=25 and depends on its board's derived frames; derived step attachments = its
-  `from` master files in order; prompts in runbook byte-equal to out/prompts/*.
-- stdlib+pyyaml only. No network anywhere in shotlist.py. No new deps.
-
-## Final prompt template (from references/seedance-25-prompting.md — read it before coding)
-Board prompt structure (official BytePlus formula + ledger pattern), assembled in this order:
-1. One-sentence summary (subject + event).
-2. Reference ledger — one line per attachment: `@Image1 defines <asset role>; do not inherit <what to ignore>.`
-3. Style/camera block (global style prefix, ONE dominant camera move per beat).
-4. Timed beats: `0-8s: ...` each ending with a VISIBLE end state; beats tile 0..duration.
-5. Consistency block (verbatim identity descriptors + exact counts: "one woman, one mug").
-6. Audio line (attached track or diegetic; always end with "no subtitles, no BGM" unless track given).
-Validate: total words 150–300 for a 20–30s board (WARN outside); no negative prompts other than
-subtitles/BGM; exact-count declarations for people/products present.
+## Tests (pytest: scripts/test_shotlist.py)
+- golden: fixture project.yaml → build twice → identical bytes.
+- validate: duration 30 FAIL; beat gap FAIL; unknown asset FAIL; CS 25s OK; speech split FAIL;
+  no-dialogue without duration FAIL; auto-duration determinism; speech formula present.
+- runbook: project → masters → derived? → eligibility → board_video; Image tab not Elements;
+  computed per-board duration in params.
+- stdlib+pyyaml only. No network in shotlist.py.
 
 ## Higgsfield surfaces (runbook `surface` values)
-- `nano-banana-pro` → `/ai/image?model=nano-banana-pro` — all asset steps; after each MASTER,
-  runbook adds action "Save to Elements" (characters/locations/props) for cross-generation reuse.
-- `seedance-2.5` → `/ai/video?model=seedance_2_5` (4–30s) — DEFAULT for board videos (25s ok).
-- `cinema-studio` → optional variant per board (`board.surface: cinema-studio`); CS 2.0 caps at
-  12s/generation and CS 3.x cap is UNVERIFIED → validate FAILs duration>12 on this surface unless
-  `--allow-unverified`; CS 3.0/3.5 refuse external uploads (assets born in-studio) — runbook
-  notes this and routes asset attachment via Elements/Soul where possible.
+- `nano-banana-pro` → project **Image** tab (Nano Banana Pro, 2K, quantity 1/4); reuse via
+  project asset selector. Elements only when uploading a local file.
+- `seedance-2.5` → `/ai/video?model=seedance_2_5` (4–30s) — default board surface (25s ok).
+- `cinema-studio` → top-menu Cinema Studio; **field-verified Seedance 2.5 at 25s/720p/16:9**.
+  Project-first + Check eligibility once before first video.
 
 ## Non-goals
-- No Seedance API calls, no Higgsfield automation, no framework, no async, no retries beyond
-  simple poll timeout, no image diffing.
+- No Seedance API calls, no framework, no async, no retries beyond the NSFW one-shot policy,
+  no image diffing.
+
+## Monitor page (live progress) — out/monitor.html
+
+`build` also emits `out/monitor.html`, a self-contained dark page (inline CSS/JS, no deps)
+that polls `state.json` every 3s (fetch + no-store) and renders:
+- **Header totals**: N boards total · done · generating · failed · pending; overall elapsed
+  time and ETA (average of finished board durations × remaining).
+- **Now generating**: current step id (board or asset), its prompt name, attachments count,
+  duration param, elapsed time since `started_at` (live ticking).
+- **Timeline table** (one row per step, ordered like the runbook): id · kind · status badge
+  (pending/generating/done/failed) · takes · generation time (finished_at − started_at) ·
+  note (NSFW retry, accept-check failure, etc.). Failed rows highlighted; done rows show
+  output file name.
+- Works via `shotlist.py serve out/` — thin stdlib `http.server` wrapper with no-cache
+  headers (fetch on file:// is blocked by browsers, so serving is required for live mode).
+State contract additions (operator MUST record): per step `started_at` / `finished_at`
+(ISO-8601 UTC) when it starts/ends a generation, `takes` increment per attempt. Runbook.md
+gains one line in the operator loop: update state.json BEFORE clicking Generate (started_at)
+and on terminal status (finished_at + status + note). monitor.html embeds nothing dynamic at
+build time — it is deterministic bytes; all live data comes from state.json.
