@@ -3,15 +3,58 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 from typing import Any
 
 import yaml
 
 SVC = "shotlist"
+
+# Field-verified direct Seedance 2.5 talking-head profile (not Cinema Studio boilerplate).
+SEEDANCE_PROMPT_PROFILE_PTBR_TALKING_HEAD_V6 = "ptbr-talking-head-v6"
+ALLOWED_SEEDANCE_PROMPT_PROFILES = frozenset(
+    {SEEDANCE_PROMPT_PROFILE_PTBR_TALKING_HEAD_V6}
+)
+V6_REQUIRED_SURFACE = "seedance-2.5"
+
+# Domain-scoped bare ASCII forms for Douravita/longevity talking-head copy.
+# Pre-approval lint only — incomplete (e.g. começar/comecar is outside the list).
+# REQUIRED post-human-approval invariant: dialogue.nfc_sha256 (64 hex chars) must
+# match SHA-256 of the exact NFC UTF-8 dialogue line. Never auto-correct copy.
+# Ambiguous stems such as forca→força are intentional for this domain.
+PTBR_DIACRITIC_SUGGESTIONS: dict[str, str] = {
+    "nao": "não",
+    "voce": "você",
+    "voces": "vocês",
+    "forca": "força",
+    "musculo": "músculo",
+    "musculos": "músculos",
+    "portugues": "português",
+    "estetica": "estética",
+    "aparencia": "aparência",
+    "transmissao": "transmissão",
+    "articulacao": "articulação",
+    "articulacoes": "articulações",
+    "seguranca": "segurança",
+    "familia": "família",
+    "tambem": "também",
+    "apos": "após",
+    "saude": "saúde",
+}
+PTBR_BARE_WORD_RE = re.compile(
+    r"\b("
+    + "|".join(
+        re.escape(k)
+        for k in sorted(PTBR_DIACRITIC_SUGGESTIONS, key=len, reverse=True)
+    )
+    + r")\b",
+    re.IGNORECASE,
+)
 
 DEFAULT_STYLE_PREFIX = """\
 Style: 8K IMAX commercial, aspect ratio {aspect_ratio}. Photorealistic — no 3D render, no game engine.
@@ -470,6 +513,163 @@ def board_pace(board: dict[str, Any]) -> str:
     return pace if pace in VALID_PACES else "normal"
 
 
+def seedance_prompt_profile(project: dict[str, Any]) -> str | None:
+    """Return profile only when exact raw string matches allowed id.
+
+    Strict: absent/null → None. Empty, whitespace, padded, or non-string → not
+    accepted as V6 (validation FAILs separately). No strip/normalization.
+    """
+    raw = (project.get("meta") or {}).get("seedance_prompt_profile")
+    if raw is None:
+        return None
+    if raw == SEEDANCE_PROMPT_PROFILE_PTBR_TALKING_HEAD_V6:
+        return SEEDANCE_PROMPT_PROFILE_PTBR_TALKING_HEAD_V6
+    return None
+
+
+def uses_ptbr_talking_head_v6(project: dict[str, Any], board: dict[str, Any]) -> bool:
+    """V6 Chinese wrapper only for talking-head boards with dialogue under the profile."""
+    if seedance_prompt_profile(project) != SEEDANCE_PROMPT_PROFILE_PTBR_TALKING_HEAD_V6:
+        return False
+    if not board_has_dialogue(board):
+        return False
+    return is_talking_head(board)
+
+
+def v6_image_attachments(
+    project: dict[str, Any],
+    board: dict[str, Any],
+    *,
+    out_dir: str = "out",
+) -> tuple[list[tuple[int, str]], list[tuple[int, str]]]:
+    """Return (characters, locations) as lists of (image_n, asset_id). No fallbacks."""
+    masters = master_by_id(project)
+    chars: list[tuple[int, str]] = []
+    locs: list[tuple[int, str]] = []
+    for slot, uid, _role, _file in board_attachment_rows(
+        project, board, out_dir=out_dir
+    ):
+        if not str(slot).startswith("@Image"):
+            continue
+        label = slot_display_label(slot)
+        m = re.match(r"Image\s+(\d+)$", label)
+        if not m:
+            continue
+        n = int(m.group(1))
+        atype = (masters.get(uid) or {}).get("type")
+        if atype == "character":
+            chars.append((n, str(uid)))
+        elif atype == "location":
+            locs.append((n, str(uid)))
+    return chars, locs
+
+
+def v6_character_and_location_image_ns(
+    project: dict[str, Any],
+    board: dict[str, Any],
+    *,
+    out_dir: str = "out",
+) -> tuple[int, int, str]:
+    """Return (char_image_n, loc_image_n, character_id). Raises if not exactly one each."""
+    chars, locs = v6_image_attachments(project, board, out_dir=out_dir)
+    if len(chars) != 1 or len(locs) != 1:
+        raise ValueError(
+            "V6 requires exactly one character and one location attachment"
+        )
+    char_n, char_id = chars[0]
+    loc_n, _loc_id = locs[0]
+    return char_n, loc_n, char_id
+
+
+def v6_single_dialogue_line(board: dict[str, Any]) -> tuple[str, str]:
+    """Return (character_id, line) for the single V6 dialogue entry — exact text."""
+    raw = board.get("dialogue") or []
+    if not isinstance(raw, list) or len(raw) != 1:
+        raise ValueError("V6 requires exactly one dialogue entry")
+    dlg = raw[0]
+    if not isinstance(dlg, dict):
+        raise ValueError("V6 dialogue entry must be a mapping")
+    line = dlg.get("line")
+    if line is None:
+        raise ValueError("V6 dialogue line is required")
+    # Preserve Unicode exactly — no strip; validation rejects whitespace/braces.
+    return str(dlg.get("character") or "speaker"), str(line)
+
+
+def build_ptbr_talking_head_v6_prompt(
+    project: dict[str, Any],
+    board: dict[str, Any],
+    *,
+    out_dir: str = "out",
+) -> str:
+    """Minimal Chinese V6 wrapper — field-verified on direct Seedance (not Cinema).
+
+    Returns the *canonical prompt payload* with no trailing LF. V6 prompt files
+    are written as exact oracle bytes (no terminal LF). Legacy write_text still
+    appends LF for non-V6 artifacts.
+    """
+    char_n, loc_n, _char_id = v6_character_and_location_image_ns(
+        project, board, out_dir=out_dir
+    )
+    if char_n != 1 or loc_n != 2:
+        raise ValueError(
+            "V6 requires character=Image1 and location=Image2 "
+            f"(got character=Image{char_n}, location=Image{loc_n})"
+        )
+    _cid, dialogue = v6_single_dialogue_line(board)
+    topic_zh = str(board.get("prompt_topic_zh") or "").strip()
+    location_zh = str(board.get("prompt_location_zh") or "").strip()
+    if not topic_zh or not location_zh:
+        raise ValueError(
+            "V6 requires non-empty prompt_topic_zh and prompt_location_zh"
+        )
+    parts = [
+        f"使用图像{char_n}中的人物作为主持人，图像{loc_n}中的{location_zh}作为场景。"
+        f"视频中只出现一个人。",
+        "",
+        f"生成一段简单的视频：主持人看向镜头，{topic_zh}。",
+        "",
+        "使用固定中景。摄像机从头到尾完全静止，焦距和构图保持不变。",
+        "",
+        "主持人用巴西葡萄牙语、轻微的里约热内卢口音，以自然的日常对话节奏说：",
+        "",
+        f"{{{dialogue}}}",
+        "",
+        "花括号内的台词保持葡萄牙语原文。人声清晰，环境音轻柔自然，无背景音乐。",
+    ]
+    return "\n".join(parts)
+
+
+def dialogue_nfc_utf8_sha256(line: str) -> str:
+    """SHA-256 of exact NFC UTF-8 dialogue bytes — post-human-approval invariant."""
+    nfc = unicodedata.normalize("NFC", line)
+    return hashlib.sha256(nfc.encode("utf-8")).hexdigest()
+
+
+def find_ptbr_diacritic_issues(line: str) -> list[str]:
+    """Return human messages for non-NFC text or known missing pt-BR diacritics.
+
+    Domain pre-approval lint only (incomplete). Never mutates or auto-corrects.
+    """
+    issues: list[str] = []
+    if line != unicodedata.normalize("NFC", line):
+        issues.append(
+            "dialogue is not Unicode NFC — normalize accents to NFC "
+            "(do not auto-correct copy; re-save approved text as NFC)"
+        )
+    seen: set[str] = set()
+    for m in PTBR_BARE_WORD_RE.finditer(line):
+        bare = m.group(1)
+        key = bare.casefold()
+        if key in seen:
+            continue
+        seen.add(key)
+        suggestion = PTBR_DIACRITIC_SUGGESTIONS.get(key)
+        if suggestion:
+            issues.append(f"missing diacritic: {bare!r} → use {suggestion!r}")
+    return issues
+
+
 def speech_rate_band(
     project: dict[str, Any], pace: str
 ) -> tuple[float, float]:
@@ -701,6 +901,22 @@ def validate_project(
     if not ar:
         fail("SCHEMA", "meta.aspect_ratio is required")
 
+    # Strict profile: absent/null or exact raw string ptbr-talking-head-v6
+    # Reject empty, whitespace, padded, boolean — no strip/normalization.
+    if "seedance_prompt_profile" in meta:
+        raw_profile = meta.get("seedance_prompt_profile")
+        if raw_profile is not None:
+            if (
+                not isinstance(raw_profile, str)
+                or raw_profile not in ALLOWED_SEEDANCE_PROMPT_PROFILES
+            ):
+                fail(
+                    "SCHEMA",
+                    "meta.seedance_prompt_profile must be null or exact "
+                    f"{SEEDANCE_PROMPT_PROFILE_PTBR_TALKING_HEAD_V6!r} "
+                    f"(got {raw_profile!r})",
+                )
+
     raw_assets = project.get("assets")
     if raw_assets is None:
         raw_assets = []
@@ -892,6 +1108,133 @@ def validate_project(
                 "SCHEMA",
                 f"board {bid}: talking_head must be a boolean "
                 f"(got {type(b.get('talking_head')).__name__} {b.get('talking_head')!r})",
+            )
+
+        # V6 talking-head path — strict surface, attachments, zh fields, dialogue.
+        if uses_ptbr_talking_head_v6(project, b):
+            if surface != V6_REQUIRED_SURFACE:
+                fail(
+                    "SCHEMA",
+                    f"board {bid}: ptbr-talking-head-v6 requires "
+                    f"surface={V6_REQUIRED_SURFACE!r} (got {surface!r})",
+                )
+            topic_zh = b.get("prompt_topic_zh")
+            loc_zh = b.get("prompt_location_zh")
+            if not isinstance(topic_zh, str) or not topic_zh.strip():
+                fail(
+                    "SCHEMA",
+                    f"board {bid}: prompt_topic_zh is required "
+                    f"(non-empty string) for ptbr-talking-head-v6",
+                )
+            if not isinstance(loc_zh, str) or not loc_zh.strip():
+                fail(
+                    "SCHEMA",
+                    f"board {bid}: prompt_location_zh is required "
+                    f"(non-empty string) for ptbr-talking-head-v6",
+                )
+            chars, locs = v6_image_attachments(project, b)
+            # Exactly two image rows total: one character + one location
+            # (no product/prop/map extras). Character must be Image1, location Image2.
+            image_rows = [
+                row
+                for row in board_attachment_rows(project, b)
+                if str(row[0]).startswith("@Image")
+            ]
+            sole_char_id: str | None = None
+            if len(image_rows) != 2 or len(chars) != 1 or len(locs) != 1:
+                fail(
+                    "SCHEMA",
+                    f"board {bid}: ptbr-talking-head-v6 requires exactly two "
+                    f"image attachments (one character + one location); "
+                    f"got {len(image_rows)} image row(s), "
+                    f"{len(chars)} character(s), {len(locs)} location(s)",
+                )
+            else:
+                char_n, sole_char_id = chars[0]
+                loc_n, _loc_id = locs[0]
+                if char_n != 1 or loc_n != 2:
+                    fail(
+                        "SCHEMA",
+                        f"board {bid}: ptbr-talking-head-v6 requires "
+                        f"character=Image1 and location=Image2 "
+                        f"(got character=Image{char_n}, location=Image{loc_n})",
+                    )
+            raw_dlg = b.get("dialogue") or []
+            if not isinstance(raw_dlg, list) or len(raw_dlg) != 1:
+                fail(
+                    "SCHEMA",
+                    f"board {bid}: ptbr-talking-head-v6 requires exactly one "
+                    f"dialogue entry (got {len(raw_dlg) if isinstance(raw_dlg, list) else 0})",
+                )
+            elif isinstance(raw_dlg[0], dict):
+                dlg0 = raw_dlg[0]
+                dlg_cid = str(dlg0.get("character") or "")
+                if sole_char_id is not None and dlg_cid != sole_char_id:
+                    fail(
+                        "SCHEMA",
+                        f"board {bid}: dialogue.character must be the sole "
+                        f"character attachment {sole_char_id!r} (got {dlg_cid!r})",
+                    )
+                raw_line = dlg0.get("line")
+                if raw_line is None:
+                    fail(
+                        "SCHEMA",
+                        f"board {bid}: dialogue.line is required for ptbr-talking-head-v6",
+                    )
+                else:
+                    line = str(raw_line)
+                    if line != line.strip():
+                        fail(
+                            "SCHEMA",
+                            f"board {bid}: dialogue.line must not have "
+                            f"leading/trailing whitespace",
+                        )
+                    if "{" in line or "}" in line:
+                        fail(
+                            "SCHEMA",
+                            f"board {bid}: dialogue.line must not contain "
+                            f"literal braces '{{' or '}}'",
+                        )
+                    # Domain pre-approval lint (incomplete) + required NFC hash.
+                    for issue in find_ptbr_diacritic_issues(line):
+                        fail(
+                            "PTBR_DIACRITICS",
+                            f"board {bid}: {issue}",
+                        )
+                    expected_hash = dlg0.get("nfc_sha256")
+                    if expected_hash is None or (
+                        isinstance(expected_hash, str) and not expected_hash.strip()
+                    ):
+                        fail(
+                            "PTBR_DIACRITICS",
+                            f"board {bid}: dialogue.nfc_sha256 is required "
+                            f"(post-human-approval NFC UTF-8 SHA-256 invariant)",
+                        )
+                    elif not re.fullmatch(
+                        r"[0-9a-fA-F]{64}", str(expected_hash).strip()
+                    ):
+                        fail(
+                            "PTBR_DIACRITICS",
+                            f"board {bid}: dialogue.nfc_sha256 must be 64 hex chars "
+                            f"(got {expected_hash!r})",
+                        )
+                    else:
+                        actual = dialogue_nfc_utf8_sha256(line)
+                        if str(expected_hash).strip().lower() != actual:
+                            fail(
+                                "PTBR_DIACRITICS",
+                                f"board {bid}: dialogue nfc_sha256 mismatch "
+                                f"(approved invariant; got {actual[:16]}…)",
+                            )
+
+        # seedance-2.5 surface requires V6 profile (direct path only)
+        if surface == "seedance-2.5" and not uses_ptbr_talking_head_v6(project, b):
+            fail(
+                "SCHEMA",
+                f"board {bid}: surface seedance-2.5 requires "
+                f"meta.seedance_prompt_profile={SEEDANCE_PROMPT_PROFILE_PTBR_TALKING_HEAD_V6!r} "
+                f"with talking_head dialogue (got profile="
+                f"{seedance_prompt_profile(project)!r})",
             )
 
         # top-level action: string when present
@@ -1572,6 +1915,12 @@ def build_board_prompt(
     *,
     out_dir: str = "out",
 ) -> str:
+    # Field-verified pt-BR talking-head V6: minimal Chinese wrapper, no legacy boilerplate.
+    if uses_ptbr_talking_head_v6(project, board):
+        return build_ptbr_talking_head_v6_prompt(
+            project, board, out_dir=out_dir
+        )
+
     prefix = style_prefix(project)
     parts: list[str] = [prefix, ""]
 
@@ -1933,6 +2282,7 @@ def build_manifest(project: dict[str, Any]) -> dict[str, Any]:
         "meta": {
             "aspect_ratio": project.get("meta", {}).get("aspect_ratio"),
             "platform": project.get("meta", {}).get("platform") or "higgsfield",
+            "seedance_prompt_profile": seedance_prompt_profile(project),
             "title": project.get("meta", {}).get("title"),
             "word_budget": list(word_budget(project)),
         },
@@ -2161,6 +2511,16 @@ def build_runbook(
                 "resolution": "720p",
                 "aspect_ratio": ar,
             }
+        elif surface == "seedance-2.5":
+            # Direct Seedance 2.5 (/ai/video?model=seedance_2_5) — field-verified V6 path
+            params = {
+                "aspect_ratio": ar,
+                "audio": "native/on",  # fixed surface capability (not UI switch)
+                "duration": dur,
+                "model": "Seedance 2.5",
+                "prompt_enhancer": "On",
+                "resolution": "720p",
+            }
         else:
             params = {
                 "duration": dur,
@@ -2175,23 +2535,24 @@ def build_runbook(
         accept = board_accept_checks(project, b)
         accept.append(NSFW_POLICY)
 
-        steps.append(
-            {
-                "accept": accept,
-                "attachments": attachments,
-                "depends_on": depends,
-                "id": sid,
-                "kind": "board_video",
-                "params": params,
-                "prompt": board_prompts[bid],
-                "retake_note": (
-                    "after 10-15 failed takes simplify the SHOT, not the words. "
-                    + NSFW_POLICY
-                ),
-                "save_as": out_render_path(bid, out_s),
-                "surface": surface,
-            }
-        )
+        step_out: dict[str, Any] = {
+            "accept": accept,
+            "attachments": attachments,
+            "depends_on": depends,
+            "id": sid,
+            "kind": "board_video",
+            "params": params,
+            "prompt": board_prompts[bid],
+            "retake_note": (
+                "after 10-15 failed takes simplify the SHOT, not the words. "
+                + NSFW_POLICY
+            ),
+            "save_as": out_render_path(bid, out_s),
+            "surface": surface,
+        }
+        if uses_ptbr_talking_head_v6(project, b):
+            step_out["prompt_profile"] = SEEDANCE_PROMPT_PROFILE_PTBR_TALKING_HEAD_V6
+        steps.append(step_out)
 
     return {
         "concurrency": {
@@ -2632,10 +2993,17 @@ input[type="checkbox"] {{ accent-color: var(--done); width: 16px; height: 16px; 
 
 
 def write_text(path: Path, text: str) -> None:
+    """Legacy text outputs: ensure exactly one trailing LF."""
     path.parent.mkdir(parents=True, exist_ok=True)
     if not text.endswith("\n"):
         text = text + "\n"
     path.write_text(text, encoding="utf-8", newline="\n")
+
+
+def write_bytes_exact(path: Path, data: bytes) -> None:
+    """Write exact bytes (used for V6 oracle prompt artifacts — no forced LF)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
 
 
 def write_json(path: Path, data: Any) -> None:
@@ -3071,8 +3439,15 @@ def build_all(
     for f in findings:
         print(f"{f['level']}\t{f['code']}\t{f['msg']}")
 
+    board_by_id = {b["id"]: b for b in boards(project) if b.get("id")}
     for bid, text in sorted(board_prompts.items(), key=lambda kv: board_sort_key(kv[0])):
-        write_text(out_dir / "prompts" / f"{bid}.txt", text)
+        path = out_dir / "prompts" / f"{bid}.txt"
+        b = board_by_id.get(bid) or {}
+        if uses_ptbr_talking_head_v6(project, b):
+            # Exact oracle bytes — no terminal LF
+            write_bytes_exact(path, text.encode("utf-8"))
+        else:
+            write_text(path, text)
 
     for aid, text in sorted(asset_prompts.items()):
         write_text(out_dir / "prompts" / "assets" / f"{aid}.txt", text)
@@ -3099,12 +3474,14 @@ def build_all(
     monitor = build_monitor_html(runbook)
     write_text(out_dir / "monitor.html", monitor)
 
+    profile = seedance_prompt_profile(project)
     log_event(
         "build_ok",
         boards=len(board_prompts),
         assets=len(asset_prompts),
         out=str(out_dir),
         reset_state=reset_state,
+        seedance_prompt_profile=profile if profile is not None else "null",
     )
 
 

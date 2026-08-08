@@ -22,11 +22,11 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 SVC = "higgsfield-driver"
 
-ALLOWED_SURFACES = frozenset({"cinema-studio", "nano-banana-pro"})
+ALLOWED_SURFACES = frozenset({"cinema-studio", "nano-banana-pro", "seedance-2.5"})
 # CS bar has no T2V/I2V/R2V toggle — only these modes map to model + attachments.
 SUPPORTED_BOARD_MODES = frozenset({"T2V", "I2V", "R2V"})
 COOKIE_EXCLUDE = frozenset({"datadome", "__cf_bm", "_cfuvid"})
@@ -46,6 +46,19 @@ DEFAULT_PROFILE_DIR = (
 )
 HIGGSFIELD_HOME = "https://higgsfield.ai/"
 HIGGSFIELD_CS = "https://higgsfield.ai/generate"
+# Field-verified direct Seedance 2.5 surface (V6 talking-head path — not Cinema Studio).
+DIRECT_SEEDANCE_SURFACE = "seedance-2.5"
+DIRECT_SEEDANCE_URL = "https://higgsfield.ai/ai/video?model=seedance_2_5"
+V6_PROMPT_PROFILE = "ptbr-talking-head-v6"
+# Paid-credit safety: default is zero spend; operator must opt in explicitly.
+DEFAULT_ALLOW_PAID_CREDITS = False
+DEFAULT_MAX_PAID_CREDITS = 0
+# Live direct UI — from /root/teste-webinario/ptbr-ab/submit_v6_direct.py
+PROMPT_ENHANCER_SELECTOR = 'input[name="enhancePrompt"]'
+SELECT_UUID_RE = re.compile(
+    r"^(?:Select\s+)?([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
+    re.I,
+)
 
 # Runbook benign-content lock (must match shotlist.BENIGN_CONTENT_LOCK)
 BENIGN_CONTENT_LOCK = (
@@ -156,21 +169,267 @@ def utc_now_iso() -> str:
 
 
 def surface_gate_offenders(steps: list[dict[str, Any]]) -> list[dict[str, str]]:
-    """Return steps whose surface is not cinema-studio or nano-banana-pro."""
+    """Return steps with unsupported surfaces or non-V6 seedance-2.5.
+
+    seedance-2.5 is allowed only when kind is board_video AND prompt_profile is
+    exactly ptbr-talking-head-v6. All other kinds/profiles on that surface fail.
+    """
     offenders: list[dict[str, str]] = []
     for s in steps:
         if not isinstance(s, dict):
             continue
         surface = str(s.get("surface") or "")
+        kind = str(s.get("kind") or "")
+        if surface == DIRECT_SEEDANCE_SURFACE:
+            profile = str(s.get("prompt_profile") or "")
+            if kind != "board_video" or profile != V6_PROMPT_PROFILE:
+                offenders.append(
+                    {
+                        "id": str(s.get("id") or "?"),
+                        "surface": (
+                            f"{surface} (requires kind=board_video and "
+                            f"prompt_profile={V6_PROMPT_PROFILE})"
+                        ),
+                        "kind": kind,
+                    }
+                )
+            continue
         if surface not in ALLOWED_SURFACES:
             offenders.append(
                 {
                     "id": str(s.get("id") or "?"),
                     "surface": surface or "(missing)",
-                    "kind": str(s.get("kind") or ""),
+                    "kind": kind,
                 }
             )
     return offenders
+
+
+def is_direct_seedance_step(step: dict[str, Any]) -> bool:
+    """Direct Seedance V6 only — requires surface + exact prompt_profile."""
+    return (
+        str(step.get("surface") or "") == DIRECT_SEEDANCE_SURFACE
+        and str(step.get("kind") or "") == "board_video"
+        and str(step.get("prompt_profile") or "") == V6_PROMPT_PROFILE
+    )
+
+
+def direct_seedance_fixed_capabilities() -> dict[str, str]:
+    """Seedance 2.5 direct surface capabilities not read from UI controls."""
+    return {"audio": "native/on"}
+
+
+def direct_seedance_execution_plan(step: dict[str, Any]) -> dict[str, str]:
+    """Pure plan for direct Seedance board execution (no browser)."""
+    _ = step
+    plan = {
+        "url": DIRECT_SEEDANCE_URL,
+        "attachment_source": "Image Generations",
+        "attachment_order": "exact",
+        "prompt_enhancer": "On",
+        "param_readback": "aria-label",
+    }
+    plan.update(direct_seedance_fixed_capabilities())
+    return plan
+
+
+def paid_generate_cost(
+    text: str,
+    numeric_tokens: list[dict[str, Any]] | None,
+) -> int | None:
+    """Legacy/cinema helper: Free/Unlimited may be 0; bare Generate is unreadable.
+
+    Prefer direct_paid_generate_cost for direct V6 paid path.
+    """
+    t = (text or "").strip()
+    if not t:
+        return None
+
+    current: list[int] = []
+    if numeric_tokens is not None:
+        for token in numeric_tokens:
+            if token.get("struck"):
+                continue
+            for n in re.findall(r"\d+", str(token.get("text") or "")):
+                current.append(int(n))
+
+    looks_generate = bool(
+        re.search(r"(?:generate|unlimited|free\s+gens?)", t, re.I)
+    )
+    if current:
+        return max(current) if looks_generate else None
+
+    if re.search(r"\b(?:unlimited|free\s+gens?)\b", t, re.I):
+        return 0
+    return None
+
+
+def direct_paid_generate_cost(
+    text: str,
+    numeric_tokens: list[dict[str, Any]] | None,
+) -> int | None:
+    """Direct V6 paid cost: strictly positive and DOM-token consistent.
+
+    - None / [] tokens never free (even with Free/Unlimited text).
+    - Text with digits but missing/empty/inconsistent tokens → unreadable.
+    - Current cost = max non-struck token amount; must be > 0.
+    """
+    t = (text or "").strip()
+    if not t:
+        return None
+    if not re.search(r"generate", t, re.I):
+        return None
+    text_has_digits = bool(re.search(r"\d", t))
+    if numeric_tokens is None or len(numeric_tokens) == 0:
+        # Free labels or bare Generate with no DOM tokens are unreadable for direct paid
+        return None
+    current: list[int] = []
+    for token in numeric_tokens:
+        if token.get("struck"):
+            continue
+        for n in re.findall(r"\d+", str(token.get("text") or "")):
+            current.append(int(n))
+    if not current:
+        # Digits in label but no non-struck tokens → inconsistent / unreadable
+        return None
+    cost = max(current)
+    if cost <= 0:
+        return None
+    if text_has_digits:
+        # Require at least one token amount appear in the button text (consistency)
+        token_nums = set()
+        for token in numeric_tokens:
+            for n in re.findall(r"\d+", str(token.get("text") or "")):
+                token_nums.add(int(n))
+        text_nums = {int(n) for n in re.findall(r"\d+", t)}
+        if not token_nums.intersection(text_nums):
+            return None
+    return cost
+
+
+def paid_credit_spend_allowed(
+    *,
+    generate_cost: int | None = None,
+    allow_paid_credits: bool = DEFAULT_ALLOW_PAID_CREDITS,
+    max_paid_credits: int = DEFAULT_MAX_PAID_CREDITS,
+) -> bool:
+    """Fail closed: None never allowed. Free (0) ok only for legacy paths. Positive needs opt-in+cap."""
+    if generate_cost is None:
+        return False
+    if generate_cost == 0:
+        return True
+    if generate_cost < 0:
+        return False
+    if not allow_paid_credits:
+        return False
+    try:
+        cap = int(max_paid_credits)
+    except (TypeError, ValueError):
+        return False
+    return generate_cost <= cap
+
+
+def parse_select_uuid(name: str) -> str | None:
+    m = SELECT_UUID_RE.match(str(name or "").strip())
+    if not m:
+        return None
+    return m.group(1).lower()
+
+
+def select_label_for_ui_uuid(uuid: str) -> str:
+    return f"Select {str(uuid).strip().lower()}"
+
+
+def direct_attachment_order_ok(expected: list[str], observed: list[str]) -> bool:
+    return [str(x).lower() for x in expected] == [str(x).lower() for x in observed]
+
+
+def prompt_matches_exact(intended: str, observed: str) -> bool:
+    """Exact Unicode/code-point equality (no strip/normalize)."""
+    return intended == observed
+
+
+def mark_submission_unknown(
+    state: dict[str, Any],
+    step_id: str,
+    *,
+    note: str,
+    status: str = "failed",
+) -> None:
+    """Persist non-retryable reconciliation state (pre-click arm or post-click fail)."""
+    entry = state.setdefault(step_id, {})
+    if not isinstance(entry, dict):
+        entry = {}
+        state[step_id] = entry
+    entry["status"] = status
+    entry["retryable"] = False
+    entry["dispatch_attempted"] = True
+    entry["submission_unknown"] = True
+    entry["note"] = str(note)[:300]
+    if status == "failed":
+        entry["finished_at"] = utc_now_iso()
+
+
+def resolve_direct_attachment_uuids(
+    step: dict[str, Any],
+    state: dict[str, Any],
+    runbook: dict[str, Any],
+) -> list[str]:
+    """Map board attachments to Select UUIDs via state asset_name_in_ui.
+
+    Fails if any attachment is not a known UI Select UUID (never invent).
+    """
+    by_save: dict[str, str] = {}
+    for s in runbook.get("steps") or []:
+        if not isinstance(s, dict):
+            continue
+        save = s.get("save_as")
+        sid = s.get("id")
+        if not save or not sid:
+            continue
+        entry = state.get(sid) or {}
+        name = entry.get("asset_name_in_ui") if isinstance(entry, dict) else None
+        if name:
+            by_save[str(save)] = str(name)
+            by_save[Path(str(save)).name] = str(name)
+
+    uuids: list[str] = []
+    for att in step.get("attachments") or []:
+        att_s = str(att)
+        ui = by_save.get(att_s) or by_save.get(Path(att_s).name)
+        if not ui:
+            raise ValueError(
+                f"direct V6 attachment has no asset_name_in_ui Select UUID: {att_s}"
+            )
+        uid = parse_select_uuid(ui)
+        if not uid:
+            raise ValueError(
+                f"direct V6 attachment UI name is not a Select UUID: {ui!r}"
+            )
+        uuids.append(uid)
+    return uuids
+
+
+def direct_param_readback_from_labels(labels: dict[str, str]) -> dict[str, str]:
+    """Map exact aria-label button inner_text values to params.
+
+    Never invents missing values. Audio is a fixed surface capability.
+    """
+    # Accept either aria-label keys (Model/Duration/…) or normalized keys
+    def _get(*keys: str) -> str:
+        for k in keys:
+            if k in labels and labels[k] is not None:
+                return str(labels[k]).strip()
+        return ""
+
+    rb = {
+        "model": _get("Model", "model"),
+        "duration": _get("Duration", "duration"),
+        "aspect_ratio": _get("Ratio", "aspect_ratio"),
+        "resolution": _get("Resolution", "resolution"),
+    }
+    rb.update(direct_seedance_fixed_capabilities())
+    return rb
 
 
 def crash_resume_offenders(state: dict[str, Any]) -> list[str]:
@@ -420,7 +679,7 @@ def params_mismatches(
         elif exp != got:
             miss.append(f"{label}: expected {exp!r} got {got!r}")
 
-    if kind == "board_video":
+    if kind in ("board_video", "board_video_direct"):
         if params.get("model"):
             if not model_names_match(params["model"], rb.get("model")):
                 miss.append(
@@ -441,10 +700,26 @@ def params_mismatches(
         if params.get("aspect_ratio"):
             exp_a = str(params["aspect_ratio"]).strip()
             got_a = rb.get("aspect_ratio", "").strip()
-            _need("aspect_ratio", exp_a, got_a, contain=True)
-        # boards require audio ON — empty readback is a failure
-        got_audio = normalize_audio_label(rb.get("audio"))
-        _need("audio", "on", got_audio)
+            # Direct: exact normalized equality; Cinema: allow containment
+            _need(
+                "aspect_ratio",
+                exp_a,
+                got_a,
+                contain=(kind != "board_video_direct"),
+            )
+        if kind == "board_video_direct":
+            # Seedance 2.5 direct: audio is a fixed surface capability (native/on),
+            # not a fabricated UI control readback.
+            exp_audio = str(
+                params.get("audio")
+                or direct_seedance_fixed_capabilities()["audio"]
+            ).strip().lower()
+            got_audio = str(rb.get("audio") or "").strip().lower()
+            _need("audio", exp_audio, got_audio, contain=False)
+        else:
+            # Cinema boards require audio ON — empty readback is a failure
+            got_audio = normalize_audio_label(rb.get("audio"))
+            _need("audio", "on", got_audio)
     else:
         # master / derived — always require Nano Banana Pro (runbook may omit model)
         if not model_names_match("Nano Banana Pro", rb.get("model")):
@@ -863,7 +1138,10 @@ def ready_steps(
 
 
 def format_surface_gate_message(offenders: list[dict[str, str]]) -> str:
-    lines = ["unsupported surface(s) — driver accepts only cinema-studio + nano-banana-pro:"]
+    lines = [
+        "unsupported surface(s) — driver accepts cinema-studio, nano-banana-pro, "
+        "seedance-2.5:"
+    ]
     for o in offenders:
         lines.append(f"  - {o['id']} surface={o['surface']} kind={o.get('kind')}")
     return "\n".join(lines)
@@ -987,13 +1265,34 @@ def ensure_session(page, ctx, *, cookies_path: Path | None) -> None:
 
 
 def dismiss_promo(page) -> None:
+    """Dismiss visible promo if present.
+
+    Confirmed absent / non-visible is benign. Presence/visibility locator
+    exceptions structured-log and abort. Visible dismiss failure aborts.
+    """
+    try:
+        promo = page.locator('div:has-text("Win credits")')
+        count = promo.count()
+    except Exception as e:  # noqa: BLE001
+        log_event("promo_presence_check_failed", err=str(e))
+        raise RuntimeError("promo presence check failed — aborting") from e
+    if count == 0:
+        return
+    try:
+        visible = bool(promo.first.is_visible())
+    except Exception as e:  # noqa: BLE001
+        log_event("promo_visibility_check_failed", err=str(e))
+        raise RuntimeError("promo visibility check failed — aborting") from e
+    if not visible:
+        return
     try:
         page.locator('div:has-text("Win credits") >> xpath=.. >> button').first.click(
             timeout=2000
         )
-    except Exception:  # noqa: BLE001
-        # The promo is optional and absent on most pages; generation can continue.
-        pass
+        log_event("promo_dismissed", ok=True)
+    except Exception as e:  # noqa: BLE001
+        log_event("promo_dismiss_failed", err=str(e))
+        raise RuntimeError("visible promo dismiss failed — aborting") from e
 
 
 def tag_bar(page) -> bool:
@@ -1163,6 +1462,32 @@ def fill_prompt(page, prompt: str) -> None:
         tb.fill(prompt)
 
 
+def read_prompt_editor(page) -> str:
+    """Read tagged prompt editor contents (never log the returned text)."""
+    tag_bar(page)
+    box = page.locator('[data-dsc="prompt"]').first
+    try:
+        tag = box.evaluate("e => e.tagName")
+    except Exception:  # noqa: BLE001
+        tag = ""
+    if tag == "TEXTAREA":
+        return box.input_value()
+    return box.inner_text()
+
+
+def require_prompt_exact(page, intended: str) -> None:
+    """Require exact Unicode equality after fill. Never logs prompt body."""
+    observed = read_prompt_editor(page)
+    if not prompt_matches_exact(intended, observed):
+        log_event(
+            "prompt_readback_mismatch",
+            err="editor bytes differ from intended",
+            intended_len=len(intended),
+            observed_len=len(observed),
+        )
+        raise RuntimeError("prompt editor does not match intended payload exactly")
+
+
 def click_visible_exact(page, text: str, *, timeout: int = 2000) -> None:
     """Click the first visible exact-text match; popovers duplicate hidden options."""
     matches = page.get_by_text(str(text), exact=True)
@@ -1321,6 +1646,16 @@ def set_video_params(page, params: dict[str, Any]) -> dict[str, str]:
     except Exception as e:  # noqa: BLE001
         log_event("audio_toggle_failed", err=str(e))
 
+    # Field-verified: enabling Unlimited rehydrates the bar and resets duration.
+    # Set it before the final duration write so the readback matches the board.
+    if not ensure_unlimited(page):
+        raise RuntimeError("Unlimited not confirmed on — aborting before Generate")
+
+    if params.get("duration") is not None:
+        click_bar(BAR_I_DURATION)
+        set_duration_seconds(page, int(params["duration"]))
+        page.keyboard.press("Escape")
+
     tag_bar(page)
     btns = bar_buttons(page)
     for key, idx in (
@@ -1336,6 +1671,291 @@ def set_video_params(page, params: dict[str, Any]) -> dict[str, str]:
         except Exception:  # noqa: BLE001
             readback[key] = ""
     return readback
+
+
+def ensure_prompt_enhancer_on(page) -> bool:
+    """Target input[name=enhancePrompt], check if needed, prove is_checked()."""
+    try:
+        enhancer = page.locator(PROMPT_ENHANCER_SELECTOR).first
+        if not enhancer.count():
+            log_event("prompt_enhancer_missing", err="input[name=enhancePrompt] missing")
+            return False
+        if not enhancer.is_checked():
+            enhancer.check(force=True)
+            time.sleep(0.2)
+        ok = bool(enhancer.is_checked())
+        log_event("prompt_enhancer_check", ok=ok)
+        return ok
+    except Exception as e:  # noqa: BLE001
+        log_event("prompt_enhancer_failed", err=str(e))
+        return False
+
+
+def read_direct_seedance_params(page) -> dict[str, str]:
+    """Exact button[aria-label=Model|Duration|Ratio|Resolution] inner_text readback.
+
+    Never substitutes requested values for missing controls.
+    """
+    labels: dict[str, str] = {}
+    for aria in ("Model", "Duration", "Ratio", "Resolution"):
+        try:
+            b = page.locator(f'button[aria-label="{aria}"]').first
+            if b.count():
+                labels[aria] = (b.inner_text() or "").strip()
+            else:
+                labels[aria] = ""
+        except Exception as e:  # noqa: BLE001
+            log_event(
+                "direct_param_readback_failed",
+                err=str(e),
+                control=aria,
+            )
+            labels[aria] = ""
+    return direct_param_readback_from_labels(labels)
+
+
+def set_direct_seedance_params(page, params: dict[str, Any]) -> dict[str, str]:
+    """Apply duration on direct surface; enhancer On; exact aria-label readback."""
+    if params.get("duration") is not None:
+        try:
+            page.locator('button[aria-label="Duration"]').first.click(timeout=3000)
+            set_duration_seconds(page, int(params["duration"]))
+            page.keyboard.press("Escape")
+        except Exception as e:  # noqa: BLE001
+            log_event("direct_duration_set_failed", err=str(e))
+    if not ensure_prompt_enhancer_on(page):
+        raise RuntimeError("Prompt enhancer not On — aborting before Generate")
+    # Exact labels only — never fill missing keys from requested params
+    return read_direct_seedance_params(page)
+
+
+def direct_reference_ids(page) -> list[str]:
+    """Ordered thumbnail UUIDs on direct Seedance (field-verified geometry)."""
+    try:
+        ids = page.evaluate(
+            """() => [...document.querySelectorAll('img')]
+            .filter(e => {
+                const r = e.getBoundingClientRect();
+                return r.x < 320 && r.y > 330 && r.y < 500 && r.width >= 32 && r.width <= 80;
+            })
+            .map(e => (e.currentSrc || e.src || '').match(
+                /([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})_min\\.webp/i
+            ))
+            .filter(Boolean).map(m => m[1].toLowerCase())"""
+        )
+        return [str(x).lower() for x in (ids or [])]
+    except Exception as e:  # noqa: BLE001
+        log_event("direct_reference_ids_failed", err=str(e))
+        return []
+
+
+def clear_direct_references(page) -> None:
+    """Clear stale direct refs via field-verified thumbnail close buttons."""
+    for _ in range(10):
+        try:
+            removed = page.evaluate(
+                """() => {
+                    const imgs = [...document.querySelectorAll('img')].filter(e => {
+                        const r = e.getBoundingClientRect();
+                        return r.x < 320 && r.y > 330 && r.y < 500
+                            && r.width >= 32 && r.width <= 80;
+                    });
+                    if (!imgs.length) return false;
+                    const r = imgs[0].getBoundingClientRect();
+                    const b = [...document.querySelectorAll('button')].find(e => {
+                        const q = e.getBoundingClientRect();
+                        return q.width >= 14 && q.width <= 20 && q.height >= 14
+                            && q.height <= 20
+                            && q.x >= r.right - 12 && q.x <= r.right + 12
+                            && q.y >= r.top - 12 && q.y <= r.top + 4;
+                    });
+                    if (!b) return false;
+                    b.click();
+                    return true;
+                }"""
+            )
+        except Exception as e:  # noqa: BLE001
+            log_event("clear_direct_ref_failed", err=str(e))
+            break
+        if not removed:
+            break
+        time.sleep(0.5)
+    left = direct_reference_ids(page)
+    if left:
+        raise RuntimeError(f"could not clear direct references: {left}")
+
+
+def open_direct_picker(page) -> None:
+    """Open direct Add references / plus control (field-verified)."""
+    add = page.locator("button").filter(has_text="Add references")
+    if add.count() and add.first.is_visible():
+        add.first.click(timeout=5000)
+        return
+    tagged = page.evaluate(
+        """() => {
+            document.querySelectorAll('[data-direct-add-ref]')
+                .forEach(e => e.removeAttribute('data-direct-add-ref'));
+            const b = [...document.querySelectorAll('button')].find(e => {
+                const r = e.getBoundingClientRect();
+                return r.x < 150 && r.y > 330 && r.y < 500
+                    && Math.round(r.width) === 48 && Math.round(r.height) === 48;
+            });
+            if (!b) return false;
+            b.setAttribute('data-direct-add-ref', '1');
+            return true;
+        }"""
+    )
+    if not tagged:
+        raise RuntimeError("direct add-reference control missing")
+    page.locator('[data-direct-add-ref="1"]').click(timeout=5000)
+
+
+def close_direct_picker(page) -> None:
+    close = page.locator('button[aria-label="Close assets picker"]')
+    if close.count() and close.first.is_visible():
+        close.first.click(force=True)
+        time.sleep(0.4)
+
+
+def attach_direct_select_uuid(page, uuid: str) -> None:
+    """Open direct picker → Image Generations → Select {uuid}."""
+    selector = select_label_for_ui_uuid(uuid)
+    open_direct_picker(page)
+    root = page.locator("[data-assets-picker]")
+    root.wait_for(state="visible", timeout=5000)
+    root.get_by_text("Image Generations", exact=True).first.click(force=True)
+    target = root.get_by_role("button", name=selector, exact=True)
+    target.wait_for(state="visible", timeout=10000)
+    target.first.click(force=True)
+    time.sleep(0.8)
+    close_direct_picker(page)
+
+
+def apply_direct_attachments_in_order(page, uuids: list[str]) -> list[str]:
+    """Clear stale, attach Select UUIDs in order, verify complete ordered list."""
+    expected = [str(u).lower() for u in uuids]
+    current = direct_reference_ids(page)
+    if current != expected[: len(current)]:
+        log_event(
+            "clearing_stale_direct_references",
+            observed=current[:10],
+            expected_prefix=expected[: len(current)],
+        )
+        clear_direct_references(page)
+        current = []
+    for uid in expected[len(current) :]:
+        attach_direct_select_uuid(page, uid)
+    observed = direct_reference_ids(page)
+    if not direct_attachment_order_ok(expected, observed):
+        log_event(
+            "direct_attach_order_failed",
+            err="uuid order mismatch",
+            requested=expected,
+            observed=observed[:20],
+        )
+        raise RuntimeError(
+            f"direct attachment order mismatch: requested={expected} observed={observed}"
+        )
+    log_event("direct_attachments_applied", names=expected, observed=observed[:20])
+    return observed
+
+
+def click_generate_paid_guarded(
+    page,
+    *,
+    step_id: str,
+    allow_paid_credits: bool,
+    max_paid_credits: int,
+    intended_prompt: str,
+    state: dict[str, Any] | None = None,
+    persist: Callable[[], None] | None = None,
+) -> int:
+    """Atomic direct paid click with fail-closed pre-dispatch arm.
+
+    After final cost validation and exact prompt readback, persist
+    submission_unknown + non-retryable *before* button.click. If click then
+    raises, state already requires reconciliation. On confirmed return, mark
+    generating (dispatch_attempted stays True, retryable stays False).
+    Never logs prompt body.
+    """
+    button = find_generate_button(page)
+    if button is None:
+        log_event("paid_guard_abort", err="Generate button missing", step_id=step_id)
+        raise RuntimeError("Generate button missing")
+    text = (button.inner_text() or "").strip()
+    tokens = generate_button_numeric_tokens(button)
+    cost = direct_paid_generate_cost(text, tokens)
+    allowed = (
+        cost is not None
+        and cost > 0
+        and paid_credit_spend_allowed(
+            generate_cost=cost,
+            allow_paid_credits=allow_paid_credits,
+            max_paid_credits=max_paid_credits,
+        )
+    )
+    log_event(
+        "paid_credit_guard",
+        step_id=step_id,
+        generate_cost=cost,
+        allow_paid_credits=allow_paid_credits,
+        max_paid_credits=max_paid_credits,
+        allowed=allowed,
+        numeric_tokens_read=len(tokens) if tokens is not None else None,
+    )
+    if not allowed:
+        raise RuntimeError(
+            "paid credit spend blocked — require readable positive cost, "
+            f"--allow-paid-credits and --max-paid-credits >= cost "
+            f"(cost={cost}, max={max_paid_credits})"
+        )
+    # Re-read the same button (atomic cost) before arming dispatch
+    check_text = (button.inner_text() or "").strip()
+    check_tokens = generate_button_numeric_tokens(button)
+    check_cost = direct_paid_generate_cost(check_text, check_tokens)
+    if check_cost is None or check_cost <= 0 or check_cost != cost:
+        raise RuntimeError(
+            f"credit price unreadable/changed before click: {cost} -> {check_cost}"
+        )
+    if not paid_credit_spend_allowed(
+        generate_cost=check_cost,
+        allow_paid_credits=allow_paid_credits,
+        max_paid_credits=max_paid_credits,
+    ):
+        raise RuntimeError("paid credit spend blocked on re-read")
+
+    # Exact editor equality after params/cost, immediately before click
+    require_prompt_exact(page, intended_prompt)
+
+    # Persist non-retryable submission_unknown BEFORE click (not after return)
+    if state is not None:
+        mark_submission_unknown(
+            state,
+            step_id,
+            note="paid_click_armed — reconcile if interrupted",
+            status="generating",
+        )
+        # keep finished_at clear while still live
+        entry = state.get(step_id) or {}
+        if isinstance(entry, dict):
+            entry["finished_at"] = None
+        if persist is not None:
+            persist()
+
+    button.click(timeout=5000)
+
+    # Confirmed return from click — transition to generating (dispatch known)
+    if state is not None:
+        mark_generating(state, step_id)
+        entry = state.setdefault(step_id, {})
+        if isinstance(entry, dict):
+            entry["dispatch_attempted"] = True
+            entry["retryable"] = False
+            entry["submission_unknown"] = False
+            entry["note"] = "paid click returned — polling"
+        if persist is not None:
+            persist()
+    return int(check_cost)
 
 
 def tag_duration_popup(page) -> None:
@@ -2512,7 +3132,9 @@ def execute_check_eligibility(
                     card = picker.get_by_text(name, exact=True).first
                 if not card.count():
                     raise RuntimeError(f"eligibility card missing for {name!r}")
-                media_card = card.locator("xpath=..")
+                # The Select button is inside the media tile; the eligibility
+                # action is rendered by the card wrapper one level above it.
+                media_card = card.locator("xpath=../..")
                 check = media_card.get_by_role(
                     "button", name=re.compile(r"^check eligibility$", re.I)
                 ).first
@@ -2581,18 +3203,48 @@ def execute_board_video(
     out_dir: Path,
     probe: bool,
     project_root: Path | None = None,
+    allow_paid_credits: bool = DEFAULT_ALLOW_PAID_CREDITS,
+    max_paid_credits: int = DEFAULT_MAX_PAID_CREDITS,
 ) -> None:
     sid = step["id"]
     params = step.get("params") or {}
     job_confirmed = False
-    log_event("step_start", step_id=sid, kind="board_video", probe=probe)
+    dispatch_attempted = False
+    direct = is_direct_seedance_step(step)
+    intended_prompt = str(step.get("prompt") or "")
+    log_event(
+        "step_start",
+        step_id=sid,
+        kind="board_video",
+        probe=probe,
+        surface=str(step.get("surface") or ""),
+        direct_seedance=direct,
+        prompt_profile=str(step.get("prompt_profile") or ""),
+    )
     try:
-        project_url = state.get("project_url")
-        if project_url:
-            page.goto(str(project_url), wait_until="domcontentloaded", timeout=60000)
+        if direct:
+            plan = direct_seedance_execution_plan(step)
+            log_event(
+                "direct_seedance_plan",
+                step_id=sid,
+                url=plan["url"],
+                attachment_source=plan["attachment_source"],
+                prompt_enhancer=plan["prompt_enhancer"],
+            )
+            page.goto(plan["url"], wait_until="domcontentloaded", timeout=60000)
+            # Field-verified: dismiss promo immediately after navigation,
+            # before any generator interaction.
+            dismiss_promo(page)
             wait_for_generator_bar(page)
-        dismiss_promo(page)
-        switch_mode(page, "Video")
+        else:
+            project_url = state.get("project_url")
+            if project_url:
+                page.goto(
+                    str(project_url), wait_until="domcontentloaded", timeout=60000
+                )
+                wait_for_generator_bar(page)
+            dismiss_promo(page)
+            switch_mode(page, "Video")
         tag_bar(page)
 
         def board_refs() -> list[dict[str, str]]:
@@ -2606,26 +3258,80 @@ def execute_board_video(
                 return []
             return refs
 
-        refs = board_refs()
-        apply_attachments_in_order(page, refs, project_root=project_root)
+        if direct:
+            # Direct path: Select UUIDs only — never Cinema open_asset_panel path.
+            if probe:
+                try:
+                    uuids = resolve_direct_attachment_uuids(step, state, runbook)
+                except ValueError as e:
+                    log_event(
+                        "probe_unresolved_direct_uuids_skipped",
+                        step_id=sid,
+                        err=str(e)[:120],
+                    )
+                    uuids = []
+            else:
+                uuids = resolve_direct_attachment_uuids(step, state, runbook)
+            if uuids:
+                apply_direct_attachments_in_order(page, uuids)
+        else:
+            refs = board_refs()
+            apply_attachments_in_order(page, refs, project_root=project_root)
 
-        fill_prompt(page, str(step.get("prompt") or ""))
-        readback = set_video_params(page, params)
+        fill_prompt(page, intended_prompt)
+        if direct:
+            # Params first; exact prompt re-check happens at paid click boundary
+            readback = set_direct_seedance_params(page, params)
+            mismatch_kind = "board_video_direct"
+        else:
+            readback = set_video_params(page, params)
+            mismatch_kind = "board_video"
         log_event(
             "params_readback",
             step_id=sid,
             **{k: str(v)[:40] for k, v in readback.items()},
         )
-        mismatches = params_mismatches(params, readback, kind="board_video")
+        mismatches = params_mismatches(params, readback, kind=mismatch_kind)
         if mismatches:
             raise RuntimeError(
                 "params mismatch before Generate: " + "; ".join(mismatches)
             )
 
-        if not ensure_unlimited(page):
-            raise RuntimeError("Unlimited not confirmed on — aborting before Generate")
-        cost_guard_or_abort(page, sid)
+        if not direct:
+            if not ensure_unlimited(page):
+                raise RuntimeError(
+                    "Unlimited not confirmed on — aborting before Generate"
+                )
+            cost_guard_or_abort(page, sid)
         if probe:
+            if direct:
+                button = find_generate_button(page)
+                text = (
+                    (button.inner_text() or "").strip()
+                    if button is not None
+                    else ""
+                )
+                tokens = generate_button_numeric_tokens(button)
+                cost = direct_paid_generate_cost(text, tokens)
+                if (
+                    cost is None
+                    or cost <= 0
+                    or not paid_credit_spend_allowed(
+                        generate_cost=cost,
+                        allow_paid_credits=allow_paid_credits,
+                        max_paid_credits=max_paid_credits,
+                    )
+                ):
+                    log_event(
+                        "probe_paid_cost_blocked",
+                        step_id=sid,
+                        generate_cost=cost,
+                    )
+                    raise RuntimeError(
+                        f"probe: direct paid cost unreadable/unauthorized (cost={cost})"
+                    )
+                # probe still verifies editor equality without clicking
+                require_prompt_exact(page, intended_prompt)
             log_event("probe_stop", step_id=sid, phase="before_generate", readback=readback)
             state[sid]["status"] = "pending"
             state[sid]["started_at"] = None
@@ -2633,20 +3339,49 @@ def execute_board_video(
             return
 
         baseline = snapshot_media(page)
-        mark_generating(state, sid)
-        save_state(out_dir / "state.json", state)
-        click_generate(page)
+        if direct:
+            # mark_generating happens inside click_generate_paid_guarded after click returns
+            def _persist() -> None:
+                save_state(out_dir / "state.json", state)
+
+            click_generate_paid_guarded(
+                page,
+                step_id=sid,
+                allow_paid_credits=allow_paid_credits,
+                max_paid_credits=max_paid_credits,
+                intended_prompt=intended_prompt,
+                state=state,
+                persist=_persist,
+            )
+            dispatch_attempted = True
+        else:
+            mark_generating(state, sid)
+            save_state(out_dir / "state.json", state)
+            click_generate(page)
         record_take(state, sid)
         save_state(out_dir / "state.json", state)
         result = poll_job_terminal(page, baseline=baseline)
         if is_poll_timeout(result):
             raise PollTimeoutStop(sid)
         if result == "nsfw":
+            if direct:
+                # Direct paid V6: never auto-resubmit paid after NSFW.
+                # Stop for human reconciliation (dispatch may already be spent).
+                log_event("direct_nsfw_stop", step_id=sid, err="nsfw — human reconcile")
+                mark_terminal(
+                    state,
+                    sid,
+                    status="failed",
+                    note="direct NSFW — stop for human reconciliation (no auto-resubmit)",
+                    retryable=False,
+                )
+                save_state(out_dir / "state.json", state)
+                return
             log_event("nsfw_retry", step_id=sid)
-            # Full re-apply params + chips before second Generate
+            # Cinema only: re-apply params + chips before second Generate
             fill_prompt(
                 page,
-                str(step.get("prompt") or "") + "\n" + BENIGN_CONTENT_LOCK,
+                intended_prompt + "\n" + BENIGN_CONTENT_LOCK,
             )
             refs = board_refs()
             apply_attachments_in_order(page, refs, project_root=project_root)
@@ -2684,7 +3419,7 @@ def execute_board_video(
                 sid,
                 status="failed",
                 note=f"job terminal={result}",
-                retryable=True,
+                retryable=not dispatch_attempted,
             )
             save_state(out_dir / "state.json", state)
             return
@@ -2727,13 +3462,22 @@ def execute_board_video(
     except Exception as e:  # noqa: BLE001
         log_event("step_failed", err=str(e), step_id=sid)
         screenshot_failure(page, out_dir, sid)
-        mark_terminal(
-            state,
-            sid,
-            status="failed",
-            note=str(e)[:300],
-            retryable=not job_confirmed,
-        )
+        entry = state.get(sid) if isinstance(state.get(sid), dict) else {}
+        # Pre-click arm may already have set dispatch_attempted before raise
+        if dispatch_attempted or entry.get("dispatch_attempted"):
+            mark_submission_unknown(
+                state,
+                sid,
+                note=f"submission_unknown after paid click: {e}",
+            )
+        else:
+            mark_terminal(
+                state,
+                sid,
+                status="failed",
+                note=str(e)[:300],
+                retryable=not job_confirmed,
+            )
     save_state(out_dir / "state.json", state)
 
 
@@ -2746,6 +3490,8 @@ def execute_step(
     out_dir: Path,
     probe: bool,
     project_root: Path | None = None,
+    allow_paid_credits: bool = DEFAULT_ALLOW_PAID_CREDITS,
+    max_paid_credits: int = DEFAULT_MAX_PAID_CREDITS,
 ) -> None:
     kind = step.get("kind")
     if kind == "project":
@@ -2773,6 +3519,8 @@ def execute_step(
             out_dir=out_dir,
             probe=probe,
             project_root=project_root,
+            allow_paid_credits=allow_paid_credits,
+            max_paid_credits=max_paid_credits,
         )
     else:
         log_event("unknown_kind", step_id=step.get("id"), kind=kind)
@@ -2797,6 +3545,8 @@ def run_driver(
     profile_dir: Path | None = None,
     probe: bool = False,
     headless: bool = False,
+    allow_paid_credits: bool = DEFAULT_ALLOW_PAID_CREDITS,
+    max_paid_credits: int = DEFAULT_MAX_PAID_CREDITS,
 ) -> int:
     out_dir = out_dir.resolve()
     runbook_path = out_dir / "runbook.json"
@@ -2814,6 +3564,13 @@ def run_driver(
     except (OSError, ValueError, json.JSONDecodeError) as e:
         log_event("load_failed", err=str(e))
         return 1
+
+    log_event(
+        "driver_safety",
+        allow_paid_credits=bool(allow_paid_credits),
+        max_paid_credits=int(max_paid_credits),
+        probe=bool(probe),
+    )
 
     steps = [s for s in (runbook.get("steps") or []) if isinstance(s, dict)]
     offenders = surface_gate_offenders(steps)
@@ -2914,6 +3671,8 @@ def run_driver(
                     out_dir=out_dir,
                     probe=probe,
                     project_root=project_root,
+                    allow_paid_credits=allow_paid_credits,
+                    max_paid_credits=max_paid_credits,
                 )
             except PollTimeoutStop as e:
                 # Leave step generating; stop run so human reconciles (crash-resume gate)
@@ -2991,6 +3750,24 @@ def build_arg_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Force headless (not recommended — spike uses headful under Xvfb)",
     )
+    p.add_argument(
+        "--allow-paid-credits",
+        action="store_true",
+        default=DEFAULT_ALLOW_PAID_CREDITS,
+        help=(
+            "Allow paid-credit Generate clicks on direct Seedance "
+            f"(default: {DEFAULT_ALLOW_PAID_CREDITS} — no spend)"
+        ),
+    )
+    p.add_argument(
+        "--max-paid-credits",
+        type=int,
+        default=DEFAULT_MAX_PAID_CREDITS,
+        help=(
+            "Max credits per Generate when --allow-paid-credits is set "
+            f"(default: {DEFAULT_MAX_PAID_CREDITS})"
+        ),
+    )
     return p
 
 
@@ -3005,6 +3782,8 @@ def main(argv: list[str] | None = None) -> int:
         profile_dir=args.profile,
         probe=args.probe,
         headless=args.headless,
+        allow_paid_credits=bool(args.allow_paid_credits),
+        max_paid_credits=int(args.max_paid_credits),
     )
 
 

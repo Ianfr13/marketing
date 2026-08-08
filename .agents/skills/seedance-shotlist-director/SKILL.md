@@ -8,7 +8,9 @@ description: >-
   Use whenever the user mentions Seedance, Higgsfield, Cinema Studio, video
   prompts, shotlist, cinematic ad, asset bible, character consistency, or
   revising an existing shotlist — even if they only say "make the prompts for
-  this ad". Prompts are always English; conversation may be any language.
+  this ad". Default board prompts are English; optional profile
+  ptbr-talking-head-v6 emits a field-verified Chinese wrapper with approved
+  Portuguese dialogue (oracle artifact has no terminal LF). Conversation may be any language.
 ---
 
 # Seedance 2.5 — Higgsfield shotlist director
@@ -44,19 +46,20 @@ The schema lives in `references/pipeline-spec.md`. What matters creatively:
 
 - **Assets**: write `desc` as identity anchors (age range, face, hair, build, wardrobe) — these exact words get reused verbatim in every prompt that shows the asset. `reference:` points at a user-supplied file or stays null (master will be generated).
 - **Boards — duration is OPTIONAL when there is dialogue (ITEM 16: speech drives duration)**:
-  - Dialogue board **without** `duration` → builder computes  
-    `duration = clamp(round(words_in_{braces} / mid_rate_of_pace) + 1s breathing, 4, 25)`  
+  - Dialogue board **without** `duration` → builder computes
+    `duration = clamp(round(words_in_{braces} / mid_rate_of_pace) + 1s breathing, 4, 25)`
     (deterministic: same yaml → same duration). Too long for 25s → **FAIL "split this board"** (never speed past the pace band).
   - Explicit `duration` still accepted → speech-rate band validated (FAIL outside, WARN within 10% margin).
   - Boards **without** dialogue still **require** explicit `duration` ≤ 25.
   - `pace: slow|normal|fast` (default `normal`); bands pt-BR 1.8–2.4 / 2.4–3.0 / 3.0–3.6 wps; overridable via `meta.speech_rate_wps`.
   - `beats:` optional on auto-duration boards: single `action` → continuous take; beats without `t` → distributed proportionally (deterministic). Beats **with** timestamps require explicit `duration`.
   - Each beat has ONE dominant camera move and ends with a visible end state. Declare exact counts ("one woman, one mug").
-- **Dialogue / talking-head**: builder emits official formula  
-  `Dialogue language: Brazilian Portuguese.` +  
-  `<speaker> says in natural, conversational Brazilian Portuguese: {…}` +  
-  accent guardrail `neutral Brazilian Portuguese accent — NOT European Portuguese, no foreign accent`.  
+- **Dialogue / talking-head (default legacy path)**: builder emits official formula
+  `Dialogue language: Brazilian Portuguese.` +
+  `<speaker> says in natural, conversational Brazilian Portuguese: {…}` +
+  accent guardrail `neutral Brazilian Portuguese accent — NOT European Portuguese, no foreign accent`.
   Talking-head boards also get speech-only (no chat/captions/subtitles/slides/on-screen text) and `speaks continuously; no dead air`. Pace maps to delivery descriptors (calm measured / natural conversational / brisk energetic).
+- **`meta.seedance_prompt_profile: ptbr-talking-head-v6` (field-verified, 2026-08-08)**: optional; **strict** — only `null`/absent or this exact value. For **talking_head + dialogue** boards it requires `surface: seedance-2.5`, character=Image1 + location=Image2 (exactly two image rows), exactly one dialogue entry with **required** `dialogue.nfc_sha256` (64 hex; NFC UTF-8 SHA-256 post-human-approval invariant), no leading/trailing whitespace/braces, and `prompt_topic_zh` + `prompt_location_zh`. Emits the **minimal Chinese V6 wrapper** for **direct Seedance** — **not** Cinema. **Authoritative prompt artifact = exact oracle bytes with NO terminal LF** (runbook/HTML/file share the same canonical payload; SHA256 `66961a6959558fbbe78a10d340e07932f113b48d8993e5b5193142aeefaec430` for the locked 1B dialogue). Domain 17-word lint is pre-approval help only (incomplete). Driver: paid fail-closed, prompt equality at click boundary, pre-click `submission_unknown`. See `references/teste-forca-movimento-aprendizados.md` item 18.
 - **Locks**: continuity locks per board (wardrobe state, prop placement, hands, screen direction, match-cut pose).
 - Word budget: the built prompt should land at 150–300 words for a 20–30s board — the validator warns outside that. No negative prompts exist on Seedance 2.5 except "no subtitles, no BGM" (the builder appends it).
 - State transitions (dry → wet) happen across a cut with a derived asset, never as an in-prompt morph.

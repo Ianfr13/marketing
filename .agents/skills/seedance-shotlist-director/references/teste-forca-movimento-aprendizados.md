@@ -105,3 +105,55 @@ real contradisser pesquisa, este arquivo ganha e a referência antiga recebe a c
     a sessão logada do Higgsfield persiste entre despachos). O runbook.md declara: usar o
     navegador integrado por padrão; `browser_use_external`/CDP só como fallback explícito.
     Se a sessão estiver deslogada, PARAR e avisar o humano — nunca tentar login sozinho.
+18. **Prompt pt-BR talking-head V6 (field-verified, 2026-08-08) — Direct Seedance, não Cinema.**
+    A/B em `/root/teste-webinario/ptbr-ab` mostrou que o wrapper mínimo em chinês com câmera
+    travada e sotaque carioca leve (`v6-direct-minimal-locked-camera-no-music-1B.txt`) produz
+    fala pt-BR utilizável no **Seedance 2.5 direto** (`/ai/video?model=seedance_2_5`), sem o
+    boilerplate Cinema (style prefix, SPEECH, SFX only, voice over, negativos de sotaque).
+    → Schema: `meta.seedance_prompt_profile: ptbr-talking-head-v6` (strict: null ou esse id).
+    → Board: `surface: seedance-2.5`; `prompt_topic_zh` + `prompt_location_zh` (sem semântica
+    de campanha hard-coded); exatamente 1 character + 1 location; 1 dialogue entry (sem
+    whitespace nas pontas, sem chaves literais); `dialogue.character` = o character anexado.
+    → Builder: artefato autoritativo = **bytes exatos do oracle, SEM LF terminal** (arquivo =
+    runbook = HTML = canônico). character=Image1, location=Image2. Diálogo Unicode exato.
+    → Validador: `dialogue.nfc_sha256` **obrigatório** (64 hex = SHA-256 NFC UTF-8 da linha —
+    invariante pós-aprovação humana). Lint de 17 formas bare = só pré-aprovação (incompleto).
+    FAIL `PTBR_DIACRITICS` se faltar hash / hash malformado / mismatch / bare de domínio.
+    → Driver (espelha `submit_v6_direct.py`): URL direta → `dismiss_promo` imediato;
+    clear + attach por UUID `Select {uuid}` (Image Generations; **não** Cinema
+    `open_asset_panel`); enhancer = `input[name="enhancePrompt"]` + `is_checked()`;
+    readback = `button[aria-label=Model|Duration|Ratio|Resolution]` (sem inventar
+    valor ausente); áudio = capability fixa `native/on`; custo fail-closed via
+    `generate_button_numeric_tokens` (current = max non-struck, ex. 163 / list 188);
+    click pago atômico `click_generate_paid_guarded` (re-lê o mesmo botão; **não**
+    `click_generate` free-only). Créditos pagos default bloqueados.
+
+19. **Contrato anti-gasto/anti-duplicata do fluxo direto.** Antes de qualquer clique pago:
+    1. confirmar `prompt_profile=ptbr-talking-head-v6` e `surface=seedance-2.5`;
+    2. verificar UUIDs anexados na ordem exata character=Image1, location=Image2;
+    3. reler parâmetros e o prompt completo — igualdade Unicode exata, depois de toda
+       reidratação da UI;
+    4. ler preço atual positivo pelo token não riscado (preço ilegível = abortar; preço
+       riscado não é o custo atual);
+    5. exigir `--allow-paid-credits` e cap por job;
+    6. persistir `submission_unknown`, `dispatch_attempted=true`, `retryable=false` antes
+       de `button.click()`; só mudar para `generating` quando o clique retornar.
+    Timeout/exceção depois de armar o clique exige reconciliação no History — nunca rerun
+    automático. NSFW no direct pago também para para humano; não acrescentar boilerplate nem
+    fazer segunda geração paga.
+
+20. **Becos sem saída descartados.** Não repetir:
+    - Cinema Studio para fala pt-BR V6: o mesmo prompt direto venceu e no Cinema falhou;
+    - wrapper longo/estruturado: V0–V5 adicionaram regras sem corrigir a superfície;
+    - idioma inglês obrigatório para todo prompt: o board V6 vencedor usa wrapper chinês;
+    - seletores Cinema no direct (`open_asset_panel`): a UI direta usa `Add references` →
+      `Image Generations` → `Select {uuid}`;
+    - só uma lista finita de palavras sem acento: não cobre `comecar`, `circulacao`, etc.;
+      o hash NFC da fala aprovada é a garantia real contra perda posterior de diacríticos;
+    - hash opcional, LF terminal ou teste que só procura texto-fonte: todos davam falso verde.
+
+21. **Evidência de promoção do golden path.** O oracle 1B tem 904 bytes, sem LF terminal,
+    SHA-256 `66961a6959558fbbe78a10d340e07932f113b48d8993e5b5193142aeefaec430`.
+    Os quatro boards 1A/1B/1C/1D foram renderizados no direct e aprovados pelo usuário.
+    A regressão local mais recente passou com `238 passed`; `git diff --check` passou.
+    Os artefatos operacionais `.superpowers/` e `out/` ficam fora do commit.

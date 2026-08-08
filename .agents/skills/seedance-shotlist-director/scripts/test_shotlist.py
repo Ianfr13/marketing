@@ -1646,7 +1646,7 @@ def test_reuse_master_default_no_derived_steps(tmp_path: Path):
                 "id": "1A",
                 "duration": 8,
                 "mode": "R2V",
-                "surface": "seedance-2.5",
+                "surface": "cinema-studio",
                 "uses": ["char_paulo", "loc_studio"],
                 "characters": "one man",
                 "scene": "Studio hold.",
@@ -2588,3 +2588,609 @@ def test_serve_smoke_bind_get_no_cache(tmp_path: Path):
         except subprocess.TimeoutExpired:
             proc.kill()
             proc.wait(timeout=3)
+
+
+# ---------------------------------------------------------------------------
+# ptbr-talking-head-v6 profile (field-verified direct Seedance) + PTBR_DIACRITICS
+# ---------------------------------------------------------------------------
+
+V6_PROFILE = "ptbr-talking-head-v6"
+V6_TOPIC_ZH = "谈论55岁以后保持力量的重要性"
+V6_LOCATION_ZH = "演播室"
+
+# Field-verified locked dialogue from v6-direct-minimal-locked-camera-no-music-1B.txt
+V6_LOCKED_DIALOGUE = (
+    "Vamos começar pela força. Depois dos cinquenta e cinco, força não é estética "
+    "nem aparência; é reserva de liberdade. É a base para subir escadas com mais "
+    "segurança, viajar, brincar com os netos e participar da vida da família. "
+    "Músculo também é energia para viver. A pergunta não é se isso é coisa de "
+    "academia, mas se seus músculos precisam de suporte para responder melhor."
+)
+
+# Canonical prompt payload AND artifact bytes (NO terminal LF) — field oracle SHA256.
+V6_ORACLE_SHA256 = "66961a6959558fbbe78a10d340e07932f113b48d8993e5b5193142aeefaec430"
+V6_DIALOGUE_NFC_SHA256 = "e5fdbec66eb8683dbc6dc53cc8edc2b9c1fad5bd091ad3e65dc7b4a996fca938"
+V6_CANONICAL_PROMPT_CHAR1_LOC2 = (
+    "使用图像1中的人物作为主持人，图像2中的演播室作为场景。视频中只出现一个人。\n"
+    "\n"
+    "生成一段简单的视频：主持人看向镜头，谈论55岁以后保持力量的重要性。\n"
+    "\n"
+    "使用固定中景。摄像机从头到尾完全静止，焦距和构图保持不变。\n"
+    "\n"
+    "主持人用巴西葡萄牙语、轻微的里约热内卢口音，以自然的日常对话节奏说：\n"
+    "\n"
+    "{" + V6_LOCKED_DIALOGUE + "}\n"
+    "\n"
+    "花括号内的台词保持葡萄牙语原文。人声清晰，环境音轻柔自然，无背景音乐。"
+)
+
+
+def _v6_dialogue_project(
+    *,
+    line: str = V6_LOCKED_DIALOGUE,
+    profile: str | None = V6_PROFILE,
+    talking_head: bool = True,
+    uses: list[str] | None = None,
+    surface: str = "seedance-2.5",
+    prompt_topic_zh: str = V6_TOPIC_ZH,
+    prompt_location_zh: str = V6_LOCATION_ZH,
+) -> dict:
+    data = _dialogue_project(
+        line=line,
+        action="Speaks to camera. End state: calm hold.",
+        talking_head=talking_head,
+        surface=surface,
+    )
+    if profile is not None:
+        data["meta"]["seedance_prompt_profile"] = profile
+    if uses is not None:
+        data["boards"][0]["uses"] = uses
+    data["boards"][0]["prompt_topic_zh"] = prompt_topic_zh
+    data["boards"][0]["prompt_location_zh"] = prompt_location_zh
+    # drop performance cues so V6 path stays one brace block of approved copy only
+    for dlg in data["boards"][0]["dialogue"]:
+        dlg.pop("action", None)
+        dlg.pop("reaction", None)
+        # required post-human-approval invariant (NFC UTF-8 SHA-256 of line)
+        if "nfc_sha256" not in dlg:
+            import hashlib, unicodedata
+            line = str(dlg.get("line") or "")
+            nfc = unicodedata.normalize("NFC", line)
+            dlg["nfc_sha256"] = hashlib.sha256(nfc.encode("utf-8")).hexdigest()
+    return data
+
+
+def test_v6_profile_emits_exact_chinese_wrapper_with_locked_dialogue(tmp_path: Path):
+    """Exact regression against field-verified V6 direct-minimal prompt structure."""
+    data = _v6_dialogue_project()
+    p = tmp_path / "v6.yaml"
+    _write_yaml(p, data)
+    out = tmp_path / "out"
+    r = _run("build", str(p), "-o", str(out))
+    assert r.returncode == 0, r.stderr + r.stdout
+    file_bytes = (out / "prompts" / "1A.txt").read_bytes()
+    # V6 artifact = exact oracle bytes, no terminal LF
+    assert file_bytes == V6_CANONICAL_PROMPT_CHAR1_LOC2.encode("utf-8")
+    import hashlib
+    assert hashlib.sha256(file_bytes).hexdigest() == V6_ORACLE_SHA256
+
+
+def test_v6_canonical_prompt_equal_across_file_runbook_html(tmp_path: Path):
+    data = _v6_dialogue_project()
+    p = tmp_path / "v6_eq.yaml"
+    _write_yaml(p, data)
+    out = tmp_path / "out"
+    r = _run("build", str(p), "-o", str(out))
+    assert r.returncode == 0, r.stderr + r.stdout
+    file_bytes = (out / "prompts" / "1A.txt").read_bytes()
+    assert file_bytes == V6_CANONICAL_PROMPT_CHAR1_LOC2.encode("utf-8")
+    import hashlib
+    assert hashlib.sha256(file_bytes).hexdigest() == V6_ORACLE_SHA256
+    canonical = V6_CANONICAL_PROMPT_CHAR1_LOC2
+    rb = json.loads((out / "runbook.json").read_text(encoding="utf-8"))
+    step = next(s for s in rb["steps"] if s["kind"] == "board_video")
+    assert step["prompt"] == canonical
+    assert hashlib.sha256(step["prompt"].encode("utf-8")).hexdigest() == V6_ORACLE_SHA256
+    assert step.get("prompt_profile") == V6_PROFILE
+    html = (out / "shotlist.html").read_text(encoding="utf-8")
+    from html import escape
+    assert escape(canonical) in html
+
+
+def test_v6_requires_character_image1_location_image2(tmp_path: Path):
+    """V6 enforces character=Image1 and location=Image2; reverse order is rejected."""
+    data = _v6_dialogue_project(uses=["loc_studio", "char_paulo"])
+    p = tmp_path / "v6_order.yaml"
+    _write_yaml(p, data)
+    r = _run("validate", str(p))
+    assert r.returncode == 1
+    assert "FAIL" in r.stdout
+    assert "Image" in r.stdout or "image" in r.stdout.lower() or "character" in r.stdout.lower()
+
+
+def test_v6_profile_omits_legacy_style_speech_sfx_and_accent_boilerplate(tmp_path: Path):
+    data = _v6_dialogue_project()
+    p = tmp_path / "v6_no_legacy.yaml"
+    _write_yaml(p, data)
+    out = tmp_path / "out"
+    r = _run("build", str(p), "-o", str(out))
+    assert r.returncode == 0, r.stderr + r.stdout
+    text = (out / "prompts" / "1A.txt").read_text(encoding="utf-8")
+    low = text.lower()
+    assert "Style:" not in text
+    assert "Photorealistic" not in text
+    assert "SPEECH" not in text
+    assert "Dialogue language: Brazilian Portuguese." not in text
+    assert "NOT European Portuguese" not in text
+    assert "no foreign accent" not in low
+    assert "sfx only" not in low
+    assert "voice over" not in low
+    assert "voice-over" not in low
+    assert "says in natural, conversational brazilian portuguese" not in low
+    assert "speaks continuously" not in low
+    assert "no dead air" not in low
+    assert "使用固定中景" in text
+    assert "焦距和构图保持不变" in text
+    assert "里约热内卢" in text
+    assert "无背景音乐" in text
+    assert "人声清晰" in text
+
+
+def test_v6_profile_non_talking_head_stays_legacy(tmp_path: Path):
+    """Profile only rewrites talking_head dialogue boards."""
+    short = "Olá, bem-vindo ao protocolo de força e movimento com segurança."
+    data = _v6_dialogue_project(line=short, talking_head=False, surface="cinema-studio")
+    data["boards"][0]["talking_head"] = False
+    data["boards"][0].pop("duration", None)
+    data["boards"][0]["action"] = "Speaks off-camera. End state: hold."
+    p = tmp_path / "v6_nontalk.yaml"
+    _write_yaml(p, data)
+    out = tmp_path / "out"
+    r = _run("build", str(p), "-o", str(out))
+    assert r.returncode == 0, r.stderr + r.stdout
+    text = (out / "prompts" / "1A.txt").read_text(encoding="utf-8")
+    assert "使用图像" not in text
+    assert "Dialogue language: Brazilian Portuguese." in text
+    assert "SPEECH" in text
+
+
+def test_without_v6_profile_prompt_stays_legacy(tmp_path: Path):
+    data = _v6_dialogue_project(profile=None, surface="cinema-studio")
+    assert "seedance_prompt_profile" not in data["meta"]
+    p = tmp_path / "legacy.yaml"
+    _write_yaml(p, data)
+    out = tmp_path / "out"
+    r = _run("build", str(p), "-o", str(out))
+    assert r.returncode == 0, r.stderr + r.stdout
+    text = (out / "prompts" / "1A.txt").read_text(encoding="utf-8")
+    assert "使用图像" not in text
+    assert "Dialogue language: Brazilian Portuguese." in text
+
+
+def test_v6_preserves_portuguese_dialogue_exactly_one_brace(tmp_path: Path):
+    line = "Força não é estética nem aparência; é reserva de liberdade para você."
+    data = _v6_dialogue_project(line=line)
+    p = tmp_path / "v6_exact.yaml"
+    _write_yaml(p, data)
+    out = tmp_path / "out"
+    r = _run("build", str(p), "-o", str(out))
+    assert r.returncode == 0, r.stderr + r.stdout
+    text = (out / "prompts" / "1A.txt").read_text(encoding="utf-8")
+    assert text.count("{") == 1 and text.count("}") == 1
+    assert "{" + line + "}" in text
+
+
+def test_v6_requires_surface_seedance_2_5(tmp_path: Path):
+    data = _v6_dialogue_project(surface="cinema-studio")
+    p = tmp_path / "v6_surface.yaml"
+    _write_yaml(p, data)
+    r = _run("validate", str(p))
+    assert r.returncode == 1
+    assert "FAIL" in r.stdout
+    assert "seedance-2.5" in r.stdout
+
+
+def test_v6_runbook_surface_and_direct_params(tmp_path: Path):
+    data = _v6_dialogue_project()
+    p = tmp_path / "v6_rb.yaml"
+    _write_yaml(p, data)
+    out = tmp_path / "out"
+    r = _run("build", str(p), "-o", str(out))
+    assert r.returncode == 0, r.stderr + r.stdout
+    rb = json.loads((out / "runbook.json").read_text(encoding="utf-8"))
+    step = next(s for s in rb["steps"] if s["kind"] == "board_video")
+    assert step["surface"] == "seedance-2.5"
+    assert step.get("prompt_profile") == V6_PROFILE
+    assert step["params"].get("prompt_enhancer") == "On"
+    assert step["params"].get("model") in ("Seedance 2.5", "seedance-2.5", "seedance_2_5")
+    md = (out / "runbook.md").read_text(encoding="utf-8")
+    assert "/ai/video?model=seedance_2_5" in md
+    assert "seedance-2.5" in md
+
+
+def test_v6_requires_prompt_topic_and_location_zh(tmp_path: Path):
+    data = _v6_dialogue_project()
+    del data["boards"][0]["prompt_topic_zh"]
+    p = tmp_path / "v6_no_topic.yaml"
+    _write_yaml(p, data)
+    r = _run("validate", str(p))
+    assert r.returncode == 1
+    assert "prompt_topic_zh" in r.stdout
+
+    data = _v6_dialogue_project()
+    del data["boards"][0]["prompt_location_zh"]
+    p = tmp_path / "v6_no_loc.yaml"
+    _write_yaml(p, data)
+    r = _run("validate", str(p))
+    assert r.returncode == 1
+    assert "prompt_location_zh" in r.stdout
+
+
+def test_v6_custom_zh_fields_appear_in_prompt(tmp_path: Path):
+    data = _v6_dialogue_project(
+        line="Força não é estética; é reserva de liberdade para você e a família.",
+        prompt_topic_zh="谈论健康习惯",
+        prompt_location_zh="客厅",
+    )
+    p = tmp_path / "v6_custom_zh.yaml"
+    _write_yaml(p, data)
+    out = tmp_path / "out"
+    r = _run("build", str(p), "-o", str(out))
+    assert r.returncode == 0, r.stderr + r.stdout
+    text = (out / "prompts" / "1A.txt").read_text(encoding="utf-8")
+    assert "谈论健康习惯" in text
+    assert "客厅" in text
+    assert "谈论55岁以后保持力量的重要性" not in text
+    assert "演播室" not in text
+
+
+def test_v6_requires_exactly_one_character_and_one_location(tmp_path: Path):
+    data = _v6_dialogue_project(uses=["char_paulo"])
+    p = tmp_path / "v6_one_char.yaml"
+    _write_yaml(p, data)
+    r = _run("validate", str(p))
+    assert r.returncode == 1
+    assert "FAIL" in r.stdout
+    assert "location" in r.stdout.lower() or "character" in r.stdout.lower()
+
+    data = _v6_dialogue_project()
+    data["assets"].append(
+        {
+            "id": "char_other",
+            "type": "character",
+            "desc": "other man",
+            "reference": None,
+            "prompt": None,
+        }
+    )
+    data["boards"][0]["uses"] = ["char_paulo", "char_other", "loc_studio"]
+    p = tmp_path / "v6_two_char.yaml"
+    _write_yaml(p, data)
+    r = _run("validate", str(p))
+    assert r.returncode == 1
+    assert "character" in r.stdout.lower()
+
+
+def test_v6_dialogue_character_must_match_sole_character(tmp_path: Path):
+    data = _v6_dialogue_project()
+    data["boards"][0]["dialogue"][0]["character"] = "char_missing"
+    p = tmp_path / "v6_wrong_char.yaml"
+    _write_yaml(p, data)
+    r = _run("validate", str(p))
+    assert r.returncode == 1
+    assert "FAIL" in r.stdout
+    assert "character" in r.stdout.lower()
+
+
+def test_v6_requires_exactly_one_dialogue_entry(tmp_path: Path):
+    data = _v6_dialogue_project(line="Força não é estética; é reserva de liberdade para você.")
+    data["boards"][0]["dialogue"].append(
+        {
+            "character": "char_paulo",
+            "line": "Segunda linha com segurança e família.",
+        }
+    )
+    p = tmp_path / "v6_two_dlg.yaml"
+    _write_yaml(p, data)
+    r = _run("validate", str(p))
+    assert r.returncode == 1
+    assert "dialogue" in r.stdout.lower()
+
+
+def test_v6_rejects_dialogue_leading_trailing_whitespace(tmp_path: Path):
+    data = _v6_dialogue_project(
+        line="  Força não é estética; é reserva de liberdade para você.  "
+    )
+    p = tmp_path / "v6_ws.yaml"
+    _write_yaml(p, data)
+    r = _run("validate", str(p))
+    assert r.returncode == 1
+    assert "whitespace" in r.stdout.lower() or "PTBR" in r.stdout or "dialogue" in r.stdout.lower()
+
+
+def test_v6_rejects_literal_braces_in_dialogue(tmp_path: Path):
+    data = _v6_dialogue_project(
+        line="Força {não} é estética; é reserva de liberdade para você."
+    )
+    p = tmp_path / "v6_brace.yaml"
+    _write_yaml(p, data)
+    r = _run("validate", str(p))
+    assert r.returncode == 1
+    assert "brace" in r.stdout.lower() or "{" in r.stdout or "dialogue" in r.stdout.lower()
+
+
+def test_invalid_seedance_prompt_profile_fails(tmp_path: Path):
+    data = _v6_dialogue_project(profile="ptbr-talking-head-v5")
+    p = tmp_path / "bad_profile.yaml"
+    _write_yaml(p, data)
+    r = _run("validate", str(p))
+    assert r.returncode == 1
+    assert "seedance_prompt_profile" in r.stdout
+    assert "FAIL" in r.stdout
+
+
+def test_manifest_and_build_log_expose_seedance_prompt_profile(tmp_path: Path):
+    data = _v6_dialogue_project()
+    p = tmp_path / "v6_manifest.yaml"
+    _write_yaml(p, data)
+    out = tmp_path / "out"
+    r = _run("build", str(p), "-o", str(out))
+    assert r.returncode == 0, r.stderr + r.stdout
+    manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["meta"].get("seedance_prompt_profile") == V6_PROFILE
+    # structured build log on stderr or stdout JSON lines
+    combined = r.stdout + r.stderr
+    assert "seedance_prompt_profile" in combined
+    assert V6_PROFILE in combined
+
+
+@pytest.mark.parametrize(
+    "bad,suggestion",
+    [
+        ("nao", "não"),
+        ("voce", "você"),
+        ("voces", "vocês"),
+        ("forca", "força"),
+        ("musculo", "músculo"),
+        ("musculos", "músculos"),
+        ("portugues", "português"),
+        ("estetica", "estética"),
+        ("aparencia", "aparência"),
+        ("transmissao", "transmissão"),
+        ("articulacao", "articulação"),
+        ("articulacoes", "articulações"),
+        ("seguranca", "segurança"),
+        ("familia", "família"),
+        ("tambem", "também"),
+        ("apos", "após"),
+        ("saude", "saúde"),
+    ],
+)
+def test_ptbr_diacritics_fail_common_missing_accents(
+    tmp_path: Path, bad: str, suggestion: str
+):
+    line = (
+        f"Hoje falamos de {bad} com cuidado e atenção plena no treino diário "
+        f"para manter o corpo ativo."
+    )
+    data = _v6_dialogue_project(line=line)
+    p = tmp_path / f"diac_{bad}.yaml"
+    _write_yaml(p, data)
+    r = _run("validate", str(p))
+    assert r.returncode == 1, r.stdout
+    assert "PTBR_DIACRITICS" in r.stdout
+    assert "FAIL" in r.stdout
+    assert suggestion in r.stdout
+    assert bad in r.stdout.lower()
+
+
+def test_ptbr_diacritics_only_when_v6_talking_head_path(tmp_path: Path):
+    """PTBR_DIACRITICS is gated by uses_ptbr_talking_head_v6 — not bare profile alone."""
+    line = (
+        "Hoje falamos de forca com cuidado e atencao plena no treino diario "
+        "para manter o corpo ativo."
+    )
+    # profile set but talking_head false → legacy path, no PTBR_DIACRITICS gate
+    data = _v6_dialogue_project(
+        line=line, talking_head=False, surface="cinema-studio"
+    )
+    data["boards"][0]["talking_head"] = False
+    p = tmp_path / "diac_nongate.yaml"
+    _write_yaml(p, data)
+    r = _run("validate", str(p))
+    # may pass or fail for other reasons, but must NOT emit PTBR_DIACRITICS
+    assert "PTBR_DIACRITICS" not in r.stdout
+
+
+def test_ptbr_diacritics_fail_non_nfc_dialogue(tmp_path: Path):
+    import unicodedata
+
+    nfd = unicodedata.normalize("NFD", "não")
+    assert nfd != unicodedata.normalize("NFC", nfd)
+    line = (
+        f"Hoje {nfd} vamos falar de força e movimento com atenção plena no treino."
+    )
+    data = _v6_dialogue_project(line=line)
+    p = tmp_path / "nfd.yaml"
+    _write_yaml(p, data)
+    r = _run("validate", str(p))
+    assert r.returncode == 1, r.stdout
+    assert "PTBR_DIACRITICS" in r.stdout
+    assert "NFC" in r.stdout or "nfc" in r.stdout.lower()
+
+
+def test_ptbr_diacritics_never_autocorrects_on_build(tmp_path: Path):
+    """Builder must not silently fix copy — validation fails before build."""
+    line = (
+        "Hoje voce nao precisa de forca milagrosa, so de suporte e rotina clara "
+        "para o corpo."
+    )
+    data = _v6_dialogue_project(line=line)
+    p = tmp_path / "no_autocorrect.yaml"
+    _write_yaml(p, data)
+    r = _run("build", str(p), "-o", str(tmp_path / "out"))
+    assert r.returncode == 1
+    assert "PTBR_DIACRITICS" in r.stdout
+    assert not (tmp_path / "out" / "prompts" / "1A.txt").exists()
+
+
+def test_correct_diacritics_pass_validation(tmp_path: Path):
+    line = (
+        "Força não é estética nem aparência; é reserva de liberdade. "
+        "Músculo e articulações pedem suporte, não só alívio. "
+        "Você e vocês merecem transmissão clara em português. "
+        "Saúde e segurança da família também vêm após o treino."
+    )
+    data = _v6_dialogue_project(line=line)
+    p = tmp_path / "ok_diac.yaml"
+    _write_yaml(p, data)
+    r = _run("validate", str(p))
+    assert r.returncode == 0, r.stdout
+    assert "PTBR_DIACRITICS" not in r.stdout
+
+
+def test_seedance_prompt_profile_rejects_empty_whitespace_padded_bool(tmp_path: Path):
+    for bad in ["", "   ", f"  {V6_PROFILE}  ", True, False]:
+        data = _v6_dialogue_project()
+        data["meta"]["seedance_prompt_profile"] = bad
+        p = tmp_path / f"prof_{hash(str(bad))}.yaml"
+        _write_yaml(p, data)
+        r = _run("validate", str(p))
+        assert r.returncode == 1, (bad, r.stdout)
+        assert "seedance_prompt_profile" in r.stdout
+
+
+def test_seedance_prompt_profile_null_ok(tmp_path: Path):
+    data = _v6_dialogue_project(profile=None, surface="cinema-studio")
+    data["meta"]["seedance_prompt_profile"] = None
+    p = tmp_path / "prof_null.yaml"
+    _write_yaml(p, data)
+    r = _run("validate", str(p))
+    assert r.returncode == 0, r.stdout
+
+
+def test_v6_rejects_extra_image_attachments(tmp_path: Path):
+    """Exactly two image rows: one character + one location — no product/prop extras."""
+    data = _v6_dialogue_project()
+    data["assets"].append(
+        {
+            "id": "prod_pot",
+            "type": "product",
+            "desc": "jar",
+            "reference": None,
+            "prompt": None,
+        }
+    )
+    data["boards"][0]["uses"] = ["char_paulo", "loc_studio", "prod_pot"]
+    p = tmp_path / "v6_extra.yaml"
+    _write_yaml(p, data)
+    r = _run("validate", str(p))
+    assert r.returncode == 1
+    assert "FAIL" in r.stdout
+    low = r.stdout.lower()
+    assert "two" in low or "exactly" in low or "attachment" in low or "image" in low
+
+
+def test_v6_oracle_sha256_artifact_and_runbook(tmp_path: Path):
+    data = _v6_dialogue_project()
+    p = tmp_path / "v6_sha.yaml"
+    _write_yaml(p, data)
+    out = tmp_path / "out"
+    r = _run("build", str(p), "-o", str(out))
+    assert r.returncode == 0, r.stderr + r.stdout
+    import hashlib
+    art = (out / "prompts" / "1A.txt").read_bytes()
+    assert hashlib.sha256(art).hexdigest() == V6_ORACLE_SHA256
+    assert not art.endswith(b"\n")
+    rb = json.loads((out / "runbook.json").read_text(encoding="utf-8"))
+    step = next(s for s in rb["steps"] if s["kind"] == "board_video")
+    assert hashlib.sha256(step["prompt"].encode("utf-8")).hexdigest() == V6_ORACLE_SHA256
+
+
+def test_dialogue_nfc_sha256_changes_when_accents_removed():
+    import hashlib
+    import unicodedata
+    import shotlist as sl
+
+    good = V6_LOCKED_DIALOGUE
+    assert good == unicodedata.normalize("NFC", good)
+    h_good = sl.dialogue_nfc_utf8_sha256(good)
+    assert h_good == V6_DIALOGUE_NFC_SHA256
+    # remove common accents — includes words outside domain lexicon (começar→comecar)
+    bad = (
+        good.replace("ç", "c")
+        .replace("ã", "a")
+        .replace("á", "a")
+        .replace("é", "e")
+        .replace("ó", "o")
+        .replace("ú", "u")
+        .replace("ê", "e")
+        .replace("í", "i")
+        .replace("õ", "o")
+    )
+    assert "começar" not in bad  # outside domain bare-form lexicon
+    assert sl.dialogue_nfc_utf8_sha256(bad) != h_good
+
+
+def test_v6_dialogue_approved_hash_mismatch_fails(tmp_path: Path):
+    """Post-human-approval NFC hash invariant — accent strip fails even outside lexicon."""
+    data = _v6_dialogue_project()
+    # approved hash of correct dialogue
+    data["boards"][0]["dialogue"][0]["nfc_sha256"] = V6_DIALOGUE_NFC_SHA256
+    # strip accents from a word outside the 17-word domain list
+    line = V6_LOCKED_DIALOGUE.replace("começar", "comecar")
+    data["boards"][0]["dialogue"][0]["line"] = line
+    p = tmp_path / "v6_hash.yaml"
+    _write_yaml(p, data)
+    r = _run("validate", str(p))
+    assert r.returncode == 1
+    assert "PTBR_DIACRITICS" in r.stdout or "nfc_sha256" in r.stdout.lower() or "hash" in r.stdout.lower()
+
+
+def test_non_v6_seedance_surface_rejected_without_profile(tmp_path: Path):
+    data = _v6_dialogue_project(profile=None, surface="seedance-2.5")
+    # ensure no profile
+    data["meta"].pop("seedance_prompt_profile", None)
+    # not talking-head v6 — still seedance surface without profile should fail
+    data["boards"][0]["talking_head"] = False
+    data["boards"][0].pop("prompt_topic_zh", None)
+    data["boards"][0].pop("prompt_location_zh", None)
+    p = tmp_path / "seedance_no_profile.yaml"
+    _write_yaml(p, data)
+    r = _run("validate", str(p))
+    assert r.returncode == 1
+    assert "seedance" in r.stdout.lower() or "profile" in r.stdout.lower()
+
+
+def test_v6_requires_nfc_sha256_missing_fails(tmp_path: Path):
+    data = _v6_dialogue_project()
+    data["boards"][0]["dialogue"][0].pop("nfc_sha256", None)
+    p = tmp_path / "no_hash.yaml"
+    _write_yaml(p, data)
+    r = _run("validate", str(p))
+    assert r.returncode == 1
+    assert "nfc_sha256" in r.stdout.lower()
+
+
+def test_v6_nfc_sha256_malformed_fails(tmp_path: Path):
+    data = _v6_dialogue_project()
+    data["boards"][0]["dialogue"][0]["nfc_sha256"] = "not-a-hash"
+    p = tmp_path / "bad_hash.yaml"
+    _write_yaml(p, data)
+    r = _run("validate", str(p))
+    assert r.returncode == 1
+    assert "nfc_sha256" in r.stdout.lower() or "hash" in r.stdout.lower()
+
+
+def test_v6_comecar_out_of_lexicon_fails_via_required_hash(tmp_path: Path):
+    """Accent loss outside domain lexicon still fails via required nfc_sha256."""
+    data = _v6_dialogue_project()
+    good_hash = data["boards"][0]["dialogue"][0]["nfc_sha256"]
+    line = V6_LOCKED_DIALOGUE.replace("começar", "comecar")
+    data["boards"][0]["dialogue"][0]["line"] = line
+    data["boards"][0]["dialogue"][0]["nfc_sha256"] = good_hash  # approved hash of correct line
+    p = tmp_path / "comecar.yaml"
+    _write_yaml(p, data)
+    r = _run("validate", str(p))
+    assert r.returncode == 1
+    assert "PTBR_DIACRITICS" in r.stdout or "nfc_sha256" in r.stdout.lower()

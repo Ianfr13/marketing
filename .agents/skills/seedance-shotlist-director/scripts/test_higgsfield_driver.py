@@ -29,16 +29,23 @@ def test_surface_gate_accepts_cinema_studio_and_nano_banana():
     assert offenders == []
 
 
-def test_surface_gate_rejects_seedance_and_soul():
+def test_surface_gate_rejects_unsupported_surfaces():
+    """seedance-2.5+V6 profile allowed; soul and unknown surfaces still fail."""
     steps = [
         {"id": "m1", "surface": "nano-banana-pro", "kind": "master"},
-        {"id": "b1", "surface": "seedance-2.5", "kind": "board_video"},
+        {
+            "id": "b1",
+            "surface": "seedance-2.5",
+            "kind": "board_video",
+            "prompt_profile": "ptbr-talking-head-v6",
+        },
         {"id": "m2", "surface": "soul-2.0", "kind": "master"},
+        {"id": "x1", "surface": "wavespeed", "kind": "board_video"},
     ]
     offenders = d.surface_gate_offenders(steps)
-    assert {o["id"] for o in offenders} == {"b1", "m2"}
+    assert {o["id"] for o in offenders} == {"m2", "x1"}
     for o in offenders:
-        assert o["surface"] in ("seedance-2.5", "soul-2.0")
+        assert o["surface"] in ("soul-2.0", "wavespeed")
 
 
 # ---------------------------------------------------------------------------
@@ -846,3 +853,441 @@ def test_cli_help_exits_zero():
     )
     assert r.returncode == 0, r.stderr
     assert "probe" in r.stdout.lower() or "--probe" in r.stdout
+
+
+# ---------------------------------------------------------------------------
+# Direct Seedance 2.5 surface (field-verified V6 path)
+# ---------------------------------------------------------------------------
+
+
+def test_surface_gate_accepts_seedance_2_5_board_with_v6_profile():
+    steps = [
+        {"id": "project_create", "surface": "cinema-studio", "kind": "project"},
+        {"id": "master_char", "surface": "nano-banana-pro", "kind": "master"},
+        {
+            "id": "board_1A",
+            "surface": "seedance-2.5",
+            "kind": "board_video",
+            "prompt_profile": "ptbr-talking-head-v6",
+        },
+    ]
+    assert d.surface_gate_offenders(steps) == []
+
+
+def test_surface_gate_rejects_seedance_without_v6_profile():
+    steps = [
+        {"id": "board_1A", "surface": "seedance-2.5", "kind": "board_video"},
+    ]
+    offenders = d.surface_gate_offenders(steps)
+    assert len(offenders) == 1
+    assert offenders[0]["id"] == "board_1A"
+
+
+def test_surface_gate_still_rejects_soul():
+    steps = [
+        {"id": "m1", "surface": "nano-banana-pro", "kind": "master"},
+        {
+            "id": "b1",
+            "surface": "seedance-2.5",
+            "kind": "board_video",
+            "prompt_profile": "ptbr-talking-head-v6",
+        },
+        {"id": "m2", "surface": "soul-2.0", "kind": "master"},
+    ]
+    offenders = d.surface_gate_offenders(steps)
+    assert {o["id"] for o in offenders} == {"m2"}
+    assert offenders[0]["surface"] == "soul-2.0"
+
+
+def test_direct_seedance_url_and_execution_plan():
+    step = {
+        "id": "board_1A",
+        "kind": "board_video",
+        "surface": "seedance-2.5",
+        "prompt_profile": "ptbr-talking-head-v6",
+        "attachments": ["assets/char.png", "assets/loc.png"],
+        "params": {"duration": 15, "prompt_enhancer": "On", "model": "Seedance 2.5"},
+    }
+    assert d.is_direct_seedance_step(step) is True
+    assert d.is_direct_seedance_step({**step, "prompt_profile": None}) is False
+    plan = d.direct_seedance_execution_plan(step)
+    assert plan["url"] == "https://higgsfield.ai/ai/video?model=seedance_2_5"
+    assert plan["attachment_source"] == "Image Generations"
+    assert plan["attachment_order"] == "exact"
+    assert plan["prompt_enhancer"] == "On"
+    assert plan["param_readback"] == "aria-label"
+    assert plan["audio"] == "native/on"
+    assert d.is_direct_seedance_step({"surface": "cinema-studio", "kind": "board_video"}) is False
+
+
+def test_paid_cost_fail_closed_none_unreadable_bare_generate_not_free():
+    """None / empty tokens / bare Generate are NOT free (fail closed)."""
+    assert d.paid_generate_cost("", None) is None
+    assert d.paid_generate_cost("Generate", None) is None
+    assert d.paid_generate_cost("Generate", []) is None
+    assert d.paid_generate_cost("Submit", [{"text": "12", "struck": False}]) is None
+    # explicit Free/Unlimited only → zero (legacy cinema helpers)
+    assert d.paid_generate_cost("Unlimited", []) == 0
+    assert d.paid_generate_cost("Use free gens", None) == 0
+    assert d.paid_generate_cost("FREE GENS", []) == 0
+
+
+def test_direct_paid_cost_requires_strictly_positive_readable_tokens():
+    """Direct V6: digits in text with []/None tokens is unreadable; free never allowed."""
+    # text has digits but DOM tokens missing/empty → unreadable
+    assert d.direct_paid_generate_cost("Generate 163", None) is None
+    assert d.direct_paid_generate_cost("Generate 163", []) is None
+    assert d.direct_paid_generate_cost("Generate", None) is None
+    assert d.direct_paid_generate_cost("Generate", []) is None
+    # free labels never valid for direct paid
+    assert d.direct_paid_generate_cost("Unlimited", []) is None
+    assert d.direct_paid_generate_cost("Use free gens", None) is None
+    # zero non-struck is unreadable for direct
+    assert d.direct_paid_generate_cost(
+        "Generate 0", [{"text": "0", "struck": False}]
+    ) is None
+    # consistent positive
+    tokens = [{"text": "188", "struck": True}, {"text": "163", "struck": False}]
+    assert d.direct_paid_generate_cost("Generate\n188\n163", tokens) == 163
+
+
+def test_paid_cost_current_is_max_non_struck_163_vs_list_188():
+    """Field-verified promo: current 163, list struck 188 → cost 163."""
+    tokens = [
+        {"text": "188", "struck": True},
+        {"text": "163", "struck": False},
+    ]
+    assert d.paid_generate_cost("Generate\n188\n163", tokens) == 163
+    # all struck → unreadable (not free)
+    only_struck = [{"text": "188", "struck": True}]
+    assert d.paid_generate_cost("Generate\n188", only_struck) is None
+    # multiple non-struck → max
+    multi = [
+        {"text": "40", "struck": False},
+        {"text": "12", "struck": False},
+        {"text": "99", "struck": True},
+    ]
+    assert d.paid_generate_cost("Generate 40 12 99", multi) == 40
+
+
+def test_paid_credit_spend_allowed_fail_closed():
+    # unreadable / None never allowed
+    assert d.paid_credit_spend_allowed(generate_cost=None) is False
+    # free (0) allowed
+    assert d.paid_credit_spend_allowed(generate_cost=0) is True
+    # positive blocked without flag
+    assert d.paid_credit_spend_allowed(generate_cost=163) is False
+    assert d.paid_credit_spend_allowed(
+        generate_cost=163, allow_paid_credits=True, max_paid_credits=200
+    ) is True
+    assert d.paid_credit_spend_allowed(
+        generate_cost=163, allow_paid_credits=True, max_paid_credits=100
+    ) is False
+    assert d.DEFAULT_ALLOW_PAID_CREDITS is False
+    assert d.DEFAULT_MAX_PAID_CREDITS == 0
+
+
+
+def test_direct_param_readback_exact_aria_labels_no_substitute():
+    """Exact button[aria-label=Model|Duration|Ratio|Resolution]; never invent missing."""
+    texts = {
+        "Model": "Seedance 2.5",
+        "Duration": "25s",
+        "Ratio": "16:9",
+        "Resolution": "720p",
+    }
+    rb = d.direct_param_readback_from_labels(texts)
+    assert rb["model"] == "Seedance 2.5"
+    assert rb["duration"] == "25s"
+    assert rb["aspect_ratio"] == "16:9"
+    assert rb["resolution"] == "720p"
+    # audio is fixed surface capability, not UI fabrication from missing control
+    assert rb["audio"] == "native/on"
+    # missing controls stay empty — never filled from requested params
+    partial = d.direct_param_readback_from_labels({"Model": "Seedance 2.5"})
+    assert partial["model"] == "Seedance 2.5"
+    assert partial["duration"] == ""
+    assert partial["aspect_ratio"] == ""
+    assert partial["resolution"] == ""
+    assert partial["audio"] == "native/on"
+
+
+
+
+def test_direct_attachment_uuid_helpers():
+    uid1 = "da2c35b2-1ead-4b04-9a60-d92fac743c67"
+    uid2 = "bcc43da8-3502-4bda-884c-d6ddb4b23211"
+    assert d.select_label_for_ui_uuid(uid1) == f"Select {uid1}"
+    assert d.parse_select_uuid(f"Select {uid1}") == uid1
+    assert d.parse_select_uuid(uid2) == uid2
+    assert d.parse_select_uuid("Image 1") is None
+    assert d.parse_select_uuid("char_paulo") is None
+    assert d.direct_attachment_order_ok([uid1, uid2], [uid1, uid2]) is True
+    assert d.direct_attachment_order_ok([uid1, uid2], [uid2, uid1]) is False
+
+
+def test_resolve_direct_attachment_uuids_requires_select_uuid():
+    step = {
+        "id": "board_1A",
+        "attachments": ["out/assets/char_paulo.png", "out/assets/loc_studio.png"],
+    }
+    runbook = {
+        "steps": [
+            {"id": "master_char_paulo", "kind": "master", "save_as": "out/assets/char_paulo.png"},
+            {"id": "master_loc_studio", "kind": "master", "save_as": "out/assets/loc_studio.png"},
+            step,
+        ]
+    }
+    uid1 = "da2c35b2-1ead-4b04-9a60-d92fac743c67"
+    uid2 = "bcc43da8-3502-4bda-884c-d6ddb4b23211"
+    state = {
+        "master_char_paulo": {"asset_name_in_ui": f"Select {uid1}"},
+        "master_loc_studio": {"asset_name_in_ui": f"Select {uid2}"},
+    }
+    assert d.resolve_direct_attachment_uuids(step, state, runbook) == [uid1, uid2]
+    # non-UUID UI name must fail
+    bad = dict(state)
+    bad["master_char_paulo"] = {"asset_name_in_ui": "Paulo sheet"}
+    try:
+        d.resolve_direct_attachment_uuids(step, bad, runbook)
+        assert False, "expected fail"
+    except ValueError as e:
+        assert "uuid" in str(e).lower() or "select" in str(e).lower()
+
+
+
+
+def test_cli_exposes_paid_credit_flags():
+    p = d.build_arg_parser()
+    args = p.parse_args(["out", "--probe"])
+    assert getattr(args, "allow_paid_credits", None) is False
+    assert getattr(args, "max_paid_credits", None) == 0
+    args2 = p.parse_args(["out", "--allow-paid-credits", "--max-paid-credits", "3"])
+    assert args2.allow_paid_credits is True
+    assert args2.max_paid_credits == 3
+
+
+def test_direct_aspect_ratio_exact_not_substring():
+    params = {"aspect_ratio": "16:9", "model": "Seedance 2.5", "duration": 25, "resolution": "720p", "audio": "native/on"}
+    # substring-ish readback that would pass contain=True
+    loose = {"aspect_ratio": "Aspect 16:9 wide", "model": "Seedance 2.5", "duration": "25s", "resolution": "720p", "audio": "native/on"}
+    miss = d.params_mismatches(params, loose, kind="board_video_direct")
+    assert any("aspect_ratio" in m for m in miss)
+    exact = {"aspect_ratio": "16:9", "model": "Seedance 2.5", "duration": "25s", "resolution": "720p", "audio": "native/on"}
+    assert d.params_mismatches(params, exact, kind="board_video_direct") == []
+
+
+def test_prompt_exact_match_helper():
+    assert d.prompt_matches_exact("a\nb", "a\nb") is True
+    assert d.prompt_matches_exact("força", "forca") is False
+    assert d.prompt_matches_exact("x", "x\n") is False
+
+
+
+def test_dispatch_attempted_marks_non_retryable():
+    """Pure helper: post-click exception → submission_unknown, retryable=False."""
+    state = {"board_1A": {"status": "generating", "retryable": True}}
+    d.mark_submission_unknown(state, "board_1A", note="boom after click")
+    entry = state["board_1A"]
+    assert entry.get("dispatch_attempted") is True
+    assert entry.get("submission_unknown") is True
+    assert entry.get("retryable") is False
+    assert entry.get("status") == "failed"
+
+
+
+
+# ---------------------------------------------------------------------------
+# Behavioral fakes — final Codex paid-dispatch / promo / surface gate
+# ---------------------------------------------------------------------------
+
+
+class _FakeBtn:
+    def __init__(self, text: str, *, raise_on_click: BaseException | None = None):
+        self._text = text
+        self.raise_on_click = raise_on_click
+        self.clicks = 0
+
+    def inner_text(self):
+        return self._text
+
+    def click(self, timeout: int = 5000):
+        self.clicks += 1
+        if self.raise_on_click is not None:
+            raise self.raise_on_click
+
+
+def test_paid_guarded_click_arms_submission_unknown_before_click_raises(monkeypatch, tmp_path: Path):
+    """Pre-click arm persists non-retryable; click raise keeps reconciliation state."""
+    tokens = [{"text": "188", "struck": True}, {"text": "163", "struck": False}]
+    btn = _FakeBtn("Generate\n188\n163", raise_on_click=RuntimeError("network after dispatch"))
+    monkeypatch.setattr(d, "find_generate_button", lambda page: btn)
+    monkeypatch.setattr(d, "generate_button_numeric_tokens", lambda button: tokens)
+    monkeypatch.setattr(d, "read_prompt_editor", lambda page: "INTENDED PROMPT")
+    state = {"board_1A": {"status": "pending", "retryable": True}}
+    persisted = []
+
+    def persist():
+        persisted.append(
+            {
+                "retryable": state["board_1A"].get("retryable"),
+                "dispatch_attempted": state["board_1A"].get("dispatch_attempted"),
+                "submission_unknown": state["board_1A"].get("submission_unknown"),
+                "status": state["board_1A"].get("status"),
+                "clicks": btn.clicks,
+            }
+        )
+
+    with pytest.raises(RuntimeError, match="network after dispatch"):
+        d.click_generate_paid_guarded(
+            page=None,
+            step_id="board_1A",
+            allow_paid_credits=True,
+            max_paid_credits=200,
+            intended_prompt="INTENDED PROMPT",
+            state=state,
+            persist=persist,
+        )
+    assert btn.clicks == 1
+    # arm happened before click (persist while clicks==0)
+    assert any(s["clicks"] == 0 and s["submission_unknown"] is True and s["retryable"] is False for s in persisted)
+    entry = state["board_1A"]
+    assert entry["dispatch_attempted"] is True
+    assert entry["submission_unknown"] is True
+    assert entry["retryable"] is False
+
+
+def test_paid_guarded_click_requires_prompt_exact_before_click(monkeypatch):
+    tokens = [{"text": "163", "struck": False}]
+    btn = _FakeBtn("Generate 163")
+    monkeypatch.setattr(d, "find_generate_button", lambda page: btn)
+    monkeypatch.setattr(d, "generate_button_numeric_tokens", lambda button: tokens)
+    # editor mutated after setup
+    monkeypatch.setattr(d, "read_prompt_editor", lambda page: "MUTATED")
+    state = {"board_1A": {"status": "pending", "retryable": True}}
+    with pytest.raises(RuntimeError, match="prompt editor"):
+        d.click_generate_paid_guarded(
+            page=None,
+            step_id="board_1A",
+            allow_paid_credits=True,
+            max_paid_credits=200,
+            intended_prompt="INTENDED",
+            state=state,
+            persist=None,
+        )
+    assert btn.clicks == 0
+
+
+def test_paid_guarded_click_success_marks_generating(monkeypatch):
+    tokens = [{"text": "163", "struck": False}]
+    btn = _FakeBtn("Generate 163")
+    monkeypatch.setattr(d, "find_generate_button", lambda page: btn)
+    monkeypatch.setattr(d, "generate_button_numeric_tokens", lambda button: tokens)
+    monkeypatch.setattr(d, "read_prompt_editor", lambda page: "OK")
+    state = {"board_1A": {"status": "pending", "retryable": True}}
+    cost = d.click_generate_paid_guarded(
+        page=None,
+        step_id="board_1A",
+        allow_paid_credits=True,
+        max_paid_credits=200,
+        intended_prompt="OK",
+        state=state,
+        persist=None,
+    )
+    assert cost == 163
+    assert btn.clicks == 1
+    assert state["board_1A"]["status"] == "generating"
+    assert state["board_1A"]["dispatch_attempted"] is True
+    assert state["board_1A"].get("retryable") is False
+
+
+def test_surface_gate_rejects_seedance_for_non_board_kinds():
+    steps = [
+        {"id": "project_create", "surface": "seedance-2.5", "kind": "project"},
+        {"id": "master_x", "surface": "seedance-2.5", "kind": "master"},
+        {"id": "weird", "surface": "seedance-2.5", "kind": "unknown"},
+        {
+            "id": "board_ok",
+            "surface": "seedance-2.5",
+            "kind": "board_video",
+            "prompt_profile": "ptbr-talking-head-v6",
+        },
+        {
+            "id": "board_bad_profile",
+            "surface": "seedance-2.5",
+            "kind": "board_video",
+            "prompt_profile": "other",
+        },
+    ]
+    offenders = d.surface_gate_offenders(steps)
+    ids = {o["id"] for o in offenders}
+    assert ids == {"project_create", "master_x", "weird", "board_bad_profile"}
+    assert "board_ok" not in ids
+
+
+class _PromoPage:
+    def __init__(self, *, count: int = 0, visible: bool = True, click_err: Exception | None = None, vis_err: Exception | None = None, count_err: Exception | None = None):
+        self._count = count
+        self._visible = visible
+        self._click_err = click_err
+        self._vis_err = vis_err
+        self._count_err = count_err
+        self.clicked = False
+
+    def locator(self, sel: str):
+        outer = self
+
+        class L:
+            def count(self_inner):
+                if outer._count_err:
+                    raise outer._count_err
+                return outer._count
+
+            @property
+            def first(self_inner):
+                return self_inner
+
+            def is_visible(self_inner):
+                if outer._vis_err:
+                    raise outer._vis_err
+                return outer._visible
+
+            def click(self_inner, timeout: int = 2000, force: bool = False):
+                if outer._click_err:
+                    raise outer._click_err
+                outer.clicked = True
+
+        return L()
+
+
+def test_dismiss_promo_absent_is_benign():
+    d.dismiss_promo(_PromoPage(count=0))
+
+
+def test_dismiss_promo_not_visible_is_benign():
+    d.dismiss_promo(_PromoPage(count=1, visible=False))
+
+
+def test_dismiss_promo_count_exception_aborts(monkeypatch):
+    events = []
+    monkeypatch.setattr(d, "log_event", lambda event, **kw: events.append(event))
+    with pytest.raises(RuntimeError, match="promo"):
+        d.dismiss_promo(_PromoPage(count_err=RuntimeError("locator boom")))
+    assert any("promo" in e for e in events)
+
+
+def test_dismiss_promo_visibility_exception_aborts():
+    with pytest.raises(RuntimeError, match="promo"):
+        d.dismiss_promo(_PromoPage(count=1, vis_err=RuntimeError("vis boom")))
+
+
+def test_dismiss_promo_visible_click_fail_aborts():
+    with pytest.raises(RuntimeError, match="dismiss failed"):
+        d.dismiss_promo(_PromoPage(count=1, visible=True, click_err=RuntimeError("click boom")))
+
+
+def test_direct_attachment_order_behavioral():
+    uid1 = "da2c35b2-1ead-4b04-9a60-d92fac743c67"
+    uid2 = "bcc43da8-3502-4bda-884c-d6ddb4b23211"
+    assert d.direct_attachment_order_ok([uid1, uid2], [uid1, uid2])
+    assert not d.direct_attachment_order_ok([uid1, uid2], [uid2, uid1])

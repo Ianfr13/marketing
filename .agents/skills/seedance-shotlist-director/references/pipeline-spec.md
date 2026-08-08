@@ -56,6 +56,7 @@ meta:
     slow: [1.8, 2.4]
     normal: [2.4, 3.0]
     fast: [3.0, 3.6]
+  seedance_prompt_profile: ptbr-talking-head-v6 | null  # strict: null or this exact id
 style_prefix: str | null
 assets:                          # MASTERS only
   - id: char_hero                # ^(char|prod|loc|prop|audio|motion|map|video)_
@@ -71,7 +72,9 @@ boards:
     reuse: master|derived        # default master (derived only when material change)
     talking_head: bool           # default true when dialogue present
     mode: T2V|I2V|R2V|EXTEND|REGION_EDIT|TIMESTAMP_EDIT|CAMERA_EDIT|GREEN_SCREEN
-    surface: cinema-studio
+    surface: cinema-studio|seedance-2.5   # V6 talking-head requires seedance-2.5
+    prompt_topic_zh: str|null    # required for V6 (e.g. 谈论55岁以后保持力量的重要性)
+    prompt_location_zh: str|null # required for V6 (e.g. 演播室)
     uses: [asset ids]            # only assets actually attached — no phantom Image N
     derived: []                  # OPT-IN; empty/absent = reuse masters
       - id: frame_1A_start       # ^(frame|state|ward|edit)_
@@ -95,8 +98,8 @@ boards:
 ```
 
 ### Dynamic duration (ITEM 16 — speech drives duration)
-- Dialogue + no `duration` →  
-  `duration = clamp(round(words / mid_rate(pace)) + 1, 4, 25)`  
+- Dialogue + no `duration` →
+  `duration = clamp(round(words / mid_rate(pace)) + 1, 4, 25)`
   Deterministic. Unclamped > 25 → **FAIL split this board**.
 - Explicit `duration` + dialogue → band-validate word count vs `duration × rate_band`
   (FAIL outside hard band ±0% after 10% margin window; WARN inside margin outside hard band).
@@ -106,22 +109,41 @@ boards:
 - No beats + `action` → one continuous take over full duration.
 
 ### Speech formula (items 14–15)
-Every dialogue board emits:
+Default (no special profile) — every dialogue board emits:
 1. `Dialogue language: Brazilian Portuguese.`
 2. Accent guardrail: `neutral Brazilian Portuguese accent — NOT European Portuguese, no foreign accent`
 3. Delivery from pace: calm measured / natural conversational / brisk energetic
 4. `<speaker> says in natural, conversational Brazilian Portuguese: {line}`
 5. Talking-head: speech-only block + `speaks continuously; no dead air`
 
+### Profile `ptbr-talking-head-v6` (item 18 — field-verified, direct Seedance)
+When `meta.seedance_prompt_profile: ptbr-talking-head-v6` and the board is talking-head +
+dialogue:
+- **Required:** `surface: seedance-2.5`; exactly one character + one location in `uses`;
+  exactly one `dialogue` entry whose `character` is that character; non-empty
+  `prompt_topic_zh` + `prompt_location_zh`; dialogue line NFC, no leading/trailing
+  whitespace, no literal `{`/`}` braces.
+- **Prompt:** minimal Chinese V6 wrapper. **Authoritative artifact = exact external
+  oracle bytes with NO terminal LF.** File, runbook step `prompt`, and HTML all use the
+  same canonical payload (no extra LF). character must be Image1, location Image2.
+- **Validate:** `dialogue.nfc_sha256` **required** (64 hex; must match NFC UTF-8 SHA-256 of
+  the line — post-human-approval invariant). Domain 17-word lint is pre-approval help only
+  (incomplete). FAIL `PTBR_DIACRITICS` on missing/malformed/mismatched hash or bare forms.
+- **Driver:** `/ai/video?model=seedance_2_5` only when step `prompt_profile` is exact V6;
+  Image Generations UUID order; enhancer `input[name=enhancePrompt]`; exact aria-label
+  readback; paid credits fail-closed (pre-click `submission_unknown` arm).
+- Other boards/profiles stay on the legacy Cinema path.
+
 ## Commands
 - `shotlist.py validate project.yaml` → findings FAIL/WARN/INFO, exit 1 on FAIL.
   Rules: schema; unique/patterned IDs; uses-refs exist; duration<=25 (or auto); beats tile when
-  timestamps present; speech split / speech rate; anti-slop WARN; multi-motion WARN;
-  derived.from non-master → FAIL; missing character/product reference → WARN NEEDS_REFERENCE.
-  **No** cinema-studio >12s FAIL (field-verified 25s).
+  timestamps present; speech split / speech rate; PTBR_DIACRITICS (V6 profile); anti-slop WARN;
+  multi-motion WARN; derived.from non-master → FAIL; missing character/product reference →
+  WARN NEEDS_REFERENCE. **No** cinema-studio >12s FAIL (field-verified 25s).
 - `shotlist.py build project.yaml -o out/` → deterministic outputs:
-  - `out/prompts/<board>.txt` — full paste block (style + scene + ledger + speech + beats +
-    consistency). Mode/duration/model are UI params in the runbook only.
+  - `out/prompts/<board>.txt` — full paste block (legacy: style + scene + ledger + speech +
+    beats + consistency; V6 talking-head: Chinese wrapper only). Mode/duration/model are UI
+    params in the runbook only.
   - `out/shotlist.html`, `out/manifest.json`, `out/runbook.json`, `out/runbook.md`, `out/state.json`
   - Asset prompts under `out/prompts/assets/`
 
