@@ -502,21 +502,24 @@ def test_run_higgsfield_sh_exists_and_is_dispatcher():
     sh = SKILL_ROOT / "scripts" / "run_higgsfield.sh"
     assert sh.is_file()
     text = sh.read_text(encoding="utf-8")
-    assert "codex exec" in text
+    # phase-2: patchright driver, not Codex
+    assert "higgsfield_driver" in text
+    assert "codex exec" not in text
     assert "runbook" in text.lower()
-    # must run codex as a child (not shell-replace via bare `exec`) so lifecycle is logged
-    assert not re.search(r"^\s*exec\s+codex\b", text, re.M), text
-    assert '"event":"complete"' in text.replace(" ", "") or '"event": "complete"' in text or "event" in text and "complete" in text
+    # headful under Xvfb when DISPLAY is unset
+    assert "xvfb-run" in text
+    assert "DISPLAY" in text
+    assert '"event":"complete"' in text.replace(" ", "") or '"event": "complete"' in text or (
+        "event" in text and "complete" in text
+    )
     assert "failure" in text or "failed" in text
-    # state-only steps (project_create / check_eligibility): depends_on is status, not files
-    assert "save_as" in text
-    assert "null" in text or "state-only" in text.lower() or "no download" in text.lower()
-    assert "done" in text.lower()
-    # no stale "save masters to Elements" default; CS via top menu not bare /generate
-    assert "Save to Elements" not in text or "do not" in text.lower() or "unless" in text.lower()
-    assert "top menu" in text.lower()
-    assert "bare /generate" in text.lower() or "not a bare /generate" in text.lower()
-    assert "Image tab" in text or "image tab" in text.lower()
+
+
+def test_skill_md_step3_documents_patchright_driver():
+    skill = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
+    assert "patchright" in skill.lower() or "higgsfield_driver" in skill
+    assert "patchright-automation-spike" in skill
+    assert "Codex executes the runbook" not in skill
 
 
 # ---------------------------------------------------------------------------
@@ -673,27 +676,257 @@ def test_runbook_attachments_match_prompt_image_order(tmp_path: Path):
     prompt = (out / "prompts" / "1A.txt").read_text(encoding="utf-8")
     rb = json.loads((out / "runbook.json").read_text(encoding="utf-8"))
     board = next(s for s in rb["steps"] if s["kind"] == "board_video" and "1A" in s["id"])
-    # Parse @ImageN / @id order from prompt ledger lines
-    image_ids = []
+    # Ledger lines: "@ImageN defines <role>." — order must match attachments
+    ledger_slots = []
     for line in prompt.splitlines():
-        if "@Image" in line and "/ @" in line:
-            # e.g. @Image1 / @char_hero defines ...
-            parts = line.split("/ @")
-            if len(parts) >= 2:
-                aid = parts[1].split()[0].strip()
-                image_ids.append(aid)
-    assert image_ids, "no @Image ledger lines in prompt"
-    # attachment basenames / paths must follow same order for image slots
+        m = re.match(r"(@Image\d+)\s+defines\s+", line.strip())
+        if m:
+            ledger_slots.append(m.group(1))
+    assert ledger_slots, "no @Image ledger lines in prompt"
     atts = board["attachments"]
-    # each image_id should map to a path containing that id, in order
-    matched_paths = []
-    for aid in image_ids:
-        hit = next((a for a in atts if aid in a), None)
-        assert hit is not None, f"missing attachment for {aid} in {atts}"
-        matched_paths.append(hit)
-    # relative order among image attachments must match ledger
-    indices = [atts.index(p) for p in matched_paths]
-    assert indices == sorted(indices), f"attachment order {atts} vs ledger {image_ids}"
+    assert len(atts) >= len(ledger_slots), f"fewer attachments {atts} than slots {ledger_slots}"
+    # Image slots are 1-indexed in attachment order for image refs
+    for i, slot in enumerate(ledger_slots):
+        n = int(slot.replace("@Image", ""))
+        assert n == i + 1, f"slot order {ledger_slots}"
+        # each slot maps to the attachment at the same index
+        assert n - 1 < len(atts), f"no attachment for {slot}"
+        assert atts[n - 1], f"empty attachment for {slot}"
+    # fixture 1A uses: char_hero, loc_kitchen → assets paths in that order
+    assert "char_hero" in atts[0]
+    assert "loc_kitchen" in atts[1]
+
+
+def test_board_default_surface_is_cinema_studio(tmp_path: Path):
+    """Boards that omit surface default to cinema-studio in ALL artifacts."""
+    data = _load_fixture()
+    for b in data["boards"]:
+        b.pop("surface", None)
+    p = tmp_path / "no_surface.yaml"
+    _write_yaml(p, data)
+    out = tmp_path / "out"
+    r = _run("build", str(p), "-o", str(out))
+    assert r.returncode == 0, r.stderr + r.stdout
+    rb = json.loads((out / "runbook.json").read_text(encoding="utf-8"))
+    boards = [s for s in rb["steps"] if s["kind"] == "board_video"]
+    assert boards
+    for s in boards:
+        assert s["surface"] == "cinema-studio", s["id"]
+        assert s["params"].get("model") == "Seedance 2.5"
+    # manifest + html must use the same default (not seedance-2.5)
+    manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+    for bid, bmeta in (manifest.get("boards") or {}).items():
+        assert bmeta.get("surface") == "cinema-studio", bid
+    html = (out / "shotlist.html").read_text(encoding="utf-8")
+    assert "cinema-studio" in html
+    # when surface omitted, html must not label boards as seedance-2.5
+    assert "seedance-2.5" not in html
+
+
+def test_prompts_have_no_logical_asset_id_tags(tmp_path: Path):
+    """ACTIVE REFERENCES / figure headers / char anchors must not leak @asset_id."""
+    data = _load_fixture()
+    data["boards"][1] = _ensure_derived_on_board(data["boards"][1], "1B")
+    p = tmp_path / "no_at_id.yaml"
+    _write_yaml(p, data)
+    out = tmp_path / "out"
+    r = _run("build", str(p), "-o", str(out))
+    assert r.returncode == 0, r.stderr + r.stdout
+
+    board_prompt = (out / "prompts" / "1A.txt").read_text(encoding="utf-8")
+    # ACTIVE REFERENCES lines: slot + role only — no / @uid, no file path
+    in_active = False
+    for line in board_prompt.splitlines():
+        if line.strip() == "ACTIVE REFERENCES":
+            in_active = True
+            continue
+        if in_active:
+            if not line.strip() or line.startswith("Do not inherit"):
+                break
+            assert " / @" not in line, line
+            assert "assets/" not in line, line
+            assert "defines" in line, line
+            # no logical master id as @tag on the ledger line
+            assert not re.search(r"/ @\w+", line), line
+
+    # Character anchor lines keep meaning without @cid tag
+    assert "100% matches the reference" in board_prompt
+    assert not re.search(
+        r"^@char_\w+:", board_prompt, re.M
+    ), "character anchor must not start with @cid:"
+
+    derived = (out / "prompts" / "assets" / "frame_1B_start.txt").read_text(
+        encoding="utf-8"
+    )
+    # Figure headers: role + desc only, no @master_id
+    assert re.search(r"Figure \d+", derived)
+    assert not re.search(r"Figure \d+\s*=\s*@\w+", derived), derived
+
+
+LOGICAL_ASSET_AT_RE = re.compile(r"@[a-z]+_[a-z0-9_]+")
+
+
+def test_example_board_prompts_have_no_logical_asset_ids(tmp_path: Path):
+    """Board prompts must not emit @char_x / @loc_x / @prod_x — only @ImageN slots."""
+    out = tmp_path / "out"
+    r = _run("build", str(FIXTURE), "-o", str(out))
+    assert r.returncode == 0, r.stderr + r.stdout
+    board_files = sorted((out / "prompts").glob("*.txt"))
+    assert board_files, "expected board prompt files"
+    for path in board_files:
+        text = path.read_text(encoding="utf-8")
+        hits = LOGICAL_ASSET_AT_RE.findall(text)
+        assert hits == [], f"{path.name} still has logical @ids: {hits}"
+        # slots stay
+        assert "@Image" in text or "ACTIVE REFERENCES" in text
+
+
+def test_character_refs_use_person_in_image_n(tmp_path: Path):
+    """Acting / performance / voice / identity use 'the person in Image N'."""
+    data = _load_fixture()
+    data["boards"][0]["acting"] = (
+        "@char_hero — calm curiosity; wants the jar label readable; micro half-smile."
+    )
+    p = tmp_path / "person_ref.yaml"
+    _write_yaml(p, data)
+    out = tmp_path / "out"
+    r = _run("build", str(p), "-o", str(out))
+    assert r.returncode == 0, r.stderr + r.stdout
+    text = (out / "prompts" / "1A.txt").read_text(encoding="utf-8")
+    assert "the person in Image 1" in text
+    assert "performance:" in text
+    assert "voice (verbatim):" in text
+    assert "(character):" in text
+    assert "(location):" in text
+    # non-character identity drops @uid only
+    assert not re.search(r"@loc_\w+", text)
+    assert not re.search(r"@char_\w+", text)
+    assert not re.search(r"@prod_\w+", text)
+
+
+def test_example_project_boards_use_cinema_studio():
+    data = _load_fixture()
+    for b in data["boards"]:
+        assert b.get("surface") == "cinema-studio", b.get("id")
+
+
+def test_acting_accepts_any_resolved_character_ref(tmp_path: Path):
+    """With two characters, acting that already starts with the SECOND ref must not get Image 1 prepended."""
+    data = _load_fixture()
+    data["assets"].append(
+        {
+            "id": "char_guest",
+            "type": "character",
+            "desc": "man mid-50s; short grey hair; navy polo",
+            "reference": None,
+            "prompt": None,
+            "voice": "low calm register",
+        }
+    )
+    data["boards"][0]["uses"] = ["char_hero", "char_guest", "loc_kitchen"]
+    data["boards"][0]["acting"] = (
+        "the person in Image 2 — calm curiosity; glances at the guest."
+    )
+    data["boards"][0]["characters"] = "two people"
+    p = tmp_path / "two_char.yaml"
+    _write_yaml(p, data)
+    out = tmp_path / "out"
+    r = _run("build", str(p), "-o", str(out))
+    assert r.returncode == 0, r.stderr + r.stdout
+    text = (out / "prompts" / "1A.txt").read_text(encoding="utf-8")
+    acting_line = next(
+        ln for ln in text.splitlines() if ln.startswith("Acting: the person")
+    )
+    # must NOT double-prefix with Image 1
+    assert acting_line.startswith("Acting: the person in Image 2")
+    assert "the person in Image 1 — the person in Image 2" not in acting_line
+
+
+def test_multi_character_speech_uses_person_in_image_n(tmp_path: Path):
+    """Dialogue boards must bind speech/anchors to Image N, not bare 'hero says'."""
+    data = _load_fixture()
+    data["assets"].append(
+        {
+            "id": "char_guest",
+            "type": "character",
+            "desc": "man mid-50s; short grey hair; navy polo",
+            "reference": None,
+            "voice": "low calm",
+        }
+    )
+    data["boards"][0]["uses"] = ["char_hero", "char_guest", "loc_kitchen"]
+    data["boards"][0]["characters"] = "two people"
+    data["boards"][0]["dialogue"] = [
+        {
+            "character": "char_guest",
+            "line": "Oi.",
+            "action": "nod",
+            "reaction": "smile",
+        }
+    ]
+    data["boards"][0].pop("duration", None)
+    data["boards"][0]["action"] = "Guest speaks. End state: hold."
+    data["boards"][0].pop("beats", None)
+    p = tmp_path / "speech_img.yaml"
+    _write_yaml(p, data)
+    out = tmp_path / "out"
+    r = _run("build", str(p), "-o", str(out))
+    assert r.returncode == 0, r.stderr + r.stdout
+    text = (out / "prompts" / "1A.txt").read_text(encoding="utf-8")
+    # guest is Image 2 in uses order
+    assert "the person in Image 2 says" in text
+    assert "the person in Image 1" in text  # anchors for both
+    assert "the person in Image 2" in text
+    # no bare "guest says" / "hero says" without Image mapping
+    assert not re.search(r"^(hero|guest) says", text, re.M)
+    assert "100% matches the reference" in text
+
+
+def test_logical_id_substitution_is_token_safe(tmp_path: Path):
+    """@char_ann must not match inside @char_anna."""
+    data = _load_fixture()
+    data["assets"] = [
+        {
+            "id": "char_ann",
+            "type": "character",
+            "desc": "woman A short bob",
+            "reference": None,
+            "voice": "soft",
+        },
+        {
+            "id": "char_anna",
+            "type": "character",
+            "desc": "woman B long hair",
+            "reference": None,
+            "voice": "warm",
+        },
+        data["assets"][2],  # loc_kitchen
+    ]
+    # only board 1A — drop 1B so unknown-asset FAILs do not block build
+    data["boards"] = [data["boards"][0]]
+    data["boards"][0]["uses"] = ["char_ann", "char_anna", "loc_kitchen"]
+    data["boards"][0]["acting"] = "@char_anna — leads; @char_ann listens."
+    data["boards"][0]["characters"] = "two women"
+    data["boards"][0]["dialogue"] = [
+        {"character": "char_anna", "line": "Oi.", "action": "nod", "reaction": "smile"}
+    ]
+    data["boards"][0].pop("duration", None)
+    data["boards"][0]["action"] = "Speaks. End state: hold."
+    data["boards"][0].pop("beats", None)
+    p = tmp_path / "ann_anna.yaml"
+    _write_yaml(p, data)
+    out = tmp_path / "out"
+    r = _run("build", str(p), "-o", str(out))
+    assert r.returncode == 0, r.stderr + r.stdout
+    text = (out / "prompts" / "1A.txt").read_text(encoding="utf-8")
+    acting_line = next(
+        ln for ln in text.splitlines() if ln.startswith("Acting: the person")
+    )
+    # Image 1 = char_ann, Image 2 = char_anna (uses order)
+    assert "the person in Image 2 — leads" in acting_line
+    assert "the person in Image 1 listens" in acting_line
+    assert "@char_ann" not in text
+    assert "@char_anna" not in text
 
 
 def test_missing_beat_shot_or_action_fails(tmp_path: Path):
@@ -905,7 +1138,8 @@ def test_asset_surface_and_voice_acting_fields(tmp_path: Path):
     board = (out / "prompts" / "1A.txt").read_text(encoding="utf-8")
     assert "warm mid register" in board
     assert "Pronto." in board
-    assert "@char_hero" in board or "char_hero" in board
+    assert "the person in Image" in board
+    assert not re.search(r"@char_\w+", board)
     assert "Dialogue language: Brazilian Portuguese." in board
     rb = json.loads((out / "runbook.json").read_text(encoding="utf-8"))
     master = next(s for s in rb["steps"] if s["id"] == "master_char_hero")
@@ -2263,11 +2497,43 @@ def test_runbook_md_operator_loop_started_at_and_browser(tmp_path: Path):
     md = (out / "runbook.md").read_text(encoding="utf-8")
     assert "started_at" in md
     assert "finished_at" in md
-    # Codex in-app browser default; external CDP fallback; never attempt login
+    # Patchright runner; never attempt login
     low = md.lower()
-    assert "in-app browser" in low or "codex" in low and "browser" in low
+    assert "patchright" in low
+    assert "higgsfield_driver" in low
+    assert "scripts/run_higgsfield.sh" in low
     assert "login" in low  # STOP if logged out / never attempt login
-    assert "cdp" in low or "fallback" in low
+    assert "xvfb" in low or "headful" in low
+
+
+def test_merge_state_preserves_project_name_and_retryable():
+    sys.path.insert(0, str(SCRIPTS))
+    import shotlist
+
+    runbook = {
+        "steps": [
+            {"id": "project_create", "kind": "project"},
+            {"id": "master_char", "kind": "master"},
+        ]
+    }
+    existing = shotlist.initial_state(runbook)
+    existing["project_name"] = "Private project name"
+    existing["project_create"].update(
+        {
+            "project_name": "Private project name",
+            "status": "done",
+        }
+    )
+    existing["master_char"].update({"status": "failed", "retryable": False})
+
+    merged = shotlist.merge_state(
+        runbook,
+        existing_state=existing,
+        previous_runbook=runbook,
+    )
+    assert merged["project_name"] == "Private project name"
+    assert merged["project_create"]["project_name"] == "Private project name"
+    assert merged["master_char"]["retryable"] is False
 
 
 def test_serve_smoke_bind_get_no_cache(tmp_path: Path):

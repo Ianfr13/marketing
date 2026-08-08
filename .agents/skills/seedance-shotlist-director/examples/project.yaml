@@ -33,7 +33,7 @@ boards:
   - id: "1A"
     # duration omitted → builder computes from dialogue words / mid pace rate + 1s breathing
     mode: R2V
-    surface: seedance-2.5
+    surface: cinema-studio
     reuse: master
     pace: normal
     talking_head: true
@@ -64,7 +64,7 @@ boards:
   - id: "1B"
     duration: 25
     mode: R2V
-    surface: seedance-2.5
+    surface: cinema-studio
     reuse: master
     uses:
       - char_hero

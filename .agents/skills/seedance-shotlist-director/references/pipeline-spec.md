@@ -8,10 +8,10 @@ Execution model:
 1. `shotlist.py` (deterministic, no network): validates the project file and builds ALL text —
    board prompts, Nano Banana Pro asset prompts (masters + opt-in derived), shotlist.html,
    and a machine-readable **runbook** for the browser operator.
-2. **Codex is the operator**: local codex-cli with `browser_use` enabled. A thin
-   `scripts/run_higgsfield.sh` dispatches `codex exec` with the runbook; Codex drives
-   higgsfield.ai in the browser, executes each step, downloads outputs to `out/assets/` and
-   `out/renders/`, and updates `out/state.json`.
+2. **Patchright is the operator**: `scripts/run_higgsfield.sh` launches the deterministic
+   `scripts/higgsfield_driver.py` in one persistent Chromium profile. It drives the Cinema
+   Studio **Image** and **Video** tabs, downloads outputs to `out/assets/` and `out/renders/`,
+   and updates `out/state.json`.
 
 **Field-verified truths** (first production run, 2026-08-07) live in
 `references/teste-forca-movimento-aprendizados.md` and **override** research when in conflict
@@ -19,7 +19,7 @@ Execution model:
 `field-verified` > `official` > `platform` > `community`.
 
 ### Runbook (out/runbook.json + out/runbook.md)
-Ordered steps with dependencies; Codex never invents content — it pastes verbatim:
+Ordered steps with dependencies; Patchright never invents content — it pastes verbatim:
 - step kinds: `project` | `master` | `derived` | `check_eligibility` | `board_video`
 - step: {id, kind, surface, attachments, prompt, params, save_as, depends_on, accept, post_actions?}
 - **Order:** `project_create` → masters (Image tab) → derived (opt-in) → `check_eligibility` (once)
@@ -27,14 +27,16 @@ Ordered steps with dependencies; Codex never invents content — it pastes verba
 - **params.duration** for board_video is the **computed or explicit per-board duration** —
   configure that value in the Higgsfield UI at dispatch time (never a global project duration).
 - Asset params: `{aspect_ratio, resolution: 2k, quantity: "1/4"}`.
-- Board params: `{duration<=25s, model, mode?, pace?}`.
-- `out/state.json`: top-level `project_url` / `project_slug`; per step
-  `{status: pending|done|failed, output_file, note, takes, asset_name_in_ui?}`; Codex updates
-  after each step. Failed accept-check → mark failed with note, move on (NSFW: **one** retry
-  with benign-content lock, then failed — never silently retry with a modified prompt).
+- Board params: `{duration<=25s, model, mode?, pace?}`; the Patchright CS gate requires
+  `T2V` with 0 attachments, `I2V` with exactly 1, or `R2V` with at least 1.
+- `out/state.json`: top-level `project_name` / `project_url` / `project_slug`; per step
+  `{status: pending|done|failed, output_file, note, takes, retryable, asset_name_in_ui?}`;
+  Patchright updates after each step. A failure after a confirmed job is not retryable because
+  its output may already exist. Failed accept-check → mark failed with note, move on (NSFW:
+  **one** retry with benign-content lock, then failed — never silently retry with a modified prompt).
 - runbook.md = same plan as operator instructions (login assumed, UI path, concurrency modes,
-  operator notes: single persistent tab; editor = second `[role="textbox"]`; verify model text +
-  `aria-checked` before Generate; screenshots only on failure).
+  operator notes: single persistent tab; editor = driver-tagged `[data-dsc="prompt"]`; verify
+  model text + `aria-checked` before Generate; screenshots only on failure).
 
 ## Constraints
 - Max **25 seconds per board** (one generation per board).
@@ -69,7 +71,7 @@ boards:
     reuse: master|derived        # default master (derived only when material change)
     talking_head: bool           # default true when dialogue present
     mode: T2V|I2V|R2V|EXTEND|REGION_EDIT|TIMESTAMP_EDIT|CAMERA_EDIT|GREEN_SCREEN
-    surface: seedance-2.5|cinema-studio
+    surface: cinema-studio
     uses: [asset ids]            # only assets actually attached — no phantom Image N
     derived: []                  # OPT-IN; empty/absent = reuse masters
       - id: frame_1A_start       # ^(frame|state|ward|edit)_
@@ -134,8 +136,8 @@ Every dialogue board emits:
 ## Higgsfield surfaces (runbook `surface` values)
 - `nano-banana-pro` → project **Image** tab (Nano Banana Pro, 2K, quantity 1/4); reuse via
   project asset selector. Elements only when uploading a local file.
-- `seedance-2.5` → `/ai/video?model=seedance_2_5` (4–30s) — default board surface (25s ok).
-- `cinema-studio` → top-menu Cinema Studio; **field-verified Seedance 2.5 at 25s/720p/16:9**.
+- `cinema-studio` → top-menu Cinema Studio (default board surface); **field-verified Seedance
+  2.5 at 25s/720p/16:9**.
   Project-first + Check eligibility once before first video.
 
 ## Non-goals

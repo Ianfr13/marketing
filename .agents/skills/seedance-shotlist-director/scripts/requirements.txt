@@ -1,0 +1,5 @@
+# Higgsfield Patchright driver runtime (phase 2 executor).
+# Install: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+# Browser:  .venv/bin/patchright install chromium
+# Headful under Xvfb when DISPLAY is unset: xvfb-run -a python higgsfield_driver.py out/
+patchright>=1.5.0,<2

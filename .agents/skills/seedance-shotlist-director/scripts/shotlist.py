@@ -109,6 +109,8 @@ IMAGE_ASSET_TYPES = frozenset({"character", "product", "location", "prop", "map"
 NON_IMAGE_ASSET_TYPES = frozenset({"audio", "motion", "video"})
 ASSET_SURFACES = frozenset({"soul-2.0", "soul-cinema", "nano-banana-pro"})
 BOARD_SURFACES = frozenset({"seedance-2.5", "cinema-studio"})
+# Default board surface for runbook/manifest/html when project.yaml omits it.
+DEFAULT_BOARD_SURFACE = "cinema-studio"
 MODES = frozenset(
     {
         "T2V",
@@ -859,7 +861,7 @@ def validate_project(
                 f"duration (auto-duration boards may omit beats or omit beat t)",
             )
 
-        surface = b.get("surface") or "seedance-2.5"
+        surface = b.get("surface") or DEFAULT_BOARD_SURFACE
         if surface not in BOARD_SURFACES:
             fail(
                 "SCHEMA",
@@ -1380,7 +1382,7 @@ def build_derived_asset_prompt(
         m = masters.get(mid, {})
         role = m.get("type", "asset")
         desc = m.get("desc", mid)
-        lines.append(f"Figure {i} = @{mid} ({role}): {desc}")
+        lines.append(f"Figure {i} ({role}): {desc}")
     header = "\n".join(lines)
 
     trait_bits = []
@@ -1404,6 +1406,34 @@ def build_derived_asset_prompt(
         )
 
     return f"{header}\n{trait_block}{body}".rstrip() + "\n"
+
+
+def slot_display_label(slot: str) -> str:
+    """@Image1 → 'Image 1'; @Video2 → 'Video 2' (stable, deterministic)."""
+    name = str(slot).lstrip("@")
+    m = re.match(r"([A-Za-z]+)(\d+)$", name)
+    if m:
+        return f"{m.group(1)} {m.group(2)}"
+    return name
+
+
+def character_person_ref(
+    project: dict[str, Any],
+    board: dict[str, Any],
+    character_id: str,
+    *,
+    out_dir: str = "out",
+) -> str:
+    """Resolve a character master to 'the person in Image N' via attachment order.
+
+    Real faces are never named by logical asset id (SKILL.md).
+    """
+    for slot, uid, _role, _file in board_attachment_rows(
+        project, board, out_dir=out_dir
+    ):
+        if uid == character_id:
+            return f"the person in {slot_display_label(slot)}"
+    return "the person"
 
 
 def board_attachment_rows(
@@ -1582,11 +1612,10 @@ def build_board_prompt(
     # ACTIVE REFERENCES with named roles — only assets actually in uses
     parts.append("ACTIVE REFERENCES")
     rows = board_attachment_rows(project, board, out_dir=out_dir)
-    for slot, uid, role, file_s in rows:
-        # Never invent phantom slots; strip NEEDS_REFERENCE pipe from ledger path
-        # so prompts don't claim an attachment the board won't get when only masters exist.
-        path_only = file_s.split("|", 1)[0]
-        parts.append(f"{slot} / @{uid} defines {role} — {path_only}.")
+    for slot, _uid, role, _file_s in rows:
+        # Slot + role only — never leak logical @asset_id or file paths into prompts
+        # (executor attaches by asset_name_in_ui from the Projects panel).
+        parts.append(f"{slot} defines {role}.")
     parts.append(
         "Do not inherit unrelated wardrobe, logos, backgrounds, subtitles, or music "
         "from any attachment beyond its stated role."
@@ -1595,15 +1624,15 @@ def build_board_prompt(
 
     masters = master_by_id(project)
 
-    # Character lines: @tag + anchors + 100% matches reference when attached
+    # Character lines: person-in-Image-N + anchors + 100% matches reference
     char_ids = board_character_ids(project, board)
     for cid in char_ids:
         m = masters.get(cid, {})
         anchors = strip_age_from_desc(str(m.get("desc") or cid))
         if m.get("reference") or True:
-            # always emit match line when character master exists (reference or generated sheet)
+            person = character_person_ref(project, board, cid, out_dir=out_dir)
             parts.append(
-                f"@{cid}: {anchors} ... 100% matches the reference."
+                f"{person}: {anchors} ... 100% matches the reference."
             )
     if char_ids:
         parts.append("")
@@ -1613,12 +1642,26 @@ def build_board_prompt(
     if board.get("scene"):
         parts.append(f"Scene: {board['scene']}")
 
-    # Acting paragraph after Scene; must open with character tag
+    # Acting paragraph after Scene; open with person-in-Image-N (never @asset_id)
     acting = board.get("acting")
     if acting:
         acting_s = str(acting).strip()
-        if char_ids and not any(acting_s.startswith(f"@{c}") for c in char_ids):
-            acting_s = f"@{char_ids[0]} — {acting_s}"
+        # Longest id first so @char_ann does not match inside @char_anna
+        for cid in sorted(char_ids, key=len, reverse=True):
+            ref = character_person_ref(project, board, cid, out_dir=out_dir)
+            acting_s = re.sub(
+                rf"@{re.escape(cid)}(?![A-Za-z0-9_])",
+                ref,
+                acting_s,
+            )
+        if char_ids:
+            refs = [
+                character_person_ref(project, board, cid, out_dir=out_dir)
+                for cid in char_ids
+            ]
+            # Accept acting already starting with ANY resolved character ref
+            if not any(acting_s.startswith(r) for r in refs):
+                acting_s = f"{refs[0]} — {acting_s}"
         parts.append(f"Acting: {acting_s}")
 
     locks = board.get("locks") or []
@@ -1651,7 +1694,13 @@ def build_board_prompt(
             if not line:
                 continue
             cid = str(dlg.get("character") or "speaker")
-            speaker = speaker_display_name(project, cid)
+            # Bind speech to attachment slot (Image N), never bare name (SKILL.md)
+            if cid in masters and masters[cid].get("type") == "character":
+                speaker = character_person_ref(
+                    project, board, cid, out_dir=out_dir
+                )
+            else:
+                speaker = speaker_display_name(project, cid)
             parts.append(
                 f"{speaker} says in natural, conversational Brazilian Portuguese: {{{line}}}"
             )
@@ -1670,7 +1719,10 @@ def build_board_prompt(
             if reaction:
                 bits.append(reaction)
             if bits:
-                parts.append(f"@{cid} performance: " + " → ".join(bits))
+                person = character_person_ref(
+                    project, board, cid, out_dir=out_dir
+                )
+                parts.append(f"{person} performance: " + " → ".join(bits))
         parts.append("")
 
     # GEO SPATIAL LAYOUT from map_ assets (paste desc unchanged)
@@ -1737,12 +1789,18 @@ def build_board_prompt(
                 voice = str(dlg["voice"]).strip()
             line = str(dlg.get("line") or "").strip()
             if voice and line:
-                audio_parts.append(f"@{cid} voice (verbatim): {voice}")
+                person = character_person_ref(
+                    project, board, cid, out_dir=out_dir
+                )
+                audio_parts.append(f"{person} voice (verbatim): {voice}")
         for cid in char_ids:
             m = masters.get(cid, {})
             if m.get("voice") and str(m["voice"]) not in " ".join(audio_parts):
                 if re.search(r"dialog|dialogue|says|speak|line", str(audio), re.I):
-                    audio_parts.append(f"@{cid} voice (verbatim): {m['voice']}")
+                    person = character_person_ref(
+                        project, board, cid, out_dir=out_dir
+                    )
+                    audio_parts.append(f"{person} voice (verbatim): {m['voice']}")
 
     # has attached audio track?
     has_audio_track = any(
@@ -1761,13 +1819,22 @@ def build_board_prompt(
     parts.append("")
 
     # Consistency block — canonical master desc of every master used by the board
+    # Characters → person-in-Image-N; non-characters drop @uid, keep (type): desc
     master_descs = []
     for uid in board.get("uses") or []:
         if uid in masters:
             m = masters[uid]
             d = str(m.get("desc") or "").strip()
-            if d:
-                master_descs.append(f"@{uid} ({m.get('type')}): {d}")
+            if not d:
+                continue
+            atype = m.get("type")
+            if atype == "character":
+                person = character_person_ref(
+                    project, board, uid, out_dir=out_dir
+                )
+                master_descs.append(f"{person} ({atype}): {d}")
+            else:
+                master_descs.append(f"({atype}): {d}")
     lock_bits = "; ".join(str(x) for x in locks) if locks else "exact counts as declared"
     parts.append("Maintain consistency:")
     if master_descs:
@@ -1857,7 +1924,7 @@ def build_manifest(project: dict[str, Any]) -> dict[str, Any]:
             "mode": b.get("mode"),
             "pace": board_pace(b) if board_has_dialogue(b) else None,
             "reuse": board_reuse_mode(b),
-            "surface": b.get("surface") or "seedance-2.5",
+            "surface": b.get("surface") or DEFAULT_BOARD_SURFACE,
             "uses": list(b.get("uses") or []),
         }
     return {
@@ -2067,7 +2134,7 @@ def build_runbook(
     for b in sorted(boards(project), key=board_sort_key):
         bid = b["id"]
         sid = f"board_{bid}"
-        surface = b.get("surface") or "seedance-2.5"
+        surface = b.get("surface") or DEFAULT_BOARD_SURFACE
         depends: list[str] = [eligibility_id]
         attachments: list[str] = []
         # Byte-match prompt Figure/@Image order via the same ordered rows
@@ -2132,10 +2199,10 @@ def build_runbook(
             "unlimited": "1 job at a time (plan rule — do not open parallel tabs)",
         },
         "operator_notes": [
-            "Use the Codex in-app browser by default (logged-in Higgsfield session persists there). "
-            "External CDP only as an explicit fallback. If logged out: STOP and tell the human — never attempt login.",
+            "Run scripts/run_higgsfield.sh; Patchright uses one persistent logged-in Chromium profile. "
+            "If logged out: STOP and tell the human — never attempt login.",
             "Single persistent browser tab — do not open 8 tabs for concurrency.",
-            'Prompt editor is the SECOND [role="textbox"] (contenteditable); first accessible input is search.',
+            'Prompt editor is the textbox tagged by the driver as [data-dsc="prompt"]; do not use ordinal textbox locators.',
             "Verify model text + aria-checked on duration/Unlimited switches immediately before each Generate.",
             "Before clicking Generate: write started_at (ISO-8601 UTC) on the step in state.json. "
             "On terminal status: write finished_at + status + note.",
@@ -2157,7 +2224,7 @@ def render_runbook_md(runbook: dict[str, Any]) -> str:
     lines = [
         f"# Higgsfield runbook — {runbook.get('title') or 'untitled'}",
         "",
-        "Operator: Codex with browser_use. Paste prompts **verbatim**. Do not invent content.",
+        "Operator: Patchright `scripts/higgsfield_driver.py` via `scripts/run_higgsfield.sh`. Paste prompts **verbatim**. Do not invent content.",
         "Login to higgsfield.ai is assumed. Update `state.json` after each step "
         "(same directory as this runbook).",
         "",
@@ -2214,10 +2281,7 @@ def render_runbook_md(runbook: dict[str, Any]) -> str:
     lines.append("## Browser session")
     lines.append("")
     lines.append(
-        "- Default: Codex **in-app browser** (logged-in Higgsfield session persists there)."
-    )
-    lines.append(
-        "- External CDP only as an **explicit fallback** when the human requests it."
+        "- Patchright launches one persistent logged-in Chromium profile (headful under Xvfb when needed)."
     )
     lines.append(
         "- If logged out: **STOP** and tell the human — never attempt login."
@@ -2298,15 +2362,15 @@ def render_runbook_md(runbook: dict[str, Any]) -> str:
             if surface == "cinema-studio":
                 lines.append(
                     f"UI path: Cinema Studio project (Video mode) → attach project assets "
-                    f"in listed order as Image 1..N → paste full prompt into the SECOND "
-                    f'[role="textbox"] → set duration={dur}s (this board only) → '
+                    f"in listed order as Image 1..N → paste full prompt into the driver-tagged "
+                    f'textbox ([data-dsc="prompt"]) → set duration={dur}s (this board only) → '
                     f"verify model text + aria-checked on Unlimited/duration → Generate → "
                     f"download MP4 to save_as. Unlimited = 1 job at a time."
                 )
             else:
                 lines.append(
                     f"UI path: Video → model Seedance 2.5 → attach assets in order → "
-                    f"paste full prompt into the SECOND [role=\"textbox\"] → "
+                    f"paste full prompt into the driver-tagged textbox → "
                     f"set duration={dur}s / mode in UI (not in paste block) → "
                     f"verify model + aria-checked → Generate → download MP4 to save_as."
                 )
@@ -2319,7 +2383,7 @@ def render_runbook_md(runbook: dict[str, Any]) -> str:
         "NSFW false positive: one retry appending the exact benign-content lock above, then mark failed. "
         "Write started_at before Generate; finished_at + status + note at terminal state. "
         "Increment `takes` each attempt; after 10-15 failures simplify the SHOT, not the words. "
-        "Screenshots only on failure. Use Codex in-app browser by default; never attempt login."
+        "Screenshots only on failure. Use the Patchright runner; never attempt login."
     )
     lines.append("")
     return "\n".join(lines)
@@ -2365,7 +2429,7 @@ def build_shotlist_html(
             f"""<div class="board-card" data-id="{html_escape(bid)}">
   <div class="board-head">
     <label><input type="checkbox" data-key="board-{html_escape(bid)}"> <span class="board-id">{html_escape(bid)}</span></label>
-    <span class="meta">{html_escape(str(b.get('mode')))} · {html_escape(str(effective_duration(project, b)))}s · {html_escape(str(b.get('surface') or 'seedance-2.5'))}</span>
+    <span class="meta">{html_escape(str(b.get('mode')))} · {html_escape(str(effective_duration(project, b)))}s · {html_escape(str(b.get('surface') or DEFAULT_BOARD_SURFACE))}</span>
     <button type="button" class="copy-btn" data-target="board-pre-{html_escape(bid)}">Copy</button>
   </div>
   <p class="scene-line">{html_escape(str(b.get('scene') or ''))}</p>
@@ -2821,6 +2885,7 @@ setInterval(tick, POLL_MS);
 
 def initial_state(runbook: dict[str, Any]) -> dict[str, Any]:
     state: dict[str, Any] = {
+        "project_name": None,
         "project_slug": None,
         "project_url": None,
     }
@@ -2830,6 +2895,7 @@ def initial_state(runbook: dict[str, Any]) -> dict[str, Any]:
             "iteration_log": [],
             "note": None,
             "output_file": None,
+            "retryable": True,
             "started_at": None,
             "status": "pending",
             "takes": 0,
@@ -2838,6 +2904,7 @@ def initial_state(runbook: dict[str, Any]) -> dict[str, Any]:
         if kind in ("master", "derived"):
             entry["asset_name_in_ui"] = None
         if kind == "project":
+            entry["project_name"] = None
             entry["project_slug"] = None
             entry["project_url"] = None
         state[s["id"]] = entry
@@ -2870,7 +2937,7 @@ def merge_state(
     Reset a step when its prompt/params/attachments (fingerprint) differ from the
     previous runbook, when it is new, or when reset=True (--reset-state).
 
-    When project_create fingerprint changes, drop top-level project_url/slug and
+    When project_create fingerprint changes, drop top-level project identity and
     do not preserve dependent progress tied to the old project identity.
     """
     fresh = initial_state(runbook)
@@ -2908,12 +2975,15 @@ def merge_state(
         project_identity_changed = True
 
     if not project_identity_changed:
+        if existing_state.get("project_name"):
+            fresh["project_name"] = existing_state.get("project_name")
         if existing_state.get("project_url"):
             fresh["project_url"] = existing_state.get("project_url")
         if existing_state.get("project_slug"):
             fresh["project_slug"] = existing_state.get("project_slug")
     else:
         # force project_create pending; leave dependents at fresh pending
+        fresh["project_name"] = None
         fresh["project_url"] = None
         fresh["project_slug"] = None
 
@@ -2938,6 +3008,7 @@ def merge_state(
             "iteration_log": list(old_entry.get("iteration_log") or []),
             "note": old_entry.get("note"),
             "output_file": old_entry.get("output_file"),
+            "retryable": old_entry.get("retryable", True),
             "started_at": old_entry.get("started_at"),
             "status": old_entry.get("status") or "pending",
             "takes": int(old_entry.get("takes") or 0),
@@ -2948,6 +3019,8 @@ def merge_state(
             entry["project_url"] = old_entry.get("project_url")
         if "project_slug" in old_entry:
             entry["project_slug"] = old_entry.get("project_slug")
+        if "project_name" in old_entry:
+            entry["project_name"] = old_entry.get("project_name")
         fresh[sid] = entry
         preserved += 1
     log_event("state_merged", preserved=preserved, total=len(fresh))

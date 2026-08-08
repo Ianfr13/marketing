@@ -4,7 +4,7 @@ description: >-
   Turn a script, treatment, or product brief into a deterministic Seedance 2.5
   production pipeline for Higgsfield: author a project.yaml, run scripts/shotlist.py
   to build byte-stable prompts (boards ≤25s + Nano Banana Pro asset prompts +
-  runbook), then let Codex execute everything in the browser on higgsfield.ai.
+  runbook), then let the patchright driver execute the runbook on higgsfield.ai.
   Use whenever the user mentions Seedance, Higgsfield, Cinema Studio, video
   prompts, shotlist, cinematic ad, asset bible, character consistency, or
   revising an existing shotlist — even if they only say "make the prompts for
@@ -17,7 +17,7 @@ Everything renders on **Higgsfield only** (no WaveSpeed, no APIs — Higgsfield 
 
 1. **You author `project.yaml`** — the only creative step (script → assets + boards).
 2. **`scripts/shotlist.py`** builds everything deterministically: board prompts, asset prompts, `shotlist.html`, `runbook.json`/`runbook.md`.
-3. **Codex executes the runbook in the browser** (desktop-app controller; `browser_use` is enabled) — pastes each prompt verbatim on higgsfield.ai, downloads outputs, updates `state.json`.
+3. **Patchright executes the runbook** via `scripts/higgsfield_driver.py` (Cinema Studio + Nano Banana Pro Image tab) — pastes each prompt verbatim, attaches by `asset_name_in_ui`, downloads outputs, updates `state.json`. Field-verified CS selectors and login/cookie rules: `references/patchright-automation-spike.md`. Use `--probe` for zero-credit dry runs (never clicks Generate).
 
 Never hand-write a Seedance prompt in chat; change `project.yaml` and rebuild. Read `references/pipeline-spec.md` for the full schema, `references/seedance-25-prompting.md` and `references/nano-banana-pro-assets.md` for the sourced research behind every rule, and `references/director-checklists.md` when authoring boards or diagnosing a bad take (reference role map, camera binding, count locking, symptom → first repair). For feature-scale production patterns (how Higgsfield's own studio shipped a 95-minute film), read `references/hell-grind-film-patterns.md`. **Field-verified UI truths from our first real run (they override research when in conflict — e.g. Cinema Studio DOES run Seedance 2.5 at 25s) live in `references/teste-forca-movimento-aprendizados.md`; read it before operating the browser.**
 
@@ -36,7 +36,7 @@ Consistency has no seed to lean on — it comes from the file hierarchy:
 - **`reuse: master` is the board default.** Only create a **derived** asset when there is a **material** visual change (pose standing, new wardrobe, new prop, framing the video motion cannot solve). Two masters (character + location) often hold an entire webinar.
 - When derived *is* needed: Nano Banana Pro *edits* that attach master files ("Figure 1, Figure 2…"), never fresh text-to-image of the same identity. One axis per edit; explicit identity lock; trait descriptors copied verbatim from master `desc`. 4–6 refs sweet spot; >6 warns, >14 impossible.
 - **Prompts never mention an attachment the board does not have** (no `@Image3` / `frame_*` / phantom `NEEDS_REFERENCE` when only two masters are attached).
-- Real faces are "the person in Figure N", never a name.
+- Board prompts refer to real faces as "the person in Image N"; derived image prompts use "Figure N". Never use a person’s name.
 
 ## Authoring project.yaml (your actual job)
 
@@ -69,18 +69,20 @@ The schema lives in `references/pipeline-spec.md`. What matters creatively:
 python3 scripts/shotlist.py validate project.yaml          # FAIL/WARN findings, exit 1 on FAIL
 python3 scripts/shotlist.py build project.yaml -o out/     # prompts + html + runbook, deterministic
 python3 scripts/shotlist.py build project.yaml -o out/ --reset-state  # wipe prior takes/status
-scripts/run_higgsfield.sh out/                             # codex (child process) drives higgsfield.ai
+# patchright driver (install: pip install -r scripts/requirements.txt && patchright install chromium)
+scripts/run_higgsfield.sh out/                             # xvfb-run + higgsfield_driver when no DISPLAY
+scripts/run_higgsfield.sh out/ --probe                     # zero credits — stops before Generate
 ```
 
-The runbook orders steps **project-first → masters → derived (opt-in) → check-eligibility (once) → board videos**, with `depends_on` and per-step `accept` checks. Operator rules baked into `runbook.md`:
+The runbook orders steps **project-first → masters → derived (opt-in) → check-eligibility (once) → board videos**, with `depends_on` and per-step `accept` checks. Operator rules baked into `runbook.md` / the driver:
 
-- Single persistent tab; prompt editor = **second** `[role="textbox"]`; verify model text + `aria-checked` immediately before each Generate; screenshots only on failure.
-- **Unlimited = 1 job at a time**; credits mode = N concurrent only with cost authorization.
-- **NSFW false positive**: one retry with benign-content lock, then mark `failed` (do not re-send identical).
+- Single persistent tab; CS bar tagged via JS (prompt textbox + GENERATE ancestor); verify model text + Unlimited `aria-checked` immediately before each Generate; screenshots only on failure.
+- **Unlimited = 1 job at a time**; cost guard aborts if GENERATE shows a digit or is unreadable.
+- **NSFW false positive**: one retry with benign-content lock + full param/chip re-apply, then mark `failed`.
 - **Duration is set per board** in the Higgsfield UI from `params.duration` (computed or explicit) — never a global project value.
-- `state.json` carries `project_url` / `project_slug` plus per-asset `asset_name_in_ui`.
+- `state.json` carries `project_url` / `project_slug` plus per-asset `asset_name_in_ui`. Poll timeout leaves the step `generating` for human reconcile (crash-resume gate).
 
-Codex pastes prompts verbatim, downloads to `out/assets/` and `out/renders/`, and records each step (`pending|done|failed` + note). Rebuild preserves status/takes/notes for step IDs whose prompt/params/attachments are unchanged; use `--reset-state` to wipe. A failed accept check is marked `failed` and moved past — never silently retried with an improvised prompt.
+The driver pastes prompts verbatim, attaches via Projects/`asset_name_in_ui` (or Uploads for local refs), downloads to `out/assets/` and `out/renders/`, and records each step (`pending|done|failed` + note). Rebuild preserves status/takes/notes for step IDs whose prompt/params/attachments are unchanged; use `--reset-state` to wipe. Accept checks (visual) stay human; the driver only judges technical success.
 
 ## Revision loop
 

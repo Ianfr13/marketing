@@ -6,6 +6,8 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+cookies.json
+profile/
 
 # Dumps / binários grandes
 core
@@ -29,6 +31,10 @@ node_modules/
 __pycache__/
 *.pyc
 *.pyo
+.venv/
+
+# Local repository tooling
+.serena/
 
 # UGC skill outputs (not source)
 .claude/skills/douravita-ugc/output/
