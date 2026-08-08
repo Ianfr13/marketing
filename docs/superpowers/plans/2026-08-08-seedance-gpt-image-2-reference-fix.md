@@ -231,13 +231,15 @@ Replace the hard-coded Nano Banana Pro assertion in `params_mismatches()` with e
 
 Add `IMAGE_SURFACE = "gpt-image-2"` to the driver's allowed surfaces and update error messages/log events to identify the requested model without logging prompts or secrets.
 
-- [ ] **Step 3: Implement `set_image_params()` for GPT Image 2.**
+- [ ] **Step 3: Implement `set_image_params()` for GPT Image 2 with rehydrate-safe ordering.**
 
-Select the exact `GPT Image 2` model, then re-tag/reacquire the hydrated Image bar before selecting aspect ratio, `High` quality, `2K` resolution, and quantity numerator `1`. Use visible text/role checks rather than brittle global ordinal selectors. Log each selection failure with `svc`, `event`, and `err`, and abort on readback mismatch.
+Select the exact `GPT Image 2` model, then immediately `tag_bar(page)` and reacquire the new Image bar before selecting aspect ratio, `High` quality, `2K` resolution, and quantity numerator `1`. Every picker failure is a hard failure; do not swallow the current `except` branches for aspect, resolution, or quantity. Read back all requested values after the final model/quality/resolution/quantity selection and persist the redacted readback in the step audit state.
 
-- [ ] **Step 4: Split paid and Unlimited guards.**
+Image setup must finish before references are attached. After any control that can rehydrate the bar, repeat the readback and attach/order verification. The final pre-click sequence is: select model and controls → re-tag/re-read → fill prompt → attach references → verify exact reference identity/order and exact params → paid cost/probe guard → click.
 
-Replace unconditional `ensure_unlimited()` calls in image execution with `ensure_unlimited(page, expected=False)` (or an equivalent explicit helper). Add `cost_guard_or_abort(..., allow_paid=True)` for image steps: require readable Generate text, a visible credit price, and Unlimited off; never silently click a free/unknown state. Keep the existing free guard for Seedance video steps.
+- [ ] **Step 4: Split paid and Unlimited guards without assuming an Image switch.**
+
+Create one authoritative `guard_generate_click(page, *, billing, probe, step_id)` used by both `click_generate()` and every retry. For `billing: credits`, require readable Generate text, a visible non-zero credit price, exact model/quality/resolution/quantity readback, and a confirmed paid Image state. Image mode must not require a `[role=switch]` Unlimited control: field evidence only mentions an Unlimited model badge, so fail closed on an unexpected model/billing state instead of waiting for a missing switch. For video, keep the explicit Unlimited switch/free-price guard. When `probe=True`, the final click primitive must return before clicking regardless of billing. Add tests that call the final click path for paid, free, unreadable, and probe states.
 
 - [ ] **Step 5: Run focused driver tests and full driver suite.**
 
@@ -277,23 +279,67 @@ def run_image_step_worker(
 
 The worker owns its Patchright process/context/page, imports cookies when supplied, performs prompt/reference/settings/readback/cost checks, downloads exactly one file, and returns `{status, step_id, asset_name_in_ui, output_file, note}`. It must not write shared `state.json`.
 
-- [ ] **Step 2: Add parent-side bounded scheduling.**
+- [ ] **Step 2: Run project-first phases before any paid worker.**
 
-Implement a pure `ready_image_batches(steps, state, max_in_flight)` helper and a parent scheduler using `ProcessPoolExecutor` (spawn context) with `max_workers=min(configured, 8)`. Only `master` and `reference_detail` steps are submitted. A detail waits for its sheet dependency; boards and `check_eligibility` wait for all required image futures.
+Keep `project_create` strictly sequential and complete it before scheduling image steps. Persist and validate the project URL/slug, then schedule the image dependency waves: sheets first, selected details second, `check_eligibility` third, and videos last. Add a pristine-state test proving no image worker can become ready before `project_create` is done.
 
-The parent marks a step `generating` before submit, consumes each future exactly once, merges its result into `state`, saves state atomically, and logs `image_worker_started`, `image_worker_done`, or `image_worker_failed` with opaque step IDs. It never logs prompts, cookies, or PII.
+- [ ] **Step 3: Add parent-side bounded scheduling with safe authentication and correlation.**
 
-If a reusable authenticated cookie/profile state cannot be isolated for workers, emit `image_concurrency_fallback` with the error and run one image worker sequentially; never launch duplicate paid jobs to “test” concurrency.
+Implement a pure `ready_image_batches(steps, state, max_in_flight)` helper and a parent scheduler using `ProcessPoolExecutor` (spawn context) with `max_workers=min(configured, 8)`. Only `master` and selected `reference_detail` steps are submitted. A detail waits for its sheet dependency.
 
-- [ ] **Step 3: Keep video execution sequential and compatible.**
+Authenticate once in the parent, export read-only storage/cookie state, and create a unique temporary profile/context per worker. Never pass one mutable profile directory or one consumable cookie file to multiple workers. Preflight every worker context before the first paid submit; if isolation cannot be proven, use one worker and log the fallback.
 
-After all image workers finish, run the existing project/check-eligibility/video loop with one page. Ensure `ready_steps()` does not dispatch video work through the image pool and that failed/generating crash-resume state remains recoverable.
+A worker must return a stable submission/card correlation record (`dispatch_id`, step ID, source/media fingerprint, confirmed-click state, terminal state, asset UI identity, output path, timestamps, retryability). The parent marks a paid step `generating` before submit, merges results atomically, and treats any post-click worker loss or ambiguous media mapping as `indeterminate/generating`, never retryable. Do not enable `max_workers > 1` until a live canary proves that completion, picker card, download, and step all share the returned correlation; unit tests must model crossed/out-of-order completions.
 
-- [ ] **Step 4: Test concurrency without browser credits.**
+Every state/log write uses an opaque dispatch/step reference, `phase`, `billing`, and `confirmed`/`indeterminate` fields. Prompts, cookies, raw URLs, profile paths, and asset bodies never enter logs.
 
-Add deterministic tests using short worker stubs that record active count, assert the count never exceeds eight, assert detail dependencies are respected, assert one worker result updates one state entry, and assert paid-image failure is logged/marked without a silent retry. Run the full two-suite command from Task 1.
+- [ ] **Step 4: Keep video execution sequential and compatible.**
 
-## Task 6: Validate prompts and the no-credit browser path
+After all image workers finish, run the existing `check_eligibility`/video loop with one page. Ensure `ready_steps()` does not dispatch video work through the image pool and that failed/generating crash-resume state remains recoverable. Record `attachments_applied` and `params_readback` in the per-step audit state after the final rehydrate-safe setup.
+
+- [ ] **Step 5: Test concurrency without browser credits.**
+
+Add deterministic tests using worker stubs that record active count, assert the count never exceeds eight, assert project/sheet/detail dependencies are respected, assert crossed completions cannot attach another step's card, assert a worker result updates one state entry, assert post-click loss becomes non-retryable `generating`, and assert paid-image failure is logged/marked without a silent retry. Run the full two-suite command from Task 1.
+
+## Task 6: Close adversarial reference, security, and audit gaps
+
+**Files:**
+- Modify: `.agents/skills/seedance-shotlist-director/scripts/shotlist.py`
+- Modify: `.agents/skills/seedance-shotlist-director/scripts/higgsfield_driver.py`
+- Modify: `.agents/skills/seedance-shotlist-director/scripts/test_shotlist.py`
+- Modify: `.agents/skills/seedance-shotlist-director/scripts/test_higgsfield_driver.py`
+
+- [ ] **Step 1: Make source authority non-bypassable across every visual asset type.**
+
+Apply the source-authority wrapper to character, product, location, prop, and map prompts. An explicit `asset.prompt` may customize the requested view/action but may not remove source preservation, sheet identity, or language locks; reject an override that attempts to replace those invariants. Add parameterized tests for source-backed and source-less assets, including location/prop and an explicit override.
+
+For source-backed board assets, omit the full `desc` everywhere in the assembled prompt, including the canonical consistency block. Keep `desc` only for source-less assets or action-critical state. Apply the same rule to `build_derived_asset_prompt()`: source-backed Figure/Image roles and one-axis CHANGE/PRESERVE instructions must not repeat conflicting master descriptions or trait blocks. Add regressions with deliberately contradictory source-backed `desc` values and assert neither board nor detail/derived prompts repeat them. Add a golden assertion that the default prompt contains no `8K`, `2K`, `720p`, duration, or other UI-output claim; model, quality, resolution, and duration are read back from UI params only.
+
+- [ ] **Step 2: Make sheets identity-safe and details truly opt-in.**
+
+Use the field-verified three-view character sheet (front/45-degree/90-degree) as the default; put extra profiles, face close-ups, or action-specific views in separate detail jobs. Require the sheet prompt to say all panels depict the same single subject and never include labels/text unless the project explicitly supplies the localized copy.
+
+Build detail steps only from the union of board-selected `reference_details`, unless an explicit `prewarm_details: true` flag is present. Detail steps attach the exact canonical sheet path and save to a unique path such as `assets/<asset_id>/details/<detail_id>.png`.
+
+- [ ] **Step 3: Fail closed on attachment identity and rehydrate ordering.**
+
+Remove basename fallback aliases from `resolve_attachments()`; resolve generated references only by exact runbook path/step mapping. `observed_chip_order_ok()` must reject anonymous `Image 1..N` labels unless each chip has a verified source/UUID mapping captured after attach. Add tests for two same-basename paths, swapped references, missing mapping, and successful UUID mapping.
+
+Persist `attachments_applied` (opaque card IDs/source fingerprints) and `params_readback` in state before Generate. Reapply and verify attachments after every rehydrating model/billing change and immediately before the final click; any swallowed setting/attachment error is a hard failure.
+
+- [ ] **Step 4: Secure remote reference handling or make it local-only.**
+
+Prefer local `reference` paths. If HTTP references remain supported, require HTTPS, reject loopback/private/link-local destinations after DNS resolution and every redirect, enforce image MIME/signature and size limits, and add tests for private-IP, redirect, non-image, and oversized responses. Never log raw URLs, cookies, profiles, or reference bodies.
+
+- [ ] **Step 5: Complete language-specific behavior and durable audit state.**
+
+Route dialogue language/accent/delivery through `meta.language`; keep the existing Brazilian Portuguese speech-rate bands only for `pt-BR`, and fail validation for unsupported spoken-language configurations without explicit rate/delivery metadata. Add `pt-BR`, non-pt-BR, and non-dialogue tests. Persist model, quality, resolution, quantity, billing, `params_readback`, `attachments_applied`, dispatch ID, and confirmed/indeterminate state in each image/video step audit record.
+
+- [ ] **Step 6: Run the adversarial regression suite before browser work.**
+
+Run all unit tests plus focused security and mapping tests. Do not proceed to a paid browser canary if any mapping, probe, billing, or idempotency test fails.
+
+## Task 7: Validate prompts and the no-credit browser path
 
 **Files:**
 - Modify: `.agents/skills/seedance-shotlist-director/scripts/test_shotlist.py`

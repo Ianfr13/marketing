@@ -92,3 +92,12 @@ The default style prefix is reduced to concrete photorealistic/live-action guida
 - Generating eight outputs per asset or automatic candidate ranking.
 - Audio post-production, voice cloning, or final accent repair.
 - Automatic visual quality scoring beyond deterministic technical checks.
+
+## Adversarial gates added before implementation
+
+- Paid image generation uses one final, policy-aware click guard. It accepts a paid credit price only for an explicit `billing: credits` step, refuses unreadable/free/unknown states, and always stops before clicking in probe mode. Image mode is not assumed to expose an Unlimited switch; video mode keeps its field-verified switch guard.
+- UI controls are selected and read back after every model/bar rehydration. References are attached only after the final model/quality/resolution/quantity state is stable, then attachment identity/order and params are verified again immediately before Generate. Picker labels such as `Image 1` are not proof of identity without a UUID/source mapping.
+- Project creation is a strict prerequisite. Image workers start only after a valid project URL is persisted. Concurrency above one is enabled only after a field-verified canary proves isolated authentication contexts, job/card/download correlation, and crash-safe idempotency; otherwise the driver falls back to one worker and logs the reason.
+- Selected detail references are the union of board requests; unselected details are not paid/generated unless an explicit prewarm flag is set. Exact paths, not basenames, identify sheet/detail outputs. State persists params readback, attachment mapping, dispatch ID, and confirmed/indeterminate status.
+- Source-authority and no-redundant-description rules apply to every visual asset type, derived/edit prompt, and explicit prompt override. Character sheets default to three views; extra angles are separate details. Remote references are local-only by default or pass SSRF/MIME/redirect validation.
+- Dialogue language and rate validation follow `meta.language`; Brazilian Portuguese is emitted only for `pt-BR`, while unsupported spoken-language configurations fail until explicit delivery/rate data exists.
